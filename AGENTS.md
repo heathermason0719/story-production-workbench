@@ -30,11 +30,11 @@
 - 不因文档中列出P0～P6、供应商适配、迁移或部署方案就认为已获执行授权。当前任务只做用户要求及必要工作；普通实现细节自主决定，真实目标/范围/权限缺口才需询问。
 - 付费AI、图像/视频、远端素材上传、发布、用户资产迁移及破坏性清理需相应授权；不删除或原地覆盖旧资产。普通开发不自动授权commit、push、merge、rebase、tag或deploy。
 - 凭据不得进入版本控制、文档、导出或共享日志；保留的审计日志只包含合成数据。允许正常读取使用任务所需信息，安全判断以信息去向为准。
-- A7整套应用栈仍未冻结；P0a/P0b局部实现使用固定Node v22.23.2与内置SQLite，提供本地身份、text/v1修订及可信确认合同。不得扩称为联网认证、媒体装配、任务执行或完整应用。新增build/test/lint命令须在本文件登记。
+- A7整套应用栈仍未冻结；P0a/P0b/P0c局部实现使用固定Node v22.23.2与内置SQLite，提供本地身份、text/v1修订及可信确认合同。不得扩称为联网认证、媒体装配、任务执行或完整应用。新增build/test/lint命令须在本文件登记。
 
 ## 验证命令
 
-工作目录为主仓根。P0a/P0b使用 `.node-version` 指定的Node v22.23.2，无第三方npm依赖，无需安装。P0b的合成伪终端测试另用Python 3标准库（本机macOS验证）。源码在 `src/`，行为测试在 `tests/`，历史/当前证据分别在 `docs/evidence/p0a/`、`docs/evidence/p0b/`：
+工作目录为主仓根。P0a/P0b/P0c使用 `.node-version` 指定的Node v22.23.2，无第三方npm依赖，无需安装。P0b的合成伪终端测试另用Python 3标准库（本机macOS验证）。源码在 `src/`，行为测试在 `tests/`，历史/当前证据分别在 `docs/evidence/p0a/`、`docs/evidence/p0b/`、`docs/evidence/p0c/`：
 
 ```sh
 npm test
@@ -43,11 +43,15 @@ node docs/evidence/p0a/demo.mjs
 npm run evidence:p0a
 node docs/evidence/p0b/demo.mjs
 npm run evidence:p0b
+node docs/evidence/p0c/demo.mjs
+npm run evidence:p0c
 ```
 
 `check`仅检查语法，不是lint/build；`evidence:p0a`运行测试、示例及临时副本的四项变异检查，并向stdout输出环境、文件散列、断言数与原始结果。测试只用临时合成SQLite；不会更新已保存证据，后续运行不要覆盖 `docs/evidence/p0a/results.json`。内置SQLite在此Node版本仍有ExperimentalWarning，发行与完整崩溃验证未完成。JSON CLI是受限本机工程入口，不能签发人审批准；独立终端确认宿主与配置边界见 [P0b合同](docs/domain.md#p0b-本地修订与创作者确认合同)。不得将Core的受信confirm配置或review-cli暴露为Codex工具。
 
 `evidence:p0b`运行完整当前测试、源码语法、合成采用/回退示例及八项隔离变异检查，只向stdout输出；不要覆盖已保存的 `docs/evidence/p0b/results.json`。P0a证据保持历史快照，P0b的新结果不重写E13。两种验收器都只访问临时合成项目；不会运行真实AI或媒体任务。
+
+`evidence:p0c`运行全部当前测试、源码语法、bridge导入预演/重放示例和六项隔离变异检查，只向stdout输出。不要覆盖已保存的 `docs/evidence/p0c/results.json`；P0a/P0b保留历史快照。P0c仅处理显式提供的UTF-8合成文字，不扫描供体/真实资产目录，不运行旧系统或接入AI/媒体；详见 [P0c合同](docs/domain.md#p0c-本地解析与导入合同)。导入不会签发批准、改变采用，也不提供P0d备份恢复。
 
 治理/文档修改使用Python 3标准库验证：
 

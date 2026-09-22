@@ -15,22 +15,27 @@ function location(db, digest) {
   const root=stores.get(db); if(!root) fail('CONTENT_STORE_UNAVAILABLE');
   check(root,true); return {root,path:join(root,digest)};
 }
-export function readContent(db,digest) {
+export function readBytes(db,digest) {
   const {path}=location(db,digest);
   if(!check(path)) fail('MISSING_CONTENT',{contentHash:digest});
   const bytes=readFileSync(path);
   if(hash(bytes)!==digest) fail('CORRUPT_CONTENT',{contentHash:digest});
-  try { return JSON.parse(bytes.toString('utf8')); } catch { fail('CORRUPT_CONTENT'); }
+  return bytes;
 }
-export function writeContent(db,content) {
+export function readContent(db,digest) {
+  try { return JSON.parse(readBytes(db,digest).toString('utf8')); }
+  catch (error) { if (error.code) throw error; fail('CORRUPT_CONTENT'); }
+}
+export function writeBytes(db,content) {
   const digest=hash(content), {root,path}=location(db,digest);
   mkdirSync(root,{recursive:true});
-  if(check(path)) { readContent(db,digest); return digest; }
+  if(check(path)) { readBytes(db,digest); return digest; }
   const temporary=join(root,`.pending-${newId()}`);
   writeFileSync(temporary,content,{encoding:'utf8',flag:'wx',mode:0o600});
   const fd=openSync(temporary,'r'); try { fsyncSync(fd); } finally { closeSync(fd); }
   // Writers are serialized by the project transaction; the same content is reused.
   renameSync(temporary,path);
   const dirfd=openSync(root,'r'); try { fsyncSync(dirfd); } finally { closeSync(dirfd); }
-  readContent(db,digest); return digest;
+  readBytes(db,digest); return digest;
 }
+export const writeContent = writeBytes;

@@ -139,3 +139,32 @@ python3 -B docs/evidence/verify.py
 | P0a回归 | 原有16项身份、分页、20进程分配/重放、隔离和事务测试继续通过 |
 
 边界：上述是P0b子集验收，不关闭完整AC01～AC15或P0。批准测试使用合成受信适配器，终端测试使用自动伪终端，不是两位真人创作者试用；本机OS账户与确认宿主受信，不能抵御同账户任意代码执行或直接DB篡改。只支持文字提案；声音和编辑对象仅建立准确引用，未验证真实媒体schema、时长/时基、播放和装配。未实施P0c/P0d、批次/预算/worker、完整崩溃矩阵、产品UI、联网/跨设备身份、AI或媒体服务。新列表无分页，未进行长项目性能验收；SQLite接口仍实验性。供体249文件保全及文档文件链接由 [治理结果](p0b/governance.log) 单独记录，不能从功能测试推导。
+
+## E15 P0c 解析导入与来源映射验收
+
+实现为 [纯解析器](../../src/legacy-parser.mjs)及 [导入合同](../../src/imports.mjs)，通过原Core事务/CLI接入。使用本仓 [bridge JSON](bridge/synthetic-export.json)、[围栏MD](bridge/synthetic-export.md)和测试中的合成A/B、writer字面量，不运行旧系统，不复制供体实现或读取真实用户资产。
+
+从主仓根复现（Node v22.23.2，原P0b伪终端回归另需Python 3标准库，无npm依赖）：
+
+```sh
+npm test
+npm run check
+node docs/evidence/p0c/demo.mjs
+npm run evidence:p0c
+python3 -B docs/evidence/verify.py
+```
+
+[验收器](p0c/verify.mjs)只输出stdout；[保存结果](p0c/results.json)含稳定目标SHA256、Node/SQLite/OS、完整命令及退出码、TAP/断言计数、示例输出和六项临时副本变异。运行前后核对目标字节不变，后续复现不覆盖该历史文件。[初始RED](p0c/red.log)记录导入查询尚未接入时三项测试的预期INVALID_QUERY失败，不宣称每个测试均已保留红阶段日志。旧E13/E14不重写。
+
+| 验收子集 | 可观察证据 |
+|---|---|
+| AC01项目/来源边界 | [导入测试](../../tests/imports.test.mjs)：两个项目复用同一来源命名空间仍各自分配目标；不能读取另一项目artifact；namespace绑定分支、格式和旧sourceProject；不同sourceSnapshot可分别查询 |
+| AC02旧稿保留 | 含`-v1-`来源标签不参与解析；writer显式新版本创建子修订，旧正文及采用不变；同号覆盖、改集关系、本地候选head变化列冲突 |
+| AC03解析/预演 | [解析测试](../../tests/legacy-parser.test.mjs)：JSON/围栏MD、A/B行序与重复对白、多行writer；非法ID、重复键/实体/别名、speaker/变体/集场关系、空镜、负时长等源位置诊断；未知字段/长对白/超旧时长规则保留原值；畸形嵌套不抛裸TypeError |
+| AC04导入幂等 | 原命令重放、不同命令与8进程争用返回同一ImportReceipt；JSON/MD保留各自原文而复用实体；历史输入重放不回退当前候选；预演过时阻断 |
+| 原子性/溯源 | 预演前后对象、事件、磁盘字节不变；v2预演不迁schema；注入事件失败回滚全部导入表及对象/修订；来源字节损坏/丢失拒绝；映射/收据/原文元数据不可变；重开可查 |
+| 原核心回归 | P0a身份/20进程/隔离与P0b修订/确认/采用/分叉测试继续执行；schema v1/v2增量升级不改原历史事实 |
+
+六项变异分别忽略过时预演、允许writer同版本改正文、忽略namespace绑定、忽略Document原集归属、事件失败提交部分导入、忽略原文字节散列；均要求真实测试断言捕获，不靠源码字符串存在判断通过。[示例](p0c/demo.mjs)显示初次create、导入后的reuse、同一receiptId、原文一致、全部Selection为空，以及非法speaker/负时长的拒绝预演。
+
+范围限制：这些是P0c及原核心回归，未关闭完整P0、AC03/P3媒体合同或AC13备份恢复。结构化源的内容/集合变化仍需显式映射决定，A/B无注册表speaker保持未解析；writer current.txt/notes/分叉历史、多版本自动排序、DOCX/PDF、非UTF-8、旧视觉DB/媒体/jobs均未迁移。只验证合成文字，未做真实迁移、人审试用、AI/媒体服务、UI、生产任务、完整崩溃/恢复或规模性能；输入合计512 KiB、来源列表暂未分页。供体249文件与本地文档链接保全另见 [治理结果](p0c/governance.log)。

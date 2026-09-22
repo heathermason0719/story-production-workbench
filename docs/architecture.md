@@ -89,6 +89,16 @@ schema v2在v1上增添branches、revisions、branch_objects、review_members、
 
 影响查询沿准确修订依赖计算直接和传递影响；不扫描无关正文文件。采用变更把影响结果与决定一起记入原项目事件表，查询保留stale事实及显式旧基线决定。没有自动重绑、付费重做、事件投递或后续批次调度。当前只支持text/v1文字提案，声音及EditPlan可建立精确修订引用，但媒体、台词schema、时基及装配验证仍属P3。
 
+### P0c 局部实现
+
+[legacy-parser](../src/legacy-parser.mjs)是纯UTF-8文字兼容层，接收显式格式、来源命名空间和文件内容，不启动或复制供体实现；[imports](../src/imports.mjs)规划差异和保存来源。沿用固定Node/SQLite，无新增依赖。详细请求与限制见 [P0c合同](domain.md#p0c-本地解析与导入合同)。
+
+schema v3在本产品v2上增加import_namespaces、source_artifacts、import_receipts、import_entities和import_mappings；source_artifacts、收据和逐次映射有禁止更新/删除的触发器。import_entities是可更新的最近导入索引，历史依据仍为不可变收据／映射／修订。升级前验证项目归属，事务升级不改旧收据与正文；v1仍先经过v2。dryRunImport和来源查询使用只读连接，不触发schema升级；v1没有分支时拒绝预演，v2可直接预演并在命令执行时升级。
+
+Core独占写事务：重新解析并核planHash→保存原文字节blob→登记对象和P0b text/v1候选与准确引用→导入收据/映射→原命令收据与事件一起提交。原文blob与JSON正文共享按字节SHA256寻址的内容库，读取原文校验散列但不JSON解码。失败可能留下未引用blob，仍按既有规则保留，不进入P0d的扫描/备份/清理。新格式导入不写Selection、批准或生产任务。
+
+JSON/A/B的场次先保存为带semanticType与来源的Document候选，镜头保留Shot身份及准确输入；没有新增完整StoryScene/VisualPlan/SourceSpan媒体模型。没有稳定源ID的结构变化阻塞自动重映射；writer新版本只在既有对象归属和候选head仍匹配时接入修订链。source namespace显式绑定目标分支、格式与旧项目标签，快照标签随artifact和收据保留，不推断旧项目或跨项目fallback。来源查询暂未分页，512 KiB限制是本阶段输入边界，不代表长项目生产容量。
+
 ### 持久执行机制
 
 应用命令在同一事务内登记业务改变及待派发事件（outbox）；worker在数据库中原子领取ready工作项，检查受影响行数并记录lease/token。进程内计数只能优化，不能决定是否已经领取。失败、重试、启动恢复均走同一领取和限流入口，不能绕过cap。

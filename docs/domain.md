@@ -161,3 +161,35 @@ ProductionAuthorization冻结 `providerId / credentialRef / modelId / adapterVer
 旧JSON v1保留为外部兼容格式。导入收据用 `sourceSnapshot + sourceProject + sourceKind + sourceIdentity` 命名空间记录ID映射；无稳定ID的旧对象使用源路径/局部编号/内容散列组合并列冲突，不凭同名自动合并人物或地点。
 
 编剧Markdown及current.txt读取为原始修订与旧选择证据；空占位、同号多文件、指针指向缺失文件进入隔离诊断。视觉DB只从副本读取，联合项目ID解析旧整数ID；assets按散列验证后导入，缺失文件保留缺失记录。旧job历史可以导入审计记录，**不会触发重新提交或远端轮询**。实际用户数据迁移需要独立授权，首次迁移始终输出新项目目录并留下可回退清单。
+
+### P0c 本地解析与导入合同
+
+本节是上述迁移边界的可执行文字子集。统一入口仍为 `Core.query` / `execute` 与单请求JSON CLI；[解析器](../src/legacy-parser.mjs)不读文件系统、不运行旧代码。[导入器](../src/imports.mjs)只向调用者明确指定的已存在项目、分支登记候选。
+
+| 接口 | 严格字段（除type外都带projectId） | 结果 |
+|---|---|---|
+| query: dryRunImport | branchId, source | canImport、planHash、逐项items、diagnostics、原文artifacts摘要 |
+| command: importLegacy | P0a命令信封；expectedVersion:null；payload为branchId, source, expectedPlanHash | 不可变ImportReceipt及源到目标映射 |
+| query: importReceipt | receiptId | 历史收据，读取时校验所引用原文及修订blob |
+| query: sourceArtifact | artifactId | 来源标签、format、contentHash及原始UTF-8 content |
+| query: importMappings | namespace；可选objectId、sourceKey | 正向或按目标对象反查历次映射、准确revisionId和locator |
+
+`source`严格为 `{namespace,sourceProject,sourceSnapshot,format,files}`。namespace是调用者显式分配并复用的旧项目UUIDv4，首次成功后绑定当前项目内的branchId、format及显式sourceProject标签；旧整数ID、标题、文件目录不能猜出项目。sourceProject是旧项目的稳定来源标签，sourceSnapshot是本次来源快照标签，二者均由调用者明确提供并随收据保存；namespace误复用于另一sourceProject会冲突，同内容跨快照则保留独立artifact/receipt及复用映射。sourceKind由format记录，sourceIdentity由每项key/locator记录。files为1～100项，所有原文合计不超过512 KiB，完整信封不超过768 KiB；每项有唯一稳定 `sourceKey`、相对路径标签 `path`、有效UTF-8文字 `content`。path只作溯源标签，不能是绝对路径或包含父目录跳转，不用来读盘。CLI沿用1 MiB请求上限；其他编码、二进制和超限输入拒绝，不能声称保留了未提供的文件字节。
+
+支持格式及映射：
+
+- `legacy-json-v1`：标准JSON或一个json围栏的Markdown，强制format_version=1。注册表映为Character/Location及Variant，ep_num映Episode，场次映Episode下的Document（semanticType=StoryScene），镜头映Shot并引用准确场次/人物/变体修订。原编号、JSON Pointer、行的有序出现及原字段保留在来源与text/v1候选中；场次绝不映为可复用Location。这里没有P3的VisualPlanRevision、可播放SourceSpan或AssetBinding。
+- `legacy-text-a`：显式集／场／镜头标题及画面、对白、旁白、音效；`legacy-text-b`：显式集／场、可选beat、动作、对白及钩子。保留行号和有序出现，不用后一条对白覆盖前一条。格式没有人物注册表时speaker只作为未解析来源声明并给warning，不凭名字创建已确认Character。未提供时长不虚构估算；没有beat的B场保留场次Document，不虚构Shot。
+- `writer-text`：TXT/Markdown正文原样存为Document候选。每文件还必须明确提供 `documentKey, version（正整数）, episodeNumber（正整数或null）`；不从含`-v1-`的文件名提取版本，不读current.txt决定采用。一个包内一个documentKey只接收一个版本，同号多文件、空正文和多版本歧义给定位诊断。多个明确文档可同包导入。
+
+每个item展示源key/locator、kind/semanticType、名称、父来源key、正文及引用、现有objectId/revisionId（若有），并标 `create`、`reuse`、`conflict` 或 `reject`。create细分NEW_OBJECT与NEW_REVISION；冲突不自动合并同名实体，拒绝项不被悄悄跳过。任何error、冲突或拒绝阻断整包；warnings保留在预演及收据。planHash绑定完整来源、解析器版本和影响预演的目标元数据／分支状态，执行在写事务内重算；过时返回IMPORT_PLAN_STALE及新计划，不能只凭客户端的canImport写入。预演用只读数据库连接，不登记blob、收据、事件或升级旧schema；缺项目／分支不创建。
+
+来源身份是当前项目内的显式namespace加解析出的源局部key；核心对象／修订／artifact／receipt ID均独立生成UUID。原文字节以SHA256保留，成功收据固定importerVersion、每个artifact、源locator与准确目标修订。JSON与围栏MD的等价实体可在同namespace复用对象／修订，同时保留两个原始artifact；不同namespace遇已有同名/同号目标会冲突，不凭相似内容跨项目合并。命名空间必须由调用者持续保存，不能当每次导入的随机临时值。
+
+完全相同的来源、分支和解析器版本，即使用新commandId或在独立进程重试，也返回同一ImportReceipt及映射，不创建对象、修订或第二份导入收据；新commandId仍按P0a合同登记一条命令收据／事件，原commandId重放则连事件也不追加。历史输入在新版本导入后重放，返回其历史映射而不回退当前候选。复用时不把后来的名称、head或Selection改回源值。
+
+writer的明确更高version可在原Document上创建子修订，前提是原导入head仍是当前候选、对象的集归属不变；相同版本改正文／换源文件、倒序版本、本地已另行返修或改集均报冲突。Selection及批准、预览、锁定不随导入移动。JSON/A/B没有足够稳定的镜头/行身份：已经导入的实体内容或集合变化返回MAPPING_REVIEW_REQUIRED，保留为需要明确身份/语义决定的输入，不猜重排、删除或替换关系；后续映射决策界面/API不在P0c。
+
+诊断包含severity、code、sourceKey、path及适用的JSON Pointer/文本行号。错误JSON/重复键、未知版本、非法旧ID/编号、重复实体/别名、未注册或错speaker、错集场/人物变体引用、空镜头和非正/非有限时长均有诊断。超过旧15秒策略、缺时长和按字符数估算的过长对白是warning，原值不夹取；它们不是供应商上限、台词质量或保真验收。未知字段保留并报告，不执行隐式fallback。
+
+未覆盖：旧视觉SQLite／媒体／jobs，DOCX/PDF提取，任意方言或AI整理，目录扫描、writer current.txt／notes／分叉历史自动解释、多历史版本自动排序、别名自动消歧、真实用户资产迁移。current.txt的保全与悬空指针合同仍属上文后续迁移范围，不从正文导入成功推定已迁移旧选择。没有完整备份恢复、垃圾清理、媒体schema或长项目容量验收；来源映射列表暂不分页。

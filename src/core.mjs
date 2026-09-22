@@ -1,4 +1,5 @@
 import { bindStore } from './content-store.mjs';
+import { importSchema, importQueries, validateImportCommand, validateImportQuery, executeImport, queryImport } from './imports.mjs';
 import { newId, fail, plain, keys, id, name, number, canonical, hash } from './contracts.mjs';
 import { revisionSchema, revisionCommands, revisionQueries, reviewCommands, validateRevisionCommand, validateRevisionQuery, executeRevision, queryRevision } from './revisions.mjs';
 import { validateReviewHost, openSession, prepareReview, grantReview, consumeGrant, token } from './review.mjs';
@@ -15,6 +16,7 @@ const parents = {
 const kinds = Object.keys(parents);
 const commands = ['createProject', 'renameProject', 'createObject', 'renameObject'];
 function validateCommand(c) {
+  if (plain(c) && c.type === 'importLegacy') return validateImportCommand(c);
   if (plain(c) && revisionCommands.includes(c.type)) return validateRevisionCommand(c);
   const error = 'INVALID_COMMAND';
   keys(c, ['projectId', 'commandId', 'type', 'expectedVersion', 'payload'],
@@ -39,6 +41,7 @@ function validateCommand(c) {
   return hash(canonical(c));
 }
 function validateQuery(q) {
+  if (plain(q) && importQueries.includes(q.type)) return validateImportQuery(q);
   if (plain(q) && revisionQueries.includes(q.type)) return validateRevisionQuery(q);
   const error = 'INVALID_QUERY';
   const allowed = {
@@ -98,14 +101,14 @@ export class Core {
     if (typeof root !== 'string' || !root.trim()) fail('INVALID_STORAGE_ROOT');
     this.root = resolve(root);
   }
-  #open(projectId, create) {
+  #open(projectId, create, readOnly = false) {
     const directory = join(this.root, projectId);
     const path = join(directory, 'metadata.sqlite');
     safePath(this.root, true); safePath(directory, true); safePath(path);
     for (const suffix of ['-wal', '-shm', '-journal']) safePath(path + suffix);
     if (!create && !existsSync(path)) fail('PROJECT_NOT_FOUND');
     if (create) mkdirSync(directory, { recursive: true });
-    const db = new DatabaseSync(path);
+    const db = new DatabaseSync(path, { readOnly });
     try {
       db.exec('PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON; PRAGMA synchronous=FULL;');
       let version = db.prepare('PRAGMA user_version').get().user_version;
@@ -118,19 +121,28 @@ export class Core {
             if (db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n) {
               fail('UNSUPPORTED_SCHEMA');
             }
-            db.exec(schema + revisionSchema);
-          } else if (![1,2].includes(version)) fail('UNSUPPORTED_SCHEMA');
+            db.exec(schema + revisionSchema + importSchema);
+          } else if (![1,2,3].includes(version)) fail('UNSUPPORTED_SCHEMA');
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
         db.exec('PRAGMA journal_mode=WAL');
-      } else if (![1,2].includes(version)) fail('UNSUPPORTED_SCHEMA');
+      } else if (![1,2,3].includes(version)) fail('UNSUPPORTED_SCHEMA');
       // Additive local schema upgrade; never import donor data or rewrite P0a receipts.
-      if (db.prepare('PRAGMA user_version').get().user_version === 1) {
+      if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 1) {
         db.exec('BEGIN IMMEDIATE');
         try {
           const owner = db.prepare('SELECT id FROM projects WHERE singleton=1').get();
           if (owner && owner.id !== projectId) fail('PROJECT_MISMATCH');
           if (db.prepare('PRAGMA user_version').get().user_version === 1) db.exec(revisionSchema);
+          db.exec('COMMIT');
+        } catch (error) { db.exec('ROLLBACK'); throw error; }
+      }
+      if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 2) {
+        db.exec('BEGIN IMMEDIATE');
+        try {
+          const owner = db.prepare('SELECT id FROM projects WHERE singleton=1').get();
+          if (owner && owner.id !== projectId) fail('PROJECT_MISMATCH');
+          if (db.prepare('PRAGMA user_version').get().user_version === 2) db.exec(importSchema);
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
       }
@@ -216,6 +228,8 @@ export class Core {
           db.prepare('INSERT INTO objects VALUES (?, ?, ?, ?, ?, ?, 1)').run(
             objectId, projectId, p.kind, p.name, p.displayNumber ?? null, parentId);
           result = this.#object(db, objectId, projectId);
+        } else if (type === 'importLegacy') {
+          result = executeImport(db,command);
         } else if (revisionCommands.includes(type)) {
           result = executeRevision(db,command,actor);
         } else {
@@ -237,10 +251,11 @@ export class Core {
   query(query) {
     validateQuery(query);
     const { projectId, type } = query;
-    const db = this.#open(projectId, false);
+    const db = this.#open(projectId, false, importQueries.includes(type));
     try {
       db.exec('BEGIN');
       const project = this.#project(db, projectId);
+      if (importQueries.includes(type)) return queryImport(db,query);
       if (revisionQueries.includes(type)) return queryRevision(db,query);
       if (type === 'project') return project;
       if (type === 'object') return this.#object(db, query.objectId, projectId);

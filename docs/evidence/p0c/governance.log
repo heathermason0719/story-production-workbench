@@ -1,0 +1,7 @@
+{
+  "source_files": 249,
+  "source_inventory_and_bytes_mode_mtime_unchanged": true,
+  "local_markdown_links_checked": 205,
+  "errors": [],
+  "limitations": "Checks file targets, not Markdown fragment anchors, web availability, or architectural semantics."
+}
