@@ -109,7 +109,46 @@ Variant必须归属于同项目Character/Location/Prop，Shot必须归属于同�
 
 查询严格带projectId：`project`，`object`（objectId），`objects`（可选kind、parentId、after对象ID、limit），`events`（可选after事件序号、limit）。列表默认100条、上限200，objects按不透明ID排序分页；这不是剧集播放顺序。事件序号从1递增，after为排他游标。查询/改名不会创建缺失项目；不存在对象返回 `OBJECT_NOT_FOUND`，错项目数据库返回 `PROJECT_MISMATCH`，未知schema拒绝打开。CLI成功输出 `{ok:true,result}` 并退出0，失败输出 `{ok:false,error:{code,details?}}` 并退出1，不输出SQL/内部路径堆栈。
 
-P0b负责不可变修订、分支、采用及可信人审批准；P0c负责导入；P0d负责完整备份恢复。本地事件表没有worker投递、确认或生产执行功能。
+P0b新增合同见下节；P0c负责导入；P0d负责完整备份恢复。本地事件表没有worker投递、确认或生产执行功能。
+
+## P0b 本地修订与创作者确认合同
+
+P0b沿用 `Core.execute` / `query`、项目隔离、持久幂等及事务事件。下列命令均使用P0a信封，`expectedVersion:null`；作品并发条件在payload内单独命名。人审命令另带 `approvalToken`，调用方不能传actorId。修订是不可变候选；只有分支对象的 `selection` 才是正式采用事实。`head` 是该工作线最新候选，`preview` 是预览，二者不能推导采用。
+
+| 命令 | 严格payload | 行为与并发条件 |
+|---|---|---|
+| createBranch | name, fromBranchId, expectedSourceVersion | 空分支后二者为null；分叉要求来源branch.version匹配，在事务内复制全部对象的头/采用/锁定/预览及决定引用，冻结baseline；后续两线独立 |
+| createRevision | branchId, objectId, parentRevisionIds, expectedHead, content, inputs | expectedHead匹配当前头，非空头必须列入父修订；多父合并须提交人工解决后的完整正文，不自动合并或采用 |
+| previewRevision | branchId, objectId, revisionId | 只移动工具预览；锁定时拒绝自动替换预览，不移动采用 |
+| approveRevision | branchId, objectId, revisionId, expectedSelection, baseline, reason | 可信创作者批准准确候选和输入快照；可批准多个候选，仍不移动采用 |
+| adoptRevision | 同approveRevision | 要求本分支已有该修订的批准，再以本次凭据、输入检查及expectedSelection原子采用；回退就是重新采用保留的旧修订 |
+| setLock | branchId, objectId, revisionId, expectedSelection, locked, reason | 只作用于当前已采用修订；锁定阻止替换，明确解锁后才可换稿/回退，不改正文 |
+
+`content`严格为 `{schema:"text/v1",text:"非空正文"}`，UTF-8正文上限512 KiB。所有P0a对象可保存文字提案，不把Asset上的文字当可播放媒体，也不把AudioCue/EditPlan上的文字当已校验时长/时基。空正文、未知schema、未知字段被拒绝。当前命令入口的作者来源由服务记录为 `author.kind=tool`；人审作者另由可信会话确定，不能从提案中的姓名推断真实作者。尚无独立人工编辑器。
+
+`inputs`为最多200项 `{objectId,revisionId,role}`，每个对象至多一个输入版本；父修订必须属于同一对象，所有引用必须属于当前项目且存在。服务补入每个输入的contentHash。正文、父修订、准确输入与作者来源不可变，重复正文复用同一内容blob但分配不同Revision ID。创建子修订后旧blob和修订继续保留。数据库禁止更新/删除修订、决定和选择历史；正文读取与审阅会核验blob散列。
+
+`expectedSelection`是从0开始的单调采用状态计数，采用及锁定/解锁均递增；不是revisionId，故A→B→A也使旧请求冲突。失败返回 `HEAD_CONFLICT/currentHead`、`SELECTION_CONFLICT/current` 或 `BRANCH_CONFLICT/currentVersion`；锁定返回 `SELECTION_LOCKED`，不会默默覆盖。approve不递增采用状态。分叉继承的选择通过冻结baseline和原decisionId追溯，分支历史只追加分叉后的本线操作。创作者可明确预览、批准并采用另一分支的完整既有候选；保留其原branchId、父修订和本线采用记录，不移动本线head。这是选择既有稿；需要合并多稿内容时才创建显式多父新修订，不强制把跨分支选择变成合并。
+
+`baseline`为 `current` 或 `retain`：默认要求所有直接/传递输入与当前分支采用一致，否则返回 `STALE_INPUTS`。显式retain必须经本次用户确认并附reason，保留旧输入而不改写依赖；查询仍如实显示stale，决定中保存保留原因。上游换稿只报告实际依赖的修订及采用分支，旧成果和独立分支不重绑。采用事件的 `result.affected` 是事务内的依赖失效通知基础，没有worker投递或自动重做。
+
+新增查询（均严格带projectId）：`branches`；`branch(branchId)`；`branchObject(branchId,objectId)`；`revision(revisionId)`；`revisions(objectId)`；`selectionHistory(branchId,objectId)`；`reviewHistory(branchId,objectId)`；`inspectImpact(revisionId)`。branchObject返回head、selection、selectionVersion、locked、preview、decisionId，以及unselected/current/stale。新增列表目前不分页，不能据此声明长项目性能成立；P0a对象/事件分页不变。
+
+### 最小本机可信确认边界
+
+实际入口是 [review-cli](../src/review-cli.mjs)：
+
+```sh
+node src/review-cli.mjs <受信存储根> <成员配置JSON> <成员UUID> <待确认命令JSON>
+```
+
+成员配置严格为 `{projectId,members:[{actorId,name,uid}]}`，actorId由本机操作者先分配稳定UUID，uid是获准OS账户的数字UID。配置文件必须由当前OS用户拥有、无group/other权限、不是符号链接；位于项目导出之外的本机私有配置目录。命令文件为上表人审命令，不能自带批准凭据。此入口必须有本机终端，显示成员、动作、准确正文/散列/父修订、输入差异、采用状态和理由，再要求输入本次随机确认码；取消或读完后状态变化都不签发。工具入口 `src/cli.mjs` 不能加载成员配置、建立会话或签发凭据。
+
+库内可信宿主用 `new Core(root,{members,confirm})` 注入受信确认适配器，并调用 `openReviewSession(projectId,actorId)` / `confirmReview(command,sessionToken)`。这是宿主配置能力，不能作为工具参数或工具路由暴露；适配器必须真实呈现view并等待本次challenge。测试使用合成适配器与自动伪终端，其结果不等于真人确认验收。成员会话从当前OS UID与已配置成员的交集建立，30分钟有效；同OS账户可选择其受信配置允许的成员标签，属于同机轮流使用，不证明两个独立远程自然人的身份。
+
+批准凭据随机生成，5分钟有效，绑定项目、完整命令（含commandId、对象、分支、修订、动作、理由、预期状态）及已显示的审阅快照。消费时再次核验成员/会话、有效期、快照及输入，凭据消费、ReviewDecision、Selection/历史、幂等收据和事件在同一事务提交；失败不消费。成功命令原样重放返回原收据，即使凭据后来过期也不新执行；换命令或参数不能重用。持久表只存凭据/会话的散列，决定/事件只引用grantId和actorId，不输出原token。成员配置在建立会话时同步至项目成员表，停用成员的已有会话不能消费凭据。
+
+本机OS账户、核心代码、存储根和确认适配器是受信边界。这里防止普通JSON工具伪造actor/批准及越项目重放；不防御已经拥有同OS账户任意执行、伪造终端、替换代码或直接写数据库权限的恶意进程。不得把确认宿主挂到Codex工具接口；联网认证、跨设备身份及更强进程隔离仍依Q1另行施工。没有费用授权能力。
 
 ## 费用与配置授权
 

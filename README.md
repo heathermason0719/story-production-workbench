@@ -2,7 +2,7 @@
 
 面向两位个人创作者，目标是支撑30～60集项目从剧本创作到视觉生产：按集或合理批次推进，关键阶段由人采用、返修、分叉或继续。
 
-本仓库提供供体源码审计、复现材料、设计文档，以及可本地运行的P0a身份/命令核心。尚无产品界面、应用安装包或生产服务。
+本仓库提供供体源码审计、复现材料、设计文档，以及可本地运行的P0a/P0b身份、修订和创作者确认核心。尚无产品界面、应用安装包或生产服务。
 
 ## 使用入口
 
@@ -31,6 +31,11 @@ python3 -B docs/evidence/verify.py
 ```sh
 npm test
 node docs/evidence/p0a/demo.mjs
+node docs/evidence/p0b/demo.mjs
 ```
 
 示例在临时目录创建合成项目和集，重放同一命令，显示相同对象ID与仅两条持久事件，然后清理临时数据。程序接口是 [Core](src/core.mjs) 的 `execute` / `query`；本机CLI为 `node src/cli.mjs <受信存储根> command` 或 `query`，从stdin读取一个JSON请求。请求格式及阶段边界见 [P0a合同](docs/domain.md#p0a-本地身份与命令合同)，完整复现与局限见 [E13](docs/evidence/README.md#e13-p0a-身份与命令验收)。
+
+P0b提供不可变文字修订、分支、准确输入、批准/采用、锁定和回退。合成示例输出候选、采用历史、分支状态与事件，不调用AI，也不代表真人验收。完整复现入口为 `npm run evidence:p0b`；其终端集成测试需要Python 3标准库，详见 [E14](docs/evidence/README.md#e14-p0b-修订与创作者确认验收)。
+
+创作者确认使用独立的 `node src/review-cli.mjs <存储根> <成员配置JSON> <成员UUID> <待确认命令JSON>`，从本机终端审阅准确内容并输入本次确认码。私有成员配置、命令格式和信任范围见 [P0b合同](docs/domain.md#p0b-本地修订与创作者确认合同)。普通JSON工具入口不能建立会话或签发批准；当前不提供导入、备份、媒体生成、联网认证或产品界面。

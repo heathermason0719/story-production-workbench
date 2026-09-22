@@ -1,14 +1,12 @@
-import { randomUUID, createHash } from 'node:crypto';
+import { bindStore } from './content-store.mjs';
+import { newId, fail, plain, keys, id, name, number, canonical, hash } from './contracts.mjs';
+import { revisionSchema, revisionCommands, revisionQueries, reviewCommands, validateRevisionCommand, validateRevisionQuery, executeRevision, queryRevision } from './revisions.mjs';
+import { validateReviewHost, openSession, prepareReview, grantReview, consumeGrant, token } from './review.mjs';
+export { newId, DomainError } from './contracts.mjs';
 import { mkdirSync, existsSync, lstatSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-export const newId = () => randomUUID();
-export class DomainError extends Error {
-  constructor(code, details = {}) { super(code); this.code = code; this.details = details; }
-}
-const fail = (code, details) => { throw new DomainError(code, details); };
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const parents = {
   Episode: [], Document: ['Episode'], Character: [], Location: [], Prop: [],
   Variant: ['Character', 'Location', 'Prop'], Shot: ['Episode'],
@@ -16,23 +14,8 @@ const parents = {
 };
 const kinds = Object.keys(parents);
 const commands = ['createProject', 'renameProject', 'createObject', 'renameObject'];
-const plain = value => value !== null && typeof value === 'object' &&
-  Object.getPrototypeOf(value) === Object.prototype;
-function keys(value, allowed, required, error) {
-  if (!plain(value) || Object.keys(value).some(k => !allowed.includes(k)) ||
-      required.some(k => !Object.hasOwn(value, k))) fail(error);
-}
-function id(value, error) { if (typeof value !== 'string' || !UUID.test(value)) fail(error); }
-function name(value, error) {
-  if (typeof value !== 'string' || !value.trim() || value.length > 500 || /\p{Cc}/u.test(value)) fail(error);
-}
-function number(value, error) { if (value !== null && (!Number.isSafeInteger(value) || value < 1)) fail(error); }
-function canonical(value) {
-  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
-  if (plain(value)) return `{${Object.keys(value).sort().map(k => `${JSON.stringify(k)}:${canonical(value[k])}`).join(',')}}`;
-  return JSON.stringify(value);
-}
 function validateCommand(c) {
+  if (plain(c) && revisionCommands.includes(c.type)) return validateRevisionCommand(c);
   const error = 'INVALID_COMMAND';
   keys(c, ['projectId', 'commandId', 'type', 'expectedVersion', 'payload'],
     ['projectId', 'commandId', 'type', 'expectedVersion', 'payload'], error);
@@ -53,9 +36,10 @@ function validateCommand(c) {
   }
   name(p.name, error);
   if (Object.hasOwn(p, 'displayNumber')) number(p.displayNumber, error);
-  return createHash('sha256').update(canonical(c)).digest('hex');
+  return hash(canonical(c));
 }
 function validateQuery(q) {
+  if (plain(q) && revisionQueries.includes(q.type)) return validateRevisionQuery(q);
   const error = 'INVALID_QUERY';
   const allowed = {
     project: [], object: ['objectId'], objects: ['kind', 'parentId', 'after', 'limit'],
@@ -104,10 +88,13 @@ CREATE TABLE events (
 ) STRICT;
 PRAGMA user_version = 1;`;
 
-// Trusted, in-process local API. No network listener, human identity or approval authority.
+// Local command boundary. Only the separately configured review host can mint approvals.
 // The configured root belongs to the application; command payloads never accept file paths.
 export class Core {
-  constructor(root) {
+  #reviewHost;
+  constructor(root, reviewHost) {
+    validateReviewHost(reviewHost);
+    this.#reviewHost = reviewHost ? { members: structuredClone(reviewHost.members), confirm: reviewHost.confirm } : undefined;
     if (typeof root !== 'string' || !root.trim()) fail('INVALID_STORAGE_ROOT');
     this.root = resolve(root);
   }
@@ -131,12 +118,23 @@ export class Core {
             if (db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n) {
               fail('UNSUPPORTED_SCHEMA');
             }
-            db.exec(schema);
-          } else if (version !== 1) fail('UNSUPPORTED_SCHEMA');
+            db.exec(schema + revisionSchema);
+          } else if (![1,2].includes(version)) fail('UNSUPPORTED_SCHEMA');
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
         db.exec('PRAGMA journal_mode=WAL');
-      } else if (version !== 1) fail('UNSUPPORTED_SCHEMA');
+      } else if (![1,2].includes(version)) fail('UNSUPPORTED_SCHEMA');
+      // Additive local schema upgrade; never import donor data or rewrite P0a receipts.
+      if (db.prepare('PRAGMA user_version').get().user_version === 1) {
+        db.exec('BEGIN IMMEDIATE');
+        try {
+          const owner = db.prepare('SELECT id FROM projects WHERE singleton=1').get();
+          if (owner && owner.id !== projectId) fail('PROJECT_MISMATCH');
+          if (db.prepare('PRAGMA user_version').get().user_version === 1) db.exec(revisionSchema);
+          db.exec('COMMIT');
+        } catch (error) { db.exec('ROLLBACK'); throw error; }
+      }
+      bindStore(db, join(directory, 'blobs'));
       return db;
     } catch (error) { db.close(); throw error; }
   }
@@ -155,6 +153,31 @@ export class Core {
   #version(row, expected) {
     if (row.version !== expected) fail('VERSION_CONFLICT', { currentVersion: row.version });
   }
+  #reviewTransaction(projectId, operation) {
+    id(projectId, 'INVALID_COMMAND');
+    if (!this.#reviewHost) fail('TRUSTED_REVIEW_ONLY');
+    const db = this.#open(projectId, false);
+    try {
+      db.exec('BEGIN IMMEDIATE');
+      try {
+        this.#project(db, projectId);
+        const result = operation(db);
+        db.exec('COMMIT'); return result;
+      } catch (error) { db.exec('ROLLBACK'); throw error; }
+    } finally { db.close(); }
+  }
+  openReviewSession(projectId, actorId) {
+    return this.#reviewTransaction(projectId, db => openSession(db, this.#reviewHost, actorId));
+  }
+  async confirmReview(command, sessionToken) {
+    // Freeze the intent before crossing an asynchronous user-confirmation boundary.
+    const frozen = structuredClone(command);
+    const view = this.#reviewTransaction(frozen.projectId, db => prepareReview(db, frozen, sessionToken));
+    const viewHash = hash(canonical(view)), challenge = token().slice(0,12);
+    const answer = await this.#reviewHost.confirm(structuredClone(view), challenge);
+    if (answer !== challenge) fail('REVIEW_DECLINED');
+    return this.#reviewTransaction(frozen.projectId, db => grantReview(db, frozen, sessionToken, viewHash));
+  }
   execute(command) {
     const fingerprint = validateCommand(command);
     const { projectId, commandId, type, expectedVersion, payload: p } = command;
@@ -172,6 +195,7 @@ export class Core {
           db.exec('COMMIT');
           return JSON.parse(receipt.result);
         }
+        const actor = reviewCommands.includes(type) ? consumeGrant(db,command) : null;
         let result;
         if (type === 'createProject') {
           if (exists) fail('PROJECT_EXISTS');
@@ -192,6 +216,8 @@ export class Core {
           db.prepare('INSERT INTO objects VALUES (?, ?, ?, ?, ?, ?, 1)').run(
             objectId, projectId, p.kind, p.name, p.displayNumber ?? null, parentId);
           result = this.#object(db, objectId, projectId);
+        } else if (revisionCommands.includes(type)) {
+          result = executeRevision(db,command,actor);
         } else {
           const current = this.#object(db, p.objectId, projectId);
           this.#version(current, expectedVersion);
@@ -213,7 +239,9 @@ export class Core {
     const { projectId, type } = query;
     const db = this.#open(projectId, false);
     try {
+      db.exec('BEGIN');
       const project = this.#project(db, projectId);
+      if (revisionQueries.includes(type)) return queryRevision(db,query);
       if (type === 'project') return project;
       if (type === 'object') return this.#object(db, query.objectId, projectId);
       if (type === 'events') return db.prepare(`SELECT sequence, command_id AS commandId, type,

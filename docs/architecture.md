@@ -75,7 +75,19 @@ flowchart TB
 
 受信配置指定一个本地存储根，每个UUID项目目录中保存 `metadata.sqlite`；项目显示名不参与路径。暂不建立全局项目索引或任意文件访问接口。打开数据库时校验schema版本与库内项目ID，拒绝项目目录、数据库及sidecar符号链接；不宣称防御同OS用户恶意改目录的竞态。失败的建项目可能留下空schema文件，只有项目记录/收据/事件一起提交才算建立业务项目，不自动清理文件。
 
-schema v1含projects、objects、receipts、events四表。SQLite启用外键、WAL、FULL同步和5秒busy timeout，关键写入使用 `BEGIN IMMEDIATE`；事务内完成预期版本检查、业务写入、幂等收据及事件。每次请求关闭连接，结果重开可查。事件表是后续outbox机制的持久基础，没有派发器/租约。JSON输入拒绝未知字段，只有身份元数据命令；正文内容库、修订、采用、人审、任务、媒体和备份均未接入。
+schema v1含projects、objects、receipts、events四表。SQLite启用外键、WAL、FULL同步和5秒busy timeout，关键写入使用 `BEGIN IMMEDIATE`；事务内完成预期版本检查、业务写入、幂等收据及事件。每次请求关闭连接，结果重开可查。事件表是后续outbox机制的持久基础，没有派发器/租约。JSON输入拒绝未知字段；P0a命令仍只管理身份元数据，P0b扩展见下节。任务、媒体和备份未接入。
+
+### P0b 局部实现
+
+P0b继续使用固定Node/SQLite，无新增npm依赖。[revisions](../src/revisions.mjs)负责修订/分支/采用，[review](../src/review.mjs)负责会话及批准消费，[content-store](../src/content-store.mjs)负责正文blob；共享事务仍由Core独占。查询在一致性读事务中读取分支、准确引用和影响。实现合同及受信终端用法见 [P0b领域合同](domain.md#p0b-本地修订与创作者确认合同)。
+
+schema v2在v1上增添branches、revisions、branch_objects、review_members、review_sessions、approval_grants、decisions和selection_history；只对本产品v1库事务性升级，先核库内项目ID，不更改既有对象、收据和事件。这不是供体导入或P0c。元数据version、候选head、采用selectionVersion各有独立职责。分叉复制当前分支状态并保存不可变起点，修订/决定/选择历史有禁止更新和删除的SQLite触发器。没有任务表、worker或费用表。
+
+正文是规范化JSON的SHA256内容寻址文件，位于项目 `blobs/<hash>`。持有写事务时先独占创建临时文件、同步、原子改名并同步目录，再登记修订；读取和批准校验字节散列。正文重复只复用blob，不复用业务修订身份。事务中止可能留下未引用blob或临时文件，保留不自动清理；完整扫描/备份/恢复及断电矩阵属P0d/P5。SQLite关系约束和文件散列并不等于这些后续能力已完成。
+
+确认宿主与JSON工具入口分离：[review-cli](../src/review-cli.mjs)仅接受当前OS账户拥有的私有成员配置和交互终端；确认期间不持有写锁，签发和消费均重新核对审阅快照。会话和批准只持久化散列，批准绑定完整意图与可见状态，有期限、成员核验和一次性消费。Core构造参数的确认适配器是受信代码能力，不是可暴露给工具的API；合成测试适配器不是真人人审。该本机边界不抵御同账户任意代码执行，不能直接升级为联网服务的认证方案。
+
+影响查询沿准确修订依赖计算直接和传递影响；不扫描无关正文文件。采用变更把影响结果与决定一起记入原项目事件表，查询保留stale事实及显式旧基线决定。没有自动重绑、付费重做、事件投递或后续批次调度。当前只支持text/v1文字提案，声音及EditPlan可建立精确修订引用，但媒体、台词schema、时基及装配验证仍属P3。
 
 ### 持久执行机制
 
