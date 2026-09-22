@@ -192,4 +192,22 @@ writer的明确更高version可在原Document上创建子修订，前提是原�
 
 诊断包含severity、code、sourceKey、path及适用的JSON Pointer/文本行号。错误JSON/重复键、未知版本、非法旧ID/编号、重复实体/别名、未注册或错speaker、错集场/人物变体引用、空镜头和非正/非有限时长均有诊断。超过旧15秒策略、缺时长和按字符数估算的过长对白是warning，原值不夹取；它们不是供应商上限、台词质量或保真验收。未知字段保留并报告，不执行隐式fallback。
 
-未覆盖：旧视觉SQLite／媒体／jobs，DOCX/PDF提取，任意方言或AI整理，目录扫描、writer current.txt／notes／分叉历史自动解释、多历史版本自动排序、别名自动消歧、真实用户资产迁移。current.txt的保全与悬空指针合同仍属上文后续迁移范围，不从正文导入成功推定已迁移旧选择。没有完整备份恢复、垃圾清理、媒体schema或长项目容量验收；来源映射列表暂不分页。
+未覆盖：旧视觉SQLite／媒体／jobs，DOCX/PDF提取，任意方言或AI整理，目录扫描、writer current.txt／notes／分叉历史自动解释、多历史版本自动排序、别名自动消歧、真实用户资产迁移。current.txt的保全与悬空指针合同仍属上文后续迁移范围，不从正文导入成功推定已迁移旧选择。P0c自身不提供完整备份恢复（由下节P0d负责）、垃圾清理、媒体schema或长项目容量验收；来源映射列表暂不分页。
+
+## P0d 一致性备份与新目录恢复合同
+
+当前实现是本产品schema v1/v2/v3的本机工程接口：[backup](../src/backup.mjs)的 `createBackup({root,projectId,destination})`、`verifyBackup(backupDirectory)`、`restoreBackup({backup,destination})` 及 [backup-cli](../src/backup-cli.mjs)。它不签发批准、不执行生产任务、不提供UI；独立于普通领域命令和Codex工具。CLI用法见 [README](../README.md)，返回单行JSON `ok/result` 或错误代码并非零退出。
+
+**范围不随采用状态缩减。** 保存项目/对象身份及元数据，全部修订、父/准确输入、分支基线与当前分支状态，预览、批准/决定、锁定、历次采用/回退，成员历史、来源原文、命名空间、当前/历史导入映射与收据，命令收据、全部事件及SQLite序列。遍历完整 `blobs/`：所有SHA256命名文件均保存实际字节，包含未采用及未引用内容；`.pending-<UUID>`中断写入残留也逐字节保存、单列类别与校验和，不自动清理或变成可采用内容。原始来源路径只是溯源标签，恢复不读取它；已登记的内容引用必须解析到包内字节。
+
+凭据处理是认证材料排除，不能删除作品历史：宿主配置、环境变量、`.env`/`.env.*`、`credentials.json`、`members.json`和`review-host.json`不读入包；不复制原DB页面/WAL/空闲页。`review_sessions.token_hash`以及`approval_grants.token_hash/session_hash`替换为 `backup-disabled:` 开头的不可登录关联标识。会话的成员/OS UID/过期信息与grant ID、意图/视图hash、消费记录保留；决定中的actor/grant ID、全部收据和事件原样保留。恢复后旧会话和未消费批准不可使用，须通过重新配置的可信宿主取得新会话和明确确认。该转换不改变源项目，不迁移其schema。已完成命令的幂等收据仍可返回已有结果，不能授权新动作。
+
+正文/原文/元数据中识别到API key、token/password/secret赋值、Bearer、常见密钥格式（含Slack token）、私钥或URL内认证信息时返回 `SENSITIVE_BACKUP_CONTENT`，整包失败；不静默打码、删修订或改写字节。此检查不能识别任意未标记或编码的秘密，调用者不能把内容库作为凭据存储；已知认证存储排除不依赖模式匹配。备份不加密、不签名；SHA256证明字节完整性，不防攻击者同时重写整个包。
+
+备份要求数据库与内容库同一一致性边界：等待并持有项目 `BEGIN IMMEDIATE` 写锁，在同一事务视图取全部关系和内容清单，复制并核对字节，生成干净DB。包格式 `workbench-backup/1` 为独立目录，包含 `metadata.sqlite`、`schema.json`、`manifest.json`、`COMPLETE` 和 `blobs/`。schema清单保存版本、建表/索引/触发器SQL；manifest记录项目ID、所有表的行数/规范化hash、DB/schema文件大小与SHA256、每个内容文件的大小/hash/类别/反向引用；COMPLETE保存manifest字节hash。未知版本、额外表/列/触发器拒绝，不猜测新数据类型或直接执行包内SQL。
+
+以下均不能返回完整成功：内容引用缺失、散列不符、符号链接/未知文件名、清单漏项或额外文件、无COMPLETE、schema/项目不匹配、SQLite完整性/外键失败、父修订/准确输入/分支/导入映射/事件收据不一致。结构化JSON或围栏JSON中明确的URL/URI/path资源字段没有当前物化合同，报 `INCOMPLETE_EXTERNAL_REFERENCE`；未知项目目录资源（如media/）报 `UNSUPPORTED_PROJECT_RESOURCE`。正文中普通网址保持文字，不自动把描述当媒体依赖或联网抓取。失败只清理本次新建的输出，不删源文件和已有目标。
+
+恢复只接受不存在的新存储根，父目录须存在，禁止写入备份包内；已有目录（包括原项目）、路径别名和符号链接目标不能被覆盖。先验证整包，再写 `<新根>/<项目ID>/metadata.sqlite`与全部blob；重新读取恢复结果核对项目、所有表摘要、全部字节/清单、关系、schema及禁用令牌，才返回成功。恢复没有网络代码或原根回退路径。处理中的目录在成功返回前不可作为已完成恢复使用；强制终止可能留下未完成的新目录，后续使用另一新目录，不把残留当完成，也不自动覆盖它。
+
+本阶段保持当前作品事实的全量保全，不借此宣称未来资源合同完成：尚无图片/视频/音频AssetRevision媒体真实性、外部文件物化、供应商托管资源、声音模型/voice资源、导出交付快照或NLE编辑依赖的专用schema与闭包验证。当前库内已有不透明blob字节仍全量保留；新增资源类型须扩展清单/关系验证并通过AC13，不能默认被支持或静默排除。长期档案、全设备断电矩阵及真实项目规模属于后续验收。

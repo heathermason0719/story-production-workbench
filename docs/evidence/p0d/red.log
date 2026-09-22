@@ -1,0 +1,31 @@
+TAP version 13
+# P0A_ASSERTIONS=0
+# (node:59751) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: complete backup restores unadopted revisions and project facts into a new root
+not ok 1 - complete backup restores unadopted revisions and project facts into a new root
+  ---
+  duration_ms: 18.273186
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/backup.test.mjs:9:1'
+  failureType: 'testCodeFailure'
+  error: 'BACKUP_NOT_IMPLEMENTED'
+  code: 'BACKUP_NOT_IMPLEMENTED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    createBackup (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:2:34)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/backup.test.mjs:13:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 147.332273

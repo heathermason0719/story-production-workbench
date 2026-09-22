@@ -70,7 +70,7 @@ function safePath(path, directory = false) {
   const stat = lstatSync(path);
   if (stat.isSymbolicLink() || (directory ? !stat.isDirectory() : !stat.isFile())) fail('UNSAFE_STORAGE_PATH');
 }
-const schema = `
+export const schema = `
 CREATE TABLE projects (
   singleton INTEGER PRIMARY KEY CHECK(singleton = 1),
   id TEXT NOT NULL UNIQUE, name TEXT NOT NULL, version INTEGER NOT NULL CHECK(version > 0)

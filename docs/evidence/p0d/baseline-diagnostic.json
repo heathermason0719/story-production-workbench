@@ -1,0 +1,54 @@
+{
+  "base": "18c46d3",
+  "onlyChanges": "temporary CLI error detail and assertion diagnostic text",
+  "runs": [
+    {
+      "iteration": 1,
+      "status": 0,
+      "stdout": "TAP version 13\n# (node:61442) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# P0A_ASSERTIONS=5\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 288.134563\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 414.011443\n",
+      "stderr": ""
+    },
+    {
+      "iteration": 2,
+      "status": 0,
+      "stdout": "TAP version 13\n# (node:61465) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# P0A_ASSERTIONS=5\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 286.879539\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 407.937844\n",
+      "stderr": ""
+    },
+    {
+      "iteration": 3,
+      "status": 0,
+      "stdout": "TAP version 13\n# (node:61488) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# P0A_ASSERTIONS=5\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 286.772504\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 405.922068\n",
+      "stderr": ""
+    },
+    {
+      "iteration": 4,
+      "status": 0,
+      "stdout": "TAP version 13\n# (node:61511) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# P0A_ASSERTIONS=5\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 304.059582\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 432.070867\n",
+      "stderr": ""
+    },
+    {
+      "iteration": 5,
+      "status": 0,
+      "stdout": "TAP version 13\n# (node:61535) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# P0A_ASSERTIONS=5\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 293.712461\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 421.329937\n",
+      "stderr": ""
+    },
+    {
+      "iteration": 6,
+      "status": 0,
+      "stdout": "TAP version 13\n# (node:61558) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# P0A_ASSERTIONS=5\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 288.505585\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 410.992696\n",
+      "stderr": ""
+    },
+    {
+      "iteration": 7,
+      "status": 0,
+      "stdout": "TAP version 13\n# (node:61581) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# P0A_ASSERTIONS=5\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 290.092248\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 413.754344\n",
+      "stderr": ""
+    },
+    {
+      "iteration": 8,
+      "status": 1,
+      "stdout": "TAP version 13\n# (node:61604) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# P0A_ASSERTIONS=1\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nnot ok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 185.355525\n  type: 'test'\n  location: '/private/tmp/p0d-baseline-diagnostic/tests/storage.test.mjs:38:1'\n  failureType: 'testCodeFailure'\n  error: '[{\"status\":1,\"body\":{\"ok\":false,\"error\":{\"code\":\"STORAGE_ERROR\"}},\"stderr\":\"(node:61621) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\\\n(Use `node --trace-warnings ...` to show where the warning was created)\\\\nError: ENOENT: no such file or directory, lstat \\'/tmp/p0a-storage-VA3V7k/134e0f18-ac82-4f6c-8a36-b04fdf4e915e/metadata.sqlite-shm\\'\\\\n    at lstatSync (node:fs:1722:25)\\\\n    at safePath (file:///private/tmp/p0d-baseline-diagnostic/src/core.mjs:70:16)\\\\n    at #open (file:///private/tmp/p0d-baseline-diagnostic/src/core.mjs:108:56)\\\\n    at Core.execute (file:///private/tmp/p0d-baseline-diagnostic/src/core.mjs:196:26)\\\\n    at file:///private/tmp/p0d-baseline-diagnostic/src/cli.mjs:18:44\\\\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {\\\\n  errno: -2,\\\\n  code: \\'ENOENT\\',\\\\n  syscall: \\'lstat\\',\\\\n  path: \\'/tmp/p0a-storage-VA3V7k/134e0f18-ac82-4f6c-8a36-b04fdf4e915e/metadata.sqlite-shm\\'\\\\n}\\\\n\"}]'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: '=='\n  stack: |-\n    Proxy.<anonymous> (file:///private/tmp/p0d-baseline-diagnostic/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/tmp/p0d-baseline-diagnostic/tests/storage.test.mjs:42:10)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 309.386735\n",
+      "stderr": ""
+    }
+  ]
+}

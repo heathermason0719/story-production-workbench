@@ -168,3 +168,35 @@ python3 -B docs/evidence/verify.py
 六项变异分别忽略过时预演、允许writer同版本改正文、忽略namespace绑定、忽略Document原集归属、事件失败提交部分导入、忽略原文字节散列；均要求真实测试断言捕获，不靠源码字符串存在判断通过。[示例](p0c/demo.mjs)显示初次create、导入后的reuse、同一receiptId、原文一致、全部Selection为空，以及非法speaker/负时长的拒绝预演。
 
 范围限制：这些是P0c及原核心回归，未关闭完整P0、AC03/P3媒体合同或AC13备份恢复。结构化源的内容/集合变化仍需显式映射决定，A/B无注册表speaker保持未解析；writer current.txt/notes/分叉历史、多版本自动排序、DOCX/PDF、非UTF-8、旧视觉DB/媒体/jobs均未迁移。只验证合成文字，未做真实迁移、人审试用、AI/媒体服务、UI、生产任务、完整崩溃/恢复或规模性能；输入合计512 KiB、来源列表暂未分页。供体249文件与本地文档链接保全另见 [治理结果](p0c/governance.log)。
+
+## E16 P0d 一致性备份与离线恢复验收
+
+实现为 [备份/校验/恢复](../../src/backup.mjs)及 [本机CLI](../../src/backup-cli.mjs)，合同见 [P0d](../domain.md#p0d-一致性备份与新目录恢复合同)。使用当前schema，不升级源库、不操作供体、不访问真实资产。复现需要Node v22.23.2、macOS sandbox-exec及原P0b回归使用的Python 3，无npm依赖：
+
+```sh
+npm test
+npm run check
+node docs/evidence/p0d/demo.mjs
+npm run evidence:p0d
+python3 -B docs/evidence/verify.py
+```
+
+[验收器](p0d/verify.mjs)只向stdout输出。[保存结果](p0d/results.json)包含目标源码/测试/fixture/权威文档SHA256、环境、命令/退出码、完整TAP、83项测试/495次断言、8项变异及离线恢复示例，并确认运行前后目标字节不变。后续运行不要覆盖该文件或E13～E15历史证据。[初始RED](p0d/red.log)记录尚未实现createBackup时的预期失败；后续测试不宣称全部有独立保存的红阶段日志。独立只读审查发现并复现了一种遗漏的Slack token格式；增加拒绝规则和回归后通过，未以扫描器替代已知认证存储的结构化排除。
+
+[合成fixture](../../tests/p0d-support.mjs)建立两名成员、两分支、六修订、两次writer导入、原始CRLF字节、准确依赖、A→B→A采用/锁定、尚未消费批准、未引用内容（含非UTF-8字节）及pending文件。示例对18张表的保留事实、10个内容文件逐表/逐字节比较；认证的三类散列列按合同不可登录化，其余字段及关联事实保留。[隔离子进程](../../tests/p0d-restore.mjs)在OS禁原根/禁网络环境中先证明读取和套接字均失败，再只给restore传入备份和新目录；expected.json仅用于恢复后的独立对比，不参与重建。重建后Core重开查询全部修订和导入收据。
+
+| 验收范围 | 可观察证据 |
+|---|---|
+| 一致快照/完整事实 | [31项P0d测试](../../tests/backup.test.mjs)：未checkpoint WAL包含已提交事实；并发writer持锁时备份等待；全部表/序列、分支基线、采用/回退、来源映射、收据与事件恢复相等 |
+| 完整字节 | 所有被引用、未采用、未引用、pending文件清单及大小/hash；非UTF-8字节保持；丢失或散列错误、符号链接及未知文件名拒绝 |
+| 包与恢复边界 | DB/schema/manifest/COMPLETE及准确文件集合校验；清单删改、额外文件、未知schema、跨项目、父链错误及外部结构化引用拒绝；恢复只写新目录，原始事实和内容不变 |
+| 凭据排除 | 配置、原始token和散列均不入包；fresh DB不含已删除秘密的freelist残留；旧会话/未消费批准失效，新可信会话可用；识别嵌入秘密时拒绝整包，不改正文 |
+| 历史schema与回归 | v1/v2不迁移即可备份恢复，v3覆盖导入；全套P0a/P0b/P0c回归，包含原20进程和可信终端检查 |
+
+八项变异在临时源码副本分别制造：漏备未引用/pending、忽略blob散列、忽略缺失引用、绕过嵌入凭据拒绝、放行外部引用、覆盖已有恢复目录、越过未提交writer取快照、漏掉未知media目录。每项都由实际断言失败检出，不修改主源码。
+
+[一次失败的完整运行](p0d/regression-failure.json)原样保留：P0d检查与8项变异通过，但旧P0a的20进程同键重放失败。在`18c46d3`临时副本上，仅增加CLI错误详情和断言诊断，8次有界复现中的第8次捕获Core读取临时 `metadata.sqlite-shm` 时的ENOENT；见 [原始基线诊断](p0d/baseline-diagnostic.json)。根因是旧safePath的存在检查/lstat间文件被并发连接关闭删除。源仓未修复该范围外并发问题；最终单次全套通过不证明竞态消失。完整运行证据和这个限制应一起解读。
+
+若在Agent外层沙箱内出现 `sandbox_apply: Operation not permitted`，是无法启动二层OS隔离器；应在允许启动sandbox-exec的宿主上下文执行同一命令。未运行隔离gate时不能报告通过，也不能为该环境限制移除拒绝规则或改产品。保存证据的运行已成功启动OS隔离器。
+
+边界：完成的是AC13当前领域核心子集；未来图/视频/音频AssetRevision、外部本地/供应商托管文件、voice资源、交付快照和NLE依赖需要专用schema/物化/闭包验证。普通正文网址是文字，不等同已下载资源。已知认证配置与表按结构排除；任意未标记/编码秘密不可能仅靠文本扫描保证识别。包无加密/签名，不抵御同时重写整个包或同OS用户恶意竞态；备份持写锁、全表读入内存，未做真实规模、长期档案、整机断电/完整P5矩阵、真人使用或媒体服务验收。未进入P1、不commit。供体249文件及本地文档链接保全另见 [治理结果](p0d/governance.log)。

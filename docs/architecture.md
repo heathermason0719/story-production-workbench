@@ -75,7 +75,7 @@ flowchart TB
 
 受信配置指定一个本地存储根，每个UUID项目目录中保存 `metadata.sqlite`；项目显示名不参与路径。暂不建立全局项目索引或任意文件访问接口。打开数据库时校验schema版本与库内项目ID，拒绝项目目录、数据库及sidecar符号链接；不宣称防御同OS用户恶意改目录的竞态。失败的建项目可能留下空schema文件，只有项目记录/收据/事件一起提交才算建立业务项目，不自动清理文件。
 
-schema v1含projects、objects、receipts、events四表。SQLite启用外键、WAL、FULL同步和5秒busy timeout，关键写入使用 `BEGIN IMMEDIATE`；事务内完成预期版本检查、业务写入、幂等收据及事件。每次请求关闭连接，结果重开可查。事件表是后续outbox机制的持久基础，没有派发器/租约。JSON输入拒绝未知字段；P0a命令仍只管理身份元数据，P0b扩展见下节。任务、媒体和备份未接入。
+schema v1含projects、objects、receipts、events四表。SQLite启用外键、WAL、FULL同步和5秒busy timeout，关键写入使用 `BEGIN IMMEDIATE`；事务内完成预期版本检查、业务写入、幂等收据及事件。每次请求关闭连接，结果重开可查。事件表是后续outbox机制的持久基础，没有派发器/租约。JSON输入拒绝未知字段；P0a命令仍只管理身份元数据，P0b扩展见下节。P0a本身不接任务、媒体或备份；备份由下节P0d负责。
 
 ### P0b 局部实现
 
@@ -83,7 +83,7 @@ P0b继续使用固定Node/SQLite，无新增npm依赖。[revisions](../src/revis
 
 schema v2在v1上增添branches、revisions、branch_objects、review_members、review_sessions、approval_grants、decisions和selection_history；只对本产品v1库事务性升级，先核库内项目ID，不更改既有对象、收据和事件。这不是供体导入或P0c。元数据version、候选head、采用selectionVersion各有独立职责。分叉复制当前分支状态并保存不可变起点，修订/决定/选择历史有禁止更新和删除的SQLite触发器。没有任务表、worker或费用表。
 
-正文是规范化JSON的SHA256内容寻址文件，位于项目 `blobs/<hash>`。持有写事务时先独占创建临时文件、同步、原子改名并同步目录，再登记修订；读取和批准校验字节散列。正文重复只复用blob，不复用业务修订身份。事务中止可能留下未引用blob或临时文件，保留不自动清理；完整扫描/备份/恢复及断电矩阵属P0d/P5。SQLite关系约束和文件散列并不等于这些后续能力已完成。
+正文是规范化JSON的SHA256内容寻址文件，位于项目 `blobs/<hash>`。持有写事务时先独占创建临时文件、同步、原子改名并同步目录，再登记修订；读取和批准校验字节散列。正文重复只复用blob，不复用业务修订身份。事务中止可能留下未引用blob或临时文件，保留不自动清理；完整扫描/备份/恢复由下节P0d负责，完整断电矩阵属P5。SQLite关系约束和文件散列本身不能替代恢复验收。
 
 确认宿主与JSON工具入口分离：[review-cli](../src/review-cli.mjs)仅接受当前OS账户拥有的私有成员配置和交互终端；确认期间不持有写锁，签发和消费均重新核对审阅快照。会话和批准只持久化散列，批准绑定完整意图与可见状态，有期限、成员核验和一次性消费。Core构造参数的确认适配器是受信代码能力，不是可暴露给工具的API；合成测试适配器不是真人人审。该本机边界不抵御同账户任意代码执行，不能直接升级为联网服务的认证方案。
 
@@ -95,9 +95,17 @@ schema v2在v1上增添branches、revisions、branch_objects、review_members、
 
 schema v3在本产品v2上增加import_namespaces、source_artifacts、import_receipts、import_entities和import_mappings；source_artifacts、收据和逐次映射有禁止更新/删除的触发器。import_entities是可更新的最近导入索引，历史依据仍为不可变收据／映射／修订。升级前验证项目归属，事务升级不改旧收据与正文；v1仍先经过v2。dryRunImport和来源查询使用只读连接，不触发schema升级；v1没有分支时拒绝预演，v2可直接预演并在命令执行时升级。
 
-Core独占写事务：重新解析并核planHash→保存原文字节blob→登记对象和P0b text/v1候选与准确引用→导入收据/映射→原命令收据与事件一起提交。原文blob与JSON正文共享按字节SHA256寻址的内容库，读取原文校验散列但不JSON解码。失败可能留下未引用blob，仍按既有规则保留，不进入P0d的扫描/备份/清理。新格式导入不写Selection、批准或生产任务。
+Core独占写事务：重新解析并核planHash→保存原文字节blob→登记对象和P0b text/v1候选与准确引用→导入收据/映射→原命令收据与事件一起提交。原文blob与JSON正文共享按字节SHA256寻址的内容库，读取原文校验散列但不JSON解码。失败可能留下未引用blob，仍按既有规则保留；P0d全量备份这些内容，不自动清理。新格式导入不写Selection、批准或生产任务。
 
 JSON/A/B的场次先保存为带semanticType与来源的Document候选，镜头保留Shot身份及准确输入；没有新增完整StoryScene/VisualPlan/SourceSpan媒体模型。没有稳定源ID的结构变化阻塞自动重映射；writer新版本只在既有对象归属和候选head仍匹配时接入修订链。source namespace显式绑定目标分支、格式与旧项目标签，快照标签随artifact和收据保留，不推断旧项目或跨项目fallback。来源查询暂未分页，512 KiB限制是本阶段输入边界，不代表长项目生产容量。
+
+### P0d 局部实现
+
+[backup](../src/backup.mjs)复用固定Node与内置SQLite，无新增依赖和schema迁移。对准确匹配的v1/v2/v3 schema，在 `BEGIN IMMEDIATE` 下读取全部表/序列并扫描全部blob；锁保持到复制/复核结束，同项目Core写入等待。WAL中已提交事务通过SQLite读取，不能直接复制打开的metadata.sqlite。先验证源关系/内容，转换认证关联散列，再以本地已知schema重建新DB，避免空闲页或WAL带出历史凭据。决定、人、grant身份、收据、事件和所有创作内容保持；认证标识的精确转换见 [P0d合同](domain.md#p0d-一致性备份与新目录恢复合同)。该取舍及代价见 [A10](DECISIONS.md#a10-p0d-逻辑快照与认证材料隔离)。
+
+包独占创建于新目录，数据文件/目录同步，最后写manifest与完成校验标识；校验严格检查文件集合、逐文件SHA256、schema、逐表规范化摘要、SQLite完整性/外键及领域关系。恢复通过同一验收器，复制DB及所有内容后再次检查目标。它是有界本机目录包，不执行包内SQL、不依赖原路径或网络、不覆盖现有目标。包校验不提供来源认证/签名或加密，不防受信OS账户恶意竞态；长时间写锁和全表内存读取是当前小核心取舍，尚无长项目媒体体量性能结论。
+
+[合成恢复示例](evidence/p0d/demo.mjs)由macOS sandbox-exec明确拒绝原根读取与网络套接字；独立子进程只向restore传备份和新目录，在恢复后用测试预期逐表及逐字节对比，并通过Core读取修订与导入收据。不以重命名源路径代替访问隔离。P0d只封闭当前存储模型，未知schema/资源目录/外部结构化引用拒绝完整声明；未来媒体、交付包、外部资源类型仍须专用物化与验证，完整崩溃矩阵仍属P5。
 
 ### 持久执行机制
 
