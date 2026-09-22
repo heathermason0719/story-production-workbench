@@ -1,0 +1,396 @@
+{
+  "base": "3e2dae0",
+  "sourceHashes": {
+    "src/core.mjs": "3f35fc1273ea90c21170fde017df4ac354ebbd2fcf5c8aabf61951a5a480527c",
+    "src/backup.mjs": "96b02a8ab20969b2784123fc7def9b57171e1ec83b10dd738109a8cb91eb7dcc"
+  },
+  "regressionHash": "009d27274d69464b7db55055c433d06e63dfbd139aeba046c0dc3c64042ea439",
+  "environment": {
+    "node": "v22.23.2",
+    "platform": "darwin",
+    "arch": "x64",
+    "release": "24.6.0"
+  },
+  "method": "Three deterministic real SQLite closes, then up to 100 original 20-process replay/allocation rounds; stop after three natural SHM ENOENT failures. Only temporary CLI/assertion diagnostics differ from baseline.",
+  "reproduced": true,
+  "naturalRounds": 26,
+  "naturalShmFailures": 3,
+  "deterministic": [
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/sidecar.test.mjs"
+      ],
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=96\n# (node:62484) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: query survives SQLite closing after observing a live shm sidecar\nnot ok 1 - query survives SQLite closing after observing a live shm sidecar\n  ---\n  duration_ms: 9.225803\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:26:3'\n  failureType: 'testCodeFailure'\n  error: \"ENOENT: no such file or directory, lstat '/tmp/p0b-gMsd9y/4897ac3c-cb2e-4a36-ad1e-e63d990e9f8d/metadata.sqlite-shm'\"\n  code: 'ENOENT'\n  stack: |-\n    Object.lstatSync (node:fs:1722:25)\n    lstatSync (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:42:71)\n    safePath (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:70:16)\n    #open (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:108:56)\n    Core.query (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:254:26)\n    Object.query (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/p0b-support.mjs:15:43)\n    s.core.execute.s.command.name (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:17:40)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:44:38)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n  ...\n# Subtest: query rejects linked, dangling and non-file -wal sidecars\nok 2 - query rejects linked, dangling and non-file -wal sidecars\n  ---\n  duration_ms: 36.228191\n  type: 'test'\n  ...\n# Subtest: query rejects linked, dangling and non-file -shm sidecars\nok 3 - query rejects linked, dangling and non-file -shm sidecars\n  ---\n  duration_ms: 34.138131\n  type: 'test'\n  ...\n# Subtest: query rejects linked, dangling and non-file -journal sidecars\nok 4 - query rejects linked, dangling and non-file -journal sidecars\n  ---\n  duration_ms: 35.338795\n  type: 'test'\n  ...\n# Subtest: query propagates sidecar access and IO errors\nok 5 - query propagates sidecar access and IO errors\n  ---\n  duration_ms: 4.787024\n  type: 'test'\n  ...\n# Subtest: command survives SQLite closing after observing a live shm sidecar\nnot ok 6 - command survives SQLite closing after observing a live shm sidecar\n  ---\n  duration_ms: 4.389089\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:26:3'\n  failureType: 'testCodeFailure'\n  error: \"ENOENT: no such file or directory, lstat '/tmp/p0b-AZi5Ku/bdc8da75-1a33-47c6-ae05-ad40a6ed1110/metadata.sqlite-shm'\"\n  code: 'ENOENT'\n  stack: |-\n    Object.lstatSync (node:fs:1722:25)\n    lstatSync (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:42:71)\n    safePath (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:70:16)\n    #open (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:108:56)\n    Core.execute (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:196:26)\n    createBackup.root (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:18:47)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:44:38)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n  ...\n# Subtest: command rejects linked, dangling and non-file -wal sidecars\nok 7 - command rejects linked, dangling and non-file -wal sidecars\n  ---\n  duration_ms: 34.302318\n  type: 'test'\n  ...\n# Subtest: command rejects linked, dangling and non-file -shm sidecars\nok 8 - command rejects linked, dangling and non-file -shm sidecars\n  ---\n  duration_ms: 36.494811\n  type: 'test'\n  ...\n# Subtest: command rejects linked, dangling and non-file -journal sidecars\nok 9 - command rejects linked, dangling and non-file -journal sidecars\n  ---\n  duration_ms: 35.136216\n  type: 'test'\n  ...\n# Subtest: command propagates sidecar access and IO errors\nok 10 - command propagates sidecar access and IO errors\n  ---\n  duration_ms: 4.526374\n  type: 'test'\n  ...\n# Subtest: backup survives SQLite closing after observing a live shm sidecar\nnot ok 11 - backup survives SQLite closing after observing a live shm sidecar\n  ---\n  duration_ms: 5.135105\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:26:3'\n  failureType: 'testCodeFailure'\n  error: \"ENOENT: no such file or directory, lstat '/private/tmp/p0b-sf27TE/1fe18855-f0ba-46b5-a95e-42d2b81d40b3/metadata.sqlite-shm'\"\n  code: 'ENOENT'\n  stack: |-\n    Object.lstatSync (node:fs:1722:25)\n    lstatSync (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:42:71)\n    safe (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/backup.mjs:18:11)\n    createBackup (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/backup.mjs:218:79)\n    file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:19:16\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:44:38)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n  ...\n# Subtest: backup rejects linked, dangling and non-file -wal sidecars\nok 12 - backup rejects linked, dangling and non-file -wal sidecars\n  ---\n  duration_ms: 33.374404\n  type: 'test'\n  ...\n# Subtest: backup rejects linked, dangling and non-file -shm sidecars\nok 13 - backup rejects linked, dangling and non-file -shm sidecars\n  ---\n  duration_ms: 34.525204\n  type: 'test'\n  ...\n# Subtest: backup rejects linked, dangling and non-file -journal sidecars\nok 14 - backup rejects linked, dangling and non-file -journal sidecars\n  ---\n  duration_ms: 33.821706\n  type: 'test'\n  ...\n# Subtest: backup propagates sidecar access and IO errors\nok 15 - backup propagates sidecar access and IO errors\n  ---\n  duration_ms: 4.20733\n  type: 'test'\n  ...\n1..15\n# tests 15\n# suites 0\n# pass 12\n# fail 3\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 478.227886\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/sidecar.test.mjs"
+      ],
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=96\n# (node:62495) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: query survives SQLite closing after observing a live shm sidecar\nnot ok 1 - query survives SQLite closing after observing a live shm sidecar\n  ---\n  duration_ms: 9.681252\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:26:3'\n  failureType: 'testCodeFailure'\n  error: \"ENOENT: no such file or directory, lstat '/tmp/p0b-lekL5p/f0337d83-c3d6-436f-a7e1-461a253afa64/metadata.sqlite-shm'\"\n  code: 'ENOENT'\n  stack: |-\n    Object.lstatSync (node:fs:1722:25)\n    lstatSync (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:42:71)\n    safePath (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:70:16)\n    #open (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:108:56)\n    Core.query (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:254:26)\n    Object.query (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/p0b-support.mjs:15:43)\n    s.core.execute.s.command.name (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:17:40)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:44:38)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n  ...\n# Subtest: query rejects linked, dangling and non-file -wal sidecars\nok 2 - query rejects linked, dangling and non-file -wal sidecars\n  ---\n  duration_ms: 38.082057\n  type: 'test'\n  ...\n# Subtest: query rejects linked, dangling and non-file -shm sidecars\nok 3 - query rejects linked, dangling and non-file -shm sidecars\n  ---\n  duration_ms: 47.275901\n  type: 'test'\n  ...\n# Subtest: query rejects linked, dangling and non-file -journal sidecars\nok 4 - query rejects linked, dangling and non-file -journal sidecars\n  ---\n  duration_ms: 39.565363\n  type: 'test'\n  ...\n# Subtest: query propagates sidecar access and IO errors\nok 5 - query propagates sidecar access and IO errors\n  ---\n  duration_ms: 4.531\n  type: 'test'\n  ...\n# Subtest: command survives SQLite closing after observing a live shm sidecar\nnot ok 6 - command survives SQLite closing after observing a live shm sidecar\n  ---\n  duration_ms: 4.23166\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:26:3'\n  failureType: 'testCodeFailure'\n  error: \"ENOENT: no such file or directory, lstat '/tmp/p0b-Pu6zzS/96c41fd6-35fb-44df-b7c8-b052a4b43cf3/metadata.sqlite-shm'\"\n  code: 'ENOENT'\n  stack: |-\n    Object.lstatSync (node:fs:1722:25)\n    lstatSync (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:42:71)\n    safePath (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:70:16)\n    #open (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:108:56)\n    Core.execute (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:196:26)\n    createBackup.root (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:18:47)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:44:38)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n  ...\n# Subtest: command rejects linked, dangling and non-file -wal sidecars\nok 7 - command rejects linked, dangling and non-file -wal sidecars\n  ---\n  duration_ms: 45.540447\n  type: 'test'\n  ...\n# Subtest: command rejects linked, dangling and non-file -shm sidecars\nok 8 - command rejects linked, dangling and non-file -shm sidecars\n  ---\n  duration_ms: 34.845417\n  type: 'test'\n  ...\n# Subtest: command rejects linked, dangling and non-file -journal sidecars\nok 9 - command rejects linked, dangling and non-file -journal sidecars\n  ---\n  duration_ms: 34.766535\n  type: 'test'\n  ...\n# Subtest: command propagates sidecar access and IO errors\nok 10 - command propagates sidecar access and IO errors\n  ---\n  duration_ms: 4.63928\n  type: 'test'\n  ...\n# Subtest: backup survives SQLite closing after observing a live shm sidecar\nnot ok 11 - backup survives SQLite closing after observing a live shm sidecar\n  ---\n  duration_ms: 4.606983\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:26:3'\n  failureType: 'testCodeFailure'\n  error: \"ENOENT: no such file or directory, lstat '/private/tmp/p0b-q6SjDy/e11bccc0-652d-48e6-9fdd-7ac6ce8c4e5c/metadata.sqlite-shm'\"\n  code: 'ENOENT'\n  stack: |-\n    Object.lstatSync (node:fs:1722:25)\n    lstatSync (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:42:71)\n    safe (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/backup.mjs:18:11)\n    createBackup (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/backup.mjs:218:79)\n    file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:19:16\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:44:38)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n  ...\n# Subtest: backup rejects linked, dangling and non-file -wal sidecars\nok 12 - backup rejects linked, dangling and non-file -wal sidecars\n  ---\n  duration_ms: 34.530899\n  type: 'test'\n  ...\n# Subtest: backup rejects linked, dangling and non-file -shm sidecars\nok 13 - backup rejects linked, dangling and non-file -shm sidecars\n  ---\n  duration_ms: 33.21883\n  type: 'test'\n  ...\n# Subtest: backup rejects linked, dangling and non-file -journal sidecars\nok 14 - backup rejects linked, dangling and non-file -journal sidecars\n  ---\n  duration_ms: 33.894401\n  type: 'test'\n  ...\n# Subtest: backup propagates sidecar access and IO errors\nok 15 - backup propagates sidecar access and IO errors\n  ---\n  duration_ms: 4.994609\n  type: 'test'\n  ...\n1..15\n# tests 15\n# suites 0\n# pass 12\n# fail 3\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 509.213598\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/sidecar.test.mjs"
+      ],
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=96\n# (node:62516) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: query survives SQLite closing after observing a live shm sidecar\nnot ok 1 - query survives SQLite closing after observing a live shm sidecar\n  ---\n  duration_ms: 9.006751\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:26:3'\n  failureType: 'testCodeFailure'\n  error: \"ENOENT: no such file or directory, lstat '/tmp/p0b-xAjGe2/aa8b24a9-f84e-483e-80e2-5ffffee55ab5/metadata.sqlite-shm'\"\n  code: 'ENOENT'\n  stack: |-\n    Object.lstatSync (node:fs:1722:25)\n    lstatSync (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:42:71)\n    safePath (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:70:16)\n    #open (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:108:56)\n    Core.query (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:254:26)\n    Object.query (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/p0b-support.mjs:15:43)\n    s.core.execute.s.command.name (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:17:40)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:44:38)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n  ...\n# Subtest: query rejects linked, dangling and non-file -wal sidecars\nok 2 - query rejects linked, dangling and non-file -wal sidecars\n  ---\n  duration_ms: 34.536823\n  type: 'test'\n  ...\n# Subtest: query rejects linked, dangling and non-file -shm sidecars\nok 3 - query rejects linked, dangling and non-file -shm sidecars\n  ---\n  duration_ms: 35.747962\n  type: 'test'\n  ...\n# Subtest: query rejects linked, dangling and non-file -journal sidecars\nok 4 - query rejects linked, dangling and non-file -journal sidecars\n  ---\n  duration_ms: 36.327644\n  type: 'test'\n  ...\n# Subtest: query propagates sidecar access and IO errors\nok 5 - query propagates sidecar access and IO errors\n  ---\n  duration_ms: 4.711824\n  type: 'test'\n  ...\n# Subtest: command survives SQLite closing after observing a live shm sidecar\nnot ok 6 - command survives SQLite closing after observing a live shm sidecar\n  ---\n  duration_ms: 4.464366\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:26:3'\n  failureType: 'testCodeFailure'\n  error: \"ENOENT: no such file or directory, lstat '/tmp/p0b-O2aclD/f00712cd-3ec8-4475-b6ad-ce4cf8292f56/metadata.sqlite-shm'\"\n  code: 'ENOENT'\n  stack: |-\n    Object.lstatSync (node:fs:1722:25)\n    lstatSync (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:42:71)\n    safePath (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:70:16)\n    #open (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:108:56)\n    Core.execute (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:196:26)\n    createBackup.root (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:18:47)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:44:38)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n  ...\n# Subtest: command rejects linked, dangling and non-file -wal sidecars\nok 7 - command rejects linked, dangling and non-file -wal sidecars\n  ---\n  duration_ms: 34.248103\n  type: 'test'\n  ...\n# Subtest: command rejects linked, dangling and non-file -shm sidecars\nok 8 - command rejects linked, dangling and non-file -shm sidecars\n  ---\n  duration_ms: 35.379991\n  type: 'test'\n  ...\n# Subtest: command rejects linked, dangling and non-file -journal sidecars\nok 9 - command rejects linked, dangling and non-file -journal sidecars\n  ---\n  duration_ms: 33.997088\n  type: 'test'\n  ...\n# Subtest: command propagates sidecar access and IO errors\nok 10 - command propagates sidecar access and IO errors\n  ---\n  duration_ms: 4.30327\n  type: 'test'\n  ...\n# Subtest: backup survives SQLite closing after observing a live shm sidecar\nnot ok 11 - backup survives SQLite closing after observing a live shm sidecar\n  ---\n  duration_ms: 4.360891\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:26:3'\n  failureType: 'testCodeFailure'\n  error: \"ENOENT: no such file or directory, lstat '/private/tmp/p0b-xBzgMJ/53f2eb14-33ca-4c88-b124-06954c439eff/metadata.sqlite-shm'\"\n  code: 'ENOENT'\n  stack: |-\n    Object.lstatSync (node:fs:1722:25)\n    lstatSync (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:42:71)\n    safe (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/backup.mjs:18:11)\n    createBackup (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/backup.mjs:218:79)\n    file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:19:16\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/sidecar.test.mjs:44:38)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n  ...\n# Subtest: backup rejects linked, dangling and non-file -wal sidecars\nok 12 - backup rejects linked, dangling and non-file -wal sidecars\n  ---\n  duration_ms: 34.224506\n  type: 'test'\n  ...\n# Subtest: backup rejects linked, dangling and non-file -shm sidecars\nok 13 - backup rejects linked, dangling and non-file -shm sidecars\n  ---\n  duration_ms: 34.539179\n  type: 'test'\n  ...\n# Subtest: backup rejects linked, dangling and non-file -journal sidecars\nok 14 - backup rejects linked, dangling and non-file -journal sidecars\n  ---\n  duration_ms: 33.970847\n  type: 'test'\n  ...\n# Subtest: backup propagates sidecar access and IO errors\nok 15 - backup propagates sidecar access and IO errors\n  ---\n  duration_ms: 4.699867\n  type: 'test'\n  ...\n1..15\n# tests 15\n# suites 0\n# pass 12\n# fail 3\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 483.112971\n",
+      "stderr": "",
+      "error": null
+    }
+  ],
+  "natural": [
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:62528) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 290.102944\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 178.534433\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 594.257595\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:62571) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 297.689794\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 189.240321\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 611.95492\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:62615) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 295.551824\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 185.4939\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 612.807145\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:62658) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 294.445213\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 182.290556\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 605.169152\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:62701) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 306.746471\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 180.362077\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 620.04675\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:62746) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 306.118995\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 182.701201\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 622.854348\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:62790) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 297.010777\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 178.687778\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 609.506638\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:62833) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 353.518281\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 227.620295\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 720.880012\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:62877) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 289.612514\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 181.438325\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 596.090893\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:62920) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 294.799637\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 207.19609\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 623.744113\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# (node:62963) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nnot ok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 180.668951\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/storage.test.mjs:38:1'\n  failureType: 'testCodeFailure'\n  error: '[{\"status\":1,\"body\":{\"ok\":false,\"error\":{\"code\":\"STORAGE_ERROR\"}},\"stderr\":\"(node:62979) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\\\n(Use `node --trace-warnings ...` to show where the warning was created)\\\\nError: ENOENT: no such file or directory, lstat \\'/tmp/p0a-storage-wMBZ5M/ec63b473-a5f2-4a17-8001-94468b338366/metadata.sqlite-wal\\'\\\\n    at lstatSync (node:fs:1722:25)\\\\n    at safePath (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:70:16)\\\\n    at #open (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:108:56)\\\\n    at Core.execute (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:196:26)\\\\n    at file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/cli.mjs:18:44\\\\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {\\\\n  errno: -2,\\\\n  code: \\'ENOENT\\',\\\\n  syscall: \\'lstat\\',\\\\n  path: \\'/tmp/p0a-storage-wMBZ5M/ec63b473-a5f2-4a17-8001-94468b338366/metadata.sqlite-wal\\'\\\\n}\\\\n\"}]'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: '=='\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/storage.test.mjs:42:10)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# P0A_ASSERTIONS=5\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 180.843831\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 1\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 484.818242\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:63005) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 292.961008\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 185.305558\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 607.035418\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:63049) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 289.732257\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 190.663545\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 612.728603\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# (node:63092) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 287.887946\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=6\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nnot ok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 181.580823\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/storage.test.mjs:51:1'\n  failureType: 'testCodeFailure'\n  error: '[{\"status\":1,\"body\":{\"ok\":false,\"error\":{\"code\":\"STORAGE_ERROR\"}},\"stderr\":\"(node:63117) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\\\n(Use `node --trace-warnings ...` to show where the warning was created)\\\\nError: ENOENT: no such file or directory, lstat \\'/tmp/p0a-storage-hn766v/54872d91-3224-4699-85b7-7681634b9f18/metadata.sqlite-shm\\'\\\\n    at lstatSync (node:fs:1722:25)\\\\n    at safePath (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:70:16)\\\\n    at #open (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:108:56)\\\\n    at Core.execute (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:196:26)\\\\n    at file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/cli.mjs:18:44\\\\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {\\\\n  errno: -2,\\\\n  code: \\'ENOENT\\',\\\\n  syscall: \\'lstat\\',\\\\n  path: \\'/tmp/p0a-storage-hn766v/54872d91-3224-4699-85b7-7681634b9f18/metadata.sqlite-shm\\'\\\\n}\\\\n\"}]'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: '=='\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/storage.test.mjs:55:10)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 1\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 599.929335\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:63135) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 292.777287\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 176.313682\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 614.309833\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:63178) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 291.453616\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 179.903568\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 618.212857\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:63222) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 293.84431\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 181.921068\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 601.495628\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:63265) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 290.954766\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 178.379945\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 594.050728\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:63308) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 293.77732\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 209.483817\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 631.824714\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:63351) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 300.040297\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 183.159453\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 622.097634\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:63394) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 296.060831\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 179.731455\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 603.135192\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:63437) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 289.917426\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 177.836937\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 595.940643\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:63480) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 289.028145\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 184.872507\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 598.331803\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# (node:63523) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 300.522891\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=6\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nnot ok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 182.754029\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/storage.test.mjs:51:1'\n  failureType: 'testCodeFailure'\n  error: '[{\"status\":1,\"body\":{\"ok\":false,\"error\":{\"code\":\"STORAGE_ERROR\"}},\"stderr\":\"(node:63557) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\\\n(Use `node --trace-warnings ...` to show where the warning was created)\\\\nError: ENOENT: no such file or directory, lstat \\'/tmp/p0a-storage-qsF8GA/f0f3975b-1a0e-493e-b9a7-b9d0805d2371/metadata.sqlite-shm\\'\\\\n    at lstatSync (node:fs:1722:25)\\\\n    at safePath (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:70:16)\\\\n    at #open (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:108:56)\\\\n    at Core.execute (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:196:26)\\\\n    at file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/cli.mjs:18:44\\\\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {\\\\n  errno: -2,\\\\n  code: \\'ENOENT\\',\\\\n  syscall: \\'lstat\\',\\\\n  path: \\'/tmp/p0a-storage-qsF8GA/f0f3975b-1a0e-493e-b9a7-b9d0805d2371/metadata.sqlite-shm\\'\\\\n}\\\\n\"}]'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: '=='\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/storage.test.mjs:55:10)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 1\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 619.064965\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# (node:63566) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 292.883292\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=9\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 201.87151\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 621.127768\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=20 concurrent",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# (node:63609) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nnot ok 1 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 179.301445\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/storage.test.mjs:38:1'\n  failureType: 'testCodeFailure'\n  error: '[{\"status\":1,\"body\":{\"ok\":false,\"error\":{\"code\":\"STORAGE_ERROR\"}},\"stderr\":\"(node:63618) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\\\n(Use `node --trace-warnings ...` to show where the warning was created)\\\\nError: ENOENT: no such file or directory, lstat \\'/tmp/p0a-storage-NgJYkt/aeea4b54-422d-413b-aff6-e039abd3c3b0/metadata.sqlite-shm\\'\\\\n    at lstatSync (node:fs:1722:25)\\\\n    at safePath (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:70:16)\\\\n    at #open (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:108:56)\\\\n    at Core.execute (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/core.mjs:196:26)\\\\n    at file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/src/cli.mjs:18:44\\\\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {\\\\n  errno: -2,\\\\n  code: \\'ENOENT\\',\\\\n  syscall: \\'lstat\\',\\\\n  path: \\'/tmp/p0a-storage-NgJYkt/aeea4b54-422d-413b-aff6-e039abd3c3b0/metadata.sqlite-shm\\'\\\\n}\\\\n\"}]'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: '=='\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0-race-baseline-Mh8I3B/tests/storage.test.mjs:42:10)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# P0A_ASSERTIONS=5\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 2 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 205.912617\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 1\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 515.926232\n",
+      "stderr": "",
+      "error": null
+    }
+  ]
+}

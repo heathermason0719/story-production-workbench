@@ -14,8 +14,10 @@ const sqlFor=v=>schema+(v>=2?revisionSchema:'')+(v>=3?importSchema:'');
 const quote=s=>'"'+s.replaceAll('"','""')+'"';
 const stableRows=rows=>rows.map(r=>({...r})).sort((a,b)=>canonical(a).localeCompare(canonical(b),'en'));
 function exists(path) { try { lstatSync(path); return true; } catch(e) { if(e.code==='ENOENT') return false; throw e; } }
-function safe(path,directory=false) {
-  const s=lstatSync(path);
+function safe(path,directory=false,optional=false) {
+  let s;
+  try {s=lstatSync(path);}
+  catch(e) {if(optional&&e.code==='ENOENT') return;throw e;}
   if(s.isSymbolicLink() || (directory?!s.isDirectory():!s.isFile())) fail('UNSAFE_BACKUP_PATH');
 }
 function rootPath(path) {
@@ -215,7 +217,8 @@ export function createBackup({root,projectId,destination}) {
   const source=join(rootPath(root),projectId);safe(source,true);
   sourceLayout(source);
   const database=join(source,'metadata.sqlite');safe(database);
-  for(const suffix of ['-wal','-shm','-journal']) if(exists(database+suffix)) safe(database+suffix);
+  // Sidecars can disappear at last-connection close; validate in one observation.
+  for(const suffix of ['-wal','-shm','-journal']) safe(database+suffix,false,true);
   const db=new DatabaseSync(database);
   let output;
   try {

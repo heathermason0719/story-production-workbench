@@ -12,6 +12,7 @@
     "evidence:p0a": "node docs/evidence/p0a/verify.mjs",
     "evidence:p0b": "node docs/evidence/p0b/verify.mjs",
     "evidence:p0c": "node docs/evidence/p0c/verify.mjs",
-    "evidence:p0d": "node docs/evidence/p0d/verify.mjs"
+    "evidence:p0d": "node docs/evidence/p0d/verify.mjs",
+    "evidence:p0": "node docs/evidence/p0/verify.mjs"
   }
 }

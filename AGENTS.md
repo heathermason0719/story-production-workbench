@@ -47,6 +47,9 @@ node docs/evidence/p0c/demo.mjs
 npm run evidence:p0c
 node docs/evidence/p0d/demo.mjs
 npm run evidence:p0d
+node docs/evidence/p0/reproduce.mjs
+node docs/evidence/p0/demo.mjs
+npm run evidence:p0
 ```
 
 `check`仅检查语法，不是lint/build；`evidence:p0a`运行测试、示例及临时副本的四项变异检查，并向stdout输出环境、文件散列、断言数与原始结果。测试只用临时合成SQLite；不会更新已保存证据，后续运行不要覆盖 `docs/evidence/p0a/results.json`。内置SQLite在此Node版本仍有ExperimentalWarning，发行与完整崩溃验证未完成。JSON CLI是受限本机工程入口，不能签发人审批准；独立终端确认宿主与配置边界见 [P0b合同](docs/domain.md#p0b-本地修订与创作者确认合同)。不得将Core的受信confirm配置或review-cli暴露为Codex工具。
@@ -56,6 +59,8 @@ npm run evidence:p0d
 `evidence:p0c`运行全部当前测试、源码语法、bridge导入预演/重放示例和六项隔离变异检查，只向stdout输出。不要覆盖已保存的 `docs/evidence/p0c/results.json`；P0a/P0b保留历史快照。P0c仅处理显式提供的UTF-8合成文字，不扫描供体/真实资产目录，不运行旧系统或接入AI/媒体；详见 [P0c合同](docs/domain.md#p0c-本地解析与导入合同)。导入不会签发批准、改变采用，也不提供P0d备份恢复。
 
 `evidence:p0d`执行全套回归、语法检查、操作系统隔离恢复示例及八项临时副本变异，只输出stdout；不要覆盖已保存的 `docs/evidence/p0d/results.json`。P0d验收需macOS `/usr/bin/sandbox-exec`，其profile禁网络并禁读原合成内容根；若外层Agent沙箱不允许嵌套sandbox_apply，需在允许启动该隔离器的宿主环境运行相同命令，不删除或跳过隔离gate、不据此修改产品。旧E13～E15证据保持历史快照。备份API/CLI仅为本机工程入口，详见 [P0d合同](docs/domain.md#p0d-一致性备份与新目录恢复合同)，不能用于迁移真实资产或接入后续媒体服务。
+
+`evidence:p0`是P0a～P0d组合验收：100轮原20进程重放/20进程分配、20轮sidecar定序/安全回归、10轮全套测试、3轮组合恢复、四个现有分包验收器及4项新增隔离变异；只输出stdout，进度到stderr。需要与P0d相同的宿主隔离器权限，不跳过sandbox-exec。`p0/reproduce.mjs`只在临时git archive副本复现`3e2dae0`旧竞态，3轮真实SQLite定序关闭及最多100轮原并发测试，仅增加CLI/断言诊断；不切换主仓、不改供体。`p0/demo.mjs`以同一合成项目串联导入/竞争/备份及禁原根禁网络恢复。新证据在 `docs/evidence/p0/`；不要覆盖已保存的 `before.json`、`results.json`，后续运行保留独立结果，E13～E16不改写。
 
 治理/文档修改使用Python 3标准库验证：
 

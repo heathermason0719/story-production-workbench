@@ -73,7 +73,7 @@ flowchart TB
 
 [领域核心](../src/core.mjs)使用Node v22.23.2原生ES模块和内置 `node:sqlite`，无需第三方依赖；命令/查询与 [CLI](../src/cli.mjs)共享入口。该版本的SQLite接口仍为实验性，本机驱动证据见 [E13](evidence/README.md#e13-p0a-身份与命令验收)。这是A7的P0a工程落点，不冻结后续TypeScript/UI/worker/打包方案。
 
-受信配置指定一个本地存储根，每个UUID项目目录中保存 `metadata.sqlite`；项目显示名不参与路径。暂不建立全局项目索引或任意文件访问接口。打开数据库时校验schema版本与库内项目ID，拒绝项目目录、数据库及sidecar符号链接；不宣称防御同OS用户恶意改目录的竞态。失败的建项目可能留下空schema文件，只有项目记录/收据/事件一起提交才算建立业务项目，不自动清理文件。
+受信配置指定一个本地存储根，每个UUID项目目录中保存 `metadata.sqlite`；项目显示名不参与路径。暂不建立全局项目索引或任意文件访问接口。打开数据库时校验schema版本与库内项目ID，拒绝项目目录、数据库及sidecar符号链接。路径类型通过单次lstat观察，缺失按原有建项目/打开规则处理，避免SQLite关闭连接删除sidecar时存在检查与类型检查之间的ENOENT竞态；仍拒绝悬空链接、非预期类型及非ENOENT错误，不宣称防御同OS用户恶意改目录的竞态。失败的建项目可能留下空schema文件，只有项目记录/收据/事件一起提交才算建立业务项目，不自动清理文件。
 
 schema v1含projects、objects、receipts、events四表。SQLite启用外键、WAL、FULL同步和5秒busy timeout，关键写入使用 `BEGIN IMMEDIATE`；事务内完成预期版本检查、业务写入、幂等收据及事件。每次请求关闭连接，结果重开可查。事件表是后续outbox机制的持久基础，没有派发器/租约。JSON输入拒绝未知字段；P0a命令仍只管理身份元数据，P0b扩展见下节。P0a本身不接任务、媒体或备份；备份由下节P0d负责。
 
@@ -102,6 +102,8 @@ JSON/A/B的场次先保存为带semanticType与来源的Document候选，镜头�
 ### P0d 局部实现
 
 [backup](../src/backup.mjs)复用固定Node与内置SQLite，无新增依赖和schema迁移。对准确匹配的v1/v2/v3 schema，在 `BEGIN IMMEDIATE` 下读取全部表/序列并扫描全部blob；锁保持到复制/复核结束，同项目Core写入等待。WAL中已提交事务通过SQLite读取，不能直接复制打开的metadata.sqlite。先验证源关系/内容，转换认证关联散列，再以本地已知schema重建新DB，避免空闲页或WAL带出历史凭据。决定、人、grant身份、收据、事件和所有创作内容保持；认证标识的精确转换见 [P0d合同](domain.md#p0d-一致性备份与新目录恢复合同)。该取舍及代价见 [A10](DECISIONS.md#a10-p0d-逻辑快照与认证材料隔离)。
+
+备份源的可选WAL/SHM/journal也以单次lstat验证，只有sidecar允许ENOENT；源根、项目目录、数据库及包内必需文件仍必须存在并符合原路径边界。
 
 包独占创建于新目录，数据文件/目录同步，最后写manifest与完成校验标识；校验严格检查文件集合、逐文件SHA256、schema、逐表规范化摘要、SQLite完整性/外键及领域关系。恢复通过同一验收器，复制DB及所有内容后再次检查目标。它是有界本机目录包，不执行包内SQL、不依赖原路径或网络、不覆盖现有目标。包校验不提供来源认证/签名或加密，不防受信OS账户恶意竞态；长时间写锁和全表内存读取是当前小核心取舍，尚无长项目媒体体量性能结论。
 

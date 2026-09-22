@@ -61,13 +61,11 @@ function validateQuery(q) {
   if (Object.hasOwn(q, 'limit') && (!Number.isSafeInteger(q.limit) || q.limit < 1 || q.limit > 200)) fail(error);
 }
 function safePath(path, directory = false) {
-  if (!existsSync(path)) {
-    // lstat also detects dangling symlinks (existsSync follows their targets).
-    try { if (lstatSync(path).isSymbolicLink()) fail('UNSAFE_STORAGE_PATH'); }
-    catch (error) { if (error.code !== 'ENOENT') throw error; }
-    return;
-  }
-  const stat = lstatSync(path);
+  // SQLite may remove a sidecar when its last connection closes. Observe once;
+  // lstat still rejects dangling links, and only absence is allowed here.
+  let stat;
+  try { stat = lstatSync(path); }
+  catch (error) { if (error.code === 'ENOENT') return; throw error; }
   if (stat.isSymbolicLink() || (directory ? !stat.isDirectory() : !stat.isFile())) fail('UNSAFE_STORAGE_PATH');
 }
 export const schema = `
