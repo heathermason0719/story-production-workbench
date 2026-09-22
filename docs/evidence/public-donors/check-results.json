@@ -1,0 +1,40 @@
+{
+  "python": "3.9.6",
+  "external_network_and_subprocess": "denied by audit hook",
+  "writes": "fresh temp directory only",
+  "upstream_suite": {
+    "tests": 37,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "ast_method_probes": [
+    {
+      "id": "L1",
+      "observation": "orphan sweep marks accepted processing task failed; preserves completed; no provider query",
+      "passed": true
+    },
+    {
+      "id": "L2",
+      "observation": "unpinned active selection changes to newest task; final_take_id remains independent",
+      "passed": true
+    },
+    {
+      "id": "L3",
+      "observation": "manual pin protects active selection from automatic replacement",
+      "passed": true
+    }
+  ],
+  "boundary": "selected stdlib tests and isolated original methods, not full application or provider validation",
+  "execution": {
+    "command": "python3 -B docs/evidence/public-donors/checks.py /private/tmp/workbench-donor-research",
+    "exit_code": 0,
+    "observation_date": "2026-09-22",
+    "harness_sha256": "36f44188b4f230a300ce9b6e5e3b464be639dac9daacc16cfb3a55099a2186c7"
+  },
+  "separate_identity_verification": {
+    "repositories": 20,
+    "inspected_files": 93,
+    "all_sha256_match": true
+  }
+}

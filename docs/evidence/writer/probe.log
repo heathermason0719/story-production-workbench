@@ -1,0 +1,14 @@
+{"node":"v22.23.2","tmp":"/private/tmp/writer-audit-xtlGgU","source_hashes":{"server/safe-path.js":"89b189f596beeacc2f89ee885b55d8529aed5d22bb5c1a1fb9f784feda9d9152","server/version-store.js":"20847af6f39e4e0ffc7cd9289ce5aa84568e3fd2433bee72408d081766fb0648","server/project-api.js":"36ec29aa2fccb04b293889b57e56276e6b0a7a022f61da5eb752964f1728dcf2","server/module-engine.js":"c60d1fed964cd4cc79f96fe8528ccdae450208594b43104aefa92db9bea8d9ba","server/prompt-loader.js":"844a0c64d9fb7116ecf1530fd614398a4e7acb6402d3202f71e688df2cb0f250","server/workflow-engine.js":"9654899bb4c0186c3de9b80328940032cfb66edb826b9a62bd875ac7bc6ba09d","server/segment-engine.js":"326a4cba4f23d702a7f6715165f017a8088f1469cc93479518f9a1bf0abbe423","server/segment-state-api.js":"68e0dc7de1f6dc1cd1b4ed8cc952a996ecdb79b8dd9fb24ef5063014b381112c","server/outline-pipeline.js":"ebf24cce206902cd318cb1ac91d404b00ce64ce654504ff22113bc88d7a64516","server/review-engine.js":"77769a1891eaf71267588b3ce6da90d49b31856e877b381ae2275b9f0d508c6c"}}
+{"id":"C1","status":"PASS","detail":{"allocation_concurrency":20,"shrink_guard":true,"delete_current_fallback":true,"gone_guard":true,"deleted_number_reused":"v20"}}
+{"id":"F1","status":"REPRODUCED","detail":{"first":"v1","second":"v2","third":"v2","visible_versions":["v1"],"previous_draft_overwritten_empty":true}}
+{"id":"F2","status":"REPRODUCED","detail":{"delete_returned":true,"same_version_remains":true}}
+{"id":"F3","status":"REPRODUCED","detail":{"workflow_name":"../project","overwritten":".workbench/project.json","returned_success":true}}
+{"id":"F4","status":"REPRODUCED","detail":{"workflow_status":"success","current_version":"v1","current_bytes":0,"active_run_checkpoint":false}}
+{"id":"F5","status":"REPRODUCED","detail":{"workflow_status":"cancelled","current_still_promoted":"v1","meaning":"cancel is deferred flag; running step still commits"}}
+{"id":"F6","status":"REPRODUCED","detail":{"finished_version":"v1","resumed_segment_start":1,"meaning":"completed segment-state deleted; explicit continue API restarts at episode 1"}}
+{"id":"F7","status":"REPRODUCED","detail":{"members":2,"failed":1,"incomplete":true,"all_approved":true,"meaning":"all_approve excludes failed reviewers; workflow only checks all_approved"}}
+{"id":"SUMMARY","status":"PASS","detail":{"confirmed":7,"controls":1,"network_calls":0,"subprocess_calls":0,"source_write_calls":0}}
+
+STDERR:
+
+EXIT_CODE=0

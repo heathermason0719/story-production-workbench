@@ -1,0 +1,231 @@
+import { randomUUID, createHash } from 'node:crypto';
+import { mkdirSync, existsSync, lstatSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+
+export const newId = () => randomUUID();
+export class DomainError extends Error {
+  constructor(code, details = {}) { super(code); this.code = code; this.details = details; }
+}
+const fail = (code, details) => { throw new DomainError(code, details); };
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+const parents = {
+  Episode: [], Document: ['Episode'], Character: [], Location: [], Prop: [],
+  Variant: ['Character', 'Location', 'Prop'], Shot: ['Episode'],
+  VoiceProfile: ['Character'], AudioCue: ['Episode'], EditPlan: ['Episode'], Asset: []
+};
+const kinds = Object.keys(parents);
+const commands = ['createProject', 'renameProject', 'createObject', 'renameObject'];
+const plain = value => value !== null && typeof value === 'object' &&
+  Object.getPrototypeOf(value) === Object.prototype;
+function keys(value, allowed, required, error) {
+  if (!plain(value) || Object.keys(value).some(k => !allowed.includes(k)) ||
+      required.some(k => !Object.hasOwn(value, k))) fail(error);
+}
+function id(value, error) { if (typeof value !== 'string' || !UUID.test(value)) fail(error); }
+function name(value, error) {
+  if (typeof value !== 'string' || !value.trim() || value.length > 500 || /\p{Cc}/u.test(value)) fail(error);
+}
+function number(value, error) { if (value !== null && (!Number.isSafeInteger(value) || value < 1)) fail(error); }
+function canonical(value) {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  if (plain(value)) return `{${Object.keys(value).sort().map(k => `${JSON.stringify(k)}:${canonical(value[k])}`).join(',')}}`;
+  return JSON.stringify(value);
+}
+function validateCommand(c) {
+  const error = 'INVALID_COMMAND';
+  keys(c, ['projectId', 'commandId', 'type', 'expectedVersion', 'payload'],
+    ['projectId', 'commandId', 'type', 'expectedVersion', 'payload'], error);
+  id(c.projectId, error); id(c.commandId, error);
+  if (!commands.includes(c.type)) fail(error);
+  if (c.type.startsWith('create')) { if (c.expectedVersion !== null) fail(error); }
+  else { number(c.expectedVersion, error); if (c.expectedVersion === null) fail(error); }
+  const p = c.payload;
+  if (c.type.endsWith('Project')) keys(p, ['name'], ['name'], error);
+  if (c.type === 'createObject') {
+    keys(p, ['kind', 'name', 'displayNumber', 'parentId'], ['kind', 'name'], error);
+    if (!kinds.includes(p.kind)) fail(error);
+    if (Object.hasOwn(p, 'parentId') && p.parentId !== null) id(p.parentId, error);
+  }
+  if (c.type === 'renameObject') {
+    keys(p, ['objectId', 'name', 'displayNumber'], ['objectId', 'name'], error);
+    id(p.objectId, error);
+  }
+  name(p.name, error);
+  if (Object.hasOwn(p, 'displayNumber')) number(p.displayNumber, error);
+  return createHash('sha256').update(canonical(c)).digest('hex');
+}
+function validateQuery(q) {
+  const error = 'INVALID_QUERY';
+  const allowed = {
+    project: [], object: ['objectId'], objects: ['kind', 'parentId', 'after', 'limit'],
+    events: ['after', 'limit']
+  };
+  if (!plain(q) || !Object.hasOwn(allowed, q.type)) fail(error);
+  keys(q, ['projectId', 'type', ...allowed[q.type]], ['projectId', 'type'], error);
+  id(q.projectId, error);
+  if (q.type === 'object') id(q.objectId, error);
+  if (Object.hasOwn(q, 'kind') && !kinds.includes(q.kind)) fail(error);
+  if (Object.hasOwn(q, 'parentId')) id(q.parentId, error);
+  if (Object.hasOwn(q, 'after')) {
+    if (q.type === 'objects') id(q.after, error);
+    else if (!Number.isSafeInteger(q.after) || q.after < 0) fail(error);
+  }
+  if (Object.hasOwn(q, 'limit') && (!Number.isSafeInteger(q.limit) || q.limit < 1 || q.limit > 200)) fail(error);
+}
+function safePath(path, directory = false) {
+  if (!existsSync(path)) {
+    // lstat also detects dangling symlinks (existsSync follows their targets).
+    try { if (lstatSync(path).isSymbolicLink()) fail('UNSAFE_STORAGE_PATH'); }
+    catch (error) { if (error.code !== 'ENOENT') throw error; }
+    return;
+  }
+  const stat = lstatSync(path);
+  if (stat.isSymbolicLink() || (directory ? !stat.isDirectory() : !stat.isFile())) fail('UNSAFE_STORAGE_PATH');
+}
+const schema = `
+CREATE TABLE projects (
+  singleton INTEGER PRIMARY KEY CHECK(singleton = 1),
+  id TEXT NOT NULL UNIQUE, name TEXT NOT NULL, version INTEGER NOT NULL CHECK(version > 0)
+) STRICT;
+CREATE TABLE objects (
+  id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id),
+  kind TEXT NOT NULL, name TEXT NOT NULL, display_number INTEGER,
+  parent_id TEXT, version INTEGER NOT NULL CHECK(version > 0),
+  UNIQUE(project_id, id),
+  FOREIGN KEY(project_id, parent_id) REFERENCES objects(project_id, id)
+) STRICT;
+CREATE TABLE receipts (
+  command_id TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, result TEXT NOT NULL
+) STRICT;
+CREATE TABLE events (
+  sequence INTEGER PRIMARY KEY AUTOINCREMENT, command_id TEXT NOT NULL UNIQUE REFERENCES receipts(command_id),
+  type TEXT NOT NULL, subject_id TEXT NOT NULL, result TEXT NOT NULL
+) STRICT;
+PRAGMA user_version = 1;`;
+
+// Trusted, in-process local API. No network listener, human identity or approval authority.
+// The configured root belongs to the application; command payloads never accept file paths.
+export class Core {
+  constructor(root) {
+    if (typeof root !== 'string' || !root.trim()) fail('INVALID_STORAGE_ROOT');
+    this.root = resolve(root);
+  }
+  #open(projectId, create) {
+    const directory = join(this.root, projectId);
+    const path = join(directory, 'metadata.sqlite');
+    safePath(this.root, true); safePath(directory, true); safePath(path);
+    for (const suffix of ['-wal', '-shm', '-journal']) safePath(path + suffix);
+    if (!create && !existsSync(path)) fail('PROJECT_NOT_FOUND');
+    if (create) mkdirSync(directory, { recursive: true });
+    const db = new DatabaseSync(path);
+    try {
+      db.exec('PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON; PRAGMA synchronous=FULL;');
+      let version = db.prepare('PRAGMA user_version').get().user_version;
+      if (version === 0 && create) {
+        db.exec('BEGIN IMMEDIATE');
+        try {
+          // Another process may have initialized the file while this one waited.
+          version = db.prepare('PRAGMA user_version').get().user_version;
+          if (version === 0) {
+            if (db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n) {
+              fail('UNSUPPORTED_SCHEMA');
+            }
+            db.exec(schema);
+          } else if (version !== 1) fail('UNSUPPORTED_SCHEMA');
+          db.exec('COMMIT');
+        } catch (error) { db.exec('ROLLBACK'); throw error; }
+        db.exec('PRAGMA journal_mode=WAL');
+      } else if (version !== 1) fail('UNSUPPORTED_SCHEMA');
+      return db;
+    } catch (error) { db.close(); throw error; }
+  }
+  #project(db, projectId) {
+    const row = db.prepare('SELECT id AS projectId, name, version FROM projects WHERE singleton=1').get();
+    if (!row) fail('PROJECT_NOT_FOUND');
+    if (row.projectId !== projectId) fail('PROJECT_MISMATCH');
+    return { ...row };
+  }
+  #object(db, objectId, projectId) {
+    const row = db.prepare(`SELECT id AS objectId, project_id AS projectId, kind, name,
+      display_number AS displayNumber, parent_id AS parentId, version FROM objects WHERE id=? AND project_id=?`).get(objectId, projectId);
+    if (!row) fail('OBJECT_NOT_FOUND');
+    return { ...row };
+  }
+  #version(row, expected) {
+    if (row.version !== expected) fail('VERSION_CONFLICT', { currentVersion: row.version });
+  }
+  execute(command) {
+    const fingerprint = validateCommand(command);
+    const { projectId, commandId, type, expectedVersion, payload: p } = command;
+    const db = this.#open(projectId, type === 'createProject');
+    try {
+      db.exec('BEGIN IMMEDIATE');
+      try {
+        // Verify database ownership before returning even a cached response.
+        const exists = db.prepare('SELECT id FROM projects WHERE singleton=1').get();
+        if (exists && exists.id !== projectId) fail('PROJECT_MISMATCH');
+        if (!exists && type !== 'createProject') fail('PROJECT_NOT_FOUND');
+        const receipt = db.prepare('SELECT fingerprint, result FROM receipts WHERE command_id=?').get(commandId);
+        if (receipt) {
+          if (receipt.fingerprint !== fingerprint) fail('IDEMPOTENCY_CONFLICT');
+          db.exec('COMMIT');
+          return JSON.parse(receipt.result);
+        }
+        let result;
+        if (type === 'createProject') {
+          if (exists) fail('PROJECT_EXISTS');
+          db.prepare('INSERT INTO projects VALUES (1, ?, ?, 1)').run(projectId, p.name);
+          result = this.#project(db, projectId);
+        } else if (type === 'renameProject') {
+          this.#version(this.#project(db, projectId), expectedVersion);
+          db.prepare('UPDATE projects SET name=?, version=version+1 WHERE id=?').run(p.name, projectId);
+          result = this.#project(db, projectId);
+        } else if (type === 'createObject') {
+          const parentId = p.parentId ?? null;
+          if (!parentId && ['Shot', 'Variant'].includes(p.kind)) fail('INVALID_PARENT');
+          if (parentId) {
+            const parent = this.#object(db, parentId, projectId);
+            if (!parents[p.kind].includes(parent.kind)) fail('INVALID_PARENT');
+          }
+          const objectId = newId();
+          db.prepare('INSERT INTO objects VALUES (?, ?, ?, ?, ?, ?, 1)').run(
+            objectId, projectId, p.kind, p.name, p.displayNumber ?? null, parentId);
+          result = this.#object(db, objectId, projectId);
+        } else {
+          const current = this.#object(db, p.objectId, projectId);
+          this.#version(current, expectedVersion);
+          db.prepare('UPDATE objects SET name=?, display_number=?, version=version+1 WHERE id=? AND project_id=?')
+            .run(p.name, Object.hasOwn(p, 'displayNumber') ? p.displayNumber : current.displayNumber, p.objectId, projectId);
+          result = this.#object(db, p.objectId, projectId);
+        }
+        const json = JSON.stringify(result);
+        db.prepare('INSERT INTO receipts VALUES (?, ?, ?)').run(commandId, fingerprint, json);
+        db.prepare('INSERT INTO events(command_id, type, subject_id, result) VALUES (?, ?, ?, ?)')
+          .run(commandId, type, result.objectId ?? projectId, json);
+        db.exec('COMMIT');
+        return result;
+      } catch (error) { db.exec('ROLLBACK'); throw error; }
+    } finally { db.close(); }
+  }
+  query(query) {
+    validateQuery(query);
+    const { projectId, type } = query;
+    const db = this.#open(projectId, false);
+    try {
+      const project = this.#project(db, projectId);
+      if (type === 'project') return project;
+      if (type === 'object') return this.#object(db, query.objectId, projectId);
+      if (type === 'events') return db.prepare(`SELECT sequence, command_id AS commandId, type,
+        subject_id AS subjectId, result FROM events WHERE sequence > ? ORDER BY sequence LIMIT ?`)
+        .all(query.after ?? 0, query.limit ?? 100)
+        .map(row => ({ ...row, projectId, result: JSON.parse(row.result) }));
+      if (query.parentId) this.#object(db, query.parentId, projectId);
+      return db.prepare(`SELECT id AS objectId, project_id AS projectId, kind, name,
+        display_number AS displayNumber, parent_id AS parentId, version FROM objects
+        WHERE project_id=? AND id > ? AND (? IS NULL OR kind=?) AND (? IS NULL OR parent_id=?)
+        ORDER BY id LIMIT ?`).all(projectId, query.after ?? '', query.kind ?? null, query.kind ?? null,
+          query.parentId ?? null, query.parentId ?? null, query.limit ?? 100).map(row => ({ ...row }));
+    } finally { db.close(); }
+  }
+}

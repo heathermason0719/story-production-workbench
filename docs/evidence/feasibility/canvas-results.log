@@ -1,0 +1,31 @@
+=== RUN   TestFeasibilityB1ContinuityAndScriptOverwrite
+    canvas_contract_test.go:33: OBS B1: 60 episode records; historical appearance refs preserved 10/50; unit SourceText replaced in same row. General plot-fact/script revision graph is not supplied by this API.
+--- PASS: TestFeasibilityB1ContinuityAndScriptOverwrite (0.10s)
+=== RUN   TestFeasibilityB2VoiceBindingVersions
+    canvas_contract_test.go:39: OBS B2: two immutable character-version bindings retain independent voice identities/instructions; AudioCue-to-source and edit provenance require added domain relations (separate source audit).
+--- PASS: TestFeasibilityB2VoiceBindingVersions (0.04s)
+=== RUN   TestFeasibilityB3RegistrationPolicy
+=== RUN   TestFeasibilityB3RegistrationPolicy/selected_true
+    canvas_contract_test.go:46: OBS B3: register Selected=true retains both takes, old selection=false/new=true. true mirrors app writer; false is caller-policy control, not a patched product.
+=== RUN   TestFeasibilityB3RegistrationPolicy/selected_false
+    canvas_contract_test.go:46: OBS B3: register Selected=false retains both takes, old selection=true/new=false. true mirrors app writer; false is caller-policy control, not a patched product.
+--- PASS: TestFeasibilityB3RegistrationPolicy (0.08s)
+    --- PASS: TestFeasibilityB3RegistrationPolicy/selected_true (0.04s)
+    --- PASS: TestFeasibilityB3RegistrationPolicy/selected_false (0.04s)
+=== RUN   TestFeasibilityB3ShotRevisionClearsSelection
+    canvas_contract_test.go:51: OBS B3-edit: both shot revisions retained; old artifact becomes stale and loses selected flag, so prior adoption needs a separate durable record.
+--- PASS: TestFeasibilityB3ShotRevisionClearsSelection (0.04s)
+=== RUN   TestFeasibilityB4PersistentRemoteLease
+    canvas_contract_test.go:56: OBS B4-restart: image/video/audio task rows retain remote IDs after database reopen and lease reclaim; attempts is an updated counter. Provider query dispatch not executed.
+--- PASS: TestFeasibilityB4PersistentRemoteLease (0.05s)
+=== RUN   TestFeasibilityB4CancelLateResult
+    canvas_contract_test.go:61: OBS B4-cancel: CAS preserves cancelled status/actor and rejects late completion; no late Result persisted through this path. Service cancellation handler source explicitly discards generated result.
+--- PASS: TestFeasibilityB4CancelLateResult (0.04s)
+=== RUN   TestFeasibilityB4UnknownDiagnostic
+    canvas_contract_test.go:65: OBS B4-unknown: failed task preserves submission diagnostic and is not auto claimed; real no-receipt reconciliation depends on service/provider/billing path, not verified by this storage check.
+--- PASS: TestFeasibilityB4UnknownDiagnostic (0.04s)
+=== RUN   TestClaimTaskProviderCancellationOnlySucceedsOnce
+--- PASS: TestClaimTaskProviderCancellationOnlySucceedsOnce (0.00s)
+=== RUN   TestTaskLeaseFencesExpiredAndReclaimedWriters
+--- PASS: TestTaskLeaseFencesExpiredAndReclaimedWriters (0.00s)
+PASS

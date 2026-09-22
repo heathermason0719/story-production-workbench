@@ -1,0 +1,41 @@
+# macOS / editor residue
+.DS_Store
+._*
+.idea/
+*.swp
+*.swo
+*~
+
+# Local Node/Python dependencies and caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+*.tsbuildinfo
+
+# Build / test / temporary output
+/dist/
+/build/
+/coverage/
+/tmp/
+/temp/
+*.tmp
+*.log
+
+# Deliberately retained synthetic audit evidence; review new logs before adding
+!docs/evidence/**/*.log
+
+# Machine-local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+credentials.json
+secrets.json

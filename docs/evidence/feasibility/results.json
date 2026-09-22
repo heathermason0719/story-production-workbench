@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "observation_date": "2026-09-22",
+  "A": {
+    "route": "A",
+    "observations": [
+      {
+        "scenario": 1,
+        "status": "pass",
+        "episodes": 60,
+        "affected_appearance_scripts_and_shots": 100,
+        "affected_fact_scripts_and_shots": 10,
+        "old_baseline_preserved": true
+      },
+      {
+        "scenario": 2,
+        "status": "pass",
+        "audio_roles": [
+          "dialogue",
+          "narration",
+          "sfx",
+          "music",
+          "ambience"
+        ],
+        "voice_change_reaches_edit_without_invalidating_picture": true
+      },
+      {
+        "scenario": 3,
+        "status": "pass",
+        "takes": 3,
+        "branch_lock_rollback_and_expected_selection": true
+      },
+      {
+        "scenario": 4,
+        "status": "pass",
+        "modalities": [
+          "image",
+          "video",
+          "audio"
+        ],
+        "restart": "closed/reopened SQLite connection",
+        "unknown_blocks_resubmit": true,
+        "cancel_late_result_preserves_selection": true,
+        "expired_writer_rejected": true,
+        "duplicate_result_idempotent": true
+      }
+    ],
+    "limitations": [
+      "semantic sketch only",
+      "trusted human entry point; no authentication",
+      "no real media bytes/providers",
+      "no crash-kill or concurrent multiworker test",
+      "no budget, outbox delivery, backup, or migration implementation",
+      "Python/SQLite experiment does not freeze product stack"
+    ]
+  },
+  "B": {
+    "upstream_repository_tests": [
+      "TestClaimTaskProviderCancellationOnlySucceedsOnce",
+      "TestTaskLeaseFencesExpiredAndReclaimedWriters"
+    ],
+    "new_repository_test_functions": [
+      "TestFeasibilityB1ContinuityAndScriptOverwrite",
+      "TestFeasibilityB2VoiceBindingVersions",
+      "TestFeasibilityB3RegistrationPolicy",
+      "TestFeasibilityB3ShotRevisionClearsSelection",
+      "TestFeasibilityB4PersistentRemoteLease",
+      "TestFeasibilityB4CancelLateResult",
+      "TestFeasibilityB4UnknownDiagnostic"
+    ],
+    "top_level_passed": 9,
+    "registration_policy_subtests": 2,
+    "log": "canvas-results.log",
+    "ui_functions": {
+      "route": "B",
+      "node": "v22.23.2",
+      "source_files": [
+        {
+          "path": "web/src/pages/projects/detail/workflow-shared.tsx",
+          "sha256": "c59482edba4e05f1188e7100e618a9db6ff9b6541c3263cb20d2d36f8936a242"
+        },
+        {
+          "path": "web/src/pages/projects/detail/workflow-shot-references.ts",
+          "sha256": "3b891d9fa2ca0d4f93b57cc04be8ab062e3226644a452a6aa904359ae34af0f1"
+        }
+      ],
+      "observations": [
+        {
+          "id": "B3-ui",
+          "currentArtifact_without_selected": "returns newest artifact, even stale",
+          "meaning": "preview helper, not proof of final adoption; do not equate current preview with adopted decision"
+        },
+        {
+          "id": "B2-voice",
+          "referenced_visual_version": "look-1",
+          "picture": "picture-1",
+          "audio_before": "voice-2",
+          "audio_after": "voice-3",
+          "meaning": "current character-card voice is used while visual historical binding stays fixed; exact voice/source snapshot needs adaptation"
+        }
+      ],
+      "limitations": [
+        "isolated pure functions with inert URL helpers",
+        "no browser or React runtime",
+        "no full application/provider validation"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "command": "python3 -B docs/evidence/feasibility/thin_core_probe.py",
+      "exit_code": 0
+    },
+    {
+      "command": "go test -c -o /private/tmp/workbench-feasibility/canvas-tests ./internal/repository (external compilation slice; env cleared; GOTOOLCHAIN=local, GOWORK=off, GOPROXY=off)",
+      "exit_code": 0
+    },
+    {
+      "command": "env -i HOME=/private/tmp/workbench-feasibility TMPDIR=/private/tmp/workbench-feasibility PATH=/usr/bin:/bin FEASIBILITY_SCENARIOS=<repository>/docs/evidence/feasibility/scenarios.json /private/tmp/workbench-feasibility/canvas-tests -test.run 'TestFeasibility|TestTaskLeaseFencesExpiredAndReclaimedWriters|TestClaimTaskProviderCancellationOnlySucceedsOnce' -test.v",
+      "exit_code": 0
+    },
+    {
+      "command": "node --disable-warning=ExperimentalWarning docs/evidence/feasibility/canvas_ui_probe.mjs <external candidate source>",
+      "exit_code": 0
+    }
+  ],
+  "execution_boundary": {
+    "candidate_services_started": false,
+    "provider_code_linked_or_executed": false,
+    "real_media_or_AI_calls": false,
+    "credentials": "runtime environment cleared for Go tests; Node VM only inert category/URL helpers",
+    "network": "dependency/toolchain downloads only; test paths contain no network clients. No claim of OS network isolation.",
+    "sandbox_limitation": "macOS nested sandbox-exec rejected sandbox_apply (Operation not permitted); did not modify product or claim this was a product failure. Reviewed pure model/repository slice executed under existing task sandbox.",
+    "compile_slice_adjustment": "initial compile required unchanged resource_reference.go and canvas_history.go; no upstream function patched",
+    "prototype_limit": "No full auth, financial ledger, durable outbox delivery, media blob validation, real crash process kills, complete migrations or browser UX."
+  },
+  "local_inputs": [
+    {
+      "path": "docs/evidence/feasibility/thin_core_probe.py",
+      "sha256": "e54604115bc2bdc61ede3f4abdae723f6969073c0218e08004223deca8c64f68",
+      "bytes": 11014
+    },
+    {
+      "path": "docs/evidence/feasibility/canvas_ui_probe.mjs",
+      "sha256": "8e16c3f5e613973c704c8b16e9699e8b62a16d5dec6eb1e9192040c971d9adc5",
+      "bytes": 3251
+    },
+    {
+      "path": "docs/evidence/feasibility/canvas_contract_test.go",
+      "sha256": "fc567bfbc11c28799a5bc124112dd59619c73f303d37ee996530ec1ed32b8d19",
+      "bytes": 9514
+    },
+    {
+      "path": "docs/evidence/feasibility/scenarios.json",
+      "sha256": "5100fcb5fb28793daf49e7189c38ca9633d113fe972366a7a4ce9122b4e9588d",
+      "bytes": 668
+    },
+    {
+      "path": "docs/evidence/feasibility/prepare_canvas_slice.py",
+      "sha256": "6673e81cb9c6d11d678acb057c1ce80ae2308f9bf4d2bda6475a359b4cc3776a",
+      "bytes": 1269
+    }
+  ],
+  "candidate_preservation": {
+    "files": 2355,
+    "bytes_mode_mtime_inventory_unchanged": true,
+    "manifest": "candidate-preservation.json"
+  }
+}

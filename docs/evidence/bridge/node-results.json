@@ -1,0 +1,66 @@
+{
+  "node": "v22.23.2",
+  "checks": [
+    {
+      "id": "B01-positive-conversion",
+      "observed": {
+        "episodes": 2,
+        "calls": 4,
+        "errors": [],
+        "contentAudit": []
+      }
+    },
+    {
+      "id": "B02-reordered-dialogue-not-detected",
+      "observed": {
+        "dropped": [],
+        "added": []
+      }
+    },
+    {
+      "id": "B03-duplicated-dialogue-not-detected",
+      "observed": {
+        "dropped": [],
+        "added": []
+      }
+    },
+    {
+      "id": "B04-invalid-identity-and-speaker-accepted",
+      "observed": {
+        "epNums": [
+          99,
+          99
+        ],
+        "sceneNum": "1-1",
+        "speaker": "未注册人物",
+        "errors": []
+      }
+    },
+    {
+      "id": "B05-overlength-clamped",
+      "observed": {
+        "estimatedSeconds": 30,
+        "returnedSeconds": 15
+      }
+    },
+    {
+      "id": "B06-omitted-episode-boundary-passes-integrity",
+      "observed": {
+        "chunks": 1,
+        "sourceEpisodes": 2,
+        "losslessConcat": true
+      }
+    },
+    {
+      "id": "B09-sixty-episode-mocked-orchestration",
+      "observed": {
+        "episodes": 60,
+        "fakeCalls": 62,
+        "ruleErrors": 0,
+        "note": "No real model, timing, cost, or quality validation."
+      }
+    }
+  ],
+  "externalCalls": 0,
+  "note": "Assertions confirm observations, including defects; not a donor correctness suite."
+}

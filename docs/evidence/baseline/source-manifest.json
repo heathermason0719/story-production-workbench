@@ -1,0 +1,1745 @@
+[
+  {
+    "path": ".DS_Store",
+    "bytes": 6148,
+    "sha256": "b0c3dcf00470e751a66a7ea13035c9023ca8776f5789d87740ad00ef23caabe8",
+    "mode": 420,
+    "mtime_ns": 1790059776908166885
+  },
+  {
+    "path": "duanju-gen-enterprise/.DS_Store",
+    "bytes": 6148,
+    "sha256": "3031582dbdd1962bf784b3aa937c853c6872729983b2b712befb1a484cfe4460",
+    "mode": 420,
+    "mtime_ns": 1790059771898586465
+  },
+  {
+    "path": "duanju-gen-enterprise/.env",
+    "bytes": 716,
+    "sha256": "02c52e98758ec311861042cf75df140dc55f10f296b6e89fda2d240981b302a2",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/.env.example",
+    "bytes": 808,
+    "sha256": "84b21f2d34061d1777bf1aaa8b8b2522c35cc0f0c588954ce28fd520a0d418e0",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/.gitignore",
+    "bytes": 127,
+    "sha256": "e2199241b56324e73857646f04f613ef88a7f820a69848f37d773b03801fd834",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/CLAUDE.md",
+    "bytes": 70835,
+    "sha256": "609465169747d28e9fc7aa25e81125a78345c40b47493ab66f6d15f3cf8846f8",
+    "mode": 420,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/README.md",
+    "bytes": 5229,
+    "sha256": "dc9feb3cf8ecafbd6e796e04c2ed3685221b1e29dd12c3a1166740abd7e66f53",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/.DS_Store",
+    "bytes": 6148,
+    "sha256": "3908ed282177bd66a25b5bd97e7d3b32c0e77e706086c85f2f1c40b515081a4c",
+    "mode": 420,
+    "mtime_ns": 1790059771709936996
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/clients/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/clients/dreamina_cli.py",
+    "bytes": 12165,
+    "sha256": "42f7749ca17d1ff259d125f1f5d5e312455952d7e7e65f404a4dbddd3a671aab",
+    "mode": 420,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/clients/gpt_image.py",
+    "bytes": 25414,
+    "sha256": "b5b0f6e76acd315410b6a509aa8a7f0cf64647c751a126658e28d02ecb294ed0",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/clients/kling.py",
+    "bytes": 18242,
+    "sha256": "1f6abc3da5ccbf96dbfd26d8ed075cedd617258f1233f9c5635f5fd658747152",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/clients/llm.py",
+    "bytes": 25586,
+    "sha256": "e5fe5e7c8e3833e9df561b0aee2e615691cce5b90331b41b9c8129e1f5fc956a",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/clients/seedance.py",
+    "bytes": 22083,
+    "sha256": "bc16ac6ded9f2a530ea74b014e7c66b4ceb3f388894dba51254383755cf8ceb0",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/clients/volc_asset.py",
+    "bytes": 9640,
+    "sha256": "fd9a7ee15b3a11bda34af1c1c434e839ae3edf3c5786622b91ae7a16e1713a85",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/clients/wanqing.py",
+    "bytes": 22891,
+    "sha256": "28c1710fe13b314e071156234caa3fe8970810dc391079d9c17d560e6700c07e",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/core.py",
+    "bytes": 10832,
+    "sha256": "fa26ae29129c5db0a9f2ce2a54cce206ff1a3b5feaac5a1f637c2c79d82057a3",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/db.py",
+    "bytes": 28714,
+    "sha256": "2a8480efaf4b75b5d5a1c2118cf105a3dbc02e2942388fd8e0013e67cd5b4db1",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/job_queue.py",
+    "bytes": 12174,
+    "sha256": "a5a3b165b24f2b3d91ba676bfd7d238a810873563a0d785e016f9a54dafffa48",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/main.py",
+    "bytes": 282500,
+    "sha256": "aedb04281366d31b415004b8c513cf8674abc42706dac47ff1a3a097f11faaf8",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/migration_v2.py",
+    "bytes": 27091,
+    "sha256": "5df7f9db9c1c43ccab42129f11afe961f2e72a5eb3ae203d2d0fd07a64178b80",
+    "mode": 420,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/parser.py",
+    "bytes": 33914,
+    "sha256": "31363c964222e394459a63d9b48b12738f18b66e138beca7310b5ee1df5cb6e1",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/project_env.py",
+    "bytes": 5886,
+    "sha256": "f96a903c61bcc05dc3b53cca39ac893186096e6517b6e9dc913659fcd8c16cd5",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/project_meta.py",
+    "bytes": 10878,
+    "sha256": "331d5ed19b2402ead515bae5fd6bf35281ae6a83db5a0e2ed7f0aa6cb057de2d",
+    "mode": 420,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/prompt_engine.py",
+    "bytes": 21378,
+    "sha256": "f1ef9bedef0754154593cd5a407c770d9ab62f0b64d655a4db7ebb008c283290",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/provider_log.py",
+    "bytes": 3576,
+    "sha256": "91d88087918e8b40f31b31097eb0cace9456b5089082b49724349b7b58f72e69",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/routes/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/routes/episodes.py",
+    "bytes": 7049,
+    "sha256": "b418e01e3bd2e5fd1ad7705770d0a175f9583a1343c329a72ab689b11700ab79",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/routes/lines.py",
+    "bytes": 13447,
+    "sha256": "7f8023a2d2209b9d027246364e05f0296584ff54f9b2176991ebbbc17b48480f",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/routes/thumb.py",
+    "bytes": 2762,
+    "sha256": "3ea574696baf9b04c9449dfa08d243e7af8f7a75a186e357a63d895d3ba512af",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/services/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/services/image_gen.py",
+    "bytes": 29640,
+    "sha256": "58878f1496c3a4af08d628233518c0b17d7c3402f0b1e2fc1ffed1a4f5ff6d72",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/services/recap_gen.py",
+    "bytes": 10776,
+    "sha256": "75ecfb3a92d4506b5c41cd9f60542c8570da33708c7ac2fe2757d95dfa87e927",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/services/script_ingest.py",
+    "bytes": 16488,
+    "sha256": "c642103e9a5c8c7e8ed5b39063c7038b2f3f1e463ef91d108ae4314bb3340602",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/services/shot_detail.py",
+    "bytes": 12282,
+    "sha256": "a447a160edd3fc36eddf6fb7c4b4d9d6bd69c770d002ec60fc50e86d30b87c8f",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/shot_splitter.py",
+    "bytes": 15829,
+    "sha256": "97d0a3d84aa63277178af8597d59527deb11dc4bbac40aeaef2525eae1cff7cc",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/backend/shot_utils.py",
+    "bytes": 3540,
+    "sha256": "7f54cf8682eb9a0cd5434580ec415681bb5a590a7750f9b8d3b9bbbc1e3c1f0b",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/docs/characters.example.json",
+    "bytes": 486,
+    "sha256": "22135c9c6d03c89124324b2209ea1d9494deef35297990c00fe35657aadeb3f0",
+    "mode": 420,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/docs/episode.example.json",
+    "bytes": 1781,
+    "sha256": "eb0a43c11daf9915cdabe0276ad45b5d6fc1d8691b0ca33ef5ee13ef3e9c9506",
+    "mode": 420,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/docs/llm_conversion_prompt.md",
+    "bytes": 5314,
+    "sha256": "f147f6f52ec57c8a395ce5c84492495f4a2600d6bc7f2153a01f6b5345b52504",
+    "mode": 420,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/docs/pr_plugin_design.md",
+    "bytes": 7143,
+    "sha256": "0eed561aa2058132ee6fb8dea9141c484746b6aa39b93b89593ba7f86c0cf332",
+    "mode": 420,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/docs/scene.example.json",
+    "bytes": 700,
+    "sha256": "3294051d450dc5fd8120d1844d822ff344145eac57f95bb0eb73748799034989",
+    "mode": 420,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/docs/scenes.example.json",
+    "bytes": 518,
+    "sha256": "e5575df9e6d7af7c21aae0b87764a565c62ebdbae76616fbda1bed07c92ee2b1",
+    "mode": 420,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/docs/script.example.md",
+    "bytes": 2158,
+    "sha256": "262a60036b83460593b5a16d707f27ecddd91a988583c479d26cd3890d38a2c0",
+    "mode": 420,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/docs/script_format.example.json",
+    "bytes": 2975,
+    "sha256": "6182aab815cd5971e6f0fdcfd8a7784b9624a9f5301876421114daadde87663b",
+    "mode": 420,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/frontend/app.js",
+    "bytes": 423789,
+    "sha256": "ade5d04a38b7aa2b7db36d9acc5873ececa3259a53b284846b63538fd1491a4c",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/frontend/index.html",
+    "bytes": 1453,
+    "sha256": "41a672f5f478844892c7a51be2efcaae0009156d9eaeb64a4fad9d1fb43ff312",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/frontend/style.css",
+    "bytes": 59963,
+    "sha256": "6bf1a5dfa99e358b5283cdb50960a5fe050ca083c16a56ca6de63e841091a1c8",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/requirements.txt",
+    "bytes": 194,
+    "sha256": "72e8869b377cc9e7ec926419d40e988b9690e11dc03037b052384e4362240dac",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/run.py",
+    "bytes": 3423,
+    "sha256": "124ae242082cc2a85d39006801045445ca02d614e31d315c817ddfed7a8d94a4",
+    "mode": 457,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/start.bat",
+    "bytes": 421,
+    "sha256": "3f1085af83ed11854959079ff75ca80c6de4a54fd1fc4aedcc405cee36e21083",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/tests/test_e2e_v1_4_26.py",
+    "bytes": 29196,
+    "sha256": "2d1d47a7c4013eb438d04c02a12492910d9e2f2caf5c91220c247e396e4de73f",
+    "mode": 420,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/tests/test_regression.py",
+    "bytes": 67433,
+    "sha256": "74087df61c74211925bbd61687483bdd21309dafc86cf71d56906b6c9a359029",
+    "mode": 384,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "duanju-gen-enterprise/启动.command",
+    "bytes": 554,
+    "sha256": "b430cf7ecf08d88337d7ea18a25dcc5a66676d19c5c20e25990d40594010d0a6",
+    "mode": 457,
+    "mtime_ns": 1781737366000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/.DS_Store",
+    "bytes": 6148,
+    "sha256": "96febe9c9d654923e22840d532ca1e2432e339723b03e4bdc7abd2b19826f72f",
+    "mode": 420,
+    "mtime_ns": 1790059771898901487
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/CHANGELOG.md",
+    "bytes": 403447,
+    "sha256": "4c4ddf03cd1a5277d922722160e758da3333ac4cfde8b768dd6e4089e6973ecf",
+    "mode": 420,
+    "mtime_ns": 1782097506000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/CLAUDE.md",
+    "bytes": 30893,
+    "sha256": "eea68094fb098d236f44d3e28526119f6d844f83ab5736c340688f511b2aa451",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/DESIGN_v1.0.md",
+    "bytes": 15721,
+    "sha256": "8027997a0f1d9314fcf2ad637eeaf3cc1c08ba2ad075f643af2a6c2887c1ea64",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/README.md",
+    "bytes": 8223,
+    "sha256": "c9cdead76f1e36c4074bc5ec10b3565550a4c6ffd30b2d25426f89bbc6e576bb",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/Start.bat",
+    "bytes": 1092,
+    "sha256": "8fd4b3ed39c368812cc9523689761b9161d53d4787e69734f5b6173530196e5c",
+    "mode": 420,
+    "mtime_ns": 1782097474000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/VERSION",
+    "bytes": 5,
+    "sha256": "df2c82e1b599f199a91a4ead6cbc5b44e5453983b2ebf7b969497d3cabfa1300",
+    "mode": 420,
+    "mtime_ns": 1782097474000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/_接手架构笔记_改代码用.md",
+    "bytes": 8644,
+    "sha256": "3b8357d614e6ba2f2742bd0737f77bb9772c808be32cc3e7863de4e0fca88831",
+    "mode": 420,
+    "mtime_ns": 1781549668000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/.DS_Store",
+    "bytes": 6148,
+    "sha256": "bce2caa3662e1324b4a75171002cd7a7be2afa7917528439356b2b19bf13ec27",
+    "mode": 420,
+    "mtime_ns": 1790059771710603237
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/chat.html",
+    "bytes": 1726,
+    "sha256": "8bc1c9a048d42f10e930d557acc1b7fdc07e1b035382d9455c240d38f2571a79",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/css/agent-card.css",
+    "bytes": 2595,
+    "sha256": "21a8b708437f62b19aee4515dd7f950d3884a9a3c1fec3e7da6249a2412adc47",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/css/dark.css",
+    "bytes": 9223,
+    "sha256": "0b904e3733c7f6b0b92f3a9387a11470c585f7cd3fd68b11047a583f9d16dc74",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/css/editor.css",
+    "bytes": 674,
+    "sha256": "001ef0aea3e4cf25fc09bdaf20d70260283016dac47f25eafb87929f633f406e",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/css/forms.css",
+    "bytes": 2719,
+    "sha256": "9d903b9b90c2dd35c8e184103a12966068a6764403c1dff6a23e98b71badca05",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/css/layout.css",
+    "bytes": 3310,
+    "sha256": "db0c520388cf5276e56ba7812b4626e401703573a8da35163863edf505f21f1f",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/css/main-agent.css",
+    "bytes": 3753,
+    "sha256": "eeff58b032e057ff73417cf455f628d5286fd04f76a0587def6aeb6642313e0c",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/css/markdown.css",
+    "bytes": 2279,
+    "sha256": "4b18dcfe06b5c4bc0b225c96a955756afb2b23bf9351be9da9873ed924ea2e16",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/css/modal.css",
+    "bytes": 1065,
+    "sha256": "5f541e5d7ff461137957ad3ce5a7a7fa75b31c3de66355b1709462346bcbc79e",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/css/project-picker.css",
+    "bytes": 2444,
+    "sha256": "4c12e9eb1a96a4d97dfacc02e03e77994ac4640ff8c4df499c41926443027c8d",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/css/reset.css",
+    "bytes": 640,
+    "sha256": "20a64d9c664ad73d6716924f28b14166e886e8c54d3eeca1ac23fc3d14e06077",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/css/v1-additions.css",
+    "bytes": 53817,
+    "sha256": "89d39a6f809c06b368acd31140cb1f63b07ad2b872ac14d7a79a6c074db7b2ac",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/css/workbench.css",
+    "bytes": 4669,
+    "sha256": "2c54a0da55823e96021e1d751d0f014d49127a561aead1c816c5c58f7af83d2e",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/index.html",
+    "bytes": 3977,
+    "sha256": "a59c343509b09c3463bc55e6b7ce6979950facb79506bb3ff16729138d7fe597",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/chat-page.js",
+    "bytes": 10156,
+    "sha256": "d52b934eec182743122ffd99093e63cc5b799c0cba7849a87abb3b2fb75fb29b",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/components/agent-card.js",
+    "bytes": 18374,
+    "sha256": "1bca56bbc60e823b68d7097dfbd242b934e1a973133eef4d339140520874e14d",
+    "mode": 420,
+    "mtime_ns": 1781736065000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/components/agent-chat.js",
+    "bytes": 5850,
+    "sha256": "1db2d410f89c2ea4a6e364287f8ab4f3272ca3c67cdf016eda430eae2112e056",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/components/agent-panel.js",
+    "bytes": 12735,
+    "sha256": "9460520cab69389176dcef4ca9035471f319c968289302c96aae9a341a3757ae",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/components/annotator.js",
+    "bytes": 3419,
+    "sha256": "aedea6326a9b7029a663716fee4282b3e6e94f69a4958f2663642d4e4cb094b5",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/components/filetree.js",
+    "bytes": 8126,
+    "sha256": "e5aaf62e4165047733ca943eef34b8d9ced6c63ff5764029e57ba8574ee6fb2a",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/components/global-settings.js",
+    "bytes": 8447,
+    "sha256": "f4db06f98a5c63c923cc68601a34791e48ceccf0cfff552d9bae1d39bab654df",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/components/main-agent-panel.js",
+    "bytes": 20650,
+    "sha256": "0ed6616c95ec87328c8ab3e8a4f1ad86a4e98c790b2d7ae5a74f964abe1f0dca",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/components/outline.js",
+    "bytes": 1400,
+    "sha256": "e7c8ffa5ea219787413f8882e01258020037cd5564f68454c1897b3030db1577",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/components/prompt-editor.js",
+    "bytes": 3339,
+    "sha256": "2056299e3b610a491d64fd661153501f47ef2f4423830a65b3d3779d6e56c8f9",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/components/reader.js",
+    "bytes": 38605,
+    "sha256": "c31966e40b3dc1dc95960748e8789a94c5bfe6c6a605844baf3569727e9879d3",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/components/review-runner.js",
+    "bytes": 18068,
+    "sha256": "2ac5a66dece1198237b2fb3d8e1a435ba00c70b36b72986e58b693f9b45dcfe1",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/components/room-runner.js",
+    "bytes": 14045,
+    "sha256": "0a6fe36d6b53699cbf940fccc00fd4a2af3fa5a068f08f9bdfe8d3c06e8e9a89",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/components/selector.js",
+    "bytes": 12451,
+    "sha256": "339631dab952359e9749e9655a62dc7a6ee919b6b16892fecb1717271552953d",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/components/uploader.js",
+    "bytes": 2664,
+    "sha256": "9a3fdf8bb1a9bfdb1aac1973f77ece1cf25821ce2f0bce79f4b24ab8ab12f37f",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/lib/api.js",
+    "bytes": 18238,
+    "sha256": "fd19a81942fbc964d42bfcbb497aaffd19754b6a7d2fc8ddbbc6bdf437a5463c",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/lib/channels.js",
+    "bytes": 3582,
+    "sha256": "6170b51ad6a2d83a0081bb76f29beac7df8053017c5fe50bd75f57cc84f46d78",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/lib/debug-log.js",
+    "bytes": 2439,
+    "sha256": "8548d159bfaea9aefe51fcb9b7ae2115cd096ef5fbef66b5ae4084d258c54d34",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/lib/modal.js",
+    "bytes": 4490,
+    "sha256": "3eb87e24ac6730851cd28313cc36d7c840026bd0480c098e5e1a115546664b5e",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/lib/router.js",
+    "bytes": 1026,
+    "sha256": "17ed50d11c79b6aad0dbff4dc3065440264d8fdcdfc6ce7baa2434d6dbf7be5e",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/lib/run-tracker.js",
+    "bytes": 7365,
+    "sha256": "471090d25b80e5750bc10ae8211c872d10629eb7a0a3f5fa49e0738917167cbd",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/lib/state.js",
+    "bytes": 1865,
+    "sha256": "ec181d35eccd96d987b0b53fd6523898d7e978a13e9368505fb20571c5fa65e2",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/lib/utils.js",
+    "bytes": 2574,
+    "sha256": "d06a38af897baf8c83d67b713fb925823fd9df4c8ca5dfc2e55cd2605615f011",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/lib/ws-client.js",
+    "bytes": 2265,
+    "sha256": "0708f070d69586f247d4182d9c19da131c62465f5c60e4ba65f07e2f8cfc8404",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/main.js",
+    "bytes": 4789,
+    "sha256": "e57f87f27b600b5210dc8dd5591419a9daed4efccf526b3d334d1d64b8933ce5",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/views/agent-manager.js",
+    "bytes": 35534,
+    "sha256": "3544aee1eee21f7cdaa8210e2be3ec517f982083060fe00a773d9d9adbc160ce",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/views/agent-templates.js",
+    "bytes": 13624,
+    "sha256": "31ac268cf8e909fe220c1925254f1f35707ed02d93ed0ac1bed6f8fbecbe7a09",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/views/automation.js",
+    "bytes": 18546,
+    "sha256": "b823e68cb29580fe15d8608c6eb467b4797b2143dcf3d64cfd67d908d8d64e66",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/views/modules.js",
+    "bytes": 7834,
+    "sha256": "fa48908ec260b817d33c28b6a1cdf4622ec7562b53aecb7d3de9d5ee061153ab",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/views/project-picker.js",
+    "bytes": 8296,
+    "sha256": "a25af6a5f9530c71e73dcbe137a045d2e82f804d213d32d4c067fe469a7eabaf",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/views/reference.js",
+    "bytes": 12897,
+    "sha256": "1a95368b38a1f2b15a9e56a46169d47d933012ecfc7520198e5e68d807f54c19",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/views/reviews-manager.js",
+    "bytes": 9986,
+    "sha256": "d8ea37510e7fbca169c74c6b95d6d9b3024810d7bd99f26621e2a7dd844f80ee",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/views/shared-docs-view.js",
+    "bytes": 14551,
+    "sha256": "d8b24726f42b96018016f406e5eaab94117af7dd1c935d8796f2267dcf64beab",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/views/versioned-module.js",
+    "bytes": 74951,
+    "sha256": "3f5b73cdeb9e6570179c552f8724bfb0daa14b6278c763c9950882e6b8f91b51",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/js/views/workbench.js",
+    "bytes": 25342,
+    "sha256": "0719cb8e48384fd2f61a05daf49e7ba21f9026224963a5832547527b2b0e7c38",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/vendor/README.md",
+    "bytes": 822,
+    "sha256": "4d42c8f20e29301b3054344c781f32293567aef2ea1a14c3527c021d7683b960",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/vendor/diff.min.js",
+    "bytes": 17479,
+    "sha256": "c9bd9f7442db093c796b51b62ae199b619c158fd761a4ca9ac85da58a8024b8c",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/client/vendor/markdown-it.min.js",
+    "bytes": 123618,
+    "sha256": "38c70a1e7ca91ab40e2d9e6e60129851a717ed1c7d4acbbdd41bf9503791cf68",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/.DS_Store",
+    "bytes": 6148,
+    "sha256": "b899c21a8254fcca22c198c0088e8492c7253beb39be0f0989b28c973adde42d",
+    "mode": 420,
+    "mtime_ns": 1790059771708758659
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/00_通用层.md",
+    "bytes": 20263,
+    "sha256": "f0fdbd905d8173bf799a6519522042210447f135e52bf1bd0d762dbddfe80104",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/01_设定与总纲层.md",
+    "bytes": 33729,
+    "sha256": "c4814372b0e059fb81222a68473cf19f31cdbbc9403473553d6265aa9bfe5dce",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/02_分集层.md",
+    "bytes": 33242,
+    "sha256": "e2780296291ebedc5522ec3b46a2d1dbc358796e75490b384b6447c959762e2e",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/03_剧本层.md",
+    "bytes": 44334,
+    "sha256": "5870574e76dd233ade7c65a80d97c7054548e41263e6e4bbdc8863199b142d38",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/04_改编层.md",
+    "bytes": 23662,
+    "sha256": "98efc72bea05759c29d782976b23d528b0d51a2a5de97a871445dde5b87573bf",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/05_受众差异化方法论.md",
+    "bytes": 11636,
+    "sha256": "1b940e3d437a4990a1c8adc32412a3526e0a9491da6842e9d89e1b71e247f902",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/06_大纲类避坑方法论.md",
+    "bytes": 19806,
+    "sha256": "1b49639ef7f15fb5e54cf24902850ac7a4016575319ecc56f44ca6e46ec61e18",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/07_分集及剧本类避坑方法论.md",
+    "bytes": 34213,
+    "sha256": "a40e4162a9381a42387f343920d29e4a1af7ff43de4b5c0713f98c26d069ab85",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/08_总纲审查.md",
+    "bytes": 20240,
+    "sha256": "5e53b60c361605e6a0955666d5d56de8526e14c1067983f86be790e97f3ceb14",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/09_分集审查.md",
+    "bytes": 20213,
+    "sha256": "dcbc1bb883d2a5489babacd72c7aa5f4280cf5a0f14cec754caea833e43d293e",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/10_剧本审查.md",
+    "bytes": 17652,
+    "sha256": "049a568671715e0de10c4fad563a35effc5e1f2b402ac281c1c2560233b45360",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/11_台词方法论.md",
+    "bytes": 12787,
+    "sha256": "4f98a64b9d741f13a9ecd69020c4a62187d4c744bce97faac2099f2e6b16e4d6",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/A001_风格5档识别_方法论.md",
+    "bytes": 12021,
+    "sha256": "21e083d51242bc0484eb9d3e0506abd3161c37f37e96beb021681a8b498698f2",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/A002_要素功能性_原文.md",
+    "bytes": 8635,
+    "sha256": "08720328c943fa9434124ef058de1095fc65994dd3178588860a4ec122382729",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/A003_钩子设计与识别_方法论.md",
+    "bytes": 42170,
+    "sha256": "03ad865a8e112eb86b086cd65fba6b10ef580dec04d1a243b9856087dbd1bbe8",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/A004_文件读取边界_防误读纪律.md",
+    "bytes": 4281,
+    "sha256": "4b7ab758e1723c106a4a1eff10ee5c1210a4efb7fdcae7e5b0023c81d1dce4b7",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/A005_分场剧本创作_方法论.md",
+    "bytes": 11591,
+    "sha256": "68c27a56bd78e25357e14bacf0f3e39d54f6f9983874c0641831badb6f6468fa",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/A006_大纲创作_方法论.md",
+    "bytes": 12779,
+    "sha256": "17e4e4ce16bf358d61d2fd10f335507de9d2849f0be590c519effb55cf9678a8",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/A007_大纲审查_方法论.md",
+    "bytes": 10351,
+    "sha256": "af0a4b1f97bb5d22b030c86e50c6e1242ae0c190b260c42078146bd3c473cc67",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/A008_分场剧本审查_方法论.md",
+    "bytes": 10999,
+    "sha256": "e0b9c7488c8b72c4204546ae89e6f11f52c465388f6709ae05ef25539d5db8a9",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/A009_场景与道具设计_方法论.md",
+    "bytes": 9644,
+    "sha256": "6dfb1cbcd8bdefb27b1f14ebdd89d189d8c7a8c9e95129103be9ac0e09acf6be",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/A010_方法论冲突与适用边界_说明.md",
+    "bytes": 4036,
+    "sha256": "53cd0923dacf5163b90992ddf7db135e9a865a23e8f8bdf6c1646b251d5e83c1",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/B001_口播文案_写作方法论.md",
+    "bytes": 15005,
+    "sha256": "f5e64fff36c49cf8c80860895fb74ea02942d888bcbe881ed111e39ad15172da",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/B002_层级思维_口播文案策划方法论.md",
+    "bytes": 26972,
+    "sha256": "86d5dd63475732f5217a7f29da500b930f5145df629187d13a0d00acfb3aa988",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/B003_选题逻辑_心理需求驱动方法论.md",
+    "bytes": 16155,
+    "sha256": "c481286614aa880a6e842929fea2cdebc31e125b0121366047986a25905b7d02",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/B004_文案架构_施工图方法论.md",
+    "bytes": 23093,
+    "sha256": "38c425fb522a5f9ea6823ab3f2e45fbe4647349ede9f95f292b3be1740be9978",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/library/B005_分镜视听_方法论.md",
+    "bytes": 18280,
+    "sha256": "5b92e3b3d2af13899123879f7dd09addfd04f0d2b2669224931ebf4ba8ed7679",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/README.md",
+    "bytes": 2721,
+    "sha256": "7ab454749d40016b0016cb9807d1a158db9f908fd462493287cbf97011aef583",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/context-injector/language-requirement.md",
+    "bytes": 1005,
+    "sha256": "11a0981afee8082c229d35c7bd76f5d993b34fa24e832f8b330a23036effab03",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/context-injector/persona-wrapper.md",
+    "bytes": 187,
+    "sha256": "273d2a673eff4736823cf6ab3a188d35f5878d41c4b5f623210a047da523c25e",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/deliberation/kickoff.md",
+    "bytes": 1604,
+    "sha256": "9190aff73fc1d37e73016477cf32a8e5b5c91bb972dfee5f34af28724ce71c70",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/generation/原创/分集大纲.md",
+    "bytes": 446,
+    "sha256": "226bd719a99648c255d8bead193d0b24910efd347c18b6d0f37491d57c21eed9",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/generation/原创/创意.md",
+    "bytes": 504,
+    "sha256": "afaf0d9940649f54b8d1745341d2bd2d37fdd3dda2bbc3de03609791ada5c4af",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/generation/原创/剧本.md",
+    "bytes": 378,
+    "sha256": "2e215b41986e6cbe3d3e5762bca24b0dbe2a9c01b7f37796730c3f8662770009",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/generation/原创/设定与总纲.md",
+    "bytes": 726,
+    "sha256": "48e707803e4f42a38f41cb5b1d8dc3336c5594d829e9bdafa4893ec304fb3d21",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/generation/改编/分集大纲.md",
+    "bytes": 446,
+    "sha256": "226bd719a99648c255d8bead193d0b24910efd347c18b6d0f37491d57c21eed9",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/generation/改编/剧本.md",
+    "bytes": 170,
+    "sha256": "e897db5eac5952e1d93ecc06022fbed70bf2734a2bbb371d06b0f3a1e01b52f8",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/generation/改编/原始文件.md",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/generation/改编/设定与总纲.md",
+    "bytes": 768,
+    "sha256": "38c99227e68dbe9281f2adb58e93f78906ff64a18ad6c763ef0b9b4fbe1dd029",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/main-agent/system.md",
+    "bytes": 12282,
+    "sha256": "7af00cec9bc509d0eb49cac149c457533578b6730a380999f1850daab4703a52",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/review/general.md",
+    "bytes": 564,
+    "sha256": "77860ccff8467e5cebf7f4c8c2c59276415a5d72fc0f6a9d9e074e89a83823a1",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/review/分集大纲.md",
+    "bytes": 441,
+    "sha256": "e6feaf63bf690f308959ed69696f7fa9dfded6a0438fd3deb16bbeabd6a1df19",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/review/创意.md",
+    "bytes": 522,
+    "sha256": "29e44d9f2890c68bd47f8d3f3a339e83209276a2b90f0df0b43dd5e49edc214d",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/review/剧本.md",
+    "bytes": 481,
+    "sha256": "23661c917fd78f524bd66abba4426877f5ddb7962a49757e2714feaa27c6102e",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/review/设定与总纲.md",
+    "bytes": 469,
+    "sha256": "e04f1bca5bd8be71cd4e9c50cc7d7233edc59b26ab7eadb0da9bcfd19c4cc74e",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/review/资料学习.md",
+    "bytes": 420,
+    "sha256": "8a2174dc4503d1b0e86bef394695c402f8eb339b8a2e0baa149f522561ed6a29",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/video-export/json-registry.md",
+    "bytes": 972,
+    "sha256": "2f1f1c875f9e3a3b7019e85eea95668d68e5055a5d932def76aaa60ea0193160",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/video-export/json-shots.md",
+    "bytes": 5481,
+    "sha256": "2e2a126579806c4c75e9a9f727041ce870e62ba256ace64e94cc6894734cec65",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/prompts/video-export/json-split.md",
+    "bytes": 796,
+    "sha256": "62a684f7bdc7fa94c81c92807e6914c9d88f16062c2da3265ac9f4d7df3879c1",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/AC_BGXS.json",
+    "bytes": 5912,
+    "sha256": "ecc743212ab447321b6f3d940e0cef6f6eb9670573515bcfbcfb651cc56d70a6",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/AC_Origin.json",
+    "bytes": 5854,
+    "sha256": "ae187f87ea57d3c7a9fb37f74139fca7af0411a2cd3cccc049de2ac3c73eee09",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/AC_SL.json",
+    "bytes": 6413,
+    "sha256": "9d321fe12e8d1610c2f1309d286aa9b3fc997fc80f83d20b5d4f9f91f1e85f35",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Audience_Bai.json",
+    "bytes": 7745,
+    "sha256": "eac026ddced3c718b2f742ddf67f1a64d9340e5243397abd3ceff851ab53824a",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Audience_LinXiaoWen.json",
+    "bytes": 6343,
+    "sha256": "6db1c9a8b3cd61eb57c10f627085427dfbaebdfbf8ba62d16a886680f31b2b82",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Audience_Ma.json",
+    "bytes": 7209,
+    "sha256": "36c90e17c932ec10cc9e719eb35c41c1afe506e7ac860ce57edeed7b53bb2c4f",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Audience_SuMan.json",
+    "bytes": 4600,
+    "sha256": "71189e9a0af1e1246fd1633604e4c6ed86040f7ecad78457efcb9d202b4d9472",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Audience_XiaoMi.json",
+    "bytes": 4711,
+    "sha256": "8529a8dbfa72ba3e9a1d882ab4be812ba0248067386826ea2852b61bbcf6c8b5",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Ba_AFen.json",
+    "bytes": 18999,
+    "sha256": "9b89ead97fa7df6eccc82c97de3f9952e39a9f8a439166ff75f107752bff99af",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Ba_AQin.json",
+    "bytes": 8626,
+    "sha256": "18cea1a048c371586dba44de2802a2ce7197888e9ddbc5c544f0651e9542a042",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Ba_AXiang.json",
+    "bytes": 13750,
+    "sha256": "9535feff9e7441a91b9992c3c97241d178539507c70def77e300172b0fdaafd4",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Ba_JiangShi.json",
+    "bytes": 16763,
+    "sha256": "3a6d0744ec54eadf55948e95033cc085809a16a6ff2226e6d4f8453f66a50c23",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Ba_LaoJian.json",
+    "bytes": 28589,
+    "sha256": "a9a24c82fe7a2b24c9a06cb6e0ecae5792c126df21572b3c649ab2e327147a4a",
+    "mode": 420,
+    "mtime_ns": 1781963111000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Ba_LaoPao.json",
+    "bytes": 15899,
+    "sha256": "976e212fea84647a72f3331d83d53bf409c71174f1dab9f32f82697d12fc7576",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Ba_LaoWu.json",
+    "bytes": 14768,
+    "sha256": "a097d26b429ac3869a01c104018d0b2f937866a6921a03689c67e945ac65c70e",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Ba_LaoZhi.json",
+    "bytes": 7824,
+    "sha256": "e6c4280dfc055f5336849031fe11aa4691ff36cb4881e01a49736df0be7d0325",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Ba_LaoZhou.json",
+    "bytes": 7120,
+    "sha256": "9162b38e079455141dd5b431931de5786a64c210dc4e7a6df15e0eca96fca026",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Ba_MiJie.json",
+    "bytes": 15368,
+    "sha256": "49a6125479fe7547383b7d0b0bafbeac7f9e6bc616d107adcafa1c1280699e64",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Ba_WangJingYi.json",
+    "bytes": 14182,
+    "sha256": "006623885f1816e95ce53bb984be972eb6ff27064f17bf3fbbc5270df45d4672",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Ba_XiaoLei.json",
+    "bytes": 10710,
+    "sha256": "41fd051cac99fc73e0b0fbbca76877ca8eb4cea2a7a2c91e698ac66a033e411c",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Ba_XiaoLu.json",
+    "bytes": 8113,
+    "sha256": "fdc8a9afb9f7b7675aeef7d8f483bd30363e2662be73af0bf2477e6088f2d644",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Ba_XiaoQing.json",
+    "bytes": 7427,
+    "sha256": "c55dc396ee45e300cec2de06a547514ba305e04dbfbb59fdb3ccde354520eb16",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/JB_Li.json",
+    "bytes": 5328,
+    "sha256": "5fd935fc7c7256ea91827d5a27951499cd207d7bdc4b18fffd650fc1bdbc15ea",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/LL_FJ.json",
+    "bytes": 5390,
+    "sha256": "d0bde24e4cfdbd7a8e994194d9d0ad8a68468ccdd886d2dabd58e430d87bd488",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/LZ_LogicBG.json",
+    "bytes": 5659,
+    "sha256": "2577d6747aff70c87f566a87d672e1ee91a1de270f37ca165b6c52c78572a573",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Logit_Zheng.json",
+    "bytes": 5781,
+    "sha256": "03266371cc3a5765b1adf25dd369346b5d03f7f31c22d02715be4071182b8e58",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/MX_BGXS.json",
+    "bytes": 5921,
+    "sha256": "16390dac2d824cb7dfacca0e9e85718d095641536dbbe43c494a83bb9863c161",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/MX_Origin.json",
+    "bytes": 5874,
+    "sha256": "fc7d30c5027acd70d480b484797a275ede478252901b0dad00ae31cf2736754b",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/MX_SL.json",
+    "bytes": 6423,
+    "sha256": "420c715ee2c507498ce58fab47224b5da213f46fc4a33530760d38adb1d7c8ad",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Writer_Cheng.json",
+    "bytes": 5409,
+    "sha256": "1df2acd9a14ea5c5133521286c3d3afaab66170b4289cca254ea9b3f66e69002",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/Writer_MengXia.json",
+    "bytes": 5432,
+    "sha256": "0a4864f6019dddcb48780a48be6bad014848cf8dca9f2229c95ebcb137d7a5d5",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents/XS_BG.json",
+    "bytes": 2520,
+    "sha256": "5c323432c598116eb71f9b1a37223fd05c46159a28b2fd4db057b6d767092696",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/data/templates/agents-order.json",
+    "bytes": 481,
+    "sha256": "b63a85abac815bafcec42f247887cf4da4f1c54a2657f117fd5c278edc1262e5",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/package-lock.json",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/package.json",
+    "bytes": 636,
+    "sha256": "3bb05e13885c09a8015292e06415a9967d74767f1e5fd7b5405b03735d2af06f",
+    "mode": 420,
+    "mtime_ns": 1782097474000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/scripts/postinstall.js",
+    "bytes": 3659,
+    "sha256": "b5e28a3d6daa0ec9bee191ce6e4c85b9ca2c3742de3d232d889a418693d6c6e3",
+    "mode": 420,
+    "mtime_ns": 1781532691000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/adaptation-source-api.js",
+    "bytes": 6236,
+    "sha256": "7f720ae9df15f754ccc282655cdcdd836fb881b72a8159b4efc15ac1aa9530f9",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/agent-api.js",
+    "bytes": 5966,
+    "sha256": "1ab32d1c928e4fb3131c836f6005e1134f9484b4b5c553db3e802dd171f3e7f3",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/agent-supervisor.js",
+    "bytes": 6737,
+    "sha256": "a680847d0552be093235a1150164e411c685c1a8cddf5c039ec89d5cac89e066",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/agent-templates-api.js",
+    "bytes": 4260,
+    "sha256": "9b486207987ce647764931a829afe8782f4dfa77ffbe44850c148498b7d6f8ca",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/channels.js",
+    "bytes": 8512,
+    "sha256": "d042c2791a8d8c09e2b93baca9639071c0e547d46d5de7de05c7fbec37ee62c9",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/claude-usage.js",
+    "bytes": 9135,
+    "sha256": "95292fb3a61e30816258998b2390b803a46283670ff25bcfffc5624a399088c8",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/context-injector.js",
+    "bytes": 14062,
+    "sha256": "84045ce80f08facf9dd9030ce80def3bec6ed35a8ea2413f852791a2dc2b8312",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/deliberation-team.js",
+    "bytes": 17154,
+    "sha256": "dc977df4a2d0bfd78b15a29ac9472285083b9d1948d187ef221359bb731ba85f",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/export-api.js",
+    "bytes": 7371,
+    "sha256": "ad99d131a4e8e757b030b438e6494c236f5528c83a0f135f52f0630661b95ed0",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/external-agent-runner.js",
+    "bytes": 44457,
+    "sha256": "a5d8cb4219c531fee0a2e09d797836c7424e7ef2b07cffc7cb7f5a75d39ff22c",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/external-tools.js",
+    "bytes": 6634,
+    "sha256": "4d55d6004bb67c4463c25021b6f5a33521ba7a1bc446df98c77d937d54d68b00",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/gemini-cli-runner.js",
+    "bytes": 36379,
+    "sha256": "3f93f31ad600e0d4fbe8d63cf488049730db8a1747c579c7e3bda5c4a4f442c2",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/gemini-quota.js",
+    "bytes": 3241,
+    "sha256": "2048a656786586b6d3c3d5822aa2bb2a33cfb048c4f926e052e991148759fd4f",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/index.js",
+    "bytes": 28920,
+    "sha256": "b04a5ba1d657994eb5f9b691b0ebb214843ddd8f159576af1648e5067d7aa8d3",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/logger.js",
+    "bytes": 3217,
+    "sha256": "2fd3b50c7ee2b16a0bf3e4cfbba8ca16eae898fff51f531dcc705737c1d7c447",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/main-agent-dispatch.js",
+    "bytes": 3643,
+    "sha256": "0ae5f9af329a50372dd302ebecdeb23def3435c0c6434f8e480a011a5f7b713d",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/main-agent-prompt.js",
+    "bytes": 14820,
+    "sha256": "daf8b9882bbb6bf1d6d02fe6de421d270d41e89fd88d9575af3627d4e693667c",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/main-agent-session-sync.js",
+    "bytes": 3975,
+    "sha256": "fce7520091c876e1e0d4c71bacdc82749a5ede42d00f6527a1a07eff69f45d9b",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/main-agent.js",
+    "bytes": 22438,
+    "sha256": "9129562f2ae50afc53dd57374a28a5f618e9cc8b9c2d807d1984d4fd322ae969",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/mcp-dispatch-server.js",
+    "bytes": 5547,
+    "sha256": "e1ba6059227de0787c147dd0739a3ac628ffbed69b4b5f0ebf9ea42cb9171cdb",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/migrate-source-versioned.js",
+    "bytes": 3964,
+    "sha256": "e14004248f24b14f09b2ea0359064e3279ce2ce428c29775c929c59475eb628b",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/module-engine.js",
+    "bytes": 31620,
+    "sha256": "c60d1fed964cd4cc79f96fe8528ccdae450208594b43104aefa92db9bea8d9ba",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/outline-pipeline-api.js",
+    "bytes": 1892,
+    "sha256": "91e12670eb9ae39b6c13a798541a760a907e231369f8f9bd42d919e55191feec",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/outline-pipeline.js",
+    "bytes": 8698,
+    "sha256": "ebf24cce206902cd318cb1ac91d404b00ce64ce654504ff22113bc88d7a64516",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/project-api.js",
+    "bytes": 10987,
+    "sha256": "36ec29aa2fccb04b293889b57e56276e6b0a7a022f61da5eb752964f1728dcf2",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/project-file-api.js",
+    "bytes": 12079,
+    "sha256": "2aca2c84031ddd75f827d721d361e4533af6285da3e1b17b2e5ed9be46001f0e",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/prompt-history-api.js",
+    "bytes": 4558,
+    "sha256": "c6883863f5375cd2bf12264a303cf6e1a2282fb07ddcf239d6c98302108cee74",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/prompt-loader.js",
+    "bytes": 1072,
+    "sha256": "844a0c64d9fb7116ecf1530fd614398a4e7acb6402d3202f71e688df2cb0f250",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/prompt-templates.js",
+    "bytes": 7180,
+    "sha256": "f558dbb6ba7ce31d838bef39e2f8dbca04db3d9e0a7b875242ae6ff1b49fcef6",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/providers-api.js",
+    "bytes": 6859,
+    "sha256": "8bd0706a8006ad82d9a2167b0571f6e3489659322b724f0bd1a0ac0063d80651",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/reference-engine.js",
+    "bytes": 9994,
+    "sha256": "32e86bf2eb6e851861c2b8be3fa044e6c3959ea1047b162fabc7e0d109bf62a8",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/required-reads-api.js",
+    "bytes": 3224,
+    "sha256": "15fdcf99dfcf5d1c95e6ddceb24cb30eb0811ca310d29e3a96de66db4fe50cb3",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/review-engine.js",
+    "bytes": 36014,
+    "sha256": "77769a1891eaf71267588b3ce6da90d49b31856e877b381ae2275b9f0d508c6c",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/safe-path.js",
+    "bytes": 2932,
+    "sha256": "89b189f596beeacc2f89ee885b55d8529aed5d22bb5c1a1fb9f784feda9d9152",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/segment-engine.js",
+    "bytes": 16406,
+    "sha256": "326a4cba4f23d702a7f6715165f017a8088f1469cc93479518f9a1bf0abbe423",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/segment-state-api.js",
+    "bytes": 5675,
+    "sha256": "68e0dc7de1f6dc1cd1b4ed8cc952a996ecdb79b8dd9fb24ef5063014b381112c",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/shared-docs-api.js",
+    "bytes": 7522,
+    "sha256": "6026872546e5df45784ed796e26fa97bf77b6c6d8fcb8fb4615866d233bde0a9",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/sub-agent-runner.js",
+    "bytes": 53214,
+    "sha256": "0577104e8d0747f1cf4e7f0b3842878b9edfcf26a5cb9a53aecd218a12a65046",
+    "mode": 420,
+    "mtime_ns": 1782084882000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/upload-api.js",
+    "bytes": 13831,
+    "sha256": "6b1c5e967aa9c0429ebedc52342dd8662e2fdb0c5adb99b33c3056070318f2a5",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/version-store.js",
+    "bytes": 16444,
+    "sha256": "20847af6f39e4e0ffc7cd9289ce5aa84568e3fd2433bee72408d081766fb0648",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/video-export-api.js",
+    "bytes": 3368,
+    "sha256": "5619bc4e3e239e74bdd001cc62217a66a3c658747a4ccedfda4786681f2063cc",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/video-export-engine.js",
+    "bytes": 14804,
+    "sha256": "5df3453b600787550515e92de1d8e268649488b9f4576b33c0a2ec0a2d8daade",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/workflow-engine.js",
+    "bytes": 14005,
+    "sha256": "9654899bb4c0186c3de9b80328940032cfb66edb826b9a62bd875ac7bc6ba09d",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/server/ws-hub.js",
+    "bytes": 887,
+    "sha256": "720c16340c75fde048bb3c310ac684f173b66f9ae6fc11ee2513069c9b253969",
+    "mode": 420,
+    "mtime_ns": 1781532690000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/workbench.config.json",
+    "bytes": 2027,
+    "sha256": "a2776006e28b0771b01ea9fd359ce355a12423c489d2e2c486b0a98a1331fbc4",
+    "mode": 420,
+    "mtime_ns": 1782082479000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/workbench.config.json.example",
+    "bytes": 2035,
+    "sha256": "5e140fa1adf46192b3b9941b95b69f4332f17c0bfbd17256184d4d5543ad1121",
+    "mode": 420,
+    "mtime_ns": 1782081714000000000
+  },
+  {
+    "path": "screenwriter_workbench_v1.8.8/启动.command",
+    "bytes": 1455,
+    "sha256": "98db90e95905181c0b3dbaef9290bb1227e0040b1db23f833959ebbba5411b10",
+    "mode": 493,
+    "mtime_ns": 1782097474000000000
+  }
+]

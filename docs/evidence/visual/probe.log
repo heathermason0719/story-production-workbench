@@ -1,0 +1,34 @@
+[db.init] 项目索引加载完成: 0 个项目
+{"probe": "api_env_mask", "status": 200, "returned": {"LLM_API_KEY": "synt****2345", "WANQING_API_KEY": "synthetic-wanqing-key-12345", "IMAGE_API_KEY": "short-key"}}
+{"probe": "metadata_update_secret_leak", "status": 200, "api_env": {"LLM_API_KEY": "synthetic-llm-key-12345", "WANQING_API_KEY": "synthetic-wanqing-key-12345", "IMAGE_API_KEY": "short-key"}, "raw_env_present": false}
+{"probe": "static_database_exposure", "status": 200, "sqlite_header": "SQLite format 3\u0000", "cors": "*", "synthetic_keys_recovered": {"LLM_API_KEY": "synthetic-llm-key-12345", "WANQING_API_KEY": "synthetic-wanqing-key-12345", "IMAGE_API_KEY": "short-key"}}
+{"probe": "project_query_overridden", "status": 200, "intended_project": 2, "actual_project": 1, "actual_notes": "written from B context"}
+{"probe": "dangling_selected_video", "status": 200, "stored": {"selected_video_id": 987654}}
+{"probe": "cancel_overwritten_by_completion", "cancel_http": 200, "before": {"status": "failed"}, "after": {"status": "done", "error": "用户手动取消"}, "inserted_image": 1}
+{"probe": "duplicate_dispatch_same_job", "job": 1, "spawned": [[1, 3], [1, 3]]}
+[启动] 重启 image_pending worker script_id=3 job_id=1
+[启动] 重启 image_pending worker script_id=3 job_id=2
+[启动] 重启 image_pending worker script_id=3 job_id=3
+[启动] 孤儿任务处理：恢复 3 个，标失败 0 个
+{"probe": "orphan_recovery_cap_bypass", "configured_cap": 1, "spawn_count": 3}
+{"probe": "two_creator_lost_update", "status": 200, "final_lines": [{"type": "action", "speaker": null, "state": null, "content": "Synthetic action", "line_id": 1}, {"type": "action", "content": "creator B addition"}]}
+{"probe": "bridge_ingest_synthetic-export.json", "first_id": 4, "repeat_id": 5, "episodes": 2, "shots": 2, "required_refs": [{"required_refs_json": "{\"characters\": [{\"name\": \"小林\", \"variant\": \"常服\"}], \"scene\": {\"name\": \"书房\", \"variant\": \"日\"}}"}, {"required_refs_json": "{\"characters\": [{\"name\": \"小林\", \"variant\": \"常服\"}], \"scene\": {\"name\": \"书房\", \"variant\": \"日\"}}"}], "refs_status": {"1": {"required": 2, "linked": 0, "missing": ["角色：小林[常服]（素材未生成）", "场景：书房[日]（素材未生成）"]}, "2": {"required": 2, "linked": 0, "missing": ["角色：小林[常服]（素材未生成）", "场景：书房[日]（素材未生成）"]}}}
+{"probe": "bridge_ingest_synthetic-export.md", "first_id": 6, "repeat_id": 7, "episodes": 2, "shots": 2, "required_refs": [{"required_refs_json": "{\"characters\": [{\"name\": \"小林\", \"variant\": \"常服\"}], \"scene\": {\"name\": \"书房\", \"variant\": \"日\"}}"}, {"required_refs_json": "{\"characters\": [{\"name\": \"小林\", \"variant\": \"常服\"}], \"scene\": {\"name\": \"书房\", \"variant\": \"日\"}}"}], "refs_status": {"1": {"required": 2, "linked": 0, "missing": ["角色：小林[常服]（素材未生成）", "场景：书房[日]（素材未生成）"]}, "2": {"required": 2, "linked": 0, "missing": ["角色：小林[常服]（素材未生成）", "场景：书房[日]（素材未生成）"]}}}
+{"probe": "duplicate_episode_ingest", "status": 500, "body": "Internal Server Error", "projects_before": 7, "projects_after": 7}
+{"probe": "negative_duration_ingest", "shots": [{"duration": -9.0}]}
+{"probe": "scale_60_episodes_1800_shots_smoke", "ingest_seconds": 0.088, "refs_status_seconds": 0.046, "refs_status_http": 200, "shots": 1800}
+{"probe": "atomic_config_fallback_bypass", "project_key": "synthetic-llm-key-12345", "project_getter_base": null, "client_base": "https://global.invalid/v1", "client_model": "global-model"}
+[llm.chat] provider=openai_compat model=gpt-4o base_url=(default)
+{"probe": "llm_mock_mode_does_not_gate_calls", "mock_mode": "true", "real_transport_branch_called": true, "response": "fake-transport-response"}
+{"probe": "actual_v2_foreign_keys", "tables": {"episodes": [], "scenes": [], "shots": [], "videos": [], "images": [], "script_lines": []}}
+[generate-video-v2] 拼装的 prompt:
+附加参考：@图片1（（用户上传））。
+【分镜故事脚本】
+【视频内容】：
+△Synthetic action
+△creator B addition
+
+[generate-video-v2] seedance mock 模式占位
+{"probe": "real_mode_unconfigured_video_mock", "status": 200, "provider": "mock", "file_suffix": ".mp4", "bytes_are_png": true}
+{"probe": "export_synthetic_mock_asset", "copy_http": 200, "copy_result": {"target_dir": "/private/tmp/visual_export_4at5svcz", "project_dir": "/private/tmp/visual_export_4at5svcz/Synthetic updated", "copied_count": 1, "failed_count": 0, "failed": [], "total": 1}, "zip_http": 200, "zip_entries": ["Synthetic updated/第1集/1-1-1-001.mp4"], "png_with_mp4_extension_in_zip": true}
+PROBE_EXIT=0

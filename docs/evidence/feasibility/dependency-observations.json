@@ -1,0 +1,11 @@
+{
+  "package": "tldraw",
+  "version": "5.2.5",
+  "declared_license": "SEE LICENSE IN LICENSE.md",
+  "metadata_url": "https://registry.npmjs.org/tldraw/5.2.5",
+  "official_source": "https://tldraw.dev/community/license",
+  "package_archive_attempt": "incomplete download; not used as source evidence",
+  "license_url": "https://unpkg.com/tldraw@5.2.5/LICENSE.md",
+  "license_sha256": "4575c72988945bb8fe9a205a096866cb1ccda2908b0fdee96a967c08e3bfd3dd",
+  "interpretation": "Pinned package LICENSE redirects to upstream main license; official current docs require production license key. Candidate default is Excalidraw; tldraw integration optional, legacy unmarked drawing snapshots select tldraw. No full dependency license clearance."
+}

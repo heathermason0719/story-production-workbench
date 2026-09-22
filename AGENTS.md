@@ -1,0 +1,70 @@
+# story-production-workbench 工作规则
+
+## 必须遵循的信息导航
+
+处理任何非平凡任务前，**必须先读取 `docs/PROJECT.md` 和 `docs/CURRENT.md`**，无需用户重复提示。前者是目标与边界，后者是已成立、进行中和待验证状态；不要从旧任务总结或供体README推断当前项目状态。
+
+仅在修改/推翻已有架构、技术选型、产品边界或数据策略，用户追问“为什么这样做/能否换成”，或拟议改动明显偏离已有方案时，再读取 `docs/DECISIONS.md`。其余文档按下面的任务信号读取，不要求每次通读全部文档。
+
+## 权威文档职责与更新
+
+| 文档/目录 | 唯一职责、谁需要读 | 更新条件 |
+|---|---|---|
+| `README.md` | 面向使用者的稳定入口、可用能力和使用方式 | 实质能力或使用方式稳定改变时；不写日常进度 |
+| `AGENTS.md` | Agent约束、导航、目录和命令 | 工作规则、导航或验证命令改变时 |
+| `docs/PROJECT.md` | 项目目标、产品范围、核心流程和成立条件 | 目标/范围/核心需求改变时；方向性转向还须记录DECISIONS |
+| `docs/CURRENT.md` | 当前实现/验证状态、阻塞、下一步、未决问题Q1～Q9 | 状态实质变化时替换相关内容；不追加开发日记 |
+| `docs/DECISIONS.md` | 重要长期决策的原因、替代方案和影响 | 新的重要决策或替代旧决策时；保留被取代原因 |
+| `docs/audit.md` | 旧快照事实/风险/46项去留及公开供体源码、许可、复用层级比较；选型/抽取/迁移时读 | 新证据或继承评估改变时；不是新产品完成状态 |
+| `docs/domain.md` | 对象、数据责任、修订/状态/命令不变量；数据/API/任务工作读 | 业务合同改变时，同时更新相应验收gate |
+| `docs/architecture.md` | 模块、存储、执行与Codex适配方案；技术实现时读 | 技术边界或机制改变时；理由由DECISIONS保存 |
+| `docs/delivery.md` | P0～P6依赖、工作包和AC01～AC15验收；施工/验收时读 | 拆分、依赖、验收要求改变时；不记录当前进度或重复未决清单 |
+| `docs/evidence/` | 可追溯的源码清单、合成fixture、探针及历史运行结果；查证时读 | 有必要的新验证时补证据索引；不将旧日志覆盖成新结果 |
+
+产品语义以PROJECT和domain为准，技术落实由architecture负责，执行验收由delivery负责。审计事实与目标方案必须区分；实现是否完成只看CURRENT及对应目标的有效证据。文档与代码/配置/测试冲突时先核实真实状态；不因历史文档存在更久就推定其正确。
+
+## 仓库边界与风险
+
+- 主目录 `story-production-workbench` 是目标仓。相邻 `workbench-source-lab` 中两个旧工作台是供体，只读取证；不修改其源码、配置、文档、用户数据或Git状态。
+- 供体启动、安装、测试甚至部分GET/读取函数可能迁移或改写数据。复现必须使用临时副本/合成数据，并先审查副作用。不能只靠旧 `MOCK_MODE` 阻断费用：审计已证实部分LLM路径绕开它。
+- 不因文档中列出P0～P6、供应商适配、迁移或部署方案就认为已获执行授权。当前任务只做用户要求及必要工作；普通实现细节自主决定，真实目标/范围/权限缺口才需询问。
+- 付费AI、图像/视频、远端素材上传、发布、用户资产迁移及破坏性清理需相应授权；不删除或原地覆盖旧资产。普通开发不自动授权commit、push、merge、rebase、tag或deploy。
+- 凭据不得进入版本控制、文档、导出或共享日志；保留的审计日志只包含合成数据。允许正常读取使用任务所需信息，安全判断以信息去向为准。
+- A7整套应用栈仍未冻结；P0a局部实现使用固定Node v22.23.2与内置SQLite，只提供本地身份/命令合同。不得把此实现扩称为修订、人审、任务执行或完整应用。新增build/test/lint命令须在本文件登记。
+
+## 验证命令
+
+工作目录为主仓根。P0a使用 `.node-version` 指定的Node v22.23.2，无第三方npm依赖，无需安装。源码在 `src/`，行为测试在 `tests/`，证据在 `docs/evidence/p0a/`：
+
+```sh
+npm test
+npm run check
+node docs/evidence/p0a/demo.mjs
+npm run evidence:p0a
+```
+
+`check`仅检查语法，不是lint/build；`evidence:p0a`运行测试、示例及临时副本的四项变异检查，并向stdout输出环境、文件散列、断言数与原始结果。测试只用临时合成SQLite；不会更新已保存证据，后续运行不要覆盖 `docs/evidence/p0a/results.json`。内置SQLite在此Node版本仍有ExperimentalWarning，发行与完整崩溃验证未完成。CLI是受信本机工程入口，不是身份认证网关；接口见 [domain](docs/domain.md#p0a-本地身份与命令合同)。
+
+治理/文档修改使用Python 3标准库验证：
+
+```sh
+python3 -B docs/evidence/verify.py
+```
+
+该命令检查全部供体文件身份及Markdown本地文件链接，不验证锚点、网络链接、设计语义或产品功能；无供体快照时不能宣称保全通过。不要把新输出重定向覆盖历史 `docs/evidence/baseline/verification.json`。
+
+只有需要复核相应旧行为时才执行：
+
+```sh
+node docs/evidence/writer/probe.cjs
+node docs/evidence/bridge/probe.cjs ../workbench-source-lab/screenwriter_workbench_v1.8.8
+python3 -B docs/evidence/bridge/parse_probe.py ../workbench-source-lab/duanju-gen-enterprise
+```
+
+W/bridge历史Node环境为v22.23.2；parser探针已在Python3.9.6运行。bridge会刷新其合成输出文件，先确认是否确需重跑。视觉原测试需要Python3.10+及临时依赖、清空凭据/禁网络和子进程的隔离设置，**必须先读 `docs/evidence/visual/README.md` 的步骤**，不能在原目录直接跑。文档任务不机械重复供体测试，只有目标/输入/环境变化或新疑点才补对应验证。
+
+## 文档维护纪律
+
+不为一次任务另建报告、handoff或平行版本。新增长期文档前检查现有责任归属，确有独立职责才新增并补此表。状态变更更新CURRENT即可，不联动重写README；更改范围/技术决策/数据合同则按责任表同步。历史 `delivery-review.json` 的文件路径与散列指审计交付时快照，不能为匹配后续治理而重写历史。
+
+预览/临时QA异常不能单独判为产品故障；只有目标环境可复现或有实际可用性受损证据时才修复。范围外问题先报告，不擅自顺手修改。

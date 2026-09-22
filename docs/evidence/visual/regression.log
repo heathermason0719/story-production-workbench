@@ -1,0 +1,132 @@
+[db.init] 项目索引加载完成: 0 个项目
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_upload_and_parse
+  ✅ t_get_episode_no_422
+  ✅ t_shot_detail
+  ✅ t_initial_all_assigned
+  ✅ t_mode_isolation
+  ✅ t_thumbnail
+[resync] episode #1 修复 3 行误释放的占用
+[startup] 一次性修复 3 行历史误释放占用（跨所有项目）
+  ✅ t_startup_resync
+  ✅ t_scene_dedup_compound_time
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+[release-line] shot #3 占用 2 行，按line_id释放 1 行
+  ✅ t_release_line_only_target
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+[release-line] shot #1 占用 3 行，按line_id释放 1 行
+  ✅ t_edit_then_delete_no_misrelease
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+[release-line] shot #1 占用 3 行，按line_id释放 1 行
+  ✅ t_edit_persist_then_delete_self_releases
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+[image-gen] owner=prop#1 role=base 最终 prompt = '现代都市短剧道具特写，单件物品居中构图，纯色简洁背景。金色铜质怀表，深棕色皮革表带。细节清晰可见，光影自然，无人物干扰。1:1 方画幅，影视级产品摄影质感'
+  ✅ t_props_library
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_update_script_content_replaces_structure
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_batch_video_marks_project_active
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=1）
+[batch worker] shot #1 omni refs=0 个 batch_id=batch_video_omni_1790060571461
+[generate-video-v2] 拼装的 prompt:
+【分镜故事脚本】
+【视频内容】：
+△苏若雪站起身，居高临下看着林夜
+苏若雪（冷笑）:林夜，签了吧。
+林夜（平静）:好。
+
+[generate-video-v2] seedance mock 模式占位
+  ✅ t_delete_shot_releases_all
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=1）
+  ✅ t_json_script_format
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=1）
+  ✅ t_split_json_imports
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_md_with_embedded_json
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_cross_episode_prev_shot
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_scene_first_shot_skips_auto_recap
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_vision_media_type_sniff
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+[video-worker] job#1 轮询网络抖动第 1 次（跳过本轮）：[WinError 10060] 模拟超时
+[video-worker] job#1 轮询网络抖动第 2 次（跳过本轮）：[WinError 10060] 模拟超时
+  ✅ t_video_worker_tolerates_transient_net
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+[启动] 重启 image worker script_id=21 job_id=1
+[启动] 孤儿任务处理：恢复 1 个，标失败 0 个
+[image_job #1] worker 启动
+[image_job #1] FAILED: 提交图像任务失败: 'prompt'
+Traceback (most recent call last):
+  File "/private/tmp/visual-audit/source/backend/services/image_gen.py", line 346, in _run_image_job
+    first_payload["prompt"], size=first_payload.get("size", "1024x1536"),
+    ~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'prompt'
+
+  ✅ t_jobs_list_not_filtered_by_script_id
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=1）
+[llm.chat] provider=anthropic_compat model=ep-test base_url=https://gate-test.invalid/v1
+[llm.chat] provider=anthropic_compat model=ep-test base_url=https://gate-test.invalid/v1
+[llm.chat] provider=anthropic_compat model=ep-test base_url=https://gate-test.invalid/v1
+[llm.chat] provider=anthropic_compat model=ep-test base_url=https://gate-test.invalid/v1
+[llm.chat] provider=anthropic_compat model=ep-test base_url=https://gate-test.invalid/v1
+[llm.chat] provider=anthropic_compat model=ep-test base_url=https://gate-test.invalid/v1
+[llm.chat] provider=anthropic_compat model=ep-test base_url=https://gate-test.invalid/v1
+[llm.chat] provider=anthropic_compat model=ep-test base_url=https://gate-test.invalid/v1
+  ✅ t_llm_global_concurrency_gate
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=1）
+[启动] 重启 image_pending worker script_id=23 job_id=1
+[启动] 孤儿任务处理：恢复 1 个，标失败 0 个
+[image_job #1] worker 启动
+[image_job #1] FAILED: 提交图像任务失败: 'prompt'
+Traceback (most recent call last):
+  File "/private/tmp/visual-audit/source/backend/services/image_gen.py", line 346, in _run_image_job
+    first_payload["prompt"], size=first_payload.get("size", "1024x1536"),
+    ~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'prompt'
+
+  ✅ t_active_owner_jobs_includes_image_video
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=1）
+[wanqing_image] model=ep-test size=1024x1024 refs=0 quality=- n=1
+[wanqing_image] model=ep-test size=1024x1024 refs=1 quality=- n=1
+[wanqing_image] model=ep-test size=1024x1024 refs=2 quality=- n=1
+  ✅ t_wanqing_image_path
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=1）
+  ✅ t_recap_prev_shot_mode_isolation
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=1）
+  ✅ t_thumb_path_traversal_blocked
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_image_n_forced_to_one
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_json_import_validation
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_dangling_ref_detected_on_delete
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_cancel_jobs_on_owner_delete
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_cancel_jobs_on_reimport
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+[queue] script_id=32 job#1 未知 kind='totally_unknown'，标失败
+  ✅ t_unknown_kind_job_failed
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_stale_recap_on_tailframe
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_json_empty_shot_built
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_json_syntax_error_message
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_json_md_embedded_syntax_error
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+[refs] 镜头 #1 收集到 0 张参考图: []
+[generate_shot_frame] refs=0 张: [{'kind': 'character', 'name': '苏若雪', 'missing': '未抽定妆照'}, {'kind': 'character', 'name': '林夜', 'missing': '未抽定妆照'}]
+[image-gen] owner=shot#1 role=shot_first_frame_target 最终 prompt = '短剧镜头单帧静态图，写实风格人像/场景，电影感光影。[LLM 未配置 - 跳过] # 项目风格约束\n（未配置）\n\n# 前情提要\n（无）\n\n# 出场角色（已自动附带定妆照作参考图）\n-。面部清晰，焦点突出，光影自然。竖屏 9:16'
+  ✅ t_fcfe_frame_force_sync
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_reorder_shots
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_reorder_episodes
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✅ t_orig_num_and_manual
+
+回归套件 42 项全部通过 ✅

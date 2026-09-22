@@ -1,0 +1,22 @@
+{
+  "audit_date": "2026-09-22",
+  "platform": "macOS-15.7.4-x86_64-i386-64bit",
+  "donors": [
+    {
+      "name": "screenwriter_workbench_v1.8.8",
+      "git_present": false,
+      "file_count": 194,
+      "source_files_excluding_vendor": 94,
+      "source_lines_excluding_vendor": 23029,
+      "has_installed_dependencies": false
+    },
+    {
+      "name": "duanju-gen-enterprise",
+      "git_present": false,
+      "file_count": 54,
+      "source_files_excluding_vendor": 36,
+      "source_lines_excluding_vendor": 29491,
+      "has_installed_dependencies": false
+    }
+  ]
+}

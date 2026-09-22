@@ -1,0 +1,12 @@
+{
+  "name": "story-production-workbench",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": { "node": "22.23.2" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/core.mjs && node --check src/cli.mjs",
+    "evidence:p0a": "node docs/evidence/p0a/verify.mjs"
+  }
+}

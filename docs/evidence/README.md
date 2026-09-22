@@ -1,0 +1,112 @@
+# 证据索引
+
+E0～E12审计基线为2026-09-22；E13是后续P0a正式实现子集的独立验证。此目录保留可复查的历史观察，核验供体事实时按需读取；新验证应补索引，旧原始结果不改写。目标与当前状态分别见 [PROJECT](../PROJECT.md)、[CURRENT](../CURRENT.md)。从本仓根目录执行下列命令；供体原目录保持只读。不要直接在供体运行服务、安装或测试，启动/读取路径也可能触发迁移。
+
+## 证据表
+
+| 编号 | 范围与结果 | 文件 |
+|---|---|---|
+| E0 | 两个无Git源码快照、249个lab文件身份；环境与代码统计 | [原始manifest](baseline/source-manifest.json)、[环境](baseline/environment.json) |
+| E1 | W主要流程、持久化、CLI、文档偏差；80 JS语法通过 | [报告](writer/README.md)、[语法逐文件结果](writer/syntax-check.json) |
+| E2 | W真实文件/业务函数和注册handler；正向控制C1、F1～F7离线观察；exit0 | [探针](writer/probe.cjs)、[日志](writer/probe.log) |
+| E3 | V原regression 42/42、E2E A～E五场景，exit0；mock/ASGI及静态前端断言 | [报告及完整命令](visual/README.md)、[回归](visual/regression.log)、[E2E](visual/e2e.log) |
+| E4 | V额外HTTP/SQLite/模拟竞态；12组问题、19项输出观察；exit0 | [探针](visual/probe.py)、[结果](visual/probe-results.json)、[日志](visual/probe.log) |
+| E5 | W→JSON/MD→V解析；B01～B09：2集正向、7类缺口/规模观察；exit0 | [跨仓报告](bridge/README.md)、[Node结果](bridge/node-results.json)、[Python结果](bridge/python-results.json) |
+| E6 | V承接E5真实HTTP入库2集/2镜/2需求引用，重复新建；60集1800镜纯数据冒烟 | E4中的bridge_ingest、scale条目；不代表媒体生产负载 |
+| E7 | 本机Codex仅版本/help，无模型任务；官方来源核对 | [版本](baseline/codex-version.txt)、[exec](baseline/codex-exec-help.txt)、[app-server](baseline/codex-app-server-help.txt)、[迁移依据](../architecture.md#codex-的角色与迁移路径) |
+| E8 | 全部源文件散列/大小/权限/mtime与清单比对、Markdown本地链接检查 | [校验脚本](verify.py)、[审计交付时校验结果](baseline/verification.json)；后续治理的最新检查读命令输出，不覆盖此历史结果 |
+| E9 | 原Dreamina本地抽帧函数+真实ffmpeg9.0.1，B10提前一秒反例；exit0 | [探针](bridge/local_media_probe.py)、[结果](bridge/local-media-results.json)、[说明](bridge/README.md)；仅临时合成媒体，无供应商 |
+| E10 | 审计交付时的独立文档复核、4项合同修订和P0依赖补齐；当时Markdown身份 | [复核记录](baseline/delivery-review.json) |
+| E11 | 20个公开仓库固定commit筛选/重点源码审计、许可及维护样本；drama-skills 37单测与LumenX 3原方法探针 | [来源/身份](public-donors/sources.json)、[外部CI/许可补证](public-donors/external-observations.json)、[自写验证器](public-donors/checks.py)、[执行结果](public-donors/check-results.json)；比较结论归属 [audit](../audit.md#公开供体比较与建设策略) |
+| E12 | A薄核心/B影策：四场景草模、原仓储9个顶层测试、2组原TS函数观察及改造面/许可映射 | [场景](feasibility/scenarios.json)、[结果](feasibility/results.json)、[源码/依赖身份](feasibility/source-map.json)、[Go日志](feasibility/canvas-results.log)、[依赖许可补证](feasibility/dependency-observations.json)；结论见 [有限比较](../audit.md#薄领域核心与影策底座可行性比较) |
+| E13 | P0a身份/命令：16项测试、101断言、4项变异检查；20进程、跨项目、回滚、重开；仅本地合成数据 | [源码与环境绑定结果](p0a/results.json)、[输入fixture](p0a/fixture.json)、[验收器](p0a/verify.mjs)、[可观察示例](p0a/demo.mjs)、[初始失败证据](p0a/red.log) |
+
+W、V行号均以E0散列对应的文件为准。R证据是本次执行观察，S证据是源码结构事实，U是未知；无需从旧README猜测。历史测试中后台worker错误、最初探针异常和mock边界已在各报告解释，不将其藏成“所有功能通过”。
+
+## 复现最短入口
+
+```sh
+node docs/evidence/writer/probe.cjs
+node docs/evidence/bridge/probe.cjs /Users/xiaobaimac/Developer/workbench-source-lab/screenwriter_workbench_v1.8.8
+python3 -B docs/evidence/bridge/parse_probe.py /Users/xiaobaimac/Developer/workbench-source-lab/duanju-gen-enterprise
+python3 -B docs/evidence/verify.py
+```
+
+W probe每次创建独立tmp项目，runner均为stub。bridge probe加载原始纯代码、替换child_process，合成fixture写在bridge目录；重新运行会更新该**合成证据文件**，不会修改供体或用户资产。V需要Python3.10+和依赖：严格遵循 [V隔离步骤](visual/README.md#执行范围和隔离)，先创建tmp副本再执行。其 [freeze](visual/environment-freeze.txt)记录本次环境；首次安装使用requirements下限解析，不声称是旧作者原始依赖锁。后续复现实验应优先用记录的精确版本，并保存新的环境差异。
+
+除依赖包安装和官方文档读取外，验证不访问外部网络。未复制真实.env/config/session或用户媒体；日志中的key全部由探针定义，字符串含synthetic或short-key。隔离是针对已审查代码的VM白名单/Python audit hook，加本次受限工具环境；不宣传为适用于任意恶意代码的通用沙箱。
+
+## 来源保全
+
+E0记录源字节、mode和mtime，不记录文件内容；包括配置文件散列以确认未变，但不保存其内容。初始manifest之后，最终verify同时检查新增/删除文件和散列变化；没有Git仓库就不运行初始化/提交来制造历史。若供体后来变更，应新增一次明确版本的证据基线，不能把新结果套到这次快照。
+
+E10中的 `docs/product.md` 路径与文件散列是审计交付时的历史快照；该文档已按治理职责合并迁入 `docs/PROJECT.md`。E8/E10不校验后续文档仍与旧版一致，不能为匹配新结构而重算历史散列。运行日志、fixture和源码manifest保持原记录；治理导航可按当前职责维护。
+
+E0～E12验收边界：工程审计、能力选择与方案，不是新工作台完成证据。E13只证明P0a子集；没有修复旧系统、迁移资产或验证真实模型/供应商及浏览器体验。
+
+## E11 公开供体复核范围
+
+E11与E0～E10旧快照运行证据独立。公开搜索、GitHub元数据/源码和许可下载为只读网络访问；第三方源码保存在外部临时目录，未纳入本仓。sources.json记录固定commit、重点文件SHA256、最近最多30提交及明确命名规则的测试文件清单；这些清单不是测试覆盖率。Storyboarder/MoneyPrinter使用源码树+指定文件，其余固定归档提取文本并跳过大文件/媒体，不声称逐行覆盖所有源码。临时源码可能被系统清理，长期查证用固定URL和散列重新获取，不依赖临时绝对路径。
+
+本次命令（退出码0，Python 3.9.6）：
+
+```sh
+python3 -B docs/evidence/public-donors/checks.py /private/tmp/workbench-donor-research
+```
+
+复现输入目录需按sources.json的temporary_directory_name/source放置对应commit文本。脚本先核所列输入文件散列，再执行drama-skills的tests.test_structural_validators、tests.test_voice_direction，共37项；LumenX仅抽取ComicGenPipeline的两个原方法，以合成对象验证3项边界，未导入应用或provider。环境变量清空，写入限制到新建临时目录，Python audit hook阻断socket/子进程；这是针对已审查代码的受限验证，不是任意恶意代码的通用安全沙箱。禁止直接把整仓测试发现/启动脚本加到此命令中。
+
+本次未安装外部项目依赖、启动服务、访问用户项目或调用付费AI。影策CI单独记录为上游观察；其他候选测试主要做源码检查。没有运行完整应用/浏览器/全部上游测试，不能把37+3写成20个产品验收通过。E11新增结论只更新当前比较，不覆盖历史E8/E10或重跑旧供体。
+
+## E12 薄核心与影策有限比较
+
+仅E12安装了外部临时Go工具链和最小GORM/SQLite依赖。没有修改E11候选、W/V或在主仓引入第三方产品源码。主仓保留自写探针/场景和证据；候选原代码及编译产物在临时目录，完整后端和前端均未启动。
+
+可直接执行的纯本地入口：
+
+```sh
+python3 -B docs/evidence/feasibility/thin_core_probe.py
+node --disable-warning=ExperimentalWarning docs/evidence/feasibility/canvas_ui_probe.mjs /private/tmp/workbench-donor-research/ddcat-ai__open-ai-canvas/source
+```
+
+[A草模](feasibility/thin_core_probe.py)只用标准库/合成SQLite，所有数据落临时目录。[TS探针](feasibility/canvas_ui_probe.mjs)用Node v22.23.2剥离类型并在VM运行原纯函数，外部URL/category辅助函数均为无IO替身，测试代码不运行React、fetch或供应商。
+
+[B切片准备器](feasibility/prepare_canvas_slice.py)接受候选source根与一个**不存在的外部临时目录**，按source-map核每个原文件散列再复制，拒绝覆盖已有目录；例如：
+
+```sh
+python3 -B docs/evidence/feasibility/prepare_canvas_slice.py /private/tmp/workbench-donor-research/ddcat-ai__open-ai-canvas/source /private/tmp/workbench-feasibility/reproduction-slice
+```
+
+Go 1.25.0工具链及归档校验值在source-map。最小go.mod/go.sum也在其中；编译前在外部切片下载所列依赖，之后用清空环境、临时GOPATH/GOCACHE、GOTOOLCHAIN=local、GOWORK=off、GOPROXY=off编译：`go test -c -o <temporary binary> ./internal/repository`。运行编译产物时设置FEASIBILITY_SCENARIOS为本仓场景文件的绝对路径，参数为：
+
+```sh
+<temporary binary> -test.run 'TestFeasibility|TestTaskLeaseFencesExpiredAndReclaimedWriters|TestClaimTaskProviderCancellationOnlySucceedsOnce' -test.v
+```
+
+[B自写测试](feasibility/canvas_contract_test.go)有7个顶层函数（其中一个含两个Selected策略子测试），加两个上游测试共9个顶层通过。运行环境清空凭据，只访问合成临时SQLite；测试切片没有链接app/provider/网络客户端。嵌套macOS sandbox-exec被环境拒绝，未获OS禁网保证，不把此限制藏成“强隔离全应用测试”。
+
+本轮证据的restart指SQLite连接重开；unknown只是状态/诊断及禁止再领取，未做真实供应商对账。A没有认证、预算、outbox投递、文件媒体、完整迁移/备份或多worker崩溃测试；B的依赖为最小切片，非完整上游锁。单个检查通过仅证明对应关系/原行为；不表示P0/P4/60集生产验收完成。原型、日志和source-map的边界统一见results.json。
+
+[候选保全清单](feasibility/candidate-preservation.json)记录E12开始时2355个已下载源文件的散列、mode和mtime_ns；结束时库存及各项一致。W/V仍由E0与verify.py检查249个文件；没有重跑或覆盖E11测试及旧审计结果。
+
+## E13 P0a 身份与命令验收
+
+正式源码在 [核心](../../src/core.mjs) 与 [CLI](../../src/cli.mjs)，没有复制E12草模或第三方供体代码。测试使用临时合成SQLite，纯本地，无模型/供应商/用户数据。输入含 [固定JSON fixture](p0a/fixture.json) 及 [身份测试](../../tests/core.test.mjs)、[存储/多进程测试](../../tests/storage.test.mjs) 内的合成生成器。Node版本由 `.node-version` / package.json固定，无第三方依赖锁需要安装。
+
+从主仓根运行：
+
+```sh
+npm test
+npm run check
+node docs/evidence/p0a/demo.mjs
+node docs/evidence/p0a/verify.mjs
+python3 -B docs/evidence/verify.py
+```
+
+已保存的 [results.json](p0a/results.json) 含目标源码/测试/fixture/相关权威文档的SHA256、Node/SQLite/系统版本、完整命令及退出码、TAP测试输出、实际断言计数和示例JSON。断言数由测试断言包装器在执行时计数，不按源码静态估算。验收器检查运行前后目标字节不变；后续重跑仅向stdout输出，不覆盖历史结果。结果文件本身不进入自身散列。
+
+初始 [red.log](p0a/red.log) 是“重开重放仍只有一个身份和事件”测试在未实现命令时的预期失败（1项，退出1）；不是全部测试都经历RED的声明。四项隔离副本变异分别移除幂等参数校验、元数据预期版本校验、事件失败回滚及父类型约束，对应测试均以实际断言失败捕获，主源码不改写。变异运行退出1是检测成功，正常测试和验收器退出0。
+
+证据覆盖：跨项目读写/事件隔离与拷错库拒绝；相同显示编号不合并身份；20进程同键仅一个对象/事件及20个独立身份；两请求争用同一元数据版本仅一成功；SQLite触发器注入事件写入失败后业务/收据一并回滚；关闭/新进程重放保持原返回；60集身份分页；非法路径/schema/字段及P0b/执行命令拒绝。示例直观输出一项目、一集、一次重放后的同一objectId、两条事件序号。
+
+局限：仅AC01命令/查询/路径子集、AC04命令子集及AC02元数据并发补证；不关闭完整gate。没有P0b修订/分支/采用/成员认证、P0c导入、P0d备份；没有媒体文件、worker/outbox投递、真实服务、完整崩溃矩阵或浏览器。声音对象只有身份，60行不是生产规模验收。内置SQLite仍为实验性接口，发行/打包未验；本机根目录是受信配置，不防同OS用户恶意文件系统竞态。供体249文件保全仍由独立verify.py核验，旧日志保持原样。

@@ -1,0 +1,336 @@
+{
+  "schema": 1,
+  "candidate": "ddcat-ai/open-ai-canvas",
+  "commit": "af6633047c65e3dcb8f0785857da76b3b3cb7419",
+  "source_scope": "unchanged selected model/repository files, not complete backend build",
+  "compiled_upstream_files": [
+    {
+      "path": "backend/internal/model/asset_category.go",
+      "sha256": "9821600e25c9f91c7c2dae5a7611201ee3a2f6b3825760d96604955c2350ee57",
+      "bytes": 926
+    },
+    {
+      "path": "backend/internal/model/cloud_agent.go",
+      "sha256": "34f5907929c20858a023cb09aaa5aff9a4df507dc85ce9490065939afb92ad46",
+      "bytes": 3081
+    },
+    {
+      "path": "backend/internal/model/cloud_agent_resource_lease.go",
+      "sha256": "dc041a9e7ca9028996e6b3c1681428710cae698caac0548f6ae06bea9222f87d",
+      "bytes": 465
+    },
+    {
+      "path": "backend/internal/model/credit_cost.go",
+      "sha256": "769464af9b03caa1093c1afadb81fea55e73a7c45e286a16325d576740d7ab3d",
+      "bytes": 1205
+    },
+    {
+      "path": "backend/internal/model/model_sku.go",
+      "sha256": "6c6f37237e35666794e7a6d91d10263f39bf8e12468f2ab227d5a1553654c5ee",
+      "bytes": 869
+    },
+    {
+      "path": "backend/internal/model/models.go",
+      "sha256": "2660e097dadc6d0351ad8c13eba18f180e148ef3fe27fa0606958d1b09f4cdd2",
+      "bytes": 7847
+    },
+    {
+      "path": "backend/internal/model/models_agent_lesson.go",
+      "sha256": "38424cf6a86ff71e300520f5b5d27ced76ac0de1e69224aa87dfa5fb9c548f15",
+      "bytes": 1390
+    },
+    {
+      "path": "backend/internal/model/models_agent_memory_setting.go",
+      "sha256": "d2397cc06ce95fd5f28543d62ababb95a42cc54abe491e7d986bc0269f82e462",
+      "bytes": 1494
+    },
+    {
+      "path": "backend/internal/model/models_agent_profile.go",
+      "sha256": "410f5eae90c3942f39ca5f1ca83c4b4384d6c8e0e237a8ff24fa1601501c82a3",
+      "bytes": 1059
+    },
+    {
+      "path": "backend/internal/model/models_canvas_history.go",
+      "sha256": "cb03c7c67d9e0bcb7f8ce8b7bd5d87eea203613bb77864922ca281da37491244",
+      "bytes": 1310
+    },
+    {
+      "path": "backend/internal/model/models_channel.go",
+      "sha256": "bb8b4324db35d5bedaa8d4190838ca3ae1aad8e7501083a22081da4c34b686f8",
+      "bytes": 10636
+    },
+    {
+      "path": "backend/internal/model/models_creation.go",
+      "sha256": "aba61242c5b2f70f442686f1b8bcd63e239e8abd6c33b3a9063f1f32722de4ce",
+      "bytes": 2427
+    },
+    {
+      "path": "backend/internal/model/models_finance.go",
+      "sha256": "813509ce1d8dcaee40e73143736d3a50c30df9a153faac136a622cd79d160a18",
+      "bytes": 8524
+    },
+    {
+      "path": "backend/internal/model/models_identity.go",
+      "sha256": "df94ba8abbb0f07c58810694bd7efb5169998ea2b7ec4edc8f81b1d2108817ed",
+      "bytes": 2504
+    },
+    {
+      "path": "backend/internal/model/models_logical_model.go",
+      "sha256": "4204a3e811f79019904222f681dd33c06943f76f3a1273fe5b5a8613085259f6",
+      "bytes": 6774
+    },
+    {
+      "path": "backend/internal/model/models_payment.go",
+      "sha256": "c01a85fa7804c3f54be599f53d320ee5e0d3a54a2e1b19593a481855ef86a37c",
+      "bytes": 9941
+    },
+    {
+      "path": "backend/internal/model/models_platform.go",
+      "sha256": "a70c923e64c705eeaca3fecf673bebd5afb11cd021c64c3790359c7cc33b131a",
+      "bytes": 9766
+    },
+    {
+      "path": "backend/internal/model/models_plugin.go",
+      "sha256": "39d0ae85d0bf0b1768dd89e689a2da2baf0e45e53a6c66b98f85d801bc61cfce",
+      "bytes": 1086
+    },
+    {
+      "path": "backend/internal/model/models_project.go",
+      "sha256": "c9f347417bba4edc683f569fee7247e79d64cfc42768298a7cfddf486d2322fe",
+      "bytes": 28894
+    },
+    {
+      "path": "backend/internal/model/models_task.go",
+      "sha256": "28257f72d006ab7ee5d298d929cadc1b72be60c039ee7353c43fb21f289b8f94",
+      "bytes": 6998
+    },
+    {
+      "path": "backend/internal/model/project_asset_identity.go",
+      "sha256": "f8ff50af796152cb43bd58c65d3a1d6be1a2d82e27462cdd3a5de4019301c95e",
+      "bytes": 430
+    },
+    {
+      "path": "backend/internal/model/task_execution.go",
+      "sha256": "8d1dd49d87879e0397851b5a6b38d2e0b2939729a22f60145f590d2ae92608fe",
+      "bytes": 1208
+    },
+    {
+      "path": "backend/internal/model/timeline_task_type.go",
+      "sha256": "cc163ec02beac9e5e1197586a03430d010a523379df56e106a58d89e15e7352b",
+      "bytes": 380
+    },
+    {
+      "path": "backend/internal/model/volcengine_ark.go",
+      "sha256": "f6b01c0aab06146d783287dce10b9a01077ad4f7e361cd2ecf5c11161d910b12",
+      "bytes": 564
+    },
+    {
+      "path": "backend/internal/repository/canvas_history.go",
+      "sha256": "9b9e8facee350bbcd04dc98e75d3dac9b3ea16817fa44894d4940fe745024760",
+      "bytes": 5443
+    },
+    {
+      "path": "backend/internal/repository/project_character.go",
+      "sha256": "7d378a5e4633c78851f1b89e7b445c70c1f026ca11044df0f0e51390c30b4aa1",
+      "bytes": 6880
+    },
+    {
+      "path": "backend/internal/repository/provider_task_cancellation_test.go",
+      "sha256": "1a40f0b022f2bc08b21c1ba853018d3f94d3a660361c34df507c4fbdb33a2655",
+      "bytes": 1230
+    },
+    {
+      "path": "backend/internal/repository/repository.go",
+      "sha256": "5db16c8a23f1431762d7ce9781422d620fc61141143e78cb44381b2f96a4db13",
+      "bytes": 104397
+    },
+    {
+      "path": "backend/internal/repository/resource_reference.go",
+      "sha256": "c399a71d4087176915f203a5aae2abc27e91c65292600442c5f05964d51c494b",
+      "bytes": 20143
+    },
+    {
+      "path": "backend/internal/repository/task_lease_fencing_test.go",
+      "sha256": "2a792ed84ba7a9b9a6d917c4747b00a9d17af9081c20690c9fef446b1069106a",
+      "bytes": 2792
+    }
+  ],
+  "reviewed_files": [
+    {
+      "path": "backend/internal/app/project_workflow.go",
+      "sha256": "a1cbd5b71d1a56a1d6ad202dda62f6cc4543e128db8785794b0fa5478f9ee067",
+      "bytes": 26068
+    },
+    {
+      "path": "backend/internal/app/project_shot.go",
+      "sha256": "f322425203d17b31230b81dff3d9dafe01ca6f464d121895dd2958fe0aad56ce",
+      "bytes": 17527
+    },
+    {
+      "path": "backend/internal/app/project_workbench_read.go",
+      "sha256": "5bd6858437addafb3302be5ef561605b33696a96d990a30d3481355ecc9c39aa",
+      "bytes": 15470
+    },
+    {
+      "path": "backend/internal/app/project_character.go",
+      "sha256": "a64a827ad2f1a06ad1c45ddbb9bd4c6a3ba0513a005357a9aa3a01a307fe6223",
+      "bytes": 25225
+    },
+    {
+      "path": "backend/internal/app/task_worker.go",
+      "sha256": "6551dad1749d8e9af1b91ef72870f3ea04ff8b60c6b573290650dda9959e4807",
+      "bytes": 15303
+    },
+    {
+      "path": "backend/internal/app/task_terminal.go",
+      "sha256": "7a44a2d6a54f3f4ce6c03e87bee76088529cff6dad4544a3f51fbbc967319d08",
+      "bytes": 11183
+    },
+    {
+      "path": "backend/internal/app/task_lifecycle.go",
+      "sha256": "5401be450fe969b155cbd76955c194567d235ec1f8282a0e25f83deca0b3fe53",
+      "bytes": 8474
+    },
+    {
+      "path": "backend/internal/app/provider_task_recovery.go",
+      "sha256": "79bf91eb0978f49d4473614ca6ed4b6873378a02ef9414fbf946a689fc1fa4a6",
+      "bytes": 8188
+    },
+    {
+      "path": "backend/internal/repository/project_character.go",
+      "sha256": "7d378a5e4633c78851f1b89e7b445c70c1f026ca11044df0f0e51390c30b4aa1",
+      "bytes": 6880
+    },
+    {
+      "path": "backend/internal/repository/repository.go",
+      "sha256": "5db16c8a23f1431762d7ce9781422d620fc61141143e78cb44381b2f96a4db13",
+      "bytes": 104397
+    },
+    {
+      "path": "web/src/types/timeline.ts",
+      "sha256": "6853a0762e81340a2a37e4747293bbe8506b483c79a8579398aa5c90f4206da4",
+      "bytes": 3807
+    },
+    {
+      "path": "web/src/pages/projects/detail/workflow-shot-references.ts",
+      "sha256": "3b891d9fa2ca0d4f93b57cc04be8ab062e3226644a452a6aa904359ae34af0f1",
+      "bytes": 10576
+    },
+    {
+      "path": "web/src/pages/projects/detail/workflow-shared.tsx",
+      "sha256": "c59482edba4e05f1188e7100e618a9db6ff9b6541c3263cb20d2d36f8936a242",
+      "bytes": 5362
+    },
+    {
+      "path": "web/src/pages/projects/detail/workflow-stage-views.tsx",
+      "sha256": "b9aea0a8dd5624c227e435f681b314b161b2ae04ea4bd06b509fe6c15b29c4d1",
+      "bytes": 5435
+    },
+    {
+      "path": "web/src/pages/projects/detail/workflow-production-workbench.tsx",
+      "sha256": "39ac90ad4ea803e95c61159d60e55820baad456968112d4169228d4edcbac9ee",
+      "bytes": 61739
+    },
+    {
+      "path": "web/src/pages/projects/detail/chapter-storyboard-production.ts",
+      "sha256": "d6523c8075c7a4342332a7661d698fd6b322fadb6b4504a8bf383aaad66fc13c",
+      "bytes": 7981
+    },
+    {
+      "path": "web/src/services/api/projects.ts",
+      "sha256": "05781c738bd5af24fe07401b1cb416f7fd994db54fbad957d2de76278fb35561",
+      "bytes": 24038
+    },
+    {
+      "path": "web/src/lib/canvas/canvas-drawing-engine.ts",
+      "sha256": "6e6c85aa78283ddf1438265cdff20fcb3d4be56d8e1bbf4c36f2c8ecda35a9d8",
+      "bytes": 1190
+    },
+    {
+      "path": "web/src/components/canvas/canvas-drawing-tldraw-editor.tsx",
+      "sha256": "e676a0878816faf922732f58016e216e81339ae8aa7c87451e9129dd440f42b3",
+      "bytes": 3278
+    },
+    {
+      "path": "web/package.json",
+      "sha256": "75bb107d051725440519ee7231de186c80c86d1a0017562a5a19db93ee889430",
+      "bytes": 5770
+    },
+    {
+      "path": "backend/go.mod",
+      "sha256": "cc623310aff705bb4efe85e98dd078a737d02f827dd2d9fd33f137c5be71693e",
+      "bytes": 2832
+    },
+    {
+      "path": "backend/go.sum",
+      "sha256": "9f2474df8b55abd59d3bd0aed0c6a97018b5a5d6dfae79e930373532d3f78a52",
+      "bytes": 90598
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "f350bcca37351f706632e6ca140091e5e2b28b73f3c7eb3747e468ead61768d9",
+      "bytes": 1124
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "2616393a8b7fc98fba5f3f4e0b1d0a2d6263ec8658acf2af291e1a16fb00ec4d",
+      "bytes": 1169
+    },
+    {
+      "path": "web/src/pages/projects/detail/chapters.tsx",
+      "sha256": "6eb14115be6c7c365454510dac143b85d5fa452206f656ce8f95460d703fda37",
+      "bytes": 63169
+    },
+    {
+      "path": "web/src/lib/timeline/timeline-export.ts",
+      "sha256": "fd634950070be6a199cec92edff63d225fe72e3aea50607004189b755e2dd45a",
+      "bytes": 4942
+    },
+    {
+      "path": "backend/internal/app/project.go",
+      "sha256": "25abe8e606a1d779af187029f459b802c5ed524af3fe30acdf6118ce31181879",
+      "bytes": 23338
+    }
+  ],
+  "slice_go_mod": "module infinite-canvas/backend\n\ngo 1.25.0\n\nrequire (\n\tgorm.io/driver/sqlite v1.6.0\n\tgorm.io/gorm v1.31.2\n)\n\nrequire (\n\tgithub.com/jinzhu/inflection v1.0.0 // indirect\n\tgithub.com/jinzhu/now v1.1.5 // indirect\n\tgithub.com/mattn/go-sqlite3 v1.14.22 // indirect\n\tgolang.org/x/text v0.20.0 // indirect\n)\n",
+  "slice_go_sum": "github.com/jinzhu/inflection v1.0.0 h1:K317FqzuhWc8YvSVlFMCCUb36O/S9MCKRDI7QkRKD/E=\ngithub.com/jinzhu/inflection v1.0.0/go.mod h1:h+uFLlag+Qp1Va5pdKtLDYj+kHp5pxUVkryuEj+Srlc=\ngithub.com/jinzhu/now v1.1.5 h1:/o9tlHleP7gOFmsnYNz3RGnqzefHA47wQpKrrdTIwXQ=\ngithub.com/jinzhu/now v1.1.5/go.mod h1:d3SSVoowX0Lcu0IBviAWJpolVfI5UJVZZ7cO71lE/z8=\ngithub.com/mattn/go-sqlite3 v1.14.22 h1:2gZY6PC6kBnID23Tichd1K+Z0oS6nE/XwU+Vz/5o4kU=\ngithub.com/mattn/go-sqlite3 v1.14.22/go.mod h1:Uh1q+B4BYcTPb+yiD3kU8Ct7aC0hY9fxUwlHK0RXw+Y=\ngolang.org/x/text v0.20.0 h1:gK/Kv2otX8gz+wn7Rmb3vT96ZwuoxnQlY+HlJVj7Qug=\ngolang.org/x/text v0.20.0/go.mod h1:D4IsuqiFMhST5bX19pQ9ikHC2GsaKyk/oF+pn3ducp4=\ngorm.io/driver/sqlite v1.6.0 h1:WHRRrIiulaPiPFmDcod6prc4l2VGVWHz80KspNsxSfQ=\ngorm.io/driver/sqlite v1.6.0/go.mod h1:AO9V1qIQddBESngQUKWL9yoH93HIeA1X6V633rBwyT8=\ngorm.io/gorm v1.31.2 h1:3o8FXNo9v9S858gil+3LlZA1LkCOzgb4g5BL64FgaCo=\ngorm.io/gorm v1.31.2/go.mod h1:XyQVbO2k6YkOis7C2437jSit3SsDK72s7n7rsSHd+Gs=\n",
+  "dependency_scope": "Direct GORM/SQLite driver versions match upstream. Minimal module resolves transitive sqlite3 v1.14.22/x-text v0.20.0; full upstream pins v1.14.48/v0.40.0. Not upstream full-lock build acceptance.",
+  "dependency_license_identities": [
+    {
+      "module": "gorm.io/gorm@v1.31.2",
+      "license_file": "LICENSE",
+      "sha256": "a7535fe9fee1f534b47846eee31be7492c73fb766e6f4fe9433a427e16e147c3"
+    },
+    {
+      "module": "gorm.io/driver/sqlite@v1.6.0",
+      "license_file": "License",
+      "sha256": "59f62caa972078dc1664ce928b5e5d51b78633fc43b78894d2dab83bc504edee"
+    },
+    {
+      "module": "github.com/mattn/go-sqlite3@v1.14.22",
+      "license_file": "LICENSE",
+      "sha256": "afa48e5e64dc610298d80b010ae7a3450f61a79500a9f1d1697ff6dcbbfa1f72"
+    },
+    {
+      "module": "github.com/jinzhu/inflection@v1.0.0",
+      "license_file": "LICENSE",
+      "sha256": "a2e27d9b06edb292d37f31504b59a9f56f5211db26e21873fa060b1184801129"
+    },
+    {
+      "module": "github.com/jinzhu/now@v1.1.5",
+      "license_file": "License",
+      "sha256": "59f62caa972078dc1664ce928b5e5d51b78633fc43b78894d2dab83bc504edee"
+    },
+    {
+      "module": "golang.org/x/text@v0.20.0",
+      "license_file": "LICENSE",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    }
+  ],
+  "toolchain": {
+    "url": "https://go.dev/dl/go1.25.0.darwin-amd64.tar.gz",
+    "sha256": "5bd60e823037062c2307c71e8111809865116714d6f6b410597cf5075dfd80ef",
+    "version": "go1.25.0",
+    "architecture": "x86_64"
+  }
+}

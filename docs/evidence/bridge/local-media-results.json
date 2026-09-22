@@ -1,0 +1,19 @@
+{
+  "id": "B10-local-tail-frame-is-one-second-early",
+  "ffmpeg": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "source_sha256": "42f7749ca17d1ff259d125f1f5d5e312455952d7e7e65f404a4dbddd3a671aab",
+  "synthetic_video": "/private/tmp/story-media-audit-6e9y41k_/red_then_blue.mp4",
+  "helper_pixel_rgb": [
+    253,
+    0,
+    0
+  ],
+  "actual_last_pixel_rgb": [
+    0,
+    0,
+    254
+  ],
+  "source_lines": "dreamina_cli.py:248-254 uses -sseof -1 with one frame",
+  "external_calls": 0,
+  "limitation": "Extracted original functions, not full provider/worker integration."
+}

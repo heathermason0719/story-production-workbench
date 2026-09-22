@@ -1,0 +1,36 @@
+{
+  "review_type": "independent read-only document review + scoped follow-up",
+  "initial_findings": [
+    {
+      "issue": "human authority must be verified, not supplied actorId",
+      "resolution": "trusted member session and action-scoped approval capability; MCP cannot mint; AC05"
+    },
+    {
+      "issue": "batch lacks reviewed visual/script prerequisite",
+      "resolution": "freeze plan revision, ReviewDecision, script revision and Selection; recheck authorize/execute"
+    },
+    {
+      "issue": "budget is untestable promise",
+      "resolution": "ProductionAuthorization and BudgetLedger; atomic reservation, unknown retained, reconciliation; AC12"
+    },
+    {
+      "issue": "backup may contain only manifest",
+      "resolution": "all in-scope blob bytes, original root/network unavailable during restore; AC13"
+    }
+  ],
+  "follow_up": "All four contracts addressed. Remaining P0 authority dependency corrected by including minimal trusted member/approval gateway and AC05 authority subset in P0b. B10 bounds verified.",
+  "final_markdown_sha256": {
+    "README.md": "8d34fa1780320c2535156dae8d4102859e86352e3b93411f68b325cba7da826a",
+    "docs/architecture.md": "e9073f1bd305c527d3fae6069375d1b60a62cb91794c3cb08137d8b088081596",
+    "docs/audit.md": "df57150a2aa1fd3ed855362b7e24a195821e9c57b22ee6e7e8ecfc9b270c066e",
+    "docs/delivery.md": "2e27cd7470e35dbd85066408d84a9d768f327997c63565a72189282f69d69cf0",
+    "docs/domain.md": "da56e64feb4d58bbffdfdf32f4eae59353998d90e95c5848d4fdfdaf14c6a625",
+    "docs/evidence/README.md": "a8f5723457f47ff0b3c09e50ef840c49d3b16db1d788ff95f6de2b755ce83955",
+    "docs/evidence/bridge/README.md": "9f37285ed3749d724e034f6259a501a4c0b371a7ce69a59a17a879561de1f96f",
+    "docs/evidence/bridge/synthetic-export.md": "ab1dfb89736f63c6329a66736167ec0d696291fbe4ba700c0397cb7d3a690964",
+    "docs/evidence/visual/README.md": "e7e786780e30ae05e451fa5aa8e2397f8601741c5a175d5836011ca5d100322f",
+    "docs/evidence/writer/README.md": "82b09128be0ded90cee3cea7c063da9c759d4f14d5dcabc00cfbfc2d26bc7575",
+    "docs/product.md": "c091e8afe4434fafe82a68d75bfb3834fc2020475947b20a7f3b73059a54c9c5"
+  },
+  "limitations": "Document/evidence consistency review, not new product implementation, model/provider/browser/real asset validation."
+}

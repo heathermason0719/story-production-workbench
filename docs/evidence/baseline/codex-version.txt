@@ -1,0 +1,6 @@
+codex-cli 0.155.0-alpha.9.2
+
+STDERR:
+WARNING: proceeding, even though we could not create PATH aliases: Operation not permitted (os error 1)
+
+EXIT_CODE=0

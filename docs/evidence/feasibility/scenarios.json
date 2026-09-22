@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "purpose": "Same semantic scenarios for thin-core sketch and pinned canvas source probes; no production acceptance claim",
+  "series": {"episodes": 60, "old_appearance_through": 10, "fact_start": 12, "fact_end": 16, "locations": ["station", "home"]},
+  "short": {"duration_ms": 12000, "audio_roles": ["dialogue", "narration", "sfx", "music", "ambience"], "timebase": {"rate": 1000}},
+  "takes": {"old": "take-1", "new": "take-2", "derived": "take-3", "branch": "main"},
+  "tasks": {"modalities": ["image", "video", "audio"], "cases": ["restart_known_remote", "unknown_without_receipt", "cancel_late_result", "expired_writer", "duplicate_result"]}
+}

@@ -1,0 +1,231 @@
+{
+  "observation_date": "2026-09-22",
+  "canvas_ci": {
+    "url": "https://github.com/ddcat-ai/open-ai-canvas/actions/runs/35701616287",
+    "commit": "af6633047c65e3dcb8f0785857da76b3b3cb7419",
+    "jobs": [
+      {
+        "name": "Resolve build version",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Validate release metadata",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "Quality checks / Backend checks",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Initialize containers",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-go@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Install redis-server for integration tests",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check formatting",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run Go tests",
+            "conclusion": "success"
+          },
+          {
+            "name": "Ensure dependency-backed tests were not skipped",
+            "conclusion": "success"
+          },
+          {
+            "name": "Upload Go test timings",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-go@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Stop containers",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "Quality checks / Payment plugin artifacts",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify canonical payment packages",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run docker/setup-qemu-action@v3",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Run docker/setup-buildx-action@v3",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Build and execute payment packages for every image platform",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "Quality checks / Web checks",
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run oven-sh/setup-bun@v2",
+            "conclusion": "success"
+          },
+          {
+            "name": "Reject leftover package manager lockfiles",
+            "conclusion": "success"
+          },
+          {
+            "name": "Install dependencies",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check formatting",
+            "conclusion": "failure"
+          },
+          {
+            "name": "Typecheck",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Lint retired Ant Design APIs",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Run tests",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Director P0 Chrome E2E",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run oven-sh/setup-bun@v2",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "Build ${{ matrix.image }} (${{ matrix.arch }})",
+        "conclusion": "skipped",
+        "steps": []
+      },
+      {
+        "name": "Publish ${{ matrix.image }} manifest",
+        "conclusion": "skipped",
+        "steps": []
+      },
+      {
+        "name": "Publish release assets",
+        "conclusion": "skipped",
+        "steps": []
+      }
+    ],
+    "scope": "Upstream CI observation, not locally executed and not proof of full production behavior"
+  },
+  "canvas_upstream_license": {
+    "url": "https://github.com/basketikun/infinite-canvas/blob/890ba95858bbb13496d23978003716656109abb2/LICENSE",
+    "observation": "MIT at named upstream relicensing commit; preserve copyrights and downstream NOTICE"
+  },
+  "waoowaoo_historical_check": {
+    "tag": "v0.4.1",
+    "observation": "Root listing had no LICENSE; sampled README and package did not establish permissive license. No conclusion that older code can be reused as MIT."
+  },
+  "external_primary_sources": [
+    {
+      "url": "https://ffmpeg.org/legal.html",
+      "observation": "License depends on enabled components; GPL/nonfree build flags materially affect redistribution"
+    },
+    {
+      "url": "https://opentimelineio.readthedocs.io/en/latest/tutorials/otio-file-format-specification.html",
+      "observation": "Use OTIO library rather than hand-coded JSON writer; not renderer or guaranteed NLE roundtrip"
+    },
+    {
+      "url": "https://www.elastic.co/licensing/elastic-license",
+      "observation": "EL2 restrictions include providing software as hosted/managed service exposing substantial features; not a blanket noncommercial prohibition"
+    },
+    {
+      "url": "https://wonderunit.com/thoughts-on-free-and-open-source/",
+      "observation": "Published licensing intentions/exceptions are not sufficient evidence of unmodified MIT grant for pinned source"
+    }
+  ]
+}

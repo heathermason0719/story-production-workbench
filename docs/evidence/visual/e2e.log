@@ -1,0 +1,54 @@
+
+=== Scenario A：新流程项目 ===
+[db.init] 项目索引加载完成: 0 个项目
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✓ 上传 md → script_id=1
+  ✓ has_structured_assets=1, title='新流程测试剧本'
+  ✓ 角色库 from_script=1 / variants 正确 (2 个角色)
+  ✓ 场景库 from_script=1 / variants 正确 (1 个场景)
+  ✓ refs-status: required=3 linked=0 missing=['角色：苏若雪[律所装]（素材未生成）', '角色：林夜[商务西装]（素材未生成）', '场景：律所[清晨]（素材未生成）']
+  ✓ auto-link 无图时报缺失：1 个镜头有缺
+  ✓ 模拟生图：3 张 diff 图入库（labels = variants）
+  ✓ 给苏若雪挂上音色文件
+  ✓ auto-link 第二次：1 个 shot 的 refs 变化（3 图 + 1 音色）
+  ✓ omni_refs 结构完整：displayUrl + character_id + has_voice + 音色 ref
+  ✓ refs-status: required=3 linked=3 ✅
+  ✓ auto-link 幂等：第三次 refs_added=0
+  ✓ 替换语义：删图重生 + auto-link → 同角色只剩 1 张（最新那张）
+  ✓ 老格式 ref 兼容：image_id 反查 owner → dedupe 正确
+  ✓ base 重抽：老 base 自动降级为 diff[历史版本-1]，base_image_id 指向新图
+  ✓ upload-image base 路径也走降级逻辑（编辑器✂入口）
+  ✓ diff 重抽：老同名 diff 改为 「商务西装-旧1」，新图保留原 label
+
+=== Scenario B：老流程项目 ===
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✓ 上传纯文本 → script_id=2
+  ✓ has_structured_assets=0
+  ✓ 角色 from_script=0 (共 1 个)
+  ✓ refs-status 空对象 → shot-row 不显示状态点
+  ✓ auto-link 拒绝（400）：'本项目不含结构化资产数据，无法自动关联。请重新上传带 ```json``` 代码块的 md，或用 import-characters / import-scenes / import-episode 任一接口导入结构化数据。'
+
+=== Scenario C：分模块导入 ===
+[启动] 队列调度器已启动（v2 per-project，初始 ACTIVE=0）
+  ✓ 建最小新项目 script_id=3（带种子角色）
+  ✓ 角色导入 added=1
+  ✓ 场景导入 added=1
+  ✓ 单集导入 ep_num=5 shots=1
+  ✓ 覆盖 ep_num=5：replaced=True scenes=2
+  ✓ 单场新增 5-3 ok
+  ✓ type 防错 ok
+
+=== Scenario D：md 边角情况 ===
+  ✓ 无 format_version 的 json 块 → 不识别为 JSON
+  ✓ 坏 JSON 块 → 不识别为 JSON，不抛异常
+  ✓ 多个 ```json``` 块 → 命中含 format_version 的那个
+  ✓ 纯 JSON 文本（无 ``` 包裹） → 识别为 json
+
+=== Scenario E：前端代码审计 ===
+  现有 _isSecretUnlocked() 调用 11 处（这些是风格约束等老用途）
+  ✓ JSON 路径上没有 unlock 残留
+  ✓ 'state.currentScript?.has_structured_assets' 出现 8 次
+  ✓ 'hasStructured' 出现 3 次
+
+==================================================
+✅ v1.4.26 端到端验证全部通过

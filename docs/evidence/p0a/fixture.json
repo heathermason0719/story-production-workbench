@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "purpose": "P0a synthetic identity and idempotency only; no revision, adoption, media or execution",
+  "projectId": "00000000-0000-4000-8000-000000000001",
+  "commands": [
+    {
+      "projectId": "00000000-0000-4000-8000-000000000001",
+      "commandId": "00000000-0000-4000-8000-000000000101",
+      "type": "createProject", "expectedVersion": null,
+      "payload": { "name": "合成作品-v1- / ../名称不是路径" }
+    },
+    {
+      "projectId": "00000000-0000-4000-8000-000000000001",
+      "commandId": "00000000-0000-4000-8000-000000000102",
+      "type": "createObject", "expectedVersion": null,
+      "payload": { "kind": "Episode", "name": "第一集", "displayNumber": 1 }
+    }
+  ]
+}

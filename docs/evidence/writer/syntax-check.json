@@ -1,0 +1,406 @@
+{
+  "command": "node --check <each JS file>",
+  "count": 80,
+  "results": [
+    {
+      "file": "client/js/chat-page.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/components/agent-card.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/components/agent-chat.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/components/agent-panel.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/components/annotator.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/components/filetree.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/components/global-settings.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/components/main-agent-panel.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/components/outline.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/components/prompt-editor.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/components/reader.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/components/review-runner.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/components/room-runner.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/components/selector.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/components/uploader.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/lib/api.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/lib/channels.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/lib/debug-log.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/lib/modal.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/lib/router.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/lib/run-tracker.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/lib/state.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/lib/utils.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/lib/ws-client.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/main.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/views/agent-manager.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/views/agent-templates.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/views/automation.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/views/modules.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/views/project-picker.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/views/reference.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/views/reviews-manager.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/views/shared-docs-view.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/views/versioned-module.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "client/js/views/workbench.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "scripts/postinstall.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/adaptation-source-api.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/agent-api.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/agent-supervisor.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/agent-templates-api.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/channels.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/claude-usage.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/context-injector.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/deliberation-team.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/export-api.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/external-agent-runner.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/external-tools.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/gemini-cli-runner.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/gemini-quota.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/index.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/logger.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/main-agent-dispatch.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/main-agent-prompt.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/main-agent-session-sync.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/main-agent.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/mcp-dispatch-server.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/migrate-source-versioned.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/module-engine.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/outline-pipeline-api.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/outline-pipeline.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/project-api.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/project-file-api.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/prompt-history-api.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/prompt-loader.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/prompt-templates.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/providers-api.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/reference-engine.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/required-reads-api.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/review-engine.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/safe-path.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/segment-engine.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/segment-state-api.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/shared-docs-api.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/sub-agent-runner.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/upload-api.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/version-store.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/video-export-api.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/video-export-engine.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/workflow-engine.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "file": "server/ws-hub.js",
+      "exit_code": 0,
+      "stderr": ""
+    }
+  ]
+}

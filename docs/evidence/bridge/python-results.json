@@ -1,0 +1,77 @@
+{
+  "python": "3.9.6 (default, Apr 30 2025, 02:07:18) \n[Clang 17.0.0 (clang-1700.0.13.5)]",
+  "checks": [
+    {
+      "file": "synthetic-export.json",
+      "episodes": 2,
+      "beats": 2,
+      "required_refs": [
+        {
+          "characters": [
+            {
+              "name": "小林",
+              "variant": "常服"
+            }
+          ],
+          "scene": {
+            "name": "书房",
+            "variant": "日"
+          }
+        },
+        {
+          "characters": [
+            {
+              "name": "小林",
+              "variant": "常服"
+            }
+          ],
+          "scene": {
+            "name": "书房",
+            "variant": "日"
+          }
+        }
+      ]
+    },
+    {
+      "file": "synthetic-export.md",
+      "episodes": 2,
+      "beats": 2,
+      "required_refs": [
+        {
+          "characters": [
+            {
+              "name": "小林",
+              "variant": "常服"
+            }
+          ],
+          "scene": {
+            "name": "书房",
+            "variant": "日"
+          }
+        },
+        {
+          "characters": [
+            {
+              "name": "小林",
+              "variant": "常服"
+            }
+          ],
+          "scene": {
+            "name": "书房",
+            "variant": "日"
+          }
+        }
+      ]
+    },
+    {
+      "id": "B07-duplicate-episode-identity-not-rejected",
+      "episodes": 3,
+      "reference_keys": 2
+    },
+    {
+      "id": "B08-negative-duration-accepted-by-parser",
+      "duration": -10
+    }
+  ],
+  "external_calls": 0
+}
