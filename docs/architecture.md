@@ -101,7 +101,7 @@ JSON/A/B的场次先保存为带semanticType与来源的Document候选，镜头�
 
 ### P0d 局部实现
 
-[backup](../src/backup.mjs)复用固定Node与内置SQLite，无新增依赖和schema迁移。对准确匹配的v1/v2/v3 schema，在 `BEGIN IMMEDIATE` 下读取全部表/序列并扫描全部blob；锁保持到复制/复核结束，同项目Core写入等待。WAL中已提交事务通过SQLite读取，不能直接复制打开的metadata.sqlite。先验证源关系/内容，转换认证关联散列，再以本地已知schema重建新DB，避免空闲页或WAL带出历史凭据。决定、人、grant身份、收据、事件和所有创作内容保持；认证标识的精确转换见 [P0d合同](domain.md#p0d-一致性备份与新目录恢复合同)。该取舍及代价见 [A10](DECISIONS.md#a10-p0d-逻辑快照与认证材料隔离)。
+[backup](../src/backup.mjs)复用固定Node与内置SQLite，无新增依赖；备份/恢复本身不迁移源schema。对准确匹配的v1/v2/v3/v4 schema，在 `BEGIN IMMEDIATE` 下读取全部表/序列并扫描全部blob；锁保持到复制/复核结束，同项目Core写入等待。WAL中已提交事务通过SQLite读取，不能直接复制打开的metadata.sqlite。先验证源关系/内容，转换认证关联散列，再以本地已知schema重建新DB，避免空闲页或WAL带出历史凭据。决定、人、grant身份、收据、事件和所有创作内容保持；认证标识的精确转换见 [P0d合同](domain.md#p0d-一致性备份与新目录恢复合同)。该取舍及代价见 [A10](DECISIONS.md#a10-p0d-逻辑快照与认证材料隔离)。
 
 备份源的可选WAL/SHM/journal也以单次lstat验证，只有sidecar允许ENOENT；源根、项目目录、数据库及包内必需文件仍必须存在并符合原路径边界。
 
@@ -120,6 +120,16 @@ JSON/A/B的场次先保存为带semanticType与来源的Document候选，镜头�
 正文和媒体写入采用临时文件、散列校验、原子移动，再由数据库事务引用。备份在一致性快照上生成，包含DB、schema版本、内容清单及校验和；恢复到新目录校验，明确报告缺失文件。仅复制打开中的DB文件或保留旧`current.txt`不算完整备份。暂不自动清理blob。
 
 完整备份还必须包含清单覆盖的**所有blob字节**：原始SourceArtifact、所有保留修订/分支、已采用及未采用候选、项目拥有的图片/视频/声音、交付快照及恢复所需事件。不以只备当前采用素材冒充完整项目备份。外部引用尚未复制进项目时要么纳入备份，要么明确标为不完整并阻止“完整备份”验收；凭据不随备份导出。恢复测试禁用原内容根与网络，只使用备份包，在新目录验证全部在范围内的字节和关系。
+
+### P1a 局部实现
+
+[creation](../src/creation.mjs)在同一Core命令/查询边界加入文档用途和可选分集组织，继续使用原objects身份及Revision/Branch内核。schema v4只增添document_purposes（对象到显式用途）和episode_positions（对象到项目内唯一正整数顺序）；不复制project_id或Episode父关系，归属仍取原objects。组织写入与原对象version、收据和事件在同一BEGIN IMMEDIATE事务；只改指定对象，不做隐式重排或跨分支正文更新。
+
+Core在首次可写打开旧v3时检查库内项目归属并事务性增添两张空表；v1/v2仍依次经过原升级路径。P0c只读预演不迁移；备份支持旧schema原样恢复。旧文档/集通过查询显式呈现unspecified/null，直到用户提交分类/排序命令；不从标题、显示编号或source semanticType回填。
+
+executeHumanRevision与普通execute共享私有事务执行器；前者只接受createRevision，在事务内验证review_sessions与review_members，从会话构造作者快照，验证先于幂等收据读取。指纹绑定人工模式和稳定actorId，允许同成员刷新会话后重放；凭据本身不进收据/事件。普通工具及导入路径继续保持原作者语义；人审确认、一次性批准及采用不受人工保存替代。成员签发及同OS账户信任边界沿用P0，不建设联网服务或UI。
+
+备份schema白名单扩展至v4，验证新表对应的对象种类、分集及人工作者成员引用；逻辑快照全量保存新增事实，认证材料仍禁用。reviewHistory按既有事件序号而非隐式rowid排序，维持逻辑重建前后的查询次序。[合成示例](evidence/p1a/demo.mjs)对零集短片与60集连载分别重开查询，并在禁原根/禁网络后逐表、逐字节及逐查询比较。详细API/兼容合同见[domain](domain.md#p1a-创作文档与作者合同)，不冻结最终工作区、AI、媒体schema、任务或完整A7技术栈。
 
 ## Codex 的角色与迁移路径
 

@@ -30,11 +30,11 @@
 - 不因文档中列出P0～P6、供应商适配、迁移或部署方案就认为已获执行授权。当前任务只做用户要求及必要工作；普通实现细节自主决定，真实目标/范围/权限缺口才需询问。
 - 付费AI、图像/视频、远端素材上传、发布、用户资产迁移及破坏性清理需相应授权；不删除或原地覆盖旧资产。普通开发不自动授权commit、push、merge、rebase、tag或deploy。
 - 凭据不得进入版本控制、文档、导出或共享日志；保留的审计日志只包含合成数据。允许正常读取使用任务所需信息，安全判断以信息去向为准。
-- A7整套应用栈仍未冻结；P0a/P0b/P0c/P0d局部实现使用固定Node v22.23.2与内置SQLite，提供本地身份、text/v1修订、可信确认及备份恢复合同。不得扩称为联网认证、媒体装配、任务执行或完整应用。新增build/test/lint命令须在本文件登记。
+- A7整套应用栈仍未冻结；P0a/P0b/P0c/P0d/P1a局部实现使用固定Node v22.23.2与内置SQLite，提供本地身份、text/v1修订、可信确认及备份恢复合同。不得扩称为联网认证、媒体装配、任务执行或完整应用。新增build/test/lint命令须在本文件登记。
 
 ## 验证命令
 
-工作目录为主仓根。P0a/P0b/P0c/P0d使用 `.node-version` 指定的Node v22.23.2，无第三方npm依赖，无需安装。P0b的合成伪终端测试另用Python 3标准库，P0d隔离验收另用macOS sandbox-exec。源码在 `src/`，行为测试在 `tests/`，历史/当前证据分别在 `docs/evidence/p0a/`、`docs/evidence/p0b/`、`docs/evidence/p0c/`、`docs/evidence/p0d/`：
+工作目录为主仓根。P0a/P0b/P0c/P0d/P1a使用 `.node-version` 指定的Node v22.23.2，无第三方npm依赖，无需安装。P0b的合成伪终端测试另用Python 3标准库，P0d隔离验收另用macOS sandbox-exec。源码在 `src/`，行为测试在 `tests/`，历史/当前证据分别在 `docs/evidence/p0a/`、`docs/evidence/p0b/`、`docs/evidence/p0c/`、`docs/evidence/p0d/`：
 
 ```sh
 npm test
@@ -50,6 +50,8 @@ npm run evidence:p0d
 node docs/evidence/p0/reproduce.mjs
 node docs/evidence/p0/demo.mjs
 npm run evidence:p0
+node docs/evidence/p1a/demo.mjs
+npm run evidence:p1a
 ```
 
 `check`仅检查语法，不是lint/build；`evidence:p0a`运行测试、示例及临时副本的四项变异检查，并向stdout输出环境、文件散列、断言数与原始结果。测试只用临时合成SQLite；不会更新已保存证据，后续运行不要覆盖 `docs/evidence/p0a/results.json`。内置SQLite在此Node版本仍有ExperimentalWarning，发行与完整崩溃验证未完成。JSON CLI是受限本机工程入口，不能签发人审批准；独立终端确认宿主与配置边界见 [P0b合同](docs/domain.md#p0b-本地修订与创作者确认合同)。不得将Core的受信confirm配置或review-cli暴露为Codex工具。
@@ -61,6 +63,8 @@ npm run evidence:p0
 `evidence:p0d`执行全套回归、语法检查、操作系统隔离恢复示例及八项临时副本变异，只输出stdout；不要覆盖已保存的 `docs/evidence/p0d/results.json`。P0d验收需macOS `/usr/bin/sandbox-exec`，其profile禁网络并禁读原合成内容根；若外层Agent沙箱不允许嵌套sandbox_apply，需在允许启动该隔离器的宿主环境运行相同命令，不删除或跳过隔离gate、不据此修改产品。旧E13～E15证据保持历史快照。备份API/CLI仅为本机工程入口，详见 [P0d合同](docs/domain.md#p0d-一致性备份与新目录恢复合同)，不能用于迁移真实资产或接入后续媒体服务。
 
 `evidence:p0`是P0a～P0d组合验收：100轮原20进程重放/20进程分配、20轮sidecar定序/安全回归、10轮全套测试、3轮组合恢复、四个现有分包验收器及4项新增隔离变异；只输出stdout，进度到stderr。需要与P0d相同的宿主隔离器权限，不跳过sandbox-exec。`p0/reproduce.mjs`只在临时git archive副本复现`3e2dae0`旧竞态，3轮真实SQLite定序关闭及最多100轮原并发测试，仅增加CLI/断言诊断；不切换主仓、不改供体。`p0/demo.mjs`以同一合成项目串联导入/竞争/备份及禁原根禁网络恢复。新证据在 `docs/evidence/p0/`；不要覆盖已保存的 `before.json`、`results.json`，后续运行保留独立结果，E13～E16不改写。
+
+`evidence:p1a`运行全部当前测试、源码/测试/验收脚本语法、零集短片及60集合成连载的OS隔离恢复和8项临时副本变异，只向stdout输出。需要与P0d相同的sandbox-exec宿主权限。新增合同/脚本在 `src/creation.mjs`、`tests/creation.test.mjs` 和 `docs/evidence/p1a/`；不要覆盖已保存的 `results.json`、`p0-regression.json`。`p0-regression.json`是本轮相同源码的P0组合复验，旧E13～E17保持历史快照。P1a不含工作区UI、联网认证或AI；人工编辑只使用经验证的P0成员会话，不将会话签发/宿主配置暴露为Codex工具。
 
 治理/文档修改使用Python 3标准库验证：
 

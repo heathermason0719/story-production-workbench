@@ -8,9 +8,9 @@
 |---|---|---|
 | Project | 创作者成员、创作方式、项目设置、项目ID；不内嵌凭据 | 项目服务 |
 | SourceArtifact / ImportReceipt | 原始字节散列、来源、导入器版本、源实体到目标ID映射、诊断 | 导入服务；原始内容不改写 |
-| Document / Revision | 资料/设定/总纲/分集/剧本文档；稳定Document ID，Revision含父修订、内容散列、作者、输入快照 | 修订服务；正文不可变 |
+| Document / Revision | 文档用途及Project归属；可选Episode关系；稳定Document ID，Revision含父修订、内容散列、作者、输入快照 | 创作命令维护组织元数据；修订服务维护不可变正文 |
 | Branch / Selection | 命名工作线；某分支某对象当前采用哪个Revision/候选，选择历史 | 人审命令通过修订服务；不是模型自行更新 |
-| Episode | 项目归属、显示集号、顺序；绑定剧本Document；集号变化保留ID | 创作域 |
+| Episode | 项目内可选组织单元、显示集号、独立顺序；剧本Document可关联它；顺序/集号变化保留ID | 创作域；短片不要求Episode或占位集 |
 | StoryScene / SourceSpan | 剧本修订内的场次及行/字符区间，源内容散列；可跨镜头引用 | 创作域；修订改变则创建新定位映射 |
 | Character / Location / Prop | 全局创作实体及别名；描述有独立修订 | 连续性/资料域 |
 | Variant | 某实体的造型/时段/状态；有父实体ID与自身修订 | 资产目录域；名字重复不自动视作同一变体 |
@@ -32,8 +32,9 @@
 
 ```mermaid
 flowchart TD
-  P[Project] --> E[Episode]
-  E --> D[Script Document]
+  P[Project] --> D[Script Document]
+  P --> E[Episode 可选]
+  E -. 可选组织关联 .-> D
   D --> R[Immutable Revision]
   R --> S[StoryScene / SourceSpan]
   R --> V[VisualPlanRevision]
@@ -124,7 +125,7 @@ P0b沿用 `Core.execute` / `query`、项目隔离、持久幂等及事务事件�
 | adoptRevision | 同approveRevision | 要求本分支已有该修订的批准，再以本次凭据、输入检查及expectedSelection原子采用；回退就是重新采用保留的旧修订 |
 | setLock | branchId, objectId, revisionId, expectedSelection, locked, reason | 只作用于当前已采用修订；锁定阻止替换，明确解锁后才可换稿/回退，不改正文 |
 
-`content`严格为 `{schema:"text/v1",text:"非空正文"}`，UTF-8正文上限512 KiB。所有P0a对象可保存文字提案，不把Asset上的文字当可播放媒体，也不把AudioCue/EditPlan上的文字当已校验时长/时基。空正文、未知schema、未知字段被拒绝。当前命令入口的作者来源由服务记录为 `author.kind=tool`；人审作者另由可信会话确定，不能从提案中的姓名推断真实作者。尚无独立人工编辑器。
+`content`严格为 `{schema:"text/v1",text:"非空正文"}`，UTF-8正文上限512 KiB。所有P0a对象可保存文字提案，不把Asset上的文字当可播放媒体，也不把AudioCue/EditPlan上的文字当已校验时长/时基。空正文、未知schema、未知字段被拒绝。普通`execute`命令入口的作者来源由服务记录为 `author.kind=tool`；P1a另提供经成员会话验证的人工编辑入口，见下节。人审决定的作者仍由可信确认会话确定，不能从提案中的姓名推断真实作者。尚无独立人工编辑器。
 
 `inputs`为最多200项 `{objectId,revisionId,role}`，每个对象至多一个输入版本；父修订必须属于同一对象，所有引用必须属于当前项目且存在。服务补入每个输入的contentHash。正文、父修订、准确输入与作者来源不可变，重复正文复用同一内容blob但分配不同Revision ID。创建子修订后旧blob和修订继续保留。数据库禁止更新/删除修订、决定和选择历史；正文读取与审阅会核验blob散列。
 
@@ -196,7 +197,7 @@ writer的明确更高version可在原Document上创建子修订，前提是原�
 
 ## P0d 一致性备份与新目录恢复合同
 
-当前实现是本产品schema v1/v2/v3的本机工程接口：[backup](../src/backup.mjs)的 `createBackup({root,projectId,destination})`、`verifyBackup(backupDirectory)`、`restoreBackup({backup,destination})` 及 [backup-cli](../src/backup-cli.mjs)。它不签发批准、不执行生产任务、不提供UI；独立于普通领域命令和Codex工具。CLI用法见 [README](../README.md)，返回单行JSON `ok/result` 或错误代码并非零退出。
+当前实现是本产品schema v1/v2/v3/v4的本机工程接口：[backup](../src/backup.mjs)的 `createBackup({root,projectId,destination})`、`verifyBackup(backupDirectory)`、`restoreBackup({backup,destination})` 及 [backup-cli](../src/backup-cli.mjs)。它不签发批准、不执行生产任务、不提供UI；独立于普通领域命令和Codex工具。CLI用法见 [README](../README.md)，返回单行JSON `ok/result` 或错误代码并非零退出。
 
 **范围不随采用状态缩减。** 保存项目/对象身份及元数据，全部修订、父/准确输入、分支基线与当前分支状态，预览、批准/决定、锁定、历次采用/回退，成员历史、来源原文、命名空间、当前/历史导入映射与收据，命令收据、全部事件及SQLite序列。遍历完整 `blobs/`：所有SHA256命名文件均保存实际字节，包含未采用及未引用内容；`.pending-<UUID>`中断写入残留也逐字节保存、单列类别与校验和，不自动清理或变成可采用内容。原始来源路径只是溯源标签，恢复不读取它；已登记的内容引用必须解析到包内字节。
 
@@ -211,3 +212,41 @@ writer的明确更高version可在原Document上创建子修订，前提是原�
 恢复只接受不存在的新存储根，父目录须存在，禁止写入备份包内；已有目录（包括原项目）、路径别名和符号链接目标不能被覆盖。先验证整包，再写 `<新根>/<项目ID>/metadata.sqlite`与全部blob；重新读取恢复结果核对项目、所有表摘要、全部字节/清单、关系、schema及禁用令牌，才返回成功。恢复没有网络代码或原根回退路径。处理中的目录在成功返回前不可作为已完成恢复使用；强制终止可能留下未完成的新目录，后续使用另一新目录，不把残留当完成，也不自动覆盖它。
 
 本阶段保持当前作品事实的全量保全，不借此宣称未来资源合同完成：尚无图片/视频/音频AssetRevision媒体真实性、外部文件物化、供应商托管资源、声音模型/voice资源、导出交付快照或NLE编辑依赖的专用schema与闭包验证。当前库内已有不透明blob字节仍全量保留；新增资源类型须扩展清单/关系验证并通过AC13，不能默认被支持或静默排除。长期档案、全设备断电矩阵及真实项目规模属于后续验收。
+
+
+## P1a 创作文档与作者合同
+
+作品沿用Project身份；短片和连载使用同一套Document、Revision、Branch、候选和人审能力。Document始终属于一个Project，可直接归属作品，也可关联同项目一个Episode。Episode是可选的组织关系，不是剧本或作品的必经父级；核心不会自动创建占位集，不引入两套作品类型或强制制作流程。
+
+### 用途与组织事实
+
+`purpose`是显式枚举：`reference`资料、`intent`创作意图、`setting`设定、`outline`总纲/分集纲、`script`剧本。标题、文件名、正文、来源标签均不决定用途。一个作品/分集可有多个不同方案的剧本文档；本包不指定“唯一主剧本”，正式采用仍是分支内某对象的Selection，不由文档用途决定。
+
+命令沿用严格的projectId/commandId/type/expectedVersion/payload信封及原子收据/事件：
+
+| 命令 | payload（均必填） | 规则 |
+|---|---|---|
+| createDocument | name, purpose, episodeId | expectedVersion=null；episodeId可为null，非null必须是同项目Episode；对象/用途一同落盘 |
+| organizeDocument | objectId, purpose, episodeId | expectedVersion为当前对象version；显式分类或改归属；version加1，旧收据/事件不改 |
+| createEpisode | name, position | expectedVersion=null；正安全整数position在项目内唯一；仅显式命令建集 |
+| orderEpisode | objectId, position | expectedVersion为当前对象version；只改指定集的顺序，version加1 |
+
+`position`是独立组织顺序，不是ID、显示集号或数组下标，允许空隙；重复位置返回`EPISODE_POSITION_CONFLICT`，不隐式重排其他集。需要互换时可显式使用空闲位置逐项调整，本包不提供批量重排事务。P0的renameObject仍只改名称/显示编号；共享object.version令改名与组织编辑互相检测冲突。组织关系是作品元数据，跨分支共享；正文/候选/采用仍按原分支合同独立。组织修改不会创建修订、移动候选头、批准、采用、预览或锁定；历史组织关系由命令收据/事件保留，不伪装成正文修订。
+
+正式查询均带projectId：`document({objectId})`返回原对象字段及purpose、episodeId、projectId；`documents`可按purpose及episodeId过滤（null明确筛选作品级文档，省略则不过滤）。`episode({objectId})`返回原对象字段及position；`episodes`按position升序，未指定顺序的旧集排后并按ID稳定排列。对象种类不符返回`OBJECT_KIND_MISMATCH`；不存在/跨项目ID返回`OBJECT_NOT_FOUND`，不会从别的作品查找。列表当前返回全量，60集只作合成组织验证，不代表完整规模gate。
+
+为保持P0调用兼容，旧`createObject(Document/Episode)`及P0c导入仍可登记未分类文档/未排序集。v1～v3升级仅新增空表，不给旧文档猜用途、不从displayNumber推导顺序、不创建Episode。查询用`purpose=unspecified`或`position=null`明确报告尚未成立的事实；用途不可通过新创作命令写成unspecified，旧对象可用organizeDocument/orderEpisode显式补齐。P0c已有semanticType和源locator原样保留，不能自动升级为新创作语义。
+
+### 可信人工修订
+
+[Core](../src/core.mjs)新增`executeHumanRevision(createRevisionCommand, sessionToken)`；命令的字段、内容限制、expectedHead、父链/输入、候选和不可变语义与原createRevision完全相同。会话仍由P0本机受信宿主配置成员和OS UID后以openReviewSession建立。此入口在同一写事务中验证项目内会话、有效期及成员活动状态，再由服务生成`author={kind:"human",actorId,name,osUid}`；name和osUid是该已验证会话的作者快照，actorId为稳定成员身份。客户端不能提交author/actorId/name冒充作者，原普通execute和导入不被改标为human。
+
+人工编辑不需要人审批准令牌，也不会签发批准；其结果只是新候选。工具入口、成员编辑和人审决定各有不同权限含义。人工命令幂等指纹绑定成员actorId及人工模式；同一成员的新有效会话可重放，其他成员或普通工具重用该commandId返回`IDEMPOTENCY_CONFLICT`；过期/撤销/跨项目/伪造会话即使请求已有收据也拒绝。sessionToken及其散列不写入编辑收据或事件。事件失败回滚修订行、作者、候选头和收据；内容库存留的未引用字节仍按P0保全。
+
+该接口供本机受信应用宿主后续接入编辑器，不开放为普通JSON CLI命令，不将成员配置/会话签发暴露给Codex工具。身份可信程度沿用P0的OS账户与宿主边界；它证明修订来自验证过的成员会话，不证明逐字人工键入，不构成联网登录或恶意同OS账户进程隔离。两成员合成会话不冒充真人试用。
+
+### 恢复与既有语义
+
+schema v4新增document_purposes与episode_positions，既有objects.parent_id仍是唯一文档Episode关系。备份支持v1～v4准确schema，逐表保存用途/顺序/归属、不可变人工作者及成员事实，校验对象类型、父集与成员引用。认证材料继续排除，旧编辑会话恢复后也失效；新会话能继续编辑或重放本人已完成命令。旧tool/导入作者、原始内容、收据、采用与批准历史不改写。
+
+人审历史查询改按已有events.sequence，经grant.used_command关联决定排序，避免SQLite隐式rowid在逻辑恢复后改变顺序；决定数据本身不迁移。这确保正式查询恢复前后一致。P0全部事务/不可变/分支/预览/批准/采用/锁定/回退/备份约束继续适用。验收范围由[delivery](delivery.md#p1a-创作文档与作者合同)限定，证据见[E18](evidence/README.md#e18-p1a-创作文档与作者合同)。

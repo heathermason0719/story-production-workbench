@@ -30,6 +30,10 @@ function session(db,sessionHash) {
   if(s.expires_at<=Date.now()) fail('SESSION_EXPIRED');
   return s;
 }
+export function memberAuthor(db,sessionToken) {
+  const s=session(db,hash(sessionToken));
+  return {kind:'human',actorId:s.actor_id,name:s.member_name,osUid:s.os_uid};
+}
 export function prepareReview(db,c,sessionToken) {
   validateRevisionCommand(c);
   if(!reviewCommands.includes(c.type) || c.approvalToken) fail('INVALID_REVIEW_ACTION');

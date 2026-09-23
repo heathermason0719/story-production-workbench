@@ -138,7 +138,7 @@ export function executeRevision(db,c,actor) {
     if (current.head && !p.parentRevisionIds.includes(current.head)) fail('HEAD_PARENT_REQUIRED');
     const inputs=p.inputs.map(input => ({ ...input, contentHash:revision(db,input.revisionId,input.objectId).contentHash }));
     const revisionId=newId(), content=canonical(p.content);
-    db.prepare('INSERT INTO revisions VALUES (?,?,?,?,?,?,?)').run(revisionId,p.objectId,p.branchId,writeContent(db,content),JSON.stringify(p.parentRevisionIds),JSON.stringify(inputs),JSON.stringify({ kind:'tool' }));
+    db.prepare('INSERT INTO revisions VALUES (?,?,?,?,?,?,?)').run(revisionId,p.objectId,p.branchId,writeContent(db,content),JSON.stringify(p.parentRevisionIds),JSON.stringify(inputs),JSON.stringify(actor ?? { kind:'tool' }));
     ensureState(db,p);
     db.prepare('UPDATE branch_objects SET head=? WHERE branch_id=? AND object_id=?').run(revisionId,p.branchId,p.objectId);
     bump(db,p.branchId); return revision(db,revisionId);
@@ -180,5 +180,8 @@ export function queryRevision(db,q) {
   const current=state(db,q.branchId,q.objectId);
   if(q.type==='branchObject') return { ...current,status:current.selection ? (inputStatus(db,q.branchId,current.selection).length ? 'stale':'current') : 'unselected' };
   if(q.type==='selectionHistory') return db.prepare('SELECT sequence,previous,revision_id AS revisionId,version,locked,decision_id AS decisionId FROM selection_history WHERE branch_id=? AND object_id=? ORDER BY sequence').all(q.branchId,q.objectId).map(x=>({...x,locked:!!x.locked}));
-  return db.prepare('SELECT id AS decisionId,revision_id AS revisionId,action,actor_id AS actorId,grant_id AS grantId,baseline,reason,inputs FROM decisions WHERE branch_id=? AND object_id=? ORDER BY rowid').all(q.branchId,q.objectId).map(x=>({...x,inputs:JSON.parse(x.inputs)}));
+  // Event sequence survives logical backup; SQLite's implicit rowid does not.
+  return db.prepare(`SELECT d.id AS decisionId,d.revision_id AS revisionId,d.action,d.actor_id AS actorId,d.grant_id AS grantId,d.baseline,d.reason,d.inputs
+    FROM decisions d JOIN approval_grants g ON g.id=d.grant_id JOIN events e ON e.command_id=g.used_command
+    WHERE d.branch_id=? AND d.object_id=? ORDER BY e.sequence`).all(q.branchId,q.objectId).map(x=>({...x,inputs:JSON.parse(x.inputs)}));
 }

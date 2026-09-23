@@ -4,13 +4,14 @@ import { DatabaseSync } from 'node:sqlite';
 import { schema } from './core.mjs';
 import { revisionSchema } from './revisions.mjs';
 import { importSchema } from './imports.mjs';
+import { creationSchema, documentPurposes } from './creation.mjs';
 import { fail, hash, canonical, id, keys } from './contracts.mjs';
 
 const FORMAT='workbench-backup/1';
 const digestPattern=/^[a-f0-9]{64}$/;
 const pendingPattern=/^\.pending-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const disabled='backup-disabled:';
-const sqlFor=v=>schema+(v>=2?revisionSchema:'')+(v>=3?importSchema:'');
+const sqlFor=v=>schema+(v>=2?revisionSchema:'')+(v>=3?importSchema:'')+(v>=4?creationSchema:'');
 const quote=s=>'"'+s.replaceAll('"','""')+'"';
 const stableRows=rows=>rows.map(r=>({...r})).sort((a,b)=>canonical(a).localeCompare(canonical(b),'en'));
 function exists(path) { try { lstatSync(path); return true; } catch(e) { if(e.code==='ENOENT') return false; throw e; } }
@@ -41,7 +42,7 @@ function schemaInfo(db) {
     objects:db.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name").all().map(r=>({...r}))};
 }
 function expectedSchema(version) {
-  if(![1,2,3].includes(version)) fail('UNSUPPORTED_BACKUP_SCHEMA');
+  if(![1,2,3,4].includes(version)) fail('UNSUPPORTED_BACKUP_SCHEMA');
   const db=new DatabaseSync(':memory:');
   try {db.exec(sqlFor(version));return schemaInfo(db);} finally {db.close();}
 }
@@ -120,6 +121,18 @@ function validateFacts(rows,projectId) {
   };
   try {
     for(const o of objects.values()) if(o.project_id!==projectId) fail('PROJECT_MISMATCH');
+    for(const d of rows.document_purposes??[]) {
+      const o=objects.get(d.object_id);
+      if(o?.kind!=='Document'||!documentPurposes.includes(d.purpose)||(o.parent_id!==null&&objects.get(o.parent_id)?.kind!=='Episode')) fail('BACKUP_RELATION_MISMATCH');
+    }
+    for(const e of rows.episode_positions??[]) if(objects.get(e.object_id)?.kind!=='Episode'||!Number.isSafeInteger(e.position)||e.position<1) fail('BACKUP_RELATION_MISMATCH');
+    for(const r of revisions.values()) {
+      const a=JSON.parse(r.author);
+      if(a.kind==='human') {
+        keys(a,['kind','actorId','name','osUid'],['kind','actorId','name','osUid'],'BACKUP_RELATION_MISMATCH');
+        if(!(rows.review_members??[]).some(m=>m.actor_id===a.actorId)||typeof a.name!=='string'||!a.name.trim()||!Number.isSafeInteger(a.osUid)||a.osUid<0) fail('BACKUP_RELATION_MISMATCH');
+      }
+    }
     for(const r of revisions.values()) { for(const p of JSON.parse(r.parents)) revisionRef(p,r.object_id); inputs(JSON.parse(r.inputs)); }
     for(const b of branches.values()) for(const s of JSON.parse(b.baseline)) state(s);
     for(const s of rows.branch_objects??[]) state(s);

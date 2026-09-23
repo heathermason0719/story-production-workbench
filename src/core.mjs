@@ -1,8 +1,9 @@
 import { bindStore } from './content-store.mjs';
+import { creationSchema, creationCommands, creationQueries, validateCreationCommand, validateCreationQuery, executeCreation, queryCreation } from './creation.mjs';
 import { importSchema, importQueries, validateImportCommand, validateImportQuery, executeImport, queryImport } from './imports.mjs';
 import { newId, fail, plain, keys, id, name, number, canonical, hash } from './contracts.mjs';
 import { revisionSchema, revisionCommands, revisionQueries, reviewCommands, validateRevisionCommand, validateRevisionQuery, executeRevision, queryRevision } from './revisions.mjs';
-import { validateReviewHost, openSession, prepareReview, grantReview, consumeGrant, token } from './review.mjs';
+import { validateReviewHost, openSession, prepareReview, grantReview, consumeGrant, memberAuthor, token } from './review.mjs';
 export { newId, DomainError } from './contracts.mjs';
 import { mkdirSync, existsSync, lstatSync } from 'node:fs';
 import { resolve, join } from 'node:path';
@@ -16,6 +17,7 @@ const parents = {
 const kinds = Object.keys(parents);
 const commands = ['createProject', 'renameProject', 'createObject', 'renameObject'];
 function validateCommand(c) {
+  if (plain(c) && creationCommands.includes(c.type)) return validateCreationCommand(c);
   if (plain(c) && c.type === 'importLegacy') return validateImportCommand(c);
   if (plain(c) && revisionCommands.includes(c.type)) return validateRevisionCommand(c);
   const error = 'INVALID_COMMAND';
@@ -41,6 +43,7 @@ function validateCommand(c) {
   return hash(canonical(c));
 }
 function validateQuery(q) {
+  if (plain(q) && creationQueries.includes(q.type)) return validateCreationQuery(q);
   if (plain(q) && importQueries.includes(q.type)) return validateImportQuery(q);
   if (plain(q) && revisionQueries.includes(q.type)) return validateRevisionQuery(q);
   const error = 'INVALID_QUERY';
@@ -119,12 +122,12 @@ export class Core {
             if (db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n) {
               fail('UNSUPPORTED_SCHEMA');
             }
-            db.exec(schema + revisionSchema + importSchema);
-          } else if (![1,2,3].includes(version)) fail('UNSUPPORTED_SCHEMA');
+            db.exec(schema + revisionSchema + importSchema + creationSchema);
+          } else if (![1,2,3,4].includes(version)) fail('UNSUPPORTED_SCHEMA');
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
         db.exec('PRAGMA journal_mode=WAL');
-      } else if (![1,2,3].includes(version)) fail('UNSUPPORTED_SCHEMA');
+      } else if (![1,2,3,4].includes(version)) fail('UNSUPPORTED_SCHEMA');
       // Additive local schema upgrade; never import donor data or rewrite P0a receipts.
       if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 1) {
         db.exec('BEGIN IMMEDIATE');
@@ -141,6 +144,15 @@ export class Core {
           const owner = db.prepare('SELECT id FROM projects WHERE singleton=1').get();
           if (owner && owner.id !== projectId) fail('PROJECT_MISMATCH');
           if (db.prepare('PRAGMA user_version').get().user_version === 2) db.exec(importSchema);
+          db.exec('COMMIT');
+        } catch (error) { db.exec('ROLLBACK'); throw error; }
+      }
+      if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 3) {
+        db.exec('BEGIN IMMEDIATE');
+        try {
+          const owner = db.prepare('SELECT id FROM projects WHERE singleton=1').get();
+          if (owner && owner.id !== projectId) fail('PROJECT_MISMATCH');
+          if (db.prepare('PRAGMA user_version').get().user_version === 3) db.exec(creationSchema);
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
       }
@@ -189,7 +201,15 @@ export class Core {
     return this.#reviewTransaction(frozen.projectId, db => grantReview(db, frozen, sessionToken, viewHash));
   }
   execute(command) {
-    const fingerprint = validateCommand(command);
+    return this.#execute(command);
+  }
+  executeHumanRevision(command, sessionToken) {
+    if (!plain(command) || command.type !== 'createRevision') fail('INVALID_HUMAN_EDIT');
+    if (typeof sessionToken !== 'string' || !/^[a-f0-9]{64}$/.test(sessionToken)) fail('INVALID_MEMBER_SESSION');
+    return this.#execute(command, sessionToken);
+  }
+  #execute(command, sessionToken) {
+    let fingerprint = validateCommand(command);
     const { projectId, commandId, type, expectedVersion, payload: p } = command;
     const db = this.#open(projectId, type === 'createProject');
     try {
@@ -199,6 +219,10 @@ export class Core {
         const exists = db.prepare('SELECT id FROM projects WHERE singleton=1').get();
         if (exists && exists.id !== projectId) fail('PROJECT_MISMATCH');
         if (!exists && type !== 'createProject') fail('PROJECT_NOT_FOUND');
+        // Authenticate even cached human edits. Bind replay to the member, not a
+        // renewable credential; never store the session token in an event/receipt.
+        const author = sessionToken === undefined ? null : memberAuthor(db,sessionToken);
+        if (author) fingerprint = hash(canonical({fingerprint,actorId:author.actorId,mode:'human-edit'}));
         const receipt = db.prepare('SELECT fingerprint, result FROM receipts WHERE command_id=?').get(commandId);
         if (receipt) {
           if (receipt.fingerprint !== fingerprint) fail('IDEMPOTENCY_CONFLICT');
@@ -226,10 +250,12 @@ export class Core {
           db.prepare('INSERT INTO objects VALUES (?, ?, ?, ?, ?, ?, 1)').run(
             objectId, projectId, p.kind, p.name, p.displayNumber ?? null, parentId);
           result = this.#object(db, objectId, projectId);
+        } else if (creationCommands.includes(type)) {
+          result = executeCreation(db,command);
         } else if (type === 'importLegacy') {
           result = executeImport(db,command);
         } else if (revisionCommands.includes(type)) {
-          result = executeRevision(db,command,actor);
+          result = executeRevision(db,command,type === 'createRevision' ? author : actor);
         } else {
           const current = this.#object(db, p.objectId, projectId);
           this.#version(current, expectedVersion);
@@ -254,6 +280,7 @@ export class Core {
       db.exec('BEGIN');
       const project = this.#project(db, projectId);
       if (importQueries.includes(type)) return queryImport(db,query);
+      if (creationQueries.includes(type)) return queryCreation(db,query);
       if (revisionQueries.includes(type)) return queryRevision(db,query);
       if (type === 'project') return project;
       if (type === 'object') return this.#object(db, query.objectId, projectId);

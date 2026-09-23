@@ -21,6 +21,8 @@ const core=new Core(destination);
 assert.equal(core.query({projectId:expected.projectId,type:'project'}).projectId,expected.projectId);
 for(const revision of expected.tables.revisions) core.query({projectId:expected.projectId,type:'revision',revisionId:revision.id});
 for(const receipt of expected.tables.import_receipts) assert.deepEqual(core.query({projectId:expected.projectId,type:'importReceipt',receiptId:receipt.id}),JSON.parse(receipt.result));
+for(const item of expected.queries??[]) assert.deepEqual(core.query(item.query),item.result);
 console.log(JSON.stringify({passed:true,originalReadDenied:true,networkDenied:true,projectId:restored.projectId,
+  formalQueriesEqual:(expected.queries??[]).length,
   tableCounts:Object.fromEntries(Object.entries(expected.tables).map(([k,v])=>[k,v.length])),blobCount:manifest.blobs.length,
   contentSha256:manifest.blobs.map(b=>({path:b.path,sha256:b.sha256,kind:b.kind})),allFactsAndBytesEqual:true}));
