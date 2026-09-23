@@ -158,3 +158,12 @@ Codex负责理解意图、组织上下文、提出创作和返修方案、调用
 ## 访问与凭据边界
 
 供应商秘钥保存在应用外的凭据存储，以secret reference关联配置；不进导出包、日志或DB静态下载。服务默认loopback且验证请求来源；一旦要让第二台设备连接，应先完成身份验证、授权及访问边界测试。旧端发现的具体风险见审计，不在本阶段修改供体。
+### P1b 局部实现
+
+`src/workspace.mjs`使用Node内置HTTP提供单机成员宿主，`workspace-cli.mjs`只接收受信数据根和私有配置；`web/`原生HTML/CSS/JavaScript是实际操作载体。无npm依赖、第二权威存储、框架或完整A7栈冻结。项目/文档入口共享同一个编辑器和Core，Episode不是路由父级。
+
+Core新增单事务`workspaceDocument`读模型；所有写入复用`executeHumanRevision`、`confirmReview`及`execute`，没有通用HTTP命令网关。私有配置固定OS成员与每作品工作线；临时片段密钥换取cookie，严格Host/Origin检查、CSP、no-store及纯文本DOM输出限制本机浏览器边界。`/api/review`用等待Promise连接原可信confirm回调，`/api/confirm`只恢复该待决回调，随后由Core签发/消费批准；客户端拿不到session/approval token，也不能更改冻结命令。
+
+编辑状态只在页面内存，页面URL仅保存对象身份。保存复用同一commandId处理页面存续期间的网络重试；冲突保留输入并要求重新读取。审阅ID五分钟失效，成员会话三十分钟后须重启宿主；无自动草稿、自动续期或后台自动采用。停机/重开重新读取Core，内存待确认不重放。比较绑定明确ID，逐行位置高亮，不承担合并。
+
+真实Chrome以独立临时配置驱动本机HTTP/UI，底层查询独立核对修订、作者、采用及重开事实；强制终止浏览器后重启宿主验证未保存内容不入库，UI产生的数据再用原P0隔离器恢复。[E19](evidence/README.md#e19-p1b-单人最小创作闭环)区分自动浏览器验证与尚未进行的真人可用性验证，选择理由见[A12](DECISIONS.md#a12-p1b-本机最小工作区适配器)。

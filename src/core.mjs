@@ -48,6 +48,7 @@ function validateQuery(q) {
   if (plain(q) && revisionQueries.includes(q.type)) return validateRevisionQuery(q);
   const error = 'INVALID_QUERY';
   const allowed = {
+    workspaceDocument: ['branchId', 'objectId'],
     project: [], object: ['objectId'], objects: ['kind', 'parentId', 'after', 'limit'],
     events: ['after', 'limit']
   };
@@ -55,6 +56,7 @@ function validateQuery(q) {
   keys(q, ['projectId', 'type', ...allowed[q.type]], ['projectId', 'type'], error);
   id(q.projectId, error);
   if (q.type === 'object') id(q.objectId, error);
+  if (q.type === 'workspaceDocument') { id(q.objectId, error); id(q.branchId, error); }
   if (Object.hasOwn(q, 'kind') && !kinds.includes(q.kind)) fail(error);
   if (Object.hasOwn(q, 'parentId')) id(q.parentId, error);
   if (Object.hasOwn(q, 'after')) {
@@ -279,6 +281,12 @@ export class Core {
     try {
       db.exec('BEGIN');
       const project = this.#project(db, projectId);
+      if (type === 'workspaceDocument') {
+        const document = queryCreation(db,{projectId,type:'document',objectId:query.objectId});
+        const rq = type => queryRevision(db,{...query,type});
+        return {project,document,episode:document.episodeId ? queryCreation(db,{projectId,type:'episode',objectId:document.episodeId}) : null,
+          branch:rq('branch'),state:rq('branchObject'),revisions:rq('revisions'),reviews:rq('reviewHistory'),selections:rq('selectionHistory')};
+      }
       if (importQueries.includes(type)) return queryImport(db,query);
       if (creationQueries.includes(type)) return queryCreation(db,query);
       if (revisionQueries.includes(type)) return queryRevision(db,query);

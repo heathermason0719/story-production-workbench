@@ -250,3 +250,34 @@ python3 -B docs/evidence/verify.py
 旧v1/v2已有回归继续验证；新v3样例先恢复旧schema包、逐表核对升级前后旧数据，再显式分类。旧文档用途为unspecified、顺序为null，旧工具作者/导入来源/采用/收据/字节不变。备份增补v4白名单和新关系校验，仍拒绝缺失/损坏/未知资源/越界路径，不复制凭据。
 
 两份验收结果采集期间目标保持不变；结果采集后只更新CURRENT及本索引的完成状态，其他绑定文件散列保持一致。治理检查见[本轮结果](p1a/governance.log)，包括供体249项身份和本地文件链接。首次完整试跑的OS gate在外层沙箱遇到sandbox_apply限制；正式验收在允许启动隔离器的宿主执行，未跳过gate。60集只是合成组织/恢复正确性，不是性能、真人创作、联网认证或AI质量验收；SQLite仍实验性，媒体闭包/完整崩溃/发行等保持后续gate。本轮没有commit、push、deploy或供体执行。
+## E19 P1b 单人最小创作闭环
+
+本节验收[delivery的P1b-01～09](../delivery.md#p1b-单人最小创作闭环)，基线`ac21034`已含P0/P1a；目标由文件SHA256绑定。实现为[本机宿主](../../src/workspace.mjs)、[实际编辑器](../../web/workspace.js)和Core同事务工作区读模型；无新schema、第二份正文或AI。
+
+```sh
+npm run workspace:demo
+node docs/evidence/p1b/browser.mjs
+npm run evidence:p1b
+npm run evidence:p0
+python3 -B docs/evidence/verify.py
+```
+
+[验收器](p1b/verify.mjs)与[保存结果](p1b/results.json)记录环境、绑定文件散列、113项/759次断言原始输出、源码/浏览器代码语法、真实Chrome版本、浏览器原始结果、P1a验收器及7项P1b隔离变异。正式采集使用`node docs/evidence/p1b/verify.mjs docs/evidence/p1b/screenshots`；截图以散列绑定，后续复验只输出stdout，截图选新目录，不覆盖历史证据。
+
+新增[5项HTTP行为测试](../../tests/workspace.test.mjs)覆盖可信作者/幂等、保存/批准/采用分离、输入引用保留、会话失效、事务回滚、过时头、取消/事实变化、私有配置、Host/Origin/cookie/参数边界。7项变异分别将人工编辑改成tool、丢输入引用、打开审阅即批准、移除Origin校验、移除访问cookie、把候选显示成采用、把较旧审阅目标切到最新候选，均由对应断言检出。后两项运行真实浏览器，不仅检查字符串。
+
+| Gate | 可复核观察 |
+|---|---|
+| 01 | [浏览器验收](p1b/browser.mjs)实际点击作品/文档，比较编辑正文与Core查询；短片无Episode |
+| 02 | 保存得到新revisionId，旧候选完整查询不变，人工作者actorId正确 |
+| 03 | 保存、取消、批准阶段selection始终保持原值，界面候选/采用分别核对 |
+| 04 | 左右完整revisionId、正文差异可见；批准旧候选后仍选同一ID；[短片比较](p1b/screenshots/short-film-comparison.png)、[连载比较](p1b/screenshots/serial-comparison.png) |
+| 05 | 对显示的准确正文输入确认短语，分别批准再采用；核对revisionId、成员及decisionId |
+| 06 | 关闭标签页按原作品/文档地址重开，完整查询相同，三份历史/未采用候选保留；[短片重开](p1b/screenshots/short-film.png)、[连载重开](p1b/screenshots/serial.png) |
+| 07 | 两场景走相同浏览器/HTTP/Core函数，Episode计数分别0/1，不伪造集 |
+| 08 | 键入未保存内容后强制终止独立Chrome并停止/重启宿主，事实相同；重新编辑得到第四份候选，采用仍保持 |
+| 09 | UI写入后两项目分别OS禁原根禁网络恢复，20表/4blob/工作区查询相等；全套、P1a和P0组合复验保留既有保证 |
+
+[P0组合复验](p1b/p0-regression.json)使用原验收器，含100轮原20重放/20分配、20轮sidecar回归、10轮当前全套、3轮组合恢复、四个分包验收器及原30项变异。P1a原8项变异、零集/60集合成恢复及旧v1/v2/v3兼容回归也重新执行；P1b没有新迁移，不重解释旧事实。E13～E18原结果保持不变。
+
+两份结果采集期间绑定目标保持不变；[治理结果](p1b/governance.log)检查供体249项文件身份与本地链接。嵌套sandbox-exec及Chrome在允许启动的宿主权限下执行，保留原根/网络拒绝的实际断言。全部是合成成员/文本上的实际浏览器、HTTP、SQLite及OS隔离验证，不是创作者真人可用性、媒体、任意崩溃点或完整P1验收。未保存正文无草稿持久化，30分钟成员会话需重启宿主；完整布局/导航/人审、分叉/合并、多成员及跨设备体验仍待后续P1。本轮没有Git历史操作、外部发布或供体执行。
