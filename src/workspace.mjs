@@ -54,6 +54,17 @@ export async function startWorkspace({root,policy}) {
       keys(p,['projectId'],['projectId']);entry(p.projectId);
       return {documents:core.query({...p,type:'documents'}),episodes:core.query({...p,type:'episodes'})};
     }
+    if(path==='/api/overview'||path==='/api/reading') {
+      keys(p,['projectId'],['projectId']);const e=entry(p.projectId);
+      return core.query({...p,type:path==='/api/overview'?'workspaceOverview':'workspaceReading',branchId:e.branchId});
+    }
+    if(path==='/api/order-episode'||path==='/api/organize-document') {
+      const ordering=path==='/api/order-episode';
+      const fields=['projectId','objectId','commandId','expectedVersion',...(ordering?['position']:['purpose','episodeId'])];
+      keys(p,fields,fields);const e=entry(p.projectId);
+      const {projectId,commandId,expectedVersion,...payload}=p;
+      return core.execute({projectId:e.projectId,commandId,expectedVersion,type:ordering?'orderEpisode':'organizeDocument',payload});
+    }
     if(path==='/api/document') {
       keys(p,['projectId','objectId'],['projectId','objectId']);const e=scope(p);
       return core.query({...p,type:'workspaceDocument',branchId:e.branchId});

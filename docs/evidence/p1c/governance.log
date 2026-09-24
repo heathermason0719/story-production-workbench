@@ -1,0 +1,9 @@
+{
+  "source_files": 249,
+  "source_inventory_and_bytes_mode_mtime_unchanged": true,
+  "local_markdown_links_checked": 301,
+  "errors": [],
+  "limitations": "Checks file targets, not Markdown fragment anchors, web availability, or architectural semantics."
+}
+{"evidence": "results.json", "passed": true, "sourceChangesAfterCapture": ["docs/CURRENT.md", "docs/evidence/README.md"], "onlyCompletionStatusDocsChanged": true}
+{"evidence": "p0-regression.json", "passed": true, "sourceChangesAfterCapture": ["docs/CURRENT.md", "docs/evidence/README.md"], "onlyCompletionStatusDocsChanged": true}

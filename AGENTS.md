@@ -30,11 +30,11 @@
 - 不因文档中列出P0～P6、供应商适配、迁移或部署方案就认为已获执行授权。当前任务只做用户要求及必要工作；普通实现细节自主决定，真实目标/范围/权限缺口才需询问。
 - 付费AI、图像/视频、远端素材上传、发布、用户资产迁移及破坏性清理需相应授权；不删除或原地覆盖旧资产。普通开发不自动授权commit、push、merge、rebase、tag或deploy。
 - 凭据不得进入版本控制、文档、导出或共享日志；保留的审计日志只包含合成数据。允许正常读取使用任务所需信息，安全判断以信息去向为准。
-- A7整套应用栈仍未冻结；P0a/P0b/P0c/P0d/P1a/P1b局部实现使用固定Node v22.23.2与内置SQLite，提供本地身份、text/v1修订、可信确认及备份恢复合同。不得扩称为联网认证、媒体装配、任务执行或完整应用。新增build/test/lint命令须在本文件登记。
+- A7整套应用栈仍未冻结；P0a/P0b/P0c/P0d/P1a/P1b/P1c局部实现使用固定Node v22.23.2与内置SQLite，提供本地身份、text/v1修订、可信确认及备份恢复合同。不得扩称为联网认证、媒体装配、任务执行或完整应用。新增build/test/lint命令须在本文件登记。
 
 ## 验证命令
 
-工作目录为主仓根。P0a/P0b/P0c/P0d/P1a/P1b使用 `.node-version` 指定的Node v22.23.2，无第三方npm依赖，无需安装。P0b的合成伪终端测试另用Python 3标准库，P0d隔离验收另用macOS sandbox-exec。源码在 `src/`，行为测试在 `tests/`，历史/当前证据分别在 `docs/evidence/p0a/`、`docs/evidence/p0b/`、`docs/evidence/p0c/`、`docs/evidence/p0d/`：
+工作目录为主仓根。P0a/P0b/P0c/P0d/P1a/P1b/P1c使用 `.node-version` 指定的Node v22.23.2，无第三方npm依赖，无需安装。P0b的合成伪终端测试另用Python 3标准库，P0d隔离验收另用macOS sandbox-exec。源码在 `src/`，行为测试在 `tests/`，历史/当前证据分别在 `docs/evidence/p0a/`、`docs/evidence/p0b/`、`docs/evidence/p0c/`、`docs/evidence/p0d/`：
 
 ```sh
 npm test
@@ -56,6 +56,8 @@ npm run workspace -- <受信数据根> <私有工作区配置.json>
 npm run workspace:demo
 node docs/evidence/p1b/browser.mjs
 npm run evidence:p1b
+node docs/evidence/p1c/browser.mjs
+npm run evidence:p1c
 ```
 
 `check`仅检查语法，不是lint/build；`evidence:p0a`运行测试、示例及临时副本的四项变异检查，并向stdout输出环境、文件散列、断言数与原始结果。测试只用临时合成SQLite；不会更新已保存证据，后续运行不要覆盖 `docs/evidence/p0a/results.json`。内置SQLite在此Node版本仍有ExperimentalWarning，发行与完整崩溃验证未完成。JSON CLI是受限本机工程入口，不能签发人审批准；独立终端确认宿主与配置边界见 [P0b合同](docs/domain.md#p0b-本地修订与创作者确认合同)。不得将Core的受信confirm配置或review-cli暴露为Codex工具。
@@ -73,6 +75,8 @@ npm run evidence:p1b
 P1b工作区代码在 `src/workspace.mjs`、`src/workspace-cli.mjs` 与 `web/`，通过既有Core读写，无新数据库或npm依赖。`workspace`只监听本机127.0.0.1，私有配置确定成员及已有作品/工作线；不暴露任意命令、文件路径或作者参数。启动URL含临时访问密钥，不保存到证据、文档或版本控制。`workspace:demo`只建临时合成数据，停止后保留供再次进入；不是迁移真实资产。
 
 `evidence:p1b`包含当前全套、真实Chrome双作品闭环、异常关闭/服务重启、UI写入后的OS禁原根/禁网络恢复、P1a验收器及7项临时副本变异。Chrome默认使用 `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`，可由 `WORKBENCH_CHROME` 指定已有可执行文件；使用独立临时浏览器配置，不访问用户日常浏览器数据。需要与P0d相同的宿主隔离器权限；不因临时环境不能启动Chrome或sandbox-exec而改产品或跳过gate。`node docs/evidence/p1b/browser.mjs [新的截图目录]`可保存浏览器截图；不覆盖已有截图。证据在 `docs/evidence/p1b/`，后续复验不覆盖已保存的results/p0-regression或截图。P1b只验证单人成员和固定工作线，不宣称完整UI定稿、联网认证、真人使用或P1d/P1e完成。
+
+P1c作品组织/连续阅读查询在 `src/organization.mjs`，无新schema。`evidence:p1c`运行全套、语法、真实Chrome零集短片/多集组织与阅读闭环、重启及OS禁原根禁网络恢复，嵌套P1b（含P1a）验收及7项P1c隔离变异。环境权限要求同P1b。`node docs/evidence/p1c/browser.mjs [新的截图目录]`可保存新截图；结果在 `docs/evidence/p1c/`，不要覆盖已保存results/p0-regression/截图，后续复验只输出stdout或用新结果路径。P1c不引入主剧本选择、候选混排、批量重排、P1d/P1e或AI；组织跨分支共享，阅读仅消费明确正式修订。
 
 治理/文档修改使用Python 3标准库验证：
 

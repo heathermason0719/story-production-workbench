@@ -4,13 +4,19 @@
 <body>
   <header><div><span class="eyebrow">STORY WORKBENCH · 本机创作</span><h1>让每一稿都有来处</h1></div><p id="member">正在识别成员…</p></header>
   <main>
-    <p id="message" role="status" aria-live="polite">正在打开工作区…</p>
+    <p id="message" role="status" aria-live="polite">正在打开工作区…</p><button id="retry-organization" hidden>重试同一次组织修改</button>
     <section aria-labelledby="projects-title"><h2 id="projects-title">作品</h2><div id="projects" class="cards"></div></section>
-    <section id="documents-panel" hidden><div class="section-head"><div><h2 id="project-title"></h2><p id="project-context"></p></div><button id="refresh">重新读取作品</button></div><div id="documents" class="cards"></div></section>
+    <section id="documents-panel" hidden><div class="section-head"><div><h2 id="project-title"></h2><p id="project-context"></p></div><button id="refresh">重新读取作品</button></div><div class="actions"><button id="read-work">连续阅读正式剧本</button></div>
+      <p>组织关系属于整个作品，各工作线共享；顺序只修改指定分集，文档归属只修改指定文档。</p>
+      <h3>创作文档目录</h3><label for="find-document">按名称、用途或文档 ID 定位</label><input id="find-document" type="search"><div id="documents" class="cards"></div>
+      <div id="episodes-panel"><h3>分集组织</h3><p>顺序为正式位置值，可留空隙；已占用的位置不能覆盖。显示集号和标题不决定顺序。</p><div id="episodes"></div></div>
+    </section>
+    <section id="reading-panel" hidden><div class="section-head"><h2>连续阅读 · 正式采用稿</h2><button id="refresh-reading">重新读取正式稿</button></div><p>以下内容依据本次读取的明确修订。未采用不补候选；返回文档可比较候选并明确采用。多个剧本文档是独立方案，尚未指定唯一主剧本。</p><div id="reading"></div></section>
     <section id="editor-panel" hidden>
       <div class="section-head"><div><span class="eyebrow" id="document-context"></span><h2 id="document-title"></h2></div><span id="dirty" class="badge"></span></div>
       <dl class="facts"><div><dt>正式采用</dt><dd id="selection"></dd></div><div><dt>最新候选 / 本次编辑基线</dt><dd id="head"></dd></div></dl>
-      <p id="state-note"></p><label for="editor">正文</label><textarea id="editor" rows="12" spellcheck="false" autocomplete="off"></textarea>
+      <p id="state-note"></p>
+      <details id="organization"><summary>文档用途与归属</summary><p id="organization-scope"></p><label for="document-purpose">用途</label><select id="document-purpose"></select><label for="document-episode">归属</label><select id="document-episode"></select><button id="organize-document">保存此文档组织关系</button></details><label for="editor">正文</label><textarea id="editor" rows="12" spellcheck="false" autocomplete="off"></textarea>
       <div class="actions"><button id="save" class="primary">保存为新候选</button><span>保存不会批准或采用。未保存内容仅留在本页，退出后不恢复。</span></div>
       <h3>历史与准确修订对照</h3><p>选择两个明确的修订。左右按行显示差异，红色为左侧不同内容，绿色为右侧不同内容。</p>
       <div class="compare"><div><label for="left-revision">左侧修订</label><select id="left-revision"></select><p id="left-meta" class="revision-meta"></p><pre id="left-content"></pre></div><div><label for="right-revision">右侧修订 / 审阅目标</label><select id="right-revision"></select><p id="right-meta" class="revision-meta"></p><pre id="right-content"></pre></div></div>

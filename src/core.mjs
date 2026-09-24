@@ -1,4 +1,5 @@
 import { bindStore } from './content-store.mjs';
+import { queryOrganization } from './organization.mjs';
 import { creationSchema, creationCommands, creationQueries, validateCreationCommand, validateCreationQuery, executeCreation, queryCreation } from './creation.mjs';
 import { importSchema, importQueries, validateImportCommand, validateImportQuery, executeImport, queryImport } from './imports.mjs';
 import { newId, fail, plain, keys, id, name, number, canonical, hash } from './contracts.mjs';
@@ -48,6 +49,7 @@ function validateQuery(q) {
   if (plain(q) && revisionQueries.includes(q.type)) return validateRevisionQuery(q);
   const error = 'INVALID_QUERY';
   const allowed = {
+    workspaceOverview: ['branchId'], workspaceReading: ['branchId'],
     workspaceDocument: ['branchId', 'objectId'],
     project: [], object: ['objectId'], objects: ['kind', 'parentId', 'after', 'limit'],
     events: ['after', 'limit']
@@ -57,6 +59,7 @@ function validateQuery(q) {
   id(q.projectId, error);
   if (q.type === 'object') id(q.objectId, error);
   if (q.type === 'workspaceDocument') { id(q.objectId, error); id(q.branchId, error); }
+  if (['workspaceOverview','workspaceReading'].includes(q.type)) id(q.branchId, error);
   if (Object.hasOwn(q, 'kind') && !kinds.includes(q.kind)) fail(error);
   if (Object.hasOwn(q, 'parentId')) id(q.parentId, error);
   if (Object.hasOwn(q, 'after')) {
@@ -281,6 +284,7 @@ export class Core {
     try {
       db.exec('BEGIN');
       const project = this.#project(db, projectId);
+      if (['workspaceOverview','workspaceReading'].includes(type)) return queryOrganization(db,query,project);
       if (type === 'workspaceDocument') {
         const document = queryCreation(db,{projectId,type:'document',objectId:query.objectId});
         const rq = type => queryRevision(db,{...query,type});

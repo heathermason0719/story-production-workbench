@@ -265,3 +265,15 @@ schema v4新增document_purposes与episode_positions，既有objects.parent_id�
 待确认只存在宿主内存，五分钟失效，停机即取消；成员会话沿用P0三十分钟时限，本轮没有续期交互，过期时提示先复制未保存正文再重启受信宿主。页面切换/关闭对未保存内容提示；未保存正文仅在页面内存，不写localStorage或草稿表。强制关闭丢弃该缓冲区，已保存修订、未采用候选、作者与采用决定不受影响。地址仅保留作品/文档身份，关闭重开重新查询正式事实，再以最新候选续写。
 
 本包不提供作品建模UI、分支/合并、解锁、保留过时输入基线审批、多成员冲突或跨设备交互。被锁定或输入过时的采用保持原Core拒绝，不绕过保证。工作区是可替换的验证载体，完整人审方式与最终布局未冻结。备份仍使用P0全事实/全部内容合同；本包无新持久表或旧数据升级，浏览器写入后的恢复须核对全部表、blob和`workspaceDocument`查询，详见[E19](evidence/README.md#e19-p1b-单人最小创作闭环)。
+
+## P1c 作品组织与连续阅读
+
+P1c沿用P1a组织事实与P1b本机工作区。`workspaceOverview(projectId, branchId)`在一个SQLite读事务内返回作品、工作线、全量文档（用途、可选episodeId、分支状态）及分集（稳定ID、position、显式关联的scriptIds）。`workspaceReading(projectId, branchId)`在同一读事务内进一步返回作品级剧本组和按正式position排列的分集组；未排序的旧集仍标记position=null，不把ID、标题或显示编号解释为顺序。
+
+每个阅读片段包含Document、准确revisionId、完整Revision及isAdopted。仅取指定工作线的selection，缺少采用则revisionId/revision为null且isAdopted=false；不以head或preview补齐。正文仍由原内容库按散列核验。阅读请求不产生修订、预览、采用、事件、收据、内容blob或新持久表。视图是本次读取的快照；再次读取时重新核对正式事实，不声称实时同步。候选只在具体文档编辑/比较中查看，本包不提供混合候选的连续阅读。
+
+一个Episode允许多个剧本文档，均明确列为独立方案，不引入唯一主剧本选择或方案优先级。没有关联剧本、没有正式采用、未指定顺序均是可见缺口。作品级剧本单独列出，不虚构Episode或分集位置；其他用途的文档从完整目录定位并进入同一文档阅读/编辑界面。
+
+本机接口增加严格的`/api/overview`、`/api/reading`（仅projectId），以及`/api/order-episode`、`/api/organize-document`。后两者仅将projectId/objectId/commandId/expectedVersion及对应position或purpose/episodeId转成P1a既有命令；继承同源/访问cookie/配置作品范围，不能提供任意命令、作者、工作线或路径。界面显示影响目标与关系前后值；归属变更从旧集的派生列表移出并进入新集，两个Episode对象本身不变。顺序冲突、过时version、事务失败原样拒绝；无隐式重排。丢失响应时用原commandId重试。
+
+组织跨分支共享，文档正式采用仍只看Core分支selection；从阅读片段进入文档时对照目标保持该准确revision，编辑基线仍明确显示最新候选。保存、批准和采用继续分离。详情与9项验收gate见[delivery](delivery.md#p1c-作品组织与连续阅读)。不实现批量重排、主剧本决定、分支化组织、P1d/P1e或P2。
