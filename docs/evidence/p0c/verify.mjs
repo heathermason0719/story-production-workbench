@@ -22,7 +22,7 @@ const mutations=[
   {name:'overwrite writer same-version source',file:'src/imports.mjs',from:"source.format==='writer-text'&&e.sourceVersion!==undefined&&",to:'false&&',pattern:'writer explicit versions'},
   {name:'allow namespace to change target branch',file:'src/imports.mjs',from:'ns&&(ns.branch_id!==branchId||ns.format!==source.format||ns.source_project!==source.sourceProject)',to:'false',pattern:'source identity is project scoped'},
   {name:'ignore immutable object parent on later import',file:'src/imports.mjs',from:'!target||target.kind!==e.kind||(target.parent_id??null)!==desiredParent',to:'false',pattern:'writer revisions cannot'},
-  {name:'commit partial import when event fails',file:'src/core.mjs',from:"} catch (error) { db.exec('ROLLBACK'); throw error; }",to:"} catch (error) { db.exec('COMMIT'); throw error; }",pattern:'event failure rolls back the complete import'},
+  {name:'commit partial import when event fails',file:'src/core.mjs',from:"} catch (error) { if(!committed) db.exec('ROLLBACK'); throw error; }",to:"} catch (error) { if(!committed) db.exec('COMMIT'); throw error; }",pattern:'event failure rolls back the complete import'},
   {name:'accept corrupt source bytes',file:'src/content-store.mjs',from:'if(hash(bytes)!==digest)',to:'if(false)',pattern:'event failure rolls back the complete import'}
 ];
 const mutationResults=[];

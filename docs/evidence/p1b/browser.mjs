@@ -65,9 +65,10 @@ try {
     assert.equal(await page.evaluate("document.getElementById('right-revision').options.length"),3);
     assert.ok((await page.evaluate("document.getElementById('reviews').textContent")).includes(f.member.actorId));
     if(capture){await page.evaluate('scrollTo(0,0)');const bytes=await page.screenshot(),name=p.serial?'serial.png':'short-film.png';writeFileSync(join(capture,name),bytes,{flag:'wx'});screenshots.push({name,sha256:createHash('sha256').update(bytes).digest('hex')});}
-    // A dirty buffer is never sent. Kill browser and restart the UI host, not just reload.
+    // Inject an unsent buffer: P1d now normally autosaves. Kill browser and restart the UI host, not just reload.
+    await page.evaluate(`window.fetch=((original)=>(...args)=>args[0]==='/api/draft'?new Promise(()=>{}):original(...args))(window.fetch);`);
     await page.fill('#editor','未保存的异常退出内容，不得进入领域事实');assert.deepEqual(snapshot(p),selected);
-    assert.equal(await page.evaluate("document.getElementById('dirty').textContent"),'有未保存编辑');
+    assert.match(await page.evaluate("document.getElementById('dirty').textContent"),/草稿尚未保存|正在保存草稿/);
     assert.equal(chrome.errors.length,0,JSON.stringify(chrome.errors));await chrome.close();chrome=null;await host.close();host=null;
     assert.deepEqual(snapshot(p),selected);
     host=await startWorkspace({root:f.root,policy:f.policy});chrome=await browser();

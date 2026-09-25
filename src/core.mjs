@@ -1,3 +1,5 @@
+import { collaborationSchema, preserveConflict, conflictResult, queryConflicts } from './collaboration.mjs';
+import { draftSchema, draftCommands, validateDraftCommand, executeDraft, queryDirections } from './drafts.mjs';
 import { bindStore } from './content-store.mjs';
 import { queryOrganization } from './organization.mjs';
 import { creationSchema, creationCommands, creationQueries, validateCreationCommand, validateCreationQuery, executeCreation, queryCreation } from './creation.mjs';
@@ -18,6 +20,7 @@ const parents = {
 const kinds = Object.keys(parents);
 const commands = ['createProject', 'renameProject', 'createObject', 'renameObject'];
 function validateCommand(c) {
+  if (plain(c) && draftCommands.includes(c.type)) return validateDraftCommand(c);
   if (plain(c) && creationCommands.includes(c.type)) return validateCreationCommand(c);
   if (plain(c) && c.type === 'importLegacy') return validateImportCommand(c);
   if (plain(c) && revisionCommands.includes(c.type)) return validateRevisionCommand(c);
@@ -127,12 +130,12 @@ export class Core {
             if (db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n) {
               fail('UNSUPPORTED_SCHEMA');
             }
-            db.exec(schema + revisionSchema + importSchema + creationSchema);
-          } else if (![1,2,3,4].includes(version)) fail('UNSUPPORTED_SCHEMA');
+            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema);
+          } else if (![1,2,3,4,5,6].includes(version)) fail('UNSUPPORTED_SCHEMA');
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
         db.exec('PRAGMA journal_mode=WAL');
-      } else if (![1,2,3,4].includes(version)) fail('UNSUPPORTED_SCHEMA');
+      } else if (![1,2,3,4,5,6].includes(version)) fail('UNSUPPORTED_SCHEMA');
       // Additive local schema upgrade; never import donor data or rewrite P0a receipts.
       if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 1) {
         db.exec('BEGIN IMMEDIATE');
@@ -160,6 +163,24 @@ export class Core {
           if (db.prepare('PRAGMA user_version').get().user_version === 3) db.exec(creationSchema);
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
+      }
+      if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 4) {
+        db.exec('BEGIN IMMEDIATE');
+        try {
+          const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();
+          if(owner && owner.id!==projectId) fail('PROJECT_MISMATCH');
+          if(db.prepare('PRAGMA user_version').get().user_version===4) db.exec(draftSchema);
+          db.exec('COMMIT');
+        } catch(error) { db.exec('ROLLBACK');throw error; }
+      }
+      if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 5) {
+        db.exec('BEGIN IMMEDIATE');
+        try {
+          const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();
+          if(owner && owner.id!==projectId) fail('PROJECT_MISMATCH');
+          if(db.prepare('PRAGMA user_version').get().user_version===5) db.exec(collaborationSchema);
+          db.exec('COMMIT');
+        } catch(error) { db.exec('ROLLBACK');throw error; }
       }
       bindStore(db, join(directory, 'blobs'));
       return db;
@@ -208,8 +229,13 @@ export class Core {
   execute(command) {
     return this.#execute(command);
   }
+  executeHumanOrganization(command, sessionToken) {
+    if(!plain(command)||!['orderEpisode','organizeDocument'].includes(command.type))fail('INVALID_HUMAN_EDIT');
+    if(typeof sessionToken!=='string'||!/^[a-f0-9]{64}$/.test(sessionToken))fail('INVALID_MEMBER_SESSION');
+    return this.#execute(command,sessionToken);
+  }
   executeHumanRevision(command, sessionToken) {
-    if (!plain(command) || command.type !== 'createRevision') fail('INVALID_HUMAN_EDIT');
+    if (!plain(command) || !['createRevision',...draftCommands].includes(command.type)) fail('INVALID_HUMAN_EDIT');
     if (typeof sessionToken !== 'string' || !/^[a-f0-9]{64}$/.test(sessionToken)) fail('INVALID_MEMBER_SESSION');
     return this.#execute(command, sessionToken);
   }
@@ -217,6 +243,7 @@ export class Core {
     let fingerprint = validateCommand(command);
     const { projectId, commandId, type, expectedVersion, payload: p } = command;
     const db = this.#open(projectId, type === 'createProject');
+    let committed=false;
     try {
       db.exec('BEGIN IMMEDIATE');
       try {
@@ -231,8 +258,8 @@ export class Core {
         const receipt = db.prepare('SELECT fingerprint, result FROM receipts WHERE command_id=?').get(commandId);
         if (receipt) {
           if (receipt.fingerprint !== fingerprint) fail('IDEMPOTENCY_CONFLICT');
-          db.exec('COMMIT');
-          return JSON.parse(receipt.result);
+          db.exec('COMMIT');committed=true;
+          return conflictResult(JSON.parse(receipt.result));
         }
         const actor = reviewCommands.includes(type) ? consumeGrant(db,command) : null;
         let result;
@@ -255,12 +282,15 @@ export class Core {
           db.prepare('INSERT INTO objects VALUES (?, ?, ?, ?, ?, ?, 1)').run(
             objectId, projectId, p.kind, p.name, p.displayNumber ?? null, parentId);
           result = this.#object(db, objectId, projectId);
+        } else if (draftCommands.includes(type)) {
+          try {result = executeDraft(db,command,author);} catch(error) {result=preserveConflict(db,command,author,error);}
         } else if (creationCommands.includes(type)) {
           result = executeCreation(db,command);
+          if(author)result={...result,operator:author};
         } else if (type === 'importLegacy') {
           result = executeImport(db,command);
         } else if (revisionCommands.includes(type)) {
-          result = executeRevision(db,command,type === 'createRevision' ? author : actor);
+          try {result = executeRevision(db,command,type === 'createRevision' ? author : actor);} catch(error) {result=preserveConflict(db,command,author,error);}
         } else {
           const current = this.#object(db, p.objectId, projectId);
           this.#version(current, expectedVersion);
@@ -272,24 +302,30 @@ export class Core {
         db.prepare('INSERT INTO receipts VALUES (?, ?, ?)').run(commandId, fingerprint, json);
         db.prepare('INSERT INTO events(command_id, type, subject_id, result) VALUES (?, ?, ?, ?)')
           .run(commandId, type, result.objectId ?? projectId, json);
-        db.exec('COMMIT');
-        return result;
-      } catch (error) { db.exec('ROLLBACK'); throw error; }
+        db.exec('COMMIT');committed=true;
+        return conflictResult(result);
+      } catch (error) { if(!committed) db.exec('ROLLBACK'); throw error; }
     } finally { db.close(); }
   }
-  query(query) {
+  query(query) {return this.#query(query);}
+  queryForMember(query,sessionToken) {
+    if(typeof sessionToken!=='string'||!/^[a-f0-9]{64}$/.test(sessionToken))fail('INVALID_MEMBER_SESSION');
+    return this.#query(query,sessionToken);
+  }
+  #query(query,sessionToken) {
     validateQuery(query);
     const { projectId, type } = query;
     const db = this.#open(projectId, false, importQueries.includes(type));
     try {
       db.exec('BEGIN');
       const project = this.#project(db, projectId);
+      const author=sessionToken===undefined?null:memberAuthor(db,sessionToken);
       if (['workspaceOverview','workspaceReading'].includes(type)) return queryOrganization(db,query,project);
       if (type === 'workspaceDocument') {
         const document = queryCreation(db,{projectId,type:'document',objectId:query.objectId});
         const rq = type => queryRevision(db,{...query,type});
         return {project,document,episode:document.episodeId ? queryCreation(db,{projectId,type:'episode',objectId:document.episodeId}) : null,
-          branch:rq('branch'),state:rq('branchObject'),revisions:rq('revisions'),reviews:rq('reviewHistory'),selections:rq('selectionHistory')};
+          directions:queryDirections(db,query.branchId,query.objectId,author?.actorId),conflicts:queryConflicts(db,query.objectId,author?.actorId),branch:rq('branch'),state:rq('branchObject'),revisions:rq('revisions'),reviews:rq('reviewHistory'),selections:rq('selectionHistory')};
       }
       if (importQueries.includes(type)) return queryImport(db,query);
       if (creationQueries.includes(type)) return queryCreation(db,query);

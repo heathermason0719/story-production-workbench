@@ -8,7 +8,7 @@
 
 建议新应用服务用 TypeScript/Node，便于复用编剧端纯逻辑并接入本机 Codex；SQLite保存每项目元数据，媒体/正文按内容寻址保存文件。Python解析或媒体工具只通过明确适配接口抽取，是否保留Python运行时由 P0/P3移植成本实验决定；**不同时保留两个旧单体各自管理项目、版本和任务**。技术栈提案的状态与依据见 [A7](DECISIONS.md#a7-应用技术栈提案)。
 
-一个全局索引只保存项目ID、路径、名称、schema版本与最近打开信息；每项目一个SQLite及素材目录。一个应用进程串行化同项目关键写操作，SQLite事务加预期修订检查应对两个创作者竞争。首版不共享网络文件系统上的可写数据库，不要求分布式锁、微服务、消息中间件或外部向量库。
+一个全局索引只保存项目ID、路径、名称、schema版本与最近打开信息；每项目一个SQLite及素材目录。一个应用进程串行化同项目关键写操作，SQLite事务加预期修订检查应对多个创作者竞争。首版不共享网络文件系统上的可写数据库，不要求分布式锁、微服务、消息中间件或外部向量库。
 
 ```mermaid
 flowchart TB
@@ -101,7 +101,7 @@ JSON/A/B的场次先保存为带semanticType与来源的Document候选，镜头�
 
 ### P0d 局部实现
 
-[backup](../src/backup.mjs)复用固定Node与内置SQLite，无新增依赖；备份/恢复本身不迁移源schema。对准确匹配的v1/v2/v3/v4 schema，在 `BEGIN IMMEDIATE` 下读取全部表/序列并扫描全部blob；锁保持到复制/复核结束，同项目Core写入等待。WAL中已提交事务通过SQLite读取，不能直接复制打开的metadata.sqlite。先验证源关系/内容，转换认证关联散列，再以本地已知schema重建新DB，避免空闲页或WAL带出历史凭据。决定、人、grant身份、收据、事件和所有创作内容保持；认证标识的精确转换见 [P0d合同](domain.md#p0d-一致性备份与新目录恢复合同)。该取舍及代价见 [A10](DECISIONS.md#a10-p0d-逻辑快照与认证材料隔离)。
+[backup](../src/backup.mjs)复用固定Node与内置SQLite，无新增依赖；备份/恢复本身不迁移源schema。对准确匹配的v1/v2/v3/v4/v5 schema，在 `BEGIN IMMEDIATE` 下读取全部表/序列并扫描全部blob；锁保持到复制/复核结束，同项目Core写入等待。WAL中已提交事务通过SQLite读取，不能直接复制打开的metadata.sqlite。先验证源关系/内容，转换认证关联散列，再以本地已知schema重建新DB，避免空闲页或WAL带出历史凭据。决定、人、grant身份、收据、事件和所有创作内容保持；认证标识的精确转换见 [P0d合同](domain.md#p0d-一致性备份与新目录恢复合同)。该取舍及代价见 [A10](DECISIONS.md#a10-p0d-逻辑快照与认证材料隔离)。
 
 备份源的可选WAL/SHM/journal也以单次lstat验证，只有sidecar允许ENOENT；源根、项目目录、数据库及包内必需文件仍必须存在并符合原路径边界。
 
@@ -164,7 +164,7 @@ Codex负责理解意图、组织上下文、提出创作和返修方案、调用
 
 Core新增单事务`workspaceDocument`读模型；所有写入复用`executeHumanRevision`、`confirmReview`及`execute`，没有通用HTTP命令网关。私有配置固定OS成员与每作品工作线；临时片段密钥换取cookie，严格Host/Origin检查、CSP、no-store及纯文本DOM输出限制本机浏览器边界。`/api/review`用等待Promise连接原可信confirm回调，`/api/confirm`只恢复该待决回调，随后由Core签发/消费批准；客户端拿不到session/approval token，也不能更改冻结命令。
 
-编辑状态只在页面内存，页面URL仅保存对象身份。保存复用同一commandId处理页面存续期间的网络重试；冲突保留输入并要求重新读取。审阅ID五分钟失效，成员会话三十分钟后须重启宿主；无自动草稿、自动续期或后台自动采用。停机/重开重新读取Core，内存待确认不重放。比较绑定明确ID，逐行位置高亮，不承担合并。
+P1b原实现的编辑状态只在页面内存，页面URL仅保存对象身份；P1d下节以同库可更新草稿扩展此边界。保存复用同一commandId处理页面存续期间的网络重试；冲突保留输入并要求重新读取。审阅ID五分钟失效，成员会话三十分钟后须重启宿主；无自动草稿、自动续期或后台自动采用。停机/重开重新读取Core，内存待确认不重放。比较绑定明确ID，逐行位置高亮，不承担合并。
 
 真实Chrome以独立临时配置驱动本机HTTP/UI，底层查询独立核对修订、作者、采用及重开事实；强制终止浏览器后重启宿主验证未保存内容不入库，UI产生的数据再用原P0隔离器恢复。[E19](evidence/README.md#e19-p1b-单人最小创作闭环)区分自动浏览器验证与尚未进行的真人可用性验证，选择理由见[A12](DECISIONS.md#a12-p1b-本机最小工作区适配器)。
 
@@ -175,3 +175,23 @@ Core新增单事务`workspaceDocument`读模型；所有写入复用`executeHuma
 本机宿主新增四条固定路由；组织写入复用已有organizeDocument/orderEpisode事务、版本检查和幂等收据。浏览器目录按用途分组并支持名称/用途/ID定位，分集操作呈现稳定ID和当前位置；连续阅读只显示正式采用快照及准确文档/修订入口，手动刷新重新查询Core。浏览器无持久阅读正文、采用指针或新存储，响应不确定时组织操作保留原请求重试。UI仅为当前验证载体，未冻结最终导航或布局。
 
 验证包括207文档完整发现、同名分集/文档、多个剧本方案、缺稿、零集短片、真实Chrome修改组织并从阅读进入P1b闭环、浏览器/宿主重启和OS禁原根禁网络恢复。[E20](evidence/README.md#e20-p1c-作品组织与连续阅读)保存原始结果、文件散列与截图；最终交互与长篇真实性能仍需后续P1/P5验证。
+
+
+### P1d 局部实现
+
+[drafts.mjs](../src/drafts.mjs)在原Core写事务中承载草稿与文档方向，无新数据库、npm依赖或服务。schema v5新增working_drafts（branch/object复合主键、base revision、正文、CAS计数、human作者）和creative_directions（独立branch到home branch/document/source revision及作者）。v4升级只建空表，先检查项目身份。草稿文本直接存SQLite，随FULL同步事务提交；不为防丢更新写不可变blob，也不积累可回看的草稿正文历史。收据和事件仅保存本次草稿元数据。
+
+显式留存事务在同一连接读取草稿、核对计数和准确头、调用原executeRevision分配UUID和内容寻址blob，再更新草稿起点；原Core事务统一提交Revision/头/草稿/收据/事件，失败一并回滚。blob写入失败或事务回滚遗留的未引用字节沿P0策略保留，不擅自清理。新增方向在事务中创建空baseline Branch、单文档head以及来源草稿，不复制全作品状态或采用。
+
+workspaceDocument读事务返回所有文档方向和草稿；工作区三条受限路由`/api/draft`、`/api/save-version`、`/api/direction`固定home branch并校验文档方向作用域。旧`/api/save`保留原显式保存合同用于兼容，当前UI使用新路由。浏览器对草稿顺序发送、保留未确认请求的commandId；留存/建方向响应丢失时可同键重试。URL只携带稳定项目/文档/方向ID，不承载正文或身份凭据。后台保存期间允许继续输入，导航与人审等动作等候保存结束；未确认内容不声称已恢复。
+
+采用和连续阅读继续使用受信配置中的正式工作线，当前编辑方向只控制草稿与版本留存的目标。历史比较仍引用准确UUID。备份白名单扩至v5并校验草稿/方向来源和作者，全部事实由原逻辑快照保存；零集短片/多集剧本共用同一链路。验收入口见[P1d gates](delivery.md#p1d-工作草稿版本留存与创作分叉)，决策理由见[A13](DECISIONS.md#a13-p1d-可更新草稿与文档级创作方向)。
+
+
+### P1e 局部实现
+
+[collaboration.mjs](../src/collaboration.mjs)提供v5→v6草稿成员键迁移、不可变冲突记录和查询；[drafts.mjs](../src/drafts.mjs)按成员读取/更新草稿。Core在原BEGIN IMMEDIATE事务核验会话，正常编辑与冲突保全都使用原收据/事件，冲突结果提交后返回原错误码及恢复ID。普通无权限/格式/IO错误仍回滚，冲突记录不执行revision或采用写入。原revision CAS、不可变触发器及父链不变。
+
+[workspace.mjs](../src/workspace.mjs)以Map保存任意数量成员的独立凭据→身份→项目许可映射，共用同一个HTTP服务和数据根；新连接cookie具有独立access，pending review绑定发起access。多成员配置的动作许可显式校验，Core作者及组织operator由已有成员会话派生。`queryForMember`在同一读事务返回成员草稿/冲突和共同正式事实；浏览器仅保存正在编辑的缓冲，冲突正文在SQLite。该loopback宿主仍由当前OS账户启动并私下分发成员链接，不提供远程认证或双端数据库同步。
+
+UI区分我的草稿起点与共同head，冲突后追加只读全文恢复面板，不用冲突响应重置编辑区。用户沿既有历史分叉入口人工复制继续；自动保存、留存和采用语义保持。无新npm依赖、独立事实库、角色层级或自动合并。备份精确schema增加v6，验证冲突/成员/收据关系并继续排除凭据。运行限制及13项gate见[P1e合同](domain.md#p1e-小团队协作与冲突保护)与[delivery](delivery.md#p1e-小团队协作与冲突保护)，选择理由见[A14](DECISIONS.md#a14-p1e-小团队成员会话与冲突保全)。

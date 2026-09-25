@@ -107,3 +107,23 @@ test('private workspace policy and browser surface enforce the operator boundary
   assert.equal(hostStatus,403);
   assert.equal((await s.call('/api/review',{...s.scope,action:'adoptRevision',revisionId:s.original.revisionId,expectedSelection:1,reason:'测试',approvalToken:'自签发'})).error.code,'INVALID_COMMAND');
 });
+
+test('workspace draft routes retain trusted author and reject arbitrary direction scopes',async t=>{
+  const s=await workspace(t),payload={...s.scope,commandId:newId(),branchId:s.branch,expectedDraftVersion:0,baseRevisionId:s.original.revisionId,text:'自动保存的合成文字'};
+  assert.equal((await s.call('/api/draft',{...payload,author:'伪造'})).error.code,'INVALID_COMMAND');
+  assert.equal((await s.call('/api/draft',{...payload,branchId:newId()})).error.code,'DIRECTION_NOT_FOUND');
+  assert.equal((await s.call('/api/draft',payload)).ok,true);
+  const draft=(await s.call('/api/document',s.scope)).result.directions[0].draft;
+  assert.equal(draft.author.actorId,s.members[0].actorId);assert.equal(draft.text,payload.text);
+  assert.equal((await s.call('/api/draft',payload)).result.version,1);
+  assert.equal((await s.call('/api/draft',{...payload,commandId:newId()})).error.code,'DRAFT_CONFLICT');
+  const save={...s.scope,commandId:newId(),branchId:s.branch,expectedDraftVersion:1};
+  const saved=(await s.call('/api/save-version',save)).result;
+  assert.equal(saved.author.actorId,s.members[0].actorId);assert.equal(saved.content.text,payload.text);
+  assert.deepEqual((await s.call('/api/save-version',save)).result,saved);
+  assert.equal(s.query('branchObject',{branchId:s.branch,objectId:s.doc.objectId}).selection,s.original.revisionId);
+  const fork=(await s.call('/api/direction',{...s.scope,commandId:newId(),sourceRevisionId:s.original.revisionId,name:'另一种写法'})).result;
+  const other=s.object();
+  assert.equal((await s.call('/api/draft',{...payload,objectId:other,commandId:newId(),branchId:fork.branchId})).error.code,'DIRECTION_NOT_FOUND');
+  assert.equal((await s.call('/api/direction',{...s.scope,commandId:newId(),sourceRevisionId:s.original.revisionId,name:'另一写法',homeBranchId:newId()})).error.code,'INVALID_COMMAND');
+});

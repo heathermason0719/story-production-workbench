@@ -14,13 +14,14 @@
     <section id="reading-panel" hidden><div class="section-head"><h2>连续阅读 · 正式采用稿</h2><button id="refresh-reading">重新读取正式稿</button></div><p>以下内容依据本次读取的明确修订。未采用不补候选；返回文档可比较候选并明确采用。多个剧本文档是独立方案，尚未指定唯一主剧本。</p><div id="reading"></div></section>
     <section id="editor-panel" hidden>
       <div class="section-head"><div><span class="eyebrow" id="document-context"></span><h2 id="document-title"></h2></div><span id="dirty" class="badge"></span></div>
-      <dl class="facts"><div><dt>正式采用</dt><dd id="selection"></dd></div><div><dt>最新候选 / 本次编辑基线</dt><dd id="head"></dd></div></dl>
+      <dl class="facts"><div><dt>正式采用</dt><dd id="selection"></dd></div><div><dt>当前写法的留存版本 / 编辑基线</dt><dd id="head"></dd></div></dl>
       <p id="state-note"></p>
-      <details id="organization"><summary>文档用途与归属</summary><p id="organization-scope"></p><label for="document-purpose">用途</label><select id="document-purpose"></select><label for="document-episode">归属</label><select id="document-episode"></select><button id="organize-document">保存此文档组织关系</button></details><label for="editor">正文</label><textarea id="editor" rows="12" spellcheck="false" autocomplete="off"></textarea>
-      <div class="actions"><button id="save" class="primary">保存为新候选</button><span>保存不会批准或采用。未保存内容仅留在本页，退出后不恢复。</span></div>
+      <details id="organization"><summary>文档用途与归属</summary><p id="organization-scope"></p><label for="document-purpose">用途</label><select id="document-purpose"></select><label for="document-episode">归属</label><select id="document-episode"></select><button id="organize-document">保存此文档组织关系</button></details><label for="direction">继续创作的写法</label><select id="direction"></select><p id="direction-source"></p><label for="editor">工作草稿</label><textarea id="editor" rows="12" spellcheck="false" autocomplete="off"></textarea>
+      <div class="actions"><button id="save" class="primary">保存版本</button><button id="save-draft">保存工作草稿</button><span>草稿自动保存不产生版本；显示“草稿已保存”后可关闭重开。尚未确认保存的输入在中断时可能丢失。保存版本不会批准或采用。</span></div>
+      <section id="conflict-panel" hidden><h3>我的冲突保留内容</h3><p>这些文字已由服务保留，关闭重开后仍可取回，尚未整合或正式采用。可复制全文，核对来源后从历史版本尝试新写法，再粘贴并保存版本。</p><div id="conflicts"></div></section>
       <h3>历史与准确修订对照</h3><p>选择两个明确的修订。左右按行显示差异，红色为左侧不同内容，绿色为右侧不同内容。</p>
       <div class="compare"><div><label for="left-revision">左侧修订</label><select id="left-revision"></select><p id="left-meta" class="revision-meta"></p><pre id="left-content"></pre></div><div><label for="right-revision">右侧修订 / 审阅目标</label><select id="right-revision"></select><p id="right-meta" class="revision-meta"></p><pre id="right-content"></pre></div></div>
-      <div class="review-actions"><label for="reason">审阅理由</label><input id="reason" value="确认此稿符合本次创作意图" maxlength="500"><div class="actions"><button id="approve">审阅并批准右侧修订</button><button id="adopt">审阅并采用右侧修订</button></div><p>批准保留可用候选；采用改变正式版本。每次都将显示准确内容并等待你的确认。</p></div>
+      <label for="direction-name">新写法名称</label><input id="direction-name" value="另一种写法" maxlength="500"><button id="fork">从右侧版本尝试新写法</button><p>保留当前写法，从选定历史版本另起草稿；正式采用保持不变。</p><div class="review-actions"><label for="reason">审阅理由</label><input id="reason" value="确认此稿符合本次创作意图" maxlength="500"><div class="actions"><button id="approve">审阅并批准右侧修订</button><button id="adopt">审阅并采用右侧修订</button></div><p>批准保留可用候选；采用改变正式版本。每次都将显示准确内容并等待你的确认。</p></div>
       <h3>人审与采用记录</h3><ol id="reviews"></ol>
     </section>
   </main>

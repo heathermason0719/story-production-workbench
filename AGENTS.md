@@ -30,11 +30,11 @@
 - 不因文档中列出P0～P6、供应商适配、迁移或部署方案就认为已获执行授权。当前任务只做用户要求及必要工作；普通实现细节自主决定，真实目标/范围/权限缺口才需询问。
 - 付费AI、图像/视频、远端素材上传、发布、用户资产迁移及破坏性清理需相应授权；不删除或原地覆盖旧资产。普通开发不自动授权commit、push、merge、rebase、tag或deploy。
 - 凭据不得进入版本控制、文档、导出或共享日志；保留的审计日志只包含合成数据。允许正常读取使用任务所需信息，安全判断以信息去向为准。
-- A7整套应用栈仍未冻结；P0a/P0b/P0c/P0d/P1a/P1b/P1c局部实现使用固定Node v22.23.2与内置SQLite，提供本地身份、text/v1修订、可信确认及备份恢复合同。不得扩称为联网认证、媒体装配、任务执行或完整应用。新增build/test/lint命令须在本文件登记。
+- A7整套应用栈仍未冻结；P0a/P0b/P0c/P0d/P1a/P1b/P1c/P1d/P1e局部实现使用固定Node v22.23.2与内置SQLite，提供本地身份、text/v1修订、可信确认及备份恢复合同。不得扩称为联网认证、媒体装配、任务执行或完整应用。新增build/test/lint命令须在本文件登记。
 
 ## 验证命令
 
-工作目录为主仓根。P0a/P0b/P0c/P0d/P1a/P1b/P1c使用 `.node-version` 指定的Node v22.23.2，无第三方npm依赖，无需安装。P0b的合成伪终端测试另用Python 3标准库，P0d隔离验收另用macOS sandbox-exec。源码在 `src/`，行为测试在 `tests/`，历史/当前证据分别在 `docs/evidence/p0a/`、`docs/evidence/p0b/`、`docs/evidence/p0c/`、`docs/evidence/p0d/`：
+工作目录为主仓根。P0a/P0b/P0c/P0d/P1a/P1b/P1c/P1d/P1e使用 `.node-version` 指定的Node v22.23.2，无第三方npm依赖，无需安装。P0b的合成伪终端测试另用Python 3标准库，P0d隔离验收另用macOS sandbox-exec。源码在 `src/`，行为测试在 `tests/`，历史/当前证据分别在 `docs/evidence/p0a/`、`docs/evidence/p0b/`、`docs/evidence/p0c/`、`docs/evidence/p0d/`：
 
 ```sh
 npm test
@@ -58,6 +58,10 @@ node docs/evidence/p1b/browser.mjs
 npm run evidence:p1b
 node docs/evidence/p1c/browser.mjs
 npm run evidence:p1c
+node docs/evidence/p1d/browser.mjs
+npm run evidence:p1d
+node docs/evidence/p1e/browser.mjs
+npm run evidence:p1e
 ```
 
 `check`仅检查语法，不是lint/build；`evidence:p0a`运行测试、示例及临时副本的四项变异检查，并向stdout输出环境、文件散列、断言数与原始结果。测试只用临时合成SQLite；不会更新已保存证据，后续运行不要覆盖 `docs/evidence/p0a/results.json`。内置SQLite在此Node版本仍有ExperimentalWarning，发行与完整崩溃验证未完成。JSON CLI是受限本机工程入口，不能签发人审批准；独立终端确认宿主与配置边界见 [P0b合同](docs/domain.md#p0b-本地修订与创作者确认合同)。不得将Core的受信confirm配置或review-cli暴露为Codex工具。
@@ -77,6 +81,12 @@ P1b工作区代码在 `src/workspace.mjs`、`src/workspace-cli.mjs` 与 `web/`�
 `evidence:p1b`包含当前全套、真实Chrome双作品闭环、异常关闭/服务重启、UI写入后的OS禁原根/禁网络恢复、P1a验收器及7项临时副本变异。Chrome默认使用 `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`，可由 `WORKBENCH_CHROME` 指定已有可执行文件；使用独立临时浏览器配置，不访问用户日常浏览器数据。需要与P0d相同的宿主隔离器权限；不因临时环境不能启动Chrome或sandbox-exec而改产品或跳过gate。`node docs/evidence/p1b/browser.mjs [新的截图目录]`可保存浏览器截图；不覆盖已有截图。证据在 `docs/evidence/p1b/`，后续复验不覆盖已保存的results/p0-regression或截图。P1b只验证单人成员和固定工作线，不宣称完整UI定稿、联网认证、真人使用或P1d/P1e完成。
 
 P1c作品组织/连续阅读查询在 `src/organization.mjs`，无新schema。`evidence:p1c`运行全套、语法、真实Chrome零集短片/多集组织与阅读闭环、重启及OS禁原根禁网络恢复，嵌套P1b（含P1a）验收及7项P1c隔离变异。环境权限要求同P1b。`node docs/evidence/p1c/browser.mjs [新的截图目录]`可保存新截图；结果在 `docs/evidence/p1c/`，不要覆盖已保存results/p0-regression/截图，后续复验只输出stdout或用新结果路径。P1c不引入主剧本选择、候选混排、批量重排、P1d/P1e或AI；组织跨分支共享，阅读仅消费明确正式修订。
+
+P1d工作草稿/文档新写法在 `src/drafts.mjs`，schema v5使用同库可更新草稿与准确历史来源；工作区自动保存不创建Revision，显式保存版本及正式采用分离。`evidence:p1d`运行当前全套、语法、真实Chrome短片/连载自动保存/留存/分叉/采用、正常关页/强退重开、三种丢响应重试、OS禁原根禁网络恢复、嵌套P1c（含P1b/P1a）及9项隔离变异。权限要求同P1c；`node docs/evidence/p1d/browser.mjs [新的截图目录]`保存新截图。新证据在 `docs/evidence/p1d/`，不覆盖已保存results/initial-validation/p0-regression或截图。草稿恢复仅保证服务已确认持久化的文本，未确认输入需自行保留；不宣称P1e、多设备、复杂合并或P2完成。
+
+P1e协作合同在 `src/collaboration.mjs`、`tests/collaboration.test.mjs` 和 `docs/evidence/p1e/`。schema v6按成员隔离草稿，保存不可变冲突正文；启动器为每个已配置成员发放独立访问链接，多人动作许可必须显式配置。不得把本机凭据交付说成远程实名认证，不将成员/会话签发暴露为浏览器或Codex工具。成员数量没有两槽或五人上限；最终角色/采用权/会签制度仍未冻结。
+
+`evidence:p1e`运行当前全套、语法、三独立Chrome配置的短片/连载协作、第三成员后加入、冲突全文取回/人工分叉、关页及强退/宿主重启、OS禁原根禁网络恢复，嵌套P1d（含P1c/P1b/P1a）及11项P1e隔离变异；接口另验证7成员、只读许可、跨成员确认拒绝和v5带正文升级。权限要求同P1d。`node docs/evidence/p1e/browser.mjs [新的截图目录]`保存新截图；后续不要覆盖已保存results/initial-validation/p0-regression/截图。冲突响应已确认保留的正文纳入恢复；未送达输入、自动合并、远程访问、真人长期协作或P2不在本轮验收结论内。
 
 治理/文档修改使用Python 3标准库验证：
 

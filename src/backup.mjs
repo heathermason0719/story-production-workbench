@@ -1,3 +1,5 @@
+import { collaborationSchema } from './collaboration.mjs';
+import { draftSchema } from './drafts.mjs';
 import { mkdirSync, lstatSync, readdirSync, readFileSync, writeFileSync, rmSync, realpathSync, openSync, closeSync, fsyncSync, chmodSync } from 'node:fs';
 import { resolve, join, dirname, basename, relative, isAbsolute } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -11,7 +13,7 @@ const FORMAT='workbench-backup/1';
 const digestPattern=/^[a-f0-9]{64}$/;
 const pendingPattern=/^\.pending-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const disabled='backup-disabled:';
-const sqlFor=v=>schema+(v>=2?revisionSchema:'')+(v>=3?importSchema:'')+(v>=4?creationSchema:'');
+const sqlFor=v=>schema+(v>=2?revisionSchema:'')+(v>=3?importSchema:'')+(v>=4?creationSchema:'')+(v>=5?draftSchema:'')+(v>=6?collaborationSchema:'');
 const quote=s=>'"'+s.replaceAll('"','""')+'"';
 const stableRows=rows=>rows.map(r=>({...r})).sort((a,b)=>canonical(a).localeCompare(canonical(b),'en'));
 function exists(path) { try { lstatSync(path); return true; } catch(e) { if(e.code==='ENOENT') return false; throw e; } }
@@ -42,7 +44,7 @@ function schemaInfo(db) {
     objects:db.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name").all().map(r=>({...r}))};
 }
 function expectedSchema(version) {
-  if(![1,2,3,4].includes(version)) fail('UNSUPPORTED_BACKUP_SCHEMA');
+  if(![1,2,3,4,5,6].includes(version)) fail('UNSUPPORTED_BACKUP_SCHEMA');
   const db=new DatabaseSync(':memory:');
   try {db.exec(sqlFor(version));return schemaInfo(db);} finally {db.close();}
 }
@@ -133,12 +135,34 @@ function validateFacts(rows,projectId) {
         if(!(rows.review_members??[]).some(m=>m.actor_id===a.actorId)||typeof a.name!=='string'||!a.name.trim()||!Number.isSafeInteger(a.osUid)||a.osUid<0) fail('BACKUP_RELATION_MISMATCH');
       }
     }
+    for(const d of rows.creative_directions??[]) {
+      if(objects.get(d.object_id)?.kind!=='Document'||!branches.has(d.home_branch_id))fail('BACKUP_RELATION_MISMATCH');
+      revisionRef(d.source_revision_id,d.object_id);
+    }
+    for(const d of [...(rows.working_drafts??[]),...(rows.edit_conflicts??[])]) {
+      if(objects.get(d.object_id)?.kind!=='Document'||typeof d.text!=='string'||Buffer.byteLength(d.text)>512*1024)fail('BACKUP_RELATION_MISMATCH');
+      if(d.base_revision_id)revisionRef(d.base_revision_id,d.object_id);
+      if(d.observed_head)revisionRef(d.observed_head,d.object_id);
+      if(d.actor_id && d.actor_id!==JSON.parse(d.author).actorId)fail('BACKUP_RELATION_MISMATCH');
+      noExternalResources(Buffer.from(d.text));
+    }
+    for(const d of [...(rows.working_drafts??[]),...(rows.creative_directions??[]),...(rows.edit_conflicts??[])]) {
+      const a=JSON.parse(d.author);
+      keys(a,['kind','actorId','name','osUid'],['kind','actorId','name','osUid'],'BACKUP_RELATION_MISMATCH');
+      if(a.kind!=='human'||!(rows.review_members??[]).some(m=>m.actor_id===a.actorId)||typeof a.name!=='string'||!a.name.trim()||!Number.isSafeInteger(a.osUid)||a.osUid<0)fail('BACKUP_RELATION_MISMATCH');
+    }
     for(const r of revisions.values()) { for(const p of JSON.parse(r.parents)) revisionRef(p,r.object_id); inputs(JSON.parse(r.inputs)); }
     for(const b of branches.values()) for(const s of JSON.parse(b.baseline)) state(s);
     for(const s of rows.branch_objects??[]) state(s);
     for(const d of decisions.values()) {revisionRef(d.revision_id,d.object_id);inputs(JSON.parse(d.inputs));}
     for(const h of rows.selection_history??[]) { if(h.previous) revisionRef(h.previous,h.object_id); if(h.revision_id) revisionRef(h.revision_id,h.object_id); }
     const receipts=new Map(rows.receipts.map(r=>[r.command_id,r]));
+    for(const c of rows.edit_conflicts??[]) {
+      id(c.id,'BACKUP_RELATION_MISMATCH');
+      if(!['HEAD_CONFLICT','DRAFT_CONFLICT','DRAFT_BASE_CONFLICT'].includes(c.code)||!branches.has(c.branch_id))fail('BACKUP_RELATION_MISMATCH');
+      const r=JSON.parse(receipts.get(c.command_id)?.result??'null');
+      if(r?.conflict?.recoveryId!==c.id||r.conflict.code!==c.code||r.objectId!==c.object_id||r.branchId!==c.branch_id||r.author.actorId!==c.actor_id)fail('BACKUP_RELATION_MISMATCH');
+    }
     if(rows.events.length!==receipts.size) fail('BACKUP_RELATION_MISMATCH');
     for(const e of rows.events) if(e.result!==receipts.get(e.command_id)?.result) fail('BACKUP_RELATION_MISMATCH');
     const artifacts=new Map((rows.source_artifacts??[]).map(r=>[r.id,r]));

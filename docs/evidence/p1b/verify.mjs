@@ -18,11 +18,11 @@ const syntax=[...files('src'),...files('web'),...files('tests'),...files('docs/e
 const browser=run(['docs/evidence/p1b/browser.mjs',...process.argv.slice(2)]);
 const p1a=run(['docs/evidence/p1a/verify.mjs']);
 const mutations=[
-  {name:'label workspace edit as tool',file:'src/workspace.mjs',from:'return core.executeHumanRevision(command',to:'return core.execute(command',pattern:'workspace saves authenticated'},
+  {name:'label workspace edit as tool',file:'src/workspace.mjs',from:"return core.executeHumanRevision(command(e,'createRevision'",to:"return core.execute(command(e,'createRevision'",pattern:'workspace saves authenticated'},
   {name:'drop pinned inputs when saving',file:'src/workspace.mjs',from:"const inputs=base?.inputs.map(({objectId,revisionId,role})=>({objectId,revisionId,role}))??[];",to:'const inputs=[];',pattern:'workspace preserves pinned'},
   {name:'approve merely by opening review',file:'src/workspace.mjs',from:'return new Promise(resolve=>{release=resolve;});',to:'release=()=>{};return Promise.resolve(c);',pattern:'workspace saves authenticated'},
   {name:'allow foreign web origins',file:'src/workspace.mjs',from:"req.headers.origin!==origin||req.headers['content-type']!=='application/json'",to:"req.headers['content-type']!=='application/json'",pattern:'workspace rejects unauthenticated'},
-  {name:'allow unauthenticated API writes and reads',file:'src/workspace.mjs',from:"if(req.url!=='/api/connect'&&!(req.headers.cookie??'').split(';').some(v=>v.trim()===`${cookieName}=${access}`)) fail('FORBIDDEN');",to:'',pattern:'workspace rejects unauthenticated'},
+  {name:'allow unauthenticated API writes and reads',file:'src/workspace.mjs',from:"if(req.url!=='/api/connect'&&!identity)fail('FORBIDDEN');",to:'',pattern:'workspace rejects unauthenticated'},
   {name:'display candidate as formally adopted',file:'web/workspace.js',from:"$('selection').textContent=state.selection??'尚未正式采用';",to:"$('selection').textContent=state.head??'尚未正式采用';",browser:true},
   {name:'retarget reviewed older revision to latest candidate',file:'web/workspace.js',from:"$('right-revision').value=current.view.target.revisionId;",to:"$('right-revision').value=snapshot.state.head;",browser:true}
 ];

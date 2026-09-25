@@ -125,7 +125,7 @@ P0b沿用 `Core.execute` / `query`、项目隔离、持久幂等及事务事件�
 | adoptRevision | 同approveRevision | 要求本分支已有该修订的批准，再以本次凭据、输入检查及expectedSelection原子采用；回退就是重新采用保留的旧修订 |
 | setLock | branchId, objectId, revisionId, expectedSelection, locked, reason | 只作用于当前已采用修订；锁定阻止替换，明确解锁后才可换稿/回退，不改正文 |
 
-`content`严格为 `{schema:"text/v1",text:"非空正文"}`，UTF-8正文上限512 KiB。所有P0a对象可保存文字提案，不把Asset上的文字当可播放媒体，也不把AudioCue/EditPlan上的文字当已校验时长/时基。空正文、未知schema、未知字段被拒绝。普通`execute`命令入口的作者来源由服务记录为 `author.kind=tool`；P1a另提供经成员会话验证的人工编辑入口，见下节。人审决定的作者仍由可信确认会话确定，不能从提案中的姓名推断真实作者。尚无独立人工编辑器。
+`content`严格为 `{schema:"text/v1",text:"非空正文"}`，UTF-8正文上限512 KiB。所有P0a对象可保存文字提案，不把Asset上的文字当可播放媒体，也不把AudioCue/EditPlan上的文字当已校验时长/时基。空正文、未知schema、未知字段被拒绝。普通`execute`命令入口的作者来源由服务记录为 `author.kind=tool`；P1a另提供经成员会话验证的人工编辑入口，见下节。人审决定的作者仍由可信确认会话确定，不能从提案中的姓名推断真实作者。人工编辑界面见P1b/P1d。
 
 `inputs`为最多200项 `{objectId,revisionId,role}`，每个对象至多一个输入版本；父修订必须属于同一对象，所有引用必须属于当前项目且存在。服务补入每个输入的contentHash。正文、父修订、准确输入与作者来源不可变，重复正文复用同一内容blob但分配不同Revision ID。创建子修订后旧blob和修订继续保留。数据库禁止更新/删除修订、决定和选择历史；正文读取与审阅会核验blob散列。
 
@@ -197,7 +197,7 @@ writer的明确更高version可在原Document上创建子修订，前提是原�
 
 ## P0d 一致性备份与新目录恢复合同
 
-当前实现是本产品schema v1/v2/v3/v4的本机工程接口：[backup](../src/backup.mjs)的 `createBackup({root,projectId,destination})`、`verifyBackup(backupDirectory)`、`restoreBackup({backup,destination})` 及 [backup-cli](../src/backup-cli.mjs)。它不签发批准、不执行生产任务、不提供UI；独立于普通领域命令和Codex工具。CLI用法见 [README](../README.md)，返回单行JSON `ok/result` 或错误代码并非零退出。
+当前实现是本产品schema v1/v2/v3/v4/v5的本机工程接口：[backup](../src/backup.mjs)的 `createBackup({root,projectId,destination})`、`verifyBackup(backupDirectory)`、`restoreBackup({backup,destination})` 及 [backup-cli](../src/backup-cli.mjs)。它不签发批准、不执行生产任务、不提供UI；独立于普通领域命令和Codex工具。CLI用法见 [README](../README.md)，返回单行JSON `ok/result` 或错误代码并非零退出。
 
 **范围不随采用状态缩减。** 保存项目/对象身份及元数据，全部修订、父/准确输入、分支基线与当前分支状态，预览、批准/决定、锁定、历次采用/回退，成员历史、来源原文、命名空间、当前/历史导入映射与收据，命令收据、全部事件及SQLite序列。遍历完整 `blobs/`：所有SHA256命名文件均保存实际字节，包含未采用及未引用内容；`.pending-<UUID>`中断写入残留也逐字节保存、单列类别与校验和，不自动清理或变成可采用内容。原始来源路径只是溯源标签，恢复不读取它；已登记的内容引用必须解析到包内字节。
 
@@ -252,7 +252,7 @@ schema v4新增document_purposes与episode_positions，既有objects.parent_id�
 人审历史查询改按已有events.sequence，经grant.used_command关联决定排序，避免SQLite隐式rowid在逻辑恢复后改变顺序；决定数据本身不迁移。这确保正式查询恢复前后一致。P0全部事务/不可变/分支/预览/批准/采用/锁定/回退/备份约束继续适用。验收范围由[delivery](delivery.md#p1a-创作文档与作者合同)限定，证据见[E18](evidence/README.md#e18-p1a-创作文档与作者合同)。
 ## P1b 单人最小创作闭环
 
-本机受信工作区消费P0/P1a事实，不新增schema、第二份正文或采用状态。`workspaceDocument(projectId, branchId, objectId)`在同一SQLite读事务返回作品、Document用途/归属、可选Episode、工作线、候选/采用状态、修订、人审及选择历史。短片直接进入作品级Document；分集仅在已存在关联时展示，不创建占位集。
+P1b阶段的本机受信工作区消费P0/P1a事实，当时不新增schema、第二份正文或采用状态；P1d下节扩展工作草稿和文档新写法，采用状态仍唯一。`workspaceDocument(projectId, branchId, objectId)`在同一SQLite读事务返回作品、Document用途/归属、可选Episode、工作线、候选/采用状态、修订、人审及选择历史。短片直接进入作品级Document；分集仅在已存在关联时展示，不创建占位集。
 
 启动器使用当前OS账户拥有、非符号链接且无组/其他用户权限的私有配置，固定一个成员actorId和每作品的已有branchId。成员必须属于该作品且uid对应当前OS用户；宿主按P0规则建立成员会话。浏览器不能传作者姓名、actorId、成员配置、数据根或通用命令；人工保存经`executeHumanRevision`派生作者。配置不是联网身份认证，也不抵御同OS账户任意执行或直接改库的进程。
 
@@ -262,7 +262,7 @@ schema v4新增document_purposes与episode_positions，既有objects.parent_id�
 
 历史比较的左右选择均绑定完整revisionId，并显示作者、父修订及正文；逐行位置高亮仅辅助比较，不推断语义合并。批准与采用是两个明确动作，均作用于右侧指定修订。准备阶段调用原`confirmReview`，冻结显示目标正文/身份/当前采用/理由及完整事实，等待输入确认短语；仅打开或取消不会产生批准/采用。确认后原Core再次验证快照、成员和一次性授权，采用仍要求准确修订已批准。确认后保留所选比较ID，不能把较旧候选悄悄替换为最新候选。
 
-待确认只存在宿主内存，五分钟失效，停机即取消；成员会话沿用P0三十分钟时限，本轮没有续期交互，过期时提示先复制未保存正文再重启受信宿主。页面切换/关闭对未保存内容提示；未保存正文仅在页面内存，不写localStorage或草稿表。强制关闭丢弃该缓冲区，已保存修订、未采用候选、作者与采用决定不受影响。地址仅保留作品/文档身份，关闭重开重新查询正式事实，再以最新候选续写。
+待确认只存在宿主内存，五分钟失效，停机即取消；成员会话沿用P0三十分钟时限，本轮没有续期交互，过期时提示先复制未保存正文再重启受信宿主。P1b原始边界是页面切换/关闭对未保存内容提示；未保存正文仅在页面内存，不写localStorage或草稿表。P1d已替代此内存限定，恢复规则以下节为准。强制关闭丢弃该缓冲区，已保存修订、未采用候选、作者与采用决定不受影响。地址仅保留作品/文档身份，关闭重开重新查询正式事实，再以最新候选续写。
 
 本包不提供作品建模UI、分支/合并、解锁、保留过时输入基线审批、多成员冲突或跨设备交互。被锁定或输入过时的采用保持原Core拒绝，不绕过保证。工作区是可替换的验证载体，完整人审方式与最终布局未冻结。备份仍使用P0全事实/全部内容合同；本包无新持久表或旧数据升级，浏览器写入后的恢复须核对全部表、blob和`workspaceDocument`查询，详见[E19](evidence/README.md#e19-p1b-单人最小创作闭环)。
 
@@ -277,3 +277,55 @@ P1c沿用P1a组织事实与P1b本机工作区。`workspaceOverview(projectId, br
 本机接口增加严格的`/api/overview`、`/api/reading`（仅projectId），以及`/api/order-episode`、`/api/organize-document`。后两者仅将projectId/objectId/commandId/expectedVersion及对应position或purpose/episodeId转成P1a既有命令；继承同源/访问cookie/配置作品范围，不能提供任意命令、作者、工作线或路径。界面显示影响目标与关系前后值；归属变更从旧集的派生列表移出并进入新集，两个Episode对象本身不变。顺序冲突、过时version、事务失败原样拒绝；无隐式重排。丢失响应时用原commandId重试。
 
 组织跨分支共享，文档正式采用仍只看Core分支selection；从阅读片段进入文档时对照目标保持该准确revision，编辑基线仍明确显示最新候选。保存、批准和采用继续分离。详情与9项验收gate见[delivery](delivery.md#p1c-作品组织与连续阅读)。不实现批量重排、主剧本决定、分支化组织、P1d/P1e或P2。
+
+
+## P1d 工作草稿、版本留存与创作分叉
+
+工作草稿是可更新的防丢状态，不属于Revision或候选。P1d原合同每个Document/创作方向一份当前草稿；P1e下节扩为每成员一份，可为空，UTF-8正文上限512 KiB。草稿持久化准确baseRevisionId（首次无版本时为null）、text、单调version及可信human作者；不依赖Episode，不修改既有revision、head、preview或selection。自动保存只更新草稿，收据/事件仅含对象、方向、起点和草稿写入计数，不持久保留每次草稿正文快照。该计数不用于身份或历史展示。
+
+可信宿主通过`executeHumanRevision(command, sessionToken)`执行以下命令，外层沿用projectId/commandId/type/expectedVersion=null/payload。所有新命令必须校验活跃成员会话，普通execute不能写入；重放也校验身份，收据绑定成员而非会话token。浏览器不能自报作者或homeBranchId，宿主由私有配置补入正式工作线。
+
+| 命令 | payload | 合同 |
+|---|---|---|
+| saveDraft | homeBranchId, branchId, objectId, baseRevisionId, expectedDraftVersion, text | 首次计数为0；后续要求计数、起点、作者匹配；同一事务更新草稿、元数据收据和事件 |
+| saveDraftVersion | homeBranchId, branchId, objectId, expectedDraftVersion | 原子读取已保存草稿，要求head仍等于其起点；以起点为父修订、继承准确inputs，生成UUIDv4 Revision及human作者，更新本方向head和草稿起点/计数；采用不变 |
+| createDirection | homeBranchId, objectId, sourceRevisionId, name | 来源须为本Document的任意既有Revision；创建新方向及对应草稿，以source为起点/head；不创建Revision、不复制其他文档或采用、不改变原路径 |
+
+保存版本拒绝空白正文以及与起点正文完全相同的重复留存（DRAFT_UNCHANGED）；不同内容的显式留存产生唯一不可变Revision。相同commandId重试返回同一结果，不能多建版本/方向。DRAFT_CONFLICT拒绝过时计数，DRAFT_BASE_CONFLICT拒绝起点漂移，DRAFT_OWNER_MISMATCH拒绝另一成员覆盖该草稿，DIRECTION_NOT_FOUND拒绝跨文档/工作线方向；旧入口推进head后显式留存报HEAD_CONFLICT，已保存草稿仍保留，须人工核对。P1d阶段仅拒绝覆盖；P1e下节增加成员隔离和持久冲突正文。
+
+workspaceDocument在原读事务中增加directions：原写法及各命名新写法的稳定branchId、sourceRevisionId、创建者、head和draft。底层新Branch只承载该文档，不调用P0复制全工作线状态的createBranch。原P0分支能力及多父修订合同保留，但当前UI不提供自动/三方合并。名称可重复，身份和父子关系始终为不可复用UUID，禁止更新/删除Revision的原触发器继续有效。界面没有V1/V2身份映射；顺序、命名或文档显示编号改变不能重绑revisionId。
+
+界面停顿约350ms后自动保存，也可明确“保存工作草稿”。显示“草稿已保存”意味着服务已提交该文本；在保存过程中继续输入会顺序补存，未确认文本仍显示待保存。“保存版本”先确认草稿持久化再留存；只有保存版本才新增历史候选。历史可按两个明确revisionId回看/逐行位置比较；右侧选择任意历史节点后“从右侧版本尝试新写法”，原草稿/后续版本保留，可通过写法选择器继续任一方向。切换方向不是采用；批准/采用仍针对右侧准确Revision，通过现有人审确认写入配置工作线的正式selection。连续阅读不消费草稿或当前编辑方向。
+
+恢复范围是服务已确认的SQLite草稿、方向及来源：正常关页、浏览器强退、宿主关闭重启和P0新目录备份恢复后均可查询；地址中的direction仅帮助回到同一写法，丢失地址也能在文档内选择保存的方向。不写localStorage，不保证未确认输入、关闭瞬间送达、未落盘内存、存储损坏、设备遗失或完整断电矩阵。响应丢失可在原页面重试同一命令；重开后查询数据库事实，不猜测请求成败。成员会话过期/写入失败须保留页面文字，复制后重启并核对；没有自动续期、双设备同步或异常后伪报成功。
+
+schema v5只增creative_directions和working_drafts两表，旧v4升级为空表，不猜旧版本对应写法或制造草稿；v1～v3沿既有升级路径。P0备份支持v1～v5精确schema，草稿正文随SQLite全表快照保存，校验文档/来源/作者关系及结构化外部引用，认证令牌仍排除；新增事实恢复须与原全表/blob和正式查询一致。旧备份不在导出时升级。
+
+暂不建设草稿历史清理、方向删除/隐藏/重排、版本命名/归档、作品级全剧Snapshot/Baseline、复杂合并或P2 AI；P1e协作见下节。命名和长历史展示、是否需要更高阶内容组合、自动保存节奏/保留策略与真人长期使用效果仍待验证；现有UI仅作行为验收载体。
+
+
+## P1e 小团队协作与冲突保护
+
+P1e复用同一Project/Document/Revision/Branch/人审核心，Episode仍可为空。成员为稳定UUID集合，通常1～5人只是使用预期，不是schema或权限上限。独立会话与多个浏览器客户端连接同一127.0.0.1权威服务，不建立客户端作品事实库，也不支持两个设备直接写同步盘数据库。
+
+受信启动配置兼容原单成员`actorId`；多人使用`actorIds:[UUID,...]`，每个project提供`members:[{actorId,name,uid},...]`和`access:[{actorId,actions:[...]}]`。actions只允许`edit`（草稿、留存、新写法）、`organize`、`approveRevision`、`adoptRevision`；空数组表示只读，未列入该作品access表示无访问权。多人配置必须显式列出许可，不能省略后自动给予全员采用权；旧单成员配置保留原P0/P1b已有许可。此宿主配置不是最终团队治理制度，不引入导演/编剧/审阅者角色、不因成员存在要求其会签，也不冻结一人采用或多人会签规则。
+
+启动器由当前受信OS账户根据完整成员配置建立P0会话，并为每个成员生成独立随机启动密钥。操作者须分别私下交付给对应成员；获准成员UID须对应此本机启动账户。连接接口只接收凭据，不接收身份声明；随机cookie绑定该服务内的成员及项目集合。同一浏览器配置已有另一成员cookie时拒绝切换（SESSION_MEMBER_MISMATCH），使用独立浏览器配置隔离。每个新连接具有独立access，待人审确认绑定发起access；其他客户端即使得到reviewId/challenge也不能代确认。服务重启后访问凭据失效；P0成员会话仍30分钟，批准仍5分钟，恢复后旧认证材料失效。
+
+所有HTTP读写核对有效成员及作品范围；编辑和组织分别经过`executeHumanRevision`、`executeHumanOrganization`验证会话，作者/操作者由同一事务生成，幂等收据绑定actorId。组织命令继续检查expectedVersion，结果和事件增加operator快照。客户端自报姓名、actorId、author或批准token被拒绝。`queryForMember(query,sessionToken)`在读事务内验证成员；workspaceDocument只提供该成员草稿和冲突正文，修订/正式采用/来源/人审历史为共同事实。受信工程`query`可查全部成员草稿（directions.drafts）；有多份时兼容字段draft为null，不猜当前成员。普通CLI不能签发会话或人审。
+
+schema v6将working_drafts主键扩为`(branch_id,object_id,actor_id)`，actor_id由可信作者派生；v5迁移保留原作者、正文、准确baseRevisionId与version，不把草稿重新分配给新启动成员。每名成员拥有自己的草稿，saveDraft只比较自己的计数和起点；另一成员推进head不自动重绑已有草稿。显式saveDraftVersion还要求共同head等于草稿base，沿准确父revision和inputs留存。分叉沿P1d创建独立方向及创建者自己的草稿，不复制或改动他人的草稿、修订与采用。
+
+| 冲突 | 持久化及用户行为 |
+|---|---|
+| DRAFT_CONFLICT | 同成员另一窗口已推进草稿计数；拒绝旧计数覆盖，将此次请求携带的正文保留为独立冲突记录 |
+| DRAFT_BASE_CONFLICT | 初次自动保存或请求使用的起点与当前可写草稿基线不符；保留提交正文及其准确旧基线（允许null） |
+| HEAD_CONFLICT | 显式留存基于过时共同head；保留成员已确认草稿；兼容人工createRevision失败时保留本次提交正文 |
+
+这些有效人工Document编辑冲突写入不可变`edit_conflicts`：稳定recoveryId、commandId、文档/方向、成员和作者快照、原base、观察到的head、预期/观察草稿计数、错误类型及原文字节。冲突保全和元数据收据/事件在同一事务提交，随后Core抛出原冲突码及recoveryId，HTTP返回409。与一般失败回滚区别在于只提交“冲突正文已保留”事实，不新增Revision、不移动任何head/selection或覆盖现有草稿。收据绑定成员，同键重试仍返回相同冲突ID；写入/事件失败则全部回滚，不谎称已保留。saveDraftVersion请求本身无正文，计数冲突时保存当前已确认草稿及两个计数；旧请求对应内容若已留存可查revision，自动保存的竞争正文由其自身saveDraft冲突保全。
+
+界面保留当前编辑文字并展示“我的冲突保留内容”，列出作者、起点、当时共同head及可复制全文。普通关页、强退、服务重启后重新读取可取回；用户可复制全文，从准确历史节点创建新写法后粘贴、保存版本，仍需单独审阅/采用。空起点冲突可复制全文后人工选择后续写法；系统不自动补造历史Revision或合并正文。尚未送达/未确认输入仍沿P1d边界，不保证任意断电。冲突记录不自动删除，保留/归档策略未冻结。
+
+P0备份白名单扩到v6，保全成员、作者、方向、决定及冲突正文/关联，验证actor列与作者一致、同文档revision引用、冲突收据/事件一致；排除启动密钥、cookie、宿主配置和原会话/批准散列。v1～v5旧包不在备份时升级；恢复到新根后再按既有升级路径打开。验收须在OS禁原根/禁网络下比较所有表、blob及正式查询；三成员新会话再次读取自己的草稿与共同历史。
+
+自然人身份仍由受信操作者交付凭据确定，此实现证明请求绑定经授权的成员会话，不证明远程实名或抵御同OS账户任意执行者。远程/局域网拓扑、会话续期、通知、草稿主动分享、冲突内容归档、跨设备离线、团队采用权/会签及长历史可用性均需后续真实使用决定，不纳入P2或工业协作。

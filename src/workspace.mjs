@@ -9,16 +9,30 @@ export function readWorkspacePolicy(path) {
   if(!stat.isFile()||stat.isSymbolicLink()||stat.uid!==process.getuid()||(stat.mode&0o077)) fail('UNTRUSTED_MEMBER_POLICY');
   return JSON.parse(readFileSync(path,'utf8'));
 }
+const allActions=['edit','organize','approveRevision','adoptRevision'];
 function validatePolicy(policy) {
-  keys(policy,['actorId','projects'],['actorId','projects'],'INVALID_WORKSPACE_POLICY');id(policy.actorId);
+  const multi=Object.hasOwn(policy,'actorIds');
+  keys(policy,[multi?'actorIds':'actorId','projects'],[multi?'actorIds':'actorId','projects'],'INVALID_WORKSPACE_POLICY');
+  const actorIds=multi?policy.actorIds:[policy.actorId];
+  if(!Array.isArray(actorIds)||!actorIds.length||new Set(actorIds).size!==actorIds.length)fail('INVALID_WORKSPACE_POLICY');
+  actorIds.forEach(a=>id(a));
   if(!Array.isArray(policy.projects)||!policy.projects.length) fail('INVALID_WORKSPACE_POLICY');
   const seen=new Set();
   for(const p of policy.projects) {
-    keys(p,['projectId','branchId','members'],['projectId','branchId','members'],'INVALID_WORKSPACE_POLICY');id(p.projectId);id(p.branchId);
+    keys(p,['projectId','branchId','members','access'],['projectId','branchId','members',...(multi?['access']:[])],'INVALID_WORKSPACE_POLICY');id(p.projectId);id(p.branchId);
     validateReviewHost({members:p.members,confirm:()=>{}});
     if(seen.has(p.projectId)) fail('INVALID_WORKSPACE_POLICY');seen.add(p.projectId);
-    if(!p.members.some(m=>m.actorId===policy.actorId&&m.uid===process.getuid())) fail('NOT_PROJECT_MEMBER');
+    if(p.access){
+      if(!Array.isArray(p.access)||new Set(p.access.map(a=>a.actorId)).size!==p.access.length)fail('INVALID_WORKSPACE_POLICY');
+      for(const a of p.access){
+        keys(a,['actorId','actions'],['actorId','actions'],'INVALID_WORKSPACE_POLICY');
+        if(!actorIds.includes(a.actorId)||!p.members.some(m=>m.actorId===a.actorId&&m.uid===process.getuid()))fail('NOT_PROJECT_MEMBER');
+        if(!Array.isArray(a.actions)||new Set(a.actions).size!==a.actions.length||a.actions.some(v=>!allActions.includes(v)))fail('INVALID_WORKSPACE_POLICY');
+      }
+    }else if(!p.members.some(m=>m.actorId===policy.actorId&&m.uid===process.getuid()))fail('NOT_PROJECT_MEMBER');
   }
+  for(const a of actorIds)if(!policy.projects.some(p=>p.access?p.access.some(x=>x.actorId===a):a===policy.actorId))fail('NOT_PROJECT_MEMBER');
+  return actorIds;
 }
 const resources={
   '/':['../web/workspace.html','text/html; charset=utf-8'],
@@ -26,29 +40,38 @@ const resources={
   '/workspace.css':['../web/workspace.css','text/css; charset=utf-8']
 };
 
-// Operator-launched, local single-member UI host. No arbitrary command, actor,
+// Operator-launched local member-capability host. No arbitrary command, actor,
 // filesystem, SQL, session-minting or approval-token route is exposed.
 export async function startWorkspace({root,policy}) {
-  validatePolicy(policy);policy=structuredClone(policy);
-  const entries=new Map(),pending=new Map(),core=new Core(root);
-  for(const p of policy.projects) {
-    core.query({projectId:p.projectId,type:'branch',branchId:p.branchId});
-    const host=new Core(root,{members:p.members,confirm:()=>{throw new Error('UI_CONFIRMATION_REQUIRED');}});
-    entries.set(p.projectId,{...p,session:host.openReviewSession(p.projectId,policy.actorId)});
+  const actorIds=validatePolicy(policy);policy=structuredClone(policy);
+  const identities=new Map(),accesses=new Map(),pending=new Map(),core=new Core(root);
+  const cookieName='workbench_'+token().slice(0,12);
+  for(const actorId of actorIds){
+    const entries=new Map();
+    for(const p of policy.projects){
+      const actions=p.access?.find(a=>a.actorId===actorId)?.actions??(p.access?null:allActions);
+      if(!actions)continue;
+      core.query({projectId:p.projectId,type:'branch',branchId:p.branchId});
+      const host=new Core(root,{members:p.members,confirm:()=>{throw new Error('UI_CONFIRMATION_REQUIRED');}});
+      entries.set(p.projectId,{...p,actions,session:host.openReviewSession(p.projectId,actorId)});
+    }
+    identities.set(token(),{actorId,entries});
   }
-  const launchKey=token(),access=token(),cookieName='workbench_'+token().slice(0,12);
   let origin;
-  function entry(projectId) {id(projectId);const e=entries.get(projectId);if(!e) fail('PROJECT_NOT_ALLOWED');return e;}
-  function scope(p) {const e=entry(p.projectId);id(p.objectId);core.query({projectId:p.projectId,type:'document',objectId:p.objectId});return e;}
   const command=(e,type,payload,commandId=newId())=>({projectId:e.projectId,commandId,type,expectedVersion:null,payload});
   function cancel(reviewId) {
     const p=pending.get(reviewId);if(!p) return;
     clearTimeout(p.timer);pending.delete(reviewId);p.release('');
   }
-  async function api(path,p) {
+  async function api(path,p,identity,access) {
+    const {actorId,entries}=identity;
+    function entry(projectId) {id(projectId);const e=entries.get(projectId);if(!e)fail('PROJECT_NOT_ALLOWED');core.queryForMember({projectId,type:'project'},e.session);return e;}
+    function scope(p) {const e=entry(p.projectId);id(p.objectId);core.query({projectId:p.projectId,type:'document',objectId:p.objectId});return e;}
+    function allow(e,action){if(!e.actions.includes(action))fail('ACTION_NOT_ALLOWED');}
+
     if(path==='/api/projects') {
       keys(p,[],[]);
-      return policy.projects.map(e=>({project:core.query({projectId:e.projectId,type:'project'}),branch:core.query({projectId:e.projectId,type:'branch',branchId:e.branchId}),member:e.members.find(m=>m.actorId===policy.actorId)}));
+      return [...entries.values()].map(e=>({project:core.queryForMember({projectId:e.projectId,type:'project'},e.session),branch:core.query({projectId:e.projectId,type:'branch',branchId:e.branchId}),member:e.members.find(m=>m.actorId===actorId),actions:e.actions}));
     }
     if(path==='/api/documents') {
       keys(p,['projectId'],['projectId']);entry(p.projectId);
@@ -61,16 +84,23 @@ export async function startWorkspace({root,policy}) {
     if(path==='/api/order-episode'||path==='/api/organize-document') {
       const ordering=path==='/api/order-episode';
       const fields=['projectId','objectId','commandId','expectedVersion',...(ordering?['position']:['purpose','episodeId'])];
-      keys(p,fields,fields);const e=entry(p.projectId);
+      keys(p,fields,fields);const e=entry(p.projectId);allow(e,'organize');
       const {projectId,commandId,expectedVersion,...payload}=p;
-      return core.execute({projectId:e.projectId,commandId,expectedVersion,type:ordering?'orderEpisode':'organizeDocument',payload});
+      return core.executeHumanOrganization({projectId:e.projectId,commandId,expectedVersion,type:ordering?'orderEpisode':'organizeDocument',payload},e.session);
     }
     if(path==='/api/document') {
       keys(p,['projectId','objectId'],['projectId','objectId']);const e=scope(p);
-      return core.query({...p,type:'workspaceDocument',branchId:e.branchId});
+      return core.queryForMember({...p,type:'workspaceDocument',branchId:e.branchId},e.session);
+    }
+    if(['/api/draft','/api/save-version','/api/direction'].includes(path)) {
+      const type={'/api/draft':'saveDraft','/api/save-version':'saveDraftVersion','/api/direction':'createDirection'}[path];
+      const fields=['projectId','objectId','commandId',...(type==='createDirection'?['sourceRevisionId','name']:['branchId','expectedDraftVersion',...(type==='saveDraft'?['baseRevisionId','text']:[])])];
+      keys(p,fields,fields);const e=scope(p);allow(e,'edit');
+      const {projectId,commandId,...payload}=p;
+      return core.executeHumanRevision(command(e,type,{...payload,homeBranchId:e.branchId},commandId),e.session);
     }
     if(path==='/api/save') {
-      keys(p,['projectId','objectId','commandId','expectedHead','text'],['projectId','objectId','commandId','expectedHead','text']);const e=scope(p);id(p.commandId);
+      keys(p,['projectId','objectId','commandId','expectedHead','text'],['projectId','objectId','commandId','expectedHead','text']);const e=scope(p);allow(e,'edit');id(p.commandId);
       if(p.expectedHead!==null) id(p.expectedHead);
       const base=p.expectedHead ? core.query({projectId:e.projectId,type:'revision',revisionId:p.expectedHead}) : null;
       if(base&&base.objectId!==p.objectId) fail('REVISION_OBJECT_MISMATCH');
@@ -81,6 +111,7 @@ export async function startWorkspace({root,policy}) {
     if(path==='/api/review') {
       keys(p,['projectId','objectId','revisionId','expectedSelection','reason','action'],['projectId','objectId','revisionId','expectedSelection','reason','action']);const e=scope(p);
       if(!['approveRevision','adoptRevision'].includes(p.action)) fail('INVALID_REVIEW_ACTION');
+      allow(e,p.action);
       if(pending.size>=32) fail('TOO_MANY_PENDING_REVIEWS');
       const c=command(e,p.action,{branchId:e.branchId,objectId:p.objectId,revisionId:p.revisionId,expectedSelection:p.expectedSelection,baseline:'current',reason:p.reason});
       const reviewId=newId();let view,challenge,release;
@@ -89,13 +120,13 @@ export async function startWorkspace({root,policy}) {
       completion.catch(()=>{}); // Cancellation/expiry can occur before another HTTP request.
       if(!view) return await completion;
       const timer=setTimeout(()=>cancel(reviewId),5*60*1000);timer.unref();
-      pending.set(reviewId,{release,completion,timer});
+      pending.set(reviewId,{release,completion,timer,access});
       return {reviewId,view,challenge};
     }
     if(path==='/api/confirm') {
       keys(p,['reviewId','answer'],['reviewId','answer']);id(p.reviewId);
       if(typeof p.answer!=='string'||p.answer.length>100) fail('INVALID_COMMAND');
-      const review=pending.get(p.reviewId);if(!review) fail('REVIEW_NOT_PENDING');
+      const review=pending.get(p.reviewId);if(!review||review.access!==access) fail('REVIEW_NOT_PENDING');
       pending.delete(p.reviewId);clearTimeout(review.timer);review.release(p.answer);
       return await review.completion;
     }
@@ -113,23 +144,28 @@ export async function startWorkspace({root,policy}) {
       }
       if(req.method!=='POST'||!req.url.startsWith('/api/')) fail('NOT_FOUND');
       if(req.headers.origin!==origin||req.headers['content-type']!=='application/json') fail('FORBIDDEN');
-      if(req.url!=='/api/connect'&&!(req.headers.cookie??'').split(';').some(v=>v.trim()===`${cookieName}=${access}`)) fail('FORBIDDEN');
+      const access=(req.headers.cookie??'').split(';').map(v=>v.trim()).find(v=>v.startsWith(cookieName+'='))?.slice(cookieName.length+1);
+      const identity=accesses.get(access);
+      if(req.url!=='/api/connect'&&!identity)fail('FORBIDDEN');
       const chunks=[];let bytes=0;
       for await(const chunk of req) {bytes+=chunk.length;if(bytes>1024*1024) fail('REQUEST_TOO_LARGE');chunks.push(chunk);}
       let p;try {p=JSON.parse(Buffer.concat(chunks).toString('utf8'));} catch {fail('INVALID_JSON');}
       if(req.url==='/api/connect') {
-        keys(p,['key'],['key']);if(p.key!==launchKey) fail('FORBIDDEN');
-        res.setHeader('Set-Cookie',`${cookieName}=${access}; HttpOnly; SameSite=Strict; Path=/`);send(200,{ok:true});return;
+        keys(p,['key'],['key']);const next=identities.get(p.key);if(!next)fail('FORBIDDEN');
+        if(identity&&identity.actorId!==next.actorId)fail('SESSION_MEMBER_MISMATCH');
+        const credential=token();accesses.set(credential,next);
+        res.setHeader('Set-Cookie',`${cookieName}=${credential}; HttpOnly; SameSite=Strict; Path=/`);send(200,{ok:true});return;
       }
-      send(200,{ok:true,result:await api(req.url,p)});
+      send(200,{ok:true,result:await api(req.url,p,identity,access)});
     } catch(error) {
       const code=error instanceof DomainError ? error.code : 'WORKSPACE_ERROR';
-      send(code==='FORBIDDEN'?403:code==='NOT_FOUND'?404:409,{ok:false,error:{code}});
+      send(code==='FORBIDDEN'?403:code==='NOT_FOUND'?404:409,{ok:false,error:{code,...(error instanceof DomainError?error.details:{})}});
     }
   });
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
   origin=`http://127.0.0.1:${server.address().port}`;
-  return {url:origin+'/#'+launchKey,close:async()=>{
+  const sessions=[...identities].map(([key,i])=>({actorId:i.actorId,url:origin+'/#'+key}));
+  return {url:sessions[0].url,sessions,close:async()=>{
     for(const key of pending.keys()) cancel(key);
     const done=new Promise(resolve=>server.close(resolve));server.closeAllConnections();await done;
   }};

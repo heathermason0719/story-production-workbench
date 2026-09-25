@@ -37,7 +37,7 @@ const mutations = [
     from: 'if (row.version !== expected)', to: 'if (false)',
     test: 'tests/core.test.mjs', pattern: 'rename preserves stable identity' },
   { name: 'commit partial business data on event failure',
-    from: "} catch (error) { db.exec('ROLLBACK'); throw error; }", to: "} catch (error) { db.exec('COMMIT'); throw error; }",
+    from: "} catch (error) { if(!committed) db.exec('ROLLBACK'); throw error; }", to: "} catch (error) { if(!committed) db.exec('COMMIT'); throw error; }",
     test: 'tests/storage.test.mjs', pattern: 'event insertion failure' },
   { name: 'permit incompatible parent object kind',
     from: "if (!parents[p.kind].includes(parent.kind)) fail('INVALID_PARENT');", to: '',

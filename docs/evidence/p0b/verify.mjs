@@ -24,7 +24,7 @@ const mutations=[
   {name:'ignore stale input baseline',file:'src/revisions.mjs',from:"c.type !== 'setLock' && staleInputs.length",to:"c.type !== 'setLock' && false",test:'tests/revisions.test.mjs',pattern:'exact pinned inputs'},
   {name:'ignore grant expiry',file:'src/review.mjs',from:'if(grant.expires_at<=Date.now())',to:'if(false)',test:'tests/review-storage.test.mjs',pattern:'expired grants'},
   {name:'ignore changes during human confirmation',file:'src/review.mjs',from:'if(hash(canonical(view))!==expectedViewHash)',to:'if(false)',test:'tests/review-storage.test.mjs',pattern:'declined and changed'},
-  {name:'commit partial facts when event insertion fails',file:'src/core.mjs',from:"} catch (error) { db.exec('ROLLBACK'); throw error; }",to:"} catch (error) { db.exec('COMMIT'); throw error; }",test:'tests/review-storage.test.mjs',pattern:'event failure rolls back'},
+  {name:'commit partial facts when event insertion fails',file:'src/core.mjs',from:"} catch (error) { if(!committed) db.exec('ROLLBACK'); throw error; }",to:"} catch (error) { if(!committed) db.exec('COMMIT'); throw error; }",test:'tests/review-storage.test.mjs',pattern:'event failure rolls back'},
   {name:'remove immutable revision update protection',file:'src/revisions.mjs',from:"CREATE TRIGGER immutable_revision_update BEFORE UPDATE ON revisions BEGIN SELECT RAISE(ABORT,'immutable revision'); END;",to:'',test:'tests/review-storage.test.mjs',pattern:'immutable content and decision'}
 ];
 const mutationResults=[];

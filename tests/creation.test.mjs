@@ -83,7 +83,7 @@ test('human edit sessions expire, revoke and remain scoped to one project, inclu
 test('populated v3 upgrade and old-format backup preserve all prior facts without inferred roles or authors',async t=>{
   const s=setup(t), f=await richFixture(s), episodeId=s.core.execute(s.command('createObject',{kind:'Episode',name:'旧第1集',displayNumber:1})).objectId;
   const path=join(s.root,s.projectId,'metadata.sqlite'),db=new DatabaseSync(path);
-  db.exec('DROP TABLE document_purposes; DROP TABLE episode_positions; PRAGMA user_version=3');db.close();
+  db.exec('DROP TABLE edit_conflicts; DROP TABLE working_drafts; DROP TABLE creative_directions; DROP TABLE document_purposes; DROP TABLE episode_positions; PRAGMA user_version=3');db.close();
   const before=facts(f.directory),blobs=contentBytes(f.directory),original=readFileSync(path);
   const backup=join(s.root,'v3-backup');
   assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,3);
@@ -103,14 +103,14 @@ test('populated v3 upgrade and old-format backup preserve all prior facts withou
   assert.deepEqual(s.query('revision',{revisionId:f.a.revisionId}),f.a);
 });
 
-test('v4 backup preserves organization and human authors but disables old edit sessions',t=>{
+test('current schema backup preserves organization and human authors but disables old edit sessions',t=>{
   const s=setup(t), ep=s.core.execute(s.command('createEpisode',{name:'独立分集',position:2}));
   const doc=s.core.execute(s.command('createDocument',{name:'剧本',purpose:'script',episodeId:ep.objectId}));
   const session=s.core.openReviewSession(s.projectId,s.members[0].actorId);
   const c=s.command('createRevision',{objectId:doc.objectId,branchId:s.branch,parentRevisionIds:[],expectedHead:null,content:{schema:'text/v1',text:'人工稿'},inputs:[]});
   const rev=s.core.executeHumanRevision(c,session), before=facts(join(s.root,s.projectId));
   const backup=join(s.root,'v4-backup'),destination=join(s.root,'restored');
-  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,4);
+  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,6);
   const out=restoreBackup({backup,destination}),restored=new Core(destination,{members:s.members,confirm:async(_v,c)=>c});
   assert.deepEqual(facts(out.projectDirectory),before);
   assert.deepEqual(restored.query({projectId:s.projectId,type:'document',objectId:doc.objectId}),doc);

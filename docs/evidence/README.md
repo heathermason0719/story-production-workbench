@@ -312,3 +312,67 @@ python3 -B docs/evidence/verify.py
 [首轮结果](p1c/initial-validation.json)及其`screenshots/`保留试跑事实：功能、全套、P1b/P1a均通过，删除版本检查的变异使测试访问不存在的error字段而非断言失败，检测器因此未计通过。最终改为可选访问后产生明确断言失败，并补强跨集正式正文与丢响应重试场景；这不是产品故障或跳过gate。P0组合继续执行原100轮并发、20轮sidecar、10轮全套、3轮组合恢复及四分包原30项变异。历史E13～E19不重写。全部为合成身份/文字的本机自动验证，仍不等于真人可用性、AI或实际连载生产规模。
 
 两份正式验收采集期间绑定文件均未改变；完成后只替换CURRENT状态及本索引的结果说明，这两个文档的散列会与采集前快照不同，其余绑定源码/脚本/合同保持相同。治理检查见[本轮结果](p1c/governance.log)，供体249项身份及本地文件链接通过。实现未commit/push/deploy，没有真实资产或AI/媒体外部调用。尚需后续P1验证真人导航/长文阅读、阅读位置保持、多方案选择、批量重排、分叉合并与多人冲突；草稿恢复、成员续期、键盘及可访问性交互继续保留。
+
+
+## E21 P1d 工作草稿、版本留存与创作分叉
+
+实现与验证入口为[drafts.mjs](../../src/drafts.mjs)、[行为测试](../../tests/drafts.test.mjs)、[HTTP回归](../../tests/workspace.test.mjs)、[真实Chrome场景](p1d/browser.mjs)及[组合验收器](p1d/verify.mjs)。仅使用临时合成文字和成员，不调用AI/媒体，不迁移真实资产。
+
+覆盖10项用户验收：连续草稿防丢而不造版本、正常关页及强退/重启恢复、显式UUID版本留存和可信作者、展示身份独立、任意历史起点、继续与采用分离、未采用路径保全、零集短片/连载同模型、其他文档事实独立，以及旧P0～P1c与新增事实的恢复。Core每类作品30次连续草稿更新，Chrome每类8次正常自动保存，并分别注入草稿/版本/方向响应丢失后同键重试。
+
+[首轮结果](p1d/initial-validation.json)记录124项/1143次断言、真实浏览器及P1c/P1b/P1a均通过；9项新变异中8项产生断言失败。漏草稿变异对旧v4包错误添加不存在的新表条目，被备份一致性校验拒绝，故未满足检测器的断言失败条件；已将变异限定为已有草稿表的schema，不修改产品或放宽gate。最终验收保持历史E13～E20不变。
+
+恢复边界：服务已确认的当前草稿、方向及来源随同库备份保全，未确认输入/设备损坏/完整断电矩阵不保证。每方向一份当前草稿；不保留每次自动保存的正文历史，元数据收据/事件仍增长。真人长期编辑、自动保存节奏、版本命名/归档、长历史可用性、协作和复杂合并仍待验证。
+
+
+[最终结果](p1d/results.json)由`node docs/evidence/p1d/verify.mjs docs/evidence/p1d/screenshots`采集：124项测试/1143次断言、全部语法检查、9项P1d变异通过；嵌套P1c/P1b/P1a及其7/7/8项变异全部通过。真实Chrome版本153.0.8010.53，[短片截图](p1d/screenshots/short-film-directions.png)与[连载截图](p1d/screenshots/serial-directions.png)由结果中的SHA256绑定。两类场景分别22表、8/11个blob、7/10项查询在OS拒读原根、拒绝网络的独立恢复进程中逐项一致。
+
+| 用户验收项 | 实际可核验证据 |
+|---|---|
+| 1 连续编辑不造版本 | Core每类30次、Chrome每类8次草稿保存；原2个Revision及selection不变，每写法仅一行当前草稿 |
+| 2 中断后恢复 | 普通关页恢复草稿；Chrome SIGKILL、宿主close后重新启动保留原/新写法的未留存草稿；未发送输入故障在P1b回归继续验证 |
+| 3 显式留存 | 同一事务留存新UUID、准确父链/inputs/human作者并推进草稿基线；旧Revision完整查询相等，丢响应同键重放不多建 |
+| 4 身份独立 | 不使用V序号；改文档名称/显示编号不改历史UUID/正文/父链，原触发器拒绝Revision更新/删除 |
+| 5 历史新起点 | UI从非最新初稿建立命名写法，sourceRevisionId和创建者可查，原后续版本不变；创建方向自身不造Revision |
+| 6 继续与采用 | 新方向连续两次显式留存期间正式selection不变；分别确认批准/采用后才指向选定版本 |
+| 7 未采用保全 | 采用新方向后历史列表全等，原方向继续草稿仍可切换恢复，未采用版本来源/作者/内容可查 |
+| 8 同一模型 | 零Episode短片与三Episode连载剧本使用同一草稿/版本/方向UI、HTTP、Core、schema |
+| 9 文档独立 | 对所有其他文档逐项比较document/state/revisions/directions/reviews/selections相等；正式阅读只消费selection |
+| 10 回归恢复 | 当前全套、P1c/P1b/P1a、旧schema回归和新增草稿/方向OS恢复；下述P0组合全通过 |
+
+[P0组合复验](p1d/p0-regression.json)由`node docs/evidence/p0/verify.mjs`采集：100轮40进程、20轮sidecar、10轮124项/1143次断言、3轮组合恢复、四个分包原26项及sidecar 4项变异通过，没有跳过gate。两份最终证据绑定文件在采集期间均未变；采集完成后仅更新CURRENT和本索引为最终结果，因此这两个文档的散列对应采集前状态，其余绑定文件保持相同。治理结果见[governance.log](p1d/governance.log)。
+
+
+## E22 P1e 小团队协作与冲突保护
+
+实施入口：[collaboration.mjs](../../src/collaboration.mjs)、[协作行为测试](../../tests/collaboration.test.mjs)、[合成成员fixture](../../tests/collaboration-fixture.mjs)、[真实Chrome验收](p1e/browser.mjs)、[组合验收器](p1e/verify.mjs)。范围及13项合同见[P1e gates](../delivery.md#p1e-小团队协作与冲突保护)。历史E13～E21结果保持原样；旧验收脚本只适配新schema或对应断言/变异定位，不降低gate。
+
+[首轮结果](p1e/initial-validation.json)保存129项/1303次断言、Chrome和P1d/P1c/P1b/P1a全部通过的原始输出。11项P1e变异中6项满足严格断言失败要求，其余5项先解引用错误形状而产生TypeError；已改为可空错误码及显式草稿存在断言，不放宽检测器。[P1e验收结果](p1e/results.json)已通过130项/1317次断言、11项新变异及P1d/P1c/P1b/P1a原9/7/7/8项变异。
+
+证据须包含至少三独立浏览器配置、7成员接口验证、同基线并发、成员草稿、准确作者/来源、人审发起会话绑定、第三成员后进入、冲突正文复制后历史分叉、正常关页及浏览器/宿主重启、OS禁原根禁网络恢复。最终结果与P0组合分别保存在本目录，不覆盖历史文件。成员配置为受信本机操作者私下分发凭据，不冒充远程实名或真人长期使用；团队采用权/角色/会签、草稿分享、通知和归档规则仍未冻结。
+
+
+[P0首轮组合结果](p1e/p0-initial-validation.json)记录100轮40进程、20轮sidecar、十轮130项/1317次断言、三轮组合恢复均通过；P0a/P0b/P0c原回滚变异仍定位到不执行命令写入的旧catch，未检出预期故障。已仅更新三处变异字符串以命中实际命令回滚分支，保留原有失败回滚断言及严格检测器，产品源码未变。P1e结果的源码/测试散列保持有效；它绑定的这三个旧验收脚本散列为修正前，最终P0组合结果绑定修正后的脚本。CURRENT和本索引在采集后更新状态。
+
+
+[最终P0组合复验](p1e/p0-regression.json)全通过：100轮原20重放＋20分配（4000个并发子进程）、20轮sidecar、十轮全套（每轮130项/1317次断言）、三轮组合恢复、四个分包原26项与sidecar 4项变异。两份接受结果中的产品源码/行为测试散列完全相同；只有上述旧验收器定位修正及状态文档采集时点不同，未改写已保存证据。
+
+P1e结果由`node docs/evidence/p1e/verify.mjs docs/evidence/p1e/screenshots`采集，Chrome版本153.0.8010.53。截图：[短片冲突全文](p1e/screenshots/short-film-conflict.png)、[连载冲突全文](p1e/screenshots/serial-conflict.png)、[短片准确决定](p1e/screenshots/short-film-decisions.png)、[连载准确决定](p1e/screenshots/serial-decisions.png)；字节SHA256见results.browser.stdout.screenshots。两场景各23表、5个blob、3项正式查询在OS明确拒读原根及拒绝网络后逐项相等。治理检查见[governance.log](p1e/governance.log)。
+
+| 用户验收项 | 实际证据定位及结论 |
+|---|---|
+| 1 独立可信身份 | results.suite中的capabilities用例及browser：3独立Chrome配置、7成员HTTP；作者从会话派生，冒名/串号/跨成员同键重放拒绝 |
+| 2 同权威作品 | shared authority用例同时请求同一host的文档/阅读，正式revision、采用、组织和历史相等 |
+| 3 旧基线并发 | Promise.all两成员留存仅一成功，另一HEAD_CONFLICT；组织旧expectedVersion拒绝；无虚假线性父链 |
+| 4 双方全文保全 | winner Revision不变，loser草稿及edit_conflicts全文不丢；同键重试恢复ID相同；Chrome复制后另起写法、不自动采用 |
+| 5 草稿隔离 | 文档/方向/actor复合键；每成员只读自己的草稿/冲突，同成员多窗口及首次空基线冲突保留文本 |
+| 6 不可变版本 | 保存结果准确UUID、author、parent/inputs；旧Revision查询及触发器回归不变 |
+| 7 多人分叉 | 第三成员从非最新初稿开方向；第二成员从冲突原基线另起写法；原head/他人草稿/selection不变 |
+| 8 决定准确 | browser由第三成员批准、第一成员采用第二成员恢复稿；target/action/actor可查；跨客户端confirm被拒绝 |
+| 9 第三人加入 | browser.scenarios第三独立配置在前两人冲突后进入，读取共同稿、创建本人方向/Revision并审阅 |
+| 10 同模型 | zero-Episode short film与serial共享UI/HTTP/Core/schema，前者episode_positions为空 |
+| 11 关闭重开 | 普通关页及全部Chrome SIGKILL/host重启；取回自己的冲突正文，准确采用/作者/来源和阅读目标一致 |
+| 12 备份恢复 | browser.offlineRestore逐表/字节/查询对照；shared authority恢复后重建3成员会话；populated v5保全旧草稿作者/基线/计数并拒绝关系篡改 |
+| 13 原保证 | 130项当前全套、P1d/P1c/P1b/P1a及原变异通过，P0最终组合全通过；未改不可变Revision/保存采用分离/组织阅读/恢复语义 |
+
+当前成员/会话模型及许可详见[domain](../domain.md#p1e-小团队协作与冲突保护)。最终团队采用权、会签、固定角色和复杂审批仍未冻结；跨设备登录、主动分享草稿、变更通知、冲突记录归档、会话续期、长历史与真实协作习惯待真人长期使用。保全边界为服务已确认的草稿/冲突正文；未送达输入、硬件丢失或任意断电不在合成证据结论中。

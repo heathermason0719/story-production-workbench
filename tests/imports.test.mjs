@@ -148,7 +148,7 @@ test('dry-run does not migrate v2 storage; command upgrades without rewriting pr
   const s=setup(t),input=source();
   const db=new DatabaseSync(join(s.root,s.projectId,'metadata.sqlite'));t.after(()=>db.close());
   db.exec('PRAGMA foreign_keys=OFF');
-  for(const table of ['document_purposes','episode_positions','import_mappings','import_entities','import_receipts','source_artifacts','import_namespaces']) db.exec(`DROP TABLE ${table}`);
+  for(const table of ['edit_conflicts','working_drafts','creative_directions','document_purposes','episode_positions','import_mappings','import_entities','import_receipts','source_artifacts','import_namespaces']) db.exec(`DROP TABLE ${table}`);
   db.exec('PRAGMA user_version=2');
   const prior=['projects','branches','receipts','events'].map(table=>JSON.stringify(db.prepare(`SELECT * FROM ${table}`).all()));
   const plan=preview(s,input);
@@ -156,7 +156,7 @@ test('dry-run does not migrate v2 storage; command upgrades without rewriting pr
   assert.equal(db.prepare('PRAGMA user_version').get().user_version,2);
   assert.deepEqual(['projects','branches','receipts','events'].map(table=>JSON.stringify(db.prepare(`SELECT * FROM ${table}`).all())),prior);
   commit(s,input,plan);
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version,4);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version,6);
   assert.equal(s.query('objects',{kind:'Episode'}).length,2);
 });
 

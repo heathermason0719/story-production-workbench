@@ -1,30 +1,47 @@
 const $=id=>document.getElementById(id);
 const purposes={reference:'资料',intent:'创作意图',setting:'设定',outline:'大纲',script:'剧本',unspecified:'用途未分类'};
 const actions={approveRevision:'批准',adoptRevision:'采用',setLock:'锁定变更'};
-const errors={VERSION_CONFLICT:'组织事实已变化，本次未修改。请重新读取后核对。',EPISODE_POSITION_CONFLICT:'该位置已被其他分集占用，本次未修改任何分集。请指定空闲位置。',FORBIDDEN:'会话不可用，请从本机启动器给出的地址重新进入。',SESSION_EXPIRED:'成员会话已过期。请先复制未保存内容，再重启本机工作区。',HEAD_CONFLICT:'候选已变化，本次没有保存。请复制编辑内容后重新读取，再核对。',REVIEW_CHANGED:'审阅期间事实发生变化，没有记录决定。请重新读取并审阅。',SELECTION_CONFLICT:'正式采用状态已变化，请重新读取并审阅。',SELECTION_LOCKED:'当前采用已锁定，本工作区不能解锁。',REVISION_NOT_APPROVED:'请先审阅并批准这份准确修订，再采用。',STALE_INPUTS:'这份修订的输入已过时；本工作区不提供保留旧基线审批。',REVIEW_DECLINED:'已取消；未记录批准或采用。',INVALID_CONTENT:'正文不能为空，且不能超过 512 KiB。',REVIEW_NOT_PENDING:'确认已过期或已处理，请重新审阅。'};
-let overview=null,pendingOrganization=null;
+const errors={ACTION_NOT_ALLOWED:'当前成员未获此动作的许可。',SESSION_MEMBER_MISMATCH:'此浏览器已经连接另一成员。请在独立浏览器配置中打开自己的地址。',DRAFT_CONFLICT:'草稿已变化，本次未覆盖。请复制本页内容，重新读取后核对。',DRAFT_UNCHANGED:'正文与起点版本相同，无需重复留存。',INVALID_DRAFT:'草稿不能超过 512 KiB。',DRAFT_BASE_CONFLICT:'编辑起点已变化，请保留本页内容并重新核对。',VERSION_CONFLICT:'组织事实已变化，本次未修改。请重新读取后核对。',EPISODE_POSITION_CONFLICT:'该位置已被其他分集占用，本次未修改任何分集。请指定空闲位置。',FORBIDDEN:'会话不可用，请从本机启动器给出的地址重新进入。',SESSION_EXPIRED:'成员会话已过期。请先复制未保存内容，再重启本机工作区。',HEAD_CONFLICT:'候选已变化，本次没有保存。请复制编辑内容后重新读取，再核对。',REVIEW_CHANGED:'审阅期间事实发生变化，没有记录决定。请重新读取并审阅。',SELECTION_CONFLICT:'正式采用状态已变化，请重新读取并审阅。',SELECTION_LOCKED:'当前采用已锁定，本工作区不能解锁。',REVISION_NOT_APPROVED:'请先审阅并批准这份准确修订，再采用。',STALE_INPUTS:'这份修订的输入已过时；本工作区不提供保留旧基线审批。',REVIEW_DECLINED:'已取消；未记录批准或采用。',INVALID_CONTENT:'正文不能为空，且不能超过 512 KiB。',REVIEW_NOT_PENDING:'确认已过期或已处理，请重新审阅。'};
+let overview=null,pendingOrganization=null,directionId=null,draftFlight=null,draftTimer=null,pendingDraft=null,pendingDirection=null;
+const direction=()=>snapshot?.directions.find(d=>d.branchId===directionId);
+const versionDirty=()=>snapshot&&$('editor').value!==(snapshot.revisions.find(r=>r.revisionId===direction()?.head)?.content.text??'');
 let projects=[],activeProject=null,snapshot=null,baseText='',busy=false,pendingSave=null,review=null;
 const dirty=()=>snapshot&&$('editor').value!==baseText;
 function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error);}
 function controls(){
-  for(const el of document.querySelectorAll('button,select')) el.disabled=busy||!!pendingOrganization;
+  for(const el of document.querySelectorAll('button,select')) el.disabled=busy||!!pendingSave||!!pendingOrganization||!!draftFlight||!!pendingDraft||!!pendingDirection;
   $('retry-organization').hidden=!pendingOrganization;$('retry-organization').disabled=busy;
-  for(const el of document.querySelectorAll('#organization select,[data-position]'))el.disabled=busy||!!pendingOrganization;
-  $('save').disabled=busy||!!pendingOrganization||!snapshot||(!dirty()&&!pendingSave);
-  $('save').textContent=pendingSave?'重试同一次保存':'保存为新候选';
-  $('editor').disabled=busy||!!pendingSave||!!pendingOrganization;
-  for(const key of ['approve','adopt']) $(key).disabled=busy||!!pendingOrganization||dirty()||!$('right-revision').value;
-  $('dirty').textContent=dirty()?'有未保存编辑':'已与保存基线一致';
+  for(const el of document.querySelectorAll('#organization select,[data-position]'))el.disabled=busy||!!pendingSave||!!pendingOrganization||!!draftFlight||!!pendingDraft||!!pendingDirection;
+  $('save').disabled=busy||!!draftFlight||!!pendingOrganization||!!pendingDirection||!snapshot||(!versionDirty()&&!pendingSave);
+  $('save').textContent=pendingSave?'重试同一次保存':'保存版本';
+  $('editor').disabled=busy||!!pendingSave||!!pendingOrganization||!!pendingDirection||!!pendingDraft&&!draftFlight;
+  $('save-draft').disabled=busy||!!draftFlight||!!pendingDirection||!snapshot||(!dirty()&&!pendingDraft);
+  $('fork').disabled=busy||!!draftFlight||!!pendingDraft||!!pendingSave||!$('right-revision').value;
+  $('fork').textContent=pendingDirection?'重试创建同一写法':'从右侧版本尝试新写法';
+  for(const key of ['approve','adopt']) $(key).disabled=busy||!!pendingSave||!!draftFlight||!!pendingDraft||!!pendingDirection||!!pendingOrganization||dirty()||!$('right-revision').value;
+  if(activeProject){
+    const allowed=activeProject.actions;
+    $('editor').readOnly=!allowed.includes('edit');
+    if(!allowed.includes('edit'))for(const key of ['save','save-draft','fork'])$(key).disabled=true;
+    if(!allowed.includes('organize'))for(const el of document.querySelectorAll('#organization button,#organization select,[data-position],[data-order]'))el.disabled=true;
+    for(const [key,action] of [['approve','approveRevision'],['adopt','adoptRevision']])if(!allowed.includes(action))$(key).disabled=true;
+  }
+  $('dirty').textContent=draftFlight?'正在保存草稿…':dirty()?'草稿尚未保存':versionDirty()?'草稿已保存 · 尚未留存版本':'草稿已保存 · 与留存版本一致';
 }
 async function api(path,payload){
   let response;
   try {response=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}catch{throw Object.assign(new Error('连接中断。请保持本页内容；保存可重试同一请求。'),{network:true});}
-  const body=await response.json();if(!body.ok) throw Object.assign(new Error(errors[body.error.code]??body.error.code),{code:body.error.code});return body.result;
+  let body;try{body=await response.json();}catch{throw Object.assign(new Error('响应中断，请重试同一次保存。'),{network:true});}if(!body.ok){
+    if(body.error.recoveryId&&snapshot){
+      try{const data=await api('document',{projectId:snapshot.project.projectId,objectId:snapshot.document.objectId});renderConflicts(data.conflicts);}catch{}
+    }
+    throw Object.assign(new Error(body.error.recoveryId?'发生并发冲突，本次未覆盖。待处理正文已保留，可在“我的冲突保留内容”中取回；重新读取也不会删除它。':errors[body.error.code]??body.error.code),{code:body.error.code,recoveryId:body.error.recoveryId});
+  }return body.result;
 }
 async function run(fn){if(busy)return;busy=true;controls();try{await fn();}catch(e){message(e.message,true);}finally{busy=false;controls();}}
-function canLeave(){return !dirty()||window.confirm('当前编辑尚未保存。离开会丢弃本页编辑，是否继续？');}
+function canLeave(){return !pendingDraft&&!pendingSave&&!pendingDirection&&(!dirty()||window.confirm('草稿尚未保存到本机。离开会丢弃未确认保存的输入，是否继续？'));}
 function card(text,detail,handler,active=false){const b=document.createElement('button');b.className='card';b.setAttribute('aria-pressed',String(active));const strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=text;small.textContent=detail;b.append(strong,small);b.onclick=()=>run(handler);return b;}
-function route(objectId){const q=new URLSearchParams({project:activeProject.project.projectId});if(objectId)q.set('document',objectId);history.replaceState(null,'','/?'+q);}
+function route(objectId){const q=new URLSearchParams({project:activeProject.project.projectId});if(objectId){q.set('document',objectId);if(directionId)q.set('direction',directionId);}history.replaceState(null,'','/?'+q);}
 async function openProject(projectId){
   const p=projects.find(x=>x.project.projectId===projectId);if(!p)throw Error('当前成员没有此作品的工作区权限。');
   const data=await api('overview',{projectId});overview=data;activeProject=p;snapshot=null;pendingSave=null;pendingOrganization=null;
@@ -46,23 +63,38 @@ function renderComparison(){
   }
   controls();
 }
+function renderConflicts(conflicts=[]){
+  $('conflict-panel').hidden=!conflicts.length;$('conflicts').replaceChildren();
+  for(const c of conflicts){
+    const item=document.createElement('details'),title=document.createElement('summary'),text=document.createElement('textarea'),meta=document.createElement('p');
+    item.dataset.recovery=c.recoveryId;title.textContent=`${c.author.name} · ${c.code} · ${c.recoveryId}`;
+    meta.textContent=`我的创作基线：${c.baseRevisionId??'尚无版本'} · 冲突时的共同版本：${c.observedHead??'尚无版本'}`;
+    text.readOnly=true;text.rows=8;text.value=c.text;text.setAttribute('aria-label','冲突保留全文');
+    item.append(title,meta,text);$('conflicts').append(item);
+  }
+}
 function renderDocument(data){
-  snapshot=data;const {document:d,state}=data;
+  snapshot=data;renderConflicts(data.conflicts);const {document:d,state}=data;
+  if(!data.directions.some(d=>d.branchId===directionId))directionId=data.branch.branchId;
+  const path=direction();$('direction').replaceChildren();
+  for(const d of data.directions)option($('direction'),d.branchId,`${d.name} · ${d.branchId}`);
+  $('direction').value=directionId;$('direction-source').textContent=path.sourceRevisionId?`从版本 ${path.sourceRevisionId} 开始 · 创建者 ${author({author:path.author})}`:'原写法；正式采用独立于当前继续的写法。';
   $('reading-panel').hidden=true;renderOrganization(d);
   $('editor-panel').hidden=false;$('document-title').textContent=d.name;
   $('document-context').textContent=`${purposes[d.purpose]} · ${data.episode?data.episode.name:'作品级文档，无需分集'} · ${data.branch.name}`;
-  $('selection').textContent=state.selection??'尚未正式采用';$('head').textContent=state.head??'尚无候选';
-  $('state-note').textContent=`采用状态：${state.status} · ${state.locked?'已锁定':'未锁定'}。编辑区显示最新候选，与正式采用分别保存。`;
-  baseText=data.revisions.find(r=>r.revisionId===state.head)?.content.text??'';$('editor').value=baseText;
+  $('selection').textContent=state.selection??'尚未正式采用';$('head').textContent=path.head??'尚无版本';
+  $('state-note').textContent=`我的草稿基线：${path.draft?.baseRevisionId??path.head??'尚无版本'} · ${path.draft&&path.draft.baseRevisionId!==path.head?'共同版本已变化；请保留自己的草稿并核对。 ':''}采用状态：${state.status} · ${state.locked?'已锁定':'未锁定'}。编辑区为当前写法的工作草稿；自动保存、版本留存与正式采用分别处理。`;
+  baseText=path.draft?.text??data.revisions.find(r=>r.revisionId===path.head)?.content.text??'';$('editor').value=baseText;
   for(const side of ['left','right']){
-    $(side+'-revision').replaceChildren();for(const r of data.revisions){const opt=document.createElement('option');opt.value=r.revisionId;opt.textContent=`${r.revisionId}${r.revisionId===state.selection?' · 正式采用':''}${r.revisionId===state.head?' · 最新候选':''}`;$(side+'-revision').append(opt);}
+    $(side+'-revision').replaceChildren();for(const r of data.revisions){const opt=document.createElement('option');opt.value=r.revisionId;opt.textContent=`${r.revisionId}${r.revisionId===state.selection?' · 正式采用':''}${r.revisionId===path.head?' · 当前写法版本':''}`;$(side+'-revision').append(opt);}
   }
   $('left-revision').value=state.selection??data.revisions.find(r=>r.revisionId!==state.head)?.revisionId??state.head??'';
-  $('right-revision').value=state.head??'';renderComparison();
+  $('right-revision').value=path.head??'';renderComparison();
   $('reviews').replaceChildren();for(const d of data.reviews){const li=document.createElement('li');li.textContent=`${actions[d.action]} · 修订 ${d.revisionId} · 决定人 ${d.actorId} · ${d.reason} · 决定 ${d.decisionId}`;li.dataset.decision=d.decisionId;$('reviews').append(li);}
   if(!data.reviews.length)$('reviews').textContent='尚无人审决定。';route(d.objectId);
 }
-async function openDocument(objectId){
+async function openDocument(objectId,requestedDirection=null){
+  clearTimeout(draftTimer);pendingDraft=null;directionId=requestedDirection??(snapshot?.document.objectId===objectId?directionId:null);
   const data=await api('document',{projectId:activeProject.project.projectId,objectId});pendingSave=null;renderDocument(data);$('editor-panel').scrollIntoView({block:'start'});message('已读取持久化事实。保存与正式采用是不同操作。');
 }
 
@@ -140,12 +172,35 @@ $('organize-document').onclick=()=>run(async()=>{
 });
 for(const key of ['read-work','refresh-reading'])$(key).onclick=()=>run(async()=>{if(canLeave())await readWork();});
 
-$('editor').oninput=controls;
-$('refresh').onclick=()=>run(async()=>{if(!canLeave())return;const id=snapshot?.document.objectId;await openProject(activeProject.project.projectId);if(id)await openDocument(id);});
+async function flushDraft(){
+  clearTimeout(draftTimer);
+  if(draftFlight)return draftFlight;
+  const operation=async()=>{
+    while(snapshot&&(dirty()||pendingDraft)){
+      const d=direction();
+      pendingDraft??={projectId:snapshot.project.projectId,objectId:snapshot.document.objectId,commandId:crypto.randomUUID(),branchId:directionId,expectedDraftVersion:d.draft?.version??0,baseRevisionId:d.draft?d.draft.baseRevisionId:d.head,text:$('editor').value};
+      const p=pendingDraft;let result;
+      try{result=await api('draft',p);}catch(e){if(!e.network)pendingDraft=null;throw e;}
+      d.draft={...result,text:p.text};baseText=p.text;pendingDraft=null;
+    }
+  };
+  draftFlight=operation();controls();
+  try{await draftFlight;}finally{draftFlight=null;controls();}
+}
+function scheduleDraft(){clearTimeout(draftTimer);draftTimer=setTimeout(()=>{if(busy){scheduleDraft();return;}flushDraft().catch(e=>message(e.message,true));},350);}
+$('editor').oninput=()=>{controls();scheduleDraft();};
+$('save-draft').onclick=()=>run(async()=>{await flushDraft();message('草稿已保存，未创建版本。');});
+$('direction').onchange=()=>run(async()=>{const next=$('direction').value;if(!canLeave()){$('direction').value=directionId;return;}await openDocument(snapshot.document.objectId,next);});
+$('fork').onclick=()=>run(async()=>{
+  if(!pendingDirection){await flushDraft();pendingDirection={projectId:snapshot.project.projectId,objectId:snapshot.document.objectId,commandId:crypto.randomUUID(),sourceRevisionId:$('right-revision').value,name:$('direction-name').value};}
+  let result;try{result=await api('direction',pendingDirection);}catch(e){if(!e.network)pendingDirection=null;throw e;}
+  pendingDirection=null;await openDocument(result.objectId,result.branchId);message('已从指定历史版本开始新写法；原写法和正式采用保持不变。');
+});
+$('refresh').onclick=()=>run(async()=>{if(!canLeave())return;const id=snapshot?.document.objectId,path=directionId;await openProject(activeProject.project.projectId);if(id)await openDocument(id,path);});
 $('save').onclick=()=>run(async()=>{
-  pendingSave??={projectId:snapshot.project.projectId,objectId:snapshot.document.objectId,commandId:crypto.randomUUID(),expectedHead:snapshot.state.head,text:$('editor').value};
-  let result;try{result=await api('save',pendingSave);}catch(e){if(!e.network)pendingSave=null;throw e;}
-  pendingSave=null;await openDocument(result.objectId);message(`已保存新候选 ${result.revisionId}。正式采用未改变。`);
+  if(!pendingSave){await flushDraft();pendingSave={projectId:snapshot.project.projectId,objectId:snapshot.document.objectId,commandId:crypto.randomUUID(),branchId:directionId,expectedDraftVersion:direction().draft.version};}
+  let result;try{result=await api('save-version',pendingSave);}catch(e){if(!e.network)pendingSave=null;throw e;}
+  pendingSave=null;await openDocument(result.objectId);message(`已保存版本 ${result.revisionId}。正式采用未改变。`);
 });
 for(const side of ['left','right'])$(side+'-revision').onchange=renderComparison;
 async function beginReview(action){
@@ -172,5 +227,5 @@ await run(async()=>{
   projects=await api('projects',{});$('projects').replaceChildren();
   for(const p of projects){const b=card(p.project.name,`成员 ${p.member.name} · 工作线 ${p.branch.name}`,async()=>{if(canLeave())await openProject(p.project.projectId);});b.dataset.project=p.project.projectId;$('projects').append(b);}
   $('member').textContent=`已识别成员：${projects[0].member.name}`;message('选择作品，进入创作内容。');
-  if(params.has('project')){await openProject(params.get('project'));if(params.has('document'))await openDocument(params.get('document'));else if(params.get('view')==='reading')await readWork();}
+  if(params.has('project')){await openProject(params.get('project'));if(params.has('document'))await openDocument(params.get('document'),params.get('direction'));else if(params.get('view')==='reading')await readWork();}
 });
