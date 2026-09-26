@@ -20,6 +20,7 @@
     "evidence:p1b": "node docs/evidence/p1b/verify.mjs",
     "evidence:p1c": "node docs/evidence/p1c/verify.mjs",
     "evidence:p1d": "node docs/evidence/p1d/verify.mjs",
-    "evidence:p1e": "node docs/evidence/p1e/verify.mjs"
+    "evidence:p1e": "node docs/evidence/p1e/verify.mjs",
+    "evidence:p1f": "node docs/evidence/p1f/verify.mjs"
   }
 }

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "node",
+    "docs/evidence/p1f/browser.mjs"
+  ],
+  "exitCode": 1,
+  "sourceSha256": {
+    "docs/evidence/p1f/browser.mjs": "fd09864be48abab78938fd7e8ee12ebceb9bc569e39c6ed5966178dcef773e9e",
+    "docs/evidence/p1f/host.mjs": "1bd219183f4eee3079e2ea5d537cd1043f78c6668c076aa43f30883facf9f192"
+  },
+  "stdout": "",
+  "stderr": "(node:5178) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\nfile:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p1f/browser.mjs:42\n    child.once('exit',()=>{clearTimeout(timer);reject(Error('Authority startup failed: '+stderr));});\n                                                      ^\n\nError: Authority startup failed: (node:5296) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: restored authority must be loopback-only under OS policy\n\nfalse !== true\n\n    at file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p1f/host.mjs:16:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.2\n\n    at ChildProcess.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p1f/browser.mjs:42:55)\n    at Object.onceWrapper (node:events:634:26)\n    at ChildProcess.emit (node:events:531:35)\n    at ChildProcess._handle.onexit (node:internal/child_process:293:12)\n\nNode.js v22.23.2\n",
+  "classification": "macOS localhost sandbox filter permits wildcard bind. Correct isolation probe tests blocked outbound TCP to documentation-only TEST-NET address 192.0.2.1:9 (EPERM before any application data), while product still explicitly binds 127.0.0.1. Full network-denied restore gate unchanged."
+}

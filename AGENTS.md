@@ -62,6 +62,8 @@ node docs/evidence/p1d/browser.mjs
 npm run evidence:p1d
 node docs/evidence/p1e/browser.mjs
 npm run evidence:p1e
+node docs/evidence/p1f/browser.mjs
+npm run evidence:p1f
 ```
 
 `check`仅检查语法，不是lint/build；`evidence:p0a`运行测试、示例及临时副本的四项变异检查，并向stdout输出环境、文件散列、断言数与原始结果。测试只用临时合成SQLite；不会更新已保存证据，后续运行不要覆盖 `docs/evidence/p0a/results.json`。内置SQLite在此Node版本仍有ExperimentalWarning，发行与完整崩溃验证未完成。JSON CLI是受限本机工程入口，不能签发人审批准；独立终端确认宿主与配置边界见 [P0b合同](docs/domain.md#p0b-本地修订与创作者确认合同)。不得将Core的受信confirm配置或review-cli暴露为Codex工具。
@@ -87,6 +89,8 @@ P1d工作草稿/文档新写法在 `src/drafts.mjs`，schema v5使用同库可�
 P1e协作合同在 `src/collaboration.mjs`、`tests/collaboration.test.mjs` 和 `docs/evidence/p1e/`。schema v6按成员隔离草稿，保存不可变冲突正文；启动器为每个已配置成员发放独立访问链接，多人动作许可必须显式配置。不得把本机凭据交付说成远程实名认证，不将成员/会话签发暴露为浏览器或Codex工具。成员数量没有两槽或五人上限；最终角色/采用权/会签制度仍未冻结。
 
 `evidence:p1e`运行当前全套、语法、三独立Chrome配置的短片/连载协作、第三成员后加入、冲突全文取回/人工分叉、关页及强退/宿主重启、OS禁原根禁网络恢复，嵌套P1d（含P1c/P1b/P1a）及11项P1e隔离变异；接口另验证7成员、只读许可、跨成员确认拒绝和v5带正文升级。权限要求同P1d。`node docs/evidence/p1e/browser.mjs [新的截图目录]`保存新截图；后续不要覆盖已保存results/initial-validation/p0-regression/截图。冲突响应已确认保留的正文纳入恢复；未送达输入、自动合并、远程访问、真人长期协作或P2不在本轮验收结论内。
+
+P1f为P1a～P1e组合收口，脚本在 `docs/evidence/p1f/`。`evidence:p1f`运行真实Chrome零Episode短片/三Episode连载、三成员冲突与历史分叉、正常关页/浏览器及权威服务进程强退重启、OS禁原根禁网络恢复、恢复服务在禁原根/仅localhost网络下继续草稿/保存/明确批准采用，并嵌套完整P1e（含P1d/P1c/P1b/P1a）及原P0组合验收。权限要求同P1e，不跳过任何gate；`node docs/evidence/p1f/browser.mjs [新的截图目录]`可单独运行组合路径。只用临时合成数据和独立Chrome配置；不覆盖已保存的失败记录、results或截图，后续复验使用新路径或stdout。不把工程收口解释为真人长期使用、最终治理制度、远程登录或P2完成。
 
 治理/文档修改使用Python 3标准库验证：
 

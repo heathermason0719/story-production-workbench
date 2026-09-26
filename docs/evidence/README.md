@@ -376,3 +376,39 @@ P1e结果由`node docs/evidence/p1e/verify.mjs docs/evidence/p1e/screenshots`采
 | 13 原保证 | 130项当前全套、P1d/P1c/P1b/P1a及原变异通过，P0最终组合全通过；未改不可变Revision/保存采用分离/组织阅读/恢复语义 |
 
 当前成员/会话模型及许可详见[domain](../domain.md#p1e-小团队协作与冲突保护)。最终团队采用权、会签、固定角色和复杂审批仍未冻结；跨设备登录、主动分享草稿、变更通知、冲突记录归档、会话续期、长历史与真实协作习惯待真人长期使用。保全边界为服务已确认的草稿/冲突正文；未送达输入、硬件丢失或任意断电不在合成证据结论中。
+
+
+## E23 P1f P1组合验收与恢复
+
+入口：[组合浏览器路径](p1f/browser.mjs)、[独立权威服务进程](p1f/host.mjs)、[组合验收器](p1f/verify.mjs)。合同为[13项P1f gate](../delivery.md#p1f-p1组合验收与恢复)，当前结论见[CURRENT](../CURRENT.md)。使用同一真实工作区中的零Episode短片和三Episode连载，三个独立Chrome配置；不把合成操作描述为真人长期使用。
+
+首次失败及修正原因保存在[initial-validation](p1f/initial-validation.json)、[second-validation](p1f/second-validation.json)、[third-validation](p1f/third-validation.json)：分别为新脚本错误要求干净草稿按钮可用、错误把共享branch计数当成其他文档事实、macOS localhost沙箱允许通配绑定而导致隔离探针误判。正文/修订/成员草稿/采用隔离仍严格比较，重启/恢复仍比较完整正式查询；原P0全禁网络恢复及P1a～P1e gate不改。第三次修正用OS拒绝TEST-NET-1非回环连接的EPERM作独立探针，不发送应用数据。
+
+组合场景先准备作品级资料与其他Episode草稿作为对照；目标操作全部经浏览器：组织、阅读进入编辑、自动保存、不可变版本、历史比较、方向继续、批准/采用、双成员并发、第三成员进入、手工取回冲突另起方向。关闭全部浏览器并SIGKILL权威服务进程后，以新进程核对全部工作区查询。备份在OS禁原根/禁全部网络下恢复全表/blob/查询；恢复服务继续禁原根且仅允许localhost连接，重新私下签发会话，再由真实浏览器编辑/保存/批准/采用新Revision，核对准确父链、成员及旧历史不变。
+
+最终采集使用`node docs/evidence/p1f/verify.mjs docs/evidence/p1f/screenshots`；嵌套完整P1e（含P1d/P1c/P1b/P1a）和未削减的P0组合验收，绑定运行时文件散列。结果与截图使用新路径，不覆盖旧E13～E22。最终结果见下表。
+
+
+[最终P1f结果](p1f/results.json)为单次组合采集，`results.passed=true`，Node v22.23.2、Chrome 153.0.8010.53。`browser.stdout`解析为两条完整场景；`p1e.stdout`解析为原P1e及嵌套P1d/P1c/P1b/P1a结果；`p0.stdout`解析为本轮P0完整组合回归。每层保留命令、退出码、stdout/stderr及源文件SHA256。运行期间所有绑定文件相同；采集后仅CURRENT及本索引更新最终状态，其余绑定文件不变。
+
+| 用户验收项 | 本轮实际证据与结果 |
+|---|---|
+| 1 零Episode完整路径 | browser.scenarios[0]：资料/设定/大纲导航→阅读进入剧本→自动保存→显式版本→历史比较→从初稿分叉→沿方向两次留存→批准/采用→正常关页重开；恢复后仍0集 |
+| 2 连载完整路径 | scenarios[1]：3集、8文档；顺序12→35、目标剧本绑定到位置30的Episode；阅读进入编辑/草稿/版本/方向/采用再返回阅读；其他文档的document/state/revisions/directions/conflicts/reviews/selections逐项不变，包含预置未留存草稿 |
+| 3 四层分离 | 草稿后revisions精确相等；保存/新方向后selection仍原值；批准后selection不变、明确采用后才变；方向内保留未留存草稿而阅读仍取已采用Revision |
+| 4 并发与分叉 | 两Chrome同基线，胜方留存后另一方旧基线失败；冲突全文与原基线持久、编辑区不丢，复制到历史方向后形成正确父链，不自动采用；作者与实际会话一致 |
+| 5 第三成员 | 第三个Chrome配置在历史/方向/人审/冲突均存在后进入；读取胜方版本、从初稿创建本人方向和Revision，并批准第二成员恢复稿；没有产品固定双槽结构 |
+| 6 明确阅读引用 | initialReading/finalReading/resumedReading列出每段Document/Revision；DOM正文逐字匹配Core采用Revision；每次阅读前后全部表相等，未写独立当前正文 |
+| 7 关闭重开 | 普通关页恢复方向已确认草稿；三个Chrome进程强退后重新进入，各自草稿/冲突隔离，采用与方向草稿准确；全部正式查询相等 |
+| 8 服务重启 | authorityProcessKilledAndRestarted：旧服务SIGKILL、新PID启动；7/10项全工作区查询数组前后相等并保存hash |
+| 9 完整离线恢复 | offlineRestore：两包均OS拒读原根并拒绝所有socket；各23表，短片11/连载14个blob，7/10项完整查询逐项相等；包含成员、用途/组织、所有父链/作者、草稿、方向、冲突、人审、采用和阅读 |
+| 10 恢复后继续创作 | restoredContinuation：恢复服务OS拒读原根、拒绝非回环连接；第二成员真实浏览器编辑/自动保存/留存、批准/采用新Revision，父链接恢复稿、作者与两个决定均为本人；旧历史/冲突和原项目原样 |
+| 11 P0核心回归 | results.p0：100轮20重放＋20分配（4000个并发子进程）、20轮sidecar、十轮130项/1317次断言（0失败/0跳过）、三轮组合恢复、四分包26项及sidecar 4项变异全通过 |
+| 12 失败不伪成功 | 新组合链的冲突/旧基线、无效cookie、伪造作者、已占用集序、损坏包恢复均明确失败，错误恢复没有项目，已有正文不丢；原套件继续覆盖过期/撤销成员会话、幂等/丢响应、事务、锁定回退和损坏恢复；三份首次失败见上方，原gate未改 |
+| 13 保留未验证范围 | 仅合成成员/内容及真实浏览器工程验收；未证明真人深度创作、远程实名、任意断电、媒体备份或P2生产；最终UI及治理规则不冻结 |
+
+P1a作者/文档合同、P1b编辑/比较/人审、P1c组织/连续阅读、P1d草稿/版本/方向、P1e独立会话/冲突分别在上述同一操作链组合成立，并原样复跑各分包。全套130项/1317次断言，P1a～P1e原8/7/7/9/11（合计42）项变异全部检出；未新增产品功能或修改产品源码/旧测试。三次失败均为新验收观察条件或OS探针误判，无需产品修复。治理与链接/供体检查见[governance.log](p1f/governance.log)。
+
+截图：[短片冲突](p1f/screenshots/short-film-conflict.png)、[短片正式阅读](p1f/screenshots/short-film-reading.png)、[短片恢复后继续创作](p1f/screenshots/short-film-restored-continued.png)、[连载冲突](p1f/screenshots/serial-conflict.png)、[连载正式阅读](p1f/screenshots/serial-reading.png)、[连载恢复后继续创作](p1f/screenshots/serial-restored-continued.png)。字节散列在browser.stdout.screenshots。
+
+**P1在现有本机文字创作合同内满足工程收口条件。** 已确认草稿及持久冲突可恢复；未送达输入仍不承诺。最终视觉/长正文位置保持、历史命名/清理、自动保存节奏、方向长期管理、高级合并、分享/通知、采用权/会签/固定角色/复杂权限、真人长期习惯及远程认证部署仍未冻结；AI/Agent、图像/视频/声音生产及后续制作链路不属于本次完成范围。
