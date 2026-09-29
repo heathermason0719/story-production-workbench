@@ -1,0 +1,76 @@
+TAP version 13
+# (node:78687) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: context freezes adopted baseline, exploration, provenance and synthetic historical basis without altering P1
+ok 1 - context freezes adopted baseline, exploration, provenance and synthetic historical basis without altering P1
+  ---
+  duration_ms: 78.800667
+  type: 'test'
+  ...
+# Subtest: context diagnostics locate cross-project, missing, wrong revision, stale adoption and unknown schemas
+ok 2 - context diagnostics locate cross-project, missing, wrong revision, stale adoption and unknown schemas
+  ---
+  duration_ms: 43.316541
+  type: 'test'
+  ...
+# Subtest: context bounded full, excerpt, omission and sourced summary remain explicit
+ok 3 - context bounded full, excerpt, omission and sourced summary remain explicit
+  ---
+  duration_ms: 57.58471
+  type: 'test'
+  ...
+# Subtest: context zero Episode and 60 Episode local scope never load unrelated bodies
+not ok 4 - context zero Episode and 60 Episode local scope never load unrelated bodies
+  ---
+  duration_ms: 431.830128
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/context.test.mjs:78:1'
+  failureType: 'hookFailed'
+  error: "ENOENT: no such file or directory, open '/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-ItxaEj/47b85187-7185-4e9b-a1df-65b04b5506b4/blobs/b208527c25c1b787c0cce2eb0f0b4035fe3655781412951e51c92d872b5b8405'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:560:18)
+    writeFileSync (node:fs:2444:35)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/context.test.mjs:83:36)
+    TestHook.runInAsyncScope (node:async_hooks:214:14)
+    TestHook.run (node:internal/test_runner/test:1047:25)
+    TestHook.run (node:internal/test_runner/test:1354:18)
+    TestHook.run (node:internal/util:580:20)
+    Test.runHook (node:internal/test_runner/test:965:20)
+    async after (node:internal/test_runner/test:1005:9)
+    async Test.run (node:internal/test_runner/test:1070:7)
+  ...
+# Subtest: context unknown content schema, missing and corrupt blobs produce diagnostic snapshots
+ok 5 - context unknown content schema, missing and corrupt blobs produce diagnostic snapshots
+  ---
+  duration_ms: 42.703554
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=134
+# Subtest: context immutable records, transaction rollback and fresh process replay/rebuild
+ok 6 - context immutable records, transaction rollback and fresh process replay/rebuild
+  ---
+  duration_ms: 301.107277
+  type: 'test'
+  ...
+# Subtest: context v6 populated upgrade and old backup preserve all P0 P1 facts and bytes
+ok 7 - context v6 populated upgrade and old backup preserve all P0 P1 facts and bytes
+  ---
+  duration_ms: 97.541045
+  type: 'test'
+  ...
+# Subtest: context backup retains snapshots and rejects broken relationships, rewritten text and sensitive basis
+ok 8 - context backup retains snapshots and rejects broken relationships, rewritten text and sensitive basis
+  ---
+  duration_ms: 112.899294
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1297.967736

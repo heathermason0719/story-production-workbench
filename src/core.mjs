@@ -1,3 +1,4 @@
+import { contextSchema, contextQueries, validateContextCommand, validateContextQuery, executeContext, queryContext } from './context.mjs';
 import { collaborationSchema, preserveConflict, conflictResult, queryConflicts } from './collaboration.mjs';
 import { draftSchema, draftCommands, validateDraftCommand, executeDraft, queryDirections } from './drafts.mjs';
 import { bindStore } from './content-store.mjs';
@@ -20,6 +21,7 @@ const parents = {
 const kinds = Object.keys(parents);
 const commands = ['createProject', 'renameProject', 'createObject', 'renameObject'];
 function validateCommand(c) {
+  if (plain(c) && c.type === 'createContextSnapshot') return validateContextCommand(c);
   if (plain(c) && draftCommands.includes(c.type)) return validateDraftCommand(c);
   if (plain(c) && creationCommands.includes(c.type)) return validateCreationCommand(c);
   if (plain(c) && c.type === 'importLegacy') return validateImportCommand(c);
@@ -47,6 +49,7 @@ function validateCommand(c) {
   return hash(canonical(c));
 }
 function validateQuery(q) {
+  if (plain(q) && contextQueries.includes(q.type)) return validateContextQuery(q);
   if (plain(q) && creationQueries.includes(q.type)) return validateCreationQuery(q);
   if (plain(q) && importQueries.includes(q.type)) return validateImportQuery(q);
   if (plain(q) && revisionQueries.includes(q.type)) return validateRevisionQuery(q);
@@ -130,12 +133,12 @@ export class Core {
             if (db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n) {
               fail('UNSUPPORTED_SCHEMA');
             }
-            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema);
-          } else if (![1,2,3,4,5,6].includes(version)) fail('UNSUPPORTED_SCHEMA');
+            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema);
+          } else if (![1,2,3,4,5,6,7].includes(version)) fail('UNSUPPORTED_SCHEMA');
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
         db.exec('PRAGMA journal_mode=WAL');
-      } else if (![1,2,3,4,5,6].includes(version)) fail('UNSUPPORTED_SCHEMA');
+      } else if (![1,2,3,4,5,6,7].includes(version)) fail('UNSUPPORTED_SCHEMA');
       // Additive local schema upgrade; never import donor data or rewrite P0a receipts.
       if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 1) {
         db.exec('BEGIN IMMEDIATE');
@@ -179,6 +182,15 @@ export class Core {
           const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();
           if(owner && owner.id!==projectId) fail('PROJECT_MISMATCH');
           if(db.prepare('PRAGMA user_version').get().user_version===5) db.exec(collaborationSchema);
+          db.exec('COMMIT');
+        } catch(error) { db.exec('ROLLBACK');throw error; }
+      }
+      if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 6) {
+        db.exec('BEGIN IMMEDIATE');
+        try {
+          const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();
+          if(owner && owner.id!==projectId) fail('PROJECT_MISMATCH');
+          if(db.prepare('PRAGMA user_version').get().user_version===6) db.exec(contextSchema);
           db.exec('COMMIT');
         } catch(error) { db.exec('ROLLBACK');throw error; }
       }
@@ -282,6 +294,8 @@ export class Core {
           db.prepare('INSERT INTO objects VALUES (?, ?, ?, ?, ?, ?, 1)').run(
             objectId, projectId, p.kind, p.name, p.displayNumber ?? null, parentId);
           result = this.#object(db, objectId, projectId);
+        } else if (type === 'createContextSnapshot') {
+          result = executeContext(db, command);
         } else if (draftCommands.includes(type)) {
           try {result = executeDraft(db,command,author);} catch(error) {result=preserveConflict(db,command,author,error);}
         } else if (creationCommands.includes(type)) {
@@ -320,6 +334,7 @@ export class Core {
       db.exec('BEGIN');
       const project = this.#project(db, projectId);
       const author=sessionToken===undefined?null:memberAuthor(db,sessionToken);
+      if (contextQueries.includes(type)) return queryContext(db,query);
       if (['workspaceOverview','workspaceReading'].includes(type)) return queryOrganization(db,query,project);
       if (type === 'workspaceDocument') {
         const document = queryCreation(db,{projectId,type:'document',objectId:query.objectId});

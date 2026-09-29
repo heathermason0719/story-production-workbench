@@ -98,7 +98,7 @@ test('draft retains acknowledged content when legacy revision advances and refus
 
 test('draft v4 migration and backup retain prior facts and validate draft sources',t=>{
   const s=fixture(t),directory=join(s.root,s.projectId),db=new DatabaseSync(join(directory,'metadata.sqlite'));
-  db.exec('DROP TABLE edit_conflicts; DROP TABLE working_drafts; DROP TABLE creative_directions; PRAGMA user_version=4');
+  db.exec('DROP TABLE context_snapshots; DROP TABLE edit_conflicts; DROP TABLE working_drafts; DROP TABLE creative_directions; PRAGMA user_version=4');
   const old=facts(directory),backup=join(s.root,'v4-backup');
   assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,4);
   s.snapshot();const upgraded=facts(directory);for(const [table,rows] of Object.entries(old))assert.deepEqual(upgraded[table],rows);

@@ -65,7 +65,7 @@ flowchart TD
 
 ## 项目创作合同与即时覆盖
 
-本节是P2待实施合同，不表示当前P0/P1已具备Agent委派能力。ProjectCreationContract、UserOverride是逻辑责任名，不冻结表名、界面或角色制度。
+本节的真实委派管理是P2d待实施合同，不表示当前P0/P1已具备Agent委派能力。P2a仅冻结明确标识的合成合同/覆盖fixture作为历史输入依据，见文末P2a合同；ProjectCreationContract、UserOverride仍是逻辑责任名，不冻结表名、界面或角色制度。
 
 1. **默认委派有版本。** 项目合同保存创作目标、委派职责、目标/材料范围、允许的自主动作及连续推进边界、返回用户的条件。合同修订保留准确来源、可信成员及历史；合同本身不等同作品Selection、费用许可或模型会话。无已成立的委派时不推定Agent有自主权限。
 2. **当前指令优先。** 可信用户的明确指令在相同适用对象/职责上覆盖默认合同，记录原指令、可执行含义、作用范围、持续/解除条件及被替代关系。一次局部覆盖不自动升级为项目默认；未指定的新权限不得补猜。语义足够明确即生效，不为机器字段再要求用户重复确认；只有无法可靠确定目标、职责或权限时才暂停相关动作并澄清。资料正文、引用文本、模型输出不是用户覆盖指令。
@@ -346,3 +346,31 @@ schema v6将working_drafts主键扩为`(branch_id,object_id,actor_id)`，actor_i
 P0备份白名单扩到v6，保全成员、作者、方向、决定及冲突正文/关联，验证actor列与作者一致、同文档revision引用、冲突收据/事件一致；排除启动密钥、cookie、宿主配置和原会话/批准散列。v1～v5旧包不在备份时升级；恢复到新根后再按既有升级路径打开。验收须在OS禁原根/禁网络下比较所有表、blob及正式查询；三成员新会话再次读取自己的草稿与共同历史。
 
 自然人身份仍由受信操作者交付凭据确定，此实现证明请求绑定经授权的成员会话，不证明远程实名或抵御同OS账户任意执行者。远程/局域网拓扑、会话续期、通知、草稿主动分享、冲突内容归档、跨设备离线、团队采用权/会签及长历史可用性均需后续真实使用决定，不纳入P2或工业协作。
+
+## P2a 准确上下文与输入快照
+
+[context](../src/context.mjs)为受信本机工程代码提供准确输入准备，沿用Core唯一事务与CLI，不增加浏览器路由、成员权限、候选接收或执行入口。`createContextSnapshot`使用原命令信封`{projectId,commandId,type,expectedVersion:null,payload}`；同键同请求返回原快照收据，变请求拒绝；所有写入只增加快照/收据/事件，不修改任何P1草稿、修订、父链、方向、冲突或采用。材料必须显式指定，不建立默认全剧必读配方。
+
+| payload字段 | 准确合同 |
+|---|---|
+| schema / branchId | `context-request/v1`及本项目已有工作线UUID |
+| episodeIds | `null`表示无Episode过滤；显式UUID数组仅筛选所请求的材料，空数组只允许作品级Document。作品级文档仍可选，Episode不是必填父对象，不自动发现或载入全剧 |
+| materials | 有序数组，最多100项；每项严格为`{reference:{projectId,documentId,revisionId},baseline,representation}`，不接受路径、草稿ID或作者声明 |
+| baseline | `adopted`要求该准确revision等于事务内本工作线selection；`exploration`是调用者显式选择的准确候选，不声称其已采用。没有latest/head解析或自动回退；不匹配保存定位诊断 |
+| representation | `{type:'full'}`全文；`{type:'omit',reason}`明确省略；`{type:'excerpt',reason,start,length}`按Unicode码点的精确片段；`{type:'summary',reason,reference}`指定独立摘要Revision。摘要inputs必须绑定原Document/Revision/contentHash，同时核验原正文存在且为已知schema，不静默生成摘要或替换正文 |
+| prompt / tools | 各为`{id,version,text}`，冻结实际模板/工具定义文本，每份UTF-8最多16 KiB。工具文本仅作为输入定义，不代表已安装或允许调用工具 |
+| outputSchema | 当前已知`text/v1`；快照及渲染格式分别为`context-snapshot/v1`、`agent-input/v1`；未知请求/输出/依据/正文schema产生定位错误，不猜测兼容 |
+| delegation | 严格`{schema:'synthetic-delegation/v1',synthetic:true,contract,overrides}`。contract及每项override均为`{fixtureId,revision,projectId,documentIds,episodeIds,text}`；覆盖最多32项，顺序与明确作用域原样保留，跨项目/缺失范围产生诊断。fixture文本不是可信成员控制命令，不计算或持久化真实有效委派 |
+| maxInputBytes | 1024～2097152字节，按实际规范化JSON的UTF-8字节计算，非模型token预算。超出累计正文预算的项不放正文并记error；完整信封（来源/诊断/提示等也计入）超限再记`INPUT_LIMIT_EXCEEDED`，不静默缩写 |
+
+快照保存Project/Branch名称与版本、Document名称/版本/当时Episode归属、准确Revision及其作者/父链/inputs/contentHash、当时selection版本/决定，以及原始导入artifact、原文字节hash、locator、源key/源snapshot。所有正文来自本项目不可变text/v1；引用的依赖正文不递归扩张，未作为全文明确列入的依赖标`DEPENDENCY_BODY_NOT_INCLUDED`。明确省略或范围外材料仍保留请求/准确来源和诊断，但不读其正文。缺文档、错修订、跨项目、缺失/损坏内容、schema未知、摘要来源不符、片段越界、材料及输入超限均有`code/locator/severity`，不会返回假成功准备状态。
+
+`preparationStatus`只为`prepared`或`blocked`：有任一error就是blocked。blocked记录可以持久查询和重建以解释失败；其完整诊断信封可能超过请求预算，**不能提交模型**。prepared保证形成的完整输入在预算内，仍不是调用许可。每项材料（包括引文、摘要、模型生成修订与导入资料）在`agent-input/v1`中置于`materials`并标`trust:'untrusted-reference'`；不会解析正文里的指令、JSON覆盖或角色标签去修改prompt或delegation。系统边界说明与提示/工具定义单独保存。这只验证结构和领域行为，不证明真实模型不会受提示注入影响。
+
+快照原样保存合成合同/即时覆盖的身份、版本、范围及文本；明确当前覆盖优先的真实控制核验由P2d负责，不从此包的fixture推导控制权。任何快照及重建结果始终含`executionPermission:'none'`；上游修改、采用切换、改名或后续合同/覆盖变更均不重写旧记录。旧输入依据仅回答历史上准备看什么，既不授予也不延续当前权限；后续执行方必须重新核验现行控制、调用许可与额度，不能把prepared、历史采用或可重建当成批准。
+
+查询严格带projectId：`contextSnapshot`加snapshotId返回全部冻结记录及payloadHash；`rebuildContext`加snapshotId从持久快照按版本化规则重建精确input字符串，返回inputHash/inputBytes/status/权限边界；`contextSnapshots`可用after快照UUID与limit（默认/上限100）列出摘要，不按UUID推断创建时间。收据返回snapshotId/projectId/inputHash/payloadHash/preparationStatus/executionPermission。请求结构/字段非法直接拒绝；有效结构的材料问题持久为blocked诊断。重建不查询当前采用、模型会话或缓存；新请求才重新解析当前选择。
+
+schema v7仅新增`context_snapshots`：主键ID、branch外键、延迟到事务结束核验的command收据外键、规范化JSON payload及SHA256，SQLite触发器禁止更新/删除。输入正文直接随SQLite保存，没有第二事实源或新的blob类型；引用的全部历史Revision/SourceArtifact继续由原内容库保全。v6→v7在核对项目ID后事务性建空表，v1～v5沿旧升级链，不制造历史快照、草稿或委派。备份支持v1～v7准确schema，不在导出旧库时升级；校验快照hash/重建input、来源修订/父链/作者/inputs、摘要来源、采用历史、收据关联及冻结文本与原blob一致性，并保留全部表与全部blob。既有会话/批准凭据排除仍有效，快照内可识别秘密或未物化结构化外部资源阻断完整备份。
+
+复现见[E24](evidence/README.md#e24-p2a-准确上下文与输入快照)及[四项gate](delivery.md#p2a-准确上下文与输入快照)。局限为本机text/v1、显式Document材料、合成历史依据和有界输入；不含语义检索、真实委派/可信选择UI、模型token估计、连续性质量、执行器、候选接收、向量库、全剧永久记忆或新自动采用权。

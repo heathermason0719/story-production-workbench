@@ -88,6 +88,8 @@ node docs/evidence/p0c/demo.mjs
 
 示例在临时目录创建合成项目和集，重放同一命令，显示相同对象ID与仅两条持久事件，然后清理临时数据。程序接口是 [Core](src/core.mjs) 的 `execute` / `query`；本机CLI为 `node src/cli.mjs <受信存储根> command` 或 `query`，从stdin读取一个JSON请求。请求格式及阶段边界见 [P0a合同](docs/domain.md#p0a-本地身份与命令合同)，完整复现与局限见 [E13](docs/evidence/README.md#e13-p0a-身份与命令验收)。
 
+同一Core/CLI提供本地准确上下文快照：显式选择正式采用稿或探索修订，保存实际输入、来源、散列、提示词/工具版本和诊断，重开或备份恢复后可按快照ID重建。示例为 `node docs/evidence/p2a/demo.mjs`（需要macOS sandbox-exec）；请求及查询见[P2a合同](docs/domain.md#p2a-准确上下文与输入快照)。当前委派依据仅为合成fixture，不授予模型调用权限；没有Agent执行器或新增浏览器界面。
+
 P0b提供不可变文字修订、分支、准确输入、批准/采用、锁定和回退。合成示例输出候选、采用历史、分支状态与事件，不调用AI，也不代表真人验收。完整复现入口为 `npm run evidence:p0b`；其终端集成测试需要Python 3标准库，详见 [E14](docs/evidence/README.md#e14-p0b-修订与创作者确认验收)。
 
 创作者确认使用独立的 `node src/review-cli.mjs <存储根> <成员配置JSON> <成员UUID> <待确认命令JSON>`，从本机终端审阅准确内容并输入本次确认码。私有成员配置、命令格式和信任范围见 [P0b合同](docs/domain.md#p0b-本地修订与创作者确认合同)。普通JSON工具入口不能建立会话或签发批准；当前不提供媒体生成、联网认证或产品界面。

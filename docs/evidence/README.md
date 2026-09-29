@@ -412,3 +412,34 @@ P1a作者/文档合同、P1b编辑/比较/人审、P1c组织/连续阅读、P1d�
 截图：[短片冲突](p1f/screenshots/short-film-conflict.png)、[短片正式阅读](p1f/screenshots/short-film-reading.png)、[短片恢复后继续创作](p1f/screenshots/short-film-restored-continued.png)、[连载冲突](p1f/screenshots/serial-conflict.png)、[连载正式阅读](p1f/screenshots/serial-reading.png)、[连载恢复后继续创作](p1f/screenshots/serial-restored-continued.png)。字节散列在browser.stdout.screenshots。
 
 **P1在现有本机文字创作合同内满足工程收口条件。** 已确认草稿及持久冲突可恢复；未送达输入仍不承诺。最终视觉/长正文位置保持、历史命名/清理、自动保存节奏、方向长期管理、高级合并、分享/通知、采用权/会签/固定角色/复杂权限、真人长期习惯及远程认证部署仍未冻结；AI/Agent、图像/视频/声音生产及后续制作链路不属于本次完成范围。
+
+## E24 P2a 准确上下文与输入快照
+
+合同：[P2a领域接口](../domain.md#p2a-准确上下文与输入快照)、[P2a-01～04](../delivery.md#p2a-准确上下文与输入快照)。实现：[context](../../src/context.mjs)、[Core](../../src/core.mjs)、[backup](../../src/backup.mjs)。复现入口：[合成fixture](../../tests/context-fixture.mjs)、[行为测试](../../tests/context.test.mjs)、[独立验收器](p2a/verify.mjs)、[离线恢复示例](p2a/demo.mjs)。本轮起点为干净`main`、`1452593ec0c023c852515bd7641082789526d018`；未执行commit/push/发布。没有读取真实资产或调用模型/媒体供应商。
+
+[最终独立结果](p2a/results.json)及[stderr](p2a/results.stderr)由`node docs/evidence/p2a/verify.mjs`采集（等价`npm run evidence:p2a`），退出0、results.passed=true。Node v22.23.2、SQLite 3.53.4、平台/架构/OS release见environment；sourceSha256绑定产品、测试、fixture、脚本、合同及入口文件，运行期间未变化。当前全套138项/1455次断言、源码/测试/新脚本语法及15项临时副本变异全部通过。schema v7只添加context_snapshots；旧升级测试移除新空表以重建准确v1～v5 fixture，升级后版本改验7，原行为断言不削弱。
+
+| Gate | 结果与可复现证据 |
+|---|---|
+| P2a-01 准确冻结 | 通过。suite的`context freezes`、demo.scenarios.request/snapshot/receipt记录Project/Document/Revision、原始导入artifact/locator/hash、实际input/inputHash、prompt/tools/outputSchema和合成contract/overrides。候选head存在时仍取原采用修订；显式探索另列。更改采用、上游候选和fixture版本后旧快照不变；每个结果均executionPermission=none。触发器禁止修改/删除，同键并发8进程只存一次，事务故障回滚 |
+| P2a-02 有界材料 | 通过。suite diagnostics/bounded/unknown content及mutations检出跨项目、缺对象/错修订、未知schema、缺失/损坏blob、错误摘要来源、片段越界及预算超限；code/locator可定位。摘要绑定原inputs，Unicode码点片段与省略/依赖未展开明确标记；资料/引文/工具作者正文标untrusted-reference，不改prompt或fixture。成员草稿/冲突正文不进入输入 |
+| P2a-03 同一模型 | 通过。demo零Episode短片、60集连载共用相同Core/Document/Revision/快照模型；连载只选择第12/13集及明确作品级参考。suite故意删除范围外第60集blob，局部构建仍prepared并明确省略该集；没有必须加载全剧正文的依赖。仅证明合成局部输入，不证明真实连续性质量或生产规模 |
+| P2a-04 可重建与恢复 | 通过。suite在新CLI进程重建相同input/hash；demo两作品用正式包在OS拒读原根、拒绝socket后恢复24表、5/64个blob、11/129项查询，逐表/逐字节/逐查询一致，含两个不可变快照、已确认草稿、冲突正文、作者、导入及采用历史。v6带数据升级不改旧事实；v1～v5升级/旧包原回归通过。备份检出快照hash、来源关系或与原blob正文不符；认证材料继续禁用/排除 |
+
+15项变异分别为head偷换、忽略采用匹配、跨项目放行、混入私有草稿、错误摘要来源、删除截断提示、忽略正文预算、加载范围外Episode、接受未知正文schema、放开快照更新、重建不同输入、备份丢快照、跳快照hash、跳原文比对、把快照标成执行许可。全部在临时副本中被行为断言检出；产品目录及供体未被变异。
+
+[同源码P0/P1组合复验](p2a/p1-regression.json)及[stderr](p2a/p1-regression.stderr)由原`node docs/evidence/p1f/verify.mjs`采集，退出0、results.passed=true。P2a结果绑定的每个文件散列与该组合结果相同，运行期间不变；原验收器未改。browser为原双作品真实Chrome/三成员闭环、服务及浏览器强退、禁原根禁网络恢复与恢复后继续编辑/明确人审；p1e.stdout逐层包含P1d/P1c/P1b/P1a，原11/9/7/7/8（42）项变异全部通过。p0.stdout为原100轮40进程、20轮sidecar、十轮当前138项/1455次断言（零失败/零跳过）、三轮组合恢复及原26+4项变异全通过。本次不另采截图，原E23截图保持历史身份。
+
+保留的首次运行及初验（均非最终稳定源码结果）如下：
+
+| 记录 | 命令与退出码、解释 |
+|---|---|
+| [initial-tests.tap](p2a/initial-tests.tap) | `node --test tests/context.test.mjs`，退出1；7/8通过，范围外blob测试在根已清理后又尝试写回导致hook ENOENT。移除无必要的写回清理，没有改变范围过滤产品逻辑 |
+| [initial-regression.tap](p2a/initial-regression.tap) | `npm test`，退出1；126/138通过，其余为外层Agent沙箱拒绝本地监听及嵌套sandbox_apply，非目标环境产品故障 |
+| [initial-demo.json](p2a/initial-demo.json)、[stderr](p2a/initial-demo.stderr) | `node docs/evidence/p2a/demo.mjs`，退出1；子隔离器退出71，sandbox_apply不被外层沙箱允许；未跳过恢复gate |
+| [host-demo.json](p2a/host-demo.json)、[stderr](p2a/host-demo.stderr) | 相同示例在允许sandbox-exec的宿主环境退出0，两种作品完整离线恢复相等 |
+| [initial-validation.json](p2a/initial-validation.json)、[stderr](p2a/initial-validation.stderr) | `node docs/evidence/p2a/verify.mjs`，退出0；初验138项/1455次断言、15项变异全部通过；最终合同同步后另行采集results，不覆盖此记录 |
+
+治理命令`python3 -B docs/evidence/verify.py`结果见[governance.json](p2a/governance.json)，退出0，249个供体文件身份及本地Markdown链接通过；不校验锚点/网络链接或产品语义。最终采集后仅CURRENT及本索引更新收口状态，产品/测试/脚本/合同散列与results仍相同。E13～E23历史记录、供体字节/权限/mtime保持原样。
+
+本包是受信本机工程接口，不是完整Agent界面、候选接收、任务执行、真实委派/调用授权/额度管理或模型抗注入质量实验。所有合同/覆盖为明确合成fixture，历史快照不授予或延续当前执行权限；blocked输入不得提交，prepared也仍须后续现行权限核验。只覆盖text/v1与已知schema恢复，未验证真实创作质量、30～60集生产容量、任意断电、联网认证或媒体闭包。P2b接入使用createContextSnapshot收据和contextSnapshot/contextSnapshots/rebuildContext及其准确inputHash/来源/诊断，不能接管人审或采用。

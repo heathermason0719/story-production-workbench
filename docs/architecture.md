@@ -207,3 +207,13 @@ workspaceDocument读事务返回所有文档方向和草稿；工作区三条受
 [workspace.mjs](../src/workspace.mjs)以Map保存任意数量成员的独立凭据→身份→项目许可映射，共用同一个HTTP服务和数据根；新连接cookie具有独立access，pending review绑定发起access。多成员配置的动作许可显式校验，Core作者及组织operator由已有成员会话派生。`queryForMember`在同一读事务返回成员草稿/冲突和共同正式事实；浏览器仅保存正在编辑的缓冲，冲突正文在SQLite。该loopback宿主仍由当前OS账户启动并私下分发成员链接，不提供远程认证或双端数据库同步。
 
 UI区分我的草稿起点与共同head，冲突后追加只读全文恢复面板，不用冲突响应重置编辑区。用户沿既有历史分叉入口人工复制继续；自动保存、留存和采用语义保持。无新npm依赖、独立事实库、角色层级或自动合并。备份精确schema增加v6，验证冲突/成员/收据关系并继续排除凭据。运行限制及13项gate见[P1e合同](domain.md#p1e-小团队协作与冲突保护)与[delivery](delivery.md#p1e-小团队协作与冲突保护)，选择理由见[A14](DECISIONS.md#a14-p1e-小团队成员会话与冲突保全)。
+
+### P2a 局部实现
+
+[context.mjs](../src/context.mjs)在现有Core写事务内解析显式Document/Revision，核对本项目、工作线selection和可选Episode过滤，按版本化规则形成输入并冻结；没有独立服务或模型调用。正文/导入来源仍取既有内容库和revision/import关系，成员草稿与冲突表不在上下文读取路径中。正式基线必须给出准确revision并匹配selection；探索候选用另一明确标签，不按最新head推断。摘要必须沿原inputs绑定准确来源，片段按Unicode码点，未展开依赖与省略/截断/错误均进入诊断。
+
+schema v7使用一张不可变context_snapshots表，在同一事务与幂等收据/事件提交。payload保存冻结的请求、来源、实际材料、诊断、规范化输入及散列；可变名称/组织/采用只保留当时值。输入直接保存在SQLite，避免引入新blob类别；原blob仍是Revision/SourceArtifact的唯一原文来源。快照ID与输入内容hash分别表达业务身份和字节身份。query/rebuild不依赖进程内缓存或模型会话；渲染版本固定为agent-input/v1，未知快照格式拒绝，不用新版规则静默重写旧输入。
+
+renderContext将参考文本统一放在untrusted-reference数据数组，prompt/tools定义与合成历史依据独立；fixture被明确标识为synthetic，所有结果固定executionPermission=none。prepared只说明本地准备条件和字节预算成立，后续P2b/P2c消费snapshotId、inputHash、来源及诊断，执行时仍须接入未来P2d的现行委派/调用授权；本包不生成有效控制状态、授权额度或任务表。
+
+备份精确schema白名单扩到v7，现有逻辑一致性快照完整保留新表；额外校验payload与input散列、来源/摘要/采用历史/收据关系及冻结正文和原blob相等，不与今日selection比较。可识别凭据与未物化资源继续拒绝进入完整包。已知v1～v6原样备份/恢复及加性升级受原回归与新增带草稿/冲突/导入/采用的v6 fixture保护。独立验收在禁原根/禁网络的新进程中核对全部表、blob与快照/重建及原创作查询；完整原P1f（含P0）复验不削减旧gate。字段与预算边界由[P2a领域合同](domain.md#p2a-准确上下文与输入快照)负责。

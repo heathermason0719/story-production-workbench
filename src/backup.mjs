@@ -1,3 +1,4 @@
+import { contextSchema, validateContextFacts, validateContextContents } from './context.mjs';
 import { collaborationSchema } from './collaboration.mjs';
 import { draftSchema } from './drafts.mjs';
 import { mkdirSync, lstatSync, readdirSync, readFileSync, writeFileSync, rmSync, realpathSync, openSync, closeSync, fsyncSync, chmodSync } from 'node:fs';
@@ -13,7 +14,7 @@ const FORMAT='workbench-backup/1';
 const digestPattern=/^[a-f0-9]{64}$/;
 const pendingPattern=/^\.pending-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const disabled='backup-disabled:';
-const sqlFor=v=>schema+(v>=2?revisionSchema:'')+(v>=3?importSchema:'')+(v>=4?creationSchema:'')+(v>=5?draftSchema:'')+(v>=6?collaborationSchema:'');
+const sqlFor=v=>schema+(v>=2?revisionSchema:'')+(v>=3?importSchema:'')+(v>=4?creationSchema:'')+(v>=5?draftSchema:'')+(v>=6?collaborationSchema:'')+(v>=7?contextSchema:'');
 const quote=s=>'"'+s.replaceAll('"','""')+'"';
 const stableRows=rows=>rows.map(r=>({...r})).sort((a,b)=>canonical(a).localeCompare(canonical(b),'en'));
 function exists(path) { try { lstatSync(path); return true; } catch(e) { if(e.code==='ENOENT') return false; throw e; } }
@@ -44,7 +45,7 @@ function schemaInfo(db) {
     objects:db.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name").all().map(r=>({...r}))};
 }
 function expectedSchema(version) {
-  if(![1,2,3,4,5,6].includes(version)) fail('UNSUPPORTED_BACKUP_SCHEMA');
+  if(![1,2,3,4,5,6,7].includes(version)) fail('UNSUPPORTED_BACKUP_SCHEMA');
   const db=new DatabaseSync(':memory:');
   try {db.exec(sqlFor(version));return schemaInfo(db);} finally {db.close();}
 }
@@ -110,6 +111,11 @@ function sourceLayout(directory) {
 function validateFacts(rows,projectId) {
   if(rows.projects.length!==1||rows.projects[0].id!==projectId) fail('PROJECT_MISMATCH');
   id(projectId,'PROJECT_MISMATCH');
+  validateContextFacts(rows,projectId);
+  for (const row of rows.context_snapshots ?? []) {
+    const s=JSON.parse(row.payload);
+    for (const value of [s.request.prompt.text,s.request.tools.text,s.request.delegation.contract.text,...s.request.delegation.overrides.map(o=>o.text),...s.materials.filter(m=>m.status==='included').map(m=>m.text)]) noExternalResources(Buffer.from(value));
+  }
   const objects=new Map(rows.objects.map(r=>[r.id,r])), revisions=new Map((rows.revisions??[]).map(r=>[r.id,r]));
   const branches=new Map((rows.branches??[]).map(r=>[r.id,r])), decisions=new Map((rows.decisions??[]).map(r=>[r.id,r]));
   const revisionRef=(rid,oid)=>{
@@ -207,6 +213,7 @@ function contentInventory(directory,rows) {
     }
   }
   for(const h of references.keys()) if(!found.has(h)) fail('MISSING_BACKUP_CONTENT',{contentHash:h});
+  validateContextContents(rows, digest => JSON.parse(readFileSync(join(directory,digest),'utf8')));
   return inventory;
 }
 const tableManifest=rows=>Object.fromEntries(Object.entries(rows).map(([table,rs])=>[table,{count:rs.length,sha256:hash(canonical(rs))}]));

@@ -1,0 +1,63 @@
+P2a: --test --test-reporter=tap tests/backup.test.mjs tests/collaboration.test.mjs tests/context.test.mjs tests/core.test.mjs tests/creation.test.mjs tests/drafts.test.mjs tests/imports.test.mjs tests/legacy-parser.test.mjs tests/organization.test.mjs tests/review-storage.test.mjs tests/revisions.test.mjs tests/sidecar.test.mjs tests/storage.test.mjs tests/terminal.test.mjs tests/workspace.test.mjs
+P2a: --check src/backup-cli.mjs
+P2a: --check src/backup.mjs
+P2a: --check src/cli.mjs
+P2a: --check src/collaboration.mjs
+P2a: --check src/content-store.mjs
+P2a: --check src/context.mjs
+P2a: --check src/contracts.mjs
+P2a: --check src/core.mjs
+P2a: --check src/creation.mjs
+P2a: --check src/drafts.mjs
+P2a: --check src/imports.mjs
+P2a: --check src/legacy-parser.mjs
+P2a: --check src/organization.mjs
+P2a: --check src/review-cli.mjs
+P2a: --check src/review.mjs
+P2a: --check src/revisions.mjs
+P2a: --check src/workspace-cli.mjs
+P2a: --check src/workspace.mjs
+P2a: --check tests/backup.test.mjs
+P2a: --check tests/browser-driver.mjs
+P2a: --check tests/collaboration-fixture.mjs
+P2a: --check tests/collaboration.test.mjs
+P2a: --check tests/context-fixture.mjs
+P2a: --check tests/context.test.mjs
+P2a: --check tests/core.test.mjs
+P2a: --check tests/creation.test.mjs
+P2a: --check tests/drafts.test.mjs
+P2a: --check tests/imports.test.mjs
+P2a: --check tests/legacy-parser.test.mjs
+P2a: --check tests/organization-fixture.mjs
+P2a: --check tests/organization.test.mjs
+P2a: --check tests/p0b-support.mjs
+P2a: --check tests/p0d-restore.mjs
+P2a: --check tests/p0d-support.mjs
+P2a: --check tests/review-storage.test.mjs
+P2a: --check tests/revisions.test.mjs
+P2a: --check tests/sidecar.test.mjs
+P2a: --check tests/storage.test.mjs
+P2a: --check tests/support.mjs
+P2a: --check tests/terminal.test.mjs
+P2a: --check tests/workspace-fixture.mjs
+P2a: --check tests/workspace.test.mjs
+P2a: --check docs/evidence/p2a/demo.mjs
+P2a: --check docs/evidence/p2a/verify.mjs
+P2a: docs/evidence/p2a/demo.mjs
+P2a: --test --test-name-pattern=context freezes tests/context.test.mjs
+P2a: --test --test-name-pattern=context diagnostics tests/context.test.mjs
+P2a: --test --test-name-pattern=context diagnostics tests/context.test.mjs
+P2a: --test --test-name-pattern=context freezes tests/context.test.mjs
+P2a: --test --test-name-pattern=context bounded tests/context.test.mjs
+P2a: --test --test-name-pattern=context bounded tests/context.test.mjs
+P2a: --test --test-name-pattern=context bounded tests/context.test.mjs
+P2a: --test --test-name-pattern=context zero Episode tests/context.test.mjs
+P2a: --test --test-name-pattern=context unknown content tests/context.test.mjs
+P2a: --test --test-name-pattern=context immutable records tests/context.test.mjs
+P2a: --test --test-name-pattern=context immutable records tests/context.test.mjs
+P2a: --test --test-name-pattern=context backup retains tests/context.test.mjs
+P2a: --test --test-name-pattern=context backup retains tests/context.test.mjs
+P2a: --test --test-name-pattern=context backup retains tests/context.test.mjs
+P2a: --test --test-name-pattern=context freezes tests/context.test.mjs
+(node:79197) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
