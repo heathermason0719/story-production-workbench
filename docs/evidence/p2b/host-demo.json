@@ -1,0 +1,627 @@
+{
+  "passed": true,
+  "browser": {
+    "product": "Chrome/154.0.8037.58",
+    "protocolVersion": "1.3"
+  },
+  "scenarios": [
+    {
+      "kind": "zero-episode short film",
+      "context": {
+        "schema": "context-request/v1",
+        "branchId": "85019928-fa26-4289-bce4-8d2b90942f2a",
+        "episodeIds": null,
+        "materials": [
+          {
+            "reference": {
+              "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+              "documentId": "50cabdb6-de90-4014-8e65-c97b4355cb94",
+              "revisionId": "304546d4-4c95-4194-9baf-4c9fb65cd823"
+            },
+            "baseline": "exploration",
+            "representation": {
+              "type": "full"
+            }
+          }
+        ],
+        "prompt": {
+          "id": "synthetic-writing-preparation",
+          "version": "1",
+          "text": "合成：比较明确列出的素材，只提出文字建议。"
+        },
+        "tools": {
+          "id": "synthetic-no-execution-tools",
+          "version": "1",
+          "text": "[]"
+        },
+        "outputSchema": "text/v1",
+        "delegation": {
+          "schema": "synthetic-delegation/v1",
+          "synthetic": true,
+          "contract": {
+            "fixtureId": "p2a-contract-fixture",
+            "revision": "1",
+            "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+            "documentIds": [],
+            "episodeIds": [],
+            "text": "合成默认依据：允许准备文字比较输入，不授予执行或采用权限。"
+          },
+          "overrides": [
+            {
+              "fixtureId": "p2a-override-fixture",
+              "revision": "1",
+              "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+              "documentIds": [
+                "50cabdb6-de90-4014-8e65-c97b4355cb94"
+              ],
+              "episodeIds": [],
+              "text": "合成即时覆盖：仅比较所选片段。"
+            }
+          ]
+        },
+        "maxInputBytes": 262144
+      },
+      "binding": {
+        "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+        "branchId": "85019928-fa26-4289-bce4-8d2b90942f2a",
+        "documentId": "50cabdb6-de90-4014-8e65-c97b4355cb94",
+        "snapshotId": "2e6568c6-f871-4b56-84dc-368c72af1248",
+        "inputHash": "6d66b17696687cce16080844ae1ea4d921c3f90f4355dd9a82977d0773254614",
+        "expectedHead": "304546d4-4c95-4194-9baf-4c9fb65cd823",
+        "toolId": "synthetic-writer",
+        "allowedTools": [
+          "readContext",
+          "submitCandidate",
+          "candidateResult"
+        ]
+      },
+      "basis": {
+        "schema": "synthetic-control/v1",
+        "synthetic": true,
+        "fixtureId": "p2b-browser-fixture",
+        "revision": "1",
+        "scope": {
+          "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+          "branchId": "85019928-fa26-4289-bce4-8d2b90942f2a",
+          "documentId": "50cabdb6-de90-4014-8e65-c97b4355cb94",
+          "snapshotId": "2e6568c6-f871-4b56-84dc-368c72af1248",
+          "inputHash": "6d66b17696687cce16080844ae1ea4d921c3f90f4355dd9a82977d0773254614",
+          "expectedHead": "304546d4-4c95-4194-9baf-4c9fb65cd823",
+          "toolId": "synthetic-writer",
+          "allowedTools": [
+            "readContext",
+            "submitCandidate",
+            "candidateResult"
+          ]
+        },
+        "historicalDelegationHash": "c51f250dd0beb2813daa0862f4e902c3e23cbfda4112ec0c7cf4ccb9722760aa"
+      },
+      "call": {
+        "tool": "submitCandidate",
+        "arguments": {
+          "requestId": "54f7f63b-8745-4a23-91c9-53f08695096c",
+          "output": {
+            "schema": "text/v1",
+            "text": "夜。雨已经停了。\n她读完信，推开窗。\n远处传来第一班列车的声音。"
+          },
+          "sources": [
+            {
+              "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+              "documentId": "50cabdb6-de90-4014-8e65-c97b4355cb94",
+              "revisionId": "304546d4-4c95-4194-9baf-4c9fb65cd823"
+            }
+          ]
+        }
+      },
+      "accepted": {
+        "candidateId": "2045aeaa-1a8f-456f-9baa-20e218d744ea",
+        "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+        "objectId": "50cabdb6-de90-4014-8e65-c97b4355cb94",
+        "snapshotId": "2e6568c6-f871-4b56-84dc-368c72af1248",
+        "status": "accepted",
+        "revisionId": "94a9b43e-5ef0-4d14-a75e-7056e40e5881",
+        "diagnostics": [],
+        "executionPermission": "none"
+      },
+      "conflictCall": {
+        "tool": "submitCandidate",
+        "arguments": {
+          "requestId": "21b38f9b-ca1c-4ed5-8ac6-e1935e38cb06",
+          "output": {
+            "schema": "text/v1",
+            "text": "合成晚到输出，保全但不创建错误父链。"
+          },
+          "sources": [
+            {
+              "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+              "documentId": "50cabdb6-de90-4014-8e65-c97b4355cb94",
+              "revisionId": "304546d4-4c95-4194-9baf-4c9fb65cd823"
+            }
+          ]
+        }
+      },
+      "conflict": {
+        "candidateId": "c976cf26-4c3c-498d-b7b0-a5cd8e0159ae",
+        "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+        "objectId": "50cabdb6-de90-4014-8e65-c97b4355cb94",
+        "snapshotId": "2e6568c6-f871-4b56-84dc-368c72af1248",
+        "status": "conflict",
+        "revisionId": null,
+        "diagnostics": [
+          {
+            "code": "HEAD_CONFLICT",
+            "locator": "expectedHead",
+            "expectedHead": "304546d4-4c95-4194-9baf-4c9fb65cd823",
+            "currentHead": "94a9b43e-5ef0-4d14-a75e-7056e40e5881"
+          }
+        ],
+        "executionPermission": "none"
+      },
+      "provenance": {
+        "basis": {
+          "fixtureId": "p2b-browser-fixture",
+          "historicalDelegationHash": "c51f250dd0beb2813daa0862f4e902c3e23cbfda4112ec0c7cf4ccb9722760aa",
+          "revision": "1",
+          "schema": "synthetic-control/v1",
+          "scope": {
+            "allowedTools": [
+              "readContext",
+              "submitCandidate",
+              "candidateResult"
+            ],
+            "branchId": "85019928-fa26-4289-bce4-8d2b90942f2a",
+            "documentId": "50cabdb6-de90-4014-8e65-c97b4355cb94",
+            "expectedHead": "304546d4-4c95-4194-9baf-4c9fb65cd823",
+            "inputHash": "6d66b17696687cce16080844ae1ea4d921c3f90f4355dd9a82977d0773254614",
+            "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+            "snapshotId": "2e6568c6-f871-4b56-84dc-368c72af1248",
+            "toolId": "synthetic-writer"
+          },
+          "synthetic": true
+        },
+        "binding": {
+          "allowedTools": [
+            "readContext",
+            "submitCandidate",
+            "candidateResult"
+          ],
+          "branchId": "85019928-fa26-4289-bce4-8d2b90942f2a",
+          "documentId": "50cabdb6-de90-4014-8e65-c97b4355cb94",
+          "expectedHead": "304546d4-4c95-4194-9baf-4c9fb65cd823",
+          "inputHash": "6d66b17696687cce16080844ae1ea4d921c3f90f4355dd9a82977d0773254614",
+          "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+          "snapshotId": "2e6568c6-f871-4b56-84dc-368c72af1248",
+          "toolId": "synthetic-writer"
+        },
+        "candidateId": "2045aeaa-1a8f-456f-9baa-20e218d744ea",
+        "diagnostics": [],
+        "executionPermission": "none",
+        "output": {
+          "schema": "text/v1",
+          "text": "夜。雨已经停了。\n她读完信，推开窗。\n远处传来第一班列车的声音。"
+        },
+        "outputHash": "971280dc1674a2264865f050bdf7a9de7af2d7178d66ccff797e193c2828ed97",
+        "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+        "requestId": "54f7f63b-8745-4a23-91c9-53f08695096c",
+        "revisionId": "94a9b43e-5ef0-4d14-a75e-7056e40e5881",
+        "schema": "agent-candidate/v1",
+        "sources": [
+          {
+            "documentId": "50cabdb6-de90-4014-8e65-c97b4355cb94",
+            "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+            "revisionId": "304546d4-4c95-4194-9baf-4c9fb65cd823"
+          }
+        ],
+        "status": "accepted"
+      },
+      "rejected": {
+        "basis": {
+          "fixtureId": "p2b-browser-fixture",
+          "historicalDelegationHash": "c51f250dd0beb2813daa0862f4e902c3e23cbfda4112ec0c7cf4ccb9722760aa",
+          "revision": "1",
+          "schema": "synthetic-control/v1",
+          "scope": {
+            "allowedTools": [
+              "readContext",
+              "submitCandidate",
+              "candidateResult"
+            ],
+            "branchId": "85019928-fa26-4289-bce4-8d2b90942f2a",
+            "documentId": "50cabdb6-de90-4014-8e65-c97b4355cb94",
+            "expectedHead": "304546d4-4c95-4194-9baf-4c9fb65cd823",
+            "inputHash": "6d66b17696687cce16080844ae1ea4d921c3f90f4355dd9a82977d0773254614",
+            "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+            "snapshotId": "2e6568c6-f871-4b56-84dc-368c72af1248",
+            "toolId": "synthetic-writer"
+          },
+          "synthetic": true
+        },
+        "binding": {
+          "allowedTools": [
+            "readContext",
+            "submitCandidate",
+            "candidateResult"
+          ],
+          "branchId": "85019928-fa26-4289-bce4-8d2b90942f2a",
+          "documentId": "50cabdb6-de90-4014-8e65-c97b4355cb94",
+          "expectedHead": "304546d4-4c95-4194-9baf-4c9fb65cd823",
+          "inputHash": "6d66b17696687cce16080844ae1ea4d921c3f90f4355dd9a82977d0773254614",
+          "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+          "snapshotId": "2e6568c6-f871-4b56-84dc-368c72af1248",
+          "toolId": "synthetic-writer"
+        },
+        "candidateId": "c976cf26-4c3c-498d-b7b0-a5cd8e0159ae",
+        "diagnostics": [
+          {
+            "code": "HEAD_CONFLICT",
+            "currentHead": "94a9b43e-5ef0-4d14-a75e-7056e40e5881",
+            "expectedHead": "304546d4-4c95-4194-9baf-4c9fb65cd823",
+            "locator": "expectedHead"
+          }
+        ],
+        "executionPermission": "none",
+        "output": {
+          "schema": "text/v1",
+          "text": "合成晚到输出，保全但不创建错误父链。"
+        },
+        "outputHash": "bab2798f1ffb93a8a65d1ba8dd61e2426d7e9a4a04b8d883bd0c56af04a9f5a7",
+        "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+        "requestId": "21b38f9b-ca1c-4ed5-8ac6-e1935e38cb06",
+        "revisionId": null,
+        "schema": "agent-candidate/v1",
+        "sources": [
+          {
+            "documentId": "50cabdb6-de90-4014-8e65-c97b4355cb94",
+            "projectId": "b2639411-3481-4728-aa8e-b8da9867983b",
+            "revisionId": "304546d4-4c95-4194-9baf-4c9fb65cd823"
+          }
+        ],
+        "status": "conflict"
+      },
+      "p1": {
+        "comparison": [
+          "304546d4-4c95-4194-9baf-4c9fb65cd823",
+          "94a9b43e-5ef0-4d14-a75e-7056e40e5881"
+        ],
+        "readAndCompared": true,
+        "approvedSeparately": true,
+        "adoptedBy": "b7b60caf-77fd-4753-a880-c8655c5ac14b",
+        "draftsUnchanged": true
+      },
+      "schemaVersion": 8,
+      "isolation": {
+        "command": [
+          "sandbox-exec",
+          "-p",
+          "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2b-demo-s8HPwH/projects\"))",
+          "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+          "/Users/xiaobaimac/Developer/story-production-workbench/tests/p0d-restore.mjs",
+          "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2b-demo-s8HPwH/backup-b2639411-3481-4728-aa8e-b8da9867983b",
+          "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2b-demo-s8HPwH/restored-b2639411-3481-4728-aa8e-b8da9867983b",
+          "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2b-demo-s8HPwH/projects/b2639411-3481-4728-aa8e-b8da9867983b",
+          "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2b-demo-s8HPwH/expected-b2639411-3481-4728-aa8e-b8da9867983b.json"
+        ],
+        "exitCode": 0,
+        "stdout": "{\"passed\":true,\"originalReadDenied\":true,\"networkDenied\":true,\"projectId\":\"b2639411-3481-4728-aa8e-b8da9867983b\",\"formalQueriesEqual\":5,\"tableCounts\":{\"agent_candidates\":2,\"approval_grants\":4,\"branch_objects\":1,\"branches\":1,\"context_snapshots\":1,\"creative_directions\":0,\"decisions\":4,\"document_purposes\":2,\"edit_conflicts\":0,\"episode_positions\":0,\"events\":14,\"import_entities\":0,\"import_mappings\":0,\"import_namespaces\":0,\"import_receipts\":0,\"objects\":2,\"projects\":1,\"receipts\":14,\"review_members\":1,\"review_sessions\":3,\"revisions\":3,\"selection_history\":2,\"source_artifacts\":0,\"sqlite_sequence\":2,\"working_drafts\":1},\"blobCount\":3,\"contentSha256\":[{\"path\":\"blobs/3d46bd752375f2be7e2f4bec3bbe9b9515b0e0f45dd7d0dafdbc24ebf2555bcd\",\"sha256\":\"3d46bd752375f2be7e2f4bec3bbe9b9515b0e0f45dd7d0dafdbc24ebf2555bcd\",\"kind\":\"referenced\"},{\"path\":\"blobs/4f89d4b39b65b410807d13862cbfd62120983a141762b6755d0e07878522a64f\",\"sha256\":\"4f89d4b39b65b410807d13862cbfd62120983a141762b6755d0e07878522a64f\",\"kind\":\"referenced\"},{\"path\":\"blobs/971280dc1674a2264865f050bdf7a9de7af2d7178d66ccff797e193c2828ed97\",\"sha256\":\"971280dc1674a2264865f050bdf7a9de7af2d7178d66ccff797e193c2828ed97\",\"kind\":\"referenced\"}],\"allFactsAndBytesEqual\":true}\n",
+        "stderr": "(node:29601) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+        "error": null
+      }
+    },
+    {
+      "kind": "three-episode serial",
+      "context": {
+        "schema": "context-request/v1",
+        "branchId": "1abdf4f9-e0e2-44a6-aa2c-2bb813a2832b",
+        "episodeIds": null,
+        "materials": [
+          {
+            "reference": {
+              "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+              "documentId": "a5a9242e-4ddf-4293-bd41-b8ff004a3555",
+              "revisionId": "5c5b8b64-fe6c-44bc-b9e5-c5dab886927b"
+            },
+            "baseline": "exploration",
+            "representation": {
+              "type": "full"
+            }
+          }
+        ],
+        "prompt": {
+          "id": "synthetic-writing-preparation",
+          "version": "1",
+          "text": "合成：比较明确列出的素材，只提出文字建议。"
+        },
+        "tools": {
+          "id": "synthetic-no-execution-tools",
+          "version": "1",
+          "text": "[]"
+        },
+        "outputSchema": "text/v1",
+        "delegation": {
+          "schema": "synthetic-delegation/v1",
+          "synthetic": true,
+          "contract": {
+            "fixtureId": "p2a-contract-fixture",
+            "revision": "1",
+            "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+            "documentIds": [],
+            "episodeIds": [],
+            "text": "合成默认依据：允许准备文字比较输入，不授予执行或采用权限。"
+          },
+          "overrides": [
+            {
+              "fixtureId": "p2a-override-fixture",
+              "revision": "1",
+              "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+              "documentIds": [
+                "a5a9242e-4ddf-4293-bd41-b8ff004a3555"
+              ],
+              "episodeIds": [],
+              "text": "合成即时覆盖：仅比较所选片段。"
+            }
+          ]
+        },
+        "maxInputBytes": 262144
+      },
+      "binding": {
+        "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+        "branchId": "1abdf4f9-e0e2-44a6-aa2c-2bb813a2832b",
+        "documentId": "a5a9242e-4ddf-4293-bd41-b8ff004a3555",
+        "snapshotId": "02959ffd-9c85-4637-a0cd-7593951ccefa",
+        "inputHash": "5a210f1141393a13229e6068dfc686dd0609583f548ddfc3bb7f2cb36e566121",
+        "expectedHead": "5c5b8b64-fe6c-44bc-b9e5-c5dab886927b",
+        "toolId": "synthetic-writer",
+        "allowedTools": [
+          "readContext",
+          "submitCandidate",
+          "candidateResult"
+        ]
+      },
+      "basis": {
+        "schema": "synthetic-control/v1",
+        "synthetic": true,
+        "fixtureId": "p2b-browser-fixture",
+        "revision": "1",
+        "scope": {
+          "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+          "branchId": "1abdf4f9-e0e2-44a6-aa2c-2bb813a2832b",
+          "documentId": "a5a9242e-4ddf-4293-bd41-b8ff004a3555",
+          "snapshotId": "02959ffd-9c85-4637-a0cd-7593951ccefa",
+          "inputHash": "5a210f1141393a13229e6068dfc686dd0609583f548ddfc3bb7f2cb36e566121",
+          "expectedHead": "5c5b8b64-fe6c-44bc-b9e5-c5dab886927b",
+          "toolId": "synthetic-writer",
+          "allowedTools": [
+            "readContext",
+            "submitCandidate",
+            "candidateResult"
+          ]
+        },
+        "historicalDelegationHash": "3317102c1962c27dffbcf0f172d3454a9ef2f26ddba541bf3db4ada574267173"
+      },
+      "call": {
+        "tool": "submitCandidate",
+        "arguments": {
+          "requestId": "4f43ce36-c5aa-4fd4-9730-91798db1fce5",
+          "output": {
+            "schema": "text/v1",
+            "text": "夜。雨已经停了。\n她读完信，推开窗。\n远处传来第一班列车的声音。"
+          },
+          "sources": [
+            {
+              "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+              "documentId": "a5a9242e-4ddf-4293-bd41-b8ff004a3555",
+              "revisionId": "5c5b8b64-fe6c-44bc-b9e5-c5dab886927b"
+            }
+          ]
+        }
+      },
+      "accepted": {
+        "candidateId": "76ec65ce-c0c0-49fc-9b8f-da8c1bef28fb",
+        "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+        "objectId": "a5a9242e-4ddf-4293-bd41-b8ff004a3555",
+        "snapshotId": "02959ffd-9c85-4637-a0cd-7593951ccefa",
+        "status": "accepted",
+        "revisionId": "ca75b49c-9cfd-45e1-a9f7-1b882e4d2fff",
+        "diagnostics": [],
+        "executionPermission": "none"
+      },
+      "conflictCall": {
+        "tool": "submitCandidate",
+        "arguments": {
+          "requestId": "4f322d46-9cfe-4602-a675-54f7fafb151e",
+          "output": {
+            "schema": "text/v1",
+            "text": "合成晚到输出，保全但不创建错误父链。"
+          },
+          "sources": [
+            {
+              "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+              "documentId": "a5a9242e-4ddf-4293-bd41-b8ff004a3555",
+              "revisionId": "5c5b8b64-fe6c-44bc-b9e5-c5dab886927b"
+            }
+          ]
+        }
+      },
+      "conflict": {
+        "candidateId": "72a4e138-0243-4cf4-add7-cc782b2fdbf7",
+        "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+        "objectId": "a5a9242e-4ddf-4293-bd41-b8ff004a3555",
+        "snapshotId": "02959ffd-9c85-4637-a0cd-7593951ccefa",
+        "status": "conflict",
+        "revisionId": null,
+        "diagnostics": [
+          {
+            "code": "HEAD_CONFLICT",
+            "locator": "expectedHead",
+            "expectedHead": "5c5b8b64-fe6c-44bc-b9e5-c5dab886927b",
+            "currentHead": "ca75b49c-9cfd-45e1-a9f7-1b882e4d2fff"
+          }
+        ],
+        "executionPermission": "none"
+      },
+      "provenance": {
+        "basis": {
+          "fixtureId": "p2b-browser-fixture",
+          "historicalDelegationHash": "3317102c1962c27dffbcf0f172d3454a9ef2f26ddba541bf3db4ada574267173",
+          "revision": "1",
+          "schema": "synthetic-control/v1",
+          "scope": {
+            "allowedTools": [
+              "readContext",
+              "submitCandidate",
+              "candidateResult"
+            ],
+            "branchId": "1abdf4f9-e0e2-44a6-aa2c-2bb813a2832b",
+            "documentId": "a5a9242e-4ddf-4293-bd41-b8ff004a3555",
+            "expectedHead": "5c5b8b64-fe6c-44bc-b9e5-c5dab886927b",
+            "inputHash": "5a210f1141393a13229e6068dfc686dd0609583f548ddfc3bb7f2cb36e566121",
+            "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+            "snapshotId": "02959ffd-9c85-4637-a0cd-7593951ccefa",
+            "toolId": "synthetic-writer"
+          },
+          "synthetic": true
+        },
+        "binding": {
+          "allowedTools": [
+            "readContext",
+            "submitCandidate",
+            "candidateResult"
+          ],
+          "branchId": "1abdf4f9-e0e2-44a6-aa2c-2bb813a2832b",
+          "documentId": "a5a9242e-4ddf-4293-bd41-b8ff004a3555",
+          "expectedHead": "5c5b8b64-fe6c-44bc-b9e5-c5dab886927b",
+          "inputHash": "5a210f1141393a13229e6068dfc686dd0609583f548ddfc3bb7f2cb36e566121",
+          "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+          "snapshotId": "02959ffd-9c85-4637-a0cd-7593951ccefa",
+          "toolId": "synthetic-writer"
+        },
+        "candidateId": "76ec65ce-c0c0-49fc-9b8f-da8c1bef28fb",
+        "diagnostics": [],
+        "executionPermission": "none",
+        "output": {
+          "schema": "text/v1",
+          "text": "夜。雨已经停了。\n她读完信，推开窗。\n远处传来第一班列车的声音。"
+        },
+        "outputHash": "971280dc1674a2264865f050bdf7a9de7af2d7178d66ccff797e193c2828ed97",
+        "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+        "requestId": "4f43ce36-c5aa-4fd4-9730-91798db1fce5",
+        "revisionId": "ca75b49c-9cfd-45e1-a9f7-1b882e4d2fff",
+        "schema": "agent-candidate/v1",
+        "sources": [
+          {
+            "documentId": "a5a9242e-4ddf-4293-bd41-b8ff004a3555",
+            "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+            "revisionId": "5c5b8b64-fe6c-44bc-b9e5-c5dab886927b"
+          }
+        ],
+        "status": "accepted"
+      },
+      "rejected": {
+        "basis": {
+          "fixtureId": "p2b-browser-fixture",
+          "historicalDelegationHash": "3317102c1962c27dffbcf0f172d3454a9ef2f26ddba541bf3db4ada574267173",
+          "revision": "1",
+          "schema": "synthetic-control/v1",
+          "scope": {
+            "allowedTools": [
+              "readContext",
+              "submitCandidate",
+              "candidateResult"
+            ],
+            "branchId": "1abdf4f9-e0e2-44a6-aa2c-2bb813a2832b",
+            "documentId": "a5a9242e-4ddf-4293-bd41-b8ff004a3555",
+            "expectedHead": "5c5b8b64-fe6c-44bc-b9e5-c5dab886927b",
+            "inputHash": "5a210f1141393a13229e6068dfc686dd0609583f548ddfc3bb7f2cb36e566121",
+            "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+            "snapshotId": "02959ffd-9c85-4637-a0cd-7593951ccefa",
+            "toolId": "synthetic-writer"
+          },
+          "synthetic": true
+        },
+        "binding": {
+          "allowedTools": [
+            "readContext",
+            "submitCandidate",
+            "candidateResult"
+          ],
+          "branchId": "1abdf4f9-e0e2-44a6-aa2c-2bb813a2832b",
+          "documentId": "a5a9242e-4ddf-4293-bd41-b8ff004a3555",
+          "expectedHead": "5c5b8b64-fe6c-44bc-b9e5-c5dab886927b",
+          "inputHash": "5a210f1141393a13229e6068dfc686dd0609583f548ddfc3bb7f2cb36e566121",
+          "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+          "snapshotId": "02959ffd-9c85-4637-a0cd-7593951ccefa",
+          "toolId": "synthetic-writer"
+        },
+        "candidateId": "72a4e138-0243-4cf4-add7-cc782b2fdbf7",
+        "diagnostics": [
+          {
+            "code": "HEAD_CONFLICT",
+            "currentHead": "ca75b49c-9cfd-45e1-a9f7-1b882e4d2fff",
+            "expectedHead": "5c5b8b64-fe6c-44bc-b9e5-c5dab886927b",
+            "locator": "expectedHead"
+          }
+        ],
+        "executionPermission": "none",
+        "output": {
+          "schema": "text/v1",
+          "text": "合成晚到输出，保全但不创建错误父链。"
+        },
+        "outputHash": "bab2798f1ffb93a8a65d1ba8dd61e2426d7e9a4a04b8d883bd0c56af04a9f5a7",
+        "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+        "requestId": "4f322d46-9cfe-4602-a675-54f7fafb151e",
+        "revisionId": null,
+        "schema": "agent-candidate/v1",
+        "sources": [
+          {
+            "documentId": "a5a9242e-4ddf-4293-bd41-b8ff004a3555",
+            "projectId": "bea9de11-8f42-4cee-928c-be4871721c1a",
+            "revisionId": "5c5b8b64-fe6c-44bc-b9e5-c5dab886927b"
+          }
+        ],
+        "status": "conflict"
+      },
+      "p1": {
+        "comparison": [
+          "5c5b8b64-fe6c-44bc-b9e5-c5dab886927b",
+          "ca75b49c-9cfd-45e1-a9f7-1b882e4d2fff"
+        ],
+        "readAndCompared": true,
+        "approvedSeparately": true,
+        "adoptedBy": "b7b60caf-77fd-4753-a880-c8655c5ac14b",
+        "draftsUnchanged": true
+      },
+      "schemaVersion": 8,
+      "isolation": {
+        "command": [
+          "sandbox-exec",
+          "-p",
+          "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2b-demo-s8HPwH/projects\"))",
+          "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+          "/Users/xiaobaimac/Developer/story-production-workbench/tests/p0d-restore.mjs",
+          "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2b-demo-s8HPwH/backup-bea9de11-8f42-4cee-928c-be4871721c1a",
+          "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2b-demo-s8HPwH/restored-bea9de11-8f42-4cee-928c-be4871721c1a",
+          "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2b-demo-s8HPwH/projects/bea9de11-8f42-4cee-928c-be4871721c1a",
+          "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2b-demo-s8HPwH/expected-bea9de11-8f42-4cee-928c-be4871721c1a.json"
+        ],
+        "exitCode": 0,
+        "stdout": "{\"passed\":true,\"originalReadDenied\":true,\"networkDenied\":true,\"projectId\":\"bea9de11-8f42-4cee-928c-be4871721c1a\",\"formalQueriesEqual\":5,\"tableCounts\":{\"agent_candidates\":2,\"approval_grants\":4,\"branch_objects\":1,\"branches\":1,\"context_snapshots\":1,\"creative_directions\":0,\"decisions\":4,\"document_purposes\":4,\"edit_conflicts\":0,\"episode_positions\":3,\"events\":19,\"import_entities\":0,\"import_mappings\":0,\"import_namespaces\":0,\"import_receipts\":0,\"objects\":7,\"projects\":1,\"receipts\":19,\"review_members\":1,\"review_sessions\":3,\"revisions\":3,\"selection_history\":2,\"source_artifacts\":0,\"sqlite_sequence\":2,\"working_drafts\":1},\"blobCount\":3,\"contentSha256\":[{\"path\":\"blobs/3d46bd752375f2be7e2f4bec3bbe9b9515b0e0f45dd7d0dafdbc24ebf2555bcd\",\"sha256\":\"3d46bd752375f2be7e2f4bec3bbe9b9515b0e0f45dd7d0dafdbc24ebf2555bcd\",\"kind\":\"referenced\"},{\"path\":\"blobs/4f89d4b39b65b410807d13862cbfd62120983a141762b6755d0e07878522a64f\",\"sha256\":\"4f89d4b39b65b410807d13862cbfd62120983a141762b6755d0e07878522a64f\",\"kind\":\"referenced\"},{\"path\":\"blobs/971280dc1674a2264865f050bdf7a9de7af2d7178d66ccff797e193c2828ed97\",\"sha256\":\"971280dc1674a2264865f050bdf7a9de7af2d7178d66ccff797e193c2828ed97\",\"kind\":\"referenced\"}],\"allFactsAndBytesEqual\":true}\n",
+        "stderr": "(node:29604) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+        "error": null
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "short-agent-comparison.png",
+      "sha256": "ac340b1c5d9dc7b50c055f45a70cf4fca62f81232c41ca6794346d62f976b7f9"
+    },
+    {
+      "name": "serial-agent-comparison.png",
+      "sha256": "0da048da8b47424ec4e2c7a772091b59b9e1a7a55d9afb6eee475418b1da047f"
+    }
+  ],
+  "limits": [
+    "Synthetic content, synthetic control basis and synthetic member using real Chrome/HTTP/Core human confirmation; not real creator usability or model quality.",
+    "No executor, real delegation, adapter or external calls; restored provenance does not grant permission."
+  ]
+}

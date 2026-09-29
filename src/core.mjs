@@ -1,3 +1,4 @@
+import { candidateSchema, candidateQueries, validateAgentBinding, validateAgentCall, authorizeAgent, validateCandidateCommand, executeCandidate, validateCandidateQuery, queryCandidate } from './candidates.mjs';
 import { contextSchema, contextQueries, validateContextCommand, validateContextQuery, executeContext, queryContext } from './context.mjs';
 import { collaborationSchema, preserveConflict, conflictResult, queryConflicts } from './collaboration.mjs';
 import { draftSchema, draftCommands, validateDraftCommand, executeDraft, queryDirections } from './drafts.mjs';
@@ -21,6 +22,7 @@ const parents = {
 const kinds = Object.keys(parents);
 const commands = ['createProject', 'renameProject', 'createObject', 'renameObject'];
 function validateCommand(c) {
+  if (plain(c) && c.type === 'submitAgentCandidate') return validateCandidateCommand(c);
   if (plain(c) && c.type === 'createContextSnapshot') return validateContextCommand(c);
   if (plain(c) && draftCommands.includes(c.type)) return validateDraftCommand(c);
   if (plain(c) && creationCommands.includes(c.type)) return validateCreationCommand(c);
@@ -49,6 +51,7 @@ function validateCommand(c) {
   return hash(canonical(c));
 }
 function validateQuery(q) {
+  if (plain(q) && candidateQueries.includes(q.type)) return validateCandidateQuery(q);
   if (plain(q) && contextQueries.includes(q.type)) return validateContextQuery(q);
   if (plain(q) && creationQueries.includes(q.type)) return validateCreationQuery(q);
   if (plain(q) && importQueries.includes(q.type)) return validateImportQuery(q);
@@ -133,12 +136,12 @@ export class Core {
             if (db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n) {
               fail('UNSUPPORTED_SCHEMA');
             }
-            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema);
-          } else if (![1,2,3,4,5,6,7].includes(version)) fail('UNSUPPORTED_SCHEMA');
+            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema);
+          } else if (![1,2,3,4,5,6,7,8].includes(version)) fail('UNSUPPORTED_SCHEMA');
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
         db.exec('PRAGMA journal_mode=WAL');
-      } else if (![1,2,3,4,5,6,7].includes(version)) fail('UNSUPPORTED_SCHEMA');
+      } else if (![1,2,3,4,5,6,7,8].includes(version)) fail('UNSUPPORTED_SCHEMA');
       // Additive local schema upgrade; never import donor data or rewrite P0a receipts.
       if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 1) {
         db.exec('BEGIN IMMEDIATE');
@@ -194,6 +197,15 @@ export class Core {
           db.exec('COMMIT');
         } catch(error) { db.exec('ROLLBACK');throw error; }
       }
+      if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 7) {
+        db.exec('BEGIN IMMEDIATE');
+        try {
+          const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();
+          if(owner && owner.id!==projectId) fail('PROJECT_MISMATCH');
+          if(db.prepare('PRAGMA user_version').get().user_version===7) db.exec(candidateSchema);
+          db.exec('COMMIT');
+        } catch(error) { db.exec('ROLLBACK');throw error; }
+      }
       bindStore(db, join(directory, 'blobs'));
       return db;
     } catch (error) { db.close(); throw error; }
@@ -241,6 +253,21 @@ export class Core {
   execute(command) {
     return this.#execute(command);
   }
+  // Trusted host construction only. Pass the returned call surface, never Core,
+  // a controller factory, storage paths or review capabilities, to an adapter.
+  agentTools(binding, control) {
+    validateAgentBinding(binding);
+    if(typeof control!=='function')fail('TRUSTED_AGENT_HOST_REQUIRED');
+    const agent={binding:structuredClone(binding),control};
+    return Object.freeze({call:raw=>{
+      const c=validateAgentCall(raw,agent.binding),b=agent.binding;
+      if(c.tool==='submitCandidate')return this.#execute({projectId:b.projectId,commandId:c.arguments.requestId,
+        type:'submitAgentCandidate',expectedVersion:null,payload:{output:c.arguments.output,sources:c.arguments.sources}},undefined,agent);
+      const q=c.tool==='readContext'?{projectId:b.projectId,type:'rebuildContext',snapshotId:b.snapshotId}:
+        {projectId:b.projectId,type:'agentCandidate',candidateId:c.arguments.candidateId};
+      return this.#query(q,undefined,agent,c.tool);
+    }});
+  }
   executeHumanOrganization(command, sessionToken) {
     if(!plain(command)||!['orderEpisode','organizeDocument'].includes(command.type))fail('INVALID_HUMAN_EDIT');
     if(typeof sessionToken!=='string'||!/^[a-f0-9]{64}$/.test(sessionToken))fail('INVALID_MEMBER_SESSION');
@@ -251,9 +278,10 @@ export class Core {
     if (typeof sessionToken !== 'string' || !/^[a-f0-9]{64}$/.test(sessionToken)) fail('INVALID_MEMBER_SESSION');
     return this.#execute(command, sessionToken);
   }
-  #execute(command, sessionToken) {
+  #execute(command, sessionToken, agent) {
     let fingerprint = validateCommand(command);
     const { projectId, commandId, type, expectedVersion, payload: p } = command;
+    if(type==='submitAgentCandidate'&&!agent)fail('TRUSTED_AGENT_HOST_REQUIRED',{locator:'command'});
     const db = this.#open(projectId, type === 'createProject');
     let committed=false;
     try {
@@ -263,6 +291,8 @@ export class Core {
         const exists = db.prepare('SELECT id FROM projects WHERE singleton=1').get();
         if (exists && exists.id !== projectId) fail('PROJECT_MISMATCH');
         if (!exists && type !== 'createProject') fail('PROJECT_NOT_FOUND');
+        const authorization=agent?authorizeAgent(db,agent,'submitCandidate'):null;
+        if(agent)fingerprint=hash(canonical({fingerprint,binding:agent.binding,mode:'agent-candidate'}));
         // Authenticate even cached human edits. Bind replay to the member, not a
         // renewable credential; never store the session token in an event/receipt.
         const author = sessionToken === undefined ? null : memberAuthor(db,sessionToken);
@@ -294,6 +324,8 @@ export class Core {
           db.prepare('INSERT INTO objects VALUES (?, ?, ?, ?, ?, ?, 1)').run(
             objectId, projectId, p.kind, p.name, p.displayNumber ?? null, parentId);
           result = this.#object(db, objectId, projectId);
+        } else if (type === 'submitAgentCandidate') {
+          result = executeCandidate(db,command,agent,authorization);
         } else if (type === 'createContextSnapshot') {
           result = executeContext(db, command);
         } else if (draftCommands.includes(type)) {
@@ -326,14 +358,16 @@ export class Core {
     if(typeof sessionToken!=='string'||!/^[a-f0-9]{64}$/.test(sessionToken))fail('INVALID_MEMBER_SESSION');
     return this.#query(query,sessionToken);
   }
-  #query(query,sessionToken) {
+  #query(query,sessionToken,agent,tool) {
     validateQuery(query);
     const { projectId, type } = query;
     const db = this.#open(projectId, false, importQueries.includes(type));
     try {
       db.exec('BEGIN');
       const project = this.#project(db, projectId);
+      if(agent)authorizeAgent(db,agent,tool);
       const author=sessionToken===undefined?null:memberAuthor(db,sessionToken);
+      if (candidateQueries.includes(type)) return queryCandidate(db,query,agent?.binding);
       if (contextQueries.includes(type)) return queryContext(db,query);
       if (['workspaceOverview','workspaceReading'].includes(type)) return queryOrganization(db,query,project);
       if (type === 'workspaceDocument') {

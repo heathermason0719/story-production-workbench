@@ -8,7 +8,7 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check src/context.mjs && node --check src/collaboration.mjs && node --check src/drafts.mjs && node --check src/organization.mjs && node --check src/core.mjs && node --check src/cli.mjs && node --check src/contracts.mjs && node --check src/content-store.mjs && node --check src/revisions.mjs && node --check src/review.mjs && node --check src/review-cli.mjs && node --check src/imports.mjs && node --check src/legacy-parser.mjs && node --check src/backup.mjs && node --check src/backup-cli.mjs && node --check src/creation.mjs && node --check src/workspace.mjs && node --check src/workspace-cli.mjs && node --check web/workspace.js",
+    "check": "node --check src/candidates.mjs && node --check src/context.mjs && node --check src/collaboration.mjs && node --check src/drafts.mjs && node --check src/organization.mjs && node --check src/core.mjs && node --check src/cli.mjs && node --check src/contracts.mjs && node --check src/content-store.mjs && node --check src/revisions.mjs && node --check src/review.mjs && node --check src/review-cli.mjs && node --check src/imports.mjs && node --check src/legacy-parser.mjs && node --check src/backup.mjs && node --check src/backup-cli.mjs && node --check src/creation.mjs && node --check src/workspace.mjs && node --check src/workspace-cli.mjs && node --check web/workspace.js",
     "evidence:p0a": "node docs/evidence/p0a/verify.mjs",
     "evidence:p0b": "node docs/evidence/p0b/verify.mjs",
     "evidence:p0c": "node docs/evidence/p0c/verify.mjs",
@@ -22,6 +22,7 @@
     "evidence:p1d": "node docs/evidence/p1d/verify.mjs",
     "evidence:p1e": "node docs/evidence/p1e/verify.mjs",
     "evidence:p1f": "node docs/evidence/p1f/verify.mjs",
-    "evidence:p2a": "node docs/evidence/p2a/verify.mjs"
+    "evidence:p2a": "node docs/evidence/p2a/verify.mjs",
+    "evidence:p2b": "node docs/evidence/p2b/verify.mjs"
   }
 }

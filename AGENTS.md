@@ -32,6 +32,29 @@
 - 凭据不得进入版本控制、文档、导出或共享日志；保留的审计日志只包含合成数据。允许正常读取使用任务所需信息，安全判断以信息去向为准。
 - A7整套应用栈仍未冻结；P0a/P0b/P0c/P0d/P1a/P1b/P1c/P1d/P1e局部实现使用固定Node v22.23.2与内置SQLite，提供本地身份、text/v1修订、可信确认及备份恢复合同。不得扩称为联网认证、媒体装配、任务执行或完整应用。新增build/test/lint命令须在本文件登记。
 
+## 回归选择与升级原则
+
+验证范围由本轮修改面、现场故障信号和[delivery](docs/delivery.md)中本包合同共同决定。下节列出的是可用命令及各验收器的执行范围，不是每轮必跑清单；历史工作包曾完成全套组合/压力验收，不自动要求后续普通包重复全部历史验证。
+
+| 场景 | 必须采用的验证范围 |
+|---|---|
+| 普通工作包 | 本包针对性测试与验收＋与修改面直接相关的既有P0/P1/P2回归＋轻量核心smoke。smoke从现有行为用例选取有界集合，至少覆盖基础身份/项目隔离、不可变修订、事务回滚/幂等、保存/批准/采用分离；记录实际用例与命令，不能以语法检查代替，也不把完整历史组合或高轮次压力包装为smoke |
+| 修改面相关的专项重型验证 | 有可靠性风险依据时，针对受影响机制升级并发、故障注入、恢复或压力验证；影响跨模块整体保证时扩大到完整组合。范围与强度须能对应具体风险，不自动连带运行无关历史压力测试 |
+| 阶段组合收口 | 按该阶段合同运行完整组合验收；例如P2i仍须满足P2i-02的当前全套、原P0/P1组合及P2各分包故障gate，不能用普通包smoke替代 |
+
+以下情况应评估并升级到相应重型验证，工程依据证据自主选择范围，无需逐项请求确认：
+
+- 直接修改事务、幂等、SQLite/存储、锁或lease、并发控制、路径安全、备份恢复等可靠性核心。
+- 出现新的并发、恢复、竞态或低概率故障信号，需要定序复现、故障注入或压力验证确认修复。
+- schema或核心架构发生足以影响既有整体保证的重大变化。
+- 本包针对性测试、相关回归或smoke出现异常，需要扩大验证范围。
+
+P0针对既有SQLite/sidecar竞态建立的100轮压力验证保留，但不再是普通包默认必跑项；是否重跑由相关改动、故障信号或明确组合合同决定。不采用“每N个包跑一次”的固定周期。验证选择及升级依据在本包既有证据或最终说明中交代，未运行的重型检查不得表述为本轮已通过。
+
+本规则不降低任何已定义的工作包gate，也不更改历史验收结论。当前包合同明确要求的并发、恢复、故障注入、压力或完整组合证据必须执行；例如P2c的双worker/原子领取及恢复gate仍必跑，但不因此自动重跑无关的旧P0 100轮压力。历史包的组合要求保留在其所属验收范围内，不向所有后续包机械继承；调用已有整包验收器时，不为加速而跳过其内部gate。
+
+纯文档/仓库治理修改只运行匹配修改面的文档校验与差异检查；未涉及产品行为时，不要求产品smoke或完整P0/P1压力验收。具体文档校验命令及供体保全边界见下节。
+
 ## 验证命令
 
 工作目录为主仓根。P0a/P0b/P0c/P0d/P1a/P1b/P1c/P1d/P1e使用 `.node-version` 指定的Node v22.23.2，无第三方npm依赖，无需安装。P0b的合成伪终端测试另用Python 3标准库，P0d隔离验收另用macOS sandbox-exec。源码在 `src/`，行为测试在 `tests/`，历史/当前证据分别在 `docs/evidence/p0a/`、`docs/evidence/p0b/`、`docs/evidence/p0c/`、`docs/evidence/p0d/`：
@@ -66,6 +89,9 @@ node docs/evidence/p1f/browser.mjs
 npm run evidence:p1f
 node docs/evidence/p2a/demo.mjs
 npm run evidence:p2a
+node --test tests/candidates.test.mjs
+node docs/evidence/p2b/demo.mjs
+npm run evidence:p2b
 ```
 
 `check`仅检查语法，不是lint/build；`evidence:p0a`运行测试、示例及临时副本的四项变异检查，并向stdout输出环境、文件散列、断言数与原始结果。测试只用临时合成SQLite；不会更新已保存证据，后续运行不要覆盖 `docs/evidence/p0a/results.json`。内置SQLite在此Node版本仍有ExperimentalWarning，发行与完整崩溃验证未完成。JSON CLI是受限本机工程入口，不能签发人审批准；独立终端确认宿主与配置边界见 [P0b合同](docs/domain.md#p0b-本地修订与创作者确认合同)。不得将Core的受信confirm配置或review-cli暴露为Codex工具。
@@ -97,6 +123,10 @@ P1f为P1a～P1e组合收口，脚本在 `docs/evidence/p1f/`。`evidence:p1f`运
 P2a上下文合同在 `src/context.mjs`、`tests/context.test.mjs` 与 `docs/evidence/p2a/`。schema v7仅新增不可变ContextSnapshot表；Core `createContextSnapshot`及三个查询沿唯一命令/事实源，旧v1～v6保全升级。输入仅取显式选择的准确Document/Revision，可选Episode过滤；不默认读取私有草稿或以head替换采用。合同/覆盖只接受明确标识的合成fixture，快照历史不构成当前执行许可，不暴露为真实授权入口。
 
 `evidence:p2a`执行当前全套、源码/测试/新脚本语法、零Episode短片及60集局部范围的OS禁原根禁网络恢复、15项临时副本变异。权限要求同P0d；仅用临时合成资料，不调用模型、不扫描供体。结果只到stdout，进度到stderr；不覆盖 `docs/evidence/p2a/` 已保存的初验、失败或最终结果。P0/P1组合复验使用原 `evidence:p1f`（含P1a～P1e及原P0），输出到新的P2a证据路径；不改旧验收器或历史证据。`check`增查context源码，仍仅语法检查。不得将prepared或rebuild结果当作外部调用、真实委派或采用许可。
+
+P2b受限工具与候选合同在 `src/candidates.mjs`、`tests/candidates.test.mjs` 和 `docs/evidence/p2b/`。schema v8新增不可变候选/冲突记录；受信宿主构造 `Core.agentTools(binding, control)`，只把返回的call接口交给未来执行器/适配器，不暴露Core、控制回调、存储根或人审宿主。当前控制依据只允许明确标识的合成fixture，不构成P2d真实委派或继续执行许可。Agent不写成员草稿、不签发批准、不移动正式采用。
+
+`evidence:p2b`运行本包测试、当前全套、五项现有核心smoke、源码/测试/新脚本语法、真实Chrome零集短片/三集连载比较和独立批准/采用、OS禁原根禁网络恢复及22项隔离变异；结果stdout、进度stderr。新增schema/事务接缝重点验证八进程同键重放、两进程旧head竞争、候选/收据/事件失败回滚、已知v1～v7升级和v8完整恢复；没有修改sidecar/锁策略，不自动重跑旧P0百轮或完整P1f组合。环境要求同P1b；不得跳过Chrome或sandbox-exec。`node docs/evidence/p2b/demo.mjs [新的截图目录]`单独复现UI及恢复；不覆盖已保存initial/development/host/results/governance和截图。供体与历史证据保持原样，check仍仅语法检查。本包不含P2c/P2d/P2e或真实外部调用。
 
 治理/文档修改使用Python 3标准库验证：
 

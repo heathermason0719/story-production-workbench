@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "scenarios": [],
+  "screenshots": [],
+  "error": {
+    "message": "Chrome exited before debugger: ",
+    "stack": "Error: Chrome exited before debugger: \n    at ChildProcess.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/browser-driver.mjs:16:55)\n    at Object.onceWrapper (node:events:634:26)\n    at ChildProcess.emit (node:events:531:35)\n    at ChildProcess._handle.onexit (node:internal/child_process:293:12)"
+  }
+}

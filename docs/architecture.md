@@ -217,3 +217,11 @@ schema v7使用一张不可变context_snapshots表，在同一事务与幂等收
 renderContext将参考文本统一放在untrusted-reference数据数组，prompt/tools定义与合成历史依据独立；fixture被明确标识为synthetic，所有结果固定executionPermission=none。prepared只说明本地准备条件和字节预算成立，后续P2b/P2c消费snapshotId、inputHash、来源及诊断，执行时仍须接入未来P2d的现行委派/调用授权；本包不生成有效控制状态、授权额度或任务表。
 
 备份精确schema白名单扩到v7，现有逻辑一致性快照完整保留新表；额外校验payload与input散列、来源/摘要/采用历史/收据关系及冻结正文和原blob相等，不与今日selection比较。可识别凭据与未物化资源继续拒绝进入完整包。已知v1～v6原样备份/恢复及加性升级受原回归与新增带草稿/冲突/导入/采用的v6 fixture保护。独立验收在禁原根/禁网络的新进程中核对全部表、blob与快照/重建及原创作查询；完整原P1f（含P0）复验不削减旧gate。字段与预算边界由[P2a领域合同](domain.md#p2a-准确上下文与输入快照)负责。
+
+### P2b 局部实现
+
+[candidates.mjs](../src/candidates.mjs)提供工具协议验证、准确上下文/控制核验、统一候选接收和来源查询。`Core.agentTools`捕获宿主给出的准确binding和同步control回调，返回只含call的能力对象。Agent无法传作者/路径/SQL/批准或替换控制依据，工具白名单独立于所有资料文本；将Core或回调本身暴露给Agent不在此边界内。没有新增网络入口、供应商、子进程执行或Codex配置。
+
+Core在原BEGIN IMMEDIATE中先核验本次合成控制，再检查绑定请求指纹的幂等收据；新候选验证快照、schema、来源及旧head，经原Revision命令写入tool作者/父链/inputs。旧head竞争只登记不可变冲突产物；既有草稿冲突表不混入Agent记录。保存、批准和采用接口保持分离。读上下文/结果也在一致性读事务核验控制。当前回调只支持明确标识的synthetic-control/v1，供P2d未来替换为真实有效职责检查；P2c/P2e可消费相同call和接收收据，不必改变来源身份或绕开领域写入。
+
+schema v8仅加agent_candidates及不可变触发器，payload与Revision由相同收据/事件事务关联；v1～v7旧事实保全，旧库备份不自动升级。备份白名单/关系校验同时扩展至v8，成功和冲突正文、历史合成控制依据均纳入禁原根禁网络恢复。新接缝不改变SQLite锁/sidecar策略，验证按风险覆盖多进程同键/旧head竞争、候选/收据/事件后段故障、已知schema升级、旧回归和实际Chrome人审闭环；不机械继承P0百轮压力。可执行协议、诊断与局限见[P2b领域合同](domain.md#p2b-受限工具与候选接收)，证据见[E25](evidence/README.md#e25-p2b-受限工具与候选接收)。

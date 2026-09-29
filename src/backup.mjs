@@ -1,3 +1,4 @@
+import { candidateSchema, validateCandidateFacts } from './candidates.mjs';
 import { contextSchema, validateContextFacts, validateContextContents } from './context.mjs';
 import { collaborationSchema } from './collaboration.mjs';
 import { draftSchema } from './drafts.mjs';
@@ -14,7 +15,7 @@ const FORMAT='workbench-backup/1';
 const digestPattern=/^[a-f0-9]{64}$/;
 const pendingPattern=/^\.pending-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const disabled='backup-disabled:';
-const sqlFor=v=>schema+(v>=2?revisionSchema:'')+(v>=3?importSchema:'')+(v>=4?creationSchema:'')+(v>=5?draftSchema:'')+(v>=6?collaborationSchema:'')+(v>=7?contextSchema:'');
+const sqlFor=v=>schema+(v>=2?revisionSchema:'')+(v>=3?importSchema:'')+(v>=4?creationSchema:'')+(v>=5?draftSchema:'')+(v>=6?collaborationSchema:'')+(v>=7?contextSchema:'')+(v>=8?candidateSchema:'');
 const quote=s=>'"'+s.replaceAll('"','""')+'"';
 const stableRows=rows=>rows.map(r=>({...r})).sort((a,b)=>canonical(a).localeCompare(canonical(b),'en'));
 function exists(path) { try { lstatSync(path); return true; } catch(e) { if(e.code==='ENOENT') return false; throw e; } }
@@ -45,7 +46,7 @@ function schemaInfo(db) {
     objects:db.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name").all().map(r=>({...r}))};
 }
 function expectedSchema(version) {
-  if(![1,2,3,4,5,6,7].includes(version)) fail('UNSUPPORTED_BACKUP_SCHEMA');
+  if(![1,2,3,4,5,6,7,8].includes(version)) fail('UNSUPPORTED_BACKUP_SCHEMA');
   const db=new DatabaseSync(':memory:');
   try {db.exec(sqlFor(version));return schemaInfo(db);} finally {db.close();}
 }
@@ -112,6 +113,8 @@ function validateFacts(rows,projectId) {
   if(rows.projects.length!==1||rows.projects[0].id!==projectId) fail('PROJECT_MISMATCH');
   id(projectId,'PROJECT_MISMATCH');
   validateContextFacts(rows,projectId);
+  validateCandidateFacts(rows,projectId);
+  for(const row of rows.agent_candidates??[])noExternalResources(Buffer.from(JSON.parse(row.payload).output.text));
   for (const row of rows.context_snapshots ?? []) {
     const s=JSON.parse(row.payload);
     for (const value of [s.request.prompt.text,s.request.tools.text,s.request.delegation.contract.text,...s.request.delegation.overrides.map(o=>o.text),...s.materials.filter(m=>m.status==='included').map(m=>m.text)]) noExternalResources(Buffer.from(value));

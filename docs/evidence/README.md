@@ -443,3 +443,29 @@ P1a作者/文档合同、P1b编辑/比较/人审、P1c组织/连续阅读、P1d�
 治理命令`python3 -B docs/evidence/verify.py`结果见[governance.json](p2a/governance.json)，退出0，249个供体文件身份及本地Markdown链接通过；不校验锚点/网络链接或产品语义。最终采集后仅CURRENT及本索引更新收口状态，产品/测试/脚本/合同散列与results仍相同。E13～E23历史记录、供体字节/权限/mtime保持原样。
 
 本包是受信本机工程接口，不是完整Agent界面、候选接收、任务执行、真实委派/调用授权/额度管理或模型抗注入质量实验。所有合同/覆盖为明确合成fixture，历史快照不授予或延续当前执行权限；blocked输入不得提交，prepared也仍须后续现行权限核验。只覆盖text/v1与已知schema恢复，未验证真实创作质量、30～60集生产容量、任意断电、联网认证或媒体闭包。P2b接入使用createContextSnapshot收据和contextSnapshot/contextSnapshots/rebuildContext及其准确inputHash/来源/诊断，不能接管人审或采用。
+
+
+## E25 P2b 受限工具与候选接收
+
+P2b独立验收见[最终结果](p2b/results.json)及[进度stderr](p2b/results.stderr)，命令 `node docs/evidence/p2b/verify.mjs`（等价 `npm run evidence:p2b`），退出0、results.passed=true。环境为Node v22.23.2、内置SQLite，具体OS/Chrome版本和逐文件SHA256在结果中；绑定源码/测试/验收脚本/合同在运行期间保持相同字节。只用临时合成数据、独立Chrome配置及合成控制/成员，不调用模型或媒体，不读取真实用户作品或修改供体。
+
+| Gate | 可复核证据 |
+|---|---|
+| P2b-01 候选闭环 | focused/suite中的准确快照→tool Revision/父链/inputs/候选来源查询；demo中的真实Chrome零集短片与三集连载，左右准确修订差异、私有草稿保全、分别批准/采用。原P1人审和选择命令保持不变 |
+| P2b-02 拒绝越界 | 10项本包测试中的坏JSON/空输出/错schema/额外字段、跨项目/悬空/不符快照来源、路径/SQL/越权工具/伪造author/批准、blocked与基线不符、导入/正文/输出伪指令检查；定位错误且不制造作品事实；对应22项临时副本变异全部检出 |
+| P2b-03 幂等并发 | 8独立进程同键仅1候选，2进程同旧head一accepted一conflict；冲突全文与expected/current head可重开取回，不建立假Revision或父链。候选表/收据/事件插入失败回滚，冲突收据失败也无部分记录；成员草稿与Selection逐表相等 |
+| P2b-04 控制接缝 | binding/每次同步control核验包含重放；合成scope与准确快照历史依据hash核对，失效或变scope拒绝。候选持久basis与原快照来源可查询/恢复；全部executionPermission为none，不推导继续执行/采用许可 |
+
+[验收器](p2b/verify.mjs)保存全部原始stdout/stderr/退出码；[行为测试](../../tests/candidates.test.mjs)和[合成输入fixture](../../tests/candidates-fixture.mjs)可单独运行。最终focused为10项/200次断言，全套148项/1656次断言（零失败/零跳过），覆盖直接相关的P0身份/修订/可信人审/存储/sidecar/备份、P1文档/组织/草稿/协作/工作区和P2a全部上下文回归。旧测试只更新新schema断言及构建准确旧版fixture时移除新空表，不减少既有合同。
+
+轻量smoke独立执行五个既有用例，实际命令见results.smoke.command：`duplicate display numbers across projects`、`command replay is canonical`、`immutable content and decision history survive`、`event failure rolls back approval`、`candidate, preview, approval and adoption remain independent`，覆盖项目隔离、持久幂等、不可变正文、事务回滚、保存/批准/采用分离。没有把语法检查或完整回归称作smoke。
+
+v8新增关系涉及Core事务分派/幂等与备份，因此升级到本包多进程竞争、后段故障和完整OS隔离恢复；没有改变旧sidecar/SQLite锁策略或出现相关新竞态，不重跑原P0百轮压力/完整P1f嵌套组合。原P0/P1组合历史仍见E17～E24，本轮不声称重新通过这些重型组合。已知v1～v6原回归及新增带P2a快照/草稿/导入/冲突/人审事实的v7升级/旧库原样备份通过；v8成功/冲突产物、原关系与全部blob保留。demo两个场景均在sandbox-exec禁原根读、禁全部网络的新进程恢复，每场景25张表、3个blob、5项查询相等，原根未变。
+
+[真实UI及恢复示例](p2b/demo.mjs)可用 `node docs/evidence/p2b/demo.mjs [新的截图目录]` 复现。[独立宿主示例结果](p2b/host-demo.json)和[stderr](p2b/host-demo.stderr)包含准确请求/快照/basis/收据/冲突/隔离命令；截图为[短片Agent比较](p2b/screenshots/short-agent-comparison.png)、[连载Agent比较](p2b/screenshots/serial-agent-comparison.png)，已目视核对tool作者、原人类草稿和差异展示。最终results.demo为同一稳定目标的新一次双场景结果，不覆盖截图。
+
+首次[缺失接口测试](p2b/initial-tests.tap)显示agentTools尚不存在；[开发测试](p2b/development-tests.tap)为当时9项通过。[外层沙箱回归](p2b/initial-regression.tap)唯一失败是sandbox_apply权限拒绝；[初次UI示例](p2b/initial-demo.json)与[stderr](p2b/initial-demo.stderr)为外层沙箱Chrome未启动，宿主相同流程通过，未删隔离gate。[初次整包验收](p2b/initial-validation.json)与[stderr](p2b/initial-validation.stderr)中148项全套/5项smoke/UI/恢复已通过，20/22变异命中：白名单双重守卫仅删一处仍被另一处阻挡；丢冲突正文先触发hash拒绝而非预期断言。后续只修正验收脚本的变异设计，分别移除两处守卫、构造自洽hash的正文丢失故障，最终22/22命中，产品未因这些验证设计问题改变。
+
+独立只读审查覆盖稳定src/candidates.mjs、Core/backup差异及本包测试，未发现可操作问题；不以审查意见代替上述运行证据。局限：宿主必须只交付受限call对象；不防同OS用户任意执行/直写DB，不证明真实模型抗提示注入、真实创作质量、真人使用或任意断电矩阵。无P2c任务、P2d真实委派/额度、P2e适配器、P3视听schema或真实外部调用；所有合成依据均不是真实当前授权。
+
+治理验证见[governance.json](p2b/governance.json)，命令 `python3 -B docs/evidence/verify.py`；只验证供体身份和Markdown本地文件链接，不验证锚点、网络链接或业务语义。后续复验仅stdout或新文件名，不覆盖本目录及旧证据。最终收口只更新CURRENT和本索引，产品/测试/验收器/合同的最终散列仍与results一致。

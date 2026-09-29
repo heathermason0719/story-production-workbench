@@ -122,12 +122,12 @@ test('context immutable records, transaction rollback and fresh process replay/r
 
 test('context v6 populated upgrade and old backup preserve all P0 P1 facts and bytes',async t=>{
   const s=await contextFixture(t),db=dbFor(s,t),directory=join(s.root,s.projectId);
-  db.exec('DROP TABLE context_snapshots; PRAGMA user_version=6;');
+  db.exec('DROP TABLE agent_candidates; DROP TABLE context_snapshots; PRAGMA user_version=6;');
   const before=facts(directory),blobs=contentBytes(directory),backup=join(s.root,'v6-backup');
   assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,6);
   assert.equal(db.prepare('PRAGMA user_version').get().user_version,6);
   assert.deepEqual(new Core(s.root).query({projectId:s.projectId,type:'contextSnapshots'}),[]);
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version,7);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version,8);
   for(const [table,rows]of Object.entries(before))assert.deepEqual(facts(directory)[table],rows);
   assert.deepEqual(contentBytes(directory),blobs);
   const restored=restoreBackup({backup,destination:join(s.root,'restored-v6')});assert.deepEqual(facts(restored.projectDirectory),before);
@@ -136,7 +136,7 @@ test('context v6 populated upgrade and old backup preserve all P0 P1 facts and b
 
 test('context backup retains snapshots and rejects broken relationships, rewritten text and sensitive basis',async t=>{
   const s=await contextFixture(t),result=create(s),snapshot=get(s,result),directory=join(s.root,s.projectId),backup=join(s.root,'backup');
-  const before=facts(directory);assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,7);
+  const before=facts(directory);assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,8);
   const restored=restoreBackup({backup,destination:join(s.root,'restored')});assert.deepEqual(facts(restored.projectDirectory),before);
   assert.deepEqual(new Core(join(s.root,'restored')).query({projectId:s.projectId,type:'contextSnapshot',snapshotId:result.snapshotId}),snapshot);
   const db=dbFor(s,t),trigger=db.prepare("SELECT sql FROM sqlite_master WHERE name='immutable_context_update'").get().sql;

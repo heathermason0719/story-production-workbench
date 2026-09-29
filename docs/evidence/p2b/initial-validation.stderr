@@ -1,0 +1,76 @@
+P2b: --test --test-reporter=tap tests/candidates.test.mjs
+P2b: --test --test-reporter=tap tests/backup.test.mjs tests/candidates.test.mjs tests/collaboration.test.mjs tests/context.test.mjs tests/core.test.mjs tests/creation.test.mjs tests/drafts.test.mjs tests/imports.test.mjs tests/legacy-parser.test.mjs tests/organization.test.mjs tests/review-storage.test.mjs tests/revisions.test.mjs tests/sidecar.test.mjs tests/storage.test.mjs tests/terminal.test.mjs tests/workspace.test.mjs
+P2b: --test --test-reporter=tap --test-name-pattern=duplicate display numbers across projects|command replay is canonical|immutable content and decision history survive|event failure rolls back approval|candidate, preview, approval and adoption remain independent tests/core.test.mjs tests/revisions.test.mjs tests/review-storage.test.mjs
+P2b: --check src/backup-cli.mjs
+P2b: --check src/backup.mjs
+P2b: --check src/candidates.mjs
+P2b: --check src/cli.mjs
+P2b: --check src/collaboration.mjs
+P2b: --check src/content-store.mjs
+P2b: --check src/context.mjs
+P2b: --check src/contracts.mjs
+P2b: --check src/core.mjs
+P2b: --check src/creation.mjs
+P2b: --check src/drafts.mjs
+P2b: --check src/imports.mjs
+P2b: --check src/legacy-parser.mjs
+P2b: --check src/organization.mjs
+P2b: --check src/review-cli.mjs
+P2b: --check src/review.mjs
+P2b: --check src/revisions.mjs
+P2b: --check src/workspace-cli.mjs
+P2b: --check src/workspace.mjs
+P2b: --check tests/backup.test.mjs
+P2b: --check tests/browser-driver.mjs
+P2b: --check tests/candidates-fixture.mjs
+P2b: --check tests/candidates-worker.mjs
+P2b: --check tests/candidates.test.mjs
+P2b: --check tests/collaboration-fixture.mjs
+P2b: --check tests/collaboration.test.mjs
+P2b: --check tests/context-fixture.mjs
+P2b: --check tests/context.test.mjs
+P2b: --check tests/core.test.mjs
+P2b: --check tests/creation.test.mjs
+P2b: --check tests/drafts.test.mjs
+P2b: --check tests/imports.test.mjs
+P2b: --check tests/legacy-parser.test.mjs
+P2b: --check tests/organization-fixture.mjs
+P2b: --check tests/organization.test.mjs
+P2b: --check tests/p0b-support.mjs
+P2b: --check tests/p0d-restore.mjs
+P2b: --check tests/p0d-support.mjs
+P2b: --check tests/review-storage.test.mjs
+P2b: --check tests/revisions.test.mjs
+P2b: --check tests/sidecar.test.mjs
+P2b: --check tests/storage.test.mjs
+P2b: --check tests/support.mjs
+P2b: --check tests/terminal.test.mjs
+P2b: --check tests/workspace-fixture.mjs
+P2b: --check tests/workspace.test.mjs
+P2b: --check docs/evidence/p2b/demo.mjs
+P2b: --check docs/evidence/p2b/verify.mjs
+P2b: docs/evidence/p2b/demo.mjs
+P2b: --test --test-name-pattern=candidate strict tool tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate strict tool tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate strict tool tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate control checked tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate control checked tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate control checked tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate source binding tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate source binding tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate source binding tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate exact context tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate exact context tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate multiprocess tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate multiprocess tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate exact context tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate receipt and event tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate control checked tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate backup rejects tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate backup rejects tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate populated v7 tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate receipt and event tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate multiprocess tests/candidates.test.mjs
+P2b: --test --test-name-pattern=candidate control checked tests/candidates.test.mjs
+(node:29735) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

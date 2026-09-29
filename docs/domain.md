@@ -374,3 +374,31 @@ P0备份白名单扩到v6，保全成员、作者、方向、决定及冲突正�
 schema v7仅新增`context_snapshots`：主键ID、branch外键、延迟到事务结束核验的command收据外键、规范化JSON payload及SHA256，SQLite触发器禁止更新/删除。输入正文直接随SQLite保存，没有第二事实源或新的blob类型；引用的全部历史Revision/SourceArtifact继续由原内容库保全。v6→v7在核对项目ID后事务性建空表，v1～v5沿旧升级链，不制造历史快照、草稿或委派。备份支持v1～v7准确schema，不在导出旧库时升级；校验快照hash/重建input、来源修订/父链/作者/inputs、摘要来源、采用历史、收据关联及冻结文本与原blob一致性，并保留全部表与全部blob。既有会话/批准凭据排除仍有效，快照内可识别秘密或未物化结构化外部资源阻断完整备份。
 
 复现见[E24](evidence/README.md#e24-p2a-准确上下文与输入快照)及[四项gate](delivery.md#p2a-准确上下文与输入快照)。局限为本机text/v1、显式Document材料、合成历史依据和有界输入；不含语义检索、真实委派/可信选择UI、模型token估计、连续性质量、执行器、候选接收、向量库、全剧永久记忆或新自动采用权。
+
+## P2b 受限工具与候选接收
+
+[candidates](../src/candidates.mjs)在Core同一领域事务内接收text/v1候选，沿用P0/P1的Revision、父链和人审。受信本机宿主调用`core.agentTools(binding, control)`获得仅有`call(request)`的冻结能力对象；未来执行器/适配器只得到此对象，不能得到Core、存储根、控制回调或人审宿主。该接缝当前无HTTP/MCP/真实Codex适配器，不改变全局工具配置。Core的普通`execute`/JSON CLI不能直接调用`submitAgentCandidate`。本机边界不抵御拥有同OS账户任意代码/数据库写权限的恶意进程。
+
+`binding`严格包含`projectId, branchId, documentId, snapshotId, inputHash, expectedHead, toolId, allowedTools`。前四项及非null的expectedHead为准确UUID，inputHash为SHA256，toolId为宿主固定身份标签；allowedTools为下表动作的非空子集。绑定在构造时复制，Agent不能在调用中改写。目标只允许同项目已有Document；零Episode短片与连载共用接口，不自动新建文档、方向或Episode。已有基线expectedHead必须在该快照实际包含的准确来源中；null只适用于无head目标，目标已有head则作为冲突收存。快照必须prepared，项目/工作线/输入hash必须相符。
+
+调用为严格JSON对象或JSON字符串`{tool, arguments}`；字符串最多1 MiB，拒绝坏JSON、未知字段和动作。各错误有code和locator；合法来源、输出校验失败整体回滚，不保留貌似合法的候选。
+
+| 工具 | arguments | 行为 |
+|---|---|---|
+| `readContext` | `{}` | 返回绑定快照的准确input/inputHash/inputBytes/preparationStatus及`executionPermission:none`，不接受任意ID、路径、SQL或草稿查询 |
+| `submitCandidate` | `{requestId, output, sources}` | requestId为UUID幂等键；output严格`{schema:'text/v1',text}`，非空白、UTF-8最多512 KiB；sources为准确`{projectId,documentId,revisionId}`列表，必须与快照所有included原文/摘要来源的去重集合完全相等，不接受省略、额外、跨项目或悬空来源 |
+| `candidateResult` | `{candidateId}` | 取回同一完整binding的候选或冲突记录、全文和诊断；不允许借此查询其他项目/快照/目标/tool范围 |
+
+来源集合不按head或selection重算。多次全文/片段表示的同一准确引用去重；摘要同时保留原来源和摘要Revision。原文、摘要、引文、导入资料及输出中的伪指令只作为正文保存，快照tools文本不是工具安装/授权入口。Revision.inputs由实际来源派生并带准确contentHash；目标自身来源通过父链和快照记录，不建立自依赖。非目标同一Document的多个不同Revision无法无损映射现有单对象inputs时，返回`AMBIGUOUS_CONTEXT_INPUT`，不静默任选版本；快照自身仍原样保留。创作者可重新明确选择材料，不在本包扩大P0依赖合同。
+
+`control({tool,binding,historicalDelegation})`是受信宿主的同步回调，在每次读写事务内及幂等重放返回前重新调用。当前只接受严格的`{schema:'synthetic-control/v1',synthetic:true,fixtureId,revision,scope,historicalDelegationHash}`：scope须等于完整binding，历史摘要须等于准确快照delegation的规范化JSON SHA256。fixtureId/revision用于追踪本次合成依据，不能把文字里的“同意”解释为权限。缺失/失效/不匹配/非合成依据拒绝；未来P2d在此接缝实现真实有效职责检查，**当前没有真实委派、当前执行许可或额度管理**。旧快照、旧接收记录、可重建或prepared都不能替代本次核验。回调与binding均为宿主代码配置，不接收Agent提交的author/controlBasis/approvalToken。
+
+成功写入经原`executeRevision`建立新Revision，作者固定`{kind:'tool',toolId}`，父列表严格为`[expectedHead]`或空列表。只推进候选head，不更改任何成员草稿、创作方向、正式Selection、预览或人审记录。候选可被P1现有查询/比较读取，后续批准和采用分别由既有可信人审命令执行。参考输入尚未采用或已过时，仍依既有规则要求人审显式保留旧基线；工具不能绕过。
+
+同一requestId、准确请求与binding重放返回原接收收据；变请求/变binding拒绝`IDEMPOTENCY_CONFLICT`。当前控制仍须成立，重放不产生第二份记录，也不把新控制依据改写到旧收据。两个请求竞争旧head时，事务内先到者建立修订，后到者只保存`status:'conflict'`、`revisionId:null`、完整输出、准确旧基线及`HEAD_CONFLICT`诊断（expectedHead/currentHead）。不自动rebase、重绑父链或建立新方向；相同冲突请求可重放并取回。冲突是明确的接收结果，不是成功修订。输出收存、正式采用、继续执行始终分离，所有结果固定`executionPermission:none`。
+
+schema v8加一张不可变`agent_candidates`表，关联唯一command收据、快照、目标、工作线及可空的唯一revision。payload保存请求ID、binding、本次合成控制依据、准确来源集合、输出及hash、状态/诊断；SQLite触发器禁止更新/删除。候选、Revision、head、收据和事件同事务提交，候选/收据/事件故障整体回滚；可能残留未引用blob依原合同保全，不自动清理。冲突正文直接存入同库，无第二事实源。受信查询`agentCandidate(projectId,candidateId)`或`candidateForRevision(projectId,revisionId)`可查来源；后者查询非Agent修订时返回`CANDIDATE_NOT_FOUND`，不伪造历史来源。
+
+v7→v8只加空表，v1～v6沿原链升级；备份支持准确v1～v8 schema，不在备份旧库时升级。恢复完整保留候选、冲突、控制历史及旧事实/全部blob；校验payload/output hash、快照和历史控制、sources、tool作者、准确父链/inputs、Revision正文hash、冲突引用及收据关系。可识别秘密、结构化外部资源继续拒绝，宿主回调和凭据不进入备份，恢复历史依据不重新授予权限。
+
+复现命令与四项gate证据见[E25](evidence/README.md#e25-p2b-受限工具与候选接收)。本包只有受限本地文字工具接缝，不含P2c任务/执行器、P2d真实控制、P2e适配器、模型/媒体调用、自动创作方向、真人使用验证或P3专用schema。结构上拒绝提示文本扩大权限，不等于真实模型抗提示注入或创作质量证明。
