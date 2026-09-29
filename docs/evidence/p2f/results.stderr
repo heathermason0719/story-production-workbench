@@ -1,0 +1,101 @@
+P2d-f: --test --test-reporter=tap tests/codex-isolation.test.mjs tests/codex-protocol.test.mjs tests/control-boundaries.test.mjs tests/control-faults.test.mjs tests/control-races.test.mjs tests/control.test.mjs tests/controlled-runner.test.mjs tests/execution-control.test.mjs
+P2d-f: --test --test-reporter=tap tests/backup.test.mjs tests/candidates.test.mjs tests/codex-isolation.test.mjs tests/codex-protocol.test.mjs tests/collaboration.test.mjs tests/context.test.mjs tests/control-boundaries.test.mjs tests/control-faults.test.mjs tests/control-races.test.mjs tests/control.test.mjs tests/controlled-runner.test.mjs tests/core.test.mjs tests/creation.test.mjs tests/drafts.test.mjs tests/execution-control.test.mjs tests/execution.test.mjs tests/imports.test.mjs tests/legacy-parser.test.mjs tests/organization.test.mjs tests/review-storage.test.mjs tests/revisions.test.mjs tests/sidecar.test.mjs tests/storage.test.mjs tests/terminal.test.mjs tests/workspace.test.mjs
+P2d-f: --test --test-reporter=tap --test-name-pattern=duplicate display numbers across projects|command replay is canonical|immutable content and decision history survive|event failure rolls back approval|candidate, preview, approval and adoption remain independent tests/core.test.mjs tests/revisions.test.mjs tests/review-storage.test.mjs
+P2d-f: --check src/backup-cli.mjs
+P2d-f: --check src/backup.mjs
+P2d-f: --check src/candidates.mjs
+P2d-f: --check src/cli.mjs
+P2d-f: --check src/codex-executor.mjs
+P2d-f: --check src/codex-protocol.mjs
+P2d-f: --check src/collaboration.mjs
+P2d-f: --check src/content-store.mjs
+P2d-f: --check src/context.mjs
+P2d-f: --check src/contracts.mjs
+P2d-f: --check src/control.mjs
+P2d-f: --check src/controlled-runner.mjs
+P2d-f: --check src/core.mjs
+P2d-f: --check src/creation.mjs
+P2d-f: --check src/drafts.mjs
+P2d-f: --check src/execution-control.mjs
+P2d-f: --check src/execution.mjs
+P2d-f: --check src/imports.mjs
+P2d-f: --check src/legacy-parser.mjs
+P2d-f: --check src/mock-executor.mjs
+P2d-f: --check src/organization.mjs
+P2d-f: --check src/review-cli.mjs
+P2d-f: --check src/review.mjs
+P2d-f: --check src/revisions.mjs
+P2d-f: --check src/workspace-cli.mjs
+P2d-f: --check src/workspace.mjs
+P2d-f: --check tests/backup.test.mjs
+P2d-f: --check tests/browser-driver.mjs
+P2d-f: --check tests/candidates-fixture.mjs
+P2d-f: --check tests/candidates-worker.mjs
+P2d-f: --check tests/candidates.test.mjs
+P2d-f: --check tests/codex-isolation.test.mjs
+P2d-f: --check tests/codex-protocol.test.mjs
+P2d-f: --check tests/collaboration-fixture.mjs
+P2d-f: --check tests/collaboration.test.mjs
+P2d-f: --check tests/context-fixture.mjs
+P2d-f: --check tests/context.test.mjs
+P2d-f: --check tests/control-boundaries.test.mjs
+P2d-f: --check tests/control-faults.test.mjs
+P2d-f: --check tests/control-fixture.mjs
+P2d-f: --check tests/control-races.test.mjs
+P2d-f: --check tests/control.test.mjs
+P2d-f: --check tests/controlled-runner.test.mjs
+P2d-f: --check tests/controlled-worker.mjs
+P2d-f: --check tests/core.test.mjs
+P2d-f: --check tests/creation.test.mjs
+P2d-f: --check tests/drafts.test.mjs
+P2d-f: --check tests/execution-control.test.mjs
+P2d-f: --check tests/execution-fixture.mjs
+P2d-f: --check tests/execution-worker.mjs
+P2d-f: --check tests/execution.test.mjs
+P2d-f: --check tests/imports.test.mjs
+P2d-f: --check tests/legacy-parser.test.mjs
+P2d-f: --check tests/organization-fixture.mjs
+P2d-f: --check tests/organization.test.mjs
+P2d-f: --check tests/p0b-support.mjs
+P2d-f: --check tests/p0d-restore.mjs
+P2d-f: --check tests/p0d-support.mjs
+P2d-f: --check tests/review-storage.test.mjs
+P2d-f: --check tests/revisions.test.mjs
+P2d-f: --check tests/sidecar.test.mjs
+P2d-f: --check tests/storage.test.mjs
+P2d-f: --check tests/support.mjs
+P2d-f: --check tests/terminal.test.mjs
+P2d-f: --check tests/workspace-fixture.mjs
+P2d-f: --check tests/workspace.test.mjs
+P2d-f: --check docs/evidence/p2e/real.mjs
+P2d-f: --check docs/evidence/p2f/demo.mjs
+P2d-f: --check docs/evidence/p2f/restore.mjs
+P2d-f: --check docs/evidence/p2f/verify.mjs
+P2d-f: docs/evidence/p2f/demo.mjs
+P2d-f: docs/evidence/p2a/verify.mjs
+P2d-f: docs/evidence/p2c/verify.mjs
+P2d-f: --test tests/control-races.test.mjs
+P2d-f: --test tests/control-races.test.mjs
+P2d-f: --test tests/control-races.test.mjs
+P2d-f: --test tests/control-races.test.mjs
+P2d-f: --test tests/control-races.test.mjs
+P2d-f: --test tests/control-races.test.mjs
+P2d-f: --test tests/control-races.test.mjs
+P2d-f: --test tests/control-races.test.mjs
+P2d-f: --test tests/control-races.test.mjs
+P2d-f: --test tests/control-races.test.mjs
+P2d-f: --test --test-name-pattern=conflicting members tests/control.test.mjs
+P2d-f: --test --test-name-pattern=local takeover tests/control.test.mjs
+P2d-f: --test --test-name-pattern=override expiration tests/control-boundaries.test.mjs
+P2d-f: --test --test-name-pattern=hard unknown amount tests/control-boundaries.test.mjs
+P2d-f: --test --test-name-pattern=caps are shared tests/control-boundaries.test.mjs
+P2d-f: --test --test-name-pattern=caps are shared tests/control-boundaries.test.mjs
+P2d-f: --test --test-name-pattern=retains cancel intent tests/execution-control.test.mjs
+P2d-f: --test --test-name-pattern=policy-mismatched tests/execution-control.test.mjs
+P2d-f: --test --test-name-pattern=rollback at revisions|rollback at agent_candidates|rollback at receipts|rollback at events tests/control-faults.test.mjs
+P2d-f: --test --test-name-pattern=backup rejects drifted tests/control-faults.test.mjs
+P2d-f: --test --test-name-pattern=durable takeover tests/controlled-runner.test.mjs
+P2d-f: --test --test-name-pattern=recorded real tests/codex-protocol.test.mjs
+P2d-f: --test --test-name-pattern=OS profile tests/codex-isolation.test.mjs
+(node:51970) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

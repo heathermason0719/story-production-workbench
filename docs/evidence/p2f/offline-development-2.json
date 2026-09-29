@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "scenarios": [
+    {
+      "mode": "takeover",
+      "schemaVersion": 10,
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-zCWnqF\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p2f/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2f-offline-cW6HUB/takeover-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2f-offline-cW6HUB/takeover-restored",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-zCWnqF/68babbeb-58f7-460a-af59-e846b994720e",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2f-offline-cW6HUB/takeover-expected.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"originalReadDenied\":true,\"networkDenied\":true,\"allInitialFactsAndBlobsEqual\":true,\"oldSessionDisabled\":true,\"statuses\":{\"success\":\"succeeded\",\"failed\":\"failed\",\"claimed\":\"reserved\",\"unknown\":\"unknown\",\"formed\":\"submitted\",\"cancelled\":\"cancel_requested\",\"late\":\"late\"},\"claimedReconciled\":\"cancelled\",\"formedRecovered\":\"late\",\"unrelatedContinued\":{\"attemptId\":\"d231cffa-99f1-4712-bb74-eb6fcd1a3fb4\",\"status\":\"succeeded\",\"candidateId\":\"c908087e-0d0b-4ba7-a712-8923aa3fe32b\",\"revisionId\":\"6442d957-0157-4bdc-a0a4-bc2d4cc40afc\",\"contentHash\":\"5038229ef9bfb0d60380b462995bd19fb0f4a149365ed75bb686daba401d8547\",\"late\":false,\"reason\":\"current\",\"provenance\":{\"executorId\":\"mock-text\",\"adapterVersion\":\"1\",\"cliVersion\":\"1\",\"model\":\"synthetic\",\"sessionId\":null},\"usage\":null,\"amount\":null,\"executionPermission\":\"none\"},\"manualRevision\":\"41361ff8-54c9-496f-aada-5cd26e9ea0c1\",\"explicitRedelegation\":{\"attemptId\":\"81e336b0-499b-4cb4-bd2a-a86464b5716d\",\"status\":\"succeeded\",\"candidateId\":\"305792a4-834c-43ff-bb16-9baff649438f\",\"revisionId\":\"dfa36f38-3e05-4545-a39e-997779253dcf\",\"contentHash\":\"5038229ef9bfb0d60380b462995bd19fb0f4a149365ed75bb686daba401d8547\",\"late\":false,\"reason\":\"current\",\"provenance\":{\"executorId\":\"mock-text\",\"adapterVersion\":\"1\",\"cliVersion\":\"1\",\"model\":\"synthetic\",\"sessionId\":null},\"usage\":null,\"amount\":null,\"executionPermission\":\"none\"},\"unknownNeverResubmitted\":true,\"successNeverRepeated\":true,\"selectionUnchanged\":true}\n",
+      "stderr": "(node:48245) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "error": null
+    },
+    {
+      "mode": "narrow",
+      "schemaVersion": 10,
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-Ltbs7i\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p2f/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2f-offline-cW6HUB/narrow-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2f-offline-cW6HUB/narrow-restored",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-Ltbs7i/11a9240f-b8fb-4d54-972c-63dd31e7c4de",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2f-offline-cW6HUB/narrow-expected.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"originalReadDenied\":true,\"networkDenied\":true,\"allInitialFactsAndBlobsEqual\":true,\"oldSessionDisabled\":true,\"statuses\":{\"success\":\"succeeded\",\"failed\":\"failed\",\"claimed\":\"reserved\",\"unknown\":\"unknown\",\"formed\":\"submitted\",\"cancelled\":\"cancel_requested\",\"late\":\"late\"},\"claimedReconciled\":\"cancelled\",\"formedRecovered\":\"late\",\"unrelatedContinued\":{\"attemptId\":\"45c9c04e-a04f-455f-9e91-f822539926ae\",\"status\":\"succeeded\",\"candidateId\":\"4a069a4c-798e-4b8c-b0f4-badcdd0a81e1\",\"revisionId\":\"d557f3d4-0e45-42b6-b3de-d2c3d03e2b15\",\"contentHash\":\"5038229ef9bfb0d60380b462995bd19fb0f4a149365ed75bb686daba401d8547\",\"late\":false,\"reason\":\"current\",\"provenance\":{\"executorId\":\"mock-text\",\"adapterVersion\":\"1\",\"cliVersion\":\"1\",\"model\":\"synthetic\",\"sessionId\":null},\"usage\":null,\"amount\":null,\"executionPermission\":\"none\"},\"manualRevision\":\"621dc5d2-49da-4c1d-b09d-685f6876c3dc\",\"explicitRedelegation\":{\"attemptId\":\"47365aba-0ca0-468d-a2b5-9664c826d83b\",\"status\":\"succeeded\",\"candidateId\":\"1bde6f4c-16ba-4ba5-b529-db2e1608b339\",\"revisionId\":\"b8e73309-6f37-4066-8b17-1bf9c1b05117\",\"contentHash\":\"5038229ef9bfb0d60380b462995bd19fb0f4a149365ed75bb686daba401d8547\",\"late\":false,\"reason\":\"current\",\"provenance\":{\"executorId\":\"mock-text\",\"adapterVersion\":\"1\",\"cliVersion\":\"1\",\"model\":\"synthetic\",\"sessionId\":null},\"usage\":null,\"amount\":null,\"executionPermission\":\"none\"},\"unknownNeverResubmitted\":true,\"successNeverRepeated\":true,\"selectionUnchanged\":true}\n",
+      "stderr": "(node:48246) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "error": null
+    }
+  ],
+  "limits": [
+    "Synthetic mock continuation only; external unknown is never resubmitted.",
+    "Lost model sessions are not required for fact recovery.",
+    "New delegation and added call capacity require an explicit trusted member record."
+  ]
+}

@@ -1,5 +1,6 @@
 import { fail, keys, id, name, newId, canonical, hash } from './contracts.mjs';
 import { readContent } from './content-store.mjs';
+import { validateDelegation, validateCurrentDelegation } from './control.mjs';
 
 export const contextSchema = `
 CREATE TABLE context_snapshots(id TEXT PRIMARY KEY, branch_id TEXT NOT NULL REFERENCES branches(id), command_id TEXT NOT NULL UNIQUE REFERENCES receipts(command_id) DEFERRABLE INITIALLY DEFERRED, payload TEXT NOT NULL, payload_hash TEXT NOT NULL) STRICT;
@@ -33,10 +34,13 @@ export function validateContextRequest(p) {
   if (!Array.isArray(p.materials) || p.materials.length > 100) fail('INVALID_CONTEXT_REQUEST');
   if (!Number.isSafeInteger(p.maxInputBytes) || p.maxInputBytes < 1024 || p.maxInputBytes > MAX_INPUT) fail('INVALID_CONTEXT_REQUEST');
   artifact(p.prompt); artifact(p.tools);
+  if(p.delegation?.schema==='project-control/v1')validateDelegation(p.delegation);
+  else {
   exact(p.delegation, ['schema', 'synthetic', 'contract', 'overrides']);
   name(p.delegation.schema);
   if (p.delegation.synthetic !== true || !Array.isArray(p.delegation.overrides) || p.delegation.overrides.length > 32) fail('SYNTHETIC_DELEGATION_REQUIRED');
   fixture(p.delegation.contract); p.delegation.overrides.forEach(fixture);
+  }
   for (const m of p.materials) {
     exact(m, ['reference', 'baseline', 'representation']); ref(m.reference);
     if (!['adopted', 'exploration'].includes(m.baseline)) fail('INVALID_CONTEXT_REQUEST');
@@ -96,10 +100,15 @@ export function executeContext(db, c) {
   const project = db.prepare('SELECT id,name,version FROM projects WHERE id=?').get(c.projectId);
   const branch = db.prepare('SELECT id,name,version FROM branches WHERE id=?').get(p.branchId);
   if (!branch) fail('BRANCH_NOT_FOUND');
-  for (const [locator, actual, supported] of [['schema', p.schema, 'context-request/v1'], ['outputSchema', p.outputSchema, 'text/v1'], ['delegation.schema', p.delegation.schema, 'synthetic-delegation/v1']]) {
+  const persistent=p.delegation.schema==='project-control/v1';
+  if(persistent) {
+    if(p.delegation.projectId!==c.projectId||p.delegation.branchId!==p.branchId)fail('CONTROL_SCOPE_MISMATCH');
+    validateCurrentDelegation(db,p.delegation);
+  }
+  for (const [locator, actual, supported] of [['schema', p.schema, 'context-request/v1'], ['outputSchema', p.outputSchema, 'text/v1'], ['delegation.schema', p.delegation.schema, persistent?'project-control/v1':'synthetic-delegation/v1']]) {
     if (actual !== supported) diagnostic('UNKNOWN_CONTEXT_SCHEMA', locator, {actual, supported});
   }
-  for (const [i, f] of [p.delegation.contract, ...p.delegation.overrides].entries()) {
+  for (const [i, f] of (persistent?[]:[p.delegation.contract, ...p.delegation.overrides]).entries()) {
     const locator = i ? `delegation.overrides[${i - 1}]` : 'delegation.contract';
     if (f.projectId !== c.projectId) diagnostic('CROSS_PROJECT_BASIS', locator);
     else for (const [field, kind] of [['documentIds', 'Document'], ['episodeIds', 'Episode']]) {

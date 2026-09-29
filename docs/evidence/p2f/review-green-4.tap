@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: recorded real successful turn is not an auth failure because stderr timestamp contains 401
+ok 1 - recorded real successful turn is not an auth failure because stderr timestamp contains 401
+  ---
+  duration_ms: 2.187948
+  type: 'test'
+  ...
+# Subtest: Codex JSONL accepts split UTF8 chunks and binds final schema usage session
+ok 2 - Codex JSONL accepts split UTF8 chunks and binds final schema usage session
+  ---
+  duration_ms: 0.276006
+  type: 'test'
+  ...
+# Subtest: Codex malformed missing final unsupported events auth and rate errors remain diagnostics
+ok 3 - Codex malformed missing final unsupported events auth and rate errors remain diagnostics
+  ---
+  duration_ms: 0.428314
+  type: 'test'
+  ...
+# Subtest: Codex exit zero cannot succeed with empty final or missing turn completion
+ok 4 - Codex exit zero cannot succeed with empty final or missing turn completion
+  ---
+  duration_ms: 0.182515
+  type: 'test'
+  ...
+# (node:49405) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: narrowing cannot add tools iterations or descendants and only changes selected responsibility
+ok 5 - narrowing cannot add tools iterations or descendants and only changes selected responsibility
+  ---
+  duration_ms: 135.541869
+  type: 'test'
+  ...
+# Subtest: override expiration never resurrects an old control hash or a superseded instruction
+ok 6 - override expiration never resurrects an old control hash or a superseded instruction
+  ---
+  duration_ms: 64.033756
+  type: 'test'
+  ...
+# Subtest: default delegation alone grants neither calls nor adoption and hard unknown amount caps are rejected
+ok 7 - default delegation alone grants neither calls nor adoption and hard unknown amount caps are rejected
+  ---
+  duration_ms: 92.661591
+  type: 'test'
+  ...
+# Subtest: expired grants changed models and stale input are blocked before process launch
+ok 8 - expired grants changed models and stale input are blocked before process launch
+  ---
+  duration_ms: 145.332387
+  type: 'test'
+  ...
+# Subtest: call and concurrent caps are shared by split runs and retries while unknown retains its slot
+ok 9 - call and concurrent caps are shared by split runs and retries while unknown retains its slot
+  ---
+  duration_ms: 281.537861
+  type: 'test'
+  ...
+# Subtest: takeover manual continuation and exact redelegation preserve old queue and require fresh authorization
+ok 10 - takeover manual continuation and exact redelegation preserve old queue and require fresh authorization
+  ---
+  duration_ms: 199.730344
+  type: 'test'
+  ...
+# Subtest: forged input hashes unauthorized material and output bounds fail at trusted boundaries
+ok 11 - forged input hashes unauthorized material and output bounds fail at trusted boundaries
+  ---
+  duration_ms: 89.673923
+  type: 'test'
+  ...
+# Subtest: authorization input byte cap and revocation apply independently of default delegation
+ok 12 - authorization input byte cap and revocation apply independently of default delegation
+  ---
+  duration_ms: 93.25019
+  type: 'test'
+  ...
+# (node:49406) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: controlled candidate rollback at revisions
+ok 13 - controlled candidate rollback at revisions
+  ---
+  duration_ms: 206.401975
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at agent_candidates
+ok 14 - controlled candidate rollback at agent_candidates
+  ---
+  duration_ms: 192.834517
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at execution_deliveries
+ok 15 - controlled candidate rollback at execution_deliveries
+  ---
+  duration_ms: 198.869312
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at receipts
+ok 16 - controlled candidate rollback at receipts
+  ---
+  duration_ms: 184.240512
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at events
+ok 17 - controlled candidate rollback at events
+  ---
+  duration_ms: 158.326285
+  type: 'test'
+  ...
+# Subtest: control command and cancellation intents roll back together on event failure
+ok 18 - control command and cancellation intents roll back together on event failure
+  ---
+  duration_ms: 58.303228
+  type: 'test'
+  ...
+# Subtest: backup rejects drifted controlled status rather than interpreting unknown as retryable failure
+ok 19 - backup rejects drifted controlled status rather than interpreting unknown as retryable failure
+  ---
+  duration_ms: 52.757376
+  type: 'test'
+  ...
+# Subtest: legacy synthetic failure reason beginning controlled remains valid backup history
+ok 20 - legacy synthetic failure reason beginning controlled remains valid backup history
+  ---
+  duration_ms: 106.826499
+  type: 'test'
+  ...
+# (node:49407) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: two processes atomically compete for a shared one-call quota across split work
+ok 21 - two processes atomically compete for a shared one-call quota across split work
+  ---
+  duration_ms: 315.906583
+  type: 'test'
+  ...
+# Subtest: two trusted members in different processes preserve a conflict at the same control baseline
+ok 22 - two trusted members in different processes preserve a conflict at the same control baseline
+  ---
+  duration_ms: 217.120266
+  type: 'test'
+  ...
+# Subtest: ordered control-before-submit in separate processes never crosses launch boundary
+ok 23 - ordered control-before-submit in separate processes never crosses launch boundary
+  ---
+  duration_ms: 426.939159
+  type: 'test'
+  ...
+# Subtest: ordered submit-before-control records real local launch admission and subsequent cancel request
+ok 24 - ordered submit-before-control records real local launch admission and subsequent cancel request
+  ---
+  duration_ms: 307.579839
+  type: 'test'
+  ...
+# Subtest: process killed after launch leaves unknown and cannot cause automatic resubmission
+ok 25 - process killed after launch leaves unknown and cannot cause automatic resubmission
+  ---
+  duration_ms: 267.429332
+  type: 'test'
+  ...
+# Subtest: eight processes replay one result transaction and notification loss does not duplicate revisions
+ok 26 - eight processes replay one result transaction and notification loss does not duplicate revisions
+  ---
+  duration_ms: 319.894373
+  type: 'test'
+  ...
+# (node:49408) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: control accepts only configured trusted member commands, never ordinary execute
+ok 27 - control accepts only configured trusted member commands, never ordinary execute
+  ---
+  duration_ms: 121.772989
+  type: 'test'
+  ...
+# Subtest: control local takeover preserves unrelated scope and default through reopen
+ok 28 - control local takeover preserves unrelated scope and default through reopen
+  ---
+  duration_ms: 78.377753
+  type: 'test'
+  ...
+# Subtest: control conflicting members retain both instructions without silently applying stale one
+ok 29 - control conflicting members retain both instructions without silently applying stale one
+  ---
+  duration_ms: 110.224137
+  type: 'test'
+  ...
+# Subtest: control restoring default content creates a new record and redelegation requires exact start
+ok 30 - control restoring default content creates a new record and redelegation requires exact start
+  ---
+  duration_ms: 98.259682
+  type: 'test'
+  ...
+# Subtest: control v9 migration and backup preserve history while old member sessions stay disabled
+ok 31 - control v9 migration and backup preserve history while old member sessions stay disabled
+  ---
+  duration_ms: 463.651927
+  type: 'test'
+  ...
+# (node:49409) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: trusted runner routes actual executor events and output through durable observation and candidate boundary
+ok 32 - trusted runner routes actual executor events and output through durable observation and candidate boundary
+  ---
+  duration_ms: 208.788042
+  type: 'test'
+  ...
+# Subtest: durable takeover interrupts a submitted process and retains unconfirmed cancellation
+ok 33 - durable takeover interrupts a submitted process and retains unconfirmed cancellation
+  ---
+  duration_ms: 182.520928
+  type: 'test'
+  ...
+# Subtest: formed output survives controller failure before candidate transaction and model session loss
+ok 34 - formed output survives controller failure before candidate transaction and model session loss
+  ---
+  duration_ms: 187.065961
+  type: 'test'
+  ...
+# Subtest: known prepare failure settles before-launch failure and frees only concurrent capacity
+ok 35 - known prepare failure settles before-launch failure and frees only concurrent capacity
+  ---
+  duration_ms: 176.137211
+  type: 'test'
+  ...
+# Subtest: interrupted valid partial output is durable but cannot settle unknown or become a candidate
+ok 36 - interrupted valid partial output is durable but cannot settle unknown or become a candidate
+  ---
+  duration_ms: 184.885163
+  type: 'test'
+  ...
+# (node:49410) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: controlled execution multi-step proposals share one grant and never adopt
+ok 37 - controlled execution multi-step proposals share one grant and never adopt
+  ---
+  duration_ms: 243.636512
+  type: 'test'
+  ...
+# Subtest: controlled submission fences takeover before launch and preserves unrelated responsibility
+ok 38 - controlled submission fences takeover before launch and preserves unrelated responsibility
+  ---
+  duration_ms: 211.74151
+  type: 'test'
+  ...
+# Subtest: controlled submitted work retains cancel intent and idempotent late output without moving head
+ok 39 - controlled submitted work retains cancel intent and idempotent late output without moving head
+  ---
+  duration_ms: 240.325988
+  type: 'test'
+  ...
+# Subtest: controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback
+ok 40 - controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback
+  ---
+  duration_ms: 126.581244
+  type: 'test'
+  ...
+# Subtest: controlled result and control history survive backup with no old execution capability
+ok 41 - controlled result and control history survive backup with no old execution capability
+  ---
+  duration_ms: 237.349974
+  type: 'test'
+  ...
+# Subtest: controlled output is durably observed before candidate commit and can be recovered without model session
+ok 42 - controlled output is durably observed before candidate commit and can be recovered without model session
+  ---
+  duration_ms: 63.893301
+  type: 'test'
+  ...
+# Subtest: controlled host rejects artifact bypass and policy-mismatched receipt replay
+ok 43 - controlled host rejects artifact bypass and policy-mismatched receipt replay
+  ---
+  duration_ms: 43.48476
+  type: 'test'
+  ...
+# Subtest: settled controlled late and failed outcomes close old work while retaining prior terminal outcomes
+ok 44 - settled controlled late and failed outcomes close old work while retaining prior terminal outcomes
+  ---
+  duration_ms: 128.815985
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2009.490914

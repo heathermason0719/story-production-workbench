@@ -1,0 +1,48 @@
+TAP version 13
+# (node:47664) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: two processes atomically compete for a shared one-call quota across split work
+ok 1 - two processes atomically compete for a shared one-call quota across split work
+  ---
+  duration_ms: 173.311833
+  type: 'test'
+  ...
+# Subtest: two trusted members in different processes preserve a conflict at the same control baseline
+ok 2 - two trusted members in different processes preserve a conflict at the same control baseline
+  ---
+  duration_ms: 151.04977
+  type: 'test'
+  ...
+# Subtest: ordered control-before-submit in separate processes never crosses launch boundary
+ok 3 - ordered control-before-submit in separate processes never crosses launch boundary
+  ---
+  duration_ms: 269.019538
+  type: 'test'
+  ...
+# Subtest: ordered submit-before-control records real local launch admission and subsequent cancel request
+ok 4 - ordered submit-before-control records real local launch admission and subsequent cancel request
+  ---
+  duration_ms: 272.374329
+  type: 'test'
+  ...
+# Subtest: process killed after launch leaves unknown and cannot cause automatic resubmission
+ok 5 - process killed after launch leaves unknown and cannot cause automatic resubmission
+  ---
+  duration_ms: 270.222291
+  type: 'test'
+  ...
+# Subtest: eight processes replay one result transaction and notification loss does not duplicate revisions
+ok 6 - eight processes replay one result transaction and notification loss does not duplicate revisions
+  ---
+  duration_ms: 326.489118
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1596.029937

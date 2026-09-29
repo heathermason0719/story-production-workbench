@@ -1,0 +1,109 @@
+TAP version 13
+# (node:37217) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: execution durable success requires a real validated registered artifact and keeps creator facts separate
+ok 1 - execution durable success requires a real validated registered artifact and keeps creator facts separate
+  ---
+  duration_ms: 78.388576
+  type: 'test'
+  ...
+# Subtest: execution validates bytes and sources, rejects fake completion fields and never completes a missing or corrupt artifact
+ok 2 - execution validates bytes and sources, rejects fake completion fields and never completes a missing or corrupt artifact
+  ---
+  duration_ms: 81.84745
+  type: 'test'
+  ...
+# Subtest: execution retries add independent Attempts; expired and wrong ownership are fenced, bounded retries never restart success
+ok 3 - execution retries add independent Attempts; expired and wrong ownership are fenced, bounded retries never restart success
+  ---
+  duration_ms: 207.959358
+  type: 'test'
+  ...
+# Subtest: execution two workers race, duplicate claims and result submissions produce one effective owner and one candidate
+ok 4 - execution two workers race, duplicate claims and result submissions produce one effective owner and one candidate
+  ---
+  duration_ms: 386.636985
+  type: 'test'
+  ...
+# Subtest: execution registration, projection, receipt and event faults roll back all success facts together
+ok 5 - execution registration, projection, receipt and event faults roll back all success facts together
+  ---
+  duration_ms: 89.228057
+  type: 'test'
+  ...
+# Subtest: execution two mock iterations in fresh processes bind predecessor and refreshed upstream snapshot within one responsibility
+ok 6 - execution two mock iterations in fresh processes bind predecessor and refreshed upstream snapshot within one responsibility
+  ---
+  duration_ms: 398.870552
+  type: 'test'
+  ...
+# Subtest: execution stale queued inputs stop dispatch; target competition preserves explicit P2b conflict without success or adoption
+ok 7 - execution stale queued inputs stop dispatch; target competition preserves explicit P2b conflict without success or adoption
+  ---
+  duration_ms: 132.221656
+  type: 'test'
+  ...
+# Subtest: execution trusted control is checked on every operation and replay, scope and public tool paths cannot self authorize
+ok 8 - execution trusted control is checked on every operation and replay, scope and public tool paths cannot self authorize
+  ---
+  duration_ms: 54.189664
+  type: 'test'
+  ...
+# Subtest: execution SIGKILL after persisted artifact keeps unfinished facts and retries with a new fenced Attempt
+ok 9 - execution SIGKILL after persisted artifact keeps unfinished facts and retries with a new fenced Attempt
+  ---
+  duration_ms: 1601.38083
+  type: 'test'
+  ...
+# Subtest: execution populated v8 upgrade and complete v9 restore preserve creator, candidate and unfinished attempt facts
+ok 10 - execution populated v8 upgrade and complete v9 restore preserve creator, candidate and unfinished attempt facts
+  ---
+  duration_ms: 409.295642
+  type: 'test'
+  ...
+# Subtest: execution identical worker labels and visible IDs cannot reuse a claim without its private capability
+ok 11 - execution identical worker labels and visible IDs cannot reuse a claim without its private capability
+  ---
+  duration_ms: 239.229123
+  type: 'test'
+  ...
+# Subtest: execution disk delay crossing lease expiry rolls back staged facts; explicit expiry reconciliation never redispatches
+ok 12 - execution disk delay crossing lease expiry rolls back staged facts; explicit expiry reconciliation never redispatches
+  ---
+  duration_ms: 281.970867
+  type: 'test'
+  ...
+# Subtest: execution backup rejects unrecorded failed and interrupted transitions
+ok 13 - execution backup rejects unrecorded failed and interrupted transitions
+  ---
+  duration_ms: 106.832036
+  type: 'test'
+  ...
+# Subtest: execution new Attempt always gets a fresh capability even if caller supplies a previous lease key
+ok 14 - execution new Attempt always gets a fresh capability even if caller supplies a previous lease key
+  ---
+  duration_ms: 62.864216
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=177
+# Subtest: execution scheduler reconciles expired exhausted Attempt before refusing another attempt
+ok 15 - execution scheduler reconciles expired exhausted Attempt before refusing another attempt
+  ---
+  duration_ms: 166.106928
+  type: 'test'
+  ...
+# Subtest: execution backup rejects false success, wrong provenance and broken event or artifact relationships
+ok 16 - execution backup rejects false success, wrong provenance and broken event or artifact relationships
+  ---
+  duration_ms: 70.346757
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4509.992152

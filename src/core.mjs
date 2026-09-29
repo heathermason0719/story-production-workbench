@@ -1,3 +1,7 @@
+import { controlSchema, controlCommands, controlQueries, validateControlCommand, validateControlQuery, validateControlPermissions, validateExecutionPolicy, authorizeControl, executeControl, queryControl } from './control.mjs';
+import { controlledCommands, validateControlledCommand, executeControlled, queryDispatch, authorizeControlled } from './execution-control.mjs';
+import { executionSchema, executionCommands, executionQueries, validateExecutionCommand, validateExecutionQuery, authorizeExecution, executeExecution, queryExecution, executionResponse } from './execution.mjs';
+import { createHmac } from 'node:crypto';
 import { candidateSchema, candidateQueries, validateAgentBinding, validateAgentCall, authorizeAgent, validateCandidateCommand, executeCandidate, validateCandidateQuery, queryCandidate } from './candidates.mjs';
 import { contextSchema, contextQueries, validateContextCommand, validateContextQuery, executeContext, queryContext } from './context.mjs';
 import { collaborationSchema, preserveConflict, conflictResult, queryConflicts } from './collaboration.mjs';
@@ -22,6 +26,9 @@ const parents = {
 const kinds = Object.keys(parents);
 const commands = ['createProject', 'renameProject', 'createObject', 'renameObject'];
 function validateCommand(c) {
+  if (plain(c) && controlledCommands.includes(c.type)) return validateControlledCommand(c);
+  if (plain(c) && controlCommands.includes(c.type)) return validateControlCommand(c);
+  if (plain(c) && executionCommands.includes(c.type)) return validateExecutionCommand(c);
   if (plain(c) && c.type === 'submitAgentCandidate') return validateCandidateCommand(c);
   if (plain(c) && c.type === 'createContextSnapshot') return validateContextCommand(c);
   if (plain(c) && draftCommands.includes(c.type)) return validateDraftCommand(c);
@@ -51,6 +58,8 @@ function validateCommand(c) {
   return hash(canonical(c));
 }
 function validateQuery(q) {
+  if (plain(q) && controlQueries.includes(q.type)) return validateControlQuery(q);
+  if (plain(q) && executionQueries.includes(q.type)) return validateExecutionQuery(q);
   if (plain(q) && candidateQueries.includes(q.type)) return validateCandidateQuery(q);
   if (plain(q) && contextQueries.includes(q.type)) return validateContextQuery(q);
   if (plain(q) && creationQueries.includes(q.type)) return validateCreationQuery(q);
@@ -136,12 +145,12 @@ export class Core {
             if (db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n) {
               fail('UNSUPPORTED_SCHEMA');
             }
-            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema);
-          } else if (![1,2,3,4,5,6,7,8].includes(version)) fail('UNSUPPORTED_SCHEMA');
+            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema + executionSchema + controlSchema);
+          } else if (![1,2,3,4,5,6,7,8,9,10].includes(version)) fail('UNSUPPORTED_SCHEMA');
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
         db.exec('PRAGMA journal_mode=WAL');
-      } else if (![1,2,3,4,5,6,7,8].includes(version)) fail('UNSUPPORTED_SCHEMA');
+      } else if (![1,2,3,4,5,6,7,8,9,10].includes(version)) fail('UNSUPPORTED_SCHEMA');
       // Additive local schema upgrade; never import donor data or rewrite P0a receipts.
       if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 1) {
         db.exec('BEGIN IMMEDIATE');
@@ -206,6 +215,24 @@ export class Core {
           db.exec('COMMIT');
         } catch(error) { db.exec('ROLLBACK');throw error; }
       }
+      if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 8) {
+        db.exec('BEGIN IMMEDIATE');
+        try {
+          const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();
+          if(owner && owner.id!==projectId) fail('PROJECT_MISMATCH');
+          if(db.prepare('PRAGMA user_version').get().user_version===8) db.exec(executionSchema);
+          db.exec('COMMIT');
+        } catch(error) { db.exec('ROLLBACK');throw error; }
+      }
+      if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 9) {
+        db.exec('BEGIN IMMEDIATE');
+        try {
+          const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();
+          if(owner && owner.id!==projectId) fail('PROJECT_MISMATCH');
+          if(db.prepare('PRAGMA user_version').get().user_version===9) db.exec(controlSchema);
+          db.exec('COMMIT');
+        } catch(error) { db.exec('ROLLBACK');throw error; }
+      }
       bindStore(db, join(directory, 'blobs'));
       return db;
     } catch (error) { db.close(); throw error; }
@@ -253,6 +280,43 @@ export class Core {
   execute(command) {
     return this.#execute(command);
   }
+  // Host config selects member actions; the caller cannot supply an actor.
+  // Keep this capability with the human controller, never in agent tools.
+  controlHost(permissions) {
+    validateControlPermissions(permissions);const frozen=structuredClone(permissions);
+    return Object.freeze({execute:(command,sessionToken)=>{
+      if(!plain(command)||!controlCommands.includes(command.type))fail('INVALID_CONTROL_COMMAND');
+      return this.#execute(structuredClone(command),undefined,undefined,undefined,{permissions:frozen,sessionToken});
+    }});
+  }
+  // A trusted local scheduler capability; do not give this host to executors.
+  executionHost(control) {
+    if(typeof control!=='function')fail('TRUSTED_EXECUTION_HOST_REQUIRED');
+    const hostSecret=token();
+    return Object.freeze({execute:(command,leaseKey)=>{
+      if(!plain(command)||!executionCommands.includes(command.type))fail('INVALID_EXECUTION_COMMAND');
+      validateExecutionCommand(command);
+      const claimKey=command.type==='claimExecutionWork'?createHmac('sha256',hostSecret).update(command.commandId).digest('hex'):null;
+      if(claimKey!==null&&(typeof claimKey!=='string'||!/^[a-f0-9]{64}$/.test(claimKey)))fail('INVALID_EXECUTION_OWNERSHIP');
+      return this.#execute(structuredClone(command),undefined,undefined,{control,leaseKey,claimKey});
+    }});
+  }
+  controlledExecutionHost(policy) {
+    validateExecutionPolicy(policy);const frozen=structuredClone(policy),hostSecret=token();
+    const host=(leaseKey,extra={})=>({control:frozen,leaseKey,claimKey:null,...extra});
+    return Object.freeze({execute:(command,leaseKey)=>{
+      if(!plain(command)||![...executionCommands,...controlledCommands.filter(x=>!['admitControlledSubmission','launchControlledSubmission'].includes(x))].includes(command.type))fail('INVALID_EXECUTION_COMMAND');
+      validateCommand(command);
+      if(['stageExecutionArtifact','completeExecutionAttempt','failExecutionAttempt'].includes(command.type))fail('CONTROLLED_RESULT_BOUNDARY_REQUIRED');
+      const claimKey=command.type==='claimExecutionWork'?createHmac('sha256',hostSecret).update(command.commandId).digest('hex'):null;
+      return this.#execute(structuredClone(command),undefined,undefined,host(leaseKey,{claimKey}));
+    },submit:(command,leaseKey,launch)=>{
+      if(command?.type!=='admitControlledSubmission'||typeof launch!=='function')fail('INVALID_CONTROLLED_COMMAND');
+      const admitted=this.#execute(structuredClone(command),undefined,undefined,host(leaseKey));
+      if(admitted.replayed)return admitted;
+      return this.#execute({...structuredClone(command),commandId:newId(),type:'launchControlledSubmission'},undefined,undefined,host(leaseKey,{launch}));
+    }});
+  }
   // Trusted host construction only. Pass the returned call surface, never Core,
   // a controller factory, storage paths or review capabilities, to an adapter.
   agentTools(binding, control) {
@@ -278,10 +342,12 @@ export class Core {
     if (typeof sessionToken !== 'string' || !/^[a-f0-9]{64}$/.test(sessionToken)) fail('INVALID_MEMBER_SESSION');
     return this.#execute(command, sessionToken);
   }
-  #execute(command, sessionToken, agent) {
+  #execute(command, sessionToken, agent, executionHost, controlHost) {
     let fingerprint = validateCommand(command);
     const { projectId, commandId, type, expectedVersion, payload: p } = command;
     if(type==='submitAgentCandidate'&&!agent)fail('TRUSTED_AGENT_HOST_REQUIRED',{locator:'command'});
+    if([...executionCommands,...controlledCommands].includes(type)&&!executionHost)fail('TRUSTED_EXECUTION_HOST_REQUIRED');
+    if(controlCommands.includes(type)&&!controlHost)fail('TRUSTED_CONTROL_HOST_REQUIRED');
     const db = this.#open(projectId, type === 'createProject');
     let committed=false;
     try {
@@ -292,6 +358,10 @@ export class Core {
         if (exists && exists.id !== projectId) fail('PROJECT_MISMATCH');
         if (!exists && type !== 'createProject') fail('PROJECT_NOT_FOUND');
         const authorization=agent?authorizeAgent(db,agent,'submitCandidate'):null;
+        const executionAuthorization=executionHost&&executionCommands.includes(type)?authorizeExecution(db,command,executionHost):null;
+        if(executionHost&&controlledCommands.includes(type))authorizeControlled(db,command,executionHost);
+        const controller=controlHost?authorizeControl(db,command,controlHost):null;
+        if(controller)fingerprint=hash(canonical({fingerprint,actorId:controller.actorId,mode:'human-control'}));
         if(agent)fingerprint=hash(canonical({fingerprint,binding:agent.binding,mode:'agent-candidate'}));
         // Authenticate even cached human edits. Bind replay to the member, not a
         // renewable credential; never store the session token in an event/receipt.
@@ -301,7 +371,9 @@ export class Core {
         if (receipt) {
           if (receipt.fingerprint !== fingerprint) fail('IDEMPOTENCY_CONFLICT');
           db.exec('COMMIT');committed=true;
-          return conflictResult(JSON.parse(receipt.result));
+          const result=conflictResult(JSON.parse(receipt.result));
+          if(type==='admitControlledSubmission')return {...result,replayed:true};
+          return executionHost?executionResponse(db,command,executionHost,result):result;
         }
         const actor = reviewCommands.includes(type) ? consumeGrant(db,command) : null;
         let result;
@@ -324,6 +396,25 @@ export class Core {
           db.prepare('INSERT INTO objects VALUES (?, ?, ?, ?, ?, ?, 1)').run(
             objectId, projectId, p.kind, p.name, p.displayNumber ?? null, parentId);
           result = this.#object(db, objectId, projectId);
+        } else if (controlCommands.includes(type)) {
+          result=executeControl(db,command,controller);
+        } else if ([...executionCommands,...controlledCommands].includes(type)) {
+          // Child context/candidate commands use the same transaction and the
+          // same validators and receipts as their existing public boundaries.
+          const dispatch=(child,childAgent,childHost)=>{
+            let fp=validateCommand(child),value;
+            if(child.type==='createContextSnapshot') value=executeContext(db,child);
+            else if(child.type==='submitAgentCandidate'&&childAgent) {
+              const authorized=authorizeAgent(db,childAgent,'submitCandidate');
+              fp=hash(canonical({fingerprint:fp,binding:childAgent.binding,mode:'agent-candidate'}));
+              value=executeCandidate(db,child,childAgent,authorized);
+            } else if(executionCommands.includes(child.type)&&childHost) {
+              const authorized=authorizeExecution(db,child,childHost);
+              value=executeExecution(db,child,childHost,authorized,dispatch);
+            } else fail('INVALID_COMMAND');
+            recordReceipt(db,child,fp,value);return value;
+          };
+          result=controlledCommands.includes(type)?executeControlled(db,command,executionHost,dispatch):executeExecution(db,command,executionHost,executionAuthorization,dispatch);
         } else if (type === 'submitAgentCandidate') {
           result = executeCandidate(db,command,agent,authorization);
         } else if (type === 'createContextSnapshot') {
@@ -344,12 +435,10 @@ export class Core {
             .run(p.name, Object.hasOwn(p, 'displayNumber') ? p.displayNumber : current.displayNumber, p.objectId, projectId);
           result = this.#object(db, p.objectId, projectId);
         }
-        const json = JSON.stringify(result);
-        db.prepare('INSERT INTO receipts VALUES (?, ?, ?)').run(commandId, fingerprint, json);
-        db.prepare('INSERT INTO events(command_id, type, subject_id, result) VALUES (?, ?, ?, ?)')
-          .run(commandId, type, result.objectId ?? projectId, json);
+        recordReceipt(db,command,fingerprint,result);
         db.exec('COMMIT');committed=true;
-        return conflictResult(result);
+        if(type==='admitControlledSubmission')return {...result,replayed:false};
+        return executionHost?executionResponse(db,command,executionHost,result):conflictResult(result);
       } catch (error) { if(!committed) db.exec('ROLLBACK'); throw error; }
     } finally { db.close(); }
   }
@@ -367,6 +456,18 @@ export class Core {
       const project = this.#project(db, projectId);
       if(agent)authorizeAgent(db,agent,tool);
       const author=sessionToken===undefined?null:memberAuthor(db,sessionToken);
+      if (controlQueries.includes(type)) return queryControl(db,query);
+      if (executionQueries.includes(type)) {
+        const result=queryExecution(db,query);
+        if(type==='executionRun') {
+          const basis=result.events.find(e=>e.kind==='createExecutionRun')?.payload.basis;
+          if(basis?.schema==='persistent-execution-control/v1')result.executor={schema:'agent-executor/v1',...basis.candidateBasis.policy.executor,capabilities:'consult-adapter-probe'};
+          for(const w of result.workItems)for(const a of w.attempts) {
+            const runtime=queryDispatch(db,a.attemptId);if(runtime)a.runtime=runtime;
+          }
+        }
+        return result;
+      }
       if (candidateQueries.includes(type)) return queryCandidate(db,query,agent?.binding);
       if (contextQueries.includes(type)) return queryContext(db,query);
       if (['workspaceOverview','workspaceReading'].includes(type)) return queryOrganization(db,query,project);
@@ -393,4 +494,10 @@ export class Core {
           query.parentId ?? null, query.parentId ?? null, query.limit ?? 100).map(row => ({ ...row }));
     } finally { db.close(); }
   }
+}
+function recordReceipt(db,command,fingerprint,result) {
+  const json=JSON.stringify(result);
+  db.prepare('INSERT INTO receipts VALUES (?, ?, ?)').run(command.commandId,fingerprint,json);
+  db.prepare('INSERT INTO events(command_id, type, subject_id, result) VALUES (?, ?, ?, ?)')
+    .run(command.commandId,command.type,result.objectId??command.projectId,json);
 }

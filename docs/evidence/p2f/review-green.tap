@@ -1,0 +1,324 @@
+TAP version 13
+# (node:48843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: narrowing cannot add tools iterations or descendants and only changes selected responsibility
+ok 1 - narrowing cannot add tools iterations or descendants and only changes selected responsibility
+  ---
+  duration_ms: 55.154781
+  type: 'test'
+  ...
+# Subtest: override expiration never resurrects an old control hash or a superseded instruction
+ok 2 - override expiration never resurrects an old control hash or a superseded instruction
+  ---
+  duration_ms: 40.579841
+  type: 'test'
+  ...
+# Subtest: default delegation alone grants neither calls nor adoption and hard unknown amount caps are rejected
+ok 3 - default delegation alone grants neither calls nor adoption and hard unknown amount caps are rejected
+  ---
+  duration_ms: 36.059772
+  type: 'test'
+  ...
+# Subtest: expired grants changed models stale materials and altered input hashes are blocked before process launch
+ok 4 - expired grants changed models stale materials and altered input hashes are blocked before process launch
+  ---
+  duration_ms: 60.627321
+  type: 'test'
+  ...
+# Subtest: call and concurrent caps are shared by split runs and retries while unknown retains its slot
+ok 5 - call and concurrent caps are shared by split runs and retries while unknown retains its slot
+  ---
+  duration_ms: 110.308928
+  type: 'test'
+  ...
+# Subtest: takeover manual continuation and exact redelegation preserve old queue and require fresh authorization
+ok 6 - takeover manual continuation and exact redelegation preserve old queue and require fresh authorization
+  ---
+  duration_ms: 82.186828
+  type: 'test'
+  ...
+# (node:48844) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: controlled candidate rollback at revisions
+ok 7 - controlled candidate rollback at revisions
+  ---
+  duration_ms: 108.052573
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at agent_candidates
+ok 8 - controlled candidate rollback at agent_candidates
+  ---
+  duration_ms: 85.763526
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at execution_deliveries
+ok 9 - controlled candidate rollback at execution_deliveries
+  ---
+  duration_ms: 77.598663
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at receipts
+ok 10 - controlled candidate rollback at receipts
+  ---
+  duration_ms: 70.950687
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at events
+ok 11 - controlled candidate rollback at events
+  ---
+  duration_ms: 77.803898
+  type: 'test'
+  ...
+# Subtest: control command and cancellation intents roll back together on event failure
+ok 12 - control command and cancellation intents roll back together on event failure
+  ---
+  duration_ms: 50.360499
+  type: 'test'
+  ...
+# Subtest: backup rejects drifted controlled status rather than interpreting unknown as retryable failure
+ok 13 - backup rejects drifted controlled status rather than interpreting unknown as retryable failure
+  ---
+  duration_ms: 49.278582
+  type: 'test'
+  ...
+# (node:48845) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: two processes atomically compete for a shared one-call quota across split work
+ok 14 - two processes atomically compete for a shared one-call quota across split work
+  ---
+  duration_ms: 213.741845
+  type: 'test'
+  ...
+# Subtest: two trusted members in different processes preserve a conflict at the same control baseline
+ok 15 - two trusted members in different processes preserve a conflict at the same control baseline
+  ---
+  duration_ms: 179.146335
+  type: 'test'
+  ...
+# Subtest: ordered control-before-submit in separate processes never crosses launch boundary
+not ok 16 - ordered control-before-submit in separate processes never crosses launch boundary
+  ---
+  duration_ms: 274.586887
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/control-races.test.mjs:29:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'STALE_EXECUTION_LEASE'
+    - 'CONTROL_NOT_CURRENT'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'CONTROL_NOT_CURRENT'
+  actual: 'STALE_EXECUTION_LEASE'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/control-races.test.mjs:33:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ordered submit-before-control records real local launch admission and subsequent cancel request
+ok 17 - ordered submit-before-control records real local launch admission and subsequent cancel request
+  ---
+  duration_ms: 271.757437
+  type: 'test'
+  ...
+# Subtest: process killed after launch leaves unknown and cannot cause automatic resubmission
+ok 18 - process killed after launch leaves unknown and cannot cause automatic resubmission
+  ---
+  duration_ms: 269.753665
+  type: 'test'
+  ...
+# Subtest: eight processes replay one result transaction and notification loss does not duplicate revisions
+ok 19 - eight processes replay one result transaction and notification loss does not duplicate revisions
+  ---
+  duration_ms: 320.357776
+  type: 'test'
+  ...
+# (node:48846) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: control accepts only configured trusted member commands, never ordinary execute
+ok 20 - control accepts only configured trusted member commands, never ordinary execute
+  ---
+  duration_ms: 46.421454
+  type: 'test'
+  ...
+# Subtest: control local takeover preserves unrelated scope and default through reopen
+ok 21 - control local takeover preserves unrelated scope and default through reopen
+  ---
+  duration_ms: 45.817466
+  type: 'test'
+  ...
+# Subtest: control conflicting members retain both instructions without silently applying stale one
+ok 22 - control conflicting members retain both instructions without silently applying stale one
+  ---
+  duration_ms: 39.703696
+  type: 'test'
+  ...
+# Subtest: control restoring default content creates a new record and redelegation requires exact start
+ok 23 - control restoring default content creates a new record and redelegation requires exact start
+  ---
+  duration_ms: 50.955618
+  type: 'test'
+  ...
+# Subtest: control v9 migration and backup preserve history while old member sessions stay disabled
+ok 24 - control v9 migration and backup preserve history while old member sessions stay disabled
+  ---
+  duration_ms: 228.166191
+  type: 'test'
+  ...
+# (node:48847) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: trusted runner routes actual executor events and output through durable observation and candidate boundary
+ok 25 - trusted runner routes actual executor events and output through durable observation and candidate boundary
+  ---
+  duration_ms: 100.10793
+  type: 'test'
+  ...
+# Subtest: durable takeover interrupts a submitted process and retains unconfirmed cancellation
+ok 26 - durable takeover interrupts a submitted process and retains unconfirmed cancellation
+  ---
+  duration_ms: 77.457861
+  type: 'test'
+  ...
+# Subtest: formed output survives controller failure before candidate transaction and model session loss
+ok 27 - formed output survives controller failure before candidate transaction and model session loss
+  ---
+  duration_ms: 81.649232
+  type: 'test'
+  ...
+# Subtest: known prepare failure settles before-launch failure and frees only concurrent capacity
+ok 28 - known prepare failure settles before-launch failure and frees only concurrent capacity
+  ---
+  duration_ms: 65.130927
+  type: 'test'
+  ...
+# (node:48848) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: controlled execution multi-step proposals share one grant and never adopt
+ok 29 - controlled execution multi-step proposals share one grant and never adopt
+  ---
+  duration_ms: 118.444761
+  type: 'test'
+  ...
+# Subtest: controlled submission fences takeover before launch and preserves unrelated responsibility
+not ok 30 - controlled submission fences takeover before launch and preserves unrelated responsibility
+  ---
+  duration_ms: 65.931607
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/execution-control.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      Comparison {
+    +   code: 'STALE_EXECUTION_LEASE'
+    -   code: 'CONTROL_NOT_CURRENT'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'CONTROL_NOT_CURRENT'
+  actual:
+  error: 'STALE_EXECUTION_LEASE'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    active (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution-control.mjs:47:104)
+    executeControlled (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution-control.mjs:52:5)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:417:52)
+    Object.submit (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:315:35)
+    Object.submit (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/control-fixture.mjs:36:60)
+    assert.throws.code (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/execution-control.test.mjs:20:23)
+    getActual (node:assert:609:5)
+    Function.throws (node:assert:757:24)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/execution-control.test.mjs:20:10)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/execution-control.test.mjs:20:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: controlled submitted work retains cancel intent and idempotent late output without moving head
+ok 31 - controlled submitted work retains cancel intent and idempotent late output without moving head
+  ---
+  duration_ms: 87.210287
+  type: 'test'
+  ...
+# Subtest: controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback
+ok 32 - controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback
+  ---
+  duration_ms: 62.675674
+  type: 'test'
+  ...
+# Subtest: controlled result and control history survive backup with no old execution capability
+not ok 33 - controlled result and control history survive backup with no old execution capability
+  ---
+  duration_ms: 79.589474
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/execution-control.test.mjs:44:1'
+  failureType: 'testCodeFailure'
+  error: 'EXECUTION_RELATION_MISMATCH'
+  code: 'EXECUTION_RELATION_MISMATCH'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    bad (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution.mjs:265:17)
+    validateExecutionFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution.mjs:303:329)
+    validateFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:122:3)
+    createBackup (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:285:53)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/execution-control.test.mjs:46:74)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+  ...
+# Subtest: controlled output is durably observed before candidate commit and can be recovered without model session
+ok 34 - controlled output is durably observed before candidate commit and can be recovered without model session
+  ---
+  duration_ms: 62.811115
+  type: 'test'
+  ...
+# Subtest: controlled host rejects artifact bypass and policy-mismatched receipt replay
+ok 35 - controlled host rejects artifact bypass and policy-mismatched receipt replay
+  ---
+  duration_ms: 43.802499
+  type: 'test'
+  ...
+# Subtest: settled controlled late and failed outcomes close old work while retaining prior terminal outcomes
+not ok 36 - settled controlled late and failed outcomes close old work while retaining prior terminal outcomes
+  ---
+  duration_ms: 77.36962
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/execution-control.test.mjs:66:1'
+  failureType: 'testCodeFailure'
+  error: 'EXECUTION_RELATION_MISMATCH'
+  code: 'EXECUTION_RELATION_MISMATCH'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    bad (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution.mjs:265:17)
+    validateExecutionFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution.mjs:303:329)
+    validateFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:122:3)
+    createBackup (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:285:53)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/execution-control.test.mjs:72:58)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 32
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1682.310078

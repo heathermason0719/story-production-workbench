@@ -1,0 +1,31 @@
+TAP version 13
+# (node:49329) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: legacy synthetic failure reason beginning controlled remains valid backup history
+not ok 1 - legacy synthetic failure reason beginning controlled remains valid backup history
+  ---
+  duration_ms: 80.302543
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/control-faults.test.mjs:29:1'
+  failureType: 'testCodeFailure'
+  error: 'EXECUTION_RELATION_MISMATCH'
+  code: 'EXECUTION_RELATION_MISMATCH'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    bad (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution.mjs:265:17)
+    validateExecutionFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution.mjs:303:329)
+    validateFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:122:3)
+    createBackup (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:285:53)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/control-faults.test.mjs:32:15)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 216.791106

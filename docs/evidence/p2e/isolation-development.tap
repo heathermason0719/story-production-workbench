@@ -1,0 +1,37 @@
+TAP version 13
+# Subtest: Codex process OS profile denies authority data human credentials unrelated materials and shell execution
+not ok 1 - Codex process OS profile denies authority data human credentials unrelated materials and shell execution
+  ---
+  duration_ms: 42.969379
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/codex-isolation.test.mjs:9:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    dyld[46378]: Library not loaded: @rpath/libnode.127.dylib
+      Referenced from: <9872E358-3320-3218-AEC6-A6D6EA984F84> /usr/local/Cellar/node@22/22.23.2_1/bin/node
+      Reason: tried: '/usr/local/Cellar/node@22/22.23.2_1/bin/libnode.127.dylib' (no such file), '/usr/local/Cellar/node@22/22.23.2_1/bin/../lib/libnode.127.dylib' (file system sandbox blocked open()), '/usr/local/Cellar/node@22/22.23.2_1/bin/libnode.127.dylib' (no such file), '/usr/local/Cellar/node@22/22.23.2_1/bin/../lib/libnode.127.dylib' (file system sandbox blocked open())
+    
+    
+    null !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/codex-isolation.test.mjs:24:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 167.79251

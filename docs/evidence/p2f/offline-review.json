@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "scenarios": [],
+  "error": {
+    "message": "EXECUTION_RELATION_MISMATCH",
+    "code": "EXECUTION_RELATION_MISMATCH",
+    "stack": "Error: EXECUTION_RELATION_MISMATCH\n    at fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)\n    at bad (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution.mjs:265:17)\n    at validateExecutionFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution.mjs:303:329)\n    at validateFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:122:3)\n    at createBackup (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:285:53)\n    at file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p2f/demo.mjs:29:53\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)"
+  }
+}

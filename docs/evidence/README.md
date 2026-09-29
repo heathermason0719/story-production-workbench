@@ -469,3 +469,73 @@ v8新增关系涉及Core事务分派/幂等与备份，因此升级到本包多�
 独立只读审查覆盖稳定src/candidates.mjs、Core/backup差异及本包测试，未发现可操作问题；不以审查意见代替上述运行证据。局限：宿主必须只交付受限call对象；不防同OS用户任意执行/直写DB，不证明真实模型抗提示注入、真实创作质量、真人使用或任意断电矩阵。无P2c任务、P2d真实委派/额度、P2e适配器、P3视听schema或真实外部调用；所有合成依据均不是真实当前授权。
 
 治理验证见[governance.json](p2b/governance.json)，命令 `python3 -B docs/evidence/verify.py`；只验证供体身份和Markdown本地文件链接，不验证锚点、网络链接或业务语义。后续复验仅stdout或新文件名，不覆盖本目录及旧证据。最终收口只更新CURRENT和本索引，产品/测试/验收器/合同的最终散列仍与results一致。
+
+
+## E26 P2c 最小持久执行闭环与 mock 执行器
+
+[最终结果](p2c/results.json)与[stderr](p2c/results.stderr)来自`node docs/evidence/p2c/verify.mjs`（等价`npm run evidence:p2c`），退出0、results.passed=true。Node v22.23.2、内置SQLite、OS与Chrome版本、全部绑定文件SHA256、合成输入、命令、退出码、stdout/stderr及验证局限均在结果中；targetUnchangedDuringRun=true。最后仅CURRENT与本索引收口，不改已绑定的产品/测试/脚本/领域合同。
+
+| Gate | 成立依据与结果字段 |
+|---|---|
+| P2c-01 持久执行 | 通过。focused的真实产物、字节/来源校验、独立Attempt和强退测试；demo.first/second/pending保存准确快照、职责/合成控制、Run/WorkItem/Attempt、进度事件与产物。缺产物、损坏字节、伪status/exitCode不能完成；失败/未完成只有保留产物，不伪造候选 |
+| P2c-02 领取收尾 | 通过。competition为20轮各双worker领取及8进程结果重放，单一有效归属/单候选；私有领取凭据不靠worker名称或可见ID，重试新Attempt/新凭据，过期与错误归属拒绝。focused的六处候选/状态/收据/事件故障、IO跨租期、耗尽对账、幂等及P2b冲突/父链/Selection回归；22项本包变异全检出 |
+| P2c-03 连续工作 | 通过。demo零集短片/60集连载局部范围均由两次全新子进程完成同一有界职责，无中途人审点击；第二次工作引用前次准确candidateId/Revision和新ContextSnapshot，改版参考进入新输入，旧输入不变。第三进程读取completed后不派发。职责/材料范围未扩大，批准/正式采用不变 |
+| P2c-04 事实恢复 | 通过。demo真实Chrome关页与权威宿主重开；focused SIGKILL保留未完成产物。demo.isolation在OS禁原根、禁网络下分别恢复30表、9/68个blob和9项查询，全部业务事实/字节相同，含失败和未完成产物、P0/P1/P2a/P2b作者、草稿、冲突全文、父链、批准与Selection；凭据按合同禁用。恢复后的completed mock step不写入，读取未完成事实不续派发，原执行凭据不能在恢复库写入 |
+
+[测试](../../tests/execution.test.mjs)、[合成fixture](../../tests/execution-fixture.mjs)、[独立进程入口](../../tests/execution-worker.mjs)、[验收器](p2c/verify.mjs)与[UI/恢复示例](p2c/demo.mjs)可复现。最终本包16项/177次断言，全套164项/1838次断言，全部零失败/零跳过。suite覆盖P0身份/隔离、事务/幂等、修订/可信人审、存储/sidecar/备份，P1文档/组织/草稿/协作/工作区，P2a准确上下文和P2b全部候选行为；新带内容v8升级/旧包保全与既有v1～v7回归通过。旧测试只调整新schema断言、真实旧schema fixture移表；p0d-support对执行凭据散列像会话凭据一样单独排除业务事实比较，另有凭据禁用和原key拒绝断言。
+
+smoke是五项现有行为测试/42次断言，具体pattern/命令在results.smoke：项目隔离、规范化幂等、不可变正文和决定、事件失败回滚批准、候选/预览/批准/采用分离。syntax仅源码/测试/新脚本语法，不冒充功能检查。results.p2b完整嵌套原`evidence:p2b`，含其全部22项变异及真实P1人审比较/独立批准采用/恢复，不删旧gate。
+
+本包涉及lease、Core子命令/事务收尾与备份闭包，故升级到二十轮本包竞争、八路结果重放、后段故障注入、慢磁盘、SIGKILL及完整v9 OS恢复。未改变旧SQLite/sidecar/锁策略，未发现相关新竞态；没有运行旧P0百轮压力或完整P1f历史嵌套组合，不将旧结果计为本轮通过。SQLite仍有ExperimentalWarning；这些合成验收不等于任意断电矩阵或真实媒体体量。
+
+[独立只读审查记录](p2c/review.json)保存各次稳定目标的散列与结论：首次发现归属凭据、IO后lease及失败事件校验三处缺口；复审发现新claim复用旧key和耗尽过期状态两处边界，全部补回归后修复，最终16项通过、复审无可操作发现。审查只是补充，不代替gate证据。
+
+保留的非最终运行如下，不覆盖旧证据：
+
+| 记录 | 命令、退出码与局限 |
+|---|---|
+| [initial-red.tap](p2c/initial-red.tap) | 本包首条测试，退出1，executionHost尚未实现 |
+| [development-tests.tap](p2c/development-tests.tap) | 本包开发测试，退出1；100ms强退fixture在子进程存产物前lease已过期，未判产品故障，改为充分启动时间并等待实际截止点 |
+| [development-tests-2.tap](p2c/development-tests-2.tap)、[review-baseline.tap](p2c/review-baseline.tap) | 当时11项测试退出0；不代表后续审查问题不存在 |
+| [initial-regression.tap](p2c/initial-regression.tap) | `npm test`退出1，158/159通过；唯一失败是外层沙箱拒绝sandbox_apply。宿主最终同gate通过，未删除/弱化隔离器 |
+| [host-demo.json](p2c/host-demo.json)、[stderr](p2c/host-demo.stderr) | 初版双场景Chrome/OS恢复退出0；[短片截图](p2c/screenshots/short-execution-candidate.png)与[连载截图](p2c/screenshots/serial-execution-candidate.png)记录P1候选载体，不是执行控制UI；最终恢复证据以results.demo为准 |
+| [initial-validation.json](p2c/initial-validation.json)、[stderr](p2c/initial-validation.stderr) | 初验退出1；159全套、smoke、demo、原P2b、20轮并发通过，15/16变异计为检出。早完成变异导致后继缺失TypeError而非明确断言，补workItems.length断言后最终检出 |
+| [review-fixes.tap](p2c/review-fixes.tap)、[review-validation.json](p2c/review-validation.json)、[stderr](p2c/review-validation.stderr) | 第一轮审查修复后14项/当时162全套、20变异全部通过；后续复审又确认两处边界，未以此提前收口 |
+| [review-edge-red.tap](p2c/review-edge-red.tap)、[review-edge-green.tap](p2c/review-edge-green.tap) | 旧key复用/耗尽running两项回归先退出1捕获缺陷，修复后16项退出0。最终另由results绑定稳定源码全面复验 |
+
+治理证据见[governance.json](p2c/governance.json)，命令`python3 -B docs/evidence/verify.py`验证供体身份与Markdown本地文件链接；不检查锚点/网络链接/设计语义。E13～E25与供体保持原样，不改写历史散列。后续复验使用stdout或新的结果路径。
+
+可复用边界为Core.executionHost(control)、executionRun/executionRuns、准确P2a快照、P2b受限候选接收、Attempt限定progress/artifact回调和v9备份。当前只有合成控制的单目标完整文字mock，1～10次迭代、每项1～5次Attempt；不含P2d真实委派/覆盖/ProductionAuthorization/额度、P2e Codex适配、P2f完整暂停取消接管重连、P2g执行UI、媒体DAG或工业调度。无真实材料/凭据外发、真实费用、commit、push或发布；完成P2c后停止。
+
+## E27 P2d～P2f 持久控制、真实 Codex 与介入恢复
+
+[统一最终结果](p2f/results.json)与[stderr](p2f/results.stderr)来自 `node docs/evidence/p2f/verify.mjs`（等价 `npm run evidence:p2f`），退出0、results.passed=true、targetUnchangedDuringRun=true。结果绑定当前源码/测试/脚本/合同SHA256、Node v22.23.2、SQLite和OS环境、准确命令/退出码/stdout/stderr；最后只更新CURRENT和本索引。源码与真实记录的散列相符。完整gate映射在results.gates。
+
+| Gate | 结论及可复现证据 |
+|---|---|
+| P2d-01 默认与覆盖 | 通过；focused中control/control-boundaries验证可信成员、原指令/范围/持续条件/替代关系、局部覆盖/收窄及旧控制失效 |
+| P2d-02 连续自主 | 通过；execution-control在同一授权中完成两次准确候选迭代，每次重新核验输入/职责，派生仍共享cap，无逐步人审 |
+| P2d-03 权限与额度 | 通过；过期/撤销、模型/输入hash/材料/输出范围拒绝，跨Run/重试共用调用/并发cap；unknown占额，非空金额硬cap拒绝 |
+| P2d-04 三层分离 | 通过；默认职责、外部调用、人审批准/采用独立；Agent与资料不能自授权，草稿/Selection不变 |
+| P2d-05 并发恢复 | 通过；两成员/两进程同基线保留冲突，v9升级及旧v1～v8回归、完整控制历史离线恢复，旧会话禁用 |
+| P2e-01 协议 | 通过；分段UTF-8/JSONL、未知事件、异常退出、空输出/坏schema、认证/限流/能力错误fixture；真实录制时间戳误判回归 |
+| P2e-02 有界资源 | 通过；生产macOS默认拒绝profile的C探针证实DB/人审/无关材料读写及shell执行拒绝；真实进程沿相同profile运行 |
+| P2e-03 控制联通 | 通过；持久取消经runner传到真实Codex SIGTERM，返回unknown/cancel_requested，本地已停、远端未确认 |
+| P2e-04 来源 | 通过；[真实成功](p2e/real-final.json)和[真实取消](p2e/real-cancel-final.json)绑定当前源码、CLI/模型/适配器、准确输入、Attempt、事件/输出/session/可得usage；全局关键文件未变 |
+| P2f-01 介入定序 | 通过；competition十轮各自包含双成员、共享cap、介入先/启动先屏障、启动后强退和八进程结果重放；无关职责继续 |
+| P2f-02 晚到保全 | 通过；完整/部分产物独立持久、late来源可查，原失败/取消终态不被覆盖，候选事务故障回滚、不写草稿/采用 |
+| P2f-03 重新委派 | 通过；人工准确续写后新控制/新许可从指定Revision继续，旧队列不复活；offline含恢复后的相同路径 |
+| P2f-04 故障恢复 | 通过；领取、启动后失联、产物观察/候选事务前后、提交后通知丢失、模型会话丢失均覆盖；unknown不重发、成功不重做 |
+| P2f-05 离线继续 | 通过；offline两场景禁原根/禁网络，全部初始事实/字节/查询相等；接管/收窄保持，无关职责在原cap内mock继续，明确重新委派后可继续 |
+
+本轮全套210项零失败，focused覆盖新增控制链，五项现有smoke覆盖身份/项目隔离、不可变修订、事务回滚/幂等和保存/批准/采用分离；13项新增变异全部检出。完整原P2a验收15项变异、原P2c22项变异/20轮双worker与八进程重放，以及其中嵌套的P2b22项变异/真实Chrome候选比较/人审/恢复均通过，原验收器未被削弱。修改面涉及控制、事务和备份，因此升级到这些针对性竞态/故障/恢复；没有改旧sidecar/锁策略或出现相关新竞态，未重跑旧P0百轮压力或完整P1f组合。
+
+[领域合同](../domain.md#p2d～p2f-持久控制受控执行与介入恢复合同)说明不可变控制事实、共享提交机会与当前许可；[架构](../architecture.md#p2d～p2f-控制链与真实适配落点)说明OS隔离与提交顺序；[A17](../DECISIONS.md#a17-p2控制事实提交占额与保守恢复)保存unknown/部分产物的保守取舍。核心文件为[control](../../src/control.mjs)、[execution-control](../../src/execution-control.mjs)、[runner](../../src/controlled-runner.mjs)、[protocol](../../src/codex-protocol.mjs)、[Codex执行器](../../src/codex-executor.mjs)。新CLI探针只有显式 `node docs/evidence/p2e/real.mjs --real [--cancel]` 才调用真实账户；日常验收仅核验已存真实记录，不重复调用模型。
+
+真实成功链：ContextSnapshot `40073bcf-70cf-4d06-aa0e-caafb2cadeeb`，inputHash `07d7284fbc597096ef8574751241b77129c30368a81129b81fff5516b298ac3a`，Attempt `f5ada0b4-4a32-4df1-ae89-dcf53a74f6d1`，Codex 0.158.0 / gpt-6-astra / adapter 1，session `01a0eddd-aaab-7e13-b888-ee728a1b5cca`，候选 `88ce4c7d-43b1-43bc-afb2-abf782152c9b`，Revision `b5682c79-264e-423c-96a8-4e39c56506cc`。实际usage为input 10166/cached 0/output 237，金额null。真实取消Attempt `a5c076f4-65b8-4d69-ba00-737c2cc1fe8a` 经SIGTERM停止，usage/金额null，仍为cancel_requested。这两份是实际调用；其他全套、并发、故障和离线继续均为合成fixture/mock，不是创作质量验收。
+
+[只读审查记录](p2f/review.json)包含三轮稳定快照散列：四项具体问题分别为准备失败占额、晚到本地终态、旧错误文字兼容和中断部分输出；都有失败回归及修复，最终复审无可操作发现。审查补充gate，不替代运行证据。
+
+本轮失败和开发结果保留，不覆盖：[开始时工作树散列](p2d/baseline.json)包含用户已有未提交P2c；baseline-tests的单个嵌套sandbox限制由同gate宿主复验排除。P2e real-development-1～4为CLI初始化失败，5为实际模型完成但时间戳误判，6为开发版完整成功；real-cancel-development-1为开发版真实取消。isolation-development为C探针前的Node动态库限制，后续生产profile C探针通过。P2f [review-red](p2f/review-red.tap)、[partial-red](p2f/partial-red.tap)、[legacy-reason-red](p2f/legacy-reason-red.tap)捕获审查问题；offline-development-1是验收脚本宿主配置错误，后续修正脚本通过。[initial-validation](p2f/initial-validation.json)保留全行为通过但两项变异未达标的初验（含npm原始前缀），补充持久控制分支和显式late断言后最终通过。其余开发记录仅对当时目标有效，不替代results。
+
+[治理结果](p2f/governance-final.json)检查供体身份和Markdown本地文件链接；[收尾保全检查](p2f/preservation.json)核对190个历史证据及最终源码/真实证据散列。未改供体、未覆盖历史失败或证据、未git add/commit/push/merge/tag/deploy。当前仅本机macOS/既有账户的有界文字工程能力，不承诺原始HTTP请求/金额硬封顶、任意远端取消/退款、敌对同OS用户隔离或任意断电矩阵；P2g/P2h、远程身份、P3/P4媒体均未进入。

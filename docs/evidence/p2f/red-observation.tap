@@ -1,0 +1,99 @@
+TAP version 13
+# (node:47157) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: controlled execution multi-step proposals share one grant and never adopt
+not ok 1 - controlled execution multi-step proposals share one grant and never adopt
+  ---
+  duration_ms: 55.687122
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/execution-control.test.mjs:8:1'
+  failureType: 'testCodeFailure'
+  error: 'CONTROLLED_RESULT_BOUNDARY_REQUIRED'
+  code: 'CONTROLLED_RESULT_BOUNDARY_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    authorizeExecution (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution.mjs:100:119)
+    executeControlled (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution-control.mjs:83:29)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:417:52)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:312:27)
+    call (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/control-fixture.mjs:35:40)
+    Object.deliver (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/control-fixture.mjs:39:27)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/execution-control.test.mjs:10:70)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+  ...
+# Subtest: controlled submission fences takeover before launch and preserves unrelated responsibility
+not ok 2 - controlled submission fences takeover before launch and preserves unrelated responsibility
+  ---
+  duration_ms: 59.803014
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/execution-control.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: 'CONTROLLED_RESULT_BOUNDARY_REQUIRED'
+  code: 'CONTROLLED_RESULT_BOUNDARY_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    authorizeExecution (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution.mjs:100:119)
+    executeControlled (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution-control.mjs:83:29)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:417:52)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:312:27)
+    call (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/control-fixture.mjs:35:40)
+    Object.deliver (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/control-fixture.mjs:39:27)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/execution-control.test.mjs:22:30)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+  ...
+# Subtest: controlled submitted work retains cancel intent and idempotent late output without moving head
+ok 3 - controlled submitted work retains cancel intent and idempotent late output without moving head
+  ---
+  duration_ms: 63.149136
+  type: 'test'
+  ...
+# Subtest: controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback
+ok 4 - controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback
+  ---
+  duration_ms: 53.675592
+  type: 'test'
+  ...
+# Subtest: controlled result and control history survive backup with no old execution capability
+ok 5 - controlled result and control history survive backup with no old execution capability
+  ---
+  duration_ms: 128.217648
+  type: 'test'
+  ...
+# Subtest: controlled output is durably observed before candidate commit and can be recovered without model session
+not ok 6 - controlled output is durably observed before candidate commit and can be recovered without model session
+  ---
+  duration_ms: 39.186678
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/execution-control.test.mjs:51:1'
+  failureType: 'testCodeFailure'
+  error: 'INVALID_EXECUTION_COMMAND'
+  code: 'INVALID_EXECUTION_COMMAND'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:308:179)
+    Object.call (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/control-fixture.mjs:35:40)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/execution-control.test.mjs:53:20)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: controlled host rejects artifact bypass and policy-mismatched receipt replay
+ok 7 - controlled host rejects artifact bypass and policy-mismatched receipt replay
+  ---
+  duration_ms: 40.874619
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 4
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 586.317387

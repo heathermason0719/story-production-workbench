@@ -1,4 +1,5 @@
 import { fail, keys, id, name, newId, canonical, hash } from './contracts.mjs';
+import { authorizePersistentAgent, validatePersistentBasis } from './control.mjs';
 import { queryContext, decodeContext } from './context.mjs';
 import { executeRevision, validateRevisionCommand, state, revision } from './revisions.mjs';
 
@@ -65,6 +66,7 @@ function validateScope(s,b) {
   if(b.expectedHead!==null&&!contextSources(s).some(r=>r.documentId===b.documentId&&r.revisionId===b.expectedHead))fail('CONTEXT_BASELINE_MISSING',{locator:'expectedHead'});
 }
 function validateBasis(basis,b,s) {
+  if(basis?.schema==='persistent-control/v1')return validatePersistentBasis(basis,b,s);
   at('controlBasis',()=>{
     exact(basis,['schema','synthetic','fixtureId','revision','scope','historicalDelegationHash'],'INVALID_CONTROL_BASIS');
     if(basis.schema!=='synthetic-control/v1'||basis.synthetic!==true)fail('SYNTHETIC_CONTROL_REQUIRED');
@@ -79,6 +81,11 @@ export function authorizeAgent(db,agent,tool) {
   validateScope(snapshot,b);
   const doc=db.prepare("SELECT id FROM objects WHERE id=? AND project_id=? AND kind='Document'").get(b.documentId,b.projectId);
   if(!doc)fail('CANDIDATE_DOCUMENT_REQUIRED',{locator:'documentId'});
+  if(agent.policy) {
+    const {basis}=authorizePersistentAgent(db,agent.policy,b,snapshot,tool);
+    return {snapshot,basis};
+  }
+  if(snapshot.request.delegation.schema==='project-control/v1')fail('PERSISTENT_CONTROL_HOST_REQUIRED');
   // Synchronous trusted host seam, executed inside the same read/write transaction,
   // including retries. Neither the model output nor the snapshot is an authority.
   const basis=at('controlBasis',()=>agent.control({tool,binding:structuredClone(b),historicalDelegation:structuredClone(snapshot.request.delegation)}));

@@ -1,0 +1,16 @@
+{
+  "historicalEvidenceFilesChecked": 190,
+  "historicalEvidenceChanged": [],
+  "finalVerificationSourceChanged": [],
+  "realProbeSourceMatches": {
+    "real-final": true,
+    "real-cancel-final": true
+  },
+  "reviewedProductSourceChanged": [],
+  "postVerificationEdits": [
+    "docs/CURRENT.md",
+    "docs/evidence/README.md"
+  ],
+  "gitHistoryOperations": "None performed",
+  "passed": true
+}

@@ -12,6 +12,7 @@ export function facts(directory) {
         const r={...row};
         if(name==='review_sessions') delete r.token_hash;
         if(name==='approval_grants') {delete r.token_hash;delete r.session_hash;}
+        if(name==='execution_attempts') delete r.lease_key_hash;
         return r;
       }).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'));
       return [name,rows];

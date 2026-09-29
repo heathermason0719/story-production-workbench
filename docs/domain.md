@@ -402,3 +402,56 @@ schema v8加一张不可变`agent_candidates`表，关联唯一command收据、�
 v7→v8只加空表，v1～v6沿原链升级；备份支持准确v1～v8 schema，不在备份旧库时升级。恢复完整保留候选、冲突、控制历史及旧事实/全部blob；校验payload/output hash、快照和历史控制、sources、tool作者、准确父链/inputs、Revision正文hash、冲突引用及收据关系。可识别秘密、结构化外部资源继续拒绝，宿主回调和凭据不进入备份，恢复历史依据不重新授予权限。
 
 复现命令与四项gate证据见[E25](evidence/README.md#e25-p2b-受限工具与候选接收)。本包只有受限本地文字工具接缝，不含P2c任务/执行器、P2d真实控制、P2e适配器、模型/媒体调用、自动创作方向、真人使用验证或P3专用schema。结构上拒绝提示文本扩大权限，不等于真实模型抗提示注入或创作质量证明。
+
+
+## P2c 最小持久执行与 mock 合同
+
+[execution](../src/execution.mjs)在原Core事务内保存Run、WorkItem、Attempt、产物与流事件；[mock-executor](../src/mock-executor.mjs)只做合成文字迭代。唯一权威库仍为项目SQLite，P2a快照、P2b候选、人类草稿、批准及Selection合同不变。执行成功与创作通过严格分离，所有执行查询/收据仍标记`executionPermission:none`，历史控制依据不是当前真实许可。
+
+受信本机调度宿主用`core.executionHost(control).execute(command, leaseKey)`调用以下命令；普通`Core.execute`、JSON CLI、Agent工具和浏览器不能获得该能力。查询走`Core.query`的`executionRuns` / `executionRun({runId})`。不要把Core、executionHost、控制回调或人审宿主交给适配器；同OS账户任意代码/直写DB的防御仍不在此本机边界内。
+
+| 命令 | payload及事实 |
+|---|---|
+| createExecutionRun | responsibility、准确P2b binding、maxIterations、maxAttempts；commandId是Run ID，建立首个ready工作项，冻结职责与输入 |
+| advanceExecutionRun | runId；只在前序成功时建立后继项，新快照与准确前序candidateId/Revision一起提交；重复通知返回当前项，不多建迭代 |
+| claimExecutionWork | workId、workerId、leaseMs；原子领取，真实重试新增Attempt。有效running返回EXECUTION_BUSY；成功/冲突终态不再领取 |
+| reconcileExecutionWork | workId；仅将过期本地Attempt记为interrupted，不派发、不延续lease、不产生候选；未过期/终态只回报原事实 |
+| appendExecutionEvent | attemptId、workerId、message；仅有效执行归属可追加有界进度消息 |
+| stageExecutionArtifact | attemptId、workerId、text/v1 output、准确sources；校验后持久保存不可变blob和产物关系，不创建候选 |
+| completeExecutionAttempt | attemptId、workerId；读取真实产物、校验字节/schema/来源、通过P2b领域登记，再以lease/状态条件收尾；不接收status/exitCode字段 |
+| failExecutionAttempt | attemptId、workerId、reason；保留本次失败和已存产物，不登记候选；后续重试新建Attempt |
+
+当前Run是单目标Document的有界文字职责，1～10次迭代、每项1～5次Attempt；这些是本地工程限制，不是真实额度账本。WorkItem状态为ready/running/succeeded/failed/interrupted/conflict，Run仅在声明的全部迭代成功后为completed，否则open；open不表示后台正在运行，须结合各项状态、Attempt、leaseUntil与错误解释。达重试上限仍可显式对账过期Attempt，不自动开始新Run。workerId是受信调度宿主分配的归属标签；领取另返回私有leaseKey，Attempt命令通过execute的第二参数出示该凭据。库内只存散列，查询、命令收据、事件和指纹不存明文。新宿主重放旧领取只取历史响应、leaseKey为null；持有原凭据才能证明原归属，不能凭同名worker或可见Attempt ID接管。宿主凭据不交给mock，只封装在限定回调内。
+
+控制回调每次操作及幂等重放前在事务内核验，参数包含operation、`scope={runId,projectId,specHash}`、准确binding及历史delegation。仅接受显式`synthetic-execution-control/v1`，带synthetic=true、fixtureId/revision、完全一致的scope和符合P2b的candidateBasis；每次依据保存在执行事件，领取依据另存Attempt。后继新binding再次单独核验；委派文字、mock输出和历史快照均不能自行扩权。真实合同、即时覆盖、ProductionAuthorization、预算预留/结算由P2d接入，当前回调不是它们的替代实现。
+
+连续规划只接受显式选择、完整正文、不重复Document的prepared快照，目标文档必须是准确exploration父版本。后继固定原材料Document集合、表示、prompt/tools/outputSchema、delegation与Episode范围：adopted材料取当时selection，exploration材料取当时head，生成新的不可变ContextSnapshot；目标head必须仍是前次成立的候选。领取前复核所选输入，过时返回STALE_EXECUTION_INPUT，不创建Attempt或暗用旧输入。执行中参考上游改变会拒绝收尾；目标head竞争则沿P2b保全完整conflict产物，不能标记succeeded或继续下一迭代。P2a本身仍支持准确旧修订/摘要/片段，本包限制只针对自动连续规划；刷新失败项或重新制定职责的交互留给后续包，不静默改写旧WorkItem。
+
+领取、过期定序、新Attempt、领域收据和事件同事务提交；同工作项部分唯一索引只允许一个running Attempt。Attempt的workerId、lease、序号、起点和依据不可变，终态不能回running。租期50～300000毫秒，按受信本机时钟检查；无心跳续租。过期进程可能仍计算，但不能再追加产物、流事件或收尾；重试不会接管旧Attempt。新Attempt始终重新签发与新领取命令绑定的私有凭据，调用方传入旧凭据不能复用于新领取；仅重放原领取时可用旧凭据证明身份。重复命令返回原收据，变请求拒绝；旧领取收据只是历史响应，不能绕过每次写入的当前lease检查。不同完成命令也只引用同一已成立候选，不重复写Revision或倒退状态。
+
+收尾在同一Core写事务内完成P2b候选/Revision/候选收据与事件、Attempt/WorkItem/Run投影、执行事件/收据。必须存在正确散列的真实blob；mock返回值、退出0、进度文字或“completed”均不是成功依据。登记、投影、收据、事件任一失败全部回滚；可能留下的未引用blob按P0规则保留。技术成功仅推进候选head，不能写人类草稿、批准或Selection。失败/过期产物作为执行产物保留，不能伪装成创作候选。
+
+AgentExecutor能力描述为agent-executor/v1、mock-text/1：prepare冻结输入；submit向Attempt限定的progress/artifact回调输出；query由宿主持久事实提供；cancel不支持；reconcile只支持本地过期Attempt。`runMockStep`每次调用最多推进一个迭代，从DB读取既有进度；可在新进程反复调用，完成Run直接返回，不靠会话或内存计数。遇到过期running项先持久对账为interrupted，再尝试新领取；即使次数已耗尽，中断状态也不会被领取失败回滚。无常驻工业调度、外部job、真实provider幂等保证、unknown账务对账或取消交互。
+
+schema v9新增五张execution表和约束，从已知v8事务性增量升级，旧v1～v7仍沿原升级路径。正式备份支持v1～v9，新增事实、全部成功/失败/未完成产物、不可变执行事件与既有作品事实一同逐表/逐blob保存；校验Run边界、快照、前序候选、Attempt归属/状态、事件/收据及产物关系。恢复不派发任务、不重置Attempt、不恢复登录或执行凭据。v9包的credentialPolicy为disabled-session-approval-and-execution-key-hashes/v2，原v1～v8格式仍兼容；lease散列替换为禁用标识，原执行凭据无法在恢复库继续写入。历史事实和产物不变，过期后可由受信宿主显式对账/另建Attempt，不能延续旧执行权。完整暂停/取消/重连、接管晚到、真实外部任务不确定性属于P2f，Codex协议和进程隔离适配属于P2e。
+
+复现入口为`npm run evidence:p2c`，四项gate与限制见[E26](evidence/README.md#e26-p2c-最小持久执行闭环与-mock-执行器)。零Episode短片和连载共用上述合同，合成60集不证明真实创作质量或媒体生产容量。
+
+## P2d～P2f 持久控制、受控执行与介入恢复合同
+
+P2a～P2c 的合成控制接缝保留作历史 fixture。真实控制以 schema v10 同库的 `control_records`、`control_conflicts`、`production_authorizations`、`execution_dispatches`、`execution_dispatch_events`、`execution_deliveries` 为准。默认、覆盖、授权和撤销是不可变命令事实；dispatch 是可重建的运行投影。`Core.controlHost(permissions)` 仅接受已配置成员的现行会话，按 contract/override/authorize/revoke 动作许可验证，不能交给 Agent、浏览器或普通 JSON CLI。公开资料、模型输出、历史 ContextSnapshot 和恢复包都不能签发这些命令。
+
+- `setCreationContract` 保存原指令、成员、职责/工作线/目标文档、准确材料及是否允许其后代、动作与迭代上限。恢复旧默认内容也创建新控制 ID，并记录 `restoredFrom`。
+- `setUserOverride` 保存原指令、范围、takeover/pause/cancel/delegate/narrow、到期时间、明确替代关系和重新委派的准确起点。即时指令只覆盖适用文档/职责；narrow 必须是当前材料、动作和迭代数的子集。delegate 必须指定单一文档的准确 Revision，首次 Run 从该版本开始。到期改变有效控制散列；旧计划不复活，已经被明确替代的指令不因替代项到期而恢复。
+- 全局控制序号用于成员命令的乐观并发。两个成员同基线的后一指令保存为完整冲突，不静默覆盖。有效控制散列按目标/职责计算；无关局部覆盖不改变该散列。默认合同改变则使依赖它的计划失效。
+- `authorizeProduction` 独立保存当前控制散列、准确模型/执行器版本、范围/材料、持续条件和硬约束。默认委派不等于调用授权；调用授权不等于人审批准或正式采用。撤销新增事实，不删除历史。
+
+额度单位是**一次已领取的执行器提交机会**，同一授权的所有 Run、派生工作与重试共同计数。领取与占额同事务；领取后中断也保守消耗一次机会。`maxCalls`、`maxConcurrent`、输入/输出 UTF-8 字节上限为硬约束；reserved/submitted/unknown/cancel_requested 占并发槽。额度耗尽、授权过期/撤销、模型不匹配、越界材料/目标或旧控制/输入，在调用放行前拒绝。CLI 内部传输重试次数并非可获得的逐 HTTP 请求硬上限；没有金额硬封顶能力，因此非空金额 cap 明确拒绝。真实 usage 仅保存接口实际报告的 token，缺失和金额均为 null，不能记 0。额外授权须有新的可信成员记录，恢复本身不补额度。
+
+`Core.controlledExecutionHost(policy)` 是受信调度能力。每次 Run/派生/领取/提交/接收重新核对准确快照、来源、当前控制和许可；执行器只得到冻结的输入与有限事件回调。产物必须通过 P2b 原候选/修订/来源校验，Agent 不能直接 stage/complete 来绕过接收。不写成员草稿、不冒充人类、不批准、不移动 Selection。旧 text/v1 输入格式及旧快照字节保持不变，历史快照中的控制说明不是现行授权。
+
+提交采用两个短事务：先持久化放行意图为 unknown，再在当前控制仍成立且 lease 有效的写事务内同步启动本地进程，记录 submitted。用户介入与启动使用同一 SQLite 写入顺序：介入先成立则不启动；进程先启动则记录已经放行，随后 cancel_requested。网络运行期间不持锁。放行后、启动中或状态提交前崩溃统一保守为 unknown，不能重试旧提交。
+
+`runControlledStep` 观察持久控制变化并调用执行器取消；真实 Codex 仅能确认本地进程停止，不能声称远端取消成功。SIGTERM 后有有界 SIGKILL 收尾。取消、失联和无会话恢复不会自动重发外部调用。产物先用 `observeControlledResult` 独立持久保存，随后进行候选事务；候选事务失败不丢这份产物。若已收到合法文字但没有完整回合结束证据，则以 `observeControlledPartial` 单独保留；它不能作为完成观察恢复、不能生成候选或释放 unknown 占额。结果接收时若 lease、当前职责、输入或授权已失效，则独立保留 late 产物、来源、原控制/输入、usage 和诊断，不写作品 head/草稿/Selection、不派生新工作。重复结果和丢失通知可幂等取回；成功工作不重新执行。
+
+备份包含上述全部事实、产物、冲突和事件。旧成员会话/批准/执行 lease 凭据仍禁用。恢复可区分技术成功、失败、待对账、取消意图、已领取未提交和晚到产物；读取不授予执行权。已领取未提交可被持久对账为 cancelled；已形成产物可脱离模型会话取回，丢失有效 lease 时保守列为 late。无关仍有效的职责可使用原授权剩余额度继续 mock；被接管/收窄职责保持覆盖，只有用户人工继续、指定准确新起点并明确新调用许可后才重新委派。P2g 操作界面、P2h 创作质量、任意远端撤销/退款、P3/P4 媒体 schema/DAG 不在本合同内。

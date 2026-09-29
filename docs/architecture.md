@@ -225,3 +225,26 @@ renderContext将参考文本统一放在untrusted-reference数据数组，prompt
 Core在原BEGIN IMMEDIATE中先核验本次合成控制，再检查绑定请求指纹的幂等收据；新候选验证快照、schema、来源及旧head，经原Revision命令写入tool作者/父链/inputs。旧head竞争只登记不可变冲突产物；既有草稿冲突表不混入Agent记录。保存、批准和采用接口保持分离。读上下文/结果也在一致性读事务核验控制。当前回调只支持明确标识的synthetic-control/v1，供P2d未来替换为真实有效职责检查；P2c/P2e可消费相同call和接收收据，不必改变来源身份或绕开领域写入。
 
 schema v8仅加agent_candidates及不可变触发器，payload与Revision由相同收据/事件事务关联；v1～v7旧事实保全，旧库备份不自动升级。备份白名单/关系校验同时扩展至v8，成功和冲突正文、历史合成控制依据均纳入禁原根禁网络恢复。新接缝不改变SQLite锁/sidecar策略，验证按风险覆盖多进程同键/旧head竞争、候选/收据/事件后段故障、已知schema升级、旧回归和实际Chrome人审闭环；不机械继承P0百轮压力。可执行协议、诊断与局限见[P2b领域合同](domain.md#p2b-受限工具与候选接收)，证据见[E25](evidence/README.md#e25-p2b-受限工具与候选接收)。
+
+
+### P2c 局部实现
+
+[execution.mjs](../src/execution.mjs)由Core受信executionHost调用，在现有BEGIN IMMEDIATE事务中保存schema v9的execution_runs、execution_work_items、execution_attempts、execution_artifacts、execution_events。Run的职责/范围/边界、WorkItem准确快照与前序、Attempt执行归属不可变；状态为查询投影，事件/收据保留变化依据。running部分唯一索引与写事务领取序列化竞争，收尾CAS同时检查Attempt、WorkItem与当前lease，不将旧Attempt重新置为running。每次领取签发私有leaseKey，库内只存散列，所有Attempt写入（含收据重放）核验归属；同名worker不能接管。产物IO后再次检查lease，凭据只在宿主限定回调里使用。
+
+Core内部子命令分派只允许P2a新快照和P2b候选，复用原验证、领域函数与收据/事件结构；与父执行命令同一事务提交，没有第二套候选接收路径。stage先在原内容库持久化规范化text/v1字节，complete重新读取并核散列，再登记候选与成功事实。失败不提交状态/候选/事件碎片；未引用blob按原备份规则保留。没有改SQLite/sidecar/锁策略。
+
+[mock-executor.mjs](../src/mock-executor.mjs)的prepare/submit只拿准确输入和Attempt限定progress/artifact回调。受信runMockStep负责从DB读当前项、按固定材料策略建下一快照、原子领取与领域收尾；一次调用至多执行一项。新进程重复调用即可继续，UI、模型会话与进程内队列均不是事实源。能力描述明确query在宿主、cancel不支持、reconcile仅本地过期Attempt；真实适配器/用户暂停取消恢复仍分别属于P2e/P2f。
+
+[backup.mjs](../src/backup.mjs)白名单加入v9和五张表，内容清单包含execution_artifacts引用及原全部blob，验证执行/候选/快照/事件/收据闭包。v9备份除禁用旧会话/批准散列外也禁用lease散列；恢复只物化和验证，不运行调度入口，不延续旧执行权。P2c自身用双worker竞争、八进程重复结果、二十轮有限竞争、阶段故障注入、真实Chrome关页/服务重开与SIGKILL、OS禁原根禁网络恢复验证；不机械重复旧P0百轮压力。可执行合同及稳定接口见[domain](domain.md#p2c-最小持久执行与-mock-合同)。
+
+## P2d～P2f 控制链与真实适配落点
+
+`src/control.mjs` 负责 v10 控制历史、可信成员命令、局部有效控制、授权与共享占额；Core 沿既有唯一命令入口调用。`src/execution-control.mjs` 负责提交意图/启动事务、运行投影、原始观察、晚到接收、取消/unknown 和备份关系检查。P2c 原 Run/WorkItem/Attempt 与 P2b 候选继续承担执行/作品事实，不另建任务数据库。runtime 投影区分外部状态；已结算失败/取消/晚到同步关闭本地 Attempt/WorkItem，unknown/cancel_requested 则保留待对账状态，不能据此推断远端仍在运行或允许重试。
+
+`src/controlled-runner.mjs` 是持有 Core/lease 的受信本机协调器，执行器不可取得这些能力。它提交后监听事件、查询持久取消意图、校验到期并发送取消，随后先持久观察再接收候选。业务恢复读取同库事实和已持久产物；模型 thread/session ID 仅为来源及诊断，不是恢复前提。
+
+`src/codex-protocol.mjs` 增量解析 UTF-8 JSONL，保留实际事件、会话、输出及可得 usage；异常/空输出/坏 schema/认证/限流/未知事件明确诊断。`src/codex-executor.mjs` 每次探测当前 CLI 版本/帮助，固定授权中的模型与适配器版本，使用既有用户登录。exec 使用 ephemeral、read-only、never 审批、禁用额外 shell/应用/插件/浏览器/子 Agent 能力，输出仅 text/v1。它不会静默更换账户/模型/提供方或恢复旧会话。
+
+外层 macOS sandbox-exec 默认拒绝文件/进程访问；执行器只可执行探测到的 CLI，读取准确暂存输入、系统运行库和既有 CLI 认证文件，写临时运行目录。权威 DB、成员草稿、人审凭据和无关素材不在白名单，shell 执行拒绝。CLI 0.158 的启动依赖包括根目录本身的 openat 根句柄、全局规则读取、Codex 托管偏好/通知共享内存只读，以及已存在有效 installation_id 的可写打开；该标识须已有效且权限正常，适配器不修复/创建它。全局配置/代理/凭据不开放写入，真实证据验证内容未变化。安装标识访问不代表允许修改 Codex 配置。平台能力不匹配时明确失败，不降为无隔离执行。
+
+当前硬 cap 作用于受控执行器提交、并发槽及准确输入/输出字节；CLI 的隐式协议开销、传输内部重试与账户计费不具备相同粒度的硬约束。未知费用保持未知。真实进程取消只保证本地有界停止；在远端状态不确定时继续保留占额和取消意图。真实试验须显式 `--real`，常规验收只用 fixture/mock，并检查真实试验的独立记录。

@@ -30,7 +30,7 @@
 - 不因文档中列出P0～P6、供应商适配、迁移或部署方案就认为已获执行授权。当前任务只做用户要求及必要工作；普通实现细节自主决定，真实目标/范围/权限缺口才需询问。
 - 付费AI、图像/视频、远端素材上传、发布、用户资产迁移及破坏性清理需相应授权；不删除或原地覆盖旧资产。普通开发不自动授权commit、push、merge、rebase、tag或deploy。
 - 凭据不得进入版本控制、文档、导出或共享日志；保留的审计日志只包含合成数据。允许正常读取使用任务所需信息，安全判断以信息去向为准。
-- A7整套应用栈仍未冻结；P0a/P0b/P0c/P0d/P1a/P1b/P1c/P1d/P1e局部实现使用固定Node v22.23.2与内置SQLite，提供本地身份、text/v1修订、可信确认及备份恢复合同。不得扩称为联网认证、媒体装配、任务执行或完整应用。新增build/test/lint命令须在本文件登记。
+- A7整套应用栈仍未冻结；P0a/P0b/P0c/P0d/P1a/P1b/P1c/P1d/P1e局部实现使用固定Node v22.23.2与内置SQLite，提供本地身份、text/v1修订、可信确认及备份恢复合同。P2c另提供本机合成mock持久执行内核；不得扩称为联网认证、媒体装配、真实模型执行或完整应用。新增build/test/lint命令须在本文件登记。
 
 ## 回归选择与升级原则
 
@@ -92,6 +92,14 @@ npm run evidence:p2a
 node --test tests/candidates.test.mjs
 node docs/evidence/p2b/demo.mjs
 npm run evidence:p2b
+node --test tests/execution.test.mjs
+node docs/evidence/p2c/demo.mjs
+npm run evidence:p2c
+node --test tests/control*.test.mjs tests/execution-control.test.mjs tests/codex-*.test.mjs
+node docs/evidence/p2f/demo.mjs
+npm run evidence:p2f
+node docs/evidence/p2e/real.mjs --real
+node docs/evidence/p2e/real.mjs --real --cancel
 ```
 
 `check`仅检查语法，不是lint/build；`evidence:p0a`运行测试、示例及临时副本的四项变异检查，并向stdout输出环境、文件散列、断言数与原始结果。测试只用临时合成SQLite；不会更新已保存证据，后续运行不要覆盖 `docs/evidence/p0a/results.json`。内置SQLite在此Node版本仍有ExperimentalWarning，发行与完整崩溃验证未完成。JSON CLI是受限本机工程入口，不能签发人审批准；独立终端确认宿主与配置边界见 [P0b合同](docs/domain.md#p0b-本地修订与创作者确认合同)。不得将Core的受信confirm配置或review-cli暴露为Codex工具。
@@ -127,6 +135,18 @@ P2a上下文合同在 `src/context.mjs`、`tests/context.test.mjs` 与 `docs/evi
 P2b受限工具与候选合同在 `src/candidates.mjs`、`tests/candidates.test.mjs` 和 `docs/evidence/p2b/`。schema v8新增不可变候选/冲突记录；受信宿主构造 `Core.agentTools(binding, control)`，只把返回的call接口交给未来执行器/适配器，不暴露Core、控制回调、存储根或人审宿主。当前控制依据只允许明确标识的合成fixture，不构成P2d真实委派或继续执行许可。Agent不写成员草稿、不签发批准、不移动正式采用。
 
 `evidence:p2b`运行本包测试、当前全套、五项现有核心smoke、源码/测试/新脚本语法、真实Chrome零集短片/三集连载比较和独立批准/采用、OS禁原根禁网络恢复及22项隔离变异；结果stdout、进度stderr。新增schema/事务接缝重点验证八进程同键重放、两进程旧head竞争、候选/收据/事件失败回滚、已知v1～v7升级和v8完整恢复；没有修改sidecar/锁策略，不自动重跑旧P0百轮或完整P1f组合。环境要求同P1b；不得跳过Chrome或sandbox-exec。`node docs/evidence/p2b/demo.mjs [新的截图目录]`单独复现UI及恢复；不覆盖已保存initial/development/host/results/governance和截图。供体与历史证据保持原样，check仍仅语法检查。本包不含P2c/P2d/P2e或真实外部调用。
+
+P2c执行合同在 `src/execution.mjs`、`src/mock-executor.mjs`、`tests/execution*.mjs` 与 `docs/evidence/p2c/`。schema v9复用同库Run/WorkItem/Attempt/产物/事件；受信 `Core.executionHost(control)` 不能交给Agent、浏览器或普通JSON CLI，mock只得到准确输入和Attempt限定回调。控制仅接受明确合成依据，不是真实委派、外部调用许可或额度账本；领取私有leaseKey不入查询/收据/日志，备份禁用执行凭据；不写成员草稿、批准或Selection。
+
+`evidence:p2c`运行本包测试、当前全套、五项现有核心smoke、源码/测试/新脚本语法、真实Chrome零Episode/60集局部范围的两次独立进程迭代与关页/服务重开、OS禁原根禁网络恢复、原P2b完整验收、二十轮本包双worker与八进程结果重放、隔离变异。结果stdout、进度stderr。环境要求同P1b；不跳过Chrome/sandbox-exec。`node docs/evidence/p2c/demo.mjs [新的截图目录]`单独复现；不覆盖本包已保存的red/development/initial-validation/host/results/governance、截图或旧证据。测试涉及lease与事务，针对性并发/故障/恢复必跑；没有改旧sidecar/锁策略，不自动重跑旧P0百轮或完整P1f组合。check仍仅语法检查。本包没有P2d真实控制、P2e Codex适配或P2f完整介入恢复。
+
+P2d～P2f控制链源码在 `src/control.mjs`、`src/execution-control.mjs`、`src/controlled-runner.mjs`、`src/codex-protocol.mjs`、`src/codex-executor.mjs`。schema v10同库保存可信合同/覆盖/授权、共享额度、外部运行投影/事件及晚到产物。`controlHost`与`controlledExecutionHost`只给受信本机宿主，不交给Agent/浏览器/普通JSON CLI；模型进程不持Core、lease或人审能力。旧合成接缝继续用于历史验收，不是当前真实许可。
+
+`evidence:p2f`统一验收P2d-01～05/P2e-01～04/P2f-01～05，执行本轮针对性/全套行为、五项smoke、语法、独立进程竞态/故障、OS禁原根禁网络恢复与mock继续、原P2a/P2c完整验收（P2c含P2b）及本轮隔离变异；检查真实Codex证据与源码绑定，常规命令不触发真实模型。源码变动后，先按影响确认实际联调证据是否仍有效，不能拿旧记录冒充新目标。结果只输出stdout、进度stderr；`p2d/p2e/p2f`内所有初验/失败/最终结果保持历史，不覆盖。
+
+真实探针只有显式 `node docs/evidence/p2e/real.mjs --real [--cancel]` 才发起，必须有当前任务对现有账户/合成输入/有限调用的相应授权；脚本使用探测到的CLI及明确授权模型，不换账户/模型/提供方，不改全局Codex配置/代理/凭据。需要macOS sandbox-exec，不能移除隔离来迁就环境。安装标识的已存在有效文件因CLI实现须允许可写打开；探针核对全局关键文件内容未变。硬额度单位是受控提交机会/并发/输入输出字节，CLI内部HTTP重试和金额不伪装为可硬封顶；未知usage/金额为null。取消只证实本地停止，远端未确认保持unknown/cancel_requested。凭据、私有lease和宿主配置不进项目证据/备份。
+
+本轮未修改旧sidecar/SQLite锁策略；对同库控制/事务和备份的风险运行针对性竞态/故障与完整相关P2回归，不机械重跑旧P0百轮或完整P1f组合。P2g界面、P2h质量与P3/P4不在本轮范围。`check`增加五个新源码的语法检查，仍不是lint/build。
 
 治理/文档修改使用Python 3标准库验证：
 

@@ -1,0 +1,103 @@
+P2c: --test --test-reporter=tap tests/execution.test.mjs
+P2c: --test --test-reporter=tap tests/backup.test.mjs tests/candidates.test.mjs tests/collaboration.test.mjs tests/context.test.mjs tests/core.test.mjs tests/creation.test.mjs tests/drafts.test.mjs tests/execution.test.mjs tests/imports.test.mjs tests/legacy-parser.test.mjs tests/organization.test.mjs tests/review-storage.test.mjs tests/revisions.test.mjs tests/sidecar.test.mjs tests/storage.test.mjs tests/terminal.test.mjs tests/workspace.test.mjs
+P2c: --test --test-reporter=tap --test-name-pattern=duplicate display numbers across projects|command replay is canonical|immutable content and decision history survive|event failure rolls back approval|candidate, preview, approval and adoption remain independent tests/core.test.mjs tests/revisions.test.mjs tests/review-storage.test.mjs
+P2c: --check src/backup-cli.mjs
+P2c: --check src/backup.mjs
+P2c: --check src/candidates.mjs
+P2c: --check src/cli.mjs
+P2c: --check src/collaboration.mjs
+P2c: --check src/content-store.mjs
+P2c: --check src/context.mjs
+P2c: --check src/contracts.mjs
+P2c: --check src/core.mjs
+P2c: --check src/creation.mjs
+P2c: --check src/drafts.mjs
+P2c: --check src/execution.mjs
+P2c: --check src/imports.mjs
+P2c: --check src/legacy-parser.mjs
+P2c: --check src/mock-executor.mjs
+P2c: --check src/organization.mjs
+P2c: --check src/review-cli.mjs
+P2c: --check src/review.mjs
+P2c: --check src/revisions.mjs
+P2c: --check src/workspace-cli.mjs
+P2c: --check src/workspace.mjs
+P2c: --check tests/backup.test.mjs
+P2c: --check tests/browser-driver.mjs
+P2c: --check tests/candidates-fixture.mjs
+P2c: --check tests/candidates-worker.mjs
+P2c: --check tests/candidates.test.mjs
+P2c: --check tests/collaboration-fixture.mjs
+P2c: --check tests/collaboration.test.mjs
+P2c: --check tests/context-fixture.mjs
+P2c: --check tests/context.test.mjs
+P2c: --check tests/core.test.mjs
+P2c: --check tests/creation.test.mjs
+P2c: --check tests/drafts.test.mjs
+P2c: --check tests/execution-fixture.mjs
+P2c: --check tests/execution-worker.mjs
+P2c: --check tests/execution.test.mjs
+P2c: --check tests/imports.test.mjs
+P2c: --check tests/legacy-parser.test.mjs
+P2c: --check tests/organization-fixture.mjs
+P2c: --check tests/organization.test.mjs
+P2c: --check tests/p0b-support.mjs
+P2c: --check tests/p0d-restore.mjs
+P2c: --check tests/p0d-support.mjs
+P2c: --check tests/review-storage.test.mjs
+P2c: --check tests/revisions.test.mjs
+P2c: --check tests/sidecar.test.mjs
+P2c: --check tests/storage.test.mjs
+P2c: --check tests/support.mjs
+P2c: --check tests/terminal.test.mjs
+P2c: --check tests/workspace-fixture.mjs
+P2c: --check tests/workspace.test.mjs
+P2c: --check docs/evidence/p2c/demo.mjs
+P2c: --check docs/evidence/p2c/restore.mjs
+P2c: --check docs/evidence/p2c/verify.mjs
+P2c: docs/evidence/p2c/demo.mjs
+P2c: docs/evidence/p2b/verify.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two workers race tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution new Attempt tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution scheduler reconciles tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution identical worker tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution disk delay tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution backup rejects unrecorded tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution backup rejects unrecorded tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution validates bytes tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution retries add tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution retries add tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution trusted control tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution trusted control tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution retries add tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution stale queued tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two mock iterations tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution stale queued tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution retries add tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two mock iterations tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution two mock iterations tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution registration tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution registration tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution backup rejects tests/execution.test.mjs
+P2c: --test --test-name-pattern=execution populated v8 tests/execution.test.mjs
+(node:37331) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

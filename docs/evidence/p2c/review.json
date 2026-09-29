@@ -1,0 +1,65 @@
+{
+  "scope": "Independent read-only review of P2c product and tests; no review claims about real providers",
+  "baseCommit": "436ed68ac19dd9fc51364fe6e4a433d468609fed",
+  "rounds": [
+    {
+      "sourceSha256": {
+        "src/core.mjs": "e593c760e799a38424e36876db2319aa4864e6a4fc0581b1fcd875e6ab335707",
+        "src/backup.mjs": "0d38c040fad2d3f840096c83f82dcf0757893eb2aeeea3580bbcf8ddf9c390b9",
+        "src/execution.mjs": "7a4f4ae9df73dd08cc9acd08b344f6aef8b879cfe105efd8c303daa24f7e7419",
+        "src/mock-executor.mjs": "f5d9c538eb148fbc2ba9fa1a7c96d6305b415407e8a5e359fe3424671a1c7a86",
+        "tests/execution.test.mjs": "889d44ed1f9f4e7369f8c8915867908ef0043985c23580de8dcf721e06c08a94",
+        "tests/execution-fixture.mjs": "7334c9547a7e5a7d43123153a54a3ed8e05e71a1e13c2b5a057d6bebcb4c58f6",
+        "tests/execution-worker.mjs": "84f65ada03a7e7a2710ef01054066fdd1fcc4ab85db654d2e7531f1ca69d14fe"
+      },
+      "findings": [
+        "Visible Attempt ID and worker label did not uniquely prove claim ownership",
+        "Artifact IO could cross lease deadline before durable staging",
+        "Backup accepted failed/interrupted states without matching transitions"
+      ]
+    },
+    {
+      "sourceSha256": {
+        "src/core.mjs": "c55d0d7acc3dd775dcfc4e23e735ae5aebe423699d35e5915adfe1cca9289cf8",
+        "src/backup.mjs": "33bef2983b40790d71eac9f8a5200508252a7de836fa90fe804302a9f2653761",
+        "src/execution.mjs": "591188e5bb9cc514f78327484ae31d5cab32d19ac9728ac60f7cdf324ce1c5fb",
+        "src/mock-executor.mjs": "922b0805ad95a2e1d22e5dd28bb01d93ed50e91e6d7426c34569f175075f6f24",
+        "tests/execution.test.mjs": "ca1913c5fe3acfe11c86b800586f80626c9f484cf5724344211fb66c22ac0a75",
+        "tests/execution-fixture.mjs": "7650a0882e6b07cf7420baa1d120846bda906297a6bee6ba341788421f94cba4",
+        "tests/execution-worker.mjs": "ed08daf5bcf58827d2cf4edcb08156d90c1daaf406c309dbea1fe2b74e073ae9",
+        "tests/p0d-support.mjs": "fc6e74d42c8ee6c5c65481336f6052c84200e844d8010a68ce758f6d3edbdcea"
+      },
+      "resolvedPriorFindings": true,
+      "findings": [
+        "New claim could reuse caller supplied prior key",
+        "Exhausted expired mock step did not persist reconciliation"
+      ]
+    },
+    {
+      "sourceSha256": {
+        "src/core.mjs": "1e15667bb0afcc68be1b723c4cd384423dcc45313584be86e241723bba0a20c0",
+        "src/backup.mjs": "33bef2983b40790d71eac9f8a5200508252a7de836fa90fe804302a9f2653761",
+        "src/execution.mjs": "67b177506241ca71669204ac568a8c63a0700ec80fe35a2b10aba590f2de7911",
+        "src/mock-executor.mjs": "8af66f635f2a564723a86157b20ddd6d52bcd762119cfc88860fbfe2623fa780",
+        "tests/execution.test.mjs": "10c5c103bbd7e42cf2a83b9403f53ac53200388adb5e905611fb06f5cb2bfd58",
+        "tests/execution-fixture.mjs": "7650a0882e6b07cf7420baa1d120846bda906297a6bee6ba341788421f94cba4",
+        "tests/execution-worker.mjs": "ed08daf5bcf58827d2cf4edcb08156d90c1daaf406c309dbea1fe2b74e073ae9",
+        "tests/p0d-support.mjs": "fc6e74d42c8ee6c5c65481336f6052c84200e844d8010a68ce758f6d3edbdcea"
+      },
+      "findings": [],
+      "targetHashesMatched": true,
+      "evidence": "review-edge-green.tap",
+      "result": "No actionable findings; private per-claim capability, post-IO fencing and event/fact backup checks verified, retries mint new keys and expired exhausted driver persists interruption."
+    }
+  ],
+  "regressions": [
+    "execution identical worker labels",
+    "execution disk delay crossing lease expiry",
+    "execution backup rejects unrecorded failed and interrupted transitions",
+    "execution new Attempt always gets a fresh capability",
+    "execution scheduler reconciles expired exhausted Attempt"
+  ],
+  "limits": [
+    "Advisory source review is supplementary to target-bound executable gates."
+  ]
+}
