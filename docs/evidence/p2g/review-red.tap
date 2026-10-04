@@ -1,0 +1,60 @@
+TAP version 13
+# (node:66500) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: workspace recovery cannot settle a foreign live observed mock attempt
+not ok 1 - workspace recovery cannot settle a foreign live observed mock attempt
+  ---
+  duration_ms: 91.475642
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-agent.test.mjs:102:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'CONTROL_SCOPE_MISMATCH'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'CONTROL_SCOPE_MISMATCH'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-agent.test.mjs:107:9)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: workspace can change its default while exactly preserving another branch defaults
+not ok 2 - workspace can change its default while exactly preserving another branch defaults
+  ---
+  duration_ms: 55.515124
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-agent.test.mjs:112:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"ok":false,"error":{"code":"CONTROL_SCOPE_MISMATCH"}}
+    + actual - expected
+    
+    + undefined
+    - 'applied'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'applied'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-agent.test.mjs:117:139)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 310.951702

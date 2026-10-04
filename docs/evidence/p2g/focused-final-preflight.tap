@@ -1,0 +1,84 @@
+TAP version 13
+# (node:69477) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: workspace mock continues two durable iterations and keeps drafts, approvals and selection separate
+ok 1 - workspace mock continues two durable iterations and keeps drafts, approvals and selection separate
+  ---
+  duration_ms: 2010.808775
+  type: 'test'
+  ...
+# Subtest: workspace running takeover fences real control and a concurrent member save survives
+ok 2 - workspace running takeover fences real control and a concurrent member save survives
+  ---
+  duration_ms: 340.737421
+  type: 'test'
+  ...
+# Subtest: workspace rejects absent agent permission and external executor without creating control facts
+ok 3 - workspace rejects absent agent permission and external executor without creating control facts
+  ---
+  duration_ms: 57.781187
+  type: 'test'
+  ...
+# Subtest: workspace concurrent control commands preserve conflict and never silently overwrite
+ok 4 - workspace concurrent control commands preserve conflict and never silently overwrite
+  ---
+  duration_ms: 59.776477
+  type: 'test'
+  ...
+# Subtest: workspace candidate conflict preserves second member revision and both private drafts
+ok 5 - workspace candidate conflict preserves second member revision and both private drafts
+  ---
+  duration_ms: 1063.909291
+  type: 'test'
+  ...
+# Subtest: workspace start lost-response replay returns same run after completion and refuses changed input
+ok 6 - workspace start lost-response replay returns same run after completion and refuses changed input
+  ---
+  duration_ms: 1050.396962
+  type: 'test'
+  ...
+# Subtest: workspace rejects real executor, cross-branch control, unknown fields and foreign attempts
+ok 7 - workspace rejects real executor, cross-branch control, unknown fields and foreign attempts
+  ---
+  duration_ms: 285.73821
+  type: 'test'
+  ...
+# Subtest: workspace recovery cannot settle a foreign live observed mock attempt
+ok 8 - workspace recovery cannot settle a foreign live observed mock attempt
+  ---
+  duration_ms: 65.422741
+  type: 'test'
+  ...
+# Subtest: workspace can change its default while exactly preserving another branch defaults
+ok 9 - workspace can change its default while exactly preserving another branch defaults
+  ---
+  duration_ms: 74.933188
+  type: 'test'
+  ...
+# Subtest: workspace narrow input preserves applicable default direction and explicit override priority
+ok 10 - workspace narrow input preserves applicable default direction and explicit override priority
+  ---
+  duration_ms: 95.535786
+  type: 'test'
+  ...
+# Subtest: workspace honors displayed two MiB input authorization for a large valid document
+ok 11 - workspace honors displayed two MiB input authorization for a large valid document
+  ---
+  duration_ms: 147.417581
+  type: 'test'
+  ...
+# Subtest: workspace rejects continuous run without derivation permission before creating work
+ok 12 - workspace rejects continuous run without derivation permission before creating work
+  ---
+  duration_ms: 88.818685
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5500.065306

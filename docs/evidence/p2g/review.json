@@ -1,0 +1,36 @@
+{
+  "reviewer": "independent read-only review_gate subagent",
+  "baseCommit": "680bcae3c19dc830b08bcece4d15988200c15d45",
+  "disposition": "No actionable findings remain on this snapshot.",
+  "sha256": {
+    "src/workspace-agent.mjs": "bc1c37a6be0d3d16e90997ec47adbf5f105ac83aa07721a25eb7def16a55af64",
+    "src/workspace.mjs": "f92c1944c82bd8e041c9d9900cc81e30c350b199eb892a961ea0ce9ca5158245",
+    "web/workspace.js": "ffefd3bc1bfd341100df5ba92408e1e07837bda9a1cf899c07250b65961d0a13",
+    "web/workspace.html": "98d6f6ac7aacdeb457dbc4a88c8a65b61f606b437ef79f5c2a533244343ccd6a",
+    "web/workspace.css": "d470255e8c52a521cf6e0f616815fade8b8cf83e64bf893aba79ad051be965d0",
+    "tests/workspace-agent.test.mjs": "311d9364c0cdfe9a27dbb265b48eb9998e60f2e085424e17660243e5c9fdc152",
+    "docs/evidence/p2g/verify.mjs": "9881944991519c7513cb7530e4e156d2d5f7bdc102228939c70480df59d39584",
+    "docs/evidence/p2g/demo.mjs": "cbc999e5c064458c8fafdb7fcd85269a8115c0d14abbdcab72cc499182bf688f",
+    "docs/evidence/p2g/restore.mjs": "e6d19d14c89f85e1004ed99151b9d61bd79f6cde50b2e9fd79619bca4bb3dc09",
+    "docs/evidence/p2g/browser-final-3.json": "415dbffb8f884d672951dbbf656f10779c5e0d11e26f83ea3d050b3c51cf857c"
+  },
+  "resolvedProductFindings": [
+    "Reject recovery of another host live observed attempt; require workspace tool identity and expired lease.",
+    "Preserve other-branch default rules exactly when editing configured branch.",
+    "Include applicable default direction together with immediate narrowing.",
+    "Honor actual authorized input byte bound when creating context snapshot.",
+    "Reject multiple iterations without derive permission before creating work."
+  ],
+  "evidenceReview": [
+    "Two serial ContextSnapshots include target Episode12 and exact Episode13 revision, exclude Episode14.",
+    "Reconnected UI asserts override actor/reason/scope/end and run blocker against persistent facts.",
+    "Synthetic unknown permits two attempts; after one-second lease expiry, restart and restore preserve one submission and attempt.",
+    "Both real Chrome flows assert compare/approve/adopt, repair/redelegate, concurrent member preservation, exact pending review despite new head, isolated full facts/bytes restore and resumed mock work.",
+    "Seven mutation gates require exit1 with ERR_ASSERTION, not incidental TypeError."
+  ],
+  "limitations": [
+    "Review is advisory and does not replace final unified execution.",
+    "Reviewer inspected final browser results and scripts but did not rerun the browser.",
+    "Synthetic engineering evidence does not prove real creator usability or model quality."
+  ]
+}

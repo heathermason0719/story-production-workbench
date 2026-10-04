@@ -539,3 +539,29 @@ smoke是五项现有行为测试/42次断言，具体pattern/命令在results.sm
 本轮失败和开发结果保留，不覆盖：[开始时工作树散列](p2d/baseline.json)包含用户已有未提交P2c；baseline-tests的单个嵌套sandbox限制由同gate宿主复验排除。P2e real-development-1～4为CLI初始化失败，5为实际模型完成但时间戳误判，6为开发版完整成功；real-cancel-development-1为开发版真实取消。isolation-development为C探针前的Node动态库限制，后续生产profile C探针通过。P2f [review-red](p2f/review-red.tap)、[partial-red](p2f/partial-red.tap)、[legacy-reason-red](p2f/legacy-reason-red.tap)捕获审查问题；offline-development-1是验收脚本宿主配置错误，后续修正脚本通过。[initial-validation](p2f/initial-validation.json)保留全行为通过但两项变异未达标的初验（含npm原始前缀），补充持久控制分支和显式late断言后最终通过。其余开发记录仅对当时目标有效，不替代results。
 
 [治理结果](p2f/governance-final.json)检查供体身份和Markdown本地文件链接；[收尾保全检查](p2f/preservation.json)核对190个历史证据及最终源码/真实证据散列。未改供体、未覆盖历史失败或证据、未git add/commit/push/merge/tag/deploy。当前仅本机macOS/既有账户的有界文字工程能力，不承诺原始HTTP请求/金额硬封顶、任意远端取消/退款、敌对同OS用户隔离或任意断电矩阵；P2g/P2h、远程身份、P3/P4媒体均未进入。
+
+
+## E28 P2g 最小创作操作闭环
+
+[统一最终结果](p2g/results-final.json)与[stderr](p2g/results-final.stderr)来自 `node docs/evidence/p2g/verify.mjs`（等价 `npm run evidence:p2g`），退出0、results.passed=true、四项gates全部通过、targetUnchangedDuringRun=true。结果保存Node/OS环境、绑定文件SHA256、准确命令/退出码/stdout/stderr及限制。最后仅CURRENT、本索引及非源码证据收口，不改变绑定实现/测试/脚本/合同。
+
+| Gate | 可观察、可复现的成立依据 |
+|---|---|
+| P2g-01 双作品闭环 | browser.scenarios为真实Chrome零Episode短片/三Episode连载；从UI选择准确目标/输入、默认职责与独立授权，连续两次mock候选，进入P1精确比较、分别批准/采用，再人工返修、重新委派/新授权继续。连载两次ContextSnapshot准确包含目标Episode12与Episode13指定修订、排除Episode14；短片始终零Episode |
+| P2g-02 实际控制 | 正在submitted的运行中，短片接管、连载收窄阻断原计划；关页与服务/Chrome强退后，页面覆盖actor、原指令、范围、结束条件与停止原因同持久事实一致。API行为覆盖权限拒绝、控制并发冲突、跨工作线保全、默认方向继承、输入边界和缺derive前置拒绝；界面另支持暂停、取消、修改方向和重新委派 |
+| P2g-03 既有语义 | 第二成员在mock执行中保存，人类Revision/私有草稿和无关文档不变；专项测试另制造Agent与人类head竞争，冲突全文保留，Agent不写任何成员草稿。候选作者/准确来源、显式修订、人审批准和Selection分离；正式阅读不混入未采用候选，返修从准确人类Revision出发 |
+| P2g-04 重连恢复 | 正常关页、Chrome及服务SIGKILL后从权威控制/Run/Attempt/事件恢复；已接管/收窄不回滚。新head出现后，原待审candidate按钮和实际确认对话框仍绑定原准确Revision。可信合成宿主准备failed/unknown；unknown允许2次Attempt，1秒lease过期后重启及恢复均仍只有1次提交/Attempt。两场景OS禁原根/禁网络恢复全部36表、9/10blob、各9项查询相等；恢复服务只开放localhost，继续明确新委派/新授权及mock工作，原根不变 |
+
+[浏览器独立结果](p2g/browser-final-3.json)、[示例](p2g/demo.mjs)与[离线恢复断言](p2g/restore.mjs)可用 `node docs/evidence/p2g/demo.mjs [新的截图目录]` 复现。12张截图及SHA256见该结果；代表截图为[短片候选](p2g/screenshots-proof3/short-candidate.png)、[短片接管重连](p2g/screenshots-proof3/short-reconnected.png)、[连载收窄重连](p2g/screenshots-proof3/serial-reconnected.png)、[连载恢复后继续](p2g/screenshots-proof3/serial-restored-continued.png)。最终统一结果browser字段是同一冻结脚本的另一次独立双场景运行，不覆盖截图证据。
+
+[工作区适配器](../../src/workspace-agent.mjs)、[12项专项测试](../../tests/workspace-agent.test.mjs)、[验收器](p2g/verify.mjs)及[可操作合成样例](p2g/workspace.mjs)均绑定最终散列。当前全套222项零失败；focused含工作区/协作、控制边界、独立进程竞态/故障与受控runner回归；原P2b真实浏览器比较/采用与原P2f离线恢复示例另行通过，旧验收器未改。五项轻量smoke及准确命令见results.smoke：`duplicate display numbers across projects`、`command replay is canonical`、`immutable content and decision history survive`、`event failure rolls back approval`、`candidate, preview, approval and adoption remain independent`。语法检查不算行为验收。
+
+七项临时副本变异全部以退出1且ERR_ASSERTION检出：去掉Agent权限、允许真实执行器、允许跨工作线控制、同键不同请求复用、对账其他宿主Attempt、即时覆盖丢默认方向、禁止自动派生下一轮。修改仅为工作区授权/调度适配与UI，没有新schema或第二份事实库，原SQLite/sidecar/锁及备份核心未改；按风险执行控制竞态/故障、当前全套和本包实际事实OS恢复，没有运行旧P0百轮或完整P1f组合，不以历史结果充当本轮复验。
+
+[独立只读审查](p2g/review.json)记录稳定目标与结论。恢复归属/lease、跨分支合同保全、方向继承、输入额度和derive前置检查均有回归及修复；最终产品与证据复审无可操作发现。保留[初始缺接口失败](p2g/red.tap)、[审查失败回归](p2g/review-red.tap)、[方向](p2g/direction-red.tap)、[输入边界](p2g/input-bound-red.tap)、[derive](p2g/derive-red.tap)及各开发结果。review-green/3/4中的fixture或字段误用不作为产品失败；修正后[12项通过](p2g/review-green-5.tap)。[外层沙箱回归](p2g/development-all-1.tap)两项失败为嵌套sandbox权限限制，宿主最终全套同gate通过，未移除隔离器。
+
+[首次统一结果](p2g/results.json)及[stderr](p2g/results.stderr)完整保留：当时全部行为/浏览器/相关示例通过，但四项变异引发测试对缺失error的TypeError而非明确断言，整体passed=false。仅将新测试错误读取改为可选访问并保留严格预期，正常[12项仍通过](p2g/mutation-assertions-green.tap)，最终7/7均为明确断言检出；未弱化产品或合同。[早期浏览器结果](p2g/browser-final.json)、[第二版](p2g/browser-final-2.json)及旧截图保留，最终证据使用三项证明补强后的版本。
+
+[治理结果](p2g/governance-complete.json)核对249个供体文件身份及Markdown本地文件链接，不验证锚点/网络/设计语义；[最终保全检查](p2g/preservation-final.json)核对252个既有证据及最终绑定文件，旧失败记录不覆盖。[首次收尾链接检查](p2g/governance-final.json)发生在保全文件生成结束前，仅报该文件暂缺；生成结束后的governance-complete通过。使用 `npm run workspace:agent-demo` 可手动进入合成样例；已有私有配置须显式授予controlAgent/executeAgent，旧配置不自动获得能力。
+
+本结论只关闭P2g工程浏览器闭环。failed/unknown是可信合成宿主准备的持久事实；执行器始终固定mock，没有新的真实模型或媒体调用。writing面板、表单布局、迭代次数和mock额度只是验证载体，不冻结最终聊天、导演流程、团队采用权/会签或自主默认值；未证明真人真实作品质量、长期体验、最终UI或30～60集生产。P2h与后续组合须另行授权，完成本包后停止；没有全局配置/认证/审批变更、真实资产迁移或commit/push/merge/tag/deploy。

@@ -1,0 +1,81 @@
+TAP version 13
+# (node:66665) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: workspace mock continues two durable iterations and keeps drafts, approvals and selection separate
+ok 1 - workspace mock continues two durable iterations and keeps drafts, approvals and selection separate
+  ---
+  duration_ms: 1967.381682
+  type: 'test'
+  ...
+# Subtest: workspace running takeover fences real control and a concurrent member save survives
+ok 2 - workspace running takeover fences real control and a concurrent member save survives
+  ---
+  duration_ms: 322.426697
+  type: 'test'
+  ...
+# Subtest: workspace rejects absent agent permission and external executor without creating control facts
+ok 3 - workspace rejects absent agent permission and external executor without creating control facts
+  ---
+  duration_ms: 53.041729
+  type: 'test'
+  ...
+# Subtest: workspace concurrent control commands preserve conflict and never silently overwrite
+ok 4 - workspace concurrent control commands preserve conflict and never silently overwrite
+  ---
+  duration_ms: 59.03915
+  type: 'test'
+  ...
+# Subtest: workspace candidate conflict preserves second member revision and both private drafts
+ok 5 - workspace candidate conflict preserves second member revision and both private drafts
+  ---
+  duration_ms: 1095.186173
+  type: 'test'
+  ...
+# Subtest: workspace start lost-response replay returns same run after completion and refuses changed input
+ok 6 - workspace start lost-response replay returns same run after completion and refuses changed input
+  ---
+  duration_ms: 1055.715435
+  type: 'test'
+  ...
+# Subtest: workspace rejects real executor, cross-branch control, unknown fields and foreign attempts
+ok 7 - workspace rejects real executor, cross-branch control, unknown fields and foreign attempts
+  ---
+  duration_ms: 275.422667
+  type: 'test'
+  ...
+# Subtest: workspace recovery cannot settle a foreign live observed mock attempt
+not ok 8 - workspace recovery cannot settle a foreign live observed mock attempt
+  ---
+  duration_ms: 55.458535
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-agent.test.mjs:102:1'
+  failureType: 'testCodeFailure'
+  error: 'EXECUTION_ARTIFACT_CONFLICT'
+  code: 'EXECUTION_ARTIFACT_CONFLICT'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    executeControlled (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution-control.mjs:87:59)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:417:52)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:312:27)
+    call (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/control-fixture.mjs:35:40)
+    Object.deliver (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/control-fixture.mjs:39:28)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-agent.test.mjs:109:17)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: workspace can change its default while exactly preserving another branch defaults
+ok 9 - workspace can change its default while exactly preserving another branch defaults
+  ---
+  duration_ms: 68.847777
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5137.082362

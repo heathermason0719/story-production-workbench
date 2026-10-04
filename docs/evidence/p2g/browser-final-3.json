@@ -1,0 +1,213 @@
+{
+  "passed": true,
+  "gates": {
+    "P2g-01": {
+      "passed": true,
+      "evidence": "Both zero/three Episode Chrome flows run two mock iterations; serial snapshots pin Episode 12 plus exact Episode 13 input and exclude Episode 14; both compare, approve/adopt, repair and re-delegate."
+    },
+    "P2g-02": {
+      "passed": true,
+      "evidence": "Submitted attempts are fenced by takeover/narrow; after restart the panel shows persisted override actor, reason, scope/end condition and run blocker."
+    },
+    "P2g-03": {
+      "passed": true,
+      "evidence": "Second member saved during mock execution; unrelated drafts/documents and adopted reading remain stable while candidates and later human heads stay separate."
+    },
+    "P2g-04": {
+      "passed": true,
+      "evidence": "Browser and service SIGKILL, visible failed/unknown synthetic facts, denied-origin/network backup restore, and localhost-only exact new continuation."
+    }
+  },
+  "scenarios": [
+    {
+      "lostResponseRetrySameControlOnce": true,
+      "kind": "short",
+      "episodeCount": 0,
+      "continuousRunId": "e33156c1-671f-4944-ad34-6cd6b0b616b0",
+      "continuousCandidates": [
+        "be6f551b-3a17-493d-9bc0-f26b2aa75ad9",
+        "e240b3e6-84ca-412f-9a57-1f7c7e7c133a"
+      ],
+      "selectionAfterExplicitReview": "e240b3e6-84ca-412f-9a57-1f7c7e7c133a",
+      "secondMemberRevision": "29eb2e11-19dd-409d-9bcf-cf63707922e4",
+      "interruptedRunId": "cd1a324c-f887-4656-866c-a2da82e3be99",
+      "override": "takeover",
+      "pageReopened": true,
+      "browserSigkillAndAuthorityRestart": true,
+      "visibleOverride": {
+        "actor": "e5b7bcc5-c02a-43e1-976c-08ef4a882629",
+        "reason": "用户立即接管当前剧本；旧 mock 计划不得继续提交。",
+        "scopeDocumentId": "6d1c86be-90a0-4233-9672-4b0564306ad4",
+        "untilSuperseded": true,
+        "runBlocked": true
+      },
+      "repairedRevision": "427d0759-4bf8-4316-8591-0693d33f94e9",
+      "redelegatedRunId": "a3feb9aa-66d7-41cf-b135-21b0e6816a1f",
+      "newAuthorization": "a128dd1e-c90b-4374-90f0-9da13c850951",
+      "pendingRevision": "2238ab72-7c83-49ea-954e-85a35162a87d",
+      "newerHead": "ddc92ef2-7c47-4233-89d7-efbffbb60ac8",
+      "pendingTargetRemainsExact": true,
+      "pendingReviewDialogExact": true,
+      "diagnosticsPreparedByTrustedSyntheticHost": {
+        "failed": {
+          "runId": "bd5ed54c-eeaa-417e-824b-00404fb8df21",
+          "attemptId": "a8612c35-c781-4347-9fbb-9521fb137b80",
+          "leaseUntil": 1790703421189,
+          "submissions": 1
+        },
+        "unknown": {
+          "runId": "df49bc5a-1751-4756-9eef-5b1c4709f818",
+          "attemptId": "ec4a6341-d750-4d6a-a21a-89918a766afc",
+          "leaseUntil": 1790703421200,
+          "submissions": 1
+        }
+      },
+      "failureAndUnknownVisibleAfterRestart": true,
+      "unknownLeaseExpired": true,
+      "unknownNeverAutomaticallyResubmitted": true,
+      "restoredSchemaVersion": 10,
+      "offlineRestore": {
+        "passed": true,
+        "originalReadDenied": true,
+        "networkDenied": true,
+        "factsAndBytesEqual": true,
+        "queryCount": 9,
+        "tableCount": 36,
+        "blobCount": 9,
+        "schemaVersion": 10
+      },
+      "unrelatedDocumentsAndDraftsUnchanged": true,
+      "restoredPendingTargetExact": true,
+      "restoredLocalhostOnly": true,
+      "restoredAuthorization": "eeb3c647-6c94-47ef-9933-11b873ee7b0d",
+      "restoredContinuationRunId": "2489cbe0-fe1d-42f5-be3d-6de4254c028d",
+      "originalSourceUnchanged": true
+    },
+    {
+      "kind": "serial",
+      "episodeCount": 3,
+      "continuousRunId": "26efc546-1f71-4038-8e6d-90369debe8c5",
+      "continuousCandidates": [
+        "a680712f-af33-4087-953b-62b25e693746",
+        "c21fe2d0-769c-49cb-9629-31d3be63b6a0"
+      ],
+      "selectionAfterExplicitReview": "c21fe2d0-769c-49cb-9629-31d3be63b6a0",
+      "interruptedRunId": "84c37b7f-29af-4cac-ab0c-26559d8503d7",
+      "override": "narrow",
+      "narrowMaxIterations": 1,
+      "serialMaterials": {
+        "adjacentDocumentId": "e6e46a60-5d29-4126-a22a-24f9d49f1e00",
+        "adjacentRevisionId": "e3f25e7d-8c14-4321-a9b7-7689e1583415",
+        "excludedDocumentId": "41d6d9f3-c822-4770-bfb9-b6b85e7a4c04",
+        "snapshotIds": [
+          "56305ea6-0e4c-40e6-90fe-972f858cd4db",
+          "225a1ac8-2785-4f97-99be-9a763a9b8976"
+        ]
+      },
+      "pageReopened": true,
+      "browserSigkillAndAuthorityRestart": true,
+      "visibleOverride": {
+        "actor": "e5b7bcc5-c02a-43e1-976c-08ef4a882629",
+        "reason": "仅保留当前输入的一轮局部改写；中止旧范围。",
+        "scopeDocumentId": "af2ae645-5eb4-4dd3-996f-52140f647e60",
+        "untilSuperseded": true,
+        "runBlocked": true
+      },
+      "repairedRevision": "abc6547b-3c62-4c4f-a925-4455504ec4f1",
+      "redelegatedRunId": "f6f542fd-d7d5-4493-8753-e95446b28518",
+      "newAuthorization": "ebb15401-104a-49aa-be49-e9c07428fe72",
+      "pendingRevision": "cd1623b8-143b-451b-ae37-05a141c8f179",
+      "newerHead": "d777fbd8-5075-4fee-8805-1eb96f9dadc6",
+      "pendingTargetRemainsExact": true,
+      "pendingReviewDialogExact": true,
+      "diagnosticsPreparedByTrustedSyntheticHost": {
+        "failed": {
+          "runId": "0fb3b033-ee6f-4fa1-814b-ed38c4692fb1",
+          "attemptId": "3cab4d3e-7d08-4698-91f4-dafc0e059095",
+          "leaseUntil": 1790703432293,
+          "submissions": 1
+        },
+        "unknown": {
+          "runId": "cb0243d7-531d-47f9-88b6-88d48d2f5c4f",
+          "attemptId": "f17ef916-4988-4fbb-9957-31fb94fb137d",
+          "leaseUntil": 1790703432305,
+          "submissions": 1
+        }
+      },
+      "failureAndUnknownVisibleAfterRestart": true,
+      "unknownLeaseExpired": true,
+      "unknownNeverAutomaticallyResubmitted": true,
+      "restoredSchemaVersion": 10,
+      "offlineRestore": {
+        "passed": true,
+        "originalReadDenied": true,
+        "networkDenied": true,
+        "factsAndBytesEqual": true,
+        "queryCount": 9,
+        "tableCount": 36,
+        "blobCount": 10,
+        "schemaVersion": 10
+      },
+      "unrelatedDocumentsAndDraftsUnchanged": true,
+      "restoredPendingTargetExact": true,
+      "restoredLocalhostOnly": true,
+      "restoredAuthorization": "ae7df60c-d061-4fd2-aef9-ae4bdb83ae8f",
+      "restoredContinuationRunId": "f029cdbd-7e32-4ae0-82c7-da4e16e971d9",
+      "originalSourceUnchanged": true
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "short-candidate.png",
+      "sha256": "19dd452eb35f7d379ddc1abf9fd5e2065de7faa2d98551dbb1c4249dfac20ffa"
+    },
+    {
+      "name": "short-reopened.png",
+      "sha256": "d3b39a7ffd46b48b0909a479ba16714cf51be6818e56f28d2ffa960feca4f753"
+    },
+    {
+      "name": "short-intervened.png",
+      "sha256": "2b378aac1b324c4cc1e1f0c03d8af0d616151b64dc4ce223c57acfd3a6df6628"
+    },
+    {
+      "name": "short-reconnected.png",
+      "sha256": "e4c4127560e4560d00e2503df78f333fe3976f5cab564043d0ca76da111f3160"
+    },
+    {
+      "name": "short-diagnostics.png",
+      "sha256": "614b89846b13761e0634a1970f70fba2d412307c8ddc0fde4539cf2d53a2a4c1"
+    },
+    {
+      "name": "short-restored-continued.png",
+      "sha256": "5a12b056ad9e8cc5f0a0f2f1bcfa9dd291de5a1e244521e37c42b4e5fc631199"
+    },
+    {
+      "name": "serial-candidate.png",
+      "sha256": "044fc526c2790acf190241b3886b9a07459910dd41323cf054af7c68f65884c3"
+    },
+    {
+      "name": "serial-reopened.png",
+      "sha256": "076b66a6cfa59812b49270d8927e970ea97f3904f4ac59cf3f09406dcb0a0cb6"
+    },
+    {
+      "name": "serial-intervened.png",
+      "sha256": "e754e84b50189223f039516d0d4a34d341d8f71095887028b7ffb04a7d946fc0"
+    },
+    {
+      "name": "serial-reconnected.png",
+      "sha256": "da71cfaae6f694e51df1174d1368564269679692a03adda08e797287acf73d90"
+    },
+    {
+      "name": "serial-diagnostics.png",
+      "sha256": "99db25d3afbef90c24506ea54398389d22e9fd17ceba6fd7d04297304f79001f"
+    },
+    {
+      "name": "serial-restored-continued.png",
+      "sha256": "f1d06a3ec82573bf8a87a167b82f0a8d9dc1f071cc7d1ff3a8585a759be7aa82"
+    }
+  ],
+  "browser": "Chrome/154.0.8037.58",
+  "limits": [
+    "Synthetic mock execution only; no creative quality or real-provider conclusion."
+  ]
+}

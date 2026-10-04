@@ -100,6 +100,10 @@ node docs/evidence/p2f/demo.mjs
 npm run evidence:p2f
 node docs/evidence/p2e/real.mjs --real
 node docs/evidence/p2e/real.mjs --real --cancel
+node --test tests/workspace-agent.test.mjs
+node docs/evidence/p2g/demo.mjs
+npm run evidence:p2g
+npm run workspace:agent-demo
 ```
 
 `check`仅检查语法，不是lint/build；`evidence:p0a`运行测试、示例及临时副本的四项变异检查，并向stdout输出环境、文件散列、断言数与原始结果。测试只用临时合成SQLite；不会更新已保存证据，后续运行不要覆盖 `docs/evidence/p0a/results.json`。内置SQLite在此Node版本仍有ExperimentalWarning，发行与完整崩溃验证未完成。JSON CLI是受限本机工程入口，不能签发人审批准；独立终端确认宿主与配置边界见 [P0b合同](docs/domain.md#p0b-本地修订与创作者确认合同)。不得将Core的受信confirm配置或review-cli暴露为Codex工具。
@@ -147,6 +151,10 @@ P2d～P2f控制链源码在 `src/control.mjs`、`src/execution-control.mjs`、`s
 真实探针只有显式 `node docs/evidence/p2e/real.mjs --real [--cancel]` 才发起，必须有当前任务对现有账户/合成输入/有限调用的相应授权；脚本使用探测到的CLI及明确授权模型，不换账户/模型/提供方，不改全局Codex配置/代理/凭据。需要macOS sandbox-exec，不能移除隔离来迁就环境。安装标识的已存在有效文件因CLI实现须允许可写打开；探针核对全局关键文件内容未变。硬额度单位是受控提交机会/并发/输入输出字节，CLI内部HTTP重试和金额不伪装为可硬封顶；未知usage/金额为null。取消只证实本地停止，远端未确认保持unknown/cancel_requested。凭据、私有lease和宿主配置不进项目证据/备份。
 
 本轮未修改旧sidecar/SQLite锁策略；对同库控制/事务和备份的风险运行针对性竞态/故障与完整相关P2回归，不机械重跑旧P0百轮或完整P1f组合。P2g界面、P2h质量与P3/P4不在本轮范围。`check`增加五个新源码的语法检查，仍不是lint/build。
+
+P2g工作区适配在 `src/workspace-agent.mjs`、`src/workspace.mjs` 与 `web/`，无新schema或第二事实源。私有配置须显式授予 `controlAgent` / `executeAgent`；旧配置不自动升级权限。HTTP只能运行固定本机mock，不允许传入真实执行器、路径、Core、lease或作者。`workspace:agent-demo`只建临时合成资料并保留供重开，不读取真实资产。
+
+`evidence:p2g`独立验证P2g-01～04：本包接口/真实Chrome短片及多集局部闭环、第二成员并发、接管/收窄/重新委派、准确比较/单独批准采用、关页/浏览器及服务强退重开、v10实际事实禁原根禁网络恢复与恢复后继续；同时运行当前全套、五项核心smoke、相关控制故障/竞态和本包变异。源码/输入绑定且结果只输出stdout，进度stderr；需已有Chrome与macOS sandbox-exec宿主能力，不能跳gate。`node docs/evidence/p2g/demo.mjs [新的截图目录]`可单独复现；本目录初验/失败/最终结果和截图不覆盖。没有修改旧SQLite/sidecar策略，不机械重跑旧P0百轮或P1f整套；不触发真实Codex，不把工程操作结论扩称P2h质量/UI定稿。`check`增查适配器，仍仅语法检查。
 
 治理/文档修改使用Python 3标准库验证：
 

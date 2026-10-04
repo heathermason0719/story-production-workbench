@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "gates": {
+    "P2g-01": {
+      "passed": true,
+      "evidence": "Both zero/three Episode Chrome flows select exact inputs, authorize, run two mock iterations, compare, approve/adopt separately, repair and re-delegate."
+    },
+    "P2g-02": {
+      "passed": true,
+      "evidence": "Submitted attempts are fenced by visible takeover/narrow; exact current instruction and bounded re-delegation persist after restart."
+    },
+    "P2g-03": {
+      "passed": true,
+      "evidence": "Second member saved during mock execution; unrelated drafts/documents and adopted reading remain stable while candidates and later human heads stay separate."
+    },
+    "P2g-04": {
+      "passed": true,
+      "evidence": "Browser and service SIGKILL, visible failed/unknown synthetic facts, denied-origin/network backup restore, and localhost-only exact new continuation."
+    }
+  },
+  "scenarios": [
+    {
+      "lostResponseRetrySameControlOnce": true,
+      "kind": "short",
+      "episodeCount": 0,
+      "continuousRunId": "d2198aee-5925-455d-92a8-9350b312c95d",
+      "continuousCandidates": [
+        "8d445d0a-8892-4203-838f-2eac04ff0bc8",
+        "84f39bfb-dcaf-49c2-8f4f-8cafb93c8366"
+      ],
+      "selectionAfterExplicitReview": "84f39bfb-dcaf-49c2-8f4f-8cafb93c8366",
+      "secondMemberRevision": "fbb48bb5-01b8-46bc-8927-c2565b9462ac",
+      "interruptedRunId": "e15c053d-9a25-47b9-906b-c4d52c453a1f",
+      "override": "takeover",
+      "pageReopened": true,
+      "browserSigkillAndAuthorityRestart": true,
+      "repairedRevision": "601fe14f-4a4b-4735-8fd6-d71347c22e79",
+      "redelegatedRunId": "a2c9551e-d1f6-4180-a819-f06e1b3db11e",
+      "newAuthorization": "da8ec47f-8eb3-4877-8bcd-1878a8b0fcd6",
+      "pendingRevision": "d7880cdb-5f91-4a9f-8962-0938f2773762",
+      "newerHead": "cc3b1a7b-b963-4304-9a2d-f1920c337ef4",
+      "pendingTargetRemainsExact": true,
+      "pendingReviewDialogExact": true,
+      "diagnosticsPreparedByTrustedSyntheticHost": {
+        "failed": {
+          "runId": "0b1114cd-2544-4858-8150-8e7113b346d8",
+          "attemptId": "292cd343-59ee-4485-bd41-8c8f4c705a9c"
+        },
+        "unknown": {
+          "runId": "63f54c0d-d0cb-4b5d-ad34-61bd404f950b",
+          "attemptId": "bf163004-7da9-42f5-a55d-680e215fd4dc"
+        }
+      },
+      "failureAndUnknownVisibleAfterRestart": true,
+      "unknownNeverAutomaticallyResubmitted": true,
+      "restoredSchemaVersion": 10,
+      "offlineRestore": {
+        "passed": true,
+        "originalReadDenied": true,
+        "networkDenied": true,
+        "factsAndBytesEqual": true,
+        "queryCount": 9,
+        "tableCount": 36,
+        "blobCount": 9,
+        "schemaVersion": 10
+      },
+      "unrelatedDocumentsAndDraftsUnchanged": true,
+      "restoredPendingTargetExact": true,
+      "restoredLocalhostOnly": true,
+      "restoredAuthorization": "c4c50d53-a25c-4a88-9e9a-1e2b2688efc2",
+      "restoredContinuationRunId": "149f14a2-b79e-4c2a-b45c-9bd369ff8b1f",
+      "originalSourceUnchanged": true
+    },
+    {
+      "kind": "serial",
+      "episodeCount": 3,
+      "continuousRunId": "63c1f273-905d-46ab-aada-2a79087d3d90",
+      "continuousCandidates": [
+        "524a4f00-b7ab-4721-92cf-fead6a5ce2bb",
+        "1f43425d-fec2-464d-a56b-39c3ea515ad8"
+      ],
+      "selectionAfterExplicitReview": "1f43425d-fec2-464d-a56b-39c3ea515ad8",
+      "interruptedRunId": "a647f7ea-a88a-42dc-99da-39efff5ef90b",
+      "override": "narrow",
+      "narrowMaxIterations": 1,
+      "pageReopened": true,
+      "browserSigkillAndAuthorityRestart": true,
+      "repairedRevision": "99b944e5-c3cf-4ef1-b175-6f4c4b1d9fe2",
+      "redelegatedRunId": "3ee3bb9b-c376-485c-936e-798bfa4cb564",
+      "newAuthorization": "057c17ac-2394-4b61-a0e3-2964d19a7b64",
+      "pendingRevision": "afa71373-c0a7-4cbc-8c95-b26cd2a1639d",
+      "newerHead": "2d09d818-6dbc-450c-983c-0b1b9cad6ca1",
+      "pendingTargetRemainsExact": true,
+      "pendingReviewDialogExact": true,
+      "diagnosticsPreparedByTrustedSyntheticHost": {
+        "failed": {
+          "runId": "f2418175-80c6-42e0-966e-ed10049bc1ea",
+          "attemptId": "193c1462-3031-4fee-b9ad-c49f7033ae1f"
+        },
+        "unknown": {
+          "runId": "83c15369-1ef7-4e6e-a4bf-76bfde8a3266",
+          "attemptId": "ff61c0e7-658a-4084-a0d5-bc929cabf6c0"
+        }
+      },
+      "failureAndUnknownVisibleAfterRestart": true,
+      "unknownNeverAutomaticallyResubmitted": true,
+      "restoredSchemaVersion": 10,
+      "offlineRestore": {
+        "passed": true,
+        "originalReadDenied": true,
+        "networkDenied": true,
+        "factsAndBytesEqual": true,
+        "queryCount": 9,
+        "tableCount": 36,
+        "blobCount": 10,
+        "schemaVersion": 10
+      },
+      "unrelatedDocumentsAndDraftsUnchanged": true,
+      "restoredPendingTargetExact": true,
+      "restoredLocalhostOnly": true,
+      "restoredAuthorization": "a7599f07-7139-4871-be8b-4b3619f3f114",
+      "restoredContinuationRunId": "ed320907-acba-40e2-bce9-164f2e0cd5fc",
+      "originalSourceUnchanged": true
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "short-candidate.png",
+      "sha256": "1d19bca053d4e3724d15e4365aee588ee0b6c53e18869f814f5a1dca35b01d10"
+    },
+    {
+      "name": "short-reopened.png",
+      "sha256": "88b1e439c2dd35ff994af1465dafe2b1382741964e7d99afa6f7d834b10860cb"
+    },
+    {
+      "name": "short-intervened.png",
+      "sha256": "57453b4a98e1f8459105eb3415835fae7b9fbe62e963e6c74ec8537c66bd908d"
+    },
+    {
+      "name": "short-reconnected.png",
+      "sha256": "cea61d69856001385ce502e9f4beaef4986974de04cf1787b58e97c5b00a848f"
+    },
+    {
+      "name": "short-diagnostics.png",
+      "sha256": "fd46a6f02506f09a365c4cd55be0f9367ad986981ab9071f010a8231727b2123"
+    },
+    {
+      "name": "short-restored-continued.png",
+      "sha256": "4d6a90f807d9a4655f3f2ca4700e68dc7905e41d06f6fdcac56a47d5f27783e9"
+    },
+    {
+      "name": "serial-candidate.png",
+      "sha256": "3b4be26690537a005e57d8d2b476efc620d06dafea2623265b2afc9d79062aa4"
+    },
+    {
+      "name": "serial-reopened.png",
+      "sha256": "9fb7311771b8f6b20052f780c8002cca28615ac7e3f2224d802539c7642bb49b"
+    },
+    {
+      "name": "serial-intervened.png",
+      "sha256": "cf463857df990236f4b2109807ed49274a1a40f0ab248a80cd93968db5c89ef4"
+    },
+    {
+      "name": "serial-reconnected.png",
+      "sha256": "731d01bd57db6dd22a17185665f090504bfd67676cd1c87a5abae688b92c888b"
+    },
+    {
+      "name": "serial-diagnostics.png",
+      "sha256": "a4be67c14c1d0e02765b4689c2b09559dedbfe80a64a76f28298826b56ae63ef"
+    },
+    {
+      "name": "serial-restored-continued.png",
+      "sha256": "9e69f8b4666531f54325d7558ba7ebc91c533c96c3726ae5683bc7f44fc14e3c"
+    }
+  ],
+  "browser": "Chrome/154.0.8037.58",
+  "limits": [
+    "Synthetic mock execution only; no creative quality or real-provider conclusion."
+  ]
+}

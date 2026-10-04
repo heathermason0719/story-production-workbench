@@ -3,6 +3,7 @@ import { readFileSync, lstatSync } from 'node:fs';
 import { Core, DomainError, newId } from './core.mjs';
 import { keys, id, fail } from './contracts.mjs';
 import { token, validateReviewHost } from './review.mjs';
+import { workspaceAgent } from './workspace-agent.mjs';
 
 export function readWorkspacePolicy(path) {
   const stat=lstatSync(path);
@@ -27,7 +28,7 @@ function validatePolicy(policy) {
       for(const a of p.access){
         keys(a,['actorId','actions'],['actorId','actions'],'INVALID_WORKSPACE_POLICY');
         if(!actorIds.includes(a.actorId)||!p.members.some(m=>m.actorId===a.actorId&&m.uid===process.getuid()))fail('NOT_PROJECT_MEMBER');
-        if(!Array.isArray(a.actions)||new Set(a.actions).size!==a.actions.length||a.actions.some(v=>!allActions.includes(v)))fail('INVALID_WORKSPACE_POLICY');
+        if(!Array.isArray(a.actions)||new Set(a.actions).size!==a.actions.length||a.actions.some(v=>![...allActions,'controlAgent','executeAgent'].includes(v)))fail('INVALID_WORKSPACE_POLICY');
       }
     }else if(!p.members.some(m=>m.actorId===policy.actorId&&m.uid===process.getuid()))fail('NOT_PROJECT_MEMBER');
   }
@@ -53,10 +54,11 @@ export async function startWorkspace({root,policy}) {
       if(!actions)continue;
       core.query({projectId:p.projectId,type:'branch',branchId:p.branchId});
       const host=new Core(root,{members:p.members,confirm:()=>{throw new Error('UI_CONFIRMATION_REQUIRED');}});
-      entries.set(p.projectId,{...p,actions,session:host.openReviewSession(p.projectId,actorId)});
+      entries.set(p.projectId,{...p,actorId,actions,session:host.openReviewSession(p.projectId,actorId)});
     }
     identities.set(token(),{actorId,entries});
   }
+  const agent=workspaceAgent(core,policy.projects);
   let origin;
   const command=(e,type,payload,commandId=newId())=>({projectId:e.projectId,commandId,type,expectedVersion:null,payload});
   function cancel(reviewId) {
@@ -68,6 +70,8 @@ export async function startWorkspace({root,policy}) {
     function entry(projectId) {id(projectId);const e=entries.get(projectId);if(!e)fail('PROJECT_NOT_ALLOWED');core.queryForMember({projectId,type:'project'},e.session);return e;}
     function scope(p) {const e=entry(p.projectId);id(p.objectId);core.query({projectId:p.projectId,type:'document',objectId:p.objectId});return e;}
     function allow(e,action){if(!e.actions.includes(action))fail('ACTION_NOT_ALLOWED');}
+
+    if(path.startsWith('/api/agent-'))return agent.api(path,p,entry(p.projectId));
 
     if(path==='/api/projects') {
       keys(p,[],[]);
@@ -166,6 +170,7 @@ export async function startWorkspace({root,policy}) {
   origin=`http://127.0.0.1:${server.address().port}`;
   const sessions=[...identities].map(([key,i])=>({actorId:i.actorId,url:origin+'/#'+key}));
   return {url:sessions[0].url,sessions,close:async()=>{
+    await agent.close();
     for(const key of pending.keys()) cancel(key);
     const done=new Promise(resolve=>server.close(resolve));server.closeAllConnections();await done;
   }};

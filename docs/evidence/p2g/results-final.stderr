@@ -1,0 +1,86 @@
+P2g: --test tests/workspace-agent.test.mjs tests/workspace.test.mjs tests/collaboration.test.mjs tests/control.test.mjs tests/control-boundaries.test.mjs tests/control-races.test.mjs tests/control-faults.test.mjs tests/controlled-runner.test.mjs tests/execution-control.test.mjs
+P2g: --test --test-reporter=tap tests/backup.test.mjs tests/candidates.test.mjs tests/codex-isolation.test.mjs tests/codex-protocol.test.mjs tests/collaboration.test.mjs tests/context.test.mjs tests/control-boundaries.test.mjs tests/control-faults.test.mjs tests/control-races.test.mjs tests/control.test.mjs tests/controlled-runner.test.mjs tests/core.test.mjs tests/creation.test.mjs tests/drafts.test.mjs tests/execution-control.test.mjs tests/execution.test.mjs tests/imports.test.mjs tests/legacy-parser.test.mjs tests/organization.test.mjs tests/review-storage.test.mjs tests/revisions.test.mjs tests/sidecar.test.mjs tests/storage.test.mjs tests/terminal.test.mjs tests/workspace-agent.test.mjs tests/workspace.test.mjs
+P2g: --test --test-reporter=tap --test-name-pattern=duplicate display numbers across projects|command replay is canonical|immutable content and decision history survive|event failure rolls back approval|candidate, preview, approval and adoption remain independent tests/core.test.mjs tests/revisions.test.mjs tests/review-storage.test.mjs
+P2g: --check src/backup-cli.mjs
+P2g: --check src/backup.mjs
+P2g: --check src/candidates.mjs
+P2g: --check src/cli.mjs
+P2g: --check src/codex-executor.mjs
+P2g: --check src/codex-protocol.mjs
+P2g: --check src/collaboration.mjs
+P2g: --check src/content-store.mjs
+P2g: --check src/context.mjs
+P2g: --check src/contracts.mjs
+P2g: --check src/control.mjs
+P2g: --check src/controlled-runner.mjs
+P2g: --check src/core.mjs
+P2g: --check src/creation.mjs
+P2g: --check src/drafts.mjs
+P2g: --check src/execution-control.mjs
+P2g: --check src/execution.mjs
+P2g: --check src/imports.mjs
+P2g: --check src/legacy-parser.mjs
+P2g: --check src/mock-executor.mjs
+P2g: --check src/organization.mjs
+P2g: --check src/review-cli.mjs
+P2g: --check src/review.mjs
+P2g: --check src/revisions.mjs
+P2g: --check src/workspace-agent.mjs
+P2g: --check src/workspace-cli.mjs
+P2g: --check src/workspace.mjs
+P2g: --check web/workspace.js
+P2g: --check tests/backup.test.mjs
+P2g: --check tests/browser-driver.mjs
+P2g: --check tests/candidates-fixture.mjs
+P2g: --check tests/candidates-worker.mjs
+P2g: --check tests/candidates.test.mjs
+P2g: --check tests/codex-isolation.test.mjs
+P2g: --check tests/codex-protocol.test.mjs
+P2g: --check tests/collaboration-fixture.mjs
+P2g: --check tests/collaboration.test.mjs
+P2g: --check tests/context-fixture.mjs
+P2g: --check tests/context.test.mjs
+P2g: --check tests/control-boundaries.test.mjs
+P2g: --check tests/control-faults.test.mjs
+P2g: --check tests/control-fixture.mjs
+P2g: --check tests/control-races.test.mjs
+P2g: --check tests/control.test.mjs
+P2g: --check tests/controlled-runner.test.mjs
+P2g: --check tests/controlled-worker.mjs
+P2g: --check tests/core.test.mjs
+P2g: --check tests/creation.test.mjs
+P2g: --check tests/drafts.test.mjs
+P2g: --check tests/execution-control.test.mjs
+P2g: --check tests/execution-fixture.mjs
+P2g: --check tests/execution-worker.mjs
+P2g: --check tests/execution.test.mjs
+P2g: --check tests/imports.test.mjs
+P2g: --check tests/legacy-parser.test.mjs
+P2g: --check tests/organization-fixture.mjs
+P2g: --check tests/organization.test.mjs
+P2g: --check tests/p0b-support.mjs
+P2g: --check tests/p0d-restore.mjs
+P2g: --check tests/p0d-support.mjs
+P2g: --check tests/review-storage.test.mjs
+P2g: --check tests/revisions.test.mjs
+P2g: --check tests/sidecar.test.mjs
+P2g: --check tests/storage.test.mjs
+P2g: --check tests/support.mjs
+P2g: --check tests/terminal.test.mjs
+P2g: --check tests/workspace-agent.test.mjs
+P2g: --check tests/workspace-fixture.mjs
+P2g: --check tests/workspace.test.mjs
+P2g: --check docs/evidence/p2g/demo.mjs
+P2g: --check docs/evidence/p2g/restore.mjs
+P2g: --check docs/evidence/p2g/verify.mjs
+P2g: --check docs/evidence/p2g/workspace.mjs
+P2g: docs/evidence/p2g/demo.mjs
+P2g: docs/evidence/p2b/demo.mjs
+P2g: docs/evidence/p2f/demo.mjs
+P2g: --test --test-name-pattern=rejects absent agent permission tests/workspace-agent.test.mjs
+P2g: --test --test-name-pattern=rejects real executor tests/workspace-agent.test.mjs
+P2g: --test --test-name-pattern=rejects real executor tests/workspace-agent.test.mjs
+P2g: --test --test-name-pattern=lost-response replay tests/workspace-agent.test.mjs
+P2g: --test --test-name-pattern=foreign live tests/workspace-agent.test.mjs
+P2g: --test --test-name-pattern=narrow input preserves tests/workspace-agent.test.mjs
+P2g: --test --test-name-pattern=continues two durable iterations tests/workspace-agent.test.mjs

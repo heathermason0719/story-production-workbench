@@ -1,0 +1,12 @@
+{
+  "source_files": 249,
+  "source_inventory_and_bytes_mode_mtime_unchanged": true,
+  "local_markdown_links_checked": 519,
+  "errors": [
+    {
+      "broken_link": "docs/evidence/README.md",
+      "target": "p2g/preservation-final.json"
+    }
+  ],
+  "limitations": "Checks file targets, not Markdown fragment anchors, web availability, or architectural semantics."
+}

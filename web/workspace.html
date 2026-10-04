@@ -23,6 +23,20 @@
       <div class="compare"><div><label for="left-revision">左侧修订</label><select id="left-revision"></select><p id="left-meta" class="revision-meta"></p><pre id="left-content"></pre></div><div><label for="right-revision">右侧修订 / 审阅目标</label><select id="right-revision"></select><p id="right-meta" class="revision-meta"></p><pre id="right-content"></pre></div></div>
       <label for="direction-name">新写法名称</label><input id="direction-name" value="另一种写法" maxlength="500"><button id="fork">从右侧版本尝试新写法</button><p>保留当前写法，从选定历史版本另起草稿；正式采用保持不变。</p><div class="review-actions"><label for="reason">审阅理由</label><input id="reason" value="确认此稿符合本次创作意图" maxlength="500"><div class="actions"><button id="approve">审阅并批准右侧修订</button><button id="adopt">审阅并采用右侧修订</button></div><p>批准保留可用候选；采用改变正式版本。每次都将显示准确内容并等待你的确认。</p></div>
       <h3>人审与采用记录</h3><ol id="reviews"></ol>
+      <section id="agent-panel" aria-labelledby="agent-title"><div class="section-head"><h3 id="agent-title">Agent 创作职责 · 本机 mock</h3><button id="agent-refresh">读取当前控制与运行</button></div>
+        <p id="agent-state" role="status" aria-live="polite">打开文档后读取权威状态。</p>
+        <div id="agent-facts" class="agent-facts"></div>
+        <label for="agent-direction">创作指令 / 调整说明</label><textarea id="agent-direction" rows="3" maxlength="16384" placeholder="写明这一职责的创作方向"></textarea>
+        <div class="agent-fields"><div><label for="agent-revision">准确起点修订</label><select id="agent-revision"></select></div><div><label for="agent-iterations">最多连续迭代</label><input id="agent-iterations" type="number" min="1" max="10" value="2"></div><div><label for="agent-calls">最多 mock 提交机会</label><input id="agent-calls" type="number" min="1" max="1000" value="2"></div></div>
+        <p>Agent 在当前配置的主工作线运行；如选历史或其他写法修订，请先将其留存为当前工作线的准确起点。运行前服务会再次核对当前输入。</p>
+        <details><summary>明确选择其他输入文档</summary><p>每份输入只选一个准确修订；没有选择的文档不会进入委派或运行。</p><div id="agent-materials"></div></details>
+        <fieldset id="agent-action-fields"><legend>允许的动作（收窄时取消所需动作）</legend><label><input type="checkbox" value="readContext" checked>读取上下文</label><label><input type="checkbox" value="candidateResult" checked>查询候选</label><label><input type="checkbox" value="submitCandidate" checked>提交候选</label><label><input type="checkbox" value="execute" checked>执行</label><label><input type="checkbox" value="derive" checked>继续派生</label></fieldset>
+        <p>授权仅用于 mock-text/1（synthetic）；并发上限 1，输入上限 2 MiB，输出上限 512 KiB，期限 1 小时。调用许可、创作委派与人审采用分别生效。</p>
+        <label for="agent-authorization">运行使用的明确授权</label><select id="agent-authorization"></select>
+        <div class="actions agent-actions"><button id="agent-default">建立 / 更新默认委派</button><button id="agent-authorize">授权这次 mock 范围</button><button id="agent-start" class="primary">从准确修订开始</button></div>
+        <div class="actions agent-actions"><button id="agent-takeover">接管</button><button id="agent-pause">暂停</button><button id="agent-cancel">取消</button><button id="agent-narrow">收窄到选定输入 / 迭代</button><button id="agent-delegate">从准确修订重新委派</button></div>
+        <p id="agent-pending" role="alert"></p><button id="agent-retry" hidden>重试同一次 Agent 请求</button><div id="agent-runs"></div>
+      </section>
     </section>
   </main>
   <dialog id="review-dialog" aria-labelledby="review-title"><h2 id="review-title"></h2><p id="review-summary"></p><pre id="review-text"></pre><details><summary>核对完整审阅事实（作者、输入、预期状态）</summary><pre id="review-facts"></pre></details><p>确认以上事实后，输入本次确认码：<strong id="challenge"></strong></p><label for="answer">确认码</label><input id="answer" autocomplete="off"><div class="actions"><button id="confirm" class="primary">确认本次决定</button><button id="cancel">取消</button></div></dialog>

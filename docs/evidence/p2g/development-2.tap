@@ -1,0 +1,54 @@
+TAP version 13
+# (node:65459) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: workspace mock continues two durable iterations and keeps drafts, approvals and selection separate
+ok 1 - workspace mock continues two durable iterations and keeps drafts, approvals and selection separate
+  ---
+  duration_ms: 1965.604992
+  type: 'test'
+  ...
+# Subtest: workspace running takeover fences real control and a concurrent member save survives
+ok 2 - workspace running takeover fences real control and a concurrent member save survives
+  ---
+  duration_ms: 307.116423
+  type: 'test'
+  ...
+# Subtest: workspace rejects absent agent permission and external executor without creating control facts
+ok 3 - workspace rejects absent agent permission and external executor without creating control facts
+  ---
+  duration_ms: 50.88413
+  type: 'test'
+  ...
+# Subtest: workspace concurrent control commands preserve conflict and never silently overwrite
+ok 4 - workspace concurrent control commands preserve conflict and never silently overwrite
+  ---
+  duration_ms: 57.561963
+  type: 'test'
+  ...
+# Subtest: workspace candidate conflict preserves second member revision and both private drafts
+ok 5 - workspace candidate conflict preserves second member revision and both private drafts
+  ---
+  duration_ms: 1060.35415
+  type: 'test'
+  ...
+# Subtest: workspace start lost-response replay returns same run after completion and refuses changed input
+ok 6 - workspace start lost-response replay returns same run after completion and refuses changed input
+  ---
+  duration_ms: 1101.357734
+  type: 'test'
+  ...
+# Subtest: workspace rejects real executor, cross-branch control, unknown fields and foreign attempts
+ok 7 - workspace rejects real executor, cross-branch control, unknown fields and foreign attempts
+  ---
+  duration_ms: 275.303761
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4982.704868
