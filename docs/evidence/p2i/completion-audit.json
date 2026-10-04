@@ -1,0 +1,603 @@
+{
+  "passed": true,
+  "scope": "P2i engineering only; P2h deferred; stop before P3",
+  "gates": {
+    "P2i-01": {
+      "passed": true,
+      "evidence": [
+        "combination.json",
+        "p2g.json"
+      ],
+      "scope": "Zero Episode and local serial: immutable input, two iterations, takeover/narrow, accurate redelegation, independent review/adoption, browser/authority loss and offline continuation"
+    },
+    "P2i-02": {
+      "passed": true,
+      "evidence": [
+        "p1f.json (includes P1a-e and original P0)",
+        "p2f.json (includes P2a, P2c and P2b)",
+        "p2g.json"
+      ]
+    },
+    "P2i-03": {
+      "passed": true,
+      "evidence": [
+        "adversarial.json",
+        "combination.json",
+        "p2f.json"
+      ],
+      "restoredTables": [
+        {
+          "serial": false,
+          "tables": 36,
+          "blobs": 6
+        },
+        {
+          "serial": true,
+          "tables": 36,
+          "blobs": 6
+        }
+      ]
+    },
+    "P2i-04": {
+      "passed": true,
+      "evidence": [
+        "target.json",
+        "*-command.json",
+        "p2f.json.real"
+      ],
+      "p2h": "deferred; real creator gates remain unclosed",
+      "productConclusion": "No complete P2, real creative quality, final UI/autonomy/governance, 60-episode production or AC15 claim"
+    }
+  },
+  "requirements": {
+    "P2h deferral and retained original gates": {
+      "passed": true,
+      "evidence": [
+        "docs/CURRENT.md",
+        "docs/DECISIONS.md#A18",
+        "docs/delivery.md unchanged from HEAD"
+      ],
+      "restart": "Actual creators, real short and serial materials, concentrated review after a more complete creation/production chain; findings may change P1/P2/P3/P4 and architecture"
+    },
+    "Combination and creator invariants": {
+      "passed": true,
+      "evidence": [
+        "acceptance-final/combination.json",
+        "acceptance-final/p2g.json"
+      ],
+      "restore": [
+        {
+          "serial": false,
+          "episodes": 0,
+          "tables": 36,
+          "blobs": 6,
+          "restored": {
+            "passed": true,
+            "originalReadDenied": true,
+            "networkDenied": true,
+            "allInitialFactsAndBlobsEqual": true,
+            "oldSessionDisabled": true,
+            "statuses": {
+              "success": "succeeded",
+              "failed": "failed",
+              "claimed": "reserved",
+              "unknown": "unknown",
+              "formed": "submitted",
+              "cancelled": "cancel_requested",
+              "late": "late"
+            },
+            "claimedReconciled": "cancelled",
+            "formedRecovered": "late",
+            "unrelatedContinued": {
+              "attemptId": "ed48e9b8-78ca-47ae-ae4c-03c8264bb02a",
+              "status": "succeeded",
+              "candidateId": "b49e6df1-08b3-4426-8e19-f32cb71eb80e",
+              "revisionId": "45b40922-35a7-4b63-83d3-3c027af13502",
+              "contentHash": "5038229ef9bfb0d60380b462995bd19fb0f4a149365ed75bb686daba401d8547",
+              "late": false,
+              "reason": "current",
+              "provenance": {
+                "executorId": "mock-text",
+                "adapterVersion": "1",
+                "cliVersion": "1",
+                "model": "synthetic",
+                "sessionId": null
+              },
+              "usage": null,
+              "amount": null,
+              "executionPermission": "none"
+            },
+            "manualRevision": "c1f94aee-64a8-4c33-b4ee-eb4fda3c515c",
+            "explicitRedelegation": {
+              "attemptId": "01e7fb66-cbc2-4497-8a94-fd17f2e4140d",
+              "status": "succeeded",
+              "candidateId": "e079c25d-9d61-4cd5-9000-d72db3fb8c1e",
+              "revisionId": "dcab0624-288a-42ad-b750-c91fe3e1c676",
+              "contentHash": "5038229ef9bfb0d60380b462995bd19fb0f4a149365ed75bb686daba401d8547",
+              "late": false,
+              "reason": "current",
+              "provenance": {
+                "executorId": "mock-text",
+                "adapterVersion": "1",
+                "cliVersion": "1",
+                "model": "synthetic",
+                "sessionId": null
+              },
+              "usage": null,
+              "amount": null,
+              "executionPermission": "none"
+            },
+            "unknownNeverResubmitted": true,
+            "successNeverRepeated": true,
+            "selectionUnchangedUntilExplicitHumanReview": true,
+            "exactRestoredCandidateAdopted": "dcab0624-288a-42ad-b750-c91fe3e1c676",
+            "authorityReopened": true,
+            "privateDraftsAndConflictsUnchanged": true
+          }
+        },
+        {
+          "serial": true,
+          "episodes": 3,
+          "tables": 36,
+          "blobs": 6,
+          "restored": {
+            "passed": true,
+            "originalReadDenied": true,
+            "networkDenied": true,
+            "allInitialFactsAndBlobsEqual": true,
+            "oldSessionDisabled": true,
+            "statuses": {
+              "success": "succeeded",
+              "failed": "failed",
+              "claimed": "reserved",
+              "unknown": "unknown",
+              "formed": "submitted",
+              "cancelled": "cancel_requested",
+              "late": "late"
+            },
+            "claimedReconciled": "cancelled",
+            "formedRecovered": "late",
+            "unrelatedContinued": {
+              "attemptId": "8c3e40bf-bc04-48a3-9a63-8f1688c839b8",
+              "status": "succeeded",
+              "candidateId": "714dab36-2327-40e2-b1de-4b2a4bc01eda",
+              "revisionId": "5506ccb9-cf42-491f-883f-08784b13f0cb",
+              "contentHash": "5038229ef9bfb0d60380b462995bd19fb0f4a149365ed75bb686daba401d8547",
+              "late": false,
+              "reason": "current",
+              "provenance": {
+                "executorId": "mock-text",
+                "adapterVersion": "1",
+                "cliVersion": "1",
+                "model": "synthetic",
+                "sessionId": null
+              },
+              "usage": null,
+              "amount": null,
+              "executionPermission": "none"
+            },
+            "manualRevision": "9960e6ea-9fa6-464d-87a0-b5bc444b3489",
+            "explicitRedelegation": {
+              "attemptId": "a401284c-3586-4f3f-811c-7a87535c6f74",
+              "status": "succeeded",
+              "candidateId": "a09e4e3e-7e93-4ae8-aa70-c36ae952be26",
+              "revisionId": "8f679064-f8c0-4b0c-ba39-f4df42e16fb7",
+              "contentHash": "5038229ef9bfb0d60380b462995bd19fb0f4a149365ed75bb686daba401d8547",
+              "late": false,
+              "reason": "current",
+              "provenance": {
+                "executorId": "mock-text",
+                "adapterVersion": "1",
+                "cliVersion": "1",
+                "model": "synthetic",
+                "sessionId": null
+              },
+              "usage": null,
+              "amount": null,
+              "executionPermission": "none"
+            },
+            "unknownNeverResubmitted": true,
+            "successNeverRepeated": true,
+            "selectionUnchangedUntilExplicitHumanReview": true,
+            "exactRestoredCandidateAdopted": "8f679064-f8c0-4b0c-ba39-f4df42e16fb7",
+            "authorityReopened": true,
+            "privateDraftsAndConflictsUnchanged": true
+          }
+        }
+      ]
+    },
+    "Full stage regression": {
+      "passed": true,
+      "p0": {
+        "passed": true,
+        "fullSuiteRounds": 10,
+        "perSuite": [
+          {
+            "tests": 224,
+            "assertions": 1846,
+            "pass": 224,
+            "fail": 0,
+            "skipped": 0
+          },
+          {
+            "tests": 224,
+            "assertions": 1846,
+            "pass": 224,
+            "fail": 0,
+            "skipped": 0
+          },
+          {
+            "tests": 224,
+            "assertions": 1846,
+            "pass": 224,
+            "fail": 0,
+            "skipped": 0
+          },
+          {
+            "tests": 224,
+            "assertions": 1846,
+            "pass": 224,
+            "fail": 0,
+            "skipped": 0
+          },
+          {
+            "tests": 224,
+            "assertions": 1846,
+            "pass": 224,
+            "fail": 0,
+            "skipped": 0
+          },
+          {
+            "tests": 224,
+            "assertions": 1846,
+            "pass": 224,
+            "fail": 0,
+            "skipped": 0
+          },
+          {
+            "tests": 224,
+            "assertions": 1846,
+            "pass": 224,
+            "fail": 0,
+            "skipped": 0
+          },
+          {
+            "tests": 224,
+            "assertions": 1846,
+            "pass": 224,
+            "fail": 0,
+            "skipped": 0
+          },
+          {
+            "tests": 224,
+            "assertions": 1846,
+            "pass": 224,
+            "fail": 0,
+            "skipped": 0
+          },
+          {
+            "tests": 224,
+            "assertions": 1846,
+            "pass": 224,
+            "fail": 0,
+            "skipped": 0
+          }
+        ],
+        "stressRounds": 100,
+        "concurrentProcessesPerRound": 40,
+        "sidecarRounds": 20,
+        "combinedRounds": 3,
+        "packageMutantsDetected": 26,
+        "sidecarMutantsDetected": 4
+      },
+      "nested": {
+        "p1e": {
+          "passed": true,
+          "tests": 224,
+          "assertions": 1846,
+          "mutantsDetected": 11
+        },
+        "p1d": {
+          "passed": true,
+          "tests": 224,
+          "assertions": 1846,
+          "mutantsDetected": 9
+        },
+        "p1c": {
+          "passed": true,
+          "tests": 224,
+          "assertions": 1846,
+          "mutantsDetected": 7
+        },
+        "p1b": {
+          "passed": true,
+          "tests": 224,
+          "assertions": 1846,
+          "mutantsDetected": 7
+        },
+        "p1a": {
+          "passed": true,
+          "tests": 224,
+          "assertions": 1846,
+          "mutantsDetected": 8
+        },
+        "p2a": {
+          "passed": true,
+          "tests": 224,
+          "assertions": 1846,
+          "mutantsDetected": 15
+        },
+        "p2c": {
+          "passed": true,
+          "tests": 224,
+          "assertions": 1846,
+          "mutantsDetected": 22,
+          "competitionRounds": 20
+        },
+        "p2b": {
+          "passed": true,
+          "tests": 224,
+          "assertions": 1846,
+          "mutantsDetected": 22
+        }
+      },
+      "p2f": {
+        "passed": true,
+        "tests": 224,
+        "mutantsDetected": 13,
+        "competitionRounds": 10
+      },
+      "allCommandOutputHashesMatch": true
+    },
+    "Eight adversarial weaknesses": {
+      "passed": true,
+      "cases": [
+        {
+          "name": "ignore immediate override",
+          "detected": true
+        },
+        {
+          "name": "accept stale control after expiry",
+          "detected": true
+        },
+        {
+          "name": "reset quota across derived runs and retries",
+          "detected": true
+        },
+        {
+          "name": "accept takeover late output as current",
+          "detected": true
+        },
+        {
+          "name": "blind resubmission of unknown",
+          "detected": true
+        },
+        {
+          "name": "auto adopt candidate",
+          "detected": true
+        },
+        {
+          "name": "impersonate human author",
+          "detected": true
+        },
+        {
+          "name": "restore old human and execution credentials",
+          "detected": true
+        }
+      ]
+    },
+    "Current real CLI source binding": {
+      "passed": true,
+      "real": [
+        {
+          "path": "docs/evidence/p2i/real-candidate.json",
+          "attempt": "78544d0a-1d90-4cac-bcbd-01f642ec1e5e",
+          "status": "succeeded",
+          "usage": {
+            "inputTokens": 10243,
+            "cachedInputTokens": 0,
+            "outputTokens": 195
+          },
+          "elapsedMs": 17122,
+          "globalFilesUnchanged": true,
+          "currentSourceMatches": true
+        },
+        {
+          "path": "docs/evidence/p2i/real-cancel.json",
+          "attempt": "7205fd51-fe8c-42f4-b4e7-1052d94dd137",
+          "status": "cancel_requested",
+          "usage": null,
+          "elapsedMs": 2389,
+          "globalFilesUnchanged": true,
+          "currentSourceMatches": true
+        }
+      ],
+      "authorizedAttempts": 2,
+      "amount": null,
+      "remoteCancellation": "unknown; local stop confirmed"
+    },
+    "P3/P4 interfaces": {
+      "passed": true,
+      "evidence": [
+        "docs/domain.md P2a-g",
+        "docs/delivery.md P3/P4",
+        "docs/CURRENT.md"
+      ],
+      "contracts": [
+        "exact sources/ContextSnapshot",
+        "Revision/Candidate/ReviewDecision/Selection separation",
+        "default delegation/immediate override",
+        "ProductionAuthorization/shared calls-concurrency-bytes",
+        "Run/WorkItem/Attempt",
+        "claim/idempotency/unknown/cancel/late output",
+        "reconnect/backup without restoring credentials"
+      ]
+    },
+    "P3 prerequisite and scope": {
+      "passed": true,
+      "evidence": [
+        "src/core.mjs Shot parents Episode",
+        "docs/delivery.md P3"
+      ],
+      "prerequisite": "Extend zero-Episode short-film Shot ownership and verify old-data compatibility; no P3 work performed"
+    },
+    "Product conclusion boundary": {
+      "passed": true,
+      "excluded": [
+        "full P2 product validation",
+        "real creative quality/long-term collaboration",
+        "final UI/autonomy/team adoption governance",
+        "60-episode real production",
+        "AC15"
+      ]
+    },
+    "Preservation and governance": {
+      "passed": true,
+      "priorFiles": 330,
+      "unchangedPriorFiles": 329,
+      "onlyIntentionalPriorChange": [
+        "docs/evidence/p2f/verify.mjs"
+      ],
+      "donorFiles": 249,
+      "donorsUnchanged": true,
+      "allHistoricalResultsUnchanged": true
+    }
+  },
+  "sourceSha256": {
+    ".node-version": "08062faf0d7a2d22f5d7933c50e975dd1527034275597be7c1b3b9fd2b9d079a",
+    "AGENTS.md": "74089d21dfa0bcd85030b79b8f31d7c68df34e6d8b494421f004d47486e62f93",
+    "README.md": "fbb535323fffda7479521b58c4c2921df94442f2a796ac675fd6e5417631da5d",
+    "docs/DECISIONS.md": "a5682050145fa916d4fe3f03c301ed077754434d7a47f04f75559ffdbfa61013",
+    "docs/PROJECT.md": "b7ba7bb4465c9fd9a7f044c3a46f77d27788a843fa5a24859187c70e2f43d898",
+    "docs/architecture.md": "62670fcfae7c3bfe9d3ac75fdb88a70ee13039d225c5b0016339b92a8b9d531d",
+    "docs/delivery.md": "933ff0314ee4b9e77e4cd5b0dd5a20397e1b8ea04d718944885a9878968c09a1",
+    "docs/domain.md": "531f2e52b9a92b08bcb8ac189af0d7dd479e7a49d8d70a9e925ec62a1f4a880b",
+    "docs/evidence/feasibility/canvas_ui_probe.mjs": "8e16c3f5e613973c704c8b16e9699e8b62a16d5dec6eb1e9192040c971d9adc5",
+    "docs/evidence/p0/demo.mjs": "560b00839207d9d76259a8070937f851d3ec9cf20daf1bf169c7d58159489bd1",
+    "docs/evidence/p0/reproduce.mjs": "d109e46676d39b37c4e2d5bb1adf911fa7dca1da46d3b83d514943285d30ea3c",
+    "docs/evidence/p0/verify.mjs": "f539663eed7115a945d8640791b0dea77f7a78c8a68740e6512896b2c4c4d5c2",
+    "docs/evidence/p0a/demo.mjs": "6faab150a6dd09903c891742324914da39ccc59c7dae78197dba7ad0c2d55d07",
+    "docs/evidence/p0a/verify.mjs": "60e47cfa9c03b414e39480a3fe10130828bd5aecd9e4f6e16595f8bfafc6d2c4",
+    "docs/evidence/p0b/demo.mjs": "40731f1cab95a1aac2d88132c5b7828f2f00ccd0a7e03a0daf95eec51078f977",
+    "docs/evidence/p0b/verify.mjs": "8b341b3a3cf3c98ce82e0f3c4e131953350385806248441cb54e757377e6f5e7",
+    "docs/evidence/p0c/demo.mjs": "876d4913346fc2d8181c9d5628156d63eb1160b1e3a1586492b8a73ef820cb4b",
+    "docs/evidence/p0c/verify.mjs": "2906547781e305cb77bc91af7991473f512f8e69bc81e786a7fd21ca5986b883",
+    "docs/evidence/p0d/demo.mjs": "33e29774a2b3f536896b55294ae4e7ac214ad4a6d0baced3a8119113f97ddde8",
+    "docs/evidence/p0d/verify.mjs": "90f17d62781290e7c51ae28a8216f577b7a6086f53e4ceeafbc28d2014da8c5f",
+    "docs/evidence/p1a/demo.mjs": "73307c002899117ebf01d34fb257359043060123255b8123c76c35bbbd741781",
+    "docs/evidence/p1a/verify.mjs": "476e6a372e827ca9584a2549ffb122a2cba2e1ed230611a98acff78ac1822327",
+    "docs/evidence/p1b/browser.mjs": "2da2a638a4aeaf05fa1b66774a618eb8819ddbd4e0f9c38024fcdcec9361a15b",
+    "docs/evidence/p1b/demo.mjs": "b69bbf820561aafdf0a7de87346f559e8c3042885dae6f746241cabd2c76fad8",
+    "docs/evidence/p1b/verify.mjs": "d893f6c62642c18b9daaf80066d038c81bfe54f36c44f4c626ab0a7ebe0c90d1",
+    "docs/evidence/p1c/browser.mjs": "fabad2c9a1e0ac75206d13444776fae20903b3ff33bac56a7dd05381bc4adea2",
+    "docs/evidence/p1c/demo.mjs": "b5e3096780b76f9d797fe0b70c6d24c3affdd792a729e57a308c3e852ad9fa80",
+    "docs/evidence/p1c/verify.mjs": "561f7d0cb8790292dcede97c5ce986f1ae19777df84ebdd44664ffb1413b364e",
+    "docs/evidence/p1d/browser.mjs": "d5390b94f55f2cc4619a71a54415df38c6e6139378c494f294b32491121a6c76",
+    "docs/evidence/p1d/verify.mjs": "c5d3678fb2805220673390d8c61bdaa49c84478adb0313d1a91007d0cc036b5c",
+    "docs/evidence/p1e/browser.mjs": "fbdf4f5da6b8137c105e0cdfe45c923c3f1790acd102f051dc3f14a4891cf869",
+    "docs/evidence/p1e/verify.mjs": "b172ccfa21909140f5f739db52dfd7fa6c5940ef0c19367ca457bc0fc8bf5c5a",
+    "docs/evidence/p1f/browser.mjs": "edfb5053df7a6d6398d1938e40b302a9f262611953850fa64d6a832034a0a82c",
+    "docs/evidence/p1f/host.mjs": "a70ed6414d8b96ccd9f1bd588a5b2661bc03ec4a4ad040d55e899e29c8b3bceb",
+    "docs/evidence/p1f/verify.mjs": "7da583dbf6034258137c92cf9349592c68f5c1a3f4a5a7c410f58ba03d93d88a",
+    "docs/evidence/p2a/demo.mjs": "61bbe4db5c765f86632669f70feac849356d4b1d9df3c33915cee08d6f03cd15",
+    "docs/evidence/p2a/verify.mjs": "1456b796661d0225be3d2d50ace3d7d8eb4afe4b06349628fe62eeb76cdb1299",
+    "docs/evidence/p2b/demo.mjs": "13c785d3da6b49a1a06e5fbad8124487116711ca021b510882b1693e6af10271",
+    "docs/evidence/p2b/verify.mjs": "747d6faa01675aa0a38795fd6804773fe6a94a66d4ec6a0f6ff4637306315020",
+    "docs/evidence/p2c/demo.mjs": "24d572333e52a4c252843d1deab7f8bead8d895889164bd1f2475483573289d9",
+    "docs/evidence/p2c/restore.mjs": "8a94820419f42aa1c2b57ae740d77887aa285427e5666625f2ddd4ba19ebfe5f",
+    "docs/evidence/p2c/verify.mjs": "fbed25ff4dbfe05190ef5e79bf7f45cce758e9252833eabb516d466ded06b132",
+    "docs/evidence/p2e/real.mjs": "616ce1a2597caf0e91b694ad6de92043a168fe7fe4e1485d43578207f76c6d14",
+    "docs/evidence/p2f/demo.mjs": "99080daa8b3b84c07066c070e78d8380d158d1a4fec836155e540eec8fa62184",
+    "docs/evidence/p2f/restore.mjs": "721acb1208a739bd944cf82058fa2e89b2157599af416c5353658b293727c443",
+    "docs/evidence/p2f/verify.mjs": "6f7431c90847582c3e9c89d5371c9439af7c0b6c464354f23cc55401827bc0ae",
+    "docs/evidence/p2g/demo.mjs": "cbc999e5c064458c8fafdb7fcd85269a8115c0d14abbdcab72cc499182bf688f",
+    "docs/evidence/p2g/restore.mjs": "e6d19d14c89f85e1004ed99151b9d61bd79f6cde50b2e9fd79619bca4bb3dc09",
+    "docs/evidence/p2g/verify.mjs": "9881944991519c7513cb7530e4e156d2d5f7bdc102228939c70480df59d39584",
+    "docs/evidence/p2g/workspace.mjs": "4dca93de3a88c7b0322b4983341c83b22007ad8650fb50afaccf8e2ba069a518",
+    "docs/evidence/p2i/adversarial.mjs": "bb04afa8a26323b22f6565b455112131447af6f0c1fff57df47061c2364bf597",
+    "docs/evidence/p2i/demo.mjs": "25e90a0782c8353a09b02977d7b31424e8ffa9cc7b1d4498d14cdb7927e562c5",
+    "docs/evidence/p2i/real.mjs": "6b9598e0a6d8b374607246a9393642f2d6b4a3c173156f154d37db21aa49cc1b",
+    "docs/evidence/p2i/restore.mjs": "2373e170f3c3f826bfe41141c77a524004f4c504fa23a4506028ce9aa71e149f",
+    "docs/evidence/p2i/verify.mjs": "67b24dab28e1404c1ac431cf0374ab1881e23cc64bcbea450e5ec90108aea2c7",
+    "package.json": "5a250cbd608e67828ec129e5f0e04050b282f8970ed762c6ed655d91da81845d",
+    "src/backup-cli.mjs": "14c27f72b6392d39620f230bd34d56c28bfefca6d9d9a8b45a459559c595ffcf",
+    "src/backup.mjs": "59e9d05f4fdda9039d9db1288b4cbe8f62629f95220fcd7db8c9447a4d8dfae6",
+    "src/candidates.mjs": "cbfe84ef8798211c9e9066939c27ccdcff2c4795e93036ac1cba54483e68c105",
+    "src/cli.mjs": "3813cb52cc5f299f92d955e5e627505550cf8da91fd651618eb777e000b680b2",
+    "src/codex-executor.mjs": "24e8bf44811d283c26119cac1319488c36c0d430d4f4664fa3c07c4fb6276da3",
+    "src/codex-protocol.mjs": "265343c109d9dfb42716cfb0ca4f7b9d1d4045d571a842c47678c46742f7708f",
+    "src/collaboration.mjs": "228f138d5e3aa56fb27d8eb681f69dffdb76eb665eaf7fbda611591813ff7f44",
+    "src/content-store.mjs": "2704ef34be1a399a08646fe0708d8150e49d0a314d59c06cf343876cbaf76791",
+    "src/context.mjs": "4ad4e41fedc53a4a907bdb3f8a3f2aa037d160cc275b7b291f518f44599dcd45",
+    "src/contracts.mjs": "fc24e5a26e7ad97a09cf87599ae7675992b7227f5b13490ce9877b36b718f264",
+    "src/control.mjs": "8321ac1601e49232532e0f2828150050dcc6cde149bed6a759550536024a4c8a",
+    "src/controlled-runner.mjs": "4d6c3a764c882c965ba660186d98031d266474ea20380c09feae477bd1efab96",
+    "src/core.mjs": "a3d635000e2ce2b38428f00cf9d69d1b2a7155999d3f7fd8a6c9c2d18d54eee2",
+    "src/creation.mjs": "12623566d28b6f220f5a822164802c8b968d04ca0744953b92b9a0eb9db60f39",
+    "src/drafts.mjs": "5ac4d5a17ee4e4d1fabcef2d3cbb7411106f50a5530472fa4ae09adf44799fd4",
+    "src/execution-control.mjs": "c9dcc250e9c768ade51d191712b79518cf91367150023d5370017f9daa252d89",
+    "src/execution.mjs": "88afebd6c6bfe687337be5b2d21ba83df53f0dbc1b6856a284fe6052a674f15f",
+    "src/imports.mjs": "7b37de10042b928e4856755b8bf3abe4ff6b89ed89859c2a4a83964955fff825",
+    "src/legacy-parser.mjs": "51f69368a6e135c177c7380662256d5cac4a668b302d51b3bde71a301ecbb5a6",
+    "src/mock-executor.mjs": "8af66f635f2a564723a86157b20ddd6d52bcd762119cfc88860fbfe2623fa780",
+    "src/organization.mjs": "136f354597fae28d7ebe2e5fe00d76b5e012422bc65fcab5878f4375f699272d",
+    "src/review-cli.mjs": "607ceca59baf5d34e0933d03fe0c77c746703a6a9d85e0ce54c03f94dc5278e5",
+    "src/review.mjs": "62084b924cd93a03aed62507f5167edd0848838d3074d4f4012cfd617bdf7043",
+    "src/revisions.mjs": "bd800336ca2c8aa82f1301255fef77cbf7a03ccdae82d441932a66a226084069",
+    "src/workspace-agent.mjs": "bc1c37a6be0d3d16e90997ec47adbf5f105ac83aa07721a25eb7def16a55af64",
+    "src/workspace-cli.mjs": "bf3f449a89fb260423e93ef6b163d8c205418f2071214299b1003d40dcf9377f",
+    "src/workspace.mjs": "f92c1944c82bd8e041c9d9900cc81e30c350b199eb892a961ea0ce9ca5158245",
+    "tests/backup.test.mjs": "4598fb10c23b6c654b951aaca0d765cfbc9218018d161d73dc3241b98d1384d3",
+    "tests/browser-driver.mjs": "d8df94116c9a6b3a8b105972aa417a8321cc1baa27c3fa433822db9fb6d1db0f",
+    "tests/candidates-fixture.mjs": "b4a73c54d669e051be4ba43652a7d5a4a1ce2ebc5cf61ebf4f8b0b7701b84f91",
+    "tests/candidates-worker.mjs": "889b40237ae53ee43d53531f12d733d60f62a2349a4cdbda86e0c842d9de6a6a",
+    "tests/candidates.test.mjs": "d97ddccd217559318faef66029d3a1decfc6b1888109ece202b5b704efe517b4",
+    "tests/codex-isolation.test.mjs": "49bca6a1d20742afad466bf4afc604acf29bfb1e4de37f764c94d0606448e8a6",
+    "tests/codex-preparation.test.mjs": "89b807e1ab5eb15239bac87d1d324464d3f7d973ca4f79635b548a4216f4a7fe",
+    "tests/codex-protocol.test.mjs": "e7d90a981caa2c73373ec09bb2dc5a7d632fc13fbcc6b480bbbdf3dfe0c4ed8f",
+    "tests/collaboration-fixture.mjs": "1692f4458cc2a330848a84351bb0e1776fe8ecbec455c958e47b5f2615451a81",
+    "tests/collaboration.test.mjs": "5c606ffc8b194e6cad5e6e52d271ffde833728131c0a4f2e2b207b01e46247f3",
+    "tests/context-fixture.mjs": "805603cf7d2241fbde92526775d032714813a0d9e2c82a214ccca8689b2feb30",
+    "tests/context.test.mjs": "ad8c85e8105f178b493d8a6ed352bcff4b0d748bddb1edd67487c6325ed016ed",
+    "tests/control-boundaries.test.mjs": "bfce3385d5d609709abb918c8260bbf5fc61402b8f754c6b794968ff693357f8",
+    "tests/control-faults.test.mjs": "5d30045feeb71787cb8abb3d70f4d0c590a6a09f3903882dff775593de194377",
+    "tests/control-fixture.mjs": "9b4fe894c5fc68491d688109579f616bb0e76cd44fa42ce3f2afc057319049c9",
+    "tests/control-races.test.mjs": "c9f37d8be5bc8bdb99c7cb1c1faff5cee176b9ce07d1115bb3f1b40c299fcbcf",
+    "tests/control.test.mjs": "479f6a5b688f06926c5ff7f88b3285447e0070a66a3a5cd2c684db5e3ec308f8",
+    "tests/controlled-runner.test.mjs": "5050e89e5f94d64b9a324c862d8b34d026abe75cd2141197719e652ba1efcc5a",
+    "tests/controlled-worker.mjs": "a4e187b57840237d77c16805a13fce52627c18d63f4f31984dcccb9666f5073b",
+    "tests/core.test.mjs": "3a0d3e136a113e2600524640f673990f5851621719df0c151c0114a941ac92ff",
+    "tests/creation.test.mjs": "53c797073dc27a170831b77f7d9fd04fcc78323e72d287c6df184a26fc7b6999",
+    "tests/drafts.test.mjs": "f3006188bef46f96eae8c1c3f891ff6dd6cefff890e8119127d3be4e20822915",
+    "tests/execution-control.test.mjs": "6ebed76f9c539f8e3be3fad05150929322851f673c67c87f3b0dc8b42e3d3293",
+    "tests/execution-fixture.mjs": "7650a0882e6b07cf7420baa1d120846bda906297a6bee6ba341788421f94cba4",
+    "tests/execution-worker.mjs": "ed08daf5bcf58827d2cf4edcb08156d90c1daaf406c309dbea1fe2b74e073ae9",
+    "tests/execution.test.mjs": "a8c0dcae0ae5d114f53b4d782ea6707b4c58c9cb39ad5c15bbb1f1490d94c306",
+    "tests/imports.test.mjs": "2c47bb65fc37d6117606974ac6fd8ff2d9e4d1d07870257de4ca040aec88a9fe",
+    "tests/isolation-probe.c": "3f1ff22a52f05298565bd7c427a468c4330fb5a155c0a60812dbccf283e3679b",
+    "tests/legacy-parser.test.mjs": "41cf8f1760ebbeb57efc25286e477be77be10dd91860130fbeefabdb0ad9d238",
+    "tests/organization-fixture.mjs": "71cd7b4ce9b6b1cba60b85895472125cc001f17c908fc8759ea7f8c770b0d584",
+    "tests/organization.test.mjs": "6f693e0293048944471c8cd209dcefc9dea9d517dc59c6a238c371ee3942ae40",
+    "tests/p0b-support.mjs": "0cbd564204378a3f29ab2259cc3845dd0683f5559a8545d2e1cdddfdad2bf550",
+    "tests/p0d-restore.mjs": "f2d69b9802d3c56a1122f31557feb49eb52fe3692f3cefb1a7ca90d53f27d045",
+    "tests/p0d-support.mjs": "fc6e74d42c8ee6c5c65481336f6052c84200e844d8010a68ce758f6d3edbdcea",
+    "tests/review-storage.test.mjs": "54a211dace25aae2cc1585d6251b15d50802c5d1bb9594cc2089f566b5d5e872",
+    "tests/review-terminal.py": "351a619a177a45384dfa79c64301282d40e09bd882dabb85b0cc9389bab35591",
+    "tests/revisions.test.mjs": "d27d9bd4bb70a7e66b68567f749bce1f9af1bf3a32e243ec304b3045e1dcc117",
+    "tests/sidecar.test.mjs": "009d27274d69464b7db55055c433d06e63dfbd139aeba046c0dc3c64042ea439",
+    "tests/storage.test.mjs": "24da018a293d4140919aa7f15ce34dda4b12bafe6e0e5d0a359271df8a06eb8b",
+    "tests/support.mjs": "90e560cc048e8a0078dce10b34cac29f6e135ad9194f41b9f9dd41e19293c17c",
+    "tests/terminal.test.mjs": "ea84a23f33790b08fe02fb0aae57c5d873de8ae23c99c48205b6b20ad418f7b0",
+    "tests/workspace-agent.test.mjs": "311d9364c0cdfe9a27dbb265b48eb9998e60f2e085424e17660243e5c9fdc152",
+    "tests/workspace-fixture.mjs": "94918eb63a22775d6b68b756a95dd95eaec90d7af7ab8d25c187ee2c0949b1c4",
+    "tests/workspace.test.mjs": "10aabf0fe5439454fa316f866ee72eebba1ba4e015ddae2a70eef26725f748e4",
+    "web/workspace.css": "d470255e8c52a521cf6e0f616815fade8b8cf83e64bf893aba79ad051be965d0",
+    "web/workspace.html": "98d6f6ac7aacdeb457dbc4a88c8a65b61f606b437ef79f5c2a533244343ccd6a",
+    "web/workspace.js": "ffefd3bc1bfd341100df5ba92408e1e07837bda9a1cf899c07250b65961d0a13"
+  },
+  "reportingDocumentsUpdatedAfterRuns": [
+    "docs/CURRENT.md",
+    "docs/evidence/README.md"
+  ],
+  "finalReportArchive": "Save only after this audit and final documentation checks; archive success verified separately."
+}

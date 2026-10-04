@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "docs/evidence/p1f/verify.mjs"
+  ],
+  "startedAt": "2026-10-04T05:13:40.387Z",
+  "elapsedMs": 340704,
+  "exitCode": 0,
+  "error": null,
+  "outputSha256": "5342ee10138f8af586409cdd5393c47a4e78f37aa9b548643b568682fb3f6b9e",
+  "passed": true
+}

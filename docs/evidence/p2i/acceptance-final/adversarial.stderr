@@ -1,0 +1,8 @@
+P2i adversarial: ignore immediate override
+P2i adversarial: accept stale control after expiry
+P2i adversarial: reset quota across derived runs and retries
+P2i adversarial: accept takeover late output as current
+P2i adversarial: blind resubmission of unknown
+P2i adversarial: auto adopt candidate
+P2i adversarial: impersonate human author
+P2i adversarial: restore old human and execution credentials

@@ -1,0 +1,18 @@
+{
+  "priorFiles": 330,
+  "unchangedPriorFiles": 329,
+  "intentionalReproductionScriptChange": [
+    "docs/evidence/p2f/verify.mjs"
+  ],
+  "allHistoricalResultArtifactsUnchanged": true,
+  "implementationContractsTestsAndGatesUnchangedSinceAcceptance": true,
+  "donorFiles": 249,
+  "donorsUnchanged": true,
+  "stateDocumentationUpdatedAfterRun": [
+    "docs/CURRENT.md",
+    "docs/evidence/README.md"
+  ],
+  "p2h": "deferred",
+  "p2i": "not complete; P2e-03/04 require current-source real CLI evidence",
+  "realCallsThisGoal": 0
+}

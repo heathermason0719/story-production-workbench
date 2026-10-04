@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "docs/evidence/p2i/demo.mjs"
+  ],
+  "startedAt": "2026-10-04T05:13:33.289Z",
+  "elapsedMs": 1803,
+  "exitCode": 0,
+  "error": null,
+  "outputSha256": "8992960414f0c5624371d61974b707f4e455ceff312722e00755e0811a34f2bc",
+  "passed": true
+}

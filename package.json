@@ -27,6 +27,7 @@
     "evidence:p2c": "node docs/evidence/p2c/verify.mjs",
     "evidence:p2f": "node docs/evidence/p2f/verify.mjs",
     "evidence:p2g": "node docs/evidence/p2g/verify.mjs",
-    "workspace:agent-demo": "node docs/evidence/p2g/workspace.mjs"
+    "workspace:agent-demo": "node docs/evidence/p2g/workspace.mjs",
+    "evidence:p2i": "node docs/evidence/p2i/verify.mjs"
   }
 }

@@ -1,0 +1,41 @@
+{
+  "scope": "adapter reasoning effort and creative prompt boundary only; not P2h creator acceptance",
+  "red": {
+    "tests": 2,
+    "failed": 2,
+    "reason": "High ignored and invalid effort accepted"
+  },
+  "focused": {
+    "command": "node --test tests/codex-preparation.test.mjs tests/codex-protocol.test.mjs tests/controlled-runner.test.mjs tests/control-boundaries.test.mjs tests/control.test.mjs tests/execution-control.test.mjs",
+    "exitCode": 0,
+    "tests": 32,
+    "failed": 0
+  },
+  "osIsolation": {
+    "command": "node --test tests/codex-isolation.test.mjs",
+    "environment": "host sandbox-exec; synthetic and network denied",
+    "exitCode": 0,
+    "tests": 1,
+    "failed": 0
+  },
+  "smoke": {
+    "tests": 5,
+    "failed": 0,
+    "command": "node --test --test-name-pattern='duplicate display numbers across projects|command replay is canonical|immutable content and decision history survive|event failure rolls back approval|candidate, preview, approval and adoption remain independent' tests/core.test.mjs tests/revisions.test.mjs tests/review-storage.test.mjs"
+  },
+  "syntax": {
+    "command": "npm run check",
+    "exitCode": 0,
+    "behaviorEvidence": false
+  },
+  "sourceSha256": {
+    "src/codex-executor.mjs": "24e8bf44811d283c26119cac1319488c36c0d430d4f4664fa3c07c4fb6276da3",
+    "tests/codex-preparation.test.mjs": "89b807e1ab5eb15239bac87d1d324464d3f7d973ca4f79635b548a4216f4a7fe"
+  },
+  "notRun": [
+    "old P0 100-round stress",
+    "full P1f combination",
+    "P2i combination"
+  ],
+  "reason": "No database, transaction, sidecar, lease or lock change; focused adapter and directly related control coverage plus core smoke."
+}

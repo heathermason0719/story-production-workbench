@@ -1,0 +1,67 @@
+{
+  "reason": "Same implementation/contracts/tests/gates/environment. Reuse successful immutable records; preserve original failed P2f report and rerun its unchanged complete verifier with newly authorized actual CLI evidence.",
+  "sourceTarget": "docs/evidence/p2i/acceptance/target.json",
+  "targetSha256": "53f014b1fb8c9cf2bf19c9b0a76ee2fe8e90119a7a16b5fedb4d43e1b3594242",
+  "files": [
+    {
+      "source": "docs/evidence/p2i/acceptance/combination.json",
+      "destination": "docs/evidence/p2i/acceptance-final/combination.json",
+      "sha256": "8992960414f0c5624371d61974b707f4e455ceff312722e00755e0811a34f2bc"
+    },
+    {
+      "source": "docs/evidence/p2i/acceptance/combination.stderr",
+      "destination": "docs/evidence/p2i/acceptance-final/combination.stderr",
+      "sha256": "046f5dc42b48bc9e86ad5ce027d2ff2ecb3d743dd8405bbebb15c19e5bb859d9"
+    },
+    {
+      "source": "docs/evidence/p2i/acceptance/combination-command.json",
+      "destination": "docs/evidence/p2i/acceptance-final/combination-command.json",
+      "sha256": "f90b91f01792c0af1fce7c760f43726758b38d26332dc350e65cfae5ceddf691"
+    },
+    {
+      "source": "docs/evidence/p2i/acceptance/adversarial.json",
+      "destination": "docs/evidence/p2i/acceptance-final/adversarial.json",
+      "sha256": "dce81d6e57ad93752c32bca98fe6ad88dec5c0d9eb84799dad8f75b4dd5e76e1"
+    },
+    {
+      "source": "docs/evidence/p2i/acceptance/adversarial.stderr",
+      "destination": "docs/evidence/p2i/acceptance-final/adversarial.stderr",
+      "sha256": "a626a6241fc6199dc58611a4d16253eadb36cd3ef4763f1fd7e9e3f3185a307d"
+    },
+    {
+      "source": "docs/evidence/p2i/acceptance/adversarial-command.json",
+      "destination": "docs/evidence/p2i/acceptance-final/adversarial-command.json",
+      "sha256": "5337733461a3f8be35ce5950eb931653c4b5b1162a6d51d150a4eea1f0b99de8"
+    },
+    {
+      "source": "docs/evidence/p2i/acceptance/p1f.json",
+      "destination": "docs/evidence/p2i/acceptance-final/p1f.json",
+      "sha256": "5342ee10138f8af586409cdd5393c47a4e78f37aa9b548643b568682fb3f6b9e"
+    },
+    {
+      "source": "docs/evidence/p2i/acceptance/p1f.stderr",
+      "destination": "docs/evidence/p2i/acceptance-final/p1f.stderr",
+      "sha256": "56779e3230346548b1ea02f8897d5ac1781696dc160f371bf179182478a3c1ce"
+    },
+    {
+      "source": "docs/evidence/p2i/acceptance/p1f-command.json",
+      "destination": "docs/evidence/p2i/acceptance-final/p1f-command.json",
+      "sha256": "4239a6803d91e6fe6cd1c55b415c067a5ff4d0b624835ab378299369cf8b7829"
+    },
+    {
+      "source": "docs/evidence/p2i/acceptance/p2g.json",
+      "destination": "docs/evidence/p2i/acceptance-final/p2g.json",
+      "sha256": "a9f561159433fc9720a6ac45032da3a1a9c3f8ac7593849c205ce10ae6814020"
+    },
+    {
+      "source": "docs/evidence/p2i/acceptance/p2g.stderr",
+      "destination": "docs/evidence/p2i/acceptance-final/p2g.stderr",
+      "sha256": "333ba31eab7258d7f4d0b3d675f75ab7505d585ad5f1f404f85107d1c0c06bc6"
+    },
+    {
+      "source": "docs/evidence/p2i/acceptance/p2g-command.json",
+      "destination": "docs/evidence/p2i/acceptance-final/p2g-command.json",
+      "sha256": "5d3bbd260762d35b7d7388ddf5209eb8d3ced975bfad739d2cb6f84d0367a6ee"
+    }
+  ]
+}

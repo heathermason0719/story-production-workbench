@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "docs/evidence/p2f/verify.mjs",
+    "--real-candidate",
+    "docs/evidence/p2i/real-candidate.json",
+    "--real-cancel",
+    "docs/evidence/p2i/real-cancel.json"
+  ],
+  "startedAt": "2026-10-04T05:21:06.513Z",
+  "elapsedMs": 124101,
+  "exitCode": 1,
+  "error": null,
+  "outputSha256": "bdb3a32415a1a17ef4a41e8c831e1f3b4d4a32deede1377a4e6e9f49646bf96f",
+  "passed": false
+}

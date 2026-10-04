@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "scenarios": [],
+  "error": {
+    "message": "DRAFT_CONFLICT",
+    "code": "DRAFT_CONFLICT",
+    "stack": "Error: DRAFT_CONFLICT\n    at fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)\n    at conflictResult (file:///Users/xiaobaimac/Developer/story-production-workbench/src/collaboration.mjs:32:22)\n    at #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:441:81)\n    at Core.executeHumanRevision (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:343:25)\n    at draftCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p2i/demo.mjs:28:55)\n    at file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p2i/demo.mjs:31:18\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)"
+  }
+}

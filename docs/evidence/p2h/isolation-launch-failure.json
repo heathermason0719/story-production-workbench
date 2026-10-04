@@ -1,0 +1,13 @@
+{
+  "attemptId": "52b331f4-8cec-4fc4-b25e-20d6397f1f84",
+  "initialStatus": "unknown",
+  "initialDiagnostic": "ABNORMAL_EXIT",
+  "exitCode": 71,
+  "stderr": "sandbox-exec: sandbox_apply: Operation not permitted\n",
+  "modelEvents": 0,
+  "usage": null,
+  "hostReconciliation": "failed: OS_ISOLATION_START_DENIED_BEFORE_CLI",
+  "opportunityConsumed": true,
+  "isolationRetained": true,
+  "goalAuthorizationSha256": "336b57a3581387ffcac254684e1e549603ce5e902d32cfa3d5416b6e98dab451"
+}

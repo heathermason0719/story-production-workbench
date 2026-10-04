@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "docs/evidence/p2i/real.mjs",
+    "--real",
+    "--cancel"
+  ],
+  "startedAtEpoch": 1791091995.0903308,
+  "elapsedMs": 2389,
+  "exitCode": 0,
+  "authorization": "Second and final authorized synthetic Sol/High Attempt: cancellation. No real creative materials."
+}

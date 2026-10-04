@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "docs/evidence/p2g/verify.mjs"
+  ],
+  "startedAt": "2026-10-04T05:19:21.093Z",
+  "elapsedMs": 59186,
+  "exitCode": 0,
+  "error": null,
+  "outputSha256": "a9f561159433fc9720a6ac45032da3a1a9c3f8ac7593849c205ce10ae6814020",
+  "passed": true
+}

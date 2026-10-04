@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "docs/evidence/p2i/real.mjs",
+    "--real"
+  ],
+  "startedAtEpoch": 1791091941.363401,
+  "elapsedMs": 17122,
+  "exitCode": 0,
+  "authorization": "User explicitly authorized at most two synthetic Sol/High attempts: generation and cancellation; no real creative materials."
+}

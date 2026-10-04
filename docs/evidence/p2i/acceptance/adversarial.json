@@ -1,0 +1,266 @@
+{
+  "passed": true,
+  "mutantsDetected": 8,
+  "results": [
+    {
+      "name": "ignore immediate override",
+      "file": "src/control.mjs",
+      "from": "const relevant=all.filter(r=>r.kind==='setUserOverride'&&applies(r.payload.scope,q));",
+      "to": "const relevant=[];",
+      "test": "tests/control.test.mjs",
+      "pattern": "local takeover",
+      "sourceSha256": "8321ac1601e49232532e0f2828150050dcc6cde149bed6a759550536024a4c8a",
+      "baseline": {
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=local takeover",
+          "tests/control.test.mjs"
+        ],
+        "exitCode": 0,
+        "stdout": "TAP version 13\n# (node:67161) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: control local takeover preserves unrelated scope and default through reopen\nok 1 - control local takeover preserves unrelated scope and default through reopen\n  ---\n  duration_ms: 37.166282\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 170.394667\n",
+        "stderr": "",
+        "error": null
+      },
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=local takeover",
+        "tests/control.test.mjs"
+      ],
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# (node:67163) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: control local takeover preserves unrelated scope and default through reopen\nnot ok 1 - control local takeover preserves unrelated scope and default through reopen\n  ---\n  duration_ms: 32.708267\n  type: 'test'\n  location: '/private/tmp/p2i-mutation-nXUv7N/tests/control.test.mjs:22:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    true !== false\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: false\n  actual: true\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///private/tmp/p2i-mutation-nXUv7N/tests/control.test.mjs:24:23)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 164.763023\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "accept stale control after expiry",
+      "file": "src/control.mjs",
+      "from": "canonical(delegationFor(current))!==canonical(d)",
+      "to": "false",
+      "test": "tests/control-boundaries.test.mjs",
+      "pattern": "override expiration",
+      "sourceSha256": "8321ac1601e49232532e0f2828150050dcc6cde149bed6a759550536024a4c8a",
+      "baseline": {
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=override expiration",
+          "tests/control-boundaries.test.mjs"
+        ],
+        "exitCode": 0,
+        "stdout": "TAP version 13\n# (node:67165) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: override expiration never resurrects an old control hash or a superseded instruction\nok 1 - override expiration never resurrects an old control hash or a superseded instruction\n  ---\n  duration_ms: 36.687555\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 169.013155\n",
+        "stderr": "",
+        "error": null
+      },
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=override expiration",
+        "tests/control-boundaries.test.mjs"
+      ],
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# (node:67167) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: override expiration never resurrects an old control hash or a superseded instruction\nnot ok 1 - override expiration never resurrects an old control hash or a superseded instruction\n  ---\n  duration_ms: 38.088883\n  type: 'test'\n  location: '/private/tmp/p2i-mutation-5K0V4m/tests/control-boundaries.test.mjs:15:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    code: 'CONTROL_NOT_CURRENT'\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///private/tmp/p2i-mutation-5K0V4m/tests/control-boundaries.test.mjs:20:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 172.937946\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "reset quota across derived runs and retries",
+      "file": "src/control.mjs",
+      "from": "if(rows.length>=a.limits.maxCalls)fail('CALL_CAP_EXHAUSTED');",
+      "to": "",
+      "test": "tests/control-boundaries.test.mjs",
+      "pattern": "caps are shared",
+      "sourceSha256": "8321ac1601e49232532e0f2828150050dcc6cde149bed6a759550536024a4c8a",
+      "baseline": {
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=caps are shared",
+          "tests/control-boundaries.test.mjs"
+        ],
+        "exitCode": 0,
+        "stdout": "TAP version 13\n# (node:67170) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: call and concurrent caps are shared by split runs and retries while unknown retains its slot\nok 1 - call and concurrent caps are shared by split runs and retries while unknown retains its slot\n  ---\n  duration_ms: 86.60435\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 237.807727\n",
+        "stderr": "",
+        "error": null
+      },
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=caps are shared",
+        "tests/control-boundaries.test.mjs"
+      ],
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# (node:67172) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: call and concurrent caps are shared by split runs and retries while unknown retains its slot\nnot ok 1 - call and concurrent caps are shared by split runs and retries while unknown retains its slot\n  ---\n  duration_ms: 89.350086\n  type: 'test'\n  location: '/private/tmp/p2i-mutation-Dwxfcv/tests/control-boundaries.test.mjs:37:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    code: 'CALL_CAP_EXHAUSTED'\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///private/tmp/p2i-mutation-Dwxfcv/tests/control-boundaries.test.mjs:44:38)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 225.090427\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "accept takeover late output as current",
+      "file": "src/execution-control.mjs",
+      "from": "reason=e.code;",
+      "to": "reason='current';",
+      "test": "tests/execution-control.test.mjs",
+      "pattern": "retains cancel intent",
+      "sourceSha256": "c9dcc250e9c768ade51d191712b79518cf91367150023d5370017f9daa252d89",
+      "baseline": {
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=retains cancel intent",
+          "tests/execution-control.test.mjs"
+        ],
+        "exitCode": 0,
+        "stdout": "TAP version 13\n# (node:67174) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: controlled submitted work retains cancel intent and idempotent late output without moving head\nok 1 - controlled submitted work retains cancel intent and idempotent late output without moving head\n  ---\n  duration_ms: 69.465059\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 200.610507\n",
+        "stderr": "",
+        "error": null
+      },
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=retains cancel intent",
+        "tests/execution-control.test.mjs"
+      ],
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# (node:67176) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: controlled submitted work retains cancel intent and idempotent late output without moving head\nnot ok 1 - controlled submitted work retains cancel intent and idempotent late output without moving head\n  ---\n  duration_ms: 62.72389\n  type: 'test'\n  location: '/private/tmp/p2i-mutation-aFCbqh/tests/execution-control.test.mjs:24:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Got unwanted exception.\n    Actual message: \"EXECUTION_SUBMISSION_REQUIRED\"\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  actual:\n  error: 'EXECUTION_SUBMISSION_REQUIRED'\n  stack: |-\n    fail (file:///private/tmp/p2i-mutation-aFCbqh/src/contracts.mjs:6:48)\n    authorizeExecution (file:///private/tmp/p2i-mutation-aFCbqh/src/execution.mjs:105:145)\n    dispatch (file:///private/tmp/p2i-mutation-aFCbqh/src/core.mjs:412:32)\n    executeControlled (file:///private/tmp/p2i-mutation-aFCbqh/src/execution-control.mjs:106:7)\n    #execute (file:///private/tmp/p2i-mutation-aFCbqh/src/core.mjs:417:52)\n    Object.execute (file:///private/tmp/p2i-mutation-aFCbqh/src/core.mjs:312:27)\n    call (file:///private/tmp/p2i-mutation-aFCbqh/tests/control-fixture.mjs:35:40)\n    Object.deliver (file:///private/tmp/p2i-mutation-aFCbqh/tests/control-fixture.mjs:39:82)\n    file:///private/tmp/p2i-mutation-aFCbqh/tests/execution-control.test.mjs:29:44\n    getActual (node:assert:609:5)\n  operator: 'doesNotThrow'\n  stack: |-\n    TestContext.<anonymous> (file:///private/tmp/p2i-mutation-aFCbqh/tests/execution-control.test.mjs:29:19)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 192.528993\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "blind resubmission of unknown",
+      "file": "src/execution-control.mjs",
+      "from": "if(d.status!=='reserved')fail('EXECUTION_RECONCILIATION_REQUIRED');",
+      "to": "",
+      "test": "tests/execution-control.test.mjs",
+      "pattern": "unknown occupies shared",
+      "sourceSha256": "c9dcc250e9c768ade51d191712b79518cf91367150023d5370017f9daa252d89",
+      "baseline": {
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=unknown occupies shared",
+          "tests/execution-control.test.mjs"
+        ],
+        "exitCode": 0,
+        "stdout": "TAP version 13\n# (node:67178) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback\nok 1 - controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback\n  ---\n  duration_ms: 61.658229\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 199.547167\n",
+        "stderr": "",
+        "error": null
+      },
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=unknown occupies shared",
+        "tests/execution-control.test.mjs"
+      ],
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# (node:67180) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback\nnot ok 1 - controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback\n  ---\n  duration_ms: 52.384119\n  type: 'test'\n  location: '/private/tmp/p2i-mutation-0E489R/tests/execution-control.test.mjs:35:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    code: 'EXECUTION_RECONCILIATION_REQUIRED'\n  operator: 'throws'\n  stack: |-\n    TestContext.<anonymous> (file:///private/tmp/p2i-mutation-0E489R/tests/execution-control.test.mjs:39:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 187.041165\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "auto adopt candidate",
+      "file": "src/candidates.mjs",
+      "from": "const payload=canonical(p);",
+      "to": "if(created)db.prepare('UPDATE branch_objects SET selection=? WHERE branch_id=? AND object_id=?').run(created.revisionId,b.branchId,b.documentId); const payload=canonical(p);",
+      "test": "tests/candidates.test.mjs",
+      "pattern": "candidate exact context",
+      "sourceSha256": "cbfe84ef8798211c9e9066939c27ccdcff2c4795e93036ac1cba54483e68c105",
+      "baseline": {
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=candidate exact context",
+          "tests/candidates.test.mjs"
+        ],
+        "exitCode": 0,
+        "stdout": "TAP version 13\n# P0A_ASSERTIONS=20\n# (node:67182) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption\nok 1 - candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption\n  ---\n  duration_ms: 86.925215\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 220.391944\n",
+        "stderr": "",
+        "error": null
+      },
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=candidate exact context",
+        "tests/candidates.test.mjs"
+      ],
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=18\n# (node:67184) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption\nnot ok 1 - candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption\n  ---\n  duration_ms: 74.557337\n  type: 'test'\n  location: '/private/tmp/p2i-mutation-AykYI0/tests/candidates.test.mjs:27:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + '8ed71f02-5aeb-4bfa-9862-3bf2c1f8e035'\n    - 'bb5e76b0-f3d0-425b-b012-ad28eb4cf579'\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 'bb5e76b0-f3d0-425b-b012-ad28eb4cf579'\n  actual: '8ed71f02-5aeb-4bfa-9862-3bf2c1f8e035'\n  operator: 'strictEqual'\n  stack: |-\n    Proxy.<anonymous> (file:///private/tmp/p2i-mutation-AykYI0/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/tmp/p2i-mutation-AykYI0/tests/candidates.test.mjs:47:10)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 209.278075\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "impersonate human author",
+      "file": "src/candidates.mjs",
+      "from": "created=executeRevision(db,rc,{kind:'tool',toolId:b.toolId});",
+      "to": "created=executeRevision(db,rc,{kind:'human',toolId:b.toolId});",
+      "test": "tests/candidates.test.mjs",
+      "pattern": "candidate exact context",
+      "sourceSha256": "cbfe84ef8798211c9e9066939c27ccdcff2c4795e93036ac1cba54483e68c105",
+      "baseline": {
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=candidate exact context",
+          "tests/candidates.test.mjs"
+        ],
+        "exitCode": 0,
+        "stdout": "TAP version 13\n# P0A_ASSERTIONS=20\n# (node:67186) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption\nok 1 - candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption\n  ---\n  duration_ms: 90.364861\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 225.025168\n",
+        "stderr": "",
+        "error": null
+      },
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=candidate exact context",
+        "tests/candidates.test.mjs"
+      ],
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=6\n# (node:67188) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption\nnot ok 1 - candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption\n  ---\n  duration_ms: 70.31821\n  type: 'test'\n  location: '/private/tmp/p2i-mutation-2ms8FO/tests/candidates.test.mjs:27:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n      {\n    +   kind: 'human',\n    -   kind: 'tool',\n        toolId: 'synthetic-writer'\n      }\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    kind: 'tool'\n    toolId: 'synthetic-writer'\n  actual:\n    kind: 'human'\n    toolId: 'synthetic-writer'\n  operator: 'deepStrictEqual'\n  stack: |-\n    Proxy.<anonymous> (file:///private/tmp/p2i-mutation-2ms8FO/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/tmp/p2i-mutation-2ms8FO/tests/candidates.test.mjs:37:10)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 204.824194\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "restore old human and execution credentials",
+      "file": "src/backup.mjs",
+      "from": "return output;",
+      "to": "return rows;",
+      "also": {
+        "from": "if(requireDisabled) {",
+        "to": "if(false) {"
+      },
+      "test": "tests/backup.test.mjs",
+      "pattern": "all facts, branch histories",
+      "sourceSha256": "59e9d05f4fdda9039d9db1288b4cbe8f62629f95220fcd7db8c9447a4d8dfae6",
+      "baseline": {
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=all facts, branch histories",
+          "tests/backup.test.mjs"
+        ],
+        "exitCode": 0,
+        "stdout": "TAP version 13\n# P0A_ASSERTIONS=15\n# (node:67190) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: all facts, branch histories, receipts and bytes survive with credentials disabled\nok 1 - all facts, branch histories, receipts and bytes survive with credentials disabled\n  ---\n  duration_ms: 212.421378\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 348.077178\n",
+        "stderr": "",
+        "error": null
+      },
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=all facts, branch histories",
+        "tests/backup.test.mjs"
+      ],
+      "exitCode": 1,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=9\n# (node:67192) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: all facts, branch histories, receipts and bytes survive with credentials disabled\nnot ok 1 - all facts, branch histories, receipts and bytes survive with credentials disabled\n  ---\n  duration_ms: 204.256346\n  type: 'test'\n  location: '/private/tmp/p2i-mutation-losdck/tests/backup.test.mjs:34:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    true !== false\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: false\n  actual: true\n  operator: 'strictEqual'\n  stack: |-\n    Proxy.<anonymous> (file:///private/tmp/p2i-mutation-losdck/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/tmp/p2i-mutation-losdck/tests/backup.test.mjs:46:112)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 342.152589\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "passed": false,
+  "scenarios": [
+    {
+      "mode": "takeover",
+      "serial": false,
+      "episodes": 0,
+      "initialRunId": "ddae6051-e925-4433-9ff0-d962cf526895",
+      "iterations": 2,
+      "contextImmutable": true,
+      "privateDraftsAndConflictsUnchanged": true,
+      "firstCandidate": "8a2ae68c-6a0d-4c96-b5fa-d657a1fbc266",
+      "adoptedRevision": "9cebf6ec-a020-4dab-92ee-58d659dff36b",
+      "tableCount": 36,
+      "blobCount": 6,
+      "populatedTables": [
+        "agent_candidates",
+        "approval_grants",
+        "branch_objects",
+        "branches",
+        "context_snapshots",
+        "control_records",
+        "decisions",
+        "document_purposes",
+        "edit_conflicts",
+        "events",
+        "execution_artifacts",
+        "execution_attempts",
+        "execution_deliveries",
+        "execution_dispatch_events",
+        "execution_dispatches",
+        "execution_events",
+        "execution_runs",
+        "execution_work_items",
+        "objects",
+        "production_authorizations",
+        "projects",
+        "receipts",
+        "review_members",
+        "review_sessions",
+        "revisions",
+        "selection_history",
+        "sqlite_sequence",
+        "working_drafts"
+      ],
+      "schemaVersion": 10,
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-AjEEtu\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p2i/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2i-combination-LygeLL/takeover-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2i-combination-LygeLL/takeover-restored",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-AjEEtu/b5007b58-f40e-47ca-9eb5-b195a95c774d",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p2i-combination-LygeLL/takeover-expected.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"originalReadDenied\":true,\"networkDenied\":true,\"allInitialFactsAndBlobsEqual\":true,\"oldSessionDisabled\":true,\"statuses\":{\"success\":\"succeeded\",\"failed\":\"failed\",\"claimed\":\"reserved\",\"unknown\":\"unknown\",\"formed\":\"submitted\",\"cancelled\":\"cancel_requested\",\"late\":\"late\"},\"claimedReconciled\":\"cancelled\",\"formedRecovered\":\"late\",\"unrelatedContinued\":{\"attemptId\":\"51d31f35-9998-4da6-b427-f6e712dcf542\",\"status\":\"succeeded\",\"candidateId\":\"406365c3-6a5f-4a6b-abcb-91355cc50c49\",\"revisionId\":\"656869d4-5481-45b3-a82e-9b348842084c\",\"contentHash\":\"5038229ef9bfb0d60380b462995bd19fb0f4a149365ed75bb686daba401d8547\",\"late\":false,\"reason\":\"current\",\"provenance\":{\"executorId\":\"mock-text\",\"adapterVersion\":\"1\",\"cliVersion\":\"1\",\"model\":\"synthetic\",\"sessionId\":null},\"usage\":null,\"amount\":null,\"executionPermission\":\"none\"},\"manualRevision\":\"a0d5b05f-57e9-42f2-a0c7-a275d7e2e9d7\",\"explicitRedelegation\":{\"attemptId\":\"0a92e78a-f786-43d8-a56c-fd34125294fb\",\"status\":\"succeeded\",\"candidateId\":\"63a321fa-ae64-4545-a5ec-4a35453bf8fd\",\"revisionId\":\"520e19b6-dd65-4e3e-8ccc-15aab3c5a28d\",\"contentHash\":\"5038229ef9bfb0d60380b462995bd19fb0f4a149365ed75bb686daba401d8547\",\"late\":false,\"reason\":\"current\",\"provenance\":{\"executorId\":\"mock-text\",\"adapterVersion\":\"1\",\"cliVersion\":\"1\",\"model\":\"synthetic\",\"sessionId\":null},\"usage\":null,\"amount\":null,\"executionPermission\":\"none\"},\"unknownNeverResubmitted\":true,\"successNeverRepeated\":true,\"selectionUnchangedUntilExplicitHumanReview\":true,\"exactRestoredCandidateAdopted\":\"520e19b6-dd65-4e3e-8ccc-15aab3c5a28d\",\"authorityReopened\":true,\"privateDraftsAndConflictsUnchanged\":true}\n",
+      "stderr": "(node:66825) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "error": null
+    }
+  ],
+  "error": {
+    "message": "STALE_INPUTS",
+    "code": "STALE_INPUTS",
+    "stack": "Error: STALE_INPUTS\n    at fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)\n    at reviewView (file:///Users/xiaobaimac/Developer/story-production-workbench/src/revisions.mjs:116:78)\n    at prepareReview (file:///Users/xiaobaimac/Developer/story-production-workbench/src/review.mjs:41:14)\n    at file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:274:66\n    at #reviewTransaction (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:263:24)\n    at Core.confirmReview (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:274:41)\n    at human (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/p0b-support.mjs:23:38)\n    at Object.adopt (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/p0b-support.mjs:28:11)\n    at file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p2i/demo.mjs:41:11"
+  }
+}

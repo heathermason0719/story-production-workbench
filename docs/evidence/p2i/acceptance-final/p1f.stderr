@@ -1,0 +1,6 @@
+P1f: --check docs/evidence/p1f/browser.mjs
+P1f: --check docs/evidence/p1f/host.mjs
+P1f: --check docs/evidence/p1f/verify.mjs
+P1f: docs/evidence/p1f/browser.mjs
+P1f: docs/evidence/p1e/verify.mjs
+P1f: docs/evidence/p0/verify.mjs

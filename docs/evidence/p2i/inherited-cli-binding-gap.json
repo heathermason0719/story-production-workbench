@@ -1,0 +1,41 @@
+{
+  "records": [
+    {
+      "path": "docs/evidence/p2e/real-final.json",
+      "sha256": "6d1a04f06ff1f936815a6463cd7853119ab5617a3d671c4f41998d5caf8fcf93",
+      "originalTargetUnchanged": true,
+      "currentTargetMatches": false,
+      "changed": [
+        {
+          "path": "src/codex-executor.mjs",
+          "recordedSha256": "0af368e2b9a53ee73c5047bf2b96fced285dcdf069a7f54cd52bf04e8d583656",
+          "currentSha256": "24e8bf44811d283c26119cac1319488c36c0d430d4f4664fa3c07c4fb6276da3"
+        },
+        {
+          "path": "src/workspace.mjs",
+          "recordedSha256": "3398e5c7ae8b9a12e9432212ed6c76cfbe08c7a14dd8f2d3d4a5769ac55bd3ca",
+          "currentSha256": "f92c1944c82bd8e041c9d9900cc81e30c350b199eb892a961ea0ce9ca5158245"
+        }
+      ]
+    },
+    {
+      "path": "docs/evidence/p2e/real-cancel-final.json",
+      "sha256": "f1d1d538a6cc91a73d85a981fe4aac5fed536e05f4cba146981afe04e864b636",
+      "originalTargetUnchanged": true,
+      "currentTargetMatches": false,
+      "changed": [
+        {
+          "path": "src/codex-executor.mjs",
+          "recordedSha256": "0af368e2b9a53ee73c5047bf2b96fced285dcdf069a7f54cd52bf04e8d583656",
+          "currentSha256": "24e8bf44811d283c26119cac1319488c36c0d430d4f4664fa3c07c4fb6276da3"
+        },
+        {
+          "path": "src/workspace.mjs",
+          "recordedSha256": "3398e5c7ae8b9a12e9432212ed6c76cfbe08c7a14dd8f2d3d4a5769ac55bd3ca",
+          "currentSha256": "f92c1944c82bd8e041c9d9900cc81e30c350b199eb892a961ea0ce9ca5158245"
+        }
+      ]
+    }
+  ],
+  "conclusion": "Historical records retained; current P2e-03/04 cannot be declared passed from these records. New synthetic CLI probes require explicit authorization. No real creative inputs used."
+}

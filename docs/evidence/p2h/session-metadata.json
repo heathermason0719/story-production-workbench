@@ -1,0 +1,445 @@
+{
+  "schema": "p2h-metadata/v1",
+  "status": "in-progress-human-gates-open",
+  "bodyPolicy": "real text retained only in ignored private local Core; no creator verdict inferred",
+  "samples": {
+    "B": {
+      "projectId": "9c7668fb-20ab-46fb-8f9c-463a51a0ebee",
+      "source": {
+        "sha256": "c8ee29534d9e31fef12ef2c09ce6624a85b499069d0e8fe6683a9f9db12d9833",
+        "bytes": 7925
+      },
+      "importReceiptId": "ba84b5a9-c36f-4cd9-a0d2-dc71dc0dd1ac",
+      "original": {
+        "documentId": "f54b3658-b008-4b7c-a138-c2e8264ee156",
+        "revisionId": "d5d0311c-9736-4477-9e23-d602fd050337"
+      },
+      "target": "18684719-3b24-4ba7-8c0c-27239edb2651",
+      "seed": "a395490a-48e3-430f-af68-0e1c7d991ff5",
+      "contractId": "9a94c430-98b4-4563-ac0e-255f27c73f5a",
+      "authorizationId": "ac1c69e0-2a99-4a2c-a1cf-0e92d8b0ab39",
+      "executor": {
+        "id": "codex-cli",
+        "version": "0.160.0",
+        "model": "gpt-6.1-sol"
+      },
+      "reasoningEffort": "high",
+      "cap": 18,
+      "attempts": 3,
+      "selection": null,
+      "runs": [
+        {
+          "runId": "21317877-e6bc-4cde-be59-4b9e3910fa19",
+          "promptHash": "3843fbaf389b83e61a76b540635b041186717878ee815cdcd0c1e5a97f0a3158",
+          "workItems": [
+            {
+              "workId": "03fe0dda-f015-4943-89fa-a326d9888f0d",
+              "inputHash": "a09a12ba3c56425d7318adb77647d7d0c4f9157e17f5fcd76c496d069d6f576a",
+              "snapshotId": "2db5a047-4f18-4ef1-8b2d-c873ba22f895",
+              "status": "failed",
+              "candidateId": null,
+              "attempts": [
+                {
+                  "attemptId": "52b331f4-8cec-4fc4-b25e-20d6397f1f84",
+                  "status": "failed",
+                  "startedAt": 1791086986411,
+                  "endedAt": 1791087035840,
+                  "outputHash": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "runId": "268a9dee-2778-4ba3-ba91-636a8503b663",
+          "promptHash": "3843fbaf389b83e61a76b540635b041186717878ee815cdcd0c1e5a97f0a3158",
+          "workItems": [
+            {
+              "workId": "40513a0b-3272-4088-8cea-e040f5cba165",
+              "inputHash": "a09a12ba3c56425d7318adb77647d7d0c4f9157e17f5fcd76c496d069d6f576a",
+              "snapshotId": "f4ada6a5-4e5e-422c-83ba-568f3a6972dd",
+              "status": "succeeded",
+              "candidateId": "e5381f8f-bd94-4778-b1b0-6f113c92f3fa",
+              "attempts": [
+                {
+                  "attemptId": "26d8f78d-85af-4738-a0eb-b54ea5ecf7b4",
+                  "status": "succeeded",
+                  "startedAt": 1791087107926,
+                  "endedAt": 1791087288251,
+                  "outputHash": "697abb1134e88f0bf88b577ffb4e3c63857f339368423436d1b44b5fbc03bbf6"
+                }
+              ]
+            },
+            {
+              "workId": "aafa90eb-2c89-46a1-9274-d948a32fd530",
+              "inputHash": "4db14e61aa803ce875a357b280339a514af67fa352fd101b7d3bdca0fa3f6309",
+              "snapshotId": "217b9b9d-0a26-4c75-953f-305f4a757822",
+              "status": "succeeded",
+              "candidateId": "3af43c89-f707-4305-b015-88e7bd05f673",
+              "attempts": [
+                {
+                  "attemptId": "632f662f-37b8-4b11-8c13-4795befa2be6",
+                  "status": "succeeded",
+                  "startedAt": 1791087288354,
+                  "endedAt": 1791087440051,
+                  "outputHash": "a641ae62b6b7062540bc9e48e50d19c7344163e866cfe2df29364e18a49e2757"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "attemptId": "52b331f4-8cec-4fc4-b25e-20d6397f1f84",
+          "runId": "21317877-e6bc-4cde-be59-4b9e3910fa19",
+          "elapsedMs": 62,
+          "status": "unknown",
+          "diagnostic": "ABNORMAL_EXIT",
+          "usage": null,
+          "amount": null,
+          "provenance": {
+            "executorId": "codex-cli",
+            "adapterVersion": "2",
+            "cliVersion": "0.160.0",
+            "model": "gpt-6.1-sol",
+            "sessionId": null
+          },
+          "reasoningEffort": "high",
+          "inputHash": "a09a12ba3c56425d7318adb77647d7d0c4f9157e17f5fcd76c496d069d6f576a",
+          "invocationHash": "76d3bb687173604d426717b2b77e08df083564d8abf28219c303332631c9a799",
+          "sourceHashes": {
+            "backup-cli.mjs": "14c27f72b6392d39620f230bd34d56c28bfefca6d9d9a8b45a459559c595ffcf",
+            "backup.mjs": "59e9d05f4fdda9039d9db1288b4cbe8f62629f95220fcd7db8c9447a4d8dfae6",
+            "candidates.mjs": "cbfe84ef8798211c9e9066939c27ccdcff2c4795e93036ac1cba54483e68c105",
+            "cli.mjs": "3813cb52cc5f299f92d955e5e627505550cf8da91fd651618eb777e000b680b2",
+            "codex-executor.mjs": "24e8bf44811d283c26119cac1319488c36c0d430d4f4664fa3c07c4fb6276da3",
+            "codex-protocol.mjs": "265343c109d9dfb42716cfb0ca4f7b9d1d4045d571a842c47678c46742f7708f",
+            "collaboration.mjs": "228f138d5e3aa56fb27d8eb681f69dffdb76eb665eaf7fbda611591813ff7f44",
+            "content-store.mjs": "2704ef34be1a399a08646fe0708d8150e49d0a314d59c06cf343876cbaf76791",
+            "context.mjs": "4ad4e41fedc53a4a907bdb3f8a3f2aa037d160cc275b7b291f518f44599dcd45",
+            "contracts.mjs": "fc24e5a26e7ad97a09cf87599ae7675992b7227f5b13490ce9877b36b718f264",
+            "control.mjs": "8321ac1601e49232532e0f2828150050dcc6cde149bed6a759550536024a4c8a",
+            "controlled-runner.mjs": "4d6c3a764c882c965ba660186d98031d266474ea20380c09feae477bd1efab96",
+            "core.mjs": "a3d635000e2ce2b38428f00cf9d69d1b2a7155999d3f7fd8a6c9c2d18d54eee2",
+            "creation.mjs": "12623566d28b6f220f5a822164802c8b968d04ca0744953b92b9a0eb9db60f39",
+            "drafts.mjs": "5ac4d5a17ee4e4d1fabcef2d3cbb7411106f50a5530472fa4ae09adf44799fd4",
+            "execution-control.mjs": "c9dcc250e9c768ade51d191712b79518cf91367150023d5370017f9daa252d89",
+            "execution.mjs": "88afebd6c6bfe687337be5b2d21ba83df53f0dbc1b6856a284fe6052a674f15f",
+            "imports.mjs": "7b37de10042b928e4856755b8bf3abe4ff6b89ed89859c2a4a83964955fff825",
+            "legacy-parser.mjs": "51f69368a6e135c177c7380662256d5cac4a668b302d51b3bde71a301ecbb5a6",
+            "mock-executor.mjs": "8af66f635f2a564723a86157b20ddd6d52bcd762119cfc88860fbfe2623fa780",
+            "organization.mjs": "136f354597fae28d7ebe2e5fe00d76b5e012422bc65fcab5878f4375f699272d",
+            "review-cli.mjs": "607ceca59baf5d34e0933d03fe0c77c746703a6a9d85e0ce54c03f94dc5278e5",
+            "review.mjs": "62084b924cd93a03aed62507f5167edd0848838d3074d4f4012cfd617bdf7043",
+            "revisions.mjs": "bd800336ca2c8aa82f1301255fef77cbf7a03ccdae82d441932a66a226084069",
+            "workspace-agent.mjs": "bc1c37a6be0d3d16e90997ec47adbf5f105ac83aa07721a25eb7def16a55af64",
+            "workspace-cli.mjs": "bf3f449a89fb260423e93ef6b163d8c205418f2071214299b1003d40dcf9377f",
+            "workspace.mjs": "f92c1944c82bd8e041c9d9900cc81e30c350b199eb892a961ea0ce9ca5158245"
+          },
+          "globalFilesUnchanged": true,
+          "sourceUnchanged": true,
+          "candidateId": null,
+          "revisionId": null,
+          "hostReconciliation": {
+            "status": "failed",
+            "diagnostic": "OS_ISOLATION_START_DENIED_BEFORE_CLI",
+            "remoteModelStarted": false,
+            "chargedOpportunityRetained": true
+          }
+        },
+        {
+          "attemptId": "26d8f78d-85af-4738-a0eb-b54ea5ecf7b4",
+          "runId": "268a9dee-2778-4ba3-ba91-636a8503b663",
+          "elapsedMs": 180329,
+          "status": "succeeded",
+          "diagnostic": null,
+          "usage": {
+            "inputTokens": 14092,
+            "cachedInputTokens": 0,
+            "outputTokens": 3669
+          },
+          "amount": null,
+          "provenance": {
+            "executorId": "codex-cli",
+            "adapterVersion": "2",
+            "cliVersion": "0.160.0",
+            "model": "gpt-6.1-sol",
+            "sessionId": "01a1051c-5fd6-7501-b38a-942431c721b0"
+          },
+          "reasoningEffort": "high",
+          "inputHash": "a09a12ba3c56425d7318adb77647d7d0c4f9157e17f5fcd76c496d069d6f576a",
+          "invocationHash": "76d3bb687173604d426717b2b77e08df083564d8abf28219c303332631c9a799",
+          "sourceHashes": {
+            "backup-cli.mjs": "14c27f72b6392d39620f230bd34d56c28bfefca6d9d9a8b45a459559c595ffcf",
+            "backup.mjs": "59e9d05f4fdda9039d9db1288b4cbe8f62629f95220fcd7db8c9447a4d8dfae6",
+            "candidates.mjs": "cbfe84ef8798211c9e9066939c27ccdcff2c4795e93036ac1cba54483e68c105",
+            "cli.mjs": "3813cb52cc5f299f92d955e5e627505550cf8da91fd651618eb777e000b680b2",
+            "codex-executor.mjs": "24e8bf44811d283c26119cac1319488c36c0d430d4f4664fa3c07c4fb6276da3",
+            "codex-protocol.mjs": "265343c109d9dfb42716cfb0ca4f7b9d1d4045d571a842c47678c46742f7708f",
+            "collaboration.mjs": "228f138d5e3aa56fb27d8eb681f69dffdb76eb665eaf7fbda611591813ff7f44",
+            "content-store.mjs": "2704ef34be1a399a08646fe0708d8150e49d0a314d59c06cf343876cbaf76791",
+            "context.mjs": "4ad4e41fedc53a4a907bdb3f8a3f2aa037d160cc275b7b291f518f44599dcd45",
+            "contracts.mjs": "fc24e5a26e7ad97a09cf87599ae7675992b7227f5b13490ce9877b36b718f264",
+            "control.mjs": "8321ac1601e49232532e0f2828150050dcc6cde149bed6a759550536024a4c8a",
+            "controlled-runner.mjs": "4d6c3a764c882c965ba660186d98031d266474ea20380c09feae477bd1efab96",
+            "core.mjs": "a3d635000e2ce2b38428f00cf9d69d1b2a7155999d3f7fd8a6c9c2d18d54eee2",
+            "creation.mjs": "12623566d28b6f220f5a822164802c8b968d04ca0744953b92b9a0eb9db60f39",
+            "drafts.mjs": "5ac4d5a17ee4e4d1fabcef2d3cbb7411106f50a5530472fa4ae09adf44799fd4",
+            "execution-control.mjs": "c9dcc250e9c768ade51d191712b79518cf91367150023d5370017f9daa252d89",
+            "execution.mjs": "88afebd6c6bfe687337be5b2d21ba83df53f0dbc1b6856a284fe6052a674f15f",
+            "imports.mjs": "7b37de10042b928e4856755b8bf3abe4ff6b89ed89859c2a4a83964955fff825",
+            "legacy-parser.mjs": "51f69368a6e135c177c7380662256d5cac4a668b302d51b3bde71a301ecbb5a6",
+            "mock-executor.mjs": "8af66f635f2a564723a86157b20ddd6d52bcd762119cfc88860fbfe2623fa780",
+            "organization.mjs": "136f354597fae28d7ebe2e5fe00d76b5e012422bc65fcab5878f4375f699272d",
+            "review-cli.mjs": "607ceca59baf5d34e0933d03fe0c77c746703a6a9d85e0ce54c03f94dc5278e5",
+            "review.mjs": "62084b924cd93a03aed62507f5167edd0848838d3074d4f4012cfd617bdf7043",
+            "revisions.mjs": "bd800336ca2c8aa82f1301255fef77cbf7a03ccdae82d441932a66a226084069",
+            "workspace-agent.mjs": "bc1c37a6be0d3d16e90997ec47adbf5f105ac83aa07721a25eb7def16a55af64",
+            "workspace-cli.mjs": "bf3f449a89fb260423e93ef6b163d8c205418f2071214299b1003d40dcf9377f",
+            "workspace.mjs": "f92c1944c82bd8e041c9d9900cc81e30c350b199eb892a961ea0ce9ca5158245"
+          },
+          "globalFilesUnchanged": true,
+          "sourceUnchanged": true,
+          "candidateId": "e5381f8f-bd94-4778-b1b0-6f113c92f3fa",
+          "revisionId": "5efaebc2-453c-4baf-9df7-88907276f2b2"
+        },
+        {
+          "attemptId": "632f662f-37b8-4b11-8c13-4795befa2be6",
+          "runId": "268a9dee-2778-4ba3-ba91-636a8503b663",
+          "elapsedMs": 151700,
+          "status": "succeeded",
+          "diagnostic": null,
+          "usage": {
+            "inputTokens": 16664,
+            "cachedInputTokens": 0,
+            "outputTokens": 3268
+          },
+          "amount": null,
+          "provenance": {
+            "executorId": "codex-cli",
+            "adapterVersion": "2",
+            "cliVersion": "0.160.0",
+            "model": "gpt-6.1-sol",
+            "sessionId": "01a1051f-209d-7ca0-8030-5a89a2b835f0"
+          },
+          "reasoningEffort": "high",
+          "inputHash": "4db14e61aa803ce875a357b280339a514af67fa352fd101b7d3bdca0fa3f6309",
+          "invocationHash": "76d3bb687173604d426717b2b77e08df083564d8abf28219c303332631c9a799",
+          "sourceHashes": {
+            "backup-cli.mjs": "14c27f72b6392d39620f230bd34d56c28bfefca6d9d9a8b45a459559c595ffcf",
+            "backup.mjs": "59e9d05f4fdda9039d9db1288b4cbe8f62629f95220fcd7db8c9447a4d8dfae6",
+            "candidates.mjs": "cbfe84ef8798211c9e9066939c27ccdcff2c4795e93036ac1cba54483e68c105",
+            "cli.mjs": "3813cb52cc5f299f92d955e5e627505550cf8da91fd651618eb777e000b680b2",
+            "codex-executor.mjs": "24e8bf44811d283c26119cac1319488c36c0d430d4f4664fa3c07c4fb6276da3",
+            "codex-protocol.mjs": "265343c109d9dfb42716cfb0ca4f7b9d1d4045d571a842c47678c46742f7708f",
+            "collaboration.mjs": "228f138d5e3aa56fb27d8eb681f69dffdb76eb665eaf7fbda611591813ff7f44",
+            "content-store.mjs": "2704ef34be1a399a08646fe0708d8150e49d0a314d59c06cf343876cbaf76791",
+            "context.mjs": "4ad4e41fedc53a4a907bdb3f8a3f2aa037d160cc275b7b291f518f44599dcd45",
+            "contracts.mjs": "fc24e5a26e7ad97a09cf87599ae7675992b7227f5b13490ce9877b36b718f264",
+            "control.mjs": "8321ac1601e49232532e0f2828150050dcc6cde149bed6a759550536024a4c8a",
+            "controlled-runner.mjs": "4d6c3a764c882c965ba660186d98031d266474ea20380c09feae477bd1efab96",
+            "core.mjs": "a3d635000e2ce2b38428f00cf9d69d1b2a7155999d3f7fd8a6c9c2d18d54eee2",
+            "creation.mjs": "12623566d28b6f220f5a822164802c8b968d04ca0744953b92b9a0eb9db60f39",
+            "drafts.mjs": "5ac4d5a17ee4e4d1fabcef2d3cbb7411106f50a5530472fa4ae09adf44799fd4",
+            "execution-control.mjs": "c9dcc250e9c768ade51d191712b79518cf91367150023d5370017f9daa252d89",
+            "execution.mjs": "88afebd6c6bfe687337be5b2d21ba83df53f0dbc1b6856a284fe6052a674f15f",
+            "imports.mjs": "7b37de10042b928e4856755b8bf3abe4ff6b89ed89859c2a4a83964955fff825",
+            "legacy-parser.mjs": "51f69368a6e135c177c7380662256d5cac4a668b302d51b3bde71a301ecbb5a6",
+            "mock-executor.mjs": "8af66f635f2a564723a86157b20ddd6d52bcd762119cfc88860fbfe2623fa780",
+            "organization.mjs": "136f354597fae28d7ebe2e5fe00d76b5e012422bc65fcab5878f4375f699272d",
+            "review-cli.mjs": "607ceca59baf5d34e0933d03fe0c77c746703a6a9d85e0ce54c03f94dc5278e5",
+            "review.mjs": "62084b924cd93a03aed62507f5167edd0848838d3074d4f4012cfd617bdf7043",
+            "revisions.mjs": "bd800336ca2c8aa82f1301255fef77cbf7a03ccdae82d441932a66a226084069",
+            "workspace-agent.mjs": "bc1c37a6be0d3d16e90997ec47adbf5f105ac83aa07721a25eb7def16a55af64",
+            "workspace-cli.mjs": "bf3f449a89fb260423e93ef6b163d8c205418f2071214299b1003d40dcf9377f",
+            "workspace.mjs": "f92c1944c82bd8e041c9d9900cc81e30c350b199eb892a961ea0ce9ca5158245"
+          },
+          "globalFilesUnchanged": true,
+          "sourceUnchanged": true,
+          "candidateId": "3af43c89-f707-4305-b015-88e7bd05f673",
+          "revisionId": "08546a16-5092-481c-b7f7-390b1878b263"
+        }
+      ]
+    },
+    "A": {
+      "projectId": "72b5fcfb-1d24-4ee4-aa59-e39d659689c8",
+      "source": {
+        "sha256": "fbad7cdc5199b8dcbf5587740493e0049a8302d281df60fd680e8dd615a86a84",
+        "bytes": 478
+      },
+      "importReceiptId": "2ef4fa9e-bf1e-4e37-bb7a-f4982f878136",
+      "original": {
+        "documentId": "80001c77-60c1-4196-9acf-4d680ad2dcb0",
+        "revisionId": "f7715f7e-8d58-4453-af26-f42c7e309986"
+      },
+      "target": "5887c373-8c33-4bbb-b8af-a5457f3d3ad3",
+      "seed": "ead570d9-39d8-46ed-b460-a0e7e84ff4cd",
+      "contractId": "0f8c89dd-e503-42d2-a0ea-d06109544f0a",
+      "authorizationId": "3478b61f-79d1-43f3-822a-5a4b3a77fed2",
+      "executor": {
+        "id": "codex-cli",
+        "version": "0.160.0",
+        "model": "gpt-6.1-sol"
+      },
+      "reasoningEffort": "high",
+      "cap": 12,
+      "attempts": 2,
+      "selection": null,
+      "runs": [
+        {
+          "runId": "ce898835-e041-4819-b648-042b4a0bf17c",
+          "promptHash": "90a0b41c35c2b4d477b4e314cb62e5cd4475dcd23c08c45bae247b8c20dbf143",
+          "workItems": [
+            {
+              "workId": "ba345948-503e-4fb4-98dc-9807ba5897ea",
+              "inputHash": "a96fe0ae954662da0392e605d9c27d5be360ed13f588441eabd195f438e2f3fa",
+              "snapshotId": "a1a64f99-4b2a-4c8b-acf4-df7ddcfb5e52",
+              "status": "succeeded",
+              "candidateId": "288fda63-c8bd-430b-b2f4-110d3afb67b5",
+              "attempts": [
+                {
+                  "attemptId": "1d9aa664-a11f-4e96-b9b8-4670f168eac9",
+                  "status": "succeeded",
+                  "startedAt": 1791087478537,
+                  "endedAt": 1791087735611,
+                  "outputHash": "5198a8f857bbbbf886f0dd4b4a6acb6d9fd0a5779977934441ea78548af0f87d"
+                }
+              ]
+            },
+            {
+              "workId": "ea631301-0a62-4bf7-9175-a43aa7d8b2bb",
+              "inputHash": "93f9facda59bca506d529a78990b4b074aacf3a7a0584ea8a75bf7a35f88355f",
+              "snapshotId": "3259a33c-7fef-4376-adcb-5b887769cc6d",
+              "status": "succeeded",
+              "candidateId": "dee119c7-5cf9-4feb-bf01-325ca9df3f11",
+              "attempts": [
+                {
+                  "attemptId": "28b236b0-0c78-43ed-aea9-ff15670a5b9f",
+                  "status": "succeeded",
+                  "startedAt": 1791087735724,
+                  "endedAt": 1791087867121,
+                  "outputHash": "5200cbbf6c7b58cd3edfa151410dc3834ffd8ff376794e0a39630d1ab211cdc4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "attemptId": "1d9aa664-a11f-4e96-b9b8-4670f168eac9",
+          "runId": "ce898835-e041-4819-b648-042b4a0bf17c",
+          "elapsedMs": 257078,
+          "status": "succeeded",
+          "diagnostic": null,
+          "usage": {
+            "inputTokens": 11622,
+            "cachedInputTokens": 0,
+            "outputTokens": 5429
+          },
+          "amount": null,
+          "provenance": {
+            "executorId": "codex-cli",
+            "adapterVersion": "2",
+            "cliVersion": "0.160.0",
+            "model": "gpt-6.1-sol",
+            "sessionId": "01a10522-0787-7b91-81f5-e5acb62d061d"
+          },
+          "reasoningEffort": "high",
+          "inputHash": "a96fe0ae954662da0392e605d9c27d5be360ed13f588441eabd195f438e2f3fa",
+          "invocationHash": "76d3bb687173604d426717b2b77e08df083564d8abf28219c303332631c9a799",
+          "sourceHashes": {
+            "backup-cli.mjs": "14c27f72b6392d39620f230bd34d56c28bfefca6d9d9a8b45a459559c595ffcf",
+            "backup.mjs": "59e9d05f4fdda9039d9db1288b4cbe8f62629f95220fcd7db8c9447a4d8dfae6",
+            "candidates.mjs": "cbfe84ef8798211c9e9066939c27ccdcff2c4795e93036ac1cba54483e68c105",
+            "cli.mjs": "3813cb52cc5f299f92d955e5e627505550cf8da91fd651618eb777e000b680b2",
+            "codex-executor.mjs": "24e8bf44811d283c26119cac1319488c36c0d430d4f4664fa3c07c4fb6276da3",
+            "codex-protocol.mjs": "265343c109d9dfb42716cfb0ca4f7b9d1d4045d571a842c47678c46742f7708f",
+            "collaboration.mjs": "228f138d5e3aa56fb27d8eb681f69dffdb76eb665eaf7fbda611591813ff7f44",
+            "content-store.mjs": "2704ef34be1a399a08646fe0708d8150e49d0a314d59c06cf343876cbaf76791",
+            "context.mjs": "4ad4e41fedc53a4a907bdb3f8a3f2aa037d160cc275b7b291f518f44599dcd45",
+            "contracts.mjs": "fc24e5a26e7ad97a09cf87599ae7675992b7227f5b13490ce9877b36b718f264",
+            "control.mjs": "8321ac1601e49232532e0f2828150050dcc6cde149bed6a759550536024a4c8a",
+            "controlled-runner.mjs": "4d6c3a764c882c965ba660186d98031d266474ea20380c09feae477bd1efab96",
+            "core.mjs": "a3d635000e2ce2b38428f00cf9d69d1b2a7155999d3f7fd8a6c9c2d18d54eee2",
+            "creation.mjs": "12623566d28b6f220f5a822164802c8b968d04ca0744953b92b9a0eb9db60f39",
+            "drafts.mjs": "5ac4d5a17ee4e4d1fabcef2d3cbb7411106f50a5530472fa4ae09adf44799fd4",
+            "execution-control.mjs": "c9dcc250e9c768ade51d191712b79518cf91367150023d5370017f9daa252d89",
+            "execution.mjs": "88afebd6c6bfe687337be5b2d21ba83df53f0dbc1b6856a284fe6052a674f15f",
+            "imports.mjs": "7b37de10042b928e4856755b8bf3abe4ff6b89ed89859c2a4a83964955fff825",
+            "legacy-parser.mjs": "51f69368a6e135c177c7380662256d5cac4a668b302d51b3bde71a301ecbb5a6",
+            "mock-executor.mjs": "8af66f635f2a564723a86157b20ddd6d52bcd762119cfc88860fbfe2623fa780",
+            "organization.mjs": "136f354597fae28d7ebe2e5fe00d76b5e012422bc65fcab5878f4375f699272d",
+            "review-cli.mjs": "607ceca59baf5d34e0933d03fe0c77c746703a6a9d85e0ce54c03f94dc5278e5",
+            "review.mjs": "62084b924cd93a03aed62507f5167edd0848838d3074d4f4012cfd617bdf7043",
+            "revisions.mjs": "bd800336ca2c8aa82f1301255fef77cbf7a03ccdae82d441932a66a226084069",
+            "workspace-agent.mjs": "bc1c37a6be0d3d16e90997ec47adbf5f105ac83aa07721a25eb7def16a55af64",
+            "workspace-cli.mjs": "bf3f449a89fb260423e93ef6b163d8c205418f2071214299b1003d40dcf9377f",
+            "workspace.mjs": "f92c1944c82bd8e041c9d9900cc81e30c350b199eb892a961ea0ce9ca5158245"
+          },
+          "globalFilesUnchanged": true,
+          "sourceUnchanged": true,
+          "candidateId": "288fda63-c8bd-430b-b2f4-110d3afb67b5",
+          "revisionId": "802dcd43-617e-493a-89ab-bad946d9b611"
+        },
+        {
+          "attemptId": "28b236b0-0c78-43ed-aea9-ff15670a5b9f",
+          "runId": "ce898835-e041-4819-b648-042b4a0bf17c",
+          "elapsedMs": 131401,
+          "status": "succeeded",
+          "diagnostic": null,
+          "usage": {
+            "inputTokens": 14393,
+            "cachedInputTokens": 0,
+            "outputTokens": 3523
+          },
+          "amount": null,
+          "provenance": {
+            "executorId": "codex-cli",
+            "adapterVersion": "2",
+            "cliVersion": "0.160.0",
+            "model": "gpt-6.1-sol",
+            "sessionId": "01a10525-f42b-7950-8e20-bcf1fdf54296"
+          },
+          "reasoningEffort": "high",
+          "inputHash": "93f9facda59bca506d529a78990b4b074aacf3a7a0584ea8a75bf7a35f88355f",
+          "invocationHash": "76d3bb687173604d426717b2b77e08df083564d8abf28219c303332631c9a799",
+          "sourceHashes": {
+            "backup-cli.mjs": "14c27f72b6392d39620f230bd34d56c28bfefca6d9d9a8b45a459559c595ffcf",
+            "backup.mjs": "59e9d05f4fdda9039d9db1288b4cbe8f62629f95220fcd7db8c9447a4d8dfae6",
+            "candidates.mjs": "cbfe84ef8798211c9e9066939c27ccdcff2c4795e93036ac1cba54483e68c105",
+            "cli.mjs": "3813cb52cc5f299f92d955e5e627505550cf8da91fd651618eb777e000b680b2",
+            "codex-executor.mjs": "24e8bf44811d283c26119cac1319488c36c0d430d4f4664fa3c07c4fb6276da3",
+            "codex-protocol.mjs": "265343c109d9dfb42716cfb0ca4f7b9d1d4045d571a842c47678c46742f7708f",
+            "collaboration.mjs": "228f138d5e3aa56fb27d8eb681f69dffdb76eb665eaf7fbda611591813ff7f44",
+            "content-store.mjs": "2704ef34be1a399a08646fe0708d8150e49d0a314d59c06cf343876cbaf76791",
+            "context.mjs": "4ad4e41fedc53a4a907bdb3f8a3f2aa037d160cc275b7b291f518f44599dcd45",
+            "contracts.mjs": "fc24e5a26e7ad97a09cf87599ae7675992b7227f5b13490ce9877b36b718f264",
+            "control.mjs": "8321ac1601e49232532e0f2828150050dcc6cde149bed6a759550536024a4c8a",
+            "controlled-runner.mjs": "4d6c3a764c882c965ba660186d98031d266474ea20380c09feae477bd1efab96",
+            "core.mjs": "a3d635000e2ce2b38428f00cf9d69d1b2a7155999d3f7fd8a6c9c2d18d54eee2",
+            "creation.mjs": "12623566d28b6f220f5a822164802c8b968d04ca0744953b92b9a0eb9db60f39",
+            "drafts.mjs": "5ac4d5a17ee4e4d1fabcef2d3cbb7411106f50a5530472fa4ae09adf44799fd4",
+            "execution-control.mjs": "c9dcc250e9c768ade51d191712b79518cf91367150023d5370017f9daa252d89",
+            "execution.mjs": "88afebd6c6bfe687337be5b2d21ba83df53f0dbc1b6856a284fe6052a674f15f",
+            "imports.mjs": "7b37de10042b928e4856755b8bf3abe4ff6b89ed89859c2a4a83964955fff825",
+            "legacy-parser.mjs": "51f69368a6e135c177c7380662256d5cac4a668b302d51b3bde71a301ecbb5a6",
+            "mock-executor.mjs": "8af66f635f2a564723a86157b20ddd6d52bcd762119cfc88860fbfe2623fa780",
+            "organization.mjs": "136f354597fae28d7ebe2e5fe00d76b5e012422bc65fcab5878f4375f699272d",
+            "review-cli.mjs": "607ceca59baf5d34e0933d03fe0c77c746703a6a9d85e0ce54c03f94dc5278e5",
+            "review.mjs": "62084b924cd93a03aed62507f5167edd0848838d3074d4f4012cfd617bdf7043",
+            "revisions.mjs": "bd800336ca2c8aa82f1301255fef77cbf7a03ccdae82d441932a66a226084069",
+            "workspace-agent.mjs": "bc1c37a6be0d3d16e90997ec47adbf5f105ac83aa07721a25eb7def16a55af64",
+            "workspace-cli.mjs": "bf3f449a89fb260423e93ef6b163d8c205418f2071214299b1003d40dcf9377f",
+            "workspace.mjs": "f92c1944c82bd8e041c9d9900cc81e30c350b199eb892a961ea0ce9ca5158245"
+          },
+          "globalFilesUnchanged": true,
+          "sourceUnchanged": true,
+          "candidateId": "dee119c7-5cf9-4feb-bf01-325ca9df3f11",
+          "revisionId": "7acd2057-eab0-4ac1-8942-8912fcc928d5"
+        }
+      ]
+    }
+  }
+}

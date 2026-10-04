@@ -101,9 +101,15 @@ npm run evidence:p2f
 node docs/evidence/p2e/real.mjs --real
 node docs/evidence/p2e/real.mjs --real --cancel
 node --test tests/workspace-agent.test.mjs
+node --test tests/codex-preparation.test.mjs tests/codex-protocol.test.mjs tests/controlled-runner.test.mjs tests/control-boundaries.test.mjs tests/control.test.mjs tests/execution-control.test.mjs
 node docs/evidence/p2g/demo.mjs
 npm run evidence:p2g
 npm run workspace:agent-demo
+node docs/evidence/p2i/demo.mjs
+node docs/evidence/p2i/adversarial.mjs
+npm run evidence:p2i -- <新的结果目录> [--local]
+npm run evidence:p2i -- <同一结果目录> --resume
+node docs/evidence/p2i/real.mjs --real [--cancel]
 ```
 
 `check`仅检查语法，不是lint/build；`evidence:p0a`运行测试、示例及临时副本的四项变异检查，并向stdout输出环境、文件散列、断言数与原始结果。测试只用临时合成SQLite；不会更新已保存证据，后续运行不要覆盖 `docs/evidence/p0a/results.json`。内置SQLite在此Node版本仍有ExperimentalWarning，发行与完整崩溃验证未完成。JSON CLI是受限本机工程入口，不能签发人审批准；独立终端确认宿主与配置边界见 [P0b合同](docs/domain.md#p0b-本地修订与创作者确认合同)。不得将Core的受信confirm配置或review-cli暴露为Codex工具。
@@ -179,3 +185,5 @@ W/bridge历史Node环境为v22.23.2；parser探针已在Python3.9.6运行。brid
 不为一次任务另建报告、handoff或平行版本。新增长期文档前检查现有责任归属，确有独立职责才新增并补此表。状态变更更新CURRENT即可，不联动重写README；更改范围/技术决策/数据合同则按责任表同步。历史 `delivery-review.json` 的文件路径与散列指审计交付时快照，不能为匹配后续治理而重写历史。
 
 预览/临时QA异常不能单独判为产品故障；只有目标环境可复现或有实际可用性受损证据时才修复。范围外问题先报告，不擅自顺手修改。
+
+P2i工程组合入口在 `docs/evidence/p2i/`：`verify.mjs` 运行新增双作品组合/八项对抗、原完整P1f（含P1a～P1e及P0百轮）、P2g及P2f（含P2a/P2c/P2b），不跳过嵌套gate。必须提供新的结果目录；`--local`先执行无需真实联调记录的部分，`--resume`只在实现/合同/测试/验收脚本及环境完全同一散列时复用已完成命令。结果文件不覆盖。P2f可通过 `--real-candidate <路径> --real-cancel <路径>`选择新真实证据，仍逐文件严格绑定当前源码，不放松原成功/取消gate。P2i真实探针固定现有账户Sol/High、每次仅一项合成Attempt，只有当前明确授权且显式`--real`才允许调用；两个模式共需相应授权。常规验收不会发起模型调用。P2h保持deferred与原真人gate，不把P2i工程结果称为完整P2或P3施工许可。

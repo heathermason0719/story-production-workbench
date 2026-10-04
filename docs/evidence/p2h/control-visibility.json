@@ -1,0 +1,25 @@
+{
+  "observedAt": "2026-10-04T04:20:03.719713+00:00",
+  "sourceSha256": {
+    "web/workspace.js": "ffefd3bc1bfd341100df5ba92408e1e07837bda9a1cf899c07250b65961d0a13"
+  },
+  "surface": "existing P2g browser view, real B project",
+  "observations": [
+    "Two real Codex iterations shown as succeeded; candidates have exact revision/source identities; formally unselected.",
+    "Panel title: Agent 创作职责 · 本机 mock",
+    "Current authorization: 无匹配且未过期的 mock 授权"
+  ],
+  "authorityFact": {
+    "executor": {
+      "id": "codex-cli",
+      "version": "0.160.0",
+      "model": "gpt-6.1-sol"
+    },
+    "reasoningEffort": "high",
+    "consumedOpportunities": 3,
+    "maximumOpportunities": 18
+  },
+  "creatorVerdict": null,
+  "productDecision": "record for creator evaluation; no UI redesign inferred",
+  "limits": "UI remains mock execution only; trusted host performs real runs. No real body or credentials in this observation."
+}

@@ -565,3 +565,28 @@ smoke是五项现有行为测试/42次断言，具体pattern/命令在results.sm
 [治理结果](p2g/governance-complete.json)核对249个供体文件身份及Markdown本地文件链接，不验证锚点/网络/设计语义；[最终保全检查](p2g/preservation-final.json)核对252个既有证据及最终绑定文件，旧失败记录不覆盖。[首次收尾链接检查](p2g/governance-final.json)发生在保全文件生成结束前，仅报该文件暂缺；生成结束后的governance-complete通过。使用 `npm run workspace:agent-demo` 可手动进入合成样例；已有私有配置须显式授予controlAgent/executeAgent，旧配置不自动获得能力。
 
 本结论只关闭P2g工程浏览器闭环。failed/unknown是可信合成宿主准备的持久事实；执行器始终固定mock，没有新的真实模型或媒体调用。writing面板、表单布局、迭代次数和mock额度只是验证载体，不冻结最终聊天、导演流程、团队采用权/会签或自主默认值；未证明真人真实作品质量、长期体验、最终UI或30～60集生产。P2h与后续组合须另行授权，完成本包后停止；没有全局配置/认证/审批变更、真实资产迁移或commit/push/merge/tag/deploy。
+
+
+## E29 P2h 真实创作实验（deferred）
+
+[来源与运行元数据](p2h/session-metadata.json)只保留授权原始文件散列、导入/Revision/ContextSnapshot/控制/Attempt/候选身份、模型参数、耗时和实际usage；正文与完整调用记录在Git忽略的本机私有Core中。两套源文件只读，样本B最多18、A最多12次受控机会，初始化不采用原文或候选。创作者已明确授权A探索抽象旁白的具体剧情与文字分镜；B先探索未完成结局，后续必须真人评审与准确重新委派。元数据是当前会话投影，未完成真人gate，不是最终质量验收。
+
+[接入修复验证](p2h/engineering.json)及[32项相关行为结果](p2h/engineering-focused.tap)、[五项核心smoke](p2h/core-smoke.tap)、[语法检查](p2h/syntax.txt)绑定adapter 2。保留[High参数首次失败](p2h/preparation-red.tap)，修复后显式high进入CLI、非法档位拒绝；旧低档默认保留，通用启动指令不把真实作品称作合成。现有OS隔离探针在宿主禁网络验证通过。首次真实Attempt的嵌套sandbox启动拒绝按已知CLI前失败对账，保守保留占额；不移除隔离来适配临时环境。历史E27/E28结论保留，不能把adapter 1记录冒充当前真实验证。
+
+[初轮阶段快照](p2h/initial-exploration.json)保留两个样本各2次真实调用成功的来源/候选链，总实际usage input 56771/output 15889/cached 0、耗时720508ms、金额null；B占额3/18、A2/12（包含[隔离启动失败](p2h/isolation-launch-failure.json)），没有人审或采用。当前[控制可见性观察](p2h/control-visibility.json)指出真实许可未进入mock专用筛选；未据此修改产品或替创作者评价。[文档保全检查](p2h/governance-initial.json)核对249个供体及本地文件链接；真人gate保持开放。
+
+P2h当前延后，初轮实验事实保持原样，真人gate未关闭。重启条件及唯一当前状态见[CURRENT](../CURRENT.md)。
+
+## E30 P2i 工程组合收口
+
+[组合入口](p2i/verify.mjs)绑定当前实现及验收脚本，完整运行P1f、P2f、P2g；[新增组合](p2i/demo.mjs)及[隔离恢复](p2i/restore.mjs)在两类作品中保全草稿/冲突/候选/准确采用与全部运行事实，恢复后重新委派并独立采用。[八项对抗](p2i/adversarial.mjs)先证明原用例通过，再在临时副本逐项弱化并检查行为断言失败。[历史证据保全基线](p2i/prior-evidence.json)不包含真实作品正文。当前进度及P2h延后理由以CURRENT为准；真实CLI探针与真人质量结论分离，不允许把缺失/失效证据算作通过。
+
+[最终稳定目标/环境](p2i/acceptance-final/target.json)、[最终聚合结果](p2i/acceptance-final/summary.json)及逐命令JSON保存准确命令、退出码、耗时与原输出散列，P2i-01～04全部工程通过。独立[组合](p2i/acceptance-final/combination.json)和[八项对抗](p2i/acceptance-final/adversarial.json)全通过，两类作品各36表、6个blob及查询在禁原根禁网络下相等；恢复后人工新稿、准确重新委派、候选、单独批准采用及重开继续成立。[P1f](p2i/acceptance-final/p1f.json)含完整P1与原P0重型验收，百轮40进程、20轮sidecar、十轮224项全套、三轮恢复及30项变异全通过。[P2g](p2i/acceptance-final/p2g.json)四gate和7变异全通过。[P2f](p2i/acceptance-final/p2f.json)14项gate全通过，含P2a/P2c/P2b全部行为/竞态/恢复和15+22+22+13项变异。所有命令退出0，目标在运行期间未变。
+
+用户明确授权后，当前主账号CLI 0.160.0、Sol/High仅执行[生成](p2i/real-candidate.json)及[取消](p2i/real-cancel.json)两项合成Attempt；各受maxCalls=1/maxConcurrent=1约束，准确输入/输出/候选/控制/usage/来源绑定当前源码。两个命令[生成测量](p2i/real-candidate-command.json)/[取消测量](p2i/real-cancel-command.json)耗时17122ms/2389ms；生成input10243/output195/cached0，取消usage未知，金额均null。取消只确认本地停止，保留unknown/cancel_requested，不宣称远端取消。全局关键文件内容未变，不读取真实作品。
+
+[旧CLI证据源绑定差异](p2i/inherited-cli-binding-gap.json)与[缺失当前证据时的失败聚合](p2i/acceptance/summary.json)保留，未降低原gate。补齐证据后完整复跑P2f；已通过的P1f/P0、P2g、新组合/对抗按[复用来源](p2i/acceptance-final/reuse-provenance.json)核验目标散列和输出字节后沿用，不重复P0百轮。最终状态文档在验收后更新，记录中状态文档为当时快照；实现、合同、测试和验收脚本未变。
+
+新fixture曾错误地期待草稿冲突返回值而非异常，随后对连载参考用了未采用/漂移的exploration基线；[首次失败](p2i/development-combination.json)、[隔离权限限制](p2i/development-combination-2.json)、[相邻基线修正前](p2i/development-combination-host.json)、[参考模式修正前](p2i/development-combination-host-2.json)及[修正后](p2i/development-combination-host-3.json)全部保留。这些是验收脚本与运行环境修正，没有修改产品实现。P2h仍deferred，保留初轮历史及全部真人gate；不宣称真实创作质量/长期交互、最终UI/自主程度/团队治理、60集生产或AC15完成。P3未开始，零Episode短片Shot归属前置问题仍见delivery。
+
+[完成审计](p2i/completion-audit.json)逐项核验原合同、嵌套回归、八类对抗、恢复事实、两次真实CLI绑定与结论边界；329项历史证据文件保持原样，唯一有意变更的旧复现脚本为P2f的显式证据路径参数。[最终治理检查](p2i/governance-complete.json)核对249个供体身份与本地Markdown文件链接。

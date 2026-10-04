@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "docs/evidence/p2i/adversarial.mjs"
+  ],
+  "startedAt": "2026-10-04T05:13:35.093Z",
+  "elapsedMs": 5293,
+  "exitCode": 0,
+  "error": null,
+  "outputSha256": "dce81d6e57ad93752c32bca98fe6ad88dec5c0d9eb84799dad8f75b4dd5e76e1",
+  "passed": true
+}

@@ -41,7 +41,9 @@ for(const m of definitions){const directory=mkdtempSync(join(tmpdir(),'p2f-mutat
  const path=join(directory,m.file),original=readFileSync(path,'utf8');if(!original.includes(m.from))throw Error('Missing mutation '+m.name);let changed=original.replace(m.from,m.to);if(m.also){if(!changed.includes(m.also.from))throw Error('Missing secondary mutation');changed=changed.replace(m.also.from,m.also.to);}writeFileSync(path,changed);
  const result=run(['--test','--test-name-pattern='+m.pattern,m.test],directory);mutations.push({...m,...result,detected:result.exitCode===1&&result.stdout.includes('ERR_ASSERTION')});
 }finally{rmSync(directory,{recursive:true,force:true});}}
-const real={};for(const [name,path] of [['candidate','docs/evidence/p2e/real-final.json'],['cancel','docs/evidence/p2e/real-cancel-final.json']]){
+// Explicit replacement evidence retains the same strict current-source and outcome gates.
+const evidenceOption=(name,fallback)=>{const i=process.argv.indexOf(name);if(i<0)return fallback;if(!process.argv[i+1]||process.argv[i+1].startsWith('--'))throw Error('Missing evidence path for '+name);return process.argv[i+1];};
+const real={};for(const [name,path] of [['candidate',evidenceOption('--real-candidate','docs/evidence/p2e/real-final.json')],['cancel',evidenceOption('--real-cancel','docs/evidence/p2e/real-cancel-final.json')]]){
  if(!existsSync(join(root,path))){real[name]={passed:false,path,diagnostic:'real evidence missing'};continue;}
  const r=JSON.parse(readFileSync(join(root,path)));const targetMatches=r.sourceSha256&&Object.entries(r.sourceSha256).every(([p,h])=>digest(p)===h);
  real[name]={path,sha256:digest(path),targetMatches,globalFilesUnchanged:r.globalFilesUnchanged,passed:!!targetMatches&&r.targetUnchangedDuringRun===true&&r.globalFilesUnchanged===true&&(name==='candidate'?r.observed.status==='succeeded'&&r.received.status==='succeeded':r.cancelSent&&['cancel_requested','late'].includes(r.received.status)),attemptId:r.attempt,sessionId:r.observed.sessionId,usage:r.observed.usage,status:r.received.status};
