@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "scenarios": [
+    {
+      "serial": false,
+      "version": 10,
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-loyVto\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p3a/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-bQmkIF/short-v10-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-bQmkIF/short-v10-restored",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-loyVto/b449fdd4-36ea-49a5-bfaf-174fceb335eb",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-bQmkIF/short-v10.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"originalReadDenied\":true,\"networkDenied\":true,\"allFactsAndBytesEqual\":true,\"tableCount\":36,\"blobCount\":13,\"queryCount\":5,\"continued\":[\"createShot\",\"replay\",\"orderShot\",\"bindShotSource\",\"createRevision\",\"reopen\"],\"newShotId\":\"4eb3cd83-aea8-400c-b818-0fe3ebcf66a6\"}\n",
+      "stderr": "(node:45768) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "error": null
+    },
+    {
+      "serial": false,
+      "version": 11,
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-loyVto\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p3a/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-bQmkIF/short-v11-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-bQmkIF/short-v11-restored",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-loyVto/b449fdd4-36ea-49a5-bfaf-174fceb335eb",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-bQmkIF/short-v11.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"originalReadDenied\":true,\"networkDenied\":true,\"allFactsAndBytesEqual\":true,\"tableCount\":38,\"blobCount\":14,\"queryCount\":7,\"continued\":[\"createShot\",\"replay\",\"orderShot\",\"bindShotSource\",\"createRevision\",\"reopen\"],\"newShotId\":\"19c0f1e0-d1ec-45b6-99e2-85f22b4428bd\"}\n",
+      "stderr": "(node:45769) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "error": null
+    },
+    {
+      "serial": true,
+      "version": 10,
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-AmqCo5\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p3a/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-bQmkIF/serial-v10-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-bQmkIF/serial-v10-restored",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-AmqCo5/8e39d51a-06c1-476f-965b-03766040596f",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-bQmkIF/serial-v10.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"originalReadDenied\":true,\"networkDenied\":true,\"allFactsAndBytesEqual\":true,\"tableCount\":36,\"blobCount\":13,\"queryCount\":5,\"continued\":[\"createShot\",\"replay\",\"orderShot\",\"bindShotSource\",\"createRevision\",\"reopen\"],\"newShotId\":\"20cdcacb-a0e1-4919-888f-4b7f7a9aecd6\"}\n",
+      "stderr": "(node:45770) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "error": null
+    },
+    {
+      "serial": true,
+      "version": 11,
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-AmqCo5\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p3a/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-bQmkIF/serial-v11-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-bQmkIF/serial-v11-restored",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-AmqCo5/8e39d51a-06c1-476f-965b-03766040596f",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-bQmkIF/serial-v11.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"originalReadDenied\":true,\"networkDenied\":true,\"allFactsAndBytesEqual\":true,\"tableCount\":38,\"blobCount\":14,\"queryCount\":7,\"continued\":[\"createShot\",\"replay\",\"orderShot\",\"bindShotSource\",\"createRevision\",\"reopen\"],\"newShotId\":\"3e3881ec-d704-4a5b-a891-30c00c6c590f\"}\n",
+      "stderr": "(node:45771) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "error": null
+    }
+  ],
+  "scope": "P3a synthetic old/new facts, OS isolated restore and continued Core writes; no model or media"
+}

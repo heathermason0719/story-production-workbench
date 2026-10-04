@@ -108,6 +108,9 @@ npm run workspace:agent-demo
 node docs/evidence/p2i/demo.mjs
 node docs/evidence/p2i/adversarial.mjs
 npm run evidence:p2i -- <新的结果目录> [--local]
+node --test tests/shots.test.mjs
+node docs/evidence/p3a/demo.mjs
+npm run evidence:p3a
 npm run evidence:p2i -- <同一结果目录> --resume
 node docs/evidence/p2i/real.mjs --real [--cancel]
 ```
@@ -187,3 +190,8 @@ W/bridge历史Node环境为v22.23.2；parser探针已在Python3.9.6运行。brid
 预览/临时QA异常不能单独判为产品故障；只有目标环境可复现或有实际可用性受损证据时才修复。范围外问题先报告，不擅自顺手修改。
 
 P2i工程组合入口在 `docs/evidence/p2i/`：`verify.mjs` 运行新增双作品组合/八项对抗、原完整P1f（含P1a～P1e及P0百轮）、P2g及P2f（含P2a/P2c/P2b），不跳过嵌套gate。必须提供新的结果目录；`--local`先执行无需真实联调记录的部分，`--resume`只在实现/合同/测试/验收脚本及环境完全同一散列时复用已完成命令。结果文件不覆盖。P2f可通过 `--real-candidate <路径> --real-cancel <路径>`选择新真实证据，仍逐文件严格绑定当前源码，不放松原成功/取消gate。P2i真实探针固定现有账户Sol/High、每次仅一项合成Attempt，只有当前明确授权且显式`--real`才允许调用；两个模式共需相应授权。常规验收不会发起模型调用。P2h保持deferred与原真人gate，不把P2i工程结果称为完整P2或P3施工许可。
+
+
+P3a双形态Shot在 `src/shots.mjs`、`tests/shots*.mjs` 与 `docs/evidence/p3a/`。schema v11仅加来源/顺序表，复用Core事务与对象版本；专用createShot支持显式项目级/所选Episode，旧createObject/导入Shot保留Episode及未绑定来源状态。来源绑定准确剧本Revision/blob/Unicode码点范围，不跟head或当前组织漂移；不扩Agent工具、浏览器权限或媒体执行。
+
+`evidence:p3a`运行本包测试、当前全套（含相关P0/P1/P2故障及升级）、五项既有核心smoke、语法、原P0c示例/P2f隔离恢复、本包八项临时副本变异。新增可靠性验证包含八进程重放、双写者CAS、v1～v10各四进程首次升级、DDL/来源/顺序/收据/事件故障，以及零Episode/连载的v10旧包和v11新包禁原根禁网络恢复并继续Core操作。需macOS sandbox-exec宿主权限；不跳gate、不运行真实模型或媒体。结果stdout、进度stderr，后续复验使用新结果路径，不覆盖本目录development/host/results/governance。原锁/sidecar未变，不机械重跑P0百轮或P1f/P2i全组合；check只新增shots语法，仍不是lint/build。

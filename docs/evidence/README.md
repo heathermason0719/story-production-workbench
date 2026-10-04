@@ -590,3 +590,24 @@ P2h当前延后，初轮实验事实保持原样，真人gate未关闭。重启�
 新fixture曾错误地期待草稿冲突返回值而非异常，随后对连载参考用了未采用/漂移的exploration基线；[首次失败](p2i/development-combination.json)、[隔离权限限制](p2i/development-combination-2.json)、[相邻基线修正前](p2i/development-combination-host.json)、[参考模式修正前](p2i/development-combination-host-2.json)及[修正后](p2i/development-combination-host-3.json)全部保留。这些是验收脚本与运行环境修正，没有修改产品实现。P2h仍deferred，保留初轮历史及全部真人gate；不宣称真实创作质量/长期交互、最终UI/自主程度/团队治理、60集生产或AC15完成。P3未开始，零Episode短片Shot归属前置问题仍见delivery。
 
 [完成审计](p2i/completion-audit.json)逐项核验原合同、嵌套回归、八类对抗、恢复事实、两次真实CLI绑定与结论边界；329项历史证据文件保持原样，唯一有意变更的旧复现脚本为P2f的显式证据路径参数。[最终治理检查](p2i/governance-complete.json)核对249个供体身份与本地Markdown文件链接。
+
+
+## E31 P3a 双形态 Shot 与准确来源
+
+[最终结果](p3a/results-final.json)是本包当前PASS入口，包含93个目标文件SHA256、Node/OS环境、实际命令/退出码/耗时/原始输出、断言计数与P3a-01～05判定；targetUnchangedDuringRun=true。对应[验收器](p3a/verify.mjs)、[合成恢复示例](p3a/demo.mjs)、[隔离恢复继续操作](p3a/restore.mjs)、[测试](../../tests/shots.test.mjs)和[fixture](../../tests/shots-fixture.mjs)。从仓库根用固定Node v22.23.2执行，后续输出用新路径，不覆盖任何本目录结果：
+
+```sh
+node --test tests/shots.test.mjs
+node docs/evidence/p3a/demo.mjs
+npm run evidence:p3a
+npm run check
+python3 -B docs/evidence/verify.py
+```
+
+最终12项P3a测试、462次计数断言；当前全套236项通过、0失败/跳过，计数断言2310（部分原测试使用原生assert，非全套总断言数）。五项既有smoke共42次断言，具体pattern和命令在结果中：基础身份/项目隔离、幂等重放、不可变正文/决定、批准事件失败回滚、候选/预览/批准/采用分离。八项临时副本变异均检出，涉及跨集、文档旧基线、片段正文/散列、Shot旧基线、无关片段影响、恢复不核原文字节、偷偷读取最新head。
+
+schema v11保全原表并加shot_sources/shot_positions；旧测试只调整当前版本期望及构造旧库时移除新空表，原行为断言/gate未削减。实际风险对应八进程同键重放、双进程旧基线竞争、v1～v10各四进程首次升级、迁移DDL与来源/顺序/收据/事件故障回滚、整行来源/顺序丢失及元数据一致但正文伪造的备份拒绝。零Episode/连载×v10旧包/v11新包四次恢复均由macOS sandbox-exec明确拒绝原根读取及socket；恢复前后36/38表、13/14 blob及5/7项查询相等，随后继续createShot/重放/orderShot/createRevision/重开，连载另验证旧Shot首次bindShotSource。每次隔离结果含24～27次断言，源库与字节保持原样。
+
+相关回归运行全部现有P0/P1/P2行为（含升级/备份/事务/控制与执行故障）、原P0c两集导入示例及原P2f控制链OS恢复，不调用真实模型。未改原锁/sidecar、UI或Codex适配器，未运行旧P0百轮、P1f/P2i完整阶段组合或新增真实调用，不将这些旧记录重新绑定为本轮PASS。新API仅是受信本机Core/CLI入口；旧createObject/P0c Shot仍明确legacy-unbound，不能当已解析来源使用。单Shot一个不可变来源范围，影响查询不自动推断文本差异、失效正式采用或执行任务；多来源/完整视听方案/媒体/UI仍属后续包。
+
+[开发全套](p3a/development-all.tap)和[开发恢复](p3a/development-demo.json)保留外层沙箱阻止localhost/sandbox_apply的失败；[宿主全套](p3a/host-tests.tap)、[宿主恢复](p3a/host-demo.json)在不删gate的宿主环境通过。[首轮完整输出](p3a/initial-validation.json)含npm命令前缀，11项/235项与8项变异通过；[补强来源闭包后的结果](p3a/results.json)为12项/236项通过，最终结果再把实际使用的bridge及历史Codex协议fixture纳入散列绑定。最后一次目标散列复核、[语法](p3a/check.log)、[治理](p3a/governance.json)及差异检查用于收口。CURRENT及本索引在验收后更新，不在实现目标散列集内；旧证据、供体和Git提交状态保持原样。

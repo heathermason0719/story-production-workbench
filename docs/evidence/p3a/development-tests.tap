@@ -1,0 +1,61 @@
+TAP version 13
+# (node:45320) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P3a zero Episode stable source survives rename order head and document reorganization
+ok 1 - P3a zero Episode stable source survives rename order head and document reorganization
+  ---
+  duration_ms: 108.138569
+  type: 'test'
+  ...
+# Subtest: P3a serial stable source survives rename order head and document reorganization
+ok 2 - P3a serial stable source survives rename order head and document reorganization
+  ---
+  duration_ms: 86.420557
+  type: 'test'
+  ...
+# Subtest: P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts
+ok 3 - P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts
+  ---
+  duration_ms: 48.033797
+  type: 'test'
+  ...
+# Subtest: P3a immutable source legacy binding and stale Shot baseline preserve historical revisions and receipts
+ok 4 - P3a immutable source legacy binding and stale Shot baseline preserve historical revisions and receipts
+  ---
+  duration_ms: 117.13982
+  type: 'test'
+  ...
+# Subtest: P3a transaction faults at source position receipt and event leave no partial business writes
+ok 5 - P3a transaction faults at source position receipt and event leave no partial business writes
+  ---
+  duration_ms: 35.467449
+  type: 'test'
+  ...
+# Subtest: P3a eight process replay and competing old baseline commit exactly one fact
+ok 6 - P3a eight process replay and competing old baseline commit exactly one fact
+  ---
+  duration_ms: 318.477651
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=446
+# Subtest: P3a every supported v1 through v10 opens and legacy backup restores without rewriting old facts
+ok 7 - P3a every supported v1 through v10 opens and legacy backup restores without rewriting old facts
+  ---
+  duration_ms: 3406.067717
+  type: 'test'
+  ...
+# Subtest: P3a backup detects source relationship and exact span corruption
+ok 8 - P3a backup detects source relationship and exact span corruption
+  ---
+  duration_ms: 120.991942
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4382.370854

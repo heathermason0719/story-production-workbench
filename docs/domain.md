@@ -14,7 +14,7 @@
 | StoryScene / SourceSpan | 剧本修订内的场次及行/字符区间，源内容散列；可跨镜头引用 | 创作域；修订改变则创建新定位映射 |
 | Character / Location / Prop | 全局创作实体及别名；描述有独立修订 | 连续性/资料域 |
 | Variant | 某实体的造型/时段/状态；有父实体ID与自身修订 | 资产目录域；名字重复不自动视作同一变体 |
-| VisualPlanRevision / Shot | 指定剧本修订的一集视觉方案；镜头稳定ID+方案内顺序、SourceSpan列表、时长估算、mode/技术参数 | 视觉域；生成方案不改写源剧本 |
+| VisualPlanRevision / Shot | 指定剧本修订的作品或所选集视觉方案；镜头稳定ID+方案内顺序、SourceSpan列表、时长估算、mode/技术参数 | 视觉域；生成方案不改写源剧本 |
 | AssetRequirement / AssetBinding | 镜头需要实体/变体/角色用途；绑定具体AssetRevision，缺失是显式状态 | 视觉域定义需求，资产域解析候选，采用命令确定绑定 |
 | Asset / AssetRevision | 图片、视频、音频等不可变内容；散列、大小、MIME、存储位置、生成来源、许可/来源备注 | 素材服务；对外只暴露允许的媒体资源 |
 | VoiceProfileRevision / VoiceBinding | 版本化声音身份、表演/配音指令、来源与许可；绑定人物具体修订，可跨集复用 | 连续性域；供应商voice ID是适配参数，不充当人物身份 |
@@ -119,7 +119,7 @@ flowchart TD
 
 这里的version只是名称/显示编号的乐观并发计数，不是作品Revision、expectedHead或Selection。改名/改编号保留ID；kind与parentId创建后不可在这些命令中修改。支持的身份种类为Episode、Document、Character、Location、Prop、Variant、Shot、VoiceProfile、AudioCue、EditPlan、Asset；不接正文、媒体、修订、候选、采用或执行参数。Voice/Cue/EditPlan只有身份位置，尚不提供精确修订、时基或声音装配关系。
 
-Variant必须归属于同项目Character/Location/Prop，Shot必须归属于同项目Episode。可选归属为Document/AudioCue/EditPlan→Episode、VoiceProfile→Character；其他种类没有父对象。空的可选归属保留项目级短片/资料对象位置。父ID必须存在且种类匹配，不能跨项目；这些身份归属不代替后续版本化依赖边。
+Variant必须归属于同项目Character/Location/Prop。旧`createObject(Shot)`仍要求同项目Episode，保持P0a/P0c兼容；P3a的`createShot`允许显式项目级（episodeId=null）或同项目Episode归属，且必须提供准确来源，详见文末合同。可选归属为Document/AudioCue/EditPlan→Episode、VoiceProfile→Character；其他种类没有父对象。空的可选归属保留项目级短片/资料对象位置。父ID必须存在且种类匹配，不能跨项目；这些身份归属不代替后续版本化依赖边。
 
 幂等键是项目内commandId，绑定完整规范化命令（JSON对象键顺序不影响指纹）。成功后业务变化、原始返回值收据与一条项目内递增事件在同一SQLite事务提交；相同请求重放返回原结果，不新分配ID、不追加事件，即使对象后来改名也不改变原收据。同键换参数/命令/预期版本返回 `IDEMPOTENCY_CONFLICT`。失败事务不保留业务改变、收据或事件，可以修正后重试；陈旧元数据写入返回 `VERSION_CONFLICT` 及currentVersion。项目间相同commandId互不影响。
 
@@ -470,3 +470,26 @@ P2a～P2c 的合成控制接缝保留作历史 fixture。真实控制以 schema 
 Agent 的每次候选仍由 P2b 创建准确 tool Revision 与父链/来源；成员同时保存新版本时，旧 head 的候选只保全为 conflict，不能覆盖人类修订、草稿或 Selection。面板由候选身份进入比较，关页/重开后仍列原 candidateId/revisionId，期间新 head 不改变待审目标。确认弹窗本身不跨重启恢复，重新审阅仍针对该准确修订并重新核验。
 
 零 Episode 短片和连载局部 Document 共用上述入口；Episode 仅为原组织关系。当前面板的 writing 职责、表单、按钮、分组与一次单文档 Run 均为可验证的最小载体，不冻结最终角色、聊天形态、流程阶段、批量审阅或默认自主程度。P2h 真人真实作品、模型质量及真实 30～60 集生产均不由本合同证明。
+
+
+## P3a 双形态 Shot 与准确来源合同
+
+本包只提供受信本机Core/JSON CLI工程入口，不扩展浏览器、Agent工具或执行许可。`createShot`不创建Episode或主剧本，不改写Revision、批准、Selection、成员草稿和任务。项目级镜头以`objects.parent_id=null`表达；连载镜头以明确Episode ID为父级。没有推断作品类型、默认第一集或自动选最新head。归属创建后不改，名称、显示编号和独立position均不是身份；同名、同号、同position不合并，以稳定ID打破排序并列。
+
+命令沿既有`{projectId,commandId,type,expectedVersion,payload}`事务/收据入口：
+
+| 命令 | payload（全部必填） | 并发基线 |
+|---|---|---|
+| createShot | name、displayNumber（可null）、episodeId（明确null或Episode ID）、position（正整数）、source | expectedVersion=null；source.documentVersion必须匹配所选Document当前组织版本 |
+| bindShotSource | objectId、source | expectedVersion匹配Shot.version；只允许尚未绑定的旧Episode Shot，一次性登记，保留原修订/映射/收据 |
+| orderShot | objectId、position | expectedVersion匹配Shot.version；递增同一计数，与原renameObject互斥 |
+
+`source`严格包含`documentId, documentVersion, revisionId, contentHash, start, end, text`。Document必须明确purpose=script且当前episodeId与镜头选择完全一致；组织版本过时返回VERSION_CONFLICT。Revision必须确属该Document/项目，允许显式旧修订，不读取head代替请求。contentHash是既有规范化text/v1内容blob的SHA256。start/end为该准确Revision正文的Unicode码点半开区间`[start,end)`，从0起，非空且不得越界；text须与选段逐字相等，不做换行/空白/标点归一化。一个Shot在本包只绑定一个来源范围；多镜头可引用同范围。重复台词的不同位置可区分；完整多来源/场次/方案修订留给后续包。
+
+持久`shot-source/v1`额外冻结projectId/episodeId，禁止更新和删除。后续Document改名、改用途、重新归集及产生新Revision均不改旧绑定；恢复校验历史冻结作用域，不以今天的组织关系否定历史。当前包没有重新绑定命令；不同来源的探索可创建独立Shot，未来方案修订须另定合同，不原地覆盖来源。绑定只声明出处，不声明剧本已批准/采用或镜头生产获授权。
+
+查询为`shot(objectId)`、`shots(episodeId)`和`inspectShotImpact(revisionId, range?)`，均含projectId。列表必须显式传episodeId（null表示仅项目级），按position/null-last/ID排序；shot返回稳定身份、version、position、sourceStatus和完整source。旧P0a/P0c镜头没有本包来源记录时返回`legacy-unbound`及source=null：其原Revision.inputs和导入来源仍可读，不猜测或迁移为SourceSpan。旧createObject/导入路径保留此语义，后续依赖准确片段的功能不能把unbound视为已满足前置。
+
+影响查询只返回实际绑定所给准确Revision的Shot；可选range也使用旧Revision坐标，只取相交区间。不同文档/修订及不相交范围不混入。它是依赖查询，不自动推断两版文本差异、不判定创作失效、不修改既有inspectImpact返回结构/Selection，也不启动任务。调用方若已有准确变更区间可筛选，否则用整修订查询查看依赖。
+
+schema v11加性增加shot_sources及shot_positions，v1～v10沿原升级链保全历史，v10→v11只建空表/索引/触发器。来源、对象、顺序、收据/事件同一事务提交；失败全部回滚，同键同请求重放返回原结果，换请求冲突。备份支持准确v1～v11 schema，旧包不先升级；新表纳入全部历史闭包，验证对象/修订/收据/事件关系和源blob选段。恢复禁用既有凭据规则不变；新目录可显式继续本机Core写入。验收见[P3a gates](delivery.md#p3a-双形态-shot-归属与准确来源切片)与[E31](evidence/README.md#e31-p3a-双形态-shot-与准确来源)。

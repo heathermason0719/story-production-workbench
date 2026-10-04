@@ -1,0 +1,1312 @@
+{
+  "environment": {
+    "node": "v22.23.2",
+    "platform": "darwin",
+    "arch": "x64",
+    "release": "24.6.0"
+  },
+  "sourceSha256": {
+    ".node-version": "08062faf0d7a2d22f5d7933c50e975dd1527034275597be7c1b3b9fd2b9d079a",
+    "AGENTS.md": "13be58189ec128ace5f564634edff8aade213e6764ba593d0598f3051f618d3e",
+    "README.md": "b3fecc639c1c9a8959cb0107d710c4902fe36865e67c73a5864e2bb17da28a80",
+    "docs/PROJECT.md": "7f6fd99595238b0d50c25f8a4d5a16d298fc87b91b8060bf5ba2deb8e40bf60e",
+    "docs/architecture.md": "62c82d0fa015aaf0415649f96176e188e0993b9c666aa2aa66d7250fb784df9c",
+    "docs/delivery.md": "37f93df6ce51134091a057df5d41922aead3cd8aa0aa03a684d6635b3a6e1514",
+    "docs/domain.md": "96ccbc164414c0bfccfc99e9d576d597765d341146af496249c7202add7813da",
+    "docs/evidence/bridge/synthetic-export.json": "9fcdd039c3813e981b49773538ca28c09cb1262afdb45818c5b634bab6dba9e9",
+    "docs/evidence/p0c/demo.mjs": "876d4913346fc2d8181c9d5628156d63eb1160b1e3a1586492b8a73ef820cb4b",
+    "docs/evidence/p2e/real-development-5.json": "2ed77c000dad410e2af0e0c4434fe4d5bb673b96fd8e0197933e1847e08732b5",
+    "docs/evidence/p2f/demo.mjs": "99080daa8b3b84c07066c070e78d8380d158d1a4fec836155e540eec8fa62184",
+    "docs/evidence/p2f/restore.mjs": "721acb1208a739bd944cf82058fa2e89b2157599af416c5353658b293727c443",
+    "docs/evidence/p3a/demo.mjs": "1802aef170961d23217a93e797a32979b0562ff70f259a367655efc129c06d7d",
+    "docs/evidence/p3a/restore.mjs": "e131f6e72510414779437e9a01ba1be17473b501e285aa010748499ccafd4f12",
+    "docs/evidence/p3a/verify.mjs": "19323b12492568ab54eb369e8ccbe03b094d3d309c5104f4cb8dabf0420d8d57",
+    "package.json": "b8d73f23a17d1c6e6e65ce62d4d7ae1041036dce68e6120f58f72d3e5a519032",
+    "src/backup-cli.mjs": "14c27f72b6392d39620f230bd34d56c28bfefca6d9d9a8b45a459559c595ffcf",
+    "src/backup.mjs": "fe201496c011fb446912c505dd7476ea17e050d6f37e8021f3bcf366db54abc9",
+    "src/candidates.mjs": "cbfe84ef8798211c9e9066939c27ccdcff2c4795e93036ac1cba54483e68c105",
+    "src/cli.mjs": "3813cb52cc5f299f92d955e5e627505550cf8da91fd651618eb777e000b680b2",
+    "src/codex-executor.mjs": "24e8bf44811d283c26119cac1319488c36c0d430d4f4664fa3c07c4fb6276da3",
+    "src/codex-protocol.mjs": "265343c109d9dfb42716cfb0ca4f7b9d1d4045d571a842c47678c46742f7708f",
+    "src/collaboration.mjs": "228f138d5e3aa56fb27d8eb681f69dffdb76eb665eaf7fbda611591813ff7f44",
+    "src/content-store.mjs": "2704ef34be1a399a08646fe0708d8150e49d0a314d59c06cf343876cbaf76791",
+    "src/context.mjs": "4ad4e41fedc53a4a907bdb3f8a3f2aa037d160cc275b7b291f518f44599dcd45",
+    "src/contracts.mjs": "fc24e5a26e7ad97a09cf87599ae7675992b7227f5b13490ce9877b36b718f264",
+    "src/control.mjs": "8321ac1601e49232532e0f2828150050dcc6cde149bed6a759550536024a4c8a",
+    "src/controlled-runner.mjs": "4d6c3a764c882c965ba660186d98031d266474ea20380c09feae477bd1efab96",
+    "src/core.mjs": "165c2cac25eaf555ca1b642d3667d4a1555c9b01d749736b5b23d1b86cf9bec7",
+    "src/creation.mjs": "12623566d28b6f220f5a822164802c8b968d04ca0744953b92b9a0eb9db60f39",
+    "src/drafts.mjs": "5ac4d5a17ee4e4d1fabcef2d3cbb7411106f50a5530472fa4ae09adf44799fd4",
+    "src/execution-control.mjs": "c9dcc250e9c768ade51d191712b79518cf91367150023d5370017f9daa252d89",
+    "src/execution.mjs": "88afebd6c6bfe687337be5b2d21ba83df53f0dbc1b6856a284fe6052a674f15f",
+    "src/imports.mjs": "7b37de10042b928e4856755b8bf3abe4ff6b89ed89859c2a4a83964955fff825",
+    "src/legacy-parser.mjs": "51f69368a6e135c177c7380662256d5cac4a668b302d51b3bde71a301ecbb5a6",
+    "src/mock-executor.mjs": "8af66f635f2a564723a86157b20ddd6d52bcd762119cfc88860fbfe2623fa780",
+    "src/organization.mjs": "136f354597fae28d7ebe2e5fe00d76b5e012422bc65fcab5878f4375f699272d",
+    "src/review-cli.mjs": "607ceca59baf5d34e0933d03fe0c77c746703a6a9d85e0ce54c03f94dc5278e5",
+    "src/review.mjs": "62084b924cd93a03aed62507f5167edd0848838d3074d4f4012cfd617bdf7043",
+    "src/revisions.mjs": "bd800336ca2c8aa82f1301255fef77cbf7a03ccdae82d441932a66a226084069",
+    "src/shots.mjs": "40a37c8d6344de932a3922e1f3c16a5eaa1d97fbee342ffff81183b08debcef8",
+    "src/workspace-agent.mjs": "bc1c37a6be0d3d16e90997ec47adbf5f105ac83aa07721a25eb7def16a55af64",
+    "src/workspace-cli.mjs": "bf3f449a89fb260423e93ef6b163d8c205418f2071214299b1003d40dcf9377f",
+    "src/workspace.mjs": "f92c1944c82bd8e041c9d9900cc81e30c350b199eb892a961ea0ce9ca5158245",
+    "tests/backup.test.mjs": "fa5e5b33c6eaf538b4ab7d588c3a02a6bb0bcd174a4bcc194aa65e7f0aac4b17",
+    "tests/browser-driver.mjs": "d8df94116c9a6b3a8b105972aa417a8321cc1baa27c3fa433822db9fb6d1db0f",
+    "tests/candidates-fixture.mjs": "b4a73c54d669e051be4ba43652a7d5a4a1ce2ebc5cf61ebf4f8b0b7701b84f91",
+    "tests/candidates-worker.mjs": "889b40237ae53ee43d53531f12d733d60f62a2349a4cdbda86e0c842d9de6a6a",
+    "tests/candidates.test.mjs": "3e9bece88269a3585220d1143f044ac963fbb4b337ae7d4b919133e809b55db7",
+    "tests/codex-isolation.test.mjs": "49bca6a1d20742afad466bf4afc604acf29bfb1e4de37f764c94d0606448e8a6",
+    "tests/codex-preparation.test.mjs": "89b807e1ab5eb15239bac87d1d324464d3f7d973ca4f79635b548a4216f4a7fe",
+    "tests/codex-protocol.test.mjs": "e7d90a981caa2c73373ec09bb2dc5a7d632fc13fbcc6b480bbbdf3dfe0c4ed8f",
+    "tests/collaboration-fixture.mjs": "1692f4458cc2a330848a84351bb0e1776fe8ecbec455c958e47b5f2615451a81",
+    "tests/collaboration.test.mjs": "3de4e347a6d6805d11d45970a9857d8600b34a26d01cd29fb189b3f4fba61df5",
+    "tests/context-fixture.mjs": "805603cf7d2241fbde92526775d032714813a0d9e2c82a214ccca8689b2feb30",
+    "tests/context.test.mjs": "5fbb067847dd595cf7097ed7ff9157115017c21b54647be29d1fce3df77144bd",
+    "tests/control-boundaries.test.mjs": "bfce3385d5d609709abb918c8260bbf5fc61402b8f754c6b794968ff693357f8",
+    "tests/control-faults.test.mjs": "2cfa0a66c4725ef722bca6b64acc68d541761fd5acc7d9efb262dd328b01fb38",
+    "tests/control-fixture.mjs": "9b4fe894c5fc68491d688109579f616bb0e76cd44fa42ce3f2afc057319049c9",
+    "tests/control-races.test.mjs": "c9f37d8be5bc8bdb99c7cb1c1faff5cee176b9ce07d1115bb3f1b40c299fcbcf",
+    "tests/control.test.mjs": "828bc8ad0f94b2bd6df534d7a22e9f3b32fab2bdce960b339b4b35db5647b651",
+    "tests/controlled-runner.test.mjs": "5050e89e5f94d64b9a324c862d8b34d026abe75cd2141197719e652ba1efcc5a",
+    "tests/controlled-worker.mjs": "a4e187b57840237d77c16805a13fce52627c18d63f4f31984dcccb9666f5073b",
+    "tests/core.test.mjs": "3a0d3e136a113e2600524640f673990f5851621719df0c151c0114a941ac92ff",
+    "tests/creation.test.mjs": "efdfecacd82d08429476298db9d425a962b2bd6f9d13763e88e458e2d9b49197",
+    "tests/drafts.test.mjs": "dc98cf2fa4d59383a2f8d2adbd522a7b2f43974630ecba8097d7f12159b57076",
+    "tests/execution-control.test.mjs": "4f9b0c1f968caa1e501c614233d7c2f2712f3144cff8a8d3a4b82ab893a94c84",
+    "tests/execution-fixture.mjs": "7650a0882e6b07cf7420baa1d120846bda906297a6bee6ba341788421f94cba4",
+    "tests/execution-worker.mjs": "ed08daf5bcf58827d2cf4edcb08156d90c1daaf406c309dbea1fe2b74e073ae9",
+    "tests/execution.test.mjs": "cb2b25b23ecdaaa115e1ee0624ea934a1f33e23f49e8bdbe6b83130e7ee37d63",
+    "tests/imports.test.mjs": "71a08489be3a529884b88bbdcf3c7258cc3076db54f85eec69f40c3eb6e7e192",
+    "tests/isolation-probe.c": "3f1ff22a52f05298565bd7c427a468c4330fb5a155c0a60812dbccf283e3679b",
+    "tests/legacy-parser.test.mjs": "41cf8f1760ebbeb57efc25286e477be77be10dd91860130fbeefabdb0ad9d238",
+    "tests/organization-fixture.mjs": "71cd7b4ce9b6b1cba60b85895472125cc001f17c908fc8759ea7f8c770b0d584",
+    "tests/organization.test.mjs": "6f693e0293048944471c8cd209dcefc9dea9d517dc59c6a238c371ee3942ae40",
+    "tests/p0b-support.mjs": "0cbd564204378a3f29ab2259cc3845dd0683f5559a8545d2e1cdddfdad2bf550",
+    "tests/p0d-restore.mjs": "f2d69b9802d3c56a1122f31557feb49eb52fe3692f3cefb1a7ca90d53f27d045",
+    "tests/p0d-support.mjs": "fc6e74d42c8ee6c5c65481336f6052c84200e844d8010a68ce758f6d3edbdcea",
+    "tests/review-storage.test.mjs": "48cb1ea3df607d7e734d3faa658d9eb2bc9cd6e1dd8afef70c0f84a1fb544f40",
+    "tests/review-terminal.py": "351a619a177a45384dfa79c64301282d40e09bd882dabb85b0cc9389bab35591",
+    "tests/revisions.test.mjs": "d27d9bd4bb70a7e66b68567f749bce1f9af1bf3a32e243ec304b3045e1dcc117",
+    "tests/shots-fixture.mjs": "9960235b63e35e67bbfb4a00dbd744b2050c3c2f9534f5cff96c095f1efbe477",
+    "tests/shots.test.mjs": "9d6e2729e9e9c3b4658f15344735433ef61cfe603b6da212d68d37d91b2dc53a",
+    "tests/sidecar.test.mjs": "009d27274d69464b7db55055c433d06e63dfbd139aeba046c0dc3c64042ea439",
+    "tests/storage.test.mjs": "24da018a293d4140919aa7f15ce34dda4b12bafe6e0e5d0a359271df8a06eb8b",
+    "tests/support.mjs": "90e560cc048e8a0078dce10b34cac29f6e135ad9194f41b9f9dd41e19293c17c",
+    "tests/terminal.test.mjs": "ea84a23f33790b08fe02fb0aae57c5d873de8ae23c99c48205b6b20ad418f7b0",
+    "tests/workspace-agent.test.mjs": "311d9364c0cdfe9a27dbb265b48eb9998e60f2e085424e17660243e5c9fdc152",
+    "tests/workspace-fixture.mjs": "94918eb63a22775d6b68b756a95dd95eaec90d7af7ab8d25c187ee2c0949b1c4",
+    "tests/workspace.test.mjs": "10aabf0fe5439454fa316f866ee72eebba1ba4e015ddae2a70eef26725f748e4",
+    "web/workspace.css": "d470255e8c52a521cf6e0f616815fade8b8cf83e64bf893aba79ad051be965d0",
+    "web/workspace.html": "98d6f6ac7aacdeb457dbc4a88c8a65b61f606b437ef79f5c2a533244343ccd6a",
+    "web/workspace.js": "ffefd3bc1bfd341100df5ba92408e1e07837bda9a1cf899c07250b65961d0a13"
+  },
+  "targetUnchangedDuringRun": true,
+  "results": {
+    "passed": true,
+    "focused": {
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "assertions": 462
+    },
+    "suite": {
+      "tests": 236,
+      "passed": 236,
+      "failed": 0,
+      "assertions": 2310
+    },
+    "smoke": {
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "assertions": 42
+    },
+    "mutantsDetected": 8
+  },
+  "gates": {
+    "P3a-01": {
+      "passed": true,
+      "evidence": "two forms, reopen, exact source and four OS recoveries"
+    },
+    "P3a-02": {
+      "passed": true,
+      "evidence": "identity, range, exact old Revision, errors and immutable binding"
+    },
+    "P3a-03": {
+      "passed": true,
+      "evidence": "v1-v10 upgrade/old backup; populated v10/v11 import review control execution recovery"
+    },
+    "P3a-04": {
+      "passed": true,
+      "evidence": "8-process replay, two-writer CAS, 4-way migration, DDL/write faults and continued restored Core"
+    },
+    "P3a-05": {
+      "passed": true,
+      "evidence": "synthetic local scope, regression, five behavior smoke cases and target hashes"
+    }
+  },
+  "focused": {
+    "command": [
+      "node",
+      "--test",
+      "tests/shots.test.mjs"
+    ],
+    "exitCode": 0,
+    "durationMs": 3017,
+    "stdout": "TAP version 13\n# (node:48401) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: P3a zero Episode stable source survives rename order head and document reorganization\nok 1 - P3a zero Episode stable source survives rename order head and document reorganization\n  ---\n  duration_ms: 110.243253\n  type: 'test'\n  ...\n# Subtest: P3a serial stable source survives rename order head and document reorganization\nok 2 - P3a serial stable source survives rename order head and document reorganization\n  ---\n  duration_ms: 99.157513\n  type: 'test'\n  ...\n# Subtest: P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts\nok 3 - P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts\n  ---\n  duration_ms: 45.421559\n  type: 'test'\n  ...\n# Subtest: P3a immutable source legacy binding and stale Shot baseline preserve historical revisions and receipts\nok 4 - P3a immutable source legacy binding and stale Shot baseline preserve historical revisions and receipts\n  ---\n  duration_ms: 114.842373\n  type: 'test'\n  ...\n# Subtest: P3a transaction faults at source position receipt and event leave no partial business writes\nok 5 - P3a transaction faults at source position receipt and event leave no partial business writes\n  ---\n  duration_ms: 33.278548\n  type: 'test'\n  ...\n# Subtest: P3a eight process replay and competing old baseline commit exactly one fact\nok 6 - P3a eight process replay and competing old baseline commit exactly one fact\n  ---\n  duration_ms: 299.352756\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=462\n# Subtest: P3a every supported v1 through v10 opens and legacy backup restores without rewriting old facts\nok 7 - P3a every supported v1 through v10 opens and legacy backup restores without rewriting old facts\n  ---\n  duration_ms: 1818.167059\n  type: 'test'\n  ...\n# Subtest: P3a backup detects source relationship and exact span corruption\nok 8 - P3a backup detects source relationship and exact span corruption\n  ---\n  duration_ms: 74.155877\n  type: 'test'\n  ...\n# Subtest: P3a backup rechecks exact source bytes even when receipt and event agree\nok 9 - P3a backup rechecks exact source bytes even when receipt and event agree\n  ---\n  duration_ms: 23.058308\n  type: 'test'\n  ...\n# Subtest: P3a migration failure rolls back new DDL and preserves populated v10 facts\nok 10 - P3a migration failure rolls back new DDL and preserves populated v10 facts\n  ---\n  duration_ms: 102.241137\n  type: 'test'\n  ...\n# Subtest: P3a new Shot can explicitly use an old exact Revision after the head changes\nok 11 - P3a new Shot can explicitly use an old exact Revision after the head changes\n  ---\n  duration_ms: 19.125224\n  type: 'test'\n  ...\n# Subtest: P3a backup rejects missing entire source or position instead of degrading to legacy\nok 12 - P3a backup rejects missing entire source or position instead of degrading to legacy\n  ---\n  duration_ms: 21.70148\n  type: 'test'\n  ...\n1..12\n# tests 12\n# suites 0\n# pass 12\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2903.210834\n",
+    "stderr": "",
+    "error": null
+  },
+  "suite": {
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "tests/backup.test.mjs",
+      "tests/candidates.test.mjs",
+      "tests/codex-isolation.test.mjs",
+      "tests/codex-preparation.test.mjs",
+      "tests/codex-protocol.test.mjs",
+      "tests/collaboration.test.mjs",
+      "tests/context.test.mjs",
+      "tests/control-boundaries.test.mjs",
+      "tests/control-faults.test.mjs",
+      "tests/control-races.test.mjs",
+      "tests/control.test.mjs",
+      "tests/controlled-runner.test.mjs",
+      "tests/core.test.mjs",
+      "tests/creation.test.mjs",
+      "tests/drafts.test.mjs",
+      "tests/execution-control.test.mjs",
+      "tests/execution.test.mjs",
+      "tests/imports.test.mjs",
+      "tests/legacy-parser.test.mjs",
+      "tests/organization.test.mjs",
+      "tests/review-storage.test.mjs",
+      "tests/revisions.test.mjs",
+      "tests/shots.test.mjs",
+      "tests/sidecar.test.mjs",
+      "tests/storage.test.mjs",
+      "tests/terminal.test.mjs",
+      "tests/workspace-agent.test.mjs",
+      "tests/workspace.test.mjs"
+    ],
+    "exitCode": 0,
+    "durationMs": 6225,
+    "stdout": "TAP version 13\n# (node:48453) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: complete backup restores unadopted revisions and project facts into a new root\nok 1 - complete backup restores unadopted revisions and project facts into a new root\n  ---\n  duration_ms: 253.024738\n  type: 'test'\n  ...\n# Subtest: all facts, branch histories, receipts and bytes survive with credentials disabled\nok 2 - all facts, branch histories, receipts and bytes survive with credentials disabled\n  ---\n  duration_ms: 797.557615\n  type: 'test'\n  ...\n# Subtest: offline restore under OS denial of original content root and network\nok 3 - offline restore under OS denial of original content root and network\n  ---\n  duration_ms: 832.502655\n  type: 'test'\n  ...\n# Subtest: backup rejects missing content and leaves no successful package\nok 4 - backup rejects missing content and leaves no successful package\n  ---\n  duration_ms: 43.513993\n  type: 'test'\n  ...\n# Subtest: backup rejects wrong hash content and leaves no successful package\nok 5 - backup rejects wrong hash content and leaves no successful package\n  ---\n  duration_ms: 53.219312\n  type: 'test'\n  ...\n# Subtest: backup rejects symlink content and leaves no successful package\nok 6 - backup rejects symlink content and leaves no successful package\n  ---\n  duration_ms: 39.508575\n  type: 'test'\n  ...\n# Subtest: backup rejects external filename content and leaves no successful package\nok 7 - backup rejects external filename content and leaves no successful package\n  ---\n  duration_ms: 35.048375\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package lost blob\nok 8 - verify and restore reject package lost blob\n  ---\n  duration_ms: 79.880777\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package damaged blob\nok 9 - verify and restore reject package damaged blob\n  ---\n  duration_ms: 65.562275\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package manifest omission\nok 10 - verify and restore reject package manifest omission\n  ---\n  duration_ms: 64.273817\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package schema changed\nok 11 - verify and restore reject package schema changed\n  ---\n  duration_ms: 52.174191\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package database changed\nok 12 - verify and restore reject package database changed\n  ---\n  duration_ms: 56.217551\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package extra file\nok 13 - verify and restore reject package extra file\n  ---\n  duration_ms: 65.478601\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package missing seal\nok 14 - verify and restore reject package missing seal\n  ---\n  duration_ms: 63.313062\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package path traversal\nok 15 - verify and restore reject package path traversal\n  ---\n  duration_ms: 58.605406\n  type: 'test'\n  ...\n# Subtest: new directories only: originals, existing targets and symlink aliases never overwritten\nok 16 - new directories only: originals, existing targets and symlink aliases never overwritten\n  ---\n  duration_ms: 85.094939\n  type: 'test'\n  ...\n# Subtest: embedded recognizable credentials block backup without altering creative bytes: api_key\nok 17 - embedded recognizable credentials block backup without altering creative bytes: api_key\n  ---\n  duration_ms: 30.896469\n  type: 'test'\n  ...\n# Subtest: embedded recognizable credentials block backup without altering creative bytes: {\"access_token\"\nok 18 - embedded recognizable credentials block backup without altering creative bytes: {\"access_token\"\n  ---\n  duration_ms: 31.06571\n  type: 'test'\n  ...\n# Subtest: embedded recognizable credentials block backup without altering creative bytes: -----BEGIN\nok 19 - embedded recognizable credentials block backup without altering creative bytes: -----BEGIN\n  ---\n  duration_ms: 26.711769\n  type: 'test'\n  ...\n# Subtest: embedded recognizable credentials block backup without altering creative bytes: Bearer\nok 20 - embedded recognizable credentials block backup without altering creative bytes: Bearer\n  ---\n  duration_ms: 26.62512\n  type: 'test'\n  ...\n# Subtest: embedded recognizable credentials block backup without altering creative bytes: https\nok 21 - embedded recognizable credentials block backup without altering creative bytes: https\n  ---\n  duration_ms: 26.394449\n  type: 'test'\n  ...\n# Subtest: embedded recognizable credentials block backup without altering creative bytes: xoxb-12345678901234567890123456789012\nok 22 - embedded recognizable credentials block backup without altering creative bytes: xoxb-12345678901234567890123456789012\n  ---\n  duration_ms: 30.919805\n  type: 'test'\n  ...\n# Subtest: unknown schema, external reference schema and mismatched project fail closed\nok 23 - unknown schema, external reference schema and mismatched project fail closed\n  ---\n  duration_ms: 27.581129\n  type: 'test'\n  ...\n# Subtest: consistent snapshot includes live WAL commits and rejects dangling semantic references\nok 24 - consistent snapshot includes live WAL commits and rejects dangling semantic references\n  ---\n  duration_ms: 70.503167\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=104\n# Subtest: backup waits for a concurrent project writer before snapshotting\nok 25 - backup waits for a concurrent project writer before snapshotting\n  ---\n  duration_ms: 243.450151\n  type: 'test'\n  ...\n# Subtest: unmaterialized structured external resources explicitly block completeness\nok 26 - unmaterialized structured external resources explicitly block completeness\n  ---\n  duration_ms: 24.902827\n  type: 'test'\n  ...\n# Subtest: unmaterialized structured external resources explicitly block completeness\nok 27 - unmaterialized structured external resources explicitly block completeness\n  ---\n  duration_ms: 20.077462\n  type: 'test'\n  ...\n# Subtest: unmodeled project resource directory cannot be silently omitted\nok 28 - unmodeled project resource directory cannot be silently omitted\n  ---\n  duration_ms: 9.184636\n  type: 'test'\n  ...\n# Subtest: schema v1 restores without silently migrating source or losing schema\nok 29 - schema v1 restores without silently migrating source or losing schema\n  ---\n  duration_ms: 15.807216\n  type: 'test'\n  ...\n# Subtest: schema v2 restores without silently migrating source or losing schema\nok 30 - schema v2 restores without silently migrating source or losing schema\n  ---\n  duration_ms: 27.675904\n  type: 'test'\n  ...\n# Subtest: fresh database excludes deleted credential bytes and leaves source credential records unchanged\nok 31 - fresh database excludes deleted credential bytes and leaves source credential records unchanged\n  ---\n  duration_ms: 151.103722\n  type: 'test'\n  ...\n# (node:48454) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption\nok 32 - candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption\n  ---\n  duration_ms: 395.326416\n  type: 'test'\n  ...\n# Subtest: candidate strict tool boundary rejects malformed outputs, identity, sources, paths, SQL and authority\nok 33 - candidate strict tool boundary rejects malformed outputs, identity, sources, paths, SQL and authority\n  ---\n  duration_ms: 247.573763\n  type: 'test'\n  ...\n# Subtest: candidate control checked on every call including replay and cannot be inferred from snapshot or text\nok 34 - candidate control checked on every call including replay and cannot be inferred from snapshot or text\n  ---\n  duration_ms: 338.724834\n  type: 'test'\n  ...\n# Subtest: candidate source binding rejects blocked, cross-project, missing, hash and baseline mismatches\nok 35 - candidate source binding rejects blocked, cross-project, missing, hash and baseline mismatches\n  ---\n  duration_ms: 239.897213\n  type: 'test'\n  ...\n# Subtest: candidate reference prose and imported pseudo commands stay data and cannot expand the host allowlist\nok 36 - candidate reference prose and imported pseudo commands stay data and cannot expand the host allowlist\n  ---\n  duration_ms: 244.483578\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=200\n# Subtest: candidate multiprocess same-key replay and stale-head competition preserve output without forged parents\nok 37 - candidate multiprocess same-key replay and stale-head competition preserve output without forged parents\n  ---\n  duration_ms: 738.24505\n  type: 'test'\n  ...\n# Subtest: candidate receipt and event failures roll back revision, head and candidate atomically\nok 38 - candidate receipt and event failures roll back revision, head and candidate atomically\n  ---\n  duration_ms: 110.119917\n  type: 'test'\n  ...\n# Subtest: candidate populated v7 upgrade and v8 backup restore preserve all old facts, context and conflict output\nok 39 - candidate populated v7 upgrade and v8 backup restore preserve all old facts, context and conflict output\n  ---\n  duration_ms: 330.645711\n  type: 'test'\n  ...\n# Subtest: candidate backup rejects corrupt provenance, parent, author, output and conflict relationships\nok 40 - candidate backup rejects corrupt provenance, parent, author, output and conflict relationships\n  ---\n  duration_ms: 148.083549\n  type: 'test'\n  ...\n# Subtest: candidate summary, excerpt, repeated sources and empty target preserve exact lineage; ambiguous dependencies refuse\nok 41 - candidate summary, excerpt, repeated sources and empty target preserve exact lineage; ambiguous dependencies refuse\n  ---\n  duration_ms: 106.103907\n  type: 'test'\n  ...\n# Subtest: Codex process OS profile denies authority data human credentials unrelated materials and shell execution\nok 42 - Codex process OS profile denies authority data human credentials unrelated materials and shell execution\n  ---\n  duration_ms: 466.415069\n  type: 'test'\n  ...\n# Subtest: explicit High creative run reaches CLI without a silent Low override\nok 43 - explicit High creative run reaches CLI without a silent Low override\n  ---\n  duration_ms: 10.629308\n  type: 'test'\n  ...\n# Subtest: unsupported reasoning effort is rejected before creating a submission\nok 44 - unsupported reasoning effort is rejected before creating a submission\n  ---\n  duration_ms: 1.342437\n  type: 'test'\n  ...\n# Subtest: recorded real successful turn is not an auth failure because stderr timestamp contains 401\nok 45 - recorded real successful turn is not an auth failure because stderr timestamp contains 401\n  ---\n  duration_ms: 3.689418\n  type: 'test'\n  ...\n# Subtest: Codex JSONL accepts split UTF8 chunks and binds final schema usage session\nok 46 - Codex JSONL accepts split UTF8 chunks and binds final schema usage session\n  ---\n  duration_ms: 0.531457\n  type: 'test'\n  ...\n# Subtest: Codex malformed missing final unsupported events auth and rate errors remain diagnostics\nok 47 - Codex malformed missing final unsupported events auth and rate errors remain diagnostics\n  ---\n  duration_ms: 0.682748\n  type: 'test'\n  ...\n# Subtest: Codex exit zero cannot succeed with empty final or missing turn completion\nok 48 - Codex exit zero cannot succeed with empty final or missing turn completion\n  ---\n  duration_ms: 0.320869\n  type: 'test'\n  ...\n# (node:48458) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: collaboration shared authority conflict recovery zero Episode\nok 49 - collaboration shared authority conflict recovery zero Episode\n  ---\n  duration_ms: 1265.614044\n  type: 'test'\n  ...\n# Subtest: collaboration shared authority conflict recovery serial\nok 50 - collaboration shared authority conflict recovery serial\n  ---\n  duration_ms: 836.259479\n  type: 'test'\n  ...\n# Subtest: collaboration capabilities isolate identities actions replay and project membership without member slots\nok 51 - collaboration capabilities isolate identities actions replay and project membership without member slots\n  ---\n  duration_ms: 225.573154\n  type: 'test'\n  ...\n# Subtest: collaboration stale same-member draft and initial-base writes preserve exact submitted text atomically\nok 52 - collaboration stale same-member draft and initial-base writes preserve exact submitted text atomically\n  ---\n  duration_ms: 128.166847\n  type: 'test'\n  ...\n# Subtest: collaboration populated v5 migration preserves drafts and old backups before member isolation\nok 53 - collaboration populated v5 migration preserves drafts and old backups before member isolation\n  ---\n  duration_ms: 178.38913\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=174\n# Subtest: collaboration organization records session operator and rejects stale shared metadata\nok 54 - collaboration organization records session operator and rejects stale shared metadata\n  ---\n  duration_ms: 157.357454\n  type: 'test'\n  ...\n# (node:48459) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: context freezes adopted baseline, exploration, provenance and synthetic historical basis without altering P1\nok 55 - context freezes adopted baseline, exploration, provenance and synthetic historical basis without altering P1\n  ---\n  duration_ms: 432.0788\n  type: 'test'\n  ...\n# Subtest: context diagnostics locate cross-project, missing, wrong revision, stale adoption and unknown schemas\nok 56 - context diagnostics locate cross-project, missing, wrong revision, stale adoption and unknown schemas\n  ---\n  duration_ms: 207.15826\n  type: 'test'\n  ...\n# Subtest: context bounded full, excerpt, omission and sourced summary remain explicit\nok 57 - context bounded full, excerpt, omission and sourced summary remain explicit\n  ---\n  duration_ms: 395.276719\n  type: 'test'\n  ...\n# Subtest: context zero Episode and 60 Episode local scope never load unrelated bodies\nok 58 - context zero Episode and 60 Episode local scope never load unrelated bodies\n  ---\n  duration_ms: 1351.506639\n  type: 'test'\n  ...\n# Subtest: context unknown content schema, missing and corrupt blobs produce diagnostic snapshots\nok 59 - context unknown content schema, missing and corrupt blobs produce diagnostic snapshots\n  ---\n  duration_ms: 83.790394\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=152\n# Subtest: context immutable records, transaction rollback and fresh process replay/rebuild\nok 60 - context immutable records, transaction rollback and fresh process replay/rebuild\n  ---\n  duration_ms: 410.136447\n  type: 'test'\n  ...\n# Subtest: context v6 populated upgrade and old backup preserve all P0 P1 facts and bytes\nok 61 - context v6 populated upgrade and old backup preserve all P0 P1 facts and bytes\n  ---\n  duration_ms: 154.997361\n  type: 'test'\n  ...\n# Subtest: context backup retains snapshots and rejects broken relationships, rewritten text and sensitive basis\nok 62 - context backup retains snapshots and rejects broken relationships, rewritten text and sensitive basis\n  ---\n  duration_ms: 173.085837\n  type: 'test'\n  ...\n# (node:48460) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: narrowing cannot add tools iterations or descendants and only changes selected responsibility\nok 63 - narrowing cannot add tools iterations or descendants and only changes selected responsibility\n  ---\n  duration_ms: 156.592418\n  type: 'test'\n  ...\n# Subtest: override expiration never resurrects an old control hash or a superseded instruction\nok 64 - override expiration never resurrects an old control hash or a superseded instruction\n  ---\n  duration_ms: 144.101948\n  type: 'test'\n  ...\n# Subtest: default delegation alone grants neither calls nor adoption and hard unknown amount caps are rejected\nok 65 - default delegation alone grants neither calls nor adoption and hard unknown amount caps are rejected\n  ---\n  duration_ms: 194.606739\n  type: 'test'\n  ...\n# Subtest: expired grants changed models and stale input are blocked before process launch\nok 66 - expired grants changed models and stale input are blocked before process launch\n  ---\n  duration_ms: 204.714117\n  type: 'test'\n  ...\n# Subtest: call and concurrent caps are shared by split runs and retries while unknown retains its slot\nok 67 - call and concurrent caps are shared by split runs and retries while unknown retains its slot\n  ---\n  duration_ms: 402.019108\n  type: 'test'\n  ...\n# Subtest: takeover manual continuation and exact redelegation preserve old queue and require fresh authorization\nok 68 - takeover manual continuation and exact redelegation preserve old queue and require fresh authorization\n  ---\n  duration_ms: 214.797228\n  type: 'test'\n  ...\n# Subtest: forged input hashes unauthorized material and output bounds fail at trusted boundaries\nok 69 - forged input hashes unauthorized material and output bounds fail at trusted boundaries\n  ---\n  duration_ms: 234.952182\n  type: 'test'\n  ...\n# Subtest: authorization input byte cap and revocation apply independently of default delegation\nok 70 - authorization input byte cap and revocation apply independently of default delegation\n  ---\n  duration_ms: 257.561695\n  type: 'test'\n  ...\n# (node:48461) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: controlled candidate rollback at revisions\nok 71 - controlled candidate rollback at revisions\n  ---\n  duration_ms: 301.789663\n  type: 'test'\n  ...\n# Subtest: controlled candidate rollback at agent_candidates\nok 72 - controlled candidate rollback at agent_candidates\n  ---\n  duration_ms: 318.143008\n  type: 'test'\n  ...\n# Subtest: controlled candidate rollback at execution_deliveries\nok 73 - controlled candidate rollback at execution_deliveries\n  ---\n  duration_ms: 284.584916\n  type: 'test'\n  ...\n# Subtest: controlled candidate rollback at receipts\nok 74 - controlled candidate rollback at receipts\n  ---\n  duration_ms: 243.277424\n  type: 'test'\n  ...\n# Subtest: controlled candidate rollback at events\nok 75 - controlled candidate rollback at events\n  ---\n  duration_ms: 216.885133\n  type: 'test'\n  ...\n# Subtest: control command and cancellation intents roll back together on event failure\nok 76 - control command and cancellation intents roll back together on event failure\n  ---\n  duration_ms: 168.213269\n  type: 'test'\n  ...\n# Subtest: backup rejects drifted controlled status rather than interpreting unknown as retryable failure\nok 77 - backup rejects drifted controlled status rather than interpreting unknown as retryable failure\n  ---\n  duration_ms: 128.942905\n  type: 'test'\n  ...\n# Subtest: legacy synthetic failure reason beginning controlled remains valid backup history\nok 78 - legacy synthetic failure reason beginning controlled remains valid backup history\n  ---\n  duration_ms: 256.038811\n  type: 'test'\n  ...\n# (node:48462) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: two processes atomically compete for a shared one-call quota across split work\nok 79 - two processes atomically compete for a shared one-call quota across split work\n  ---\n  duration_ms: 517.455052\n  type: 'test'\n  ...\n# Subtest: two trusted members in different processes preserve a conflict at the same control baseline\nok 80 - two trusted members in different processes preserve a conflict at the same control baseline\n  ---\n  duration_ms: 455.357725\n  type: 'test'\n  ...\n# Subtest: ordered control-before-submit in separate processes never crosses launch boundary\nok 81 - ordered control-before-submit in separate processes never crosses launch boundary\n  ---\n  duration_ms: 457.436851\n  type: 'test'\n  ...\n# Subtest: ordered submit-before-control records real local launch admission and subsequent cancel request\nok 82 - ordered submit-before-control records real local launch admission and subsequent cancel request\n  ---\n  duration_ms: 515.794513\n  type: 'test'\n  ...\n# Subtest: process killed after launch leaves unknown and cannot cause automatic resubmission\nok 83 - process killed after launch leaves unknown and cannot cause automatic resubmission\n  ---\n  duration_ms: 424.959969\n  type: 'test'\n  ...\n# Subtest: eight processes replay one result transaction and notification loss does not duplicate revisions\nok 84 - eight processes replay one result transaction and notification loss does not duplicate revisions\n  ---\n  duration_ms: 441.8111\n  type: 'test'\n  ...\n# (node:48463) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: control accepts only configured trusted member commands, never ordinary execute\nok 85 - control accepts only configured trusted member commands, never ordinary execute\n  ---\n  duration_ms: 141.822557\n  type: 'test'\n  ...\n# Subtest: control local takeover preserves unrelated scope and default through reopen\nok 86 - control local takeover preserves unrelated scope and default through reopen\n  ---\n  duration_ms: 149.363913\n  type: 'test'\n  ...\n# Subtest: control conflicting members retain both instructions without silently applying stale one\nok 87 - control conflicting members retain both instructions without silently applying stale one\n  ---\n  duration_ms: 208.285224\n  type: 'test'\n  ...\n# Subtest: control restoring default content creates a new record and redelegation requires exact start\nok 88 - control restoring default content creates a new record and redelegation requires exact start\n  ---\n  duration_ms: 152.287335\n  type: 'test'\n  ...\n# Subtest: control v9 migration and backup preserve history while old member sessions stay disabled\nok 89 - control v9 migration and backup preserve history while old member sessions stay disabled\n  ---\n  duration_ms: 537.782354\n  type: 'test'\n  ...\n# (node:48464) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: trusted runner routes actual executor events and output through durable observation and candidate boundary\nok 90 - trusted runner routes actual executor events and output through durable observation and candidate boundary\n  ---\n  duration_ms: 312.555532\n  type: 'test'\n  ...\n# Subtest: durable takeover interrupts a submitted process and retains unconfirmed cancellation\nok 91 - durable takeover interrupts a submitted process and retains unconfirmed cancellation\n  ---\n  duration_ms: 303.944053\n  type: 'test'\n  ...\n# Subtest: formed output survives controller failure before candidate transaction and model session loss\nok 92 - formed output survives controller failure before candidate transaction and model session loss\n  ---\n  duration_ms: 297.558102\n  type: 'test'\n  ...\n# Subtest: known prepare failure settles before-launch failure and frees only concurrent capacity\nok 93 - known prepare failure settles before-launch failure and frees only concurrent capacity\n  ---\n  duration_ms: 223.954331\n  type: 'test'\n  ...\n# Subtest: interrupted valid partial output is durable but cannot settle unknown or become a candidate\nok 94 - interrupted valid partial output is durable but cannot settle unknown or become a candidate\n  ---\n  duration_ms: 216.126571\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=58\n# (node:48465) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: replaying project creation after reopen returns one identity and one event\nok 95 - replaying project creation after reopen returns one identity and one event\n  ---\n  duration_ms: 23.402479\n  type: 'test'\n  ...\n# Subtest: duplicate display numbers across projects never become identity or cross-project access\nok 96 - duplicate display numbers across projects never become identity or cross-project access\n  ---\n  duration_ms: 98.933673\n  type: 'test'\n  ...\n# Subtest: rename preserves stable identity and rejects stale metadata versions\nok 97 - rename preserves stable identity and rejects stale metadata versions\n  ---\n  duration_ms: 93.988144\n  type: 'test'\n  ...\n# Subtest: command replay is canonical, durable and payload-bound, with per-project keys\nok 98 - command replay is canonical, durable and payload-bound, with per-project keys\n  ---\n  duration_ms: 104.031821\n  type: 'test'\n  ...\n# Subtest: strict command envelopes reject spoofed identity and P0b/production operations\nok 99 - strict command envelopes reject spoofed identity and P0b/production operations\n  ---\n  duration_ms: 75.19905\n  type: 'test'\n  ...\n# Subtest: object parents must exist in the same project with compatible kinds\nok 100 - object parents must exist in the same project with compatible kinds\n  ---\n  duration_ms: 142.88161\n  type: 'test'\n  ...\n# Subtest: 60 synthetic episodes can be paged and events resumed without duplicate effects\nok 101 - 60 synthetic episodes can be paged and events resumed without duplicate effects\n  ---\n  duration_ms: 528.956153\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=117\n# (node:48466) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: short film documents have explicit purposes, project ownership and no episodes after reopen\nok 102 - short film documents have explicit purposes, project ownership and no episodes after reopen\n  ---\n  duration_ms: 264.328398\n  type: 'test'\n  ...\n# Subtest: creation boundaries reject invalid purposes, parents and positions atomically\nok 103 - creation boundaries reject invalid purposes, parents and positions atomically\n  ---\n  duration_ms: 193.038162\n  type: 'test'\n  ...\n# Subtest: creation and member-edit event failure roll back organization, head, author and receipts\nok 104 - creation and member-edit event failure roll back organization, head, author and receipts\n  ---\n  duration_ms: 82.443225\n  type: 'test'\n  ...\n# Subtest: human edit sessions expire, revoke and remain scoped to one project, including replay\nok 105 - human edit sessions expire, revoke and remain scoped to one project, including replay\n  ---\n  duration_ms: 105.187314\n  type: 'test'\n  ...\n# Subtest: populated v3 upgrade and old-format backup preserve all prior facts without inferred roles or authors\nok 106 - populated v3 upgrade and old-format backup preserve all prior facts without inferred roles or authors\n  ---\n  duration_ms: 643.792154\n  type: 'test'\n  ...\n# Subtest: current schema backup preserves organization and human authors but disables old edit sessions\nok 107 - current schema backup preserves organization and human authors but disables old edit sessions\n  ---\n  duration_ms: 192.24775\n  type: 'test'\n  ...\n# Subtest: review history chronological query survives logical backup reconstruction\nok 108 - review history chronological query survives logical backup reconstruction\n  ---\n  duration_ms: 457.130357\n  type: 'test'\n  ...\n# Subtest: serial episode order and script relationships change independently with optimistic concurrency\nok 109 - serial episode order and script relationships change independently with optimistic concurrency\n  ---\n  duration_ms: 53.686551\n  type: 'test'\n  ...\n# Subtest: member edits persist distinct server-derived authors and preserve immutable candidates and adoption\nok 110 - member edits persist distinct server-derived authors and preserve immutable candidates and adoption\n  ---\n  duration_ms: 97.903843\n  type: 'test'\n  ...\n# Subtest: backup rejects mismatched creation kinds and missing human membership rather than declaring complete\nok 111 - backup rejects mismatched creation kinds and missing human membership rather than declaring complete\n  ---\n  duration_ms: 52.953738\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=117\n# (node:48467) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: draft lifecycle zero episode autosave fork adoption independence\nok 112 - draft lifecycle zero episode autosave fork adoption independence\n  ---\n  duration_ms: 858.866364\n  type: 'test'\n  ...\n# Subtest: draft lifecycle serial autosave fork adoption independence\nok 113 - draft lifecycle serial autosave fork adoption independence\n  ---\n  duration_ms: 655.828624\n  type: 'test'\n  ...\n# Subtest: draft rejects spoofed sessions stale updates foreign sources and rolls back every write\nok 114 - draft rejects spoofed sessions stale updates foreign sources and rolls back every write\n  ---\n  duration_ms: 126.682263\n  type: 'test'\n  ...\n# Subtest: draft retains acknowledged content when legacy revision advances and refuses silent rebase\nok 115 - draft retains acknowledged content when legacy revision advances and refuses silent rebase\n  ---\n  duration_ms: 77.013747\n  type: 'test'\n  ...\n# Subtest: draft v4 migration and backup retain prior facts and validate draft sources\nok 116 - draft v4 migration and backup retain prior facts and validate draft sources\n  ---\n  duration_ms: 258.482497\n  type: 'test'\n  ...\n# Subtest: draft versions and directions preserve exact upstream revision inputs\nok 117 - draft versions and directions preserve exact upstream revision inputs\n  ---\n  duration_ms: 83.434816\n  type: 'test'\n  ...\n# (node:48468) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: controlled execution multi-step proposals share one grant and never adopt\nok 118 - controlled execution multi-step proposals share one grant and never adopt\n  ---\n  duration_ms: 456.803157\n  type: 'test'\n  ...\n# Subtest: controlled submission fences takeover before launch and preserves unrelated responsibility\nok 119 - controlled submission fences takeover before launch and preserves unrelated responsibility\n  ---\n  duration_ms: 251.50879\n  type: 'test'\n  ...\n# Subtest: controlled submitted work retains cancel intent and idempotent late output without moving head\nok 120 - controlled submitted work retains cancel intent and idempotent late output without moving head\n  ---\n  duration_ms: 331.534548\n  type: 'test'\n  ...\n# Subtest: controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback\nok 121 - controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback\n  ---\n  duration_ms: 173.95869\n  type: 'test'\n  ...\n# Subtest: controlled result and control history survive backup with no old execution capability\nok 122 - controlled result and control history survive backup with no old execution capability\n  ---\n  duration_ms: 347.988591\n  type: 'test'\n  ...\n# Subtest: controlled output is durably observed before candidate commit and can be recovered without model session\nok 123 - controlled output is durably observed before candidate commit and can be recovered without model session\n  ---\n  duration_ms: 170.136549\n  type: 'test'\n  ...\n# Subtest: controlled host rejects artifact bypass and policy-mismatched receipt replay\nok 124 - controlled host rejects artifact bypass and policy-mismatched receipt replay\n  ---\n  duration_ms: 134.060478\n  type: 'test'\n  ...\n# Subtest: settled controlled late and failed outcomes close old work while retaining prior terminal outcomes\nok 125 - settled controlled late and failed outcomes close old work while retaining prior terminal outcomes\n  ---\n  duration_ms: 275.535944\n  type: 'test'\n  ...\n# (node:48469) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: execution durable success requires a real validated registered artifact and keeps creator facts separate\nok 126 - execution durable success requires a real validated registered artifact and keeps creator facts separate\n  ---\n  duration_ms: 409.373182\n  type: 'test'\n  ...\n# Subtest: execution validates bytes and sources, rejects fake completion fields and never completes a missing or corrupt artifact\nok 127 - execution validates bytes and sources, rejects fake completion fields and never completes a missing or corrupt artifact\n  ---\n  duration_ms: 305.925441\n  type: 'test'\n  ...\n# Subtest: execution retries add independent Attempts; expired and wrong ownership are fenced, bounded retries never restart success\nok 128 - execution retries add independent Attempts; expired and wrong ownership are fenced, bounded retries never restart success\n  ---\n  duration_ms: 635.257959\n  type: 'test'\n  ...\n# Subtest: execution two workers race, duplicate claims and result submissions produce one effective owner and one candidate\nok 129 - execution two workers race, duplicate claims and result submissions produce one effective owner and one candidate\n  ---\n  duration_ms: 673.712696\n  type: 'test'\n  ...\n# Subtest: execution registration, projection, receipt and event faults roll back all success facts together\nok 130 - execution registration, projection, receipt and event faults roll back all success facts together\n  ---\n  duration_ms: 163.967849\n  type: 'test'\n  ...\n# Subtest: execution two mock iterations in fresh processes bind predecessor and refreshed upstream snapshot within one responsibility\nok 131 - execution two mock iterations in fresh processes bind predecessor and refreshed upstream snapshot within one responsibility\n  ---\n  duration_ms: 489.173214\n  type: 'test'\n  ...\n# Subtest: execution stale queued inputs stop dispatch; target competition preserves explicit P2b conflict without success or adoption\nok 132 - execution stale queued inputs stop dispatch; target competition preserves explicit P2b conflict without success or adoption\n  ---\n  duration_ms: 179.690591\n  type: 'test'\n  ...\n# Subtest: execution trusted control is checked on every operation and replay, scope and public tool paths cannot self authorize\nok 133 - execution trusted control is checked on every operation and replay, scope and public tool paths cannot self authorize\n  ---\n  duration_ms: 68.890616\n  type: 'test'\n  ...\n# Subtest: execution SIGKILL after persisted artifact keeps unfinished facts and retries with a new fenced Attempt\nok 134 - execution SIGKILL after persisted artifact keeps unfinished facts and retries with a new fenced Attempt\n  ---\n  duration_ms: 1598.337039\n  type: 'test'\n  ...\n# Subtest: execution populated v8 upgrade and complete v9 restore preserve creator, candidate and unfinished attempt facts\nok 135 - execution populated v8 upgrade and complete v9 restore preserve creator, candidate and unfinished attempt facts\n  ---\n  duration_ms: 300.960369\n  type: 'test'\n  ...\n# Subtest: execution identical worker labels and visible IDs cannot reuse a claim without its private capability\nok 136 - execution identical worker labels and visible IDs cannot reuse a claim without its private capability\n  ---\n  duration_ms: 192.980248\n  type: 'test'\n  ...\n# Subtest: execution disk delay crossing lease expiry rolls back staged facts; explicit expiry reconciliation never redispatches\nok 137 - execution disk delay crossing lease expiry rolls back staged facts; explicit expiry reconciliation never redispatches\n  ---\n  duration_ms: 276.398365\n  type: 'test'\n  ...\n# Subtest: execution backup rejects unrecorded failed and interrupted transitions\nok 138 - execution backup rejects unrecorded failed and interrupted transitions\n  ---\n  duration_ms: 103.840158\n  type: 'test'\n  ...\n# Subtest: execution new Attempt always gets a fresh capability even if caller supplies a previous lease key\nok 139 - execution new Attempt always gets a fresh capability even if caller supplies a previous lease key\n  ---\n  duration_ms: 62.492723\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=179\n# Subtest: execution scheduler reconciles expired exhausted Attempt before refusing another attempt\nok 140 - execution scheduler reconciles expired exhausted Attempt before refusing another attempt\n  ---\n  duration_ms: 182.649738\n  type: 'test'\n  ...\n# Subtest: execution backup rejects false success, wrong provenance and broken event or artifact relationships\nok 141 - execution backup rejects false success, wrong provenance and broken event or artifact relationships\n  ---\n  duration_ms: 76.567712\n  type: 'test'\n  ...\n# Subtest: execution trusted control validates persistent historical run scope as well as synthetic scope\nok 142 - execution trusted control validates persistent historical run scope as well as synthetic scope\n  ---\n  duration_ms: 41.621479\n  type: 'test'\n  ...\n# (node:48470) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: dry-run is read-only; bridge import reopens with original bytes and stable source mappings\nok 143 - dry-run is read-only; bridge import reopens with original bytes and stable source mappings\n  ---\n  duration_ms: 190.795545\n  type: 'test'\n  ...\n# Subtest: stale plans, malformed sources and ambiguous source changes cannot write objects\nok 144 - stale plans, malformed sources and ambiguous source changes cannot write objects\n  ---\n  duration_ms: 67.93166\n  type: 'test'\n  ...\n# Subtest: writer explicit versions preserve names and old revisions without adopting or overwriting\nok 145 - writer explicit versions preserve names and old revisions without adopting or overwriting\n  ---\n  duration_ms: 219.701517\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=93\n# Subtest: concurrent import requests share one durable receipt and one mapping set\nok 146 - concurrent import requests share one durable receipt and one mapping set\n  ---\n  duration_ms: 858.182457\n  type: 'test'\n  ...\n# Subtest: event failure rolls back the complete import; retry keeps immutable provenance\nok 147 - event failure rolls back the complete import; retry keeps immutable provenance\n  ---\n  duration_ms: 104.392823\n  type: 'test'\n  ...\n# Subtest: JSON and fenced Markdown retain both artifacts while reusing source identities\nok 148 - JSON and fenced Markdown retain both artifacts while reusing source identities\n  ---\n  duration_ms: 114.96339\n  type: 'test'\n  ...\n# Subtest: source identity is project scoped and namespace is bound to its explicit branch\nok 149 - source identity is project scoped and namespace is bound to its explicit branch\n  ---\n  duration_ms: 139.155915\n  type: 'test'\n  ...\n# Subtest: dry-run does not migrate v2 storage; command upgrades without rewriting prior facts\nok 150 - dry-run does not migrate v2 storage; command upgrades without rewriting prior facts\n  ---\n  duration_ms: 117.762999\n  type: 'test'\n  ...\n# Subtest: writer revisions cannot silently move a document to another episode or overwrite local candidate heads\nok 151 - writer revisions cannot silently move a document to another episode or overwrite local candidate heads\n  ---\n  duration_ms: 60.263241\n  type: 'test'\n  ...\n# Subtest: namespace cannot conceal another source project and distinct snapshots remain queryable\nok 152 - namespace cannot conceal another source project and distinct snapshots remain queryable\n  ---\n  duration_ms: 92.73852\n  type: 'test'\n  ...\n# Subtest: A and B import ordered repeated dialogue as candidates with queryable line provenance\nok 153 - A and B import ordered repeated dialogue as candidates with queryable line provenance\n  ---\n  duration_ms: 93.429815\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=90\n# Subtest: legacy JSON maps registry, scene and shot facts into deterministic text entities\nok 154 - legacy JSON maps registry, scene and shot facts into deterministic text entities\n  ---\n  duration_ms: 5.501786\n  type: 'test'\n  ...\n# Subtest: legacy JSON parses one fenced document and reports rejectable malformed facts with source locations\nok 155 - legacy JSON parses one fenced document and reports rejectable malformed facts with source locations\n  ---\n  duration_ms: 1.863379\n  type: 'test'\n  ...\n# Subtest: writer text keeps explicit document identity and rejects ambiguous same document versions\nok 156 - writer text keeps explicit document identity and rejects ambiguous same document versions\n  ---\n  duration_ms: 0.443592\n  type: 'test'\n  ...\n# Subtest: legacy text A and B preserve ordered source lines while leaving unregistered speakers unresolved\nok 157 - legacy text A and B preserve ordered source lines while leaving unregistered speakers unresolved\n  ---\n  duration_ms: 1.90727\n  type: 'test'\n  ...\n# Subtest: strict source envelopes and malformed nested legacy facts are rejected as diagnostics\nok 158 - strict source envelopes and malformed nested legacy facts are rejected as diagnostics\n  ---\n  duration_ms: 1.443107\n  type: 'test'\n  ...\n# Subtest: registry aliases, appearance refs, optional variants and line fields remain explicit\nok 159 - registry aliases, appearance refs, optional variants and line fields remain explicit\n  ---\n  duration_ms: 1.257655\n  type: 'test'\n  ...\n# Subtest: legacy text detects duplicate episode and scene headings, scene parent mismatch, and empty shots\nok 160 - legacy text detects duplicate episode and scene headings, scene parent mismatch, and empty shots\n  ---\n  duration_ms: 0.511219\n  type: 'test'\n  ...\n# Subtest: multiline writer bodies and long dialogue stay intact; malformed line containers diagnose instead of throwing\nok 161 - multiline writer bodies and long dialogue stay intact; malformed line containers diagnose instead of throwing\n  ---\n  duration_ms: 2.094487\n  type: 'test'\n  ...\n# Subtest: legacy identity and relation diagnostics pinpoint each independently invalid source claim\nok 162 - legacy identity and relation diagnostics pinpoint each independently invalid source claim\n  ---\n  duration_ms: 4.216968\n  type: 'test'\n  ...\n# Subtest: text scene numbers and repeated episode identities across files never merge silently\nok 163 - text scene numbers and repeated episode identities across files never merge silently\n  ---\n  duration_ms: 0.714633\n  type: 'test'\n  ...\n# (node:48472) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: organization discovers all purposes without Episode or object-list truncation\nok 164 - organization discovers all purposes without Episode or object-list truncation\n  ---\n  duration_ms: 1741.931203\n  type: 'test'\n  ...\n# Subtest: organization reading uses exact selections, exposes gaps and alternatives, never writes facts\nok 165 - organization reading uses exact selections, exposes gaps and alternatives, never writes facts\n  ---\n  duration_ms: 251.393014\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=254\n# Subtest: organization HTTP changes only explicit targets, replays and rejects conflicts atomically\nok 166 - organization HTTP changes only explicit targets, replays and rejects conflicts atomically\n  ---\n  duration_ms: 196.45541\n  type: 'test'\n  ...\n# Subtest: organization queries reject foreign branch and malformed query scope\nok 167 - organization queries reject foreign branch and malformed query scope\n  ---\n  duration_ms: 19.241916\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=35\n# (node:48473) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: declined and changed review snapshots issue no approval; caller mutation cannot alter a confirmed intent\nok 168 - declined and changed review snapshots issue no approval; caller mutation cannot alter a confirmed intent\n  ---\n  duration_ms: 153.158253\n  type: 'test'\n  ...\n# Subtest: expired grants, expired sessions and removed membership fail closed without consuming approval\nok 169 - expired grants, expired sessions and removed membership fail closed without consuming approval\n  ---\n  duration_ms: 125.173211\n  type: 'test'\n  ...\n# Subtest: event failure rolls back approval use and all adopted facts; same signed command then succeeds\nok 170 - event failure rolls back approval use and all adopted facts; same signed command then succeeds\n  ---\n  duration_ms: 206.040952\n  type: 'test'\n  ...\n# Subtest: immutable content and decision history survive reopen; corrupt or missing blobs cannot be adopted\nok 171 - immutable content and decision history survive reopen; corrupt or missing blobs cannot be adopted\n  ---\n  duration_ms: 129.793727\n  type: 'test'\n  ...\n# Subtest: additive P0a schema upgrade preserves object, receipt and event bytes\nok 172 - additive P0a schema upgrade preserves object, receipt and event bytes\n  ---\n  duration_ms: 199.836394\n  type: 'test'\n  ...\n# Subtest: missing unrelated candidate does not block adopting an independent object\nok 173 - missing unrelated candidate does not block adopting an independent object\n  ---\n  duration_ms: 240.443822\n  type: 'test'\n  ...\n# (node:48474) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: candidate, preview, approval and adoption remain independent; old content survives rollback\nok 174 - candidate, preview, approval and adoption remain independent; old content survives rollback\n  ---\n  duration_ms: 367.252581\n  type: 'test'\n  ...\n# Subtest: head conflicts, malformed content and unresolved references preserve all existing revisions\nok 175 - head conflicts, malformed content and unresolved references preserve all existing revisions\n  ---\n  duration_ms: 333.587781\n  type: 'test'\n  ...\n# Subtest: fork, explicit merge, lock/unlock and rollback preserve independent branch facts\nok 176 - fork, explicit merge, lock/unlock and rollback preserve independent branch facts\n  ---\n  duration_ms: 496.609683\n  type: 'test'\n  ...\n# Subtest: exact pinned inputs report impact and stale status; explicit retained baseline and old branch remain usable\nok 177 - exact pinned inputs report impact and stale status; explicit retained baseline and old branch remain usable\n  ---\n  duration_ms: 442.281651\n  type: 'test'\n  ...\n# Subtest: two members concurrently adopt with one winner; exact replay survives restart without duplicate decisions\nok 178 - two members concurrently adopt with one winner; exact replay survives restart without duplicate decisions\n  ---\n  duration_ms: 483.491272\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=56\n# Subtest: project, object, branch and action boundaries reject foreign references and spoofed identities\nok 179 - project, object, branch and action boundaries reject foreign references and spoofed identities\n  ---\n  duration_ms: 196.649941\n  type: 'test'\n  ...\n# Subtest: explicit cross-branch adoption retains source lineage and does not silently merge candidate heads\nok 180 - explicit cross-branch adoption retains source lineage and does not silently merge candidate heads\n  ---\n  duration_ms: 129.339938\n  type: 'test'\n  ...\n# Subtest: adoption requires separate approval and rechecks upstream inputs when consuming a signed command\nok 181 - adoption requires separate approval and rechecks upstream inputs when consuming a signed command\n  ---\n  duration_ms: 100.876811\n  type: 'test'\n  ...\n# (node:48475) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: P3a zero Episode stable source survives rename order head and document reorganization\nok 182 - P3a zero Episode stable source survives rename order head and document reorganization\n  ---\n  duration_ms: 464.429428\n  type: 'test'\n  ...\n# Subtest: P3a serial stable source survives rename order head and document reorganization\nok 183 - P3a serial stable source survives rename order head and document reorganization\n  ---\n  duration_ms: 373.820309\n  type: 'test'\n  ...\n# Subtest: P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts\nok 184 - P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts\n  ---\n  duration_ms: 237.9992\n  type: 'test'\n  ...\n# Subtest: P3a immutable source legacy binding and stale Shot baseline preserve historical revisions and receipts\nok 185 - P3a immutable source legacy binding and stale Shot baseline preserve historical revisions and receipts\n  ---\n  duration_ms: 439.859687\n  type: 'test'\n  ...\n# Subtest: P3a transaction faults at source position receipt and event leave no partial business writes\nok 186 - P3a transaction faults at source position receipt and event leave no partial business writes\n  ---\n  duration_ms: 97.644144\n  type: 'test'\n  ...\n# Subtest: P3a eight process replay and competing old baseline commit exactly one fact\nok 187 - P3a eight process replay and competing old baseline commit exactly one fact\n  ---\n  duration_ms: 444.533909\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=462\n# Subtest: P3a every supported v1 through v10 opens and legacy backup restores without rewriting old facts\nok 188 - P3a every supported v1 through v10 opens and legacy backup restores without rewriting old facts\n  ---\n  duration_ms: 2128.475928\n  type: 'test'\n  ...\n# Subtest: P3a backup detects source relationship and exact span corruption\nok 189 - P3a backup detects source relationship and exact span corruption\n  ---\n  duration_ms: 79.857673\n  type: 'test'\n  ...\n# Subtest: P3a backup rechecks exact source bytes even when receipt and event agree\nok 190 - P3a backup rechecks exact source bytes even when receipt and event agree\n  ---\n  duration_ms: 21.405592\n  type: 'test'\n  ...\n# Subtest: P3a migration failure rolls back new DDL and preserves populated v10 facts\nok 191 - P3a migration failure rolls back new DDL and preserves populated v10 facts\n  ---\n  duration_ms: 103.316572\n  type: 'test'\n  ...\n# Subtest: P3a new Shot can explicitly use an old exact Revision after the head changes\nok 192 - P3a new Shot can explicitly use an old exact Revision after the head changes\n  ---\n  duration_ms: 18.076862\n  type: 'test'\n  ...\n# Subtest: P3a backup rejects missing entire source or position instead of degrading to legacy\nok 193 - P3a backup rejects missing entire source or position instead of degrading to legacy\n  ---\n  duration_ms: 21.526644\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=105\n# (node:48476) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: query survives SQLite closing after observing a live shm sidecar\nok 194 - query survives SQLite closing after observing a live shm sidecar\n  ---\n  duration_ms: 57.331018\n  type: 'test'\n  ...\n# Subtest: query rejects linked, dangling and non-file -wal sidecars\nok 195 - query rejects linked, dangling and non-file -wal sidecars\n  ---\n  duration_ms: 158.374131\n  type: 'test'\n  ...\n# Subtest: query rejects linked, dangling and non-file -shm sidecars\nok 196 - query rejects linked, dangling and non-file -shm sidecars\n  ---\n  duration_ms: 102.280141\n  type: 'test'\n  ...\n# Subtest: query rejects linked, dangling and non-file -journal sidecars\nok 197 - query rejects linked, dangling and non-file -journal sidecars\n  ---\n  duration_ms: 160.526919\n  type: 'test'\n  ...\n# Subtest: query propagates sidecar access and IO errors\nok 198 - query propagates sidecar access and IO errors\n  ---\n  duration_ms: 28.691733\n  type: 'test'\n  ...\n# Subtest: command survives SQLite closing after observing a live shm sidecar\nok 199 - command survives SQLite closing after observing a live shm sidecar\n  ---\n  duration_ms: 54.099343\n  type: 'test'\n  ...\n# Subtest: command rejects linked, dangling and non-file -wal sidecars\nok 200 - command rejects linked, dangling and non-file -wal sidecars\n  ---\n  duration_ms: 94.124828\n  type: 'test'\n  ...\n# Subtest: command rejects linked, dangling and non-file -shm sidecars\nok 201 - command rejects linked, dangling and non-file -shm sidecars\n  ---\n  duration_ms: 104.337643\n  type: 'test'\n  ...\n# Subtest: command rejects linked, dangling and non-file -journal sidecars\nok 202 - command rejects linked, dangling and non-file -journal sidecars\n  ---\n  duration_ms: 115.457174\n  type: 'test'\n  ...\n# Subtest: command propagates sidecar access and IO errors\nok 203 - command propagates sidecar access and IO errors\n  ---\n  duration_ms: 45.670842\n  type: 'test'\n  ...\n# Subtest: backup survives SQLite closing after observing a live shm sidecar\nok 204 - backup survives SQLite closing after observing a live shm sidecar\n  ---\n  duration_ms: 138.511788\n  type: 'test'\n  ...\n# Subtest: backup rejects linked, dangling and non-file -wal sidecars\nok 205 - backup rejects linked, dangling and non-file -wal sidecars\n  ---\n  duration_ms: 74.563672\n  type: 'test'\n  ...\n# Subtest: backup rejects linked, dangling and non-file -shm sidecars\nok 206 - backup rejects linked, dangling and non-file -shm sidecars\n  ---\n  duration_ms: 78.531324\n  type: 'test'\n  ...\n# Subtest: backup rejects linked, dangling and non-file -journal sidecars\nok 207 - backup rejects linked, dangling and non-file -journal sidecars\n  ---\n  duration_ms: 72.776692\n  type: 'test'\n  ...\n# Subtest: backup propagates sidecar access and IO errors\nok 208 - backup propagates sidecar access and IO errors\n  ---\n  duration_ms: 45.6297\n  type: 'test'\n  ...\n# (node:48477) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: event insertion failure rolls back object and receipt; same key can retry safely\nok 209 - event insertion failure rolls back object and receipt; same key can retry safely\n  ---\n  duration_ms: 44.957258\n  type: 'test'\n  ...\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 210 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 611.46177\n  type: 'test'\n  ...\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 211 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 446.018709\n  type: 'test'\n  ...\n# Subtest: two competing metadata renames yield one success and one explicit conflict\nok 212 - two competing metadata renames yield one success and one explicit conflict\n  ---\n  duration_ms: 208.856504\n  type: 'test'\n  ...\n# Subtest: concurrent project bootstrap replays the same project and persists one creation\nok 213 - concurrent project bootstrap replays the same project and persists one creation\n  ---\n  duration_ms: 242.661887\n  type: 'test'\n  ...\n# Subtest: copied foreign database is rejected, including cached command results\nok 214 - copied foreign database is rejected, including cached command results\n  ---\n  duration_ms: 25.067966\n  type: 'test'\n  ...\n# Subtest: unknown schema fails closed without replacing existing data\nok 215 - unknown schema fails closed without replacing existing data\n  ---\n  duration_ms: 16.069112\n  type: 'test'\n  ...\n# Subtest: invalid project paths and symlinked stores fail before writes; missing reads create nothing\nok 216 - invalid project paths and symlinked stores fail before writes; missing reads create nothing\n  ---\n  duration_ms: 25.880711\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=43\n# Subtest: CLI returns structured failure and nonzero exit for malformed JSON and forbidden fields\nok 217 - CLI returns structured failure and nonzero exit for malformed JSON and forbidden fields\n  ---\n  duration_ms: 550.25632\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=16\n# (node:48478) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: real review CLI requires local terminal and exact confirmation; cancellation leaves no decision\nok 218 - real review CLI requires local terminal and exact confirmation; cancellation leaves no decision\n  ---\n  duration_ms: 1111.191365\n  type: 'test'\n  ...\n# (node:48479) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: workspace mock continues two durable iterations and keeps drafts, approvals and selection separate\nok 219 - workspace mock continues two durable iterations and keeps drafts, approvals and selection separate\n  ---\n  duration_ms: 2419.508254\n  type: 'test'\n  ...\n# Subtest: workspace running takeover fences real control and a concurrent member save survives\nok 220 - workspace running takeover fences real control and a concurrent member save survives\n  ---\n  duration_ms: 457.170145\n  type: 'test'\n  ...\n# Subtest: workspace rejects absent agent permission and external executor without creating control facts\nok 221 - workspace rejects absent agent permission and external executor without creating control facts\n  ---\n  duration_ms: 65.555593\n  type: 'test'\n  ...\n# Subtest: workspace concurrent control commands preserve conflict and never silently overwrite\nok 222 - workspace concurrent control commands preserve conflict and never silently overwrite\n  ---\n  duration_ms: 64.213474\n  type: 'test'\n  ...\n# Subtest: workspace candidate conflict preserves second member revision and both private drafts\nok 223 - workspace candidate conflict preserves second member revision and both private drafts\n  ---\n  duration_ms: 1097.307432\n  type: 'test'\n  ...\n# Subtest: workspace start lost-response replay returns same run after completion and refuses changed input\nok 224 - workspace start lost-response replay returns same run after completion and refuses changed input\n  ---\n  duration_ms: 1057.049544\n  type: 'test'\n  ...\n# Subtest: workspace rejects real executor, cross-branch control, unknown fields and foreign attempts\nok 225 - workspace rejects real executor, cross-branch control, unknown fields and foreign attempts\n  ---\n  duration_ms: 231.794399\n  type: 'test'\n  ...\n# Subtest: workspace recovery cannot settle a foreign live observed mock attempt\nok 226 - workspace recovery cannot settle a foreign live observed mock attempt\n  ---\n  duration_ms: 66.299133\n  type: 'test'\n  ...\n# Subtest: workspace can change its default while exactly preserving another branch defaults\nok 227 - workspace can change its default while exactly preserving another branch defaults\n  ---\n  duration_ms: 67.895221\n  type: 'test'\n  ...\n# Subtest: workspace narrow input preserves applicable default direction and explicit override priority\nok 228 - workspace narrow input preserves applicable default direction and explicit override priority\n  ---\n  duration_ms: 88.895595\n  type: 'test'\n  ...\n# Subtest: workspace honors displayed two MiB input authorization for a large valid document\nok 229 - workspace honors displayed two MiB input authorization for a large valid document\n  ---\n  duration_ms: 151.135242\n  type: 'test'\n  ...\n# Subtest: workspace rejects continuous run without derivation permission before creating work\nok 230 - workspace rejects continuous run without derivation permission before creating work\n  ---\n  duration_ms: 83.412041\n  type: 'test'\n  ...\n# (node:48480) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: workspace saves authenticated immutable candidates and requires two explicit review decisions\nok 231 - workspace saves authenticated immutable candidates and requires two explicit review decisions\n  ---\n  duration_ms: 507.739544\n  type: 'test'\n  ...\n# Subtest: workspace rejects unauthenticated/cross-origin clients, author spoofing and wrong project scope\nok 232 - workspace rejects unauthenticated/cross-origin clients, author spoofing and wrong project scope\n  ---\n  duration_ms: 141.71166\n  type: 'test'\n  ...\n# Subtest: workspace review cancellation and changes while reading cannot authorize adoption\nok 233 - workspace review cancellation and changes while reading cannot authorize adoption\n  ---\n  duration_ms: 238.45492\n  type: 'test'\n  ...\n# Subtest: workspace preserves pinned inputs and rejects stale saves, expiry and event failures without partial writes\nok 234 - workspace preserves pinned inputs and rejects stale saves, expiry and event failures without partial writes\n  ---\n  duration_ms: 226.485072\n  type: 'test'\n  ...\n# Subtest: private workspace policy and browser surface enforce the operator boundary\nok 235 - private workspace policy and browser surface enforce the operator boundary\n  ---\n  duration_ms: 111.969869\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=55\n# Subtest: workspace draft routes retain trusted author and reject arbitrary direction scopes\nok 236 - workspace draft routes retain trusted author and reject arbitrary direction scopes\n  ---\n  duration_ms: 267.080085\n  type: 'test'\n  ...\n1..236\n# tests 236\n# suites 0\n# pass 236\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 6123.073055\n",
+    "stderr": "",
+    "error": null
+  },
+  "smoke": {
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-name-pattern=duplicate display numbers across projects|command replay is canonical|immutable content and decision history survive|event failure rolls back approval|candidate, preview, approval and adoption remain independent",
+      "tests/core.test.mjs",
+      "tests/revisions.test.mjs",
+      "tests/review-storage.test.mjs"
+    ],
+    "exitCode": 0,
+    "durationMs": 359,
+    "stdout": "TAP version 13\n# P0A_ASSERTIONS=14\n# (node:48682) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: duplicate display numbers across projects never become identity or cross-project access\nok 1 - duplicate display numbers across projects never become identity or cross-project access\n  ---\n  duration_ms: 26.831467\n  type: 'test'\n  ...\n# Subtest: command replay is canonical, durable and payload-bound, with per-project keys\nok 2 - command replay is canonical, durable and payload-bound, with per-project keys\n  ---\n  duration_ms: 23.744145\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=20\n# (node:48683) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: event failure rolls back approval use and all adopted facts; same signed command then succeeds\nok 3 - event failure rolls back approval use and all adopted facts; same signed command then succeeds\n  ---\n  duration_ms: 38.561645\n  type: 'test'\n  ...\n# Subtest: immutable content and decision history survive reopen; corrupt or missing blobs cannot be adopted\nok 4 - immutable content and decision history survive reopen; corrupt or missing blobs cannot be adopted\n  ---\n  duration_ms: 37.012779\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=8\n# (node:48684) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: candidate, preview, approval and adoption remain independent; old content survives rollback\nok 5 - candidate, preview, approval and adoption remain independent; old content survives rollback\n  ---\n  duration_ms: 82.895418\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 238.534886\n",
+    "stderr": "",
+    "error": null
+  },
+  "syntax": [
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/backup-cli.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 90,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/backup.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/candidates.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/cli.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 102,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/codex-executor.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 97,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/codex-protocol.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/collaboration.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 103,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/content-store.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 98,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/context.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 90,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/contracts.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 110,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/control.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 104,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/controlled-runner.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 89,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/core.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/creation.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 102,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/drafts.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 93,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/execution-control.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 100,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/execution.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 93,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/imports.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 106,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/legacy-parser.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 95,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/mock-executor.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 113,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/organization.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 100,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/review-cli.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 108,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/review.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 95,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/revisions.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 92,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/shots.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 98,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/workspace-agent.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 101,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/workspace-cli.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 94,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/workspace.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 85,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/backup.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/browser-driver.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 99,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/candidates-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 93,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/candidates-worker.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 100,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/candidates.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/codex-isolation.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 107,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/codex-preparation.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 110,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/codex-protocol.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 98,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/collaboration-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 98,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/collaboration.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 92,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/context-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 83,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/context.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 89,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/control-boundaries.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 95,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/control-faults.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/control-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 95,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/control-races.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/control.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 89,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/controlled-runner.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 93,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/controlled-worker.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 104,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/core.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 105,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/creation.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 92,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/drafts.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 85,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/execution-control.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/execution-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 97,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/execution-worker.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/execution.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 96,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/imports.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 105,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/legacy-parser.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 99,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/organization-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 91,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/organization.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 97,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/p0b-support.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/p0d-restore.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 96,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/p0d-support.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 90,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/review-storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 91,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/revisions.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/shots-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 112,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/shots.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 110,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/sidecar.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 97,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 102,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/support.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 94,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/terminal.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 92,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/workspace-agent.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 98,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/workspace-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 83,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/workspace.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 89,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "docs/evidence/p3a/demo.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 92,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "docs/evidence/p3a/restore.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 89,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "docs/evidence/p3a/verify.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 92,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    }
+  ],
+  "recovery": {
+    "command": [
+      "node",
+      "docs/evidence/p3a/demo.mjs"
+    ],
+    "exitCode": 0,
+    "durationMs": 1905,
+    "stdout": "{\n  \"passed\": true,\n  \"scenarios\": [\n    {\n      \"serial\": false,\n      \"version\": 10,\n      \"command\": [\n        \"sandbox-exec\",\n        \"-p\",\n        \"(version 1)(allow default)(deny network*)(deny file-read* (subpath \\\"/private/tmp/p0b-JGaarG\\\"))\",\n        \"/usr/local/Cellar/node@22/22.23.2_1/bin/node\",\n        \"/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p3a/restore.mjs\",\n        \"/private/tmp/p3a-recovery-FLJlT3/short-v10-backup\",\n        \"/private/tmp/p3a-recovery-FLJlT3/short-v10-restored\",\n        \"/private/tmp/p0b-JGaarG/7c8ea76e-4e53-4820-8282-e49b91c58be2\",\n        \"/private/tmp/p3a-recovery-FLJlT3/short-v10.json\"\n      ],\n      \"exitCode\": 0,\n      \"stdout\": \"{\\\"passed\\\":true,\\\"assertions\\\":24,\\\"originalReadDenied\\\":true,\\\"networkDenied\\\":true,\\\"allFactsAndBytesEqual\\\":true,\\\"tableCount\\\":36,\\\"blobCount\\\":13,\\\"queryCount\\\":5,\\\"continued\\\":[\\\"createShot\\\",\\\"replay\\\",\\\"orderShot\\\",\\\"createRevision\\\",\\\"reopen\\\"],\\\"newShotId\\\":\\\"55d8d717-7d98-4315-b5a2-3a15a722504e\\\"}\\n\",\n      \"stderr\": \"(node:48768) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\n(Use `node --trace-warnings ...` to show where the warning was created)\\n\",\n      \"error\": null\n    },\n    {\n      \"serial\": false,\n      \"version\": 11,\n      \"command\": [\n        \"sandbox-exec\",\n        \"-p\",\n        \"(version 1)(allow default)(deny network*)(deny file-read* (subpath \\\"/private/tmp/p0b-JGaarG\\\"))\",\n        \"/usr/local/Cellar/node@22/22.23.2_1/bin/node\",\n        \"/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p3a/restore.mjs\",\n        \"/private/tmp/p3a-recovery-FLJlT3/short-v11-backup\",\n        \"/private/tmp/p3a-recovery-FLJlT3/short-v11-restored\",\n        \"/private/tmp/p0b-JGaarG/7c8ea76e-4e53-4820-8282-e49b91c58be2\",\n        \"/private/tmp/p3a-recovery-FLJlT3/short-v11.json\"\n      ],\n      \"exitCode\": 0,\n      \"stdout\": \"{\\\"passed\\\":true,\\\"assertions\\\":26,\\\"originalReadDenied\\\":true,\\\"networkDenied\\\":true,\\\"allFactsAndBytesEqual\\\":true,\\\"tableCount\\\":38,\\\"blobCount\\\":14,\\\"queryCount\\\":7,\\\"continued\\\":[\\\"createShot\\\",\\\"replay\\\",\\\"orderShot\\\",\\\"createRevision\\\",\\\"reopen\\\"],\\\"newShotId\\\":\\\"93dbb682-b346-4cb8-85a5-6e7552b3251c\\\"}\\n\",\n      \"stderr\": \"(node:48769) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\n(Use `node --trace-warnings ...` to show where the warning was created)\\n\",\n      \"error\": null\n    },\n    {\n      \"serial\": true,\n      \"version\": 10,\n      \"command\": [\n        \"sandbox-exec\",\n        \"-p\",\n        \"(version 1)(allow default)(deny network*)(deny file-read* (subpath \\\"/private/tmp/p0b-uItXL0\\\"))\",\n        \"/usr/local/Cellar/node@22/22.23.2_1/bin/node\",\n        \"/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p3a/restore.mjs\",\n        \"/private/tmp/p3a-recovery-FLJlT3/serial-v10-backup\",\n        \"/private/tmp/p3a-recovery-FLJlT3/serial-v10-restored\",\n        \"/private/tmp/p0b-uItXL0/f03da0eb-0124-4bcd-946f-d0e411206f59\",\n        \"/private/tmp/p3a-recovery-FLJlT3/serial-v10.json\"\n      ],\n      \"exitCode\": 0,\n      \"stdout\": \"{\\\"passed\\\":true,\\\"assertions\\\":25,\\\"originalReadDenied\\\":true,\\\"networkDenied\\\":true,\\\"allFactsAndBytesEqual\\\":true,\\\"tableCount\\\":36,\\\"blobCount\\\":13,\\\"queryCount\\\":5,\\\"continued\\\":[\\\"createShot\\\",\\\"replay\\\",\\\"orderShot\\\",\\\"bindShotSource\\\",\\\"createRevision\\\",\\\"reopen\\\"],\\\"newShotId\\\":\\\"d874e9eb-9284-4501-b483-ed70d24d7d2b\\\"}\\n\",\n      \"stderr\": \"(node:48770) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\n(Use `node --trace-warnings ...` to show where the warning was created)\\n\",\n      \"error\": null\n    },\n    {\n      \"serial\": true,\n      \"version\": 11,\n      \"command\": [\n        \"sandbox-exec\",\n        \"-p\",\n        \"(version 1)(allow default)(deny network*)(deny file-read* (subpath \\\"/private/tmp/p0b-uItXL0\\\"))\",\n        \"/usr/local/Cellar/node@22/22.23.2_1/bin/node\",\n        \"/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p3a/restore.mjs\",\n        \"/private/tmp/p3a-recovery-FLJlT3/serial-v11-backup\",\n        \"/private/tmp/p3a-recovery-FLJlT3/serial-v11-restored\",\n        \"/private/tmp/p0b-uItXL0/f03da0eb-0124-4bcd-946f-d0e411206f59\",\n        \"/private/tmp/p3a-recovery-FLJlT3/serial-v11.json\"\n      ],\n      \"exitCode\": 0,\n      \"stdout\": \"{\\\"passed\\\":true,\\\"assertions\\\":27,\\\"originalReadDenied\\\":true,\\\"networkDenied\\\":true,\\\"allFactsAndBytesEqual\\\":true,\\\"tableCount\\\":38,\\\"blobCount\\\":14,\\\"queryCount\\\":7,\\\"continued\\\":[\\\"createShot\\\",\\\"replay\\\",\\\"orderShot\\\",\\\"bindShotSource\\\",\\\"createRevision\\\",\\\"reopen\\\"],\\\"newShotId\\\":\\\"b35a0926-6914-4394-a997-91fabfe1c72d\\\"}\\n\",\n      \"stderr\": \"(node:48771) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\n(Use `node --trace-warnings ...` to show where the warning was created)\\n\",\n      \"error\": null\n    }\n  ],\n  \"scope\": \"P3a synthetic old/new facts, OS isolated restore and continued Core writes; no model or media\"\n}\n",
+    "stderr": "(node:48767) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+    "error": null
+  },
+  "importRegression": {
+    "command": [
+      "node",
+      "docs/evidence/p0c/demo.mjs"
+    ],
+    "exitCode": 0,
+    "durationMs": 194,
+    "stdout": "{\n  \"before\": {\n    \"objects\": 0,\n    \"events\": 2\n  },\n  \"plan\": {\n    \"projectId\": \"d400db87-49ad-42a2-a394-785606df3efd\",\n    \"branchId\": \"32e9f33b-84aa-45dc-bebf-5965a2d48046\",\n    \"namespace\": \"09c16f67-5754-491d-9916-cf315aebcc0b\",\n    \"sourceProject\": \"bridge-synthetic\",\n    \"sourceSnapshot\": \"two-episodes-v1\",\n    \"importerVersion\": \"p0c/1\",\n    \"canImport\": true,\n    \"items\": [\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n        \"semanticType\": \"Character\",\n        \"kind\": \"Character\",\n        \"name\": \"小林\",\n        \"parentKey\": null,\n        \"displayNumber\": null,\n        \"action\": \"create\",\n        \"reason\": \"NEW_OBJECT\",\n        \"objectId\": null,\n        \"revisionId\": null,\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"name\\\":\\\"小林\\\",\\\"variants\\\":[\\\"常服\\\"]}\"\n        },\n        \"refs\": [],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/characters/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"eb16bd8a1959a57be030913a369fc47cb56f4b116c814d144eb52bac76de5d06\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character-variant:小林:常服\",\n        \"semanticType\": \"CharacterVariant\",\n        \"kind\": \"Variant\",\n        \"name\": \"常服\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n        \"displayNumber\": null,\n        \"action\": \"create\",\n        \"reason\": \"NEW_OBJECT\",\n        \"objectId\": null,\n        \"revisionId\": null,\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"name\\\":\\\"常服\\\"}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n            \"role\": \"parent\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/characters/0/variants/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"cd063efbdfaeeca2ca1c2b576192e3b1310bc9cb04a28230346b5f08cd243482\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n        \"semanticType\": \"Location\",\n        \"kind\": \"Location\",\n        \"name\": \"书房\",\n        \"parentKey\": null,\n        \"displayNumber\": null,\n        \"action\": \"create\",\n        \"reason\": \"NEW_OBJECT\",\n        \"objectId\": null,\n        \"revisionId\": null,\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"name\\\":\\\"书房\\\",\\\"variants\\\":[\\\"日\\\"]}\"\n        },\n        \"refs\": [],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/scenes/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"c61c8eaf0505538c9295e68499f16ff9215f11df7b586550b56b92572875d286\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location-variant:书房:日\",\n        \"semanticType\": \"LocationVariant\",\n        \"kind\": \"Variant\",\n        \"name\": \"日\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n        \"displayNumber\": null,\n        \"action\": \"create\",\n        \"reason\": \"NEW_OBJECT\",\n        \"objectId\": null,\n        \"revisionId\": null,\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"name\\\":\\\"日\\\"}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n            \"role\": \"parent\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/scenes/0/variants/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"a5dec26d58c90f7228c8a5ec67f9722313debf5cd03c73bd6db1622155ef7f28\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:1\",\n        \"semanticType\": \"Episode\",\n        \"kind\": \"Episode\",\n        \"name\": \"测试集\",\n        \"parentKey\": null,\n        \"displayNumber\": 1,\n        \"action\": \"create\",\n        \"reason\": \"NEW_OBJECT\",\n        \"objectId\": null,\n        \"revisionId\": null,\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"ep_num\\\":1,\\\"scenes\\\":[{\\\"interior\\\":\\\"内\\\",\\\"location\\\":\\\"书房\\\",\\\"scene_num\\\":\\\"1-1\\\",\\\"shots\\\":[{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":5,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"你好\\\",\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\"}],\\\"time_of_day\\\":\\\"日\\\"}],\\\"title\\\":\\\"测试集\\\"}\"\n        },\n        \"refs\": [],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"def137dc8deb3aa919f9c29635b236f713d9076e76d08ac6d7f2fa174228a388\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:scene:1:1-1\",\n        \"semanticType\": \"StoryScene\",\n        \"kind\": \"Document\",\n        \"name\": \"1-1\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:1\",\n        \"displayNumber\": null,\n        \"action\": \"create\",\n        \"reason\": \"NEW_OBJECT\",\n        \"objectId\": null,\n        \"revisionId\": null,\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"interior\\\":\\\"内\\\",\\\"location\\\":\\\"书房\\\",\\\"scene_num\\\":\\\"1-1\\\",\\\"shots\\\":[{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":5,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"你好\\\",\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\"}],\\\"time_of_day\\\":\\\"日\\\"}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n            \"role\": \"location\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/0/scenes/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"1fc24be49b69bf31abdb1db79c1ba5712bf0eefe37bbd8a6c31a7169a8ae935a\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:shot:1:1-1:1\",\n        \"semanticType\": \"Shot\",\n        \"kind\": \"Shot\",\n        \"name\": \"Shot 1\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:1\",\n        \"displayNumber\": null,\n        \"action\": \"create\",\n        \"reason\": \"NEW_OBJECT\",\n        \"objectId\": null,\n        \"revisionId\": null,\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":5,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"你好\\\",\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\",\\\"sourceLineOrder\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"index\\\":0,\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"你好\\\",\\\"index\\\":1,\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}]}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:scene:1:1-1\",\n            \"role\": \"scene\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n            \"role\": \"character\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character-variant:小林:常服\",\n            \"role\": \"variant\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location-variant:书房:日\",\n            \"role\": \"location-variant\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/0/scenes/0/shots/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"0214c878f762e3d97bf33ba2e7ec0e7fa666813c6c5debf1efddd9842bc3103f\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:2\",\n        \"semanticType\": \"Episode\",\n        \"kind\": \"Episode\",\n        \"name\": \"测试集\",\n        \"parentKey\": null,\n        \"displayNumber\": 2,\n        \"action\": \"create\",\n        \"reason\": \"NEW_OBJECT\",\n        \"objectId\": null,\n        \"revisionId\": null,\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"ep_num\\\":2,\\\"scenes\\\":[{\\\"interior\\\":\\\"内\\\",\\\"location\\\":\\\"书房\\\",\\\"scene_num\\\":\\\"2-1\\\",\\\"shots\\\":[{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":5,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"再见\\\",\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\"}],\\\"time_of_day\\\":\\\"日\\\"}],\\\"title\\\":\\\"测试集\\\"}\"\n        },\n        \"refs\": [],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/1\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"80d57e3d71acbd7cfbd644db56e1741b8589d7cae378db6c52057bfe08a6104a\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:scene:2:2-1\",\n        \"semanticType\": \"StoryScene\",\n        \"kind\": \"Document\",\n        \"name\": \"2-1\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:2\",\n        \"displayNumber\": null,\n        \"action\": \"create\",\n        \"reason\": \"NEW_OBJECT\",\n        \"objectId\": null,\n        \"revisionId\": null,\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"interior\\\":\\\"内\\\",\\\"location\\\":\\\"书房\\\",\\\"scene_num\\\":\\\"2-1\\\",\\\"shots\\\":[{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":5,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"再见\\\",\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\"}],\\\"time_of_day\\\":\\\"日\\\"}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n            \"role\": \"location\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/1/scenes/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"f494222d2077c3acdd72155806593045e810d34d1b2c4f3c116b953435640154\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:shot:2:2-1:1\",\n        \"semanticType\": \"Shot\",\n        \"kind\": \"Shot\",\n        \"name\": \"Shot 1\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:2\",\n        \"displayNumber\": null,\n        \"action\": \"create\",\n        \"reason\": \"NEW_OBJECT\",\n        \"objectId\": null,\n        \"revisionId\": null,\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":5,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"再见\\\",\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\",\\\"sourceLineOrder\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"index\\\":0,\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"再见\\\",\\\"index\\\":1,\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}]}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:scene:2:2-1\",\n            \"role\": \"scene\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n            \"role\": \"character\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character-variant:小林:常服\",\n            \"role\": \"variant\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location-variant:书房:日\",\n            \"role\": \"location-variant\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/1/scenes/0/shots/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"08bb483739d95b99cfe9aef37a28f73a6a4fae4a583f2663ce5e621e261318b9\"\n      }\n    ],\n    \"diagnostics\": [\n      {\n        \"severity\": \"warning\",\n        \"code\": \"POSITIONAL_SHOT_KEY\",\n        \"sourceKey\": \"bridge\",\n        \"path\": \"synthetic-export.json\",\n        \"pointer\": \"/episodes/0/scenes/0/shots/0\",\n        \"message\": \"Shot identity is positional because this format has no stable shot ID\"\n      },\n      {\n        \"severity\": \"warning\",\n        \"code\": \"POSITIONAL_SHOT_KEY\",\n        \"sourceKey\": \"bridge\",\n        \"path\": \"synthetic-export.json\",\n        \"pointer\": \"/episodes/1/scenes/0/shots/0\",\n        \"message\": \"Shot identity is positional because this format has no stable shot ID\"\n      }\n    ],\n    \"artifacts\": [\n      {\n        \"sourceKey\": \"bridge\",\n        \"path\": \"synthetic-export.json\",\n        \"contentHash\": \"9fcdd039c3813e981b49773538ca28c09cb1262afdb45818c5b634bab6dba9e9\"\n      }\n    ],\n    \"receiptId\": null,\n    \"planHash\": \"292210265c32ca0eccb73abab280fc720a2fe390cc1da8e054fa13c796cfd730\"\n  },\n  \"receipt\": {\n    \"receiptId\": \"70bbc0f8-7fa4-4b94-a872-4ed2ff6d9a6d\",\n    \"namespace\": \"09c16f67-5754-491d-9916-cf315aebcc0b\",\n    \"sourceProject\": \"bridge-synthetic\",\n    \"sourceSnapshot\": \"two-episodes-v1\",\n    \"sourceKind\": \"legacy-json-v1\",\n    \"branchId\": \"32e9f33b-84aa-45dc-bebf-5965a2d48046\",\n    \"importerVersion\": \"p0c/1\",\n    \"planHash\": \"292210265c32ca0eccb73abab280fc720a2fe390cc1da8e054fa13c796cfd730\",\n    \"artifacts\": [\n      {\n        \"artifactId\": \"022dbbb0-72bc-4f34-83ad-8c58c8391a4f\",\n        \"sourceKey\": \"bridge\",\n        \"path\": \"synthetic-export.json\",\n        \"contentHash\": \"9fcdd039c3813e981b49773538ca28c09cb1262afdb45818c5b634bab6dba9e9\",\n        \"sourceProject\": \"bridge-synthetic\",\n        \"sourceSnapshot\": \"two-episodes-v1\"\n      }\n    ],\n    \"mappings\": [\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n        \"semanticType\": \"Character\",\n        \"objectId\": \"127966f4-1ed7-431b-b728-fde84b3327b0\",\n        \"revisionId\": \"87df8db6-cbed-466e-8239-ed421311b01e\",\n        \"artifactId\": \"022dbbb0-72bc-4f34-83ad-8c58c8391a4f\",\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/characters/0\"\n        }\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n        \"semanticType\": \"Location\",\n        \"objectId\": \"b75176cf-547c-42f2-86da-3cc75ba83be8\",\n        \"revisionId\": \"4ddb1ea3-c944-4ff7-a1d4-4d47e5f78be4\",\n        \"artifactId\": \"022dbbb0-72bc-4f34-83ad-8c58c8391a4f\",\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/scenes/0\"\n        }\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:1\",\n        \"semanticType\": \"Episode\",\n        \"objectId\": \"e29918f2-09db-46e8-baf5-17dd5b6d9848\",\n        \"revisionId\": \"607f700e-058d-4e33-b751-ce6c59fd76bc\",\n        \"artifactId\": \"022dbbb0-72bc-4f34-83ad-8c58c8391a4f\",\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/0\"\n        }\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:2\",\n        \"semanticType\": \"Episode\",\n        \"objectId\": \"8775662e-297b-4689-8aa2-b3e3a3816acf\",\n        \"revisionId\": \"85e2e669-0db1-4d6b-8654-a4519735c4af\",\n        \"artifactId\": \"022dbbb0-72bc-4f34-83ad-8c58c8391a4f\",\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/1\"\n        }\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character-variant:小林:常服\",\n        \"semanticType\": \"CharacterVariant\",\n        \"objectId\": \"941bf4c6-6207-4515-89ce-45adfb484a64\",\n        \"revisionId\": \"bc26217c-9a57-49c0-9d4f-551d83d4c856\",\n        \"artifactId\": \"022dbbb0-72bc-4f34-83ad-8c58c8391a4f\",\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/characters/0/variants/0\"\n        }\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location-variant:书房:日\",\n        \"semanticType\": \"LocationVariant\",\n        \"objectId\": \"9afc560f-22ad-4de5-945c-4ddcbd28d115\",\n        \"revisionId\": \"c63e7e69-9b78-4a8b-b296-88ae79e1d263\",\n        \"artifactId\": \"022dbbb0-72bc-4f34-83ad-8c58c8391a4f\",\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/scenes/0/variants/0\"\n        }\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:scene:1:1-1\",\n        \"semanticType\": \"StoryScene\",\n        \"objectId\": \"4ccd69b3-f598-4ad0-a96d-e236584bf6eb\",\n        \"revisionId\": \"267b90cd-95eb-43a6-8e22-6dd8c39b7bc0\",\n        \"artifactId\": \"022dbbb0-72bc-4f34-83ad-8c58c8391a4f\",\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/0/scenes/0\"\n        }\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:scene:2:2-1\",\n        \"semanticType\": \"StoryScene\",\n        \"objectId\": \"e7c4a690-6d1e-43a9-be27-125202e990a2\",\n        \"revisionId\": \"13023fb7-f443-4e7d-877b-861bf19423e8\",\n        \"artifactId\": \"022dbbb0-72bc-4f34-83ad-8c58c8391a4f\",\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/1/scenes/0\"\n        }\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:shot:1:1-1:1\",\n        \"semanticType\": \"Shot\",\n        \"objectId\": \"39661083-e353-4a6f-af5e-ee23f92fe1bb\",\n        \"revisionId\": \"287cc4ad-5f3a-44b6-9653-f3faa23d23bb\",\n        \"artifactId\": \"022dbbb0-72bc-4f34-83ad-8c58c8391a4f\",\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/0/scenes/0/shots/0\"\n        }\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:shot:2:2-1:1\",\n        \"semanticType\": \"Shot\",\n        \"objectId\": \"8dfe80ee-5093-43e9-9409-ca36bd757f64\",\n        \"revisionId\": \"043a19b2-e826-4baa-9db9-394c0c0121db\",\n        \"artifactId\": \"022dbbb0-72bc-4f34-83ad-8c58c8391a4f\",\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/1/scenes/0/shots/0\"\n        }\n      }\n    ],\n    \"diagnostics\": [\n      {\n        \"severity\": \"warning\",\n        \"code\": \"POSITIONAL_SHOT_KEY\",\n        \"sourceKey\": \"bridge\",\n        \"path\": \"synthetic-export.json\",\n        \"pointer\": \"/episodes/0/scenes/0/shots/0\",\n        \"message\": \"Shot identity is positional because this format has no stable shot ID\"\n      },\n      {\n        \"severity\": \"warning\",\n        \"code\": \"POSITIONAL_SHOT_KEY\",\n        \"sourceKey\": \"bridge\",\n        \"path\": \"synthetic-export.json\",\n        \"pointer\": \"/episodes/1/scenes/0/shots/0\",\n        \"message\": \"Shot identity is positional because this format has no stable shot ID\"\n      }\n    ]\n  },\n  \"replayPlan\": {\n    \"projectId\": \"d400db87-49ad-42a2-a394-785606df3efd\",\n    \"branchId\": \"32e9f33b-84aa-45dc-bebf-5965a2d48046\",\n    \"namespace\": \"09c16f67-5754-491d-9916-cf315aebcc0b\",\n    \"sourceProject\": \"bridge-synthetic\",\n    \"sourceSnapshot\": \"two-episodes-v1\",\n    \"importerVersion\": \"p0c/1\",\n    \"canImport\": true,\n    \"items\": [\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n        \"semanticType\": \"Character\",\n        \"kind\": \"Character\",\n        \"name\": \"小林\",\n        \"parentKey\": null,\n        \"displayNumber\": null,\n        \"action\": \"reuse\",\n        \"reason\": \"EXACT_RECEIPT\",\n        \"objectId\": \"127966f4-1ed7-431b-b728-fde84b3327b0\",\n        \"revisionId\": \"87df8db6-cbed-466e-8239-ed421311b01e\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"name\\\":\\\"小林\\\",\\\"variants\\\":[\\\"常服\\\"]}\"\n        },\n        \"refs\": [],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/characters/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"eb16bd8a1959a57be030913a369fc47cb56f4b116c814d144eb52bac76de5d06\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character-variant:小林:常服\",\n        \"semanticType\": \"CharacterVariant\",\n        \"kind\": \"Variant\",\n        \"name\": \"常服\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n        \"displayNumber\": null,\n        \"action\": \"reuse\",\n        \"reason\": \"EXACT_RECEIPT\",\n        \"objectId\": \"941bf4c6-6207-4515-89ce-45adfb484a64\",\n        \"revisionId\": \"bc26217c-9a57-49c0-9d4f-551d83d4c856\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"name\\\":\\\"常服\\\"}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n            \"role\": \"parent\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/characters/0/variants/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"cd063efbdfaeeca2ca1c2b576192e3b1310bc9cb04a28230346b5f08cd243482\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n        \"semanticType\": \"Location\",\n        \"kind\": \"Location\",\n        \"name\": \"书房\",\n        \"parentKey\": null,\n        \"displayNumber\": null,\n        \"action\": \"reuse\",\n        \"reason\": \"EXACT_RECEIPT\",\n        \"objectId\": \"b75176cf-547c-42f2-86da-3cc75ba83be8\",\n        \"revisionId\": \"4ddb1ea3-c944-4ff7-a1d4-4d47e5f78be4\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"name\\\":\\\"书房\\\",\\\"variants\\\":[\\\"日\\\"]}\"\n        },\n        \"refs\": [],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/scenes/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"c61c8eaf0505538c9295e68499f16ff9215f11df7b586550b56b92572875d286\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location-variant:书房:日\",\n        \"semanticType\": \"LocationVariant\",\n        \"kind\": \"Variant\",\n        \"name\": \"日\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n        \"displayNumber\": null,\n        \"action\": \"reuse\",\n        \"reason\": \"EXACT_RECEIPT\",\n        \"objectId\": \"9afc560f-22ad-4de5-945c-4ddcbd28d115\",\n        \"revisionId\": \"c63e7e69-9b78-4a8b-b296-88ae79e1d263\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"name\\\":\\\"日\\\"}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n            \"role\": \"parent\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/scenes/0/variants/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"a5dec26d58c90f7228c8a5ec67f9722313debf5cd03c73bd6db1622155ef7f28\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:1\",\n        \"semanticType\": \"Episode\",\n        \"kind\": \"Episode\",\n        \"name\": \"测试集\",\n        \"parentKey\": null,\n        \"displayNumber\": 1,\n        \"action\": \"reuse\",\n        \"reason\": \"EXACT_RECEIPT\",\n        \"objectId\": \"e29918f2-09db-46e8-baf5-17dd5b6d9848\",\n        \"revisionId\": \"607f700e-058d-4e33-b751-ce6c59fd76bc\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"ep_num\\\":1,\\\"scenes\\\":[{\\\"interior\\\":\\\"内\\\",\\\"location\\\":\\\"书房\\\",\\\"scene_num\\\":\\\"1-1\\\",\\\"shots\\\":[{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":5,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"你好\\\",\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\"}],\\\"time_of_day\\\":\\\"日\\\"}],\\\"title\\\":\\\"测试集\\\"}\"\n        },\n        \"refs\": [],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"def137dc8deb3aa919f9c29635b236f713d9076e76d08ac6d7f2fa174228a388\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:scene:1:1-1\",\n        \"semanticType\": \"StoryScene\",\n        \"kind\": \"Document\",\n        \"name\": \"1-1\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:1\",\n        \"displayNumber\": null,\n        \"action\": \"reuse\",\n        \"reason\": \"EXACT_RECEIPT\",\n        \"objectId\": \"4ccd69b3-f598-4ad0-a96d-e236584bf6eb\",\n        \"revisionId\": \"267b90cd-95eb-43a6-8e22-6dd8c39b7bc0\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"interior\\\":\\\"内\\\",\\\"location\\\":\\\"书房\\\",\\\"scene_num\\\":\\\"1-1\\\",\\\"shots\\\":[{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":5,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"你好\\\",\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\"}],\\\"time_of_day\\\":\\\"日\\\"}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n            \"role\": \"location\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/0/scenes/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"1fc24be49b69bf31abdb1db79c1ba5712bf0eefe37bbd8a6c31a7169a8ae935a\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:shot:1:1-1:1\",\n        \"semanticType\": \"Shot\",\n        \"kind\": \"Shot\",\n        \"name\": \"Shot 1\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:1\",\n        \"displayNumber\": null,\n        \"action\": \"reuse\",\n        \"reason\": \"EXACT_RECEIPT\",\n        \"objectId\": \"39661083-e353-4a6f-af5e-ee23f92fe1bb\",\n        \"revisionId\": \"287cc4ad-5f3a-44b6-9653-f3faa23d23bb\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":5,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"你好\\\",\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\",\\\"sourceLineOrder\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"index\\\":0,\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"你好\\\",\\\"index\\\":1,\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}]}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:scene:1:1-1\",\n            \"role\": \"scene\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n            \"role\": \"character\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character-variant:小林:常服\",\n            \"role\": \"variant\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location-variant:书房:日\",\n            \"role\": \"location-variant\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/0/scenes/0/shots/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"0214c878f762e3d97bf33ba2e7ec0e7fa666813c6c5debf1efddd9842bc3103f\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:2\",\n        \"semanticType\": \"Episode\",\n        \"kind\": \"Episode\",\n        \"name\": \"测试集\",\n        \"parentKey\": null,\n        \"displayNumber\": 2,\n        \"action\": \"reuse\",\n        \"reason\": \"EXACT_RECEIPT\",\n        \"objectId\": \"8775662e-297b-4689-8aa2-b3e3a3816acf\",\n        \"revisionId\": \"85e2e669-0db1-4d6b-8654-a4519735c4af\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"ep_num\\\":2,\\\"scenes\\\":[{\\\"interior\\\":\\\"内\\\",\\\"location\\\":\\\"书房\\\",\\\"scene_num\\\":\\\"2-1\\\",\\\"shots\\\":[{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":5,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"再见\\\",\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\"}],\\\"time_of_day\\\":\\\"日\\\"}],\\\"title\\\":\\\"测试集\\\"}\"\n        },\n        \"refs\": [],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/1\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"80d57e3d71acbd7cfbd644db56e1741b8589d7cae378db6c52057bfe08a6104a\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:scene:2:2-1\",\n        \"semanticType\": \"StoryScene\",\n        \"kind\": \"Document\",\n        \"name\": \"2-1\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:2\",\n        \"displayNumber\": null,\n        \"action\": \"reuse\",\n        \"reason\": \"EXACT_RECEIPT\",\n        \"objectId\": \"e7c4a690-6d1e-43a9-be27-125202e990a2\",\n        \"revisionId\": \"13023fb7-f443-4e7d-877b-861bf19423e8\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"interior\\\":\\\"内\\\",\\\"location\\\":\\\"书房\\\",\\\"scene_num\\\":\\\"2-1\\\",\\\"shots\\\":[{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":5,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"再见\\\",\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\"}],\\\"time_of_day\\\":\\\"日\\\"}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n            \"role\": \"location\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/1/scenes/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"f494222d2077c3acdd72155806593045e810d34d1b2c4f3c116b953435640154\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:shot:2:2-1:1\",\n        \"semanticType\": \"Shot\",\n        \"kind\": \"Shot\",\n        \"name\": \"Shot 1\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:2\",\n        \"displayNumber\": null,\n        \"action\": \"reuse\",\n        \"reason\": \"EXACT_RECEIPT\",\n        \"objectId\": \"8dfe80ee-5093-43e9-9409-ca36bd757f64\",\n        \"revisionId\": \"043a19b2-e826-4baa-9db9-394c0c0121db\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":5,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"再见\\\",\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\",\\\"sourceLineOrder\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"index\\\":0,\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"再见\\\",\\\"index\\\":1,\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}]}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:scene:2:2-1\",\n            \"role\": \"scene\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n            \"role\": \"character\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character-variant:小林:常服\",\n            \"role\": \"variant\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location-variant:书房:日\",\n            \"role\": \"location-variant\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/1/scenes/0/shots/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"08bb483739d95b99cfe9aef37a28f73a6a4fae4a583f2663ce5e621e261318b9\"\n      }\n    ],\n    \"diagnostics\": [\n      {\n        \"severity\": \"warning\",\n        \"code\": \"POSITIONAL_SHOT_KEY\",\n        \"sourceKey\": \"bridge\",\n        \"path\": \"synthetic-export.json\",\n        \"pointer\": \"/episodes/0/scenes/0/shots/0\",\n        \"message\": \"Shot identity is positional because this format has no stable shot ID\"\n      },\n      {\n        \"severity\": \"warning\",\n        \"code\": \"POSITIONAL_SHOT_KEY\",\n        \"sourceKey\": \"bridge\",\n        \"path\": \"synthetic-export.json\",\n        \"pointer\": \"/episodes/1/scenes/0/shots/0\",\n        \"message\": \"Shot identity is positional because this format has no stable shot ID\"\n      }\n    ],\n    \"artifacts\": [\n      {\n        \"sourceKey\": \"bridge\",\n        \"path\": \"synthetic-export.json\",\n        \"contentHash\": \"9fcdd039c3813e981b49773538ca28c09cb1262afdb45818c5b634bab6dba9e9\"\n      }\n    ],\n    \"receiptId\": \"70bbc0f8-7fa4-4b94-a872-4ed2ff6d9a6d\",\n    \"planHash\": \"2a269dad57e63553246fe5fb854e707c2f992148808a22af01d3caa91088c049\"\n  },\n  \"replayReceiptId\": \"70bbc0f8-7fa4-4b94-a872-4ed2ff6d9a6d\",\n  \"sameReceipt\": true,\n  \"objectsAfter\": 10,\n  \"originalBytesEqual\": true,\n  \"selected\": [\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null,\n    null\n  ],\n  \"rejected\": {\n    \"projectId\": \"d400db87-49ad-42a2-a394-785606df3efd\",\n    \"branchId\": \"32e9f33b-84aa-45dc-bebf-5965a2d48046\",\n    \"namespace\": \"09c16f67-5754-491d-9916-cf315aebcc0b\",\n    \"sourceProject\": \"bridge-synthetic\",\n    \"sourceSnapshot\": \"two-episodes-v1\",\n    \"importerVersion\": \"p0c/1\",\n    \"canImport\": false,\n    \"items\": [\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n        \"semanticType\": \"Character\",\n        \"kind\": \"Character\",\n        \"name\": \"小林\",\n        \"parentKey\": null,\n        \"displayNumber\": null,\n        \"action\": \"reject\",\n        \"reason\": \"INVALID_SOURCE\",\n        \"objectId\": \"127966f4-1ed7-431b-b728-fde84b3327b0\",\n        \"revisionId\": \"87df8db6-cbed-466e-8239-ed421311b01e\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"name\\\":\\\"小林\\\",\\\"variants\\\":[\\\"常服\\\"]}\"\n        },\n        \"refs\": [],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/characters/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"eb16bd8a1959a57be030913a369fc47cb56f4b116c814d144eb52bac76de5d06\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character-variant:小林:常服\",\n        \"semanticType\": \"CharacterVariant\",\n        \"kind\": \"Variant\",\n        \"name\": \"常服\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n        \"displayNumber\": null,\n        \"action\": \"reject\",\n        \"reason\": \"INVALID_SOURCE\",\n        \"objectId\": \"941bf4c6-6207-4515-89ce-45adfb484a64\",\n        \"revisionId\": \"bc26217c-9a57-49c0-9d4f-551d83d4c856\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"name\\\":\\\"常服\\\"}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n            \"role\": \"parent\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/characters/0/variants/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"cd063efbdfaeeca2ca1c2b576192e3b1310bc9cb04a28230346b5f08cd243482\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n        \"semanticType\": \"Location\",\n        \"kind\": \"Location\",\n        \"name\": \"书房\",\n        \"parentKey\": null,\n        \"displayNumber\": null,\n        \"action\": \"reject\",\n        \"reason\": \"INVALID_SOURCE\",\n        \"objectId\": \"b75176cf-547c-42f2-86da-3cc75ba83be8\",\n        \"revisionId\": \"4ddb1ea3-c944-4ff7-a1d4-4d47e5f78be4\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"name\\\":\\\"书房\\\",\\\"variants\\\":[\\\"日\\\"]}\"\n        },\n        \"refs\": [],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/scenes/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"c61c8eaf0505538c9295e68499f16ff9215f11df7b586550b56b92572875d286\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location-variant:书房:日\",\n        \"semanticType\": \"LocationVariant\",\n        \"kind\": \"Variant\",\n        \"name\": \"日\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n        \"displayNumber\": null,\n        \"action\": \"reject\",\n        \"reason\": \"INVALID_SOURCE\",\n        \"objectId\": \"9afc560f-22ad-4de5-945c-4ddcbd28d115\",\n        \"revisionId\": \"c63e7e69-9b78-4a8b-b296-88ae79e1d263\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"name\\\":\\\"日\\\"}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n            \"role\": \"parent\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/scenes/0/variants/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"a5dec26d58c90f7228c8a5ec67f9722313debf5cd03c73bd6db1622155ef7f28\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:1\",\n        \"semanticType\": \"Episode\",\n        \"kind\": \"Episode\",\n        \"name\": \"测试集\",\n        \"parentKey\": null,\n        \"displayNumber\": 1,\n        \"action\": \"conflict\",\n        \"reason\": \"MAPPING_REVIEW_REQUIRED\",\n        \"objectId\": \"e29918f2-09db-46e8-baf5-17dd5b6d9848\",\n        \"revisionId\": \"607f700e-058d-4e33-b751-ce6c59fd76bc\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"ep_num\\\":1,\\\"scenes\\\":[{\\\"interior\\\":\\\"内\\\",\\\"location\\\":\\\"书房\\\",\\\"scene_num\\\":\\\"1-1\\\",\\\"shots\\\":[{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":-3,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"你好\\\",\\\"speaker\\\":\\\"未注册人物\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\"}],\\\"time_of_day\\\":\\\"日\\\"}],\\\"title\\\":\\\"测试集\\\"}\"\n        },\n        \"refs\": [],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"2719504973725cb10f5452bf489c4caba8fdca3d174f0c5ae0bb47a436eec35c\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:scene:1:1-1\",\n        \"semanticType\": \"StoryScene\",\n        \"kind\": \"Document\",\n        \"name\": \"1-1\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:1\",\n        \"displayNumber\": null,\n        \"action\": \"conflict\",\n        \"reason\": \"MAPPING_REVIEW_REQUIRED\",\n        \"objectId\": \"4ccd69b3-f598-4ad0-a96d-e236584bf6eb\",\n        \"revisionId\": \"267b90cd-95eb-43a6-8e22-6dd8c39b7bc0\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"interior\\\":\\\"内\\\",\\\"location\\\":\\\"书房\\\",\\\"scene_num\\\":\\\"1-1\\\",\\\"shots\\\":[{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":-3,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"你好\\\",\\\"speaker\\\":\\\"未注册人物\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\"}],\\\"time_of_day\\\":\\\"日\\\"}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n            \"role\": \"location\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/0/scenes/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"c4131c535ce3354131b8aea49fa11b01f15038743f0b63ca7ea678a43ffee089\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:shot:1:1-1:1\",\n        \"semanticType\": \"Shot\",\n        \"kind\": \"Shot\",\n        \"name\": \"Shot 1\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:1\",\n        \"displayNumber\": null,\n        \"action\": \"conflict\",\n        \"reason\": \"MAPPING_REVIEW_REQUIRED\",\n        \"objectId\": \"39661083-e353-4a6f-af5e-ee23f92fe1bb\",\n        \"revisionId\": \"287cc4ad-5f3a-44b6-9653-f3faa23d23bb\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":-3,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"你好\\\",\\\"speaker\\\":\\\"未注册人物\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\",\\\"sourceLineOrder\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"index\\\":0,\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"你好\\\",\\\"index\\\":1,\\\"speaker\\\":\\\"未注册人物\\\",\\\"type\\\":\\\"dialogue\\\"}]}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:scene:1:1-1\",\n            \"role\": \"scene\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n            \"role\": \"character\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character-variant:小林:常服\",\n            \"role\": \"variant\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location-variant:书房:日\",\n            \"role\": \"location-variant\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/0/scenes/0/shots/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"4183daa4b5fd772b34516951b4a9e14b03461f4018481962df22a690df7ac2e2\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:2\",\n        \"semanticType\": \"Episode\",\n        \"kind\": \"Episode\",\n        \"name\": \"测试集\",\n        \"parentKey\": null,\n        \"displayNumber\": 2,\n        \"action\": \"reject\",\n        \"reason\": \"INVALID_SOURCE\",\n        \"objectId\": \"8775662e-297b-4689-8aa2-b3e3a3816acf\",\n        \"revisionId\": \"85e2e669-0db1-4d6b-8654-a4519735c4af\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"ep_num\\\":2,\\\"scenes\\\":[{\\\"interior\\\":\\\"内\\\",\\\"location\\\":\\\"书房\\\",\\\"scene_num\\\":\\\"2-1\\\",\\\"shots\\\":[{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":5,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"再见\\\",\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\"}],\\\"time_of_day\\\":\\\"日\\\"}],\\\"title\\\":\\\"测试集\\\"}\"\n        },\n        \"refs\": [],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/1\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"80d57e3d71acbd7cfbd644db56e1741b8589d7cae378db6c52057bfe08a6104a\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:scene:2:2-1\",\n        \"semanticType\": \"StoryScene\",\n        \"kind\": \"Document\",\n        \"name\": \"2-1\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:2\",\n        \"displayNumber\": null,\n        \"action\": \"reject\",\n        \"reason\": \"INVALID_SOURCE\",\n        \"objectId\": \"e7c4a690-6d1e-43a9-be27-125202e990a2\",\n        \"revisionId\": \"13023fb7-f443-4e7d-877b-861bf19423e8\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"interior\\\":\\\"内\\\",\\\"location\\\":\\\"书房\\\",\\\"scene_num\\\":\\\"2-1\\\",\\\"shots\\\":[{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":5,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"再见\\\",\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\"}],\\\"time_of_day\\\":\\\"日\\\"}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location:书房\",\n            \"role\": \"location\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/1/scenes/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"f494222d2077c3acdd72155806593045e810d34d1b2c4f3c116b953435640154\"\n      },\n      {\n        \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:shot:2:2-1:1\",\n        \"semanticType\": \"Shot\",\n        \"kind\": \"Shot\",\n        \"name\": \"Shot 1\",\n        \"parentKey\": \"09c16f67-5754-491d-9916-cf315aebcc0b:episode:2\",\n        \"displayNumber\": null,\n        \"action\": \"reject\",\n        \"reason\": \"INVALID_SOURCE\",\n        \"objectId\": \"8dfe80ee-5093-43e9-9409-ca36bd757f64\",\n        \"revisionId\": \"043a19b2-e826-4baa-9db9-394c0c0121db\",\n        \"content\": {\n          \"schema\": \"text/v1\",\n          \"text\": \"{\\\"characters\\\":[{\\\"name\\\":\\\"小林\\\",\\\"variant\\\":\\\"常服\\\"}],\\\"duration\\\":5,\\\"lines\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"再见\\\",\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}],\\\"scene_variant\\\":\\\"日\\\",\\\"sourceLineOrder\\\":[{\\\"content\\\":\\\"小林推门\\\",\\\"index\\\":0,\\\"type\\\":\\\"action\\\"},{\\\"content\\\":\\\"再见\\\",\\\"index\\\":1,\\\"speaker\\\":\\\"小林\\\",\\\"type\\\":\\\"dialogue\\\"}]}\"\n        },\n        \"refs\": [\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:scene:2:2-1\",\n            \"role\": \"scene\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character:小林\",\n            \"role\": \"character\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:character-variant:小林:常服\",\n            \"role\": \"variant\"\n          },\n          {\n            \"key\": \"09c16f67-5754-491d-9916-cf315aebcc0b:location-variant:书房:日\",\n            \"role\": \"location-variant\"\n          }\n        ],\n        \"locator\": {\n          \"sourceKey\": \"bridge\",\n          \"path\": \"synthetic-export.json\",\n          \"pointer\": \"/episodes/1/scenes/0/shots/0\"\n        },\n        \"sourceVersion\": null,\n        \"entityHash\": \"08bb483739d95b99cfe9aef37a28f73a6a4fae4a583f2663ce5e621e261318b9\"\n      }\n    ],\n    \"diagnostics\": [\n      {\n        \"severity\": \"error\",\n        \"code\": \"INVALID_DURATION\",\n        \"sourceKey\": \"bridge\",\n        \"path\": \"synthetic-export.json\",\n        \"pointer\": \"/episodes/0/scenes/0/shots/0/duration\",\n        \"message\": \"Duration must be finite and positive\"\n      },\n      {\n        \"severity\": \"error\",\n        \"code\": \"INVALID_SPEAKER\",\n        \"sourceKey\": \"bridge\",\n        \"path\": \"synthetic-export.json\",\n        \"pointer\": \"/episodes/0/scenes/0/shots/0/lines/1/speaker\",\n        \"message\": \"Dialogue speaker must be registered and present in this shot\"\n      },\n      {\n        \"severity\": \"warning\",\n        \"code\": \"LONG_DIALOGUE\",\n        \"sourceKey\": \"bridge\",\n        \"path\": \"synthetic-export.json\",\n        \"pointer\": \"/episodes/0/scenes/0/shots/0/lines/1/content\",\n        \"message\": \"Character-count duration heuristic requires review; original text was preserved\"\n      },\n      {\n        \"severity\": \"warning\",\n        \"code\": \"POSITIONAL_SHOT_KEY\",\n        \"sourceKey\": \"bridge\",\n        \"path\": \"synthetic-export.json\",\n        \"pointer\": \"/episodes/0/scenes/0/shots/0\",\n        \"message\": \"Shot identity is positional because this format has no stable shot ID\"\n      },\n      {\n        \"severity\": \"warning\",\n        \"code\": \"POSITIONAL_SHOT_KEY\",\n        \"sourceKey\": \"bridge\",\n        \"path\": \"synthetic-export.json\",\n        \"pointer\": \"/episodes/1/scenes/0/shots/0\",\n        \"message\": \"Shot identity is positional because this format has no stable shot ID\"\n      }\n    ],\n    \"artifacts\": [\n      {\n        \"sourceKey\": \"bridge\",\n        \"path\": \"synthetic-export.json\",\n        \"contentHash\": \"a57f7fc6a4f3bd396b43b0b37b4fed7a1d3791dafdd1cc084296ba264c99e55c\"\n      }\n    ],\n    \"receiptId\": null,\n    \"planHash\": \"f340e1cea9db9b91ee448a972f02affc41a2be344adf993a47c18e4d83795393\"\n  }\n}\n",
+    "stderr": "(node:48772) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+    "error": null
+  },
+  "controlledRecovery": {
+    "command": [
+      "node",
+      "docs/evidence/p2f/demo.mjs"
+    ],
+    "exitCode": 0,
+    "durationMs": 1463,
+    "stdout": "{\n  \"passed\": true,\n  \"scenarios\": [\n    {\n      \"mode\": \"takeover\",\n      \"schemaVersion\": 11,\n      \"command\": [\n        \"sandbox-exec\",\n        \"-p\",\n        \"(version 1)(allow default)(deny network*)(deny file-read* (subpath \\\"/private/tmp/p0b-tH8ORz\\\"))\",\n        \"/usr/local/Cellar/node@22/22.23.2_1/bin/node\",\n        \"/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p2f/restore.mjs\",\n        \"/private/tmp/p2f-offline-RqtzBf/takeover-backup\",\n        \"/private/tmp/p2f-offline-RqtzBf/takeover-restored\",\n        \"/private/tmp/p0b-tH8ORz/2fd5a565-a78b-4750-8e9a-8d5cb02d233f\",\n        \"/private/tmp/p2f-offline-RqtzBf/takeover-expected.json\"\n      ],\n      \"exitCode\": 0,\n      \"stdout\": \"{\\\"passed\\\":true,\\\"originalReadDenied\\\":true,\\\"networkDenied\\\":true,\\\"allInitialFactsAndBlobsEqual\\\":true,\\\"oldSessionDisabled\\\":true,\\\"statuses\\\":{\\\"success\\\":\\\"succeeded\\\",\\\"failed\\\":\\\"failed\\\",\\\"claimed\\\":\\\"reserved\\\",\\\"unknown\\\":\\\"unknown\\\",\\\"formed\\\":\\\"submitted\\\",\\\"cancelled\\\":\\\"cancel_requested\\\",\\\"late\\\":\\\"late\\\"},\\\"claimedReconciled\\\":\\\"cancelled\\\",\\\"formedRecovered\\\":\\\"late\\\",\\\"unrelatedContinued\\\":{\\\"attemptId\\\":\\\"ad70518f-cd91-42b0-a2ee-9cd2fd4c702f\\\",\\\"status\\\":\\\"succeeded\\\",\\\"candidateId\\\":\\\"b419401f-aa65-4eff-99dd-5513cc362416\\\",\\\"revisionId\\\":\\\"df197015-c8cf-415e-8a57-02c0e5964c45\\\",\\\"contentHash\\\":\\\"5038229ef9bfb0d60380b462995bd19fb0f4a149365ed75bb686daba401d8547\\\",\\\"late\\\":false,\\\"reason\\\":\\\"current\\\",\\\"provenance\\\":{\\\"executorId\\\":\\\"mock-text\\\",\\\"adapterVersion\\\":\\\"1\\\",\\\"cliVersion\\\":\\\"1\\\",\\\"model\\\":\\\"synthetic\\\",\\\"sessionId\\\":null},\\\"usage\\\":null,\\\"amount\\\":null,\\\"executionPermission\\\":\\\"none\\\"},\\\"manualRevision\\\":\\\"f8d12725-06d0-49de-9299-c8fb08f3d1bc\\\",\\\"explicitRedelegation\\\":{\\\"attemptId\\\":\\\"eb11df5a-6090-4dd9-9606-be27e6464dd6\\\",\\\"status\\\":\\\"succeeded\\\",\\\"candidateId\\\":\\\"5e42c3da-eef5-46ee-b4fa-abb5deaf7dc0\\\",\\\"revisionId\\\":\\\"e4fc2af5-2642-4dd4-a720-eeb2b950c646\\\",\\\"contentHash\\\":\\\"5038229ef9bfb0d60380b462995bd19fb0f4a149365ed75bb686daba401d8547\\\",\\\"late\\\":false,\\\"reason\\\":\\\"current\\\",\\\"provenance\\\":{\\\"executorId\\\":\\\"mock-text\\\",\\\"adapterVersion\\\":\\\"1\\\",\\\"cliVersion\\\":\\\"1\\\",\\\"model\\\":\\\"synthetic\\\",\\\"sessionId\\\":null},\\\"usage\\\":null,\\\"amount\\\":null,\\\"executionPermission\\\":\\\"none\\\"},\\\"unknownNeverResubmitted\\\":true,\\\"successNeverRepeated\\\":true,\\\"selectionUnchanged\\\":true}\\n\",\n      \"stderr\": \"(node:48774) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\n(Use `node --trace-warnings ...` to show where the warning was created)\\n\",\n      \"error\": null\n    },\n    {\n      \"mode\": \"narrow\",\n      \"schemaVersion\": 11,\n      \"command\": [\n        \"sandbox-exec\",\n        \"-p\",\n        \"(version 1)(allow default)(deny network*)(deny file-read* (subpath \\\"/private/tmp/p0b-iFZcIf\\\"))\",\n        \"/usr/local/Cellar/node@22/22.23.2_1/bin/node\",\n        \"/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p2f/restore.mjs\",\n        \"/private/tmp/p2f-offline-RqtzBf/narrow-backup\",\n        \"/private/tmp/p2f-offline-RqtzBf/narrow-restored\",\n        \"/private/tmp/p0b-iFZcIf/d6359601-1887-46d4-bc67-986958251203\",\n        \"/private/tmp/p2f-offline-RqtzBf/narrow-expected.json\"\n      ],\n      \"exitCode\": 0,\n      \"stdout\": \"{\\\"passed\\\":true,\\\"originalReadDenied\\\":true,\\\"networkDenied\\\":true,\\\"allInitialFactsAndBlobsEqual\\\":true,\\\"oldSessionDisabled\\\":true,\\\"statuses\\\":{\\\"success\\\":\\\"succeeded\\\",\\\"failed\\\":\\\"failed\\\",\\\"claimed\\\":\\\"reserved\\\",\\\"unknown\\\":\\\"unknown\\\",\\\"formed\\\":\\\"submitted\\\",\\\"cancelled\\\":\\\"cancel_requested\\\",\\\"late\\\":\\\"late\\\"},\\\"claimedReconciled\\\":\\\"cancelled\\\",\\\"formedRecovered\\\":\\\"late\\\",\\\"unrelatedContinued\\\":{\\\"attemptId\\\":\\\"0412713f-6f38-48db-a67f-d7932949dbd3\\\",\\\"status\\\":\\\"succeeded\\\",\\\"candidateId\\\":\\\"34bdc7e0-7689-4773-a805-0b9fdd0cf2e3\\\",\\\"revisionId\\\":\\\"dc158bec-56fc-42e5-8079-617cb298216c\\\",\\\"contentHash\\\":\\\"5038229ef9bfb0d60380b462995bd19fb0f4a149365ed75bb686daba401d8547\\\",\\\"late\\\":false,\\\"reason\\\":\\\"current\\\",\\\"provenance\\\":{\\\"executorId\\\":\\\"mock-text\\\",\\\"adapterVersion\\\":\\\"1\\\",\\\"cliVersion\\\":\\\"1\\\",\\\"model\\\":\\\"synthetic\\\",\\\"sessionId\\\":null},\\\"usage\\\":null,\\\"amount\\\":null,\\\"executionPermission\\\":\\\"none\\\"},\\\"manualRevision\\\":\\\"9911829d-bb64-4c42-a41d-385ffe54282f\\\",\\\"explicitRedelegation\\\":{\\\"attemptId\\\":\\\"e8d30821-c203-4191-99ee-c754c4dfc591\\\",\\\"status\\\":\\\"succeeded\\\",\\\"candidateId\\\":\\\"cc37319d-9919-4d9d-97d9-fffb34e69c22\\\",\\\"revisionId\\\":\\\"fca0412f-c4b7-4a9a-ad07-8ce169e7e4d3\\\",\\\"contentHash\\\":\\\"5038229ef9bfb0d60380b462995bd19fb0f4a149365ed75bb686daba401d8547\\\",\\\"late\\\":false,\\\"reason\\\":\\\"current\\\",\\\"provenance\\\":{\\\"executorId\\\":\\\"mock-text\\\",\\\"adapterVersion\\\":\\\"1\\\",\\\"cliVersion\\\":\\\"1\\\",\\\"model\\\":\\\"synthetic\\\",\\\"sessionId\\\":null},\\\"usage\\\":null,\\\"amount\\\":null,\\\"executionPermission\\\":\\\"none\\\"},\\\"unknownNeverResubmitted\\\":true,\\\"successNeverRepeated\\\":true,\\\"selectionUnchanged\\\":true}\\n\",\n      \"stderr\": \"(node:48775) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\n(Use `node --trace-warnings ...` to show where the warning was created)\\n\",\n      \"error\": null\n    }\n  ],\n  \"limits\": [\n    \"Synthetic mock continuation only; external unknown is never resubmitted.\",\n    \"Lost model sessions are not required for fact recovery.\",\n    \"New delegation and added call capacity require an explicit trusted member record.\"\n  ]\n}\n",
+    "stderr": "(node:48773) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+    "error": null
+  },
+  "mutations": [
+    {
+      "name": "allow source from other Episode",
+      "from": "if(d.parentId!==episodeId) fail('SHOT_SOURCE_SCOPE_MISMATCH');",
+      "to": "",
+      "pattern": "rejects wrong project",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=rejects wrong project",
+        "tests/shots.test.mjs"
+      ],
+      "exitCode": 1,
+      "durationMs": 317,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=4\n# (node:48777) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts\nnot ok 1 - P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts\n  ---\n  duration_ms: 50.726078\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-MhDWy4/tests/shots.test.mjs:50:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    code: 'SHOT_SOURCE_SCOPE_MISMATCH'\n  operator: 'throws'\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-MhDWy4/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-MhDWy4/tests/shots.test.mjs:66:37)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 205.121639\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "accept stale document organization",
+      "from": "if(d.version!==s.documentVersion) fail('VERSION_CONFLICT',{currentVersion:d.version});",
+      "to": "",
+      "pattern": "rejects wrong project",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=rejects wrong project",
+        "tests/shots.test.mjs"
+      ],
+      "exitCode": 1,
+      "durationMs": 331,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=10\n# (node:48779) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts\nnot ok 1 - P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts\n  ---\n  duration_ms: 58.520264\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-3SUcUw/tests/shots.test.mjs:50:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    code: 'VERSION_CONFLICT'\n  operator: 'throws'\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-3SUcUw/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-3SUcUw/tests/shots.test.mjs:66:37)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 224.219932\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "accept incorrect source text",
+      "from": "if(text.slice(s.start,s.end).join('')!==s.text) fail('SHOT_SOURCE_TEXT_MISMATCH');",
+      "to": "",
+      "pattern": "rejects wrong project",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=rejects wrong project",
+        "tests/shots.test.mjs"
+      ],
+      "exitCode": 1,
+      "durationMs": 297,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=7\n# (node:48781) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts\nnot ok 1 - P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts\n  ---\n  duration_ms: 57.249237\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-y5BLGW/tests/shots.test.mjs:50:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    code: 'SHOT_SOURCE_TEXT_MISMATCH'\n  operator: 'throws'\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-y5BLGW/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-y5BLGW/tests/shots.test.mjs:66:37)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 195.342698\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "accept incorrect content hash",
+      "from": "if(r.contentHash!==s.contentHash) fail('SHOT_SOURCE_HASH_MISMATCH');",
+      "to": "",
+      "pattern": "rejects wrong project",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=rejects wrong project",
+        "tests/shots.test.mjs"
+      ],
+      "exitCode": 1,
+      "durationMs": 315,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=6\n# (node:48783) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts\nnot ok 1 - P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts\n  ---\n  duration_ms: 54.147224\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-kT9WMk/tests/shots.test.mjs:50:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    code: 'SHOT_SOURCE_HASH_MISMATCH'\n  operator: 'throws'\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-kT9WMk/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-kT9WMk/tests/shots.test.mjs:66:37)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 185.63345\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "ignore Shot optimistic baseline",
+      "from": "if(o.version!==c.expectedVersion) fail('VERSION_CONFLICT',{currentVersion:o.version});",
+      "to": "",
+      "pattern": "immutable source legacy",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=immutable source legacy",
+        "tests/shots.test.mjs"
+      ],
+      "exitCode": 1,
+      "durationMs": 386,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=3\n# (node:48785) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: P3a immutable source legacy binding and stale Shot baseline preserve historical revisions and receipts\nnot ok 1 - P3a immutable source legacy binding and stale Shot baseline preserve historical revisions and receipts\n  ---\n  duration_ms: 126.743688\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-eJzJWp/tests/shots.test.mjs:75:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n      Comparison {\n    +   code: 'SHOT_SOURCE_ALREADY_BOUND'\n    -   code: 'VERSION_CONFLICT'\n      }\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    code: 'VERSION_CONFLICT'\n  actual:\n  error: 'SHOT_SOURCE_ALREADY_BOUND'\n  stack: |-\n    fail (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-eJzJWp/src/contracts.mjs:6:48)\n    executeShot (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-eJzJWp/src/shots.mjs:92:82)\n    #execute (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-eJzJWp/src/core.mjs:412:18)\n    Core.execute (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-eJzJWp/src/core.mjs:293:25)\n    assert.throws.code (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-eJzJWp/tests/shots.test.mjs:83:28)\n    getActual (node:assert:609:5)\n    throws (node:assert:757:24)\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-eJzJWp/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-eJzJWp/tests/shots.test.mjs:83:10)\n    async Test.run (node:internal/test_runner/test:1054:7)\n  operator: 'throws'\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-eJzJWp/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-eJzJWp/tests/shots.test.mjs:83:10)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 272.262963\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "invalidate unrelated source spans",
+      "from": "s.start<q.range.end&&q.range.start<s.end",
+      "to": "true",
+      "pattern": "stable source survives",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=stable source survives",
+        "tests/shots.test.mjs"
+      ],
+      "exitCode": 1,
+      "durationMs": 326,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=20\n# (node:48787) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: P3a zero Episode stable source survives rename order head and document reorganization\nnot ok 1 - P3a zero Episode stable source survives rename order head and document reorganization\n  ---\n  duration_ms: 36.491025\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-Y7FUU2/tests/shots.test.mjs:22:35'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-Y7FUU2/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-Y7FUU2/tests/shots.test.mjs:35:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: P3a serial stable source survives rename order head and document reorganization\nnot ok 2 - P3a serial stable source survives rename order head and document reorganization\n  ---\n  duration_ms: 35.111582\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-Y7FUU2/tests/shots.test.mjs:22:35'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    2 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 2\n  operator: 'strictEqual'\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-Y7FUU2/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-Y7FUU2/tests/shots.test.mjs:35:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 0\n# fail 2\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 220.524264\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "backup trusts forged metadata without reading bytes",
+      "from": "if(readContent) checkContent(s,{contentHash:r.content_hash,content:readContent(r.content_hash)});",
+      "to": "",
+      "pattern": "backup rechecks exact source bytes",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=backup rechecks exact source bytes",
+        "tests/shots.test.mjs"
+      ],
+      "exitCode": 1,
+      "durationMs": 330,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=1\n# (node:48789) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: P3a backup rechecks exact source bytes even when receipt and event agree\nnot ok 1 - P3a backup rechecks exact source bytes even when receipt and event agree\n  ---\n  duration_ms: 56.285136\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-HaqbUK/tests/shots.test.mjs:163:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    code: 'SHOT_SOURCE_TEXT_MISMATCH'\n  operator: 'throws'\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-HaqbUK/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-HaqbUK/tests/shots.test.mjs:172:12)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 209.260858\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "source silently follows newest head",
+      "from": "const r=revision(db,s.revisionId,s.documentId); checkContent(s,r);",
+      "to": "const r=revision(db,db.prepare('SELECT head FROM branch_objects WHERE object_id=?').get(s.documentId).head,s.documentId); checkContent(s,r);",
+      "pattern": "old exact Revision",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=old exact Revision",
+        "tests/shots.test.mjs"
+      ],
+      "exitCode": 1,
+      "durationMs": 283,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=0\n# (node:48791) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: P3a new Shot can explicitly use an old exact Revision after the head changes\nnot ok 1 - P3a new Shot can explicitly use an old exact Revision after the head changes\n  ---\n  duration_ms: 23.956217\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-U20HTy/tests/shots.test.mjs:191:1'\n  failureType: 'testCodeFailure'\n  error: 'SHOT_SOURCE_HASH_MISMATCH'\n  code: 'SHOT_SOURCE_HASH_MISMATCH'\n  stack: |-\n    fail (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-U20HTy/src/contracts.mjs:6:48)\n    checkContent (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-U20HTy/src/shots.mjs:50:37)\n    resolveSource (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-U20HTy/src/shots.mjs:60:125)\n    executeShot (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-U20HTy/src/shots.mjs:93:18)\n    #execute (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-U20HTy/src/core.mjs:412:18)\n    Core.execute (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-U20HTy/src/core.mjs:293:25)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-mutation-U20HTy/tests/shots.test.mjs:194:21)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 175.916856\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    }
+  ],
+  "regressionSelection": {
+    "smokePattern": "duplicate display numbers across projects|command replay is canonical|immutable content and decision history survive|event failure rolls back approval|candidate, preview, approval and adoption remain independent",
+    "reason": "Additive v11 schema and backup closure: current behaviors including old schema upgrades and P0/P1/P2 faults; targeted Shot transaction, concurrent migration and write races; populated OS isolated old/new backup continuation. No changes to old SQLite lock/sidecar strategy.",
+    "notRun": [
+      "Historical P0 100-round stress",
+      "Full P1f/P2i nested combination",
+      "Real model or media calls",
+      "New UI/browser gate (no UI change)"
+    ]
+  },
+  "limits": [
+    "Legacy Episode Shot source remains explicitly unbound until a separate exact binding command.",
+    "One immutable source span per Shot; no rebind, complete VisualPlan, media schema or UI.",
+    "Impact query describes exact dependencies and optional original-coordinate overlap; it does not infer diffs, invalidate selections or schedule work."
+  ]
+}

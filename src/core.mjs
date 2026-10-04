@@ -1,3 +1,4 @@
+import { shotSchema, shotCommands, shotQueries, validateShotCommand, validateShotQuery, executeShot, queryShot } from './shots.mjs';
 import { controlSchema, controlCommands, controlQueries, validateControlCommand, validateControlQuery, validateControlPermissions, validateExecutionPolicy, authorizeControl, executeControl, queryControl } from './control.mjs';
 import { controlledCommands, validateControlledCommand, executeControlled, queryDispatch, authorizeControlled } from './execution-control.mjs';
 import { executionSchema, executionCommands, executionQueries, validateExecutionCommand, validateExecutionQuery, authorizeExecution, executeExecution, queryExecution, executionResponse } from './execution.mjs';
@@ -26,6 +27,7 @@ const parents = {
 const kinds = Object.keys(parents);
 const commands = ['createProject', 'renameProject', 'createObject', 'renameObject'];
 function validateCommand(c) {
+  if (plain(c) && shotCommands.includes(c.type)) return validateShotCommand(c);
   if (plain(c) && controlledCommands.includes(c.type)) return validateControlledCommand(c);
   if (plain(c) && controlCommands.includes(c.type)) return validateControlCommand(c);
   if (plain(c) && executionCommands.includes(c.type)) return validateExecutionCommand(c);
@@ -58,6 +60,7 @@ function validateCommand(c) {
   return hash(canonical(c));
 }
 function validateQuery(q) {
+  if (plain(q) && shotQueries.includes(q.type)) return validateShotQuery(q);
   if (plain(q) && controlQueries.includes(q.type)) return validateControlQuery(q);
   if (plain(q) && executionQueries.includes(q.type)) return validateExecutionQuery(q);
   if (plain(q) && candidateQueries.includes(q.type)) return validateCandidateQuery(q);
@@ -145,12 +148,12 @@ export class Core {
             if (db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n) {
               fail('UNSUPPORTED_SCHEMA');
             }
-            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema + executionSchema + controlSchema);
-          } else if (![1,2,3,4,5,6,7,8,9,10].includes(version)) fail('UNSUPPORTED_SCHEMA');
+            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema + executionSchema + controlSchema + shotSchema);
+          } else if (![1,2,3,4,5,6,7,8,9,10,11].includes(version)) fail('UNSUPPORTED_SCHEMA');
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
         db.exec('PRAGMA journal_mode=WAL');
-      } else if (![1,2,3,4,5,6,7,8,9,10].includes(version)) fail('UNSUPPORTED_SCHEMA');
+      } else if (![1,2,3,4,5,6,7,8,9,10,11].includes(version)) fail('UNSUPPORTED_SCHEMA');
       // Additive local schema upgrade; never import donor data or rewrite P0a receipts.
       if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 1) {
         db.exec('BEGIN IMMEDIATE');
@@ -230,6 +233,15 @@ export class Core {
           const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();
           if(owner && owner.id!==projectId) fail('PROJECT_MISMATCH');
           if(db.prepare('PRAGMA user_version').get().user_version===9) db.exec(controlSchema);
+          db.exec('COMMIT');
+        } catch(error) { db.exec('ROLLBACK');throw error; }
+      }
+      if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 10) {
+        db.exec('BEGIN IMMEDIATE');
+        try {
+          const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();
+          if(owner && owner.id!==projectId) fail('PROJECT_MISMATCH');
+          if(db.prepare('PRAGMA user_version').get().user_version===10) db.exec(shotSchema);
           db.exec('COMMIT');
         } catch(error) { db.exec('ROLLBACK');throw error; }
       }
@@ -396,6 +408,8 @@ export class Core {
           db.prepare('INSERT INTO objects VALUES (?, ?, ?, ?, ?, ?, 1)').run(
             objectId, projectId, p.kind, p.name, p.displayNumber ?? null, parentId);
           result = this.#object(db, objectId, projectId);
+        } else if (shotCommands.includes(type)) {
+          result=executeShot(db,command);
         } else if (controlCommands.includes(type)) {
           result=executeControl(db,command,controller);
         } else if ([...executionCommands,...controlledCommands].includes(type)) {
@@ -456,6 +470,7 @@ export class Core {
       const project = this.#project(db, projectId);
       if(agent)authorizeAgent(db,agent,tool);
       const author=sessionToken===undefined?null:memberAuthor(db,sessionToken);
+      if (shotQueries.includes(type)) return queryShot(db,query);
       if (controlQueries.includes(type)) return queryControl(db,query);
       if (executionQueries.includes(type)) {
         const result=queryExecution(db,query);

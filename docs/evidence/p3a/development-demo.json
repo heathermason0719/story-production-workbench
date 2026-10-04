@@ -1,0 +1,28 @@
+{
+  "passed": false,
+  "scenarios": [
+    {
+      "serial": false,
+      "version": 10,
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-3dkij4\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p3a/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-Orhvm3/short-v10-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-Orhvm3/short-v10-restored",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-3dkij4/a9bf1e61-5d11-4d38-b313-0c4a4304b225",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-Orhvm3/short-v10.json"
+      ],
+      "exitCode": 71,
+      "stdout": "",
+      "stderr": "sandbox-exec: sandbox_apply: Operation not permitted\n",
+      "error": null
+    }
+  ],
+  "error": {
+    "message": "{\"serial\":false,\"version\":10,\"command\":[\"sandbox-exec\",\"-p\",\"(version 1)(allow default)(deny network*)(deny file-read* (subpath \\\"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-3dkij4\\\"))\",\"/usr/local/Cellar/node@22/22.23.2_1/bin/node\",\"/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p3a/restore.mjs\",\"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-Orhvm3/short-v10-backup\",\"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-Orhvm3/short-v10-restored\",\"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-3dkij4/a9bf1e61-5d11-4d38-b313-0c4a4304b225\",\"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-Orhvm3/short-v10.json\"],\"exitCode\":71,\"stdout\":\"\",\"stderr\":\"sandbox-exec: sandbox_apply: Operation not permitted\\n\",\"error\":null}\n\n71 !== 0\n",
+    "stack": "AssertionError [ERR_ASSERTION]: {\"serial\":false,\"version\":10,\"command\":[\"sandbox-exec\",\"-p\",\"(version 1)(allow default)(deny network*)(deny file-read* (subpath \\\"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-3dkij4\\\"))\",\"/usr/local/Cellar/node@22/22.23.2_1/bin/node\",\"/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p3a/restore.mjs\",\"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-Orhvm3/short-v10-backup\",\"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-Orhvm3/short-v10-restored\",\"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-3dkij4/a9bf1e61-5d11-4d38-b313-0c4a4304b225\",\"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p3a-recovery-Orhvm3/short-v10.json\"],\"exitCode\":71,\"stdout\":\"\",\"stderr\":\"sandbox-exec: sandbox_apply: Operation not permitted\\n\",\"error\":null}\n\n71 !== 0\n\n    at file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p3a/demo.mjs:53:14"
+  }
+}

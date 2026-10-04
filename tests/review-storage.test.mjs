@@ -90,12 +90,12 @@ test('additive P0a schema upgrade preserves object, receipt and event bytes',asy
   // Reconstruct the actual v1 boundary by removing only new empty P0b tables and its branch command.
   db.exec('PRAGMA foreign_keys=OFF');
   db.exec("DELETE FROM events WHERE type='createBranch'; DELETE FROM receipts WHERE command_id NOT IN (SELECT command_id FROM events)");
-  for(const table of ['execution_deliveries','execution_dispatch_events','execution_dispatches','production_authorizations','control_conflicts','control_records','execution_events','execution_artifacts','execution_attempts','execution_work_items','execution_runs','agent_candidates','context_snapshots','edit_conflicts','working_drafts','creative_directions','document_purposes','episode_positions','import_mappings','import_entities','import_receipts','source_artifacts','import_namespaces','selection_history','decisions','approval_grants','review_sessions','review_members','branch_objects','revisions','branches']) db.exec(`DROP TABLE ${table}`);
+  for(const table of ['shot_sources','shot_positions','execution_deliveries','execution_dispatch_events','execution_dispatches','production_authorizations','control_conflicts','control_records','execution_events','execution_artifacts','execution_attempts','execution_work_items','execution_runs','agent_candidates','context_snapshots','edit_conflicts','working_drafts','creative_directions','document_purposes','episode_positions','import_mappings','import_entities','import_receipts','source_artifacts','import_namespaces','selection_history','decisions','approval_grants','review_sessions','review_members','branch_objects','revisions','branches']) db.exec(`DROP TABLE ${table}`);
   db.exec('PRAGMA user_version=1');
   const legacy=['projects','objects','receipts','events'].map(table=>JSON.stringify(db.prepare(`SELECT * FROM ${table}`).all()));
   const result=new Core(s.root).query({projectId:s.projectId,type:'object',objectId});
   assert.equal(result.objectId,objectId);
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version,10);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version,11);
   assert.deepEqual(['projects','objects','receipts','events'].map(table=>JSON.stringify(db.prepare(`SELECT * FROM ${table}`).all())),legacy);
   assert.ok(before[1].includes(objectId));
 });

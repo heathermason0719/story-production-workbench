@@ -259,3 +259,12 @@ P2h接入检查发现旧适配器固定Low及合成改写指令，不能代表�
 调度器定期读取已有 Run，policy 从原创建事件恢复。每次推进使用 `controlledExecutionHost` 和 `runControlledStep`，固定本机 mock，控制/输入/额度再由原事务校验。活动句柄仅用于本宿主生命周期，页面关闭无影响；宿主消失后 submitted 显示待核对，不能靠浏览器内存或模型会话继续。请求重放以原命令 ID、冻结快照中的完整请求及原 Run 关联校验，不形成第二份任务状态。共享额度视图从全项目 dispatch 计算。
 
 现有比较与人审不重写。UI 轮询只更新控制/执行区域；明确点击准确候选才刷新文档并定位指定 Revision，保留未提交编辑的离开保护。重连重新查询默认/覆盖/授权/事件/候选；人审批发挑战需重新生成。备份沿现有 v10 保全全部新增记录，无新格式或恢复迁移。P2g 的 mock 与后续真实执行器入口分离，本轮没有扩展真实模型调用权限。
+
+
+## P3a 双形态 Shot 最小实现
+
+[shots.mjs](../src/shots.mjs)经原Core命令/查询分派，在原SQLite事务内校验明确Episode或项目级归属、Document组织版本、准确剧本Revision/blob与码点选段。新建Shot可无父Episode；旧createObject/导入的Episode限制保持兼容。没有新服务、事实源、依赖库、Agent权限或媒体执行器。
+
+v11增加不可变shot_sources（Shot/Revision索引、延期核验的收据外键、冻结source payload）及shot_positions。对象版本复用原objects.version，使改名/编号/排序/首次绑定共享CAS；位置允许并列，不用编号或位置制造身份。来源引用不可变Revision，不受head/selection/文档重新组织影响。inspectShotImpact按准确Revision索引和可选原坐标区间读取，不改原修订影响API。选择单一不可变来源范围是本包最小实现，不提前冻结VisualPlan或多源映射设计。
+
+v10→v11在BEGIN IMMEDIATE中核项目身份和锁后版本，仅加空结构；旧版本沿已支持升级链进入。备份精确白名单扩至v11，同时校验历史来源与收据/事件和实际blob片段；不以当前Document用途/父关系重解释历史。恢复先保全旧schema与事实，Core首次打开再升级；会话/批准/执行lease禁用规则保持。验收覆盖v1～v10原包、四进程首次升级、八进程同键重放、双写者旧基线竞争、DDL及写入后段故障，以及两形态v10/v11的OS隔离恢复后继续Core操作。未修改原锁/sidecar、P2控制或执行算法。

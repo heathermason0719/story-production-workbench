@@ -47,7 +47,7 @@ test('control restoring default content creates a new record and redelegation re
 
 test('control v9 migration and backup preserve history while old member sessions stay disabled',t=>{
   const s=controlFixture(t),dir=join(s.root,s.projectId),db=new DatabaseSync(join(dir,'metadata.sqlite'));
-  db.exec('DROP TABLE execution_deliveries; DROP TABLE execution_dispatch_events; DROP TABLE execution_dispatches; DROP TABLE production_authorizations; DROP TABLE control_conflicts; DROP TABLE control_records; PRAGMA user_version=9;');db.close();
+  db.exec('DROP TABLE shot_sources; DROP TABLE shot_positions; DROP TABLE execution_deliveries; DROP TABLE execution_dispatch_events; DROP TABLE execution_dispatches; DROP TABLE production_authorizations; DROP TABLE control_conflicts; DROP TABLE control_records; PRAGMA user_version=9;');db.close();
   const before=facts(dir),bytes=contentBytes(dir),old=join(s.root,'v9');
   assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:old}).schemaVersion,9);
   assert.deepEqual(facts(restoreBackup({backup:old,destination:join(s.root,'old-restore')}).projectDirectory),before);
@@ -55,7 +55,7 @@ test('control v9 migration and backup preserve history while old member sessions
   for(const [table,rows]of Object.entries(before))if(!['receipts','events','sqlite_sequence'].includes(table))assert.deepEqual(facts(dir)[table],rows);
   assert.deepEqual(contentBytes(dir),bytes);
   const expected=s.current(),backup=join(s.root,'v10'),restoredRoot=join(s.root,'restored');
-  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,10);
+  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,11);
   restoreBackup({backup,destination:restoredRoot});const restored=new Core(restoredRoot);
   assert.deepEqual(restored.query({projectId:s.projectId,type:'projectControl'}),expected);
   assert.throws(()=>restored.controlHost(s.permissions).execute(s.command('setCreationContract',{text:'旧会话',rules:[s.rule],restoredFrom:null},{expectedVersion:2}),s.session),{code:'INVALID_MEMBER_SESSION'});

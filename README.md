@@ -120,3 +120,6 @@ node src/backup-cli.mjs restore <备份目录> <不存在的新存储根>
 P1a提供显式文档用途、作品归属、可选分集关联与独立顺序。短片可直接在Project下创建剧本文档，无需Episode；连载在同一核心上增加分集。普通命令/查询仍走Core或本机JSON CLI，`createDocument`等请求及查询格式见[P1a合同](docs/domain.md#p1a-创作文档与作者合同)。可信应用宿主可用`executeHumanRevision(command, sessionToken)`保存带成员身份的人工候选；会话由原受信OS成员宿主建立，普通JSON CLI不能自报human作者。保存不代表批准/采用。
 
 `node docs/evidence/p1a/demo.mjs`演示零集短片和60集合成连载的同一修订/人审基础以及禁原根、禁网络恢复；`npm run evidence:p1a`运行相关验收，需macOS sandbox-exec。旧v1～v3对象升级不猜用途/顺序、不改旧作者；旧备份可原样恢复，P1a组织事实随备份保存，P1d草稿/方向扩展为v5，P1e成员草稿与冲突保留扩展为v6；旧v4/v5升级保留旧事实。范围与结果见[E18](docs/evidence/README.md#e18-p1a-创作文档与作者合同)。
+
+
+本机Core/JSON CLI另提供双形态Shot工程入口：`createShot`可在零Episode短片或明确所选Episode下保存镜头，绑定准确剧本Revision及码点来源范围；改名、排序、剧本新稿不改旧来源。`shot`/`shots`/`inspectShotImpact`查询可重开读取，备份包含这些事实。命令字段与旧Episode镜头兼容边界见[P3a合同](docs/domain.md#p3a-双形态-shot-与准确来源合同)，`npm run evidence:p3a`复现合成验收。此入口尚无镜头UI、完整视听方案或媒体生成。
