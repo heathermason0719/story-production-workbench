@@ -1,0 +1,44 @@
+
+> story-production-workbench@0.0.0 evidence:p4a09
+> node docs/evidence/p4a09/verify.mjs docs/evidence/p4a09/acceptance
+
+{
+  "results": {
+    "engineeringPassed": true,
+    "gatePassed": false,
+    "realCreativeSamples": false,
+    "status": "pending-authorized-real-image-samples",
+    "originalP4a08": "unchanged-pending",
+    "focused": {
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "countedAssertions": 254
+    },
+    "related": {
+      "tests": 26,
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "countedAssertions": 253
+    },
+    "suite": {
+      "tests": 284,
+      "passed": 284,
+      "failed": 0,
+      "skipped": 0,
+      "countedAssertions": 3025
+    },
+    "smoke": {
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "countedAssertions": 42
+    },
+    "mutationsDetected": 5
+  },
+  "targetUnchangedDuringRun": true,
+  "resultFile": "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4a09/acceptance/results.json"
+}

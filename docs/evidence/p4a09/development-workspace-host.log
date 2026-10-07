@@ -1,0 +1,25 @@
+TAP version 13
+# (node:22757) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: trusted local file HTTP entry, human confirmation and reopening false
+ok 1 - trusted local file HTTP entry, human confirmation and reopening false
+  ---
+  duration_ms: 331.778569
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=42
+# Subtest: trusted local file HTTP entry, human confirmation and reopening true
+ok 2 - trusted local file HTTP entry, human confirmation and reopening true
+  ---
+  duration_ms: 275.818313
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 761.348618

@@ -653,3 +653,17 @@ python3 -B docs/evidence/verify.py
 [恢复初验](p4a/development-recovery.json)发现授权查询缺稳定顺序，[浏览器初验](p4a/development-browser.json)发现新批次误继承旧复选目标；修复后[恢复](p4a/development-recovery-2.json)、[浏览器](p4a/development-browser-2.json)及最终统一验收通过。[全套初验](p4a/development-suite-initial.log)保留旧schema fixture尚未剥离新表及外层沙箱限制的失败。原始失败不覆盖；未为环境跳过Chrome/sandbox gate。未修改原SQLite锁/sidecar，不重复无关旧P0百轮或P1f/P2i完整阶段组合。
 
 [治理检查](p4a/governance.json)仍exit 1，仅供体根`.DS_Store`散列/mtime与既有基线不同，其余248项匹配；本轮不触碰该文件、供体或历史基线，不宣称供体整体保全PASS。CURRENT和本索引为验收后状态同步，排除在实现目标散列集外。P3b既有未提交改动保留；没有真实生成调用、真实作品外发、资产迁移或commit/push/merge/tag/deploy。实际供应商费用/查询/取消/PNG兼容性未由fake证明，P4a最终gate仍开放。
+
+## E34 P4a-09 显式本地图片接收
+
+[新目标统一结果](p4a09/acceptance/results.json)绑定187个实现/合同/测试/脚本SHA256，运行期间不变。实际命令 `npm run evidence:p4a09 -- docs/evidence/p4a09/acceptance` 退出0；[stdout](p4a09/acceptance.stdout)与[stderr](p4a09/acceptance.stderr)保留原输出。结论严格为engineeringPassed=true、gatePassed=false、realCreativeSamples=false、pending-authorized-real-image-samples；原P4a-08仍pending，旧P0～P4a证据及脚本未重写。复现和最终材料边界见[说明](p4a09/README.md)，不以fake或截图关闭真实材料gate。
+
+9项针对性/254次计数断言、26项P4a相关/253次、284项当前全套/3025次、五项核心smoke/42次全部通过，0失败/跳过；原生assert未计入这些计数。5项临时副本变异检出内容hash、采用基线、通用Revision伪造、备份来源闭包及拒用后未经重新批准采用。schema v14仅新增准确本地目标/接收两表，字节复用共用PNG校验和内容库，候选复用Revision，拒用沿原人审决定；导入者和原作者分开、未知null，无伪造生成身份。
+
+可靠性验证含八进程同键接收仅一媒体/候选、双写者同head竞争、四进程首次升级、已填充v13生成采用/unknown旧包保全，目标/Revision/来源/收据/事件及文件write/fsync/rename失败不发布成功事实。回滚可保留未引用/pending字节，按既有规则备份；不误称跨文件系统/SQLite原子事务。缺失、损坏、不支持PNG、错项目/需求/过时输入及假Revision拒绝；已存字节丢失时幂等重放也不返回可用媒体成功。
+
+真实Chrome 154.0.8037.99完成零Episode/连载局部显式文件选择、本机预览、3份合成PNG比较、拒用/分别批准采用、关页/宿主进程SIGKILL及重开后局部替换：[短片](p4a09/acceptance/screens/short.png)、[连载](p4a09/acceptance/screens/serial.png)。原P4a生成浏览器路径在新目标回归通过。双形态各在禁原根禁网络、禁原根仅localhost两种OS隔离恢复44表/19个blob及全部准确查询，succeeded/cancel_requested/unknown保持，恢复后继续同一接收/人审与原fake任务；原根读取明确拒绝，全禁模式socket拒绝。CURRENT和总索引是验收后状态同步，不纳入实现目标散列。
+
+[初始外层沙箱失败](p4a09/development-workspace-sandbox.log)仅为127.0.0.1监听EPERM，[宿主重验](p4a09/development-workspace-host.log)通过；[新增旧库fixture初验](p4a09/development-local-2.log)保留旧图像授权不覆盖更新head而拒绝的失败，fixture按既有规则新授权后进入最终通过，未放宽产品授权。独立[浏览器初验](p4a09/development-browser.json)、[恢复初验](p4a09/development-recovery.json)、[全套初验](p4a09/development-suite.log)保留其当时目标，不替代最终记录。
+
+[最终治理检查](p4a09/governance-final.json)退出1，仅既有供体根`.DS_Store`散列/mtime差异；其他248项一致，Markdown本地文件链接无错误。本轮不改供体、`.DS_Store`或历史基线，不宣称整体供体保全PASS。没有真实模型/媒体调用、外发/上传、用户资产迁移或commit/push/merge/tag/deploy；没有额外生成或下载图片以伪装真实样例。工程外最终仅待两份明确获准真实创作PNG及使用/来源声明，再在两种形态复现作品链与隔离恢复。

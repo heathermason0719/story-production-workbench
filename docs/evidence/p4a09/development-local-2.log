@@ -1,0 +1,70 @@
+TAP version 13
+# (node:23478) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening false
+ok 1 - local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening false
+  ---
+  duration_ms: 294.103017
+  type: 'test'
+  ...
+# Subtest: local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening true
+ok 2 - local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening true
+  ---
+  duration_ms: 262.784617
+  type: 'test'
+  ...
+# Subtest: local reception refuses absent host/session, altered replay, forged edits, mismatched scope and stale inputs
+ok 3 - local reception refuses absent host/session, altered replay, forged edits, mismatched scope and stale inputs
+  ---
+  duration_ms: 339.953051
+  type: 'test'
+  ...
+# Subtest: local reception invalid bytes, SQLite seams and filesystem write/fsync/rename failures leave no success facts
+ok 4 - local reception invalid bytes, SQLite seams and filesystem write/fsync/rename failures leave no success facts
+  ---
+  duration_ms: 338.893826
+  type: 'test'
+  ...
+# Subtest: local reception backup closure catches missing, corrupt and removed receipts; restores all facts and bytes
+ok 5 - local reception backup closure catches missing, corrupt and removed receipts; restores all facts and bytes
+  ---
+  duration_ms: 365.514276
+  type: 'test'
+  ...
+# Subtest: local v13 additive migration is atomic, four first opens and eight same-key receives serialize
+ok 6 - local v13 additive migration is atomic, four first opens and eight same-key receives serialize
+  ---
+  duration_ms: 795.474653
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=163
+# Subtest: populated v13 generation and unknown survive upgrade; local targets do not overwrite unrelated requirements or generated adoption
+not ok 7 - populated v13 generation and unknown survive upgrade; local targets do not overwrite unrelated requirements or generated adoption
+  ---
+  duration_ms: 251.197274
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/local-images.test.mjs:61:1'
+  failureType: 'testCodeFailure'
+  error: 'AUTHORIZATION_MATERIAL_SCOPE'
+  code: 'AUTHORIZATION_MATERIAL_SCOPE'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    authorizePersistentAgent (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:265:215)
+    authorizeAgent (file:///Users/xiaobaimac/Developer/story-production-workbench/src/candidates.mjs:87:19)
+    authorizeBinding (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution.mjs:71:56)
+    authorizeExecution (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution.mjs:111:31)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:401:86)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:342:27)
+    prepareImageRun (file:///Users/xiaobaimac/Developer/story-production-workbench/src/image-runner.mjs:19:47)
+    Object.prepare (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/media-fixture.mjs:23:82)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/local-images.test.mjs:64:14)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2787.510368

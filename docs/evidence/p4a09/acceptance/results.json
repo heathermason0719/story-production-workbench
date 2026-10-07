@@ -1,0 +1,1689 @@
+{
+  "environment": {
+    "node": "v22.23.2",
+    "platform": "darwin",
+    "arch": "x64",
+    "release": "24.6.0"
+  },
+  "sourceSha256": {
+    ".node-version": "08062faf0d7a2d22f5d7933c50e975dd1527034275597be7c1b3b9fd2b9d079a",
+    "AGENTS.md": "447276fa74ca959248c74a1fec1f5af15e5f978971a5fb7e989d9c1ad033d377",
+    "README.md": "5253486ac14d746adfa49d4b1f1e23186fde6caa76ec8d15229ce4d125b50a95",
+    "docs/PROJECT.md": "c8918818bfb8573179a8b683d9e1a04bbaccea53dff22c3f5e20e5bd828cb708",
+    "docs/architecture.md": "071e0405321330d012986505f52aae88912086fd36e4aab4bdfe6ad6fb58a40c",
+    "docs/delivery.md": "27279f529f0041365ee608c23d2a82adf7d84272814f385b8d1d860e2bd61a24",
+    "docs/domain.md": "649135ad529c2120f3726e4e940903ac1fa866b65f21a500c0729a84110ad299",
+    "docs/evidence/bridge/local_media_probe.py": "7547e3db47739b9dcdc49b397d4cda20ea3c770758433280edee15b95be9577f",
+    "docs/evidence/bridge/parse_probe.py": "84fd2de82a23d9b4aa94b72dbe289b23706f39b1cb615450e33bb2ebd3c5ded7",
+    "docs/evidence/bridge/probe.cjs": "527f2f4456e6db2fbf4f9ec9a06a9a09011881e23405f733c9a363b954d3d120",
+    "docs/evidence/feasibility/canvas_ui_probe.mjs": "8e16c3f5e613973c704c8b16e9699e8b62a16d5dec6eb1e9192040c971d9adc5",
+    "docs/evidence/feasibility/prepare_canvas_slice.py": "6673e81cb9c6d11d678acb057c1ce80ae2308f9bf4d2bda6475a359b4cc3776a",
+    "docs/evidence/feasibility/thin_core_probe.py": "e54604115bc2bdc61ede3f4abdae723f6969073c0218e08004223deca8c64f68",
+    "docs/evidence/p0/demo.mjs": "560b00839207d9d76259a8070937f851d3ec9cf20daf1bf169c7d58159489bd1",
+    "docs/evidence/p0/reproduce.mjs": "d109e46676d39b37c4e2d5bb1adf911fa7dca1da46d3b83d514943285d30ea3c",
+    "docs/evidence/p0/verify.mjs": "f539663eed7115a945d8640791b0dea77f7a78c8a68740e6512896b2c4c4d5c2",
+    "docs/evidence/p0a/demo.mjs": "6faab150a6dd09903c891742324914da39ccc59c7dae78197dba7ad0c2d55d07",
+    "docs/evidence/p0a/verify.mjs": "60e47cfa9c03b414e39480a3fe10130828bd5aecd9e4f6e16595f8bfafc6d2c4",
+    "docs/evidence/p0b/demo.mjs": "40731f1cab95a1aac2d88132c5b7828f2f00ccd0a7e03a0daf95eec51078f977",
+    "docs/evidence/p0b/verify.mjs": "8b341b3a3cf3c98ce82e0f3c4e131953350385806248441cb54e757377e6f5e7",
+    "docs/evidence/p0c/demo.mjs": "876d4913346fc2d8181c9d5628156d63eb1160b1e3a1586492b8a73ef820cb4b",
+    "docs/evidence/p0c/verify.mjs": "2906547781e305cb77bc91af7991473f512f8e69bc81e786a7fd21ca5986b883",
+    "docs/evidence/p0d/demo.mjs": "33e29774a2b3f536896b55294ae4e7ac214ad4a6d0baced3a8119113f97ddde8",
+    "docs/evidence/p0d/verify.mjs": "90f17d62781290e7c51ae28a8216f577b7a6086f53e4ceeafbc28d2014da8c5f",
+    "docs/evidence/p1a/demo.mjs": "73307c002899117ebf01d34fb257359043060123255b8123c76c35bbbd741781",
+    "docs/evidence/p1a/verify.mjs": "476e6a372e827ca9584a2549ffb122a2cba2e1ed230611a98acff78ac1822327",
+    "docs/evidence/p1b/browser.mjs": "2da2a638a4aeaf05fa1b66774a618eb8819ddbd4e0f9c38024fcdcec9361a15b",
+    "docs/evidence/p1b/demo.mjs": "b69bbf820561aafdf0a7de87346f559e8c3042885dae6f746241cabd2c76fad8",
+    "docs/evidence/p1b/verify.mjs": "d893f6c62642c18b9daaf80066d038c81bfe54f36c44f4c626ab0a7ebe0c90d1",
+    "docs/evidence/p1c/browser.mjs": "fabad2c9a1e0ac75206d13444776fae20903b3ff33bac56a7dd05381bc4adea2",
+    "docs/evidence/p1c/demo.mjs": "b5e3096780b76f9d797fe0b70c6d24c3affdd792a729e57a308c3e852ad9fa80",
+    "docs/evidence/p1c/verify.mjs": "561f7d0cb8790292dcede97c5ce986f1ae19777df84ebdd44664ffb1413b364e",
+    "docs/evidence/p1d/browser.mjs": "d5390b94f55f2cc4619a71a54415df38c6e6139378c494f294b32491121a6c76",
+    "docs/evidence/p1d/verify.mjs": "c5d3678fb2805220673390d8c61bdaa49c84478adb0313d1a91007d0cc036b5c",
+    "docs/evidence/p1e/browser.mjs": "fbdf4f5da6b8137c105e0cdfe45c923c3f1790acd102f051dc3f14a4891cf869",
+    "docs/evidence/p1e/verify.mjs": "b172ccfa21909140f5f739db52dfd7fa6c5940ef0c19367ca457bc0fc8bf5c5a",
+    "docs/evidence/p1f/browser.mjs": "edfb5053df7a6d6398d1938e40b302a9f262611953850fa64d6a832034a0a82c",
+    "docs/evidence/p1f/host.mjs": "a70ed6414d8b96ccd9f1bd588a5b2661bc03ec4a4ad040d55e899e29c8b3bceb",
+    "docs/evidence/p1f/verify.mjs": "7da583dbf6034258137c92cf9349592c68f5c1a3f4a5a7c410f58ba03d93d88a",
+    "docs/evidence/p2a/demo.mjs": "61bbe4db5c765f86632669f70feac849356d4b1d9df3c33915cee08d6f03cd15",
+    "docs/evidence/p2a/verify.mjs": "1456b796661d0225be3d2d50ace3d7d8eb4afe4b06349628fe62eeb76cdb1299",
+    "docs/evidence/p2b/demo.mjs": "13c785d3da6b49a1a06e5fbad8124487116711ca021b510882b1693e6af10271",
+    "docs/evidence/p2b/verify.mjs": "747d6faa01675aa0a38795fd6804773fe6a94a66d4ec6a0f6ff4637306315020",
+    "docs/evidence/p2c/demo.mjs": "24d572333e52a4c252843d1deab7f8bead8d895889164bd1f2475483573289d9",
+    "docs/evidence/p2c/restore.mjs": "8a94820419f42aa1c2b57ae740d77887aa285427e5666625f2ddd4ba19ebfe5f",
+    "docs/evidence/p2c/verify.mjs": "fbed25ff4dbfe05190ef5e79bf7f45cce758e9252833eabb516d466ded06b132",
+    "docs/evidence/p2e/real.mjs": "616ce1a2597caf0e91b694ad6de92043a168fe7fe4e1485d43578207f76c6d14",
+    "docs/evidence/p2f/demo.mjs": "99080daa8b3b84c07066c070e78d8380d158d1a4fec836155e540eec8fa62184",
+    "docs/evidence/p2f/restore.mjs": "721acb1208a739bd944cf82058fa2e89b2157599af416c5353658b293727c443",
+    "docs/evidence/p2f/verify.mjs": "6f7431c90847582c3e9c89d5371c9439af7c0b6c464354f23cc55401827bc0ae",
+    "docs/evidence/p2g/demo.mjs": "cbc999e5c064458c8fafdb7fcd85269a8115c0d14abbdcab72cc499182bf688f",
+    "docs/evidence/p2g/restore.mjs": "e6d19d14c89f85e1004ed99151b9d61bd79f6cde50b2e9fd79619bca4bb3dc09",
+    "docs/evidence/p2g/verify.mjs": "9881944991519c7513cb7530e4e156d2d5f7bdc102228939c70480df59d39584",
+    "docs/evidence/p2g/workspace.mjs": "4dca93de3a88c7b0322b4983341c83b22007ad8650fb50afaccf8e2ba069a518",
+    "docs/evidence/p2i/adversarial.mjs": "bb04afa8a26323b22f6565b455112131447af6f0c1fff57df47061c2364bf597",
+    "docs/evidence/p2i/demo.mjs": "25e90a0782c8353a09b02977d7b31424e8ffa9cc7b1d4498d14cdb7927e562c5",
+    "docs/evidence/p2i/real.mjs": "6b9598e0a6d8b374607246a9393642f2d6b4a3c173156f154d37db21aa49cc1b",
+    "docs/evidence/p2i/restore.mjs": "2373e170f3c3f826bfe41141c77a524004f4c504fa23a4506028ce9aa71e149f",
+    "docs/evidence/p2i/verify.mjs": "67b24dab28e1404c1ac431cf0374ab1881e23cc64bcbea450e5ec90108aea2c7",
+    "docs/evidence/p3a/demo.mjs": "a5334a6394b2f8da1d1662d184e288e0d9b64c1741d9c9f7e1a3a6170ef0a7e0",
+    "docs/evidence/p3a/restore.mjs": "e131f6e72510414779437e9a01ba1be17473b501e285aa010748499ccafd4f12",
+    "docs/evidence/p3a/verify.mjs": "19323b12492568ab54eb369e8ccbe03b094d3d309c5104f4cb8dabf0420d8d57",
+    "docs/evidence/p3b/browser.mjs": "24f99d799ccb95ebb02a188c99d531a9313aa78fa9c35834b6059ab79085a372",
+    "docs/evidence/p3b/demo.mjs": "936fb8c5245786c90207d860601981891a35019e94deb0213eaf75ecc3c18f20",
+    "docs/evidence/p3b/restore.mjs": "aa44260db6f7f35599e2edeba7532e7b98fea74efca447dda7f5c7b04545de77",
+    "docs/evidence/p3b/verify.mjs": "5ff8f19ca1a6de5a1ff97b117c671dfd9a55796e9990b4f4e186878f091df39f",
+    "docs/evidence/p4a/browser.mjs": "04bacc76f19af0dc2da744251a87d53c2ae33e7e071f088169a58d7d53c07385",
+    "docs/evidence/p4a/demo.mjs": "f51e2cf5fc509207b7c9ff3f2455fcb46966dd3997cbe5b7c4b4037402cf4be8",
+    "docs/evidence/p4a/real.mjs": "aa828f955d697cb1bbc013f0861600043ac77bf93ffc4f83fc9f22a9abb9f451",
+    "docs/evidence/p4a/restore.mjs": "d9a72293c26de11f65b81b94dc1a481121ae34e4d88f4bfe40759cde69dba5a9",
+    "docs/evidence/p4a/verify.mjs": "0f9989937341481e60f1c7c0dcdc030b711b1905e2e895ea7e189b353652b010",
+    "docs/evidence/p4a09/README.md": "6fdcda4e32bb84350211d04523da87a080994653d35640aa0f89ded1384d40ff",
+    "docs/evidence/p4a09/browser.mjs": "ac3aafdc9ce5ff7d8adf9aa91fa940b0c79c9d21d29cca26f5515ff8c126e334",
+    "docs/evidence/p4a09/demo.mjs": "edaceb8647ecc1fe914833de0644ded794b3f1854b1cbd8b93f0da959bf39f73",
+    "docs/evidence/p4a09/host.mjs": "6787376545b67c84472ddf7e4cc8a8cc137f62c050e6ab366fc9a2cada031412",
+    "docs/evidence/p4a09/restore.mjs": "e1cfdcc4373a26ad2bc06ed4dcce3020eb4a22cc9ae68fe9c8c7cadf6830af51",
+    "docs/evidence/p4a09/verify.mjs": "f4ea0cd6ce478f1b421aed6801d20058e2a4bc10212d62dc6a44ba1154c6567c",
+    "docs/evidence/public-donors/checks.py": "36f44188b4f230a300ce9b6e5e3b464be639dac9daacc16cfb3a55099a2186c7",
+    "docs/evidence/verify.py": "2f8d10386b3400e42867131d5cb50fd5e90c3f9657a438f585f2c392242de6d6",
+    "docs/evidence/visual/isolate.py": "f32530c7a1234d667544b2484e70769bcd2f996bd8a9af592af65f5fa3255191",
+    "docs/evidence/visual/probe.py": "22e7864f22d700a23803140924cc5c6d6ba0577157f13e473fe0795f8321085c",
+    "docs/evidence/visual/sitecustomize.py": "389d4c0be053b5d15f339294978958d0da74086b427a76fe0c70a3695eea9096",
+    "docs/evidence/writer/probe.cjs": "ff24693ed9ff1939f812de8d68086b0708dc644d30d2d6d503cea4a2457d2e50",
+    "package.json": "de705764d8370040b82911e0e4b7a7b577adf69b6a5b2268db9812de60bc01d2",
+    "src/audiovisual.mjs": "54436d680478b01d828033f801014bf20db49192e3c511614aada1d187bff338",
+    "src/backup-cli.mjs": "14c27f72b6392d39620f230bd34d56c28bfefca6d9d9a8b45a459559c595ffcf",
+    "src/backup.mjs": "74c5d122cdff9306bce0105e1d500615511e137c5ac2fdeebac7aa5a725bde08",
+    "src/candidates.mjs": "6ef2e06af5b44d74891a2207f901323761dbbc30748d15b7367c66803e5ce4a8",
+    "src/cli.mjs": "3813cb52cc5f299f92d955e5e627505550cf8da91fd651618eb777e000b680b2",
+    "src/codex-executor.mjs": "24e8bf44811d283c26119cac1319488c36c0d430d4f4664fa3c07c4fb6276da3",
+    "src/codex-protocol.mjs": "265343c109d9dfb42716cfb0ca4f7b9d1d4045d571a842c47678c46742f7708f",
+    "src/collaboration.mjs": "228f138d5e3aa56fb27d8eb681f69dffdb76eb665eaf7fbda611591813ff7f44",
+    "src/content-store.mjs": "2704ef34be1a399a08646fe0708d8150e49d0a314d59c06cf343876cbaf76791",
+    "src/context.mjs": "5496c0203ec1f2e9189ba098b62c6e01be9ba88cc0c716a8eb38d4fa144deea1",
+    "src/contracts.mjs": "fc24e5a26e7ad97a09cf87599ae7675992b7227f5b13490ce9877b36b718f264",
+    "src/control.mjs": "8321ac1601e49232532e0f2828150050dcc6cde149bed6a759550536024a4c8a",
+    "src/controlled-runner.mjs": "1095e10053ac7593e87ad9b6e3f7a7c42eb1fe9d361e7c69b485a01c0898d1eb",
+    "src/core.mjs": "1185f7c636db1488a003fdc1d0d173829a82fb403bba42c3cd7c070780000975",
+    "src/creation.mjs": "3bdec1f65a0505cf442f3bd38c1aba5b859d3f0b36ac7fb6b0348e52e0938d16",
+    "src/drafts.mjs": "5ac4d5a17ee4e4d1fabcef2d3cbb7411106f50a5530472fa4ae09adf44799fd4",
+    "src/execution-control.mjs": "f4b5e4f6aa7c180dc88ff83f51f3e815f120a1642446688382e16e299e30a2a1",
+    "src/execution.mjs": "39528c65e13b39a61c45f659a12a24fba2fbe9839798ced319cdde587fa51b8a",
+    "src/fake-image-provider.mjs": "57e70c3cc8ef77beca4d0d610cd05b400c3ffa99262b184906e3ae36a7772172",
+    "src/image-codec.mjs": "be4585fe9eea408abb3a0b2f8731486da91ab89d98a3a22c3a60e2578971e355",
+    "src/image-runner.mjs": "014213e46b02a042527cc8f3bbde1a10681aa03e4c21efebf180548c583943a8",
+    "src/imports.mjs": "7b37de10042b928e4856755b8bf3abe4ff6b89ed89859c2a4a83964955fff825",
+    "src/legacy-parser.mjs": "51f69368a6e135c177c7380662256d5cac4a668b302d51b3bde71a301ecbb5a6",
+    "src/local-images.mjs": "968293fd2ffd32d6348071484e828694646e3c045826b1bc268114d3dd0a7d2a",
+    "src/media.mjs": "e778820e2eaaed9082a93b3f480c4451909338cdbac0017439aa16ea04d0be35",
+    "src/mock-executor.mjs": "8af66f635f2a564723a86157b20ddd6d52bcd762119cfc88860fbfe2623fa780",
+    "src/openai-image-adapter.mjs": "d3872b5b882d14f965e62ecefd94f70ff4f06a42b199fac643031cc895698abd",
+    "src/organization.mjs": "136f354597fae28d7ebe2e5fe00d76b5e012422bc65fcab5878f4375f699272d",
+    "src/review-cli.mjs": "607ceca59baf5d34e0933d03fe0c77c746703a6a9d85e0ce54c03f94dc5278e5",
+    "src/review.mjs": "62084b924cd93a03aed62507f5167edd0848838d3074d4f4012cfd617bdf7043",
+    "src/revisions.mjs": "f0eb640de726a16df16419b0754693007aec0fb93f109a27cf934defc443b272",
+    "src/shots.mjs": "40a37c8d6344de932a3922e1f3c16a5eaa1d97fbee342ffff81183b08debcef8",
+    "src/workspace-agent.mjs": "bc1c37a6be0d3d16e90997ec47adbf5f105ac83aa07721a25eb7def16a55af64",
+    "src/workspace-av.mjs": "8edd61584f9b971270d3832af5287cdd36514c2ba4e936f1f19ebf7d5b4e5e80",
+    "src/workspace-cli.mjs": "bf3f449a89fb260423e93ef6b163d8c205418f2071214299b1003d40dcf9377f",
+    "src/workspace-images.mjs": "b9c46a18fc3864443241c8980a55874667f945c45529656a7772dca0159f91c2",
+    "src/workspace.mjs": "ef250aa15e01d16e36dd28bcb01e31889727ff8e0770edcbdbaa4e63f408f917",
+    "tests/audiovisual.test.mjs": "b0069795856925ef0c825da51e9a56e3ee840939bc2cab757eab2cfdbbc30fc7",
+    "tests/av-fixture.mjs": "423a4afa9860b7482c5816c7d7d6ef7d46274e7c9a4767b0e07698fd28bc8994",
+    "tests/backup.test.mjs": "0634ea48488019da526f771b73bc3d1334a10b31abf4f752b9812e9989eb7e35",
+    "tests/browser-driver.mjs": "d8df94116c9a6b3a8b105972aa417a8321cc1baa27c3fa433822db9fb6d1db0f",
+    "tests/candidates-fixture.mjs": "b4a73c54d669e051be4ba43652a7d5a4a1ce2ebc5cf61ebf4f8b0b7701b84f91",
+    "tests/candidates-worker.mjs": "889b40237ae53ee43d53531f12d733d60f62a2349a4cdbda86e0c842d9de6a6a",
+    "tests/candidates.test.mjs": "653481393916814d9c6e7dd18bca7af2185aea12743892f1f30447feb4864a24",
+    "tests/codex-isolation.test.mjs": "49bca6a1d20742afad466bf4afc604acf29bfb1e4de37f764c94d0606448e8a6",
+    "tests/codex-preparation.test.mjs": "89b807e1ab5eb15239bac87d1d324464d3f7d973ca4f79635b548a4216f4a7fe",
+    "tests/codex-protocol.test.mjs": "e7d90a981caa2c73373ec09bb2dc5a7d632fc13fbcc6b480bbbdf3dfe0c4ed8f",
+    "tests/collaboration-fixture.mjs": "1692f4458cc2a330848a84351bb0e1776fe8ecbec455c958e47b5f2615451a81",
+    "tests/collaboration.test.mjs": "07ad5d4d6eb8f83bfdcf3c4623c3fccef83e836fef71af7d888b88f515cedee7",
+    "tests/context-fixture.mjs": "805603cf7d2241fbde92526775d032714813a0d9e2c82a214ccca8689b2feb30",
+    "tests/context.test.mjs": "53f929d33fb04f940c051ecc9ed48b71bd0f8202fd6b50780e13bb38f4ac2801",
+    "tests/control-boundaries.test.mjs": "bfce3385d5d609709abb918c8260bbf5fc61402b8f754c6b794968ff693357f8",
+    "tests/control-faults.test.mjs": "a77aefb2d9dbe44f987b518bd6f39bb3b08d481ed75680c835f51656c163ef3f",
+    "tests/control-fixture.mjs": "9b4fe894c5fc68491d688109579f616bb0e76cd44fa42ce3f2afc057319049c9",
+    "tests/control-races.test.mjs": "c9f37d8be5bc8bdb99c7cb1c1faff5cee176b9ce07d1115bb3f1b40c299fcbcf",
+    "tests/control.test.mjs": "db3fc432dff6365ef5017442b815bd4b3b178837290c1be0c82f7791b6cb27b0",
+    "tests/controlled-runner.test.mjs": "5050e89e5f94d64b9a324c862d8b34d026abe75cd2141197719e652ba1efcc5a",
+    "tests/controlled-worker.mjs": "a4e187b57840237d77c16805a13fce52627c18d63f4f31984dcccb9666f5073b",
+    "tests/core.test.mjs": "3a0d3e136a113e2600524640f673990f5851621719df0c151c0114a941ac92ff",
+    "tests/creation.test.mjs": "ed9a15e19c8a3b0729cb3b0a0cff233b1c1292725356e405dce1e7902a5066f6",
+    "tests/drafts.test.mjs": "fa9051c170a4240c5b0b5122cc983ef7ed00de49de547497e1e2008ea8a24bf6",
+    "tests/execution-control.test.mjs": "4c31831968e91c4823fe0484cc110e29b69b2868a07876c379402541c022c969",
+    "tests/execution-fixture.mjs": "7650a0882e6b07cf7420baa1d120846bda906297a6bee6ba341788421f94cba4",
+    "tests/execution-worker.mjs": "ed08daf5bcf58827d2cf4edcb08156d90c1daaf406c309dbea1fe2b74e073ae9",
+    "tests/execution.test.mjs": "54f69f330e67785eb3c47ffa47165ddc8067af454f2b4b9e518c001ae2ba5be5",
+    "tests/image-adapter.test.mjs": "ac8b3cea6e90c62c5aff633625a0293e003ed4627e42fe5b09f29defa1832403",
+    "tests/imports.test.mjs": "07970aef55f95c3bc75dfd99e25e2a192b685e4e52bf3787d25fccfe8a56c652",
+    "tests/isolation-probe.c": "3f1ff22a52f05298565bd7c427a468c4330fb5a155c0a60812dbccf283e3679b",
+    "tests/legacy-parser.test.mjs": "41cf8f1760ebbeb57efc25286e477be77be10dd91860130fbeefabdb0ad9d238",
+    "tests/local-images-fixture.mjs": "7691102b450f81ee4e1e3341076be49d79ebe7124a8bae33aedfafc5bc4c416e",
+    "tests/local-images-worker.mjs": "6100e2ed26b3f345cc8b95b9431d2c660fa16d902533a1985388806b1e9418cc",
+    "tests/local-images.test.mjs": "13f91c4760269908e6863ce5f22415c9553951fb41533f1ec1e5e72942149271",
+    "tests/media-fixture.mjs": "d546bdaeaacb658a2ec430ebf8917ca28d50d4575975cdfcd5dff9bde6c1519c",
+    "tests/media-reliability.test.mjs": "0e4ff26baa49d94959f6e3f7c28867719087c432b5864c9c334776e2995a1dd8",
+    "tests/media-worker.mjs": "fedbda7dfb29f6e03559069542fb09bcefd30131237d5ede4968efd7b2aefda5",
+    "tests/media.test.mjs": "738550f97eedde74fd9d419d3b60333087d915c1bf07d2e03ddeecac3187b0fe",
+    "tests/organization-fixture.mjs": "71cd7b4ce9b6b1cba60b85895472125cc001f17c908fc8759ea7f8c770b0d584",
+    "tests/organization.test.mjs": "6f693e0293048944471c8cd209dcefc9dea9d517dc59c6a238c371ee3942ae40",
+    "tests/p0b-support.mjs": "0cbd564204378a3f29ab2259cc3845dd0683f5559a8545d2e1cdddfdad2bf550",
+    "tests/p0d-restore.mjs": "f2d69b9802d3c56a1122f31557feb49eb52fe3692f3cefb1a7ca90d53f27d045",
+    "tests/p0d-support.mjs": "fc6e74d42c8ee6c5c65481336f6052c84200e844d8010a68ce758f6d3edbdcea",
+    "tests/review-storage.test.mjs": "c733f1856c59c266bd561ddbc0a39290d529ae7c34a30d10cb127d5178eab04f",
+    "tests/review-terminal.py": "351a619a177a45384dfa79c64301282d40e09bd882dabb85b0cc9389bab35591",
+    "tests/revisions.test.mjs": "d27d9bd4bb70a7e66b68567f749bce1f9af1bf3a32e243ec304b3045e1dcc117",
+    "tests/shots-fixture.mjs": "9960235b63e35e67bbfb4a00dbd744b2050c3c2f9534f5cff96c095f1efbe477",
+    "tests/shots.test.mjs": "2b258c50a83bc4b2d8d7e656ac8be1ac1a34a6c83fa4b0b4a4c959afaefcd929",
+    "tests/sidecar.test.mjs": "009d27274d69464b7db55055c433d06e63dfbd139aeba046c0dc3c64042ea439",
+    "tests/storage.test.mjs": "24da018a293d4140919aa7f15ce34dda4b12bafe6e0e5d0a359271df8a06eb8b",
+    "tests/support.mjs": "90e560cc048e8a0078dce10b34cac29f6e135ad9194f41b9f9dd41e19293c17c",
+    "tests/terminal.test.mjs": "ea84a23f33790b08fe02fb0aae57c5d873de8ae23c99c48205b6b20ad418f7b0",
+    "tests/workspace-agent.test.mjs": "311d9364c0cdfe9a27dbb265b48eb9998e60f2e085424e17660243e5c9fdc152",
+    "tests/workspace-av.test.mjs": "858dc748b5d854be1a8405d198c75543b95886c4cc2ad765217f12ff0b77f309",
+    "tests/workspace-fixture.mjs": "94918eb63a22775d6b68b756a95dd95eaec90d7af7ab8d25c187ee2c0949b1c4",
+    "tests/workspace-images.test.mjs": "1a0fe6cd2951c3d76852ccf588aa57e132cb59f7cb75c3ae04bcdbaeeecea74b",
+    "tests/workspace-local-images.test.mjs": "2fdd6195f5339df4f1fd581e4666e818dbccac5018523c451e9cd067a421bc55",
+    "tests/workspace.test.mjs": "10aabf0fe5439454fa316f866ee72eebba1ba4e015ddae2a70eef26725f748e4",
+    "web/av.html": "6ada06d843dd91676755948a1d6341466313e40841a099f08459b0646bcb638a",
+    "web/av.js": "49e7e3a58d43bcc22815ecb3b88bef97670f94fa9cc65172ea13089956a23635",
+    "web/images.html": "f8fa31784f04a67915c717a6ebad25ee3cfb0156aca77cbaa3f8f9a8c823eae8",
+    "web/images.js": "16ed77b76806a4bf82527f2e7dca9cff35134cb73407ef37f2d07defa8fdb0a8",
+    "web/workspace.css": "2c95f778100c232dfc9f4710a369d80b5373df0b83df7a45947504d98c35a3a3",
+    "web/workspace.html": "d58483bfa638f3815e0e6ce7f765e506cfa50783a5a236f8a81cdc7a6b17e945",
+    "web/workspace.js": "ffefd3bc1bfd341100df5ba92408e1e07837bda9a1cf899c07250b65961d0a13"
+  },
+  "targetUnchangedDuringRun": true,
+  "results": {
+    "engineeringPassed": true,
+    "gatePassed": false,
+    "realCreativeSamples": false,
+    "status": "pending-authorized-real-image-samples",
+    "originalP4a08": "unchanged-pending",
+    "focused": {
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "countedAssertions": 254
+    },
+    "related": {
+      "tests": 26,
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "countedAssertions": 253
+    },
+    "suite": {
+      "tests": 284,
+      "passed": 284,
+      "failed": 0,
+      "skipped": 0,
+      "countedAssertions": 3025
+    },
+    "smoke": {
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "countedAssertions": 42
+    },
+    "mutationsDetected": 5
+  },
+  "focused": {
+    "command": [
+      "node",
+      "--test",
+      "tests/local-images.test.mjs",
+      "tests/workspace-local-images.test.mjs"
+    ],
+    "exitCode": 0,
+    "durationMs": 3349,
+    "stdout": "TAP version 13\n# (node:23559) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening false\nok 1 - local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening false\n  ---\n  duration_ms: 298.649471\n  type: 'test'\n  ...\n# Subtest: local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening true\nok 2 - local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening true\n  ---\n  duration_ms: 275.719847\n  type: 'test'\n  ...\n# Subtest: local reception refuses absent host/session, altered replay, forged edits, mismatched scope and stale inputs\nok 3 - local reception refuses absent host/session, altered replay, forged edits, mismatched scope and stale inputs\n  ---\n  duration_ms: 323.387475\n  type: 'test'\n  ...\n# Subtest: local reception invalid bytes, SQLite seams and filesystem write/fsync/rename failures leave no success facts\nok 4 - local reception invalid bytes, SQLite seams and filesystem write/fsync/rename failures leave no success facts\n  ---\n  duration_ms: 328.806434\n  type: 'test'\n  ...\n# Subtest: local reception backup closure catches missing, corrupt and removed receipts; restores all facts and bytes\nok 5 - local reception backup closure catches missing, corrupt and removed receipts; restores all facts and bytes\n  ---\n  duration_ms: 355.236437\n  type: 'test'\n  ...\n# Subtest: local v13 additive migration is atomic, four first opens and eight same-key receives serialize\nok 6 - local v13 additive migration is atomic, four first opens and eight same-key receives serialize\n  ---\n  duration_ms: 784.894409\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=212\n# Subtest: populated v13 generation and unknown survive upgrade; local targets do not overwrite unrelated requirements or generated adoption\nok 7 - populated v13 generation and unknown survive upgrade; local targets do not overwrite unrelated requirements or generated adoption\n  ---\n  duration_ms: 738.726704\n  type: 'test'\n  ...\n# (node:23560) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: trusted local file HTTP entry, human confirmation and reopening false\nok 8 - trusted local file HTTP entry, human confirmation and reopening false\n  ---\n  duration_ms: 346.147866\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=42\n# Subtest: trusted local file HTTP entry, human confirmation and reopening true\nok 9 - trusted local file HTTP entry, human confirmation and reopening true\n  ---\n  duration_ms: 293.525097\n  type: 'test'\n  ...\n1..9\n# tests 9\n# suites 0\n# pass 9\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 3242.743954\n",
+    "stderr": "",
+    "error": null
+  },
+  "related": {
+    "command": [
+      "node",
+      "--test",
+      "tests/media.test.mjs",
+      "tests/media-reliability.test.mjs",
+      "tests/image-adapter.test.mjs",
+      "tests/workspace-images.test.mjs"
+    ],
+    "exitCode": 0,
+    "durationMs": 6896,
+    "stdout": "TAP version 13\n# P0A_ASSERTIONS=27\n# (node:23576) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: real image adapter stays disabled by default and injected transport receives exact frozen request without persisting credentials\nok 1 - real image adapter stays disabled by default and injected transport receives exact frozen request without persisting credentials\n  ---\n  duration_ms: 5709.579991\n  type: 'test'\n  ...\n# Subtest: real adapter fixture lost-response never retries or declares usable media\nok 2 - real adapter fixture lost-response never retries or declares usable media\n  ---\n  duration_ms: 186.334218\n  type: 'test'\n  ...\n# Subtest: real adapter fixture url-only never retries or declares usable media\nok 3 - real adapter fixture url-only never retries or declares usable media\n  ---\n  duration_ms: 187.208267\n  type: 'test'\n  ...\n# Subtest: real adapter fixture wrong-type never retries or declares usable media\nok 4 - real adapter fixture wrong-type never retries or declares usable media\n  ---\n  duration_ms: 185.790389\n  type: 'test'\n  ...\n# Subtest: real adapter fixture too-many-results never retries or declares usable media\nok 5 - real adapter fixture too-many-results never retries or declares usable media\n  ---\n  duration_ms: 187.050908\n  type: 'test'\n  ...\n# Subtest: real adapter fixture credential-missing never retries or declares usable media\nok 6 - real adapter fixture credential-missing never retries or declares usable media\n  ---\n  duration_ms: 186.329168\n  type: 'test'\n  ...\n# (node:23577) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: image two workers and eight concurrent result replays commit one submission and one candidate\nok 7 - image two workers and eight concurrent result replays commit one submission and one candidate\n  ---\n  duration_ms: 865.262517\n  type: 'test'\n  ...\n# Subtest: image process death after supplier acceptance preserves unknown and recovery never submits again\nok 8 - image process death after supplier acceptance preserves unknown and recovery never submits again\n  ---\n  duration_ms: 485.661962\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=77\n# Subtest: image v12 populated migration, four concurrent first opens, DDL and batch rollback preserve old facts\nok 9 - image v12 populated migration, four concurrent first opens, DDL and batch rollback preserve old facts\n  ---\n  duration_ms: 835.909192\n  type: 'test'\n  ...\n# (node:23578) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: image batch pins adopted requirements; PNG candidates, preview, approval, adoption and local redo stay independent\nok 10 - image batch pins adopted requirements; PNG candidates, preview, approval, adoption and local redo stay independent\n  ---\n  duration_ms: 570.404609\n  type: 'test'\n  ...\n# Subtest: image production rejects stale adopted inputs, out of scope references and changed configuration\nok 11 - image production rejects stale adopted inputs, out of scope references and changed configuration\n  ---\n  duration_ms: 238.622321\n  type: 'test'\n  ...\n# Subtest: PNG receiver rejects disguised, corrupt, truncated, trailing, unsupported and undecodable bytes\nok 12 - PNG receiver rejects disguised, corrupt, truncated, trailing, unsupported and undecodable bytes\n  ---\n  duration_ms: 1.17329\n  type: 'test'\n  ...\n# Subtest: media observation rejects bytes before any usable receipt or candidate\nok 13 - media observation rejects bytes before any usable receipt or candidate\n  ---\n  duration_ms: 224.328756\n  type: 'test'\n  ...\n# Subtest: media observation rejects hash before any usable receipt or candidate\nok 14 - media observation rejects hash before any usable receipt or candidate\n  ---\n  duration_ms: 200.929301\n  type: 'test'\n  ...\n# Subtest: media observation rejects dimensions before any usable receipt or candidate\nok 15 - media observation rejects dimensions before any usable receipt or candidate\n  ---\n  duration_ms: 221.494373\n  type: 'test'\n  ...\n# Subtest: media observation rejects provenance before any usable receipt or candidate\nok 16 - media observation rejects provenance before any usable receipt or candidate\n  ---\n  duration_ms: 200.900171\n  type: 'test'\n  ...\n# Subtest: media observation rejects config before any usable receipt or candidate\nok 17 - media observation rejects config before any usable receipt or candidate\n  ---\n  duration_ms: 224.450615\n  type: 'test'\n  ...\n# Subtest: media receipt history is immutable and generic revision writes cannot mint media candidates\nok 18 - media receipt history is immutable and generic revision writes cannot mint media candidates\n  ---\n  duration_ms: 244.280414\n  type: 'test'\n  ...\n# Subtest: accepted response loss keeps unknown and shared cap=1 occupied; reconciliation never resubmits\nok 19 - accepted response loss keeps unknown and shared cap=1 occupied; reconciliation never resubmits\n  ---\n  duration_ms: 274.195055\n  type: 'test'\n  ...\n# Subtest: takeover fences unsubmitted work and late image stays durable without a candidate or adoption\nok 20 - takeover fences unsubmitted work and late image stays durable without a candidate or adoption\n  ---\n  duration_ms: 392.081111\n  type: 'test'\n  ...\n# Subtest: image narrowing after claim cancels reservation and prevents the external launch callback\nok 21 - image narrowing after claim cancels reservation and prevents the external launch callback\n  ---\n  duration_ms: 166.511949\n  type: 'test'\n  ...\n# Subtest: binary ingest and candidate transaction failures roll back success and retain a recoverable observation\nok 22 - binary ingest and candidate transaction failures roll back success and retain a recoverable observation\n  ---\n  duration_ms: 269.484392\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=102\n# Subtest: media backup requires actual bytes and rejects missing or corrupt image closure\nok 23 - media backup requires actual bytes and rejects missing or corrupt image closure\n  ---\n  duration_ms: 409.913779\n  type: 'test'\n  ...\n# (node:23579) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: image workspace batch shared authorization comparison adoption local redo and reopen false\nok 24 - image workspace batch shared authorization comparison adoption local redo and reopen false\n  ---\n  duration_ms: 898.360297\n  type: 'test'\n  ...\n# Subtest: image workspace batch shared authorization comparison adoption local redo and reopen true\nok 25 - image workspace batch shared authorization comparison adoption local redo and reopen true\n  ---\n  duration_ms: 844.884441\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=47\n# Subtest: image workspace refuses foreign scope, arbitrary provider parameters and absent control permission\nok 26 - image workspace refuses foreign scope, arbitrary provider parameters and absent control permission\n  ---\n  duration_ms: 208.980344\n  type: 'test'\n  ...\n1..26\n# tests 26\n# suites 0\n# pass 26\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 6793.864296\n",
+    "stderr": "",
+    "error": null
+  },
+  "suite": {
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "tests/audiovisual.test.mjs",
+      "tests/backup.test.mjs",
+      "tests/candidates.test.mjs",
+      "tests/codex-isolation.test.mjs",
+      "tests/codex-preparation.test.mjs",
+      "tests/codex-protocol.test.mjs",
+      "tests/collaboration.test.mjs",
+      "tests/context.test.mjs",
+      "tests/control-boundaries.test.mjs",
+      "tests/control-faults.test.mjs",
+      "tests/control-races.test.mjs",
+      "tests/control.test.mjs",
+      "tests/controlled-runner.test.mjs",
+      "tests/core.test.mjs",
+      "tests/creation.test.mjs",
+      "tests/drafts.test.mjs",
+      "tests/execution-control.test.mjs",
+      "tests/execution.test.mjs",
+      "tests/image-adapter.test.mjs",
+      "tests/imports.test.mjs",
+      "tests/legacy-parser.test.mjs",
+      "tests/local-images.test.mjs",
+      "tests/media-reliability.test.mjs",
+      "tests/media.test.mjs",
+      "tests/organization.test.mjs",
+      "tests/review-storage.test.mjs",
+      "tests/revisions.test.mjs",
+      "tests/shots.test.mjs",
+      "tests/sidecar.test.mjs",
+      "tests/storage.test.mjs",
+      "tests/terminal.test.mjs",
+      "tests/workspace-agent.test.mjs",
+      "tests/workspace-av.test.mjs",
+      "tests/workspace-images.test.mjs",
+      "tests/workspace-local-images.test.mjs",
+      "tests/workspace.test.mjs"
+    ],
+    "exitCode": 0,
+    "durationMs": 8888,
+    "stdout": "TAP version 13\n# (node:23604) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: P3b two independent proposals exact repeated dialogue and human adoption false\nok 1 - P3b two independent proposals exact repeated dialogue and human adoption false\n  ---\n  duration_ms: 1575.739611\n  type: 'test'\n  ...\n# Subtest: P3b two independent proposals exact repeated dialogue and human adoption true\nok 2 - P3b two independent proposals exact repeated dialogue and human adoption true\n  ---\n  duration_ms: 1476.232632\n  type: 'test'\n  ...\n# Subtest: P3b rejects wrong scope references repeated text misbinding and generic revision bypass\nok 3 - P3b rejects wrong scope references repeated text misbinding and generic revision bypass\n  ---\n  duration_ms: 378.623594\n  type: 'test'\n  ...\n# Subtest: P3b atomic proposal rollback replay and concurrent old-head writers\nok 4 - P3b atomic proposal rollback replay and concurrent old-head writers\n  ---\n  duration_ms: 767.297031\n  type: 'test'\n  ...\n# Subtest: P3b populated v11 upgrade and original backup preserve P3a and P0 history\nok 5 - P3b populated v11 upgrade and original backup preserve P3a and P0 history\n  ---\n  duration_ms: 948.044819\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=114\n# Subtest: P3b registry migration failure concurrency and missing closure fail explicitly\nok 6 - P3b registry migration failure concurrency and missing closure fail explicitly\n  ---\n  duration_ms: 318.412258\n  type: 'test'\n  ...\n# (node:23605) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: complete backup restores unadopted revisions and project facts into a new root\nok 7 - complete backup restores unadopted revisions and project facts into a new root\n  ---\n  duration_ms: 260.469688\n  type: 'test'\n  ...\n# Subtest: all facts, branch histories, receipts and bytes survive with credentials disabled\nok 8 - all facts, branch histories, receipts and bytes survive with credentials disabled\n  ---\n  duration_ms: 1469.000195\n  type: 'test'\n  ...\n# Subtest: offline restore under OS denial of original content root and network\nok 9 - offline restore under OS denial of original content root and network\n  ---\n  duration_ms: 1380.227389\n  type: 'test'\n  ...\n# Subtest: backup rejects missing content and leaves no successful package\nok 10 - backup rejects missing content and leaves no successful package\n  ---\n  duration_ms: 118.073122\n  type: 'test'\n  ...\n# Subtest: backup rejects wrong hash content and leaves no successful package\nok 11 - backup rejects wrong hash content and leaves no successful package\n  ---\n  duration_ms: 121.609309\n  type: 'test'\n  ...\n# Subtest: backup rejects symlink content and leaves no successful package\nok 12 - backup rejects symlink content and leaves no successful package\n  ---\n  duration_ms: 144.6845\n  type: 'test'\n  ...\n# Subtest: backup rejects external filename content and leaves no successful package\nok 13 - backup rejects external filename content and leaves no successful package\n  ---\n  duration_ms: 192.543865\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package lost blob\nok 14 - verify and restore reject package lost blob\n  ---\n  duration_ms: 197.02693\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package damaged blob\nok 15 - verify and restore reject package damaged blob\n  ---\n  duration_ms: 200.362673\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package manifest omission\nok 16 - verify and restore reject package manifest omission\n  ---\n  duration_ms: 155.551381\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package schema changed\nok 17 - verify and restore reject package schema changed\n  ---\n  duration_ms: 140.622376\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package database changed\nok 18 - verify and restore reject package database changed\n  ---\n  duration_ms: 149.528571\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package extra file\nok 19 - verify and restore reject package extra file\n  ---\n  duration_ms: 105.462516\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package missing seal\nok 20 - verify and restore reject package missing seal\n  ---\n  duration_ms: 112.882451\n  type: 'test'\n  ...\n# Subtest: verify and restore reject package path traversal\nok 21 - verify and restore reject package path traversal\n  ---\n  duration_ms: 121.430187\n  type: 'test'\n  ...\n# Subtest: new directories only: originals, existing targets and symlink aliases never overwritten\nok 22 - new directories only: originals, existing targets and symlink aliases never overwritten\n  ---\n  duration_ms: 142.073478\n  type: 'test'\n  ...\n# Subtest: embedded recognizable credentials block backup without altering creative bytes: api_key\nok 23 - embedded recognizable credentials block backup without altering creative bytes: api_key\n  ---\n  duration_ms: 38.075664\n  type: 'test'\n  ...\n# Subtest: embedded recognizable credentials block backup without altering creative bytes: {\"access_token\"\nok 24 - embedded recognizable credentials block backup without altering creative bytes: {\"access_token\"\n  ---\n  duration_ms: 46.684815\n  type: 'test'\n  ...\n# Subtest: embedded recognizable credentials block backup without altering creative bytes: -----BEGIN\nok 25 - embedded recognizable credentials block backup without altering creative bytes: -----BEGIN\n  ---\n  duration_ms: 45.235533\n  type: 'test'\n  ...\n# Subtest: embedded recognizable credentials block backup without altering creative bytes: Bearer\nok 26 - embedded recognizable credentials block backup without altering creative bytes: Bearer\n  ---\n  duration_ms: 38.814805\n  type: 'test'\n  ...\n# Subtest: embedded recognizable credentials block backup without altering creative bytes: https\nok 27 - embedded recognizable credentials block backup without altering creative bytes: https\n  ---\n  duration_ms: 40.853688\n  type: 'test'\n  ...\n# Subtest: embedded recognizable credentials block backup without altering creative bytes: xoxb-12345678901234567890123456789012\nok 28 - embedded recognizable credentials block backup without altering creative bytes: xoxb-12345678901234567890123456789012\n  ---\n  duration_ms: 35.81918\n  type: 'test'\n  ...\n# Subtest: unknown schema, external reference schema and mismatched project fail closed\nok 29 - unknown schema, external reference schema and mismatched project fail closed\n  ---\n  duration_ms: 41.253005\n  type: 'test'\n  ...\n# Subtest: consistent snapshot includes live WAL commits and rejects dangling semantic references\nok 30 - consistent snapshot includes live WAL commits and rejects dangling semantic references\n  ---\n  duration_ms: 111.542427\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=104\n# Subtest: backup waits for a concurrent project writer before snapshotting\nok 31 - backup waits for a concurrent project writer before snapshotting\n  ---\n  duration_ms: 265.453579\n  type: 'test'\n  ...\n# Subtest: unmaterialized structured external resources explicitly block completeness\nok 32 - unmaterialized structured external resources explicitly block completeness\n  ---\n  duration_ms: 31.509426\n  type: 'test'\n  ...\n# Subtest: unmaterialized structured external resources explicitly block completeness\nok 33 - unmaterialized structured external resources explicitly block completeness\n  ---\n  duration_ms: 33.042928\n  type: 'test'\n  ...\n# Subtest: unmodeled project resource directory cannot be silently omitted\nok 34 - unmodeled project resource directory cannot be silently omitted\n  ---\n  duration_ms: 10.279686\n  type: 'test'\n  ...\n# Subtest: schema v1 restores without silently migrating source or losing schema\nok 35 - schema v1 restores without silently migrating source or losing schema\n  ---\n  duration_ms: 24.132889\n  type: 'test'\n  ...\n# Subtest: schema v2 restores without silently migrating source or losing schema\nok 36 - schema v2 restores without silently migrating source or losing schema\n  ---\n  duration_ms: 43.014504\n  type: 'test'\n  ...\n# Subtest: fresh database excludes deleted credential bytes and leaves source credential records unchanged\nok 37 - fresh database excludes deleted credential bytes and leaves source credential records unchanged\n  ---\n  duration_ms: 226.284252\n  type: 'test'\n  ...\n# (node:23606) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption\nok 38 - candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption\n  ---\n  duration_ms: 605.783728\n  type: 'test'\n  ...\n# Subtest: candidate strict tool boundary rejects malformed outputs, identity, sources, paths, SQL and authority\nok 39 - candidate strict tool boundary rejects malformed outputs, identity, sources, paths, SQL and authority\n  ---\n  duration_ms: 652.880044\n  type: 'test'\n  ...\n# Subtest: candidate control checked on every call including replay and cannot be inferred from snapshot or text\nok 40 - candidate control checked on every call including replay and cannot be inferred from snapshot or text\n  ---\n  duration_ms: 654.779052\n  type: 'test'\n  ...\n# Subtest: candidate source binding rejects blocked, cross-project, missing, hash and baseline mismatches\nok 41 - candidate source binding rejects blocked, cross-project, missing, hash and baseline mismatches\n  ---\n  duration_ms: 603.491708\n  type: 'test'\n  ...\n# Subtest: candidate reference prose and imported pseudo commands stay data and cannot expand the host allowlist\nok 42 - candidate reference prose and imported pseudo commands stay data and cannot expand the host allowlist\n  ---\n  duration_ms: 488.460673\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=200\n# Subtest: candidate multiprocess same-key replay and stale-head competition preserve output without forged parents\nok 43 - candidate multiprocess same-key replay and stale-head competition preserve output without forged parents\n  ---\n  duration_ms: 1211.048295\n  type: 'test'\n  ...\n# Subtest: candidate receipt and event failures roll back revision, head and candidate atomically\nok 44 - candidate receipt and event failures roll back revision, head and candidate atomically\n  ---\n  duration_ms: 276.216676\n  type: 'test'\n  ...\n# Subtest: candidate populated v7 upgrade and v8 backup restore preserve all old facts, context and conflict output\nok 45 - candidate populated v7 upgrade and v8 backup restore preserve all old facts, context and conflict output\n  ---\n  duration_ms: 543.67751\n  type: 'test'\n  ...\n# Subtest: candidate backup rejects corrupt provenance, parent, author, output and conflict relationships\nok 46 - candidate backup rejects corrupt provenance, parent, author, output and conflict relationships\n  ---\n  duration_ms: 201.950402\n  type: 'test'\n  ...\n# Subtest: candidate summary, excerpt, repeated sources and empty target preserve exact lineage; ambiguous dependencies refuse\nok 47 - candidate summary, excerpt, repeated sources and empty target preserve exact lineage; ambiguous dependencies refuse\n  ---\n  duration_ms: 161.447648\n  type: 'test'\n  ...\n# Subtest: Codex process OS profile denies authority data human credentials unrelated materials and shell execution\nok 48 - Codex process OS profile denies authority data human credentials unrelated materials and shell execution\n  ---\n  duration_ms: 469.778579\n  type: 'test'\n  ...\n# Subtest: explicit High creative run reaches CLI without a silent Low override\nok 49 - explicit High creative run reaches CLI without a silent Low override\n  ---\n  duration_ms: 12.71486\n  type: 'test'\n  ...\n# Subtest: unsupported reasoning effort is rejected before creating a submission\nok 50 - unsupported reasoning effort is rejected before creating a submission\n  ---\n  duration_ms: 1.245897\n  type: 'test'\n  ...\n# Subtest: recorded real successful turn is not an auth failure because stderr timestamp contains 401\nok 51 - recorded real successful turn is not an auth failure because stderr timestamp contains 401\n  ---\n  duration_ms: 3.709574\n  type: 'test'\n  ...\n# Subtest: Codex JSONL accepts split UTF8 chunks and binds final schema usage session\nok 52 - Codex JSONL accepts split UTF8 chunks and binds final schema usage session\n  ---\n  duration_ms: 0.530155\n  type: 'test'\n  ...\n# Subtest: Codex malformed missing final unsupported events auth and rate errors remain diagnostics\nok 53 - Codex malformed missing final unsupported events auth and rate errors remain diagnostics\n  ---\n  duration_ms: 0.767948\n  type: 'test'\n  ...\n# Subtest: Codex exit zero cannot succeed with empty final or missing turn completion\nok 54 - Codex exit zero cannot succeed with empty final or missing turn completion\n  ---\n  duration_ms: 0.302435\n  type: 'test'\n  ...\n# (node:23610) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: collaboration shared authority conflict recovery zero Episode\nok 55 - collaboration shared authority conflict recovery zero Episode\n  ---\n  duration_ms: 2220.659017\n  type: 'test'\n  ...\n# Subtest: collaboration shared authority conflict recovery serial\nok 56 - collaboration shared authority conflict recovery serial\n  ---\n  duration_ms: 1695.884225\n  type: 'test'\n  ...\n# Subtest: collaboration capabilities isolate identities actions replay and project membership without member slots\nok 57 - collaboration capabilities isolate identities actions replay and project membership without member slots\n  ---\n  duration_ms: 646.487102\n  type: 'test'\n  ...\n# Subtest: collaboration stale same-member draft and initial-base writes preserve exact submitted text atomically\nok 58 - collaboration stale same-member draft and initial-base writes preserve exact submitted text atomically\n  ---\n  duration_ms: 302.043531\n  type: 'test'\n  ...\n# Subtest: collaboration populated v5 migration preserves drafts and old backups before member isolation\nok 59 - collaboration populated v5 migration preserves drafts and old backups before member isolation\n  ---\n  duration_ms: 279.158506\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=174\n# Subtest: collaboration organization records session operator and rejects stale shared metadata\nok 60 - collaboration organization records session operator and rejects stale shared metadata\n  ---\n  duration_ms: 204.83236\n  type: 'test'\n  ...\n# (node:23611) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: context freezes adopted baseline, exploration, provenance and synthetic historical basis without altering P1\nok 61 - context freezes adopted baseline, exploration, provenance and synthetic historical basis without altering P1\n  ---\n  duration_ms: 644.433125\n  type: 'test'\n  ...\n# Subtest: context diagnostics locate cross-project, missing, wrong revision, stale adoption and unknown schemas\nok 62 - context diagnostics locate cross-project, missing, wrong revision, stale adoption and unknown schemas\n  ---\n  duration_ms: 708.184046\n  type: 'test'\n  ...\n# Subtest: context bounded full, excerpt, omission and sourced summary remain explicit\nok 63 - context bounded full, excerpt, omission and sourced summary remain explicit\n  ---\n  duration_ms: 745.51359\n  type: 'test'\n  ...\n# Subtest: context zero Episode and 60 Episode local scope never load unrelated bodies\nok 64 - context zero Episode and 60 Episode local scope never load unrelated bodies\n  ---\n  duration_ms: 3013.198374\n  type: 'test'\n  ...\n# Subtest: context unknown content schema, missing and corrupt blobs produce diagnostic snapshots\nok 65 - context unknown content schema, missing and corrupt blobs produce diagnostic snapshots\n  ---\n  duration_ms: 117.065712\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=158\n# Subtest: context immutable records, transaction rollback and fresh process replay/rebuild\nok 66 - context immutable records, transaction rollback and fresh process replay/rebuild\n  ---\n  duration_ms: 448.111776\n  type: 'test'\n  ...\n# Subtest: context v6 populated upgrade and old backup preserve all P0 P1 facts and bytes\nok 67 - context v6 populated upgrade and old backup preserve all P0 P1 facts and bytes\n  ---\n  duration_ms: 207.702896\n  type: 'test'\n  ...\n# Subtest: context backup retains snapshots and rejects broken relationships, rewritten text and sensitive basis\nok 68 - context backup retains snapshots and rejects broken relationships, rewritten text and sensitive basis\n  ---\n  duration_ms: 224.798994\n  type: 'test'\n  ...\n# (node:23612) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: narrowing cannot add tools iterations or descendants and only changes selected responsibility\nok 69 - narrowing cannot add tools iterations or descendants and only changes selected responsibility\n  ---\n  duration_ms: 209.443439\n  type: 'test'\n  ...\n# Subtest: override expiration never resurrects an old control hash or a superseded instruction\nok 70 - override expiration never resurrects an old control hash or a superseded instruction\n  ---\n  duration_ms: 357.685168\n  type: 'test'\n  ...\n# Subtest: default delegation alone grants neither calls nor adoption and hard unknown amount caps are rejected\nok 71 - default delegation alone grants neither calls nor adoption and hard unknown amount caps are rejected\n  ---\n  duration_ms: 309.54029\n  type: 'test'\n  ...\n# Subtest: expired grants changed models and stale input are blocked before process launch\nok 72 - expired grants changed models and stale input are blocked before process launch\n  ---\n  duration_ms: 606.730948\n  type: 'test'\n  ...\n# Subtest: call and concurrent caps are shared by split runs and retries while unknown retains its slot\nok 73 - call and concurrent caps are shared by split runs and retries while unknown retains its slot\n  ---\n  duration_ms: 750.870252\n  type: 'test'\n  ...\n# Subtest: takeover manual continuation and exact redelegation preserve old queue and require fresh authorization\nok 74 - takeover manual continuation and exact redelegation preserve old queue and require fresh authorization\n  ---\n  duration_ms: 549.934756\n  type: 'test'\n  ...\n# Subtest: forged input hashes unauthorized material and output bounds fail at trusted boundaries\nok 75 - forged input hashes unauthorized material and output bounds fail at trusted boundaries\n  ---\n  duration_ms: 431.117651\n  type: 'test'\n  ...\n# Subtest: authorization input byte cap and revocation apply independently of default delegation\nok 76 - authorization input byte cap and revocation apply independently of default delegation\n  ---\n  duration_ms: 713.515443\n  type: 'test'\n  ...\n# (node:23613) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: controlled candidate rollback at revisions\nok 77 - controlled candidate rollback at revisions\n  ---\n  duration_ms: 476.933428\n  type: 'test'\n  ...\n# Subtest: controlled candidate rollback at agent_candidates\nok 78 - controlled candidate rollback at agent_candidates\n  ---\n  duration_ms: 616.705129\n  type: 'test'\n  ...\n# Subtest: controlled candidate rollback at execution_deliveries\nok 79 - controlled candidate rollback at execution_deliveries\n  ---\n  duration_ms: 614.421741\n  type: 'test'\n  ...\n# Subtest: controlled candidate rollback at receipts\nok 80 - controlled candidate rollback at receipts\n  ---\n  duration_ms: 559.770163\n  type: 'test'\n  ...\n# Subtest: controlled candidate rollback at events\nok 81 - controlled candidate rollback at events\n  ---\n  duration_ms: 497.539999\n  type: 'test'\n  ...\n# Subtest: control command and cancellation intents roll back together on event failure\nok 82 - control command and cancellation intents roll back together on event failure\n  ---\n  duration_ms: 359.685395\n  type: 'test'\n  ...\n# Subtest: backup rejects drifted controlled status rather than interpreting unknown as retryable failure\nok 83 - backup rejects drifted controlled status rather than interpreting unknown as retryable failure\n  ---\n  duration_ms: 321.219932\n  type: 'test'\n  ...\n# Subtest: legacy synthetic failure reason beginning controlled remains valid backup history\nok 84 - legacy synthetic failure reason beginning controlled remains valid backup history\n  ---\n  duration_ms: 525.249816\n  type: 'test'\n  ...\n# (node:23614) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: two processes atomically compete for a shared one-call quota across split work\nok 85 - two processes atomically compete for a shared one-call quota across split work\n  ---\n  duration_ms: 627.659782\n  type: 'test'\n  ...\n# Subtest: two trusted members in different processes preserve a conflict at the same control baseline\nok 86 - two trusted members in different processes preserve a conflict at the same control baseline\n  ---\n  duration_ms: 652.899888\n  type: 'test'\n  ...\n# Subtest: ordered control-before-submit in separate processes never crosses launch boundary\nok 87 - ordered control-before-submit in separate processes never crosses launch boundary\n  ---\n  duration_ms: 826.78955\n  type: 'test'\n  ...\n# Subtest: ordered submit-before-control records real local launch admission and subsequent cancel request\nok 88 - ordered submit-before-control records real local launch admission and subsequent cancel request\n  ---\n  duration_ms: 715.460593\n  type: 'test'\n  ...\n# Subtest: process killed after launch leaves unknown and cannot cause automatic resubmission\nok 89 - process killed after launch leaves unknown and cannot cause automatic resubmission\n  ---\n  duration_ms: 638.672904\n  type: 'test'\n  ...\n# Subtest: eight processes replay one result transaction and notification loss does not duplicate revisions\nok 90 - eight processes replay one result transaction and notification loss does not duplicate revisions\n  ---\n  duration_ms: 790.641767\n  type: 'test'\n  ...\n# (node:23615) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: control accepts only configured trusted member commands, never ordinary execute\nok 91 - control accepts only configured trusted member commands, never ordinary execute\n  ---\n  duration_ms: 171.332297\n  type: 'test'\n  ...\n# Subtest: control local takeover preserves unrelated scope and default through reopen\nok 92 - control local takeover preserves unrelated scope and default through reopen\n  ---\n  duration_ms: 377.642993\n  type: 'test'\n  ...\n# Subtest: control conflicting members retain both instructions without silently applying stale one\nok 93 - control conflicting members retain both instructions without silently applying stale one\n  ---\n  duration_ms: 356.703184\n  type: 'test'\n  ...\n# Subtest: control restoring default content creates a new record and redelegation requires exact start\nok 94 - control restoring default content creates a new record and redelegation requires exact start\n  ---\n  duration_ms: 506.459109\n  type: 'test'\n  ...\n# Subtest: control v9 migration and backup preserve history while old member sessions stay disabled\nok 95 - control v9 migration and backup preserve history while old member sessions stay disabled\n  ---\n  duration_ms: 1006.148577\n  type: 'test'\n  ...\n# (node:23616) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: trusted runner routes actual executor events and output through durable observation and candidate boundary\nok 96 - trusted runner routes actual executor events and output through durable observation and candidate boundary\n  ---\n  duration_ms: 619.368846\n  type: 'test'\n  ...\n# Subtest: durable takeover interrupts a submitted process and retains unconfirmed cancellation\nok 97 - durable takeover interrupts a submitted process and retains unconfirmed cancellation\n  ---\n  duration_ms: 688.183335\n  type: 'test'\n  ...\n# Subtest: formed output survives controller failure before candidate transaction and model session loss\nok 98 - formed output survives controller failure before candidate transaction and model session loss\n  ---\n  duration_ms: 628.527332\n  type: 'test'\n  ...\n# Subtest: known prepare failure settles before-launch failure and frees only concurrent capacity\nok 99 - known prepare failure settles before-launch failure and frees only concurrent capacity\n  ---\n  duration_ms: 462.014515\n  type: 'test'\n  ...\n# Subtest: interrupted valid partial output is durable but cannot settle unknown or become a candidate\nok 100 - interrupted valid partial output is durable but cannot settle unknown or become a candidate\n  ---\n  duration_ms: 520.848157\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=58\n# (node:23617) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: replaying project creation after reopen returns one identity and one event\nok 101 - replaying project creation after reopen returns one identity and one event\n  ---\n  duration_ms: 48.151181\n  type: 'test'\n  ...\n# Subtest: duplicate display numbers across projects never become identity or cross-project access\nok 102 - duplicate display numbers across projects never become identity or cross-project access\n  ---\n  duration_ms: 261.191517\n  type: 'test'\n  ...\n# Subtest: rename preserves stable identity and rejects stale metadata versions\nok 103 - rename preserves stable identity and rejects stale metadata versions\n  ---\n  duration_ms: 172.862098\n  type: 'test'\n  ...\n# Subtest: command replay is canonical, durable and payload-bound, with per-project keys\nok 104 - command replay is canonical, durable and payload-bound, with per-project keys\n  ---\n  duration_ms: 243.461701\n  type: 'test'\n  ...\n# Subtest: strict command envelopes reject spoofed identity and P0b/production operations\nok 105 - strict command envelopes reject spoofed identity and P0b/production operations\n  ---\n  duration_ms: 147.338681\n  type: 'test'\n  ...\n# Subtest: object parents must exist in the same project with compatible kinds\nok 106 - object parents must exist in the same project with compatible kinds\n  ---\n  duration_ms: 450.62969\n  type: 'test'\n  ...\n# Subtest: 60 synthetic episodes can be paged and events resumed without duplicate effects\nok 107 - 60 synthetic episodes can be paged and events resumed without duplicate effects\n  ---\n  duration_ms: 1181.778917\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=117\n# (node:23618) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: short film documents have explicit purposes, project ownership and no episodes after reopen\nok 108 - short film documents have explicit purposes, project ownership and no episodes after reopen\n  ---\n  duration_ms: 467.860784\n  type: 'test'\n  ...\n# Subtest: creation boundaries reject invalid purposes, parents and positions atomically\nok 109 - creation boundaries reject invalid purposes, parents and positions atomically\n  ---\n  duration_ms: 242.888955\n  type: 'test'\n  ...\n# Subtest: creation and member-edit event failure roll back organization, head, author and receipts\nok 110 - creation and member-edit event failure roll back organization, head, author and receipts\n  ---\n  duration_ms: 371.204104\n  type: 'test'\n  ...\n# Subtest: human edit sessions expire, revoke and remain scoped to one project, including replay\nok 111 - human edit sessions expire, revoke and remain scoped to one project, including replay\n  ---\n  duration_ms: 365.451075\n  type: 'test'\n  ...\n# Subtest: populated v3 upgrade and old-format backup preserve all prior facts without inferred roles or authors\nok 112 - populated v3 upgrade and old-format backup preserve all prior facts without inferred roles or authors\n  ---\n  duration_ms: 1400.970656\n  type: 'test'\n  ...\n# Subtest: current schema backup preserves organization and human authors but disables old edit sessions\nok 113 - current schema backup preserves organization and human authors but disables old edit sessions\n  ---\n  duration_ms: 284.314256\n  type: 'test'\n  ...\n# Subtest: review history chronological query survives logical backup reconstruction\nok 114 - review history chronological query survives logical backup reconstruction\n  ---\n  duration_ms: 941.255346\n  type: 'test'\n  ...\n# Subtest: serial episode order and script relationships change independently with optimistic concurrency\nok 115 - serial episode order and script relationships change independently with optimistic concurrency\n  ---\n  duration_ms: 146.505419\n  type: 'test'\n  ...\n# Subtest: member edits persist distinct server-derived authors and preserve immutable candidates and adoption\nok 116 - member edits persist distinct server-derived authors and preserve immutable candidates and adoption\n  ---\n  duration_ms: 201.385215\n  type: 'test'\n  ...\n# Subtest: backup rejects mismatched creation kinds and missing human membership rather than declaring complete\nok 117 - backup rejects mismatched creation kinds and missing human membership rather than declaring complete\n  ---\n  duration_ms: 93.261209\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=117\n# (node:23619) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: draft lifecycle zero episode autosave fork adoption independence\nok 118 - draft lifecycle zero episode autosave fork adoption independence\n  ---\n  duration_ms: 1626.70726\n  type: 'test'\n  ...\n# Subtest: draft lifecycle serial autosave fork adoption independence\nok 119 - draft lifecycle serial autosave fork adoption independence\n  ---\n  duration_ms: 1389.08355\n  type: 'test'\n  ...\n# Subtest: draft rejects spoofed sessions stale updates foreign sources and rolls back every write\nok 120 - draft rejects spoofed sessions stale updates foreign sources and rolls back every write\n  ---\n  duration_ms: 311.086501\n  type: 'test'\n  ...\n# Subtest: draft retains acknowledged content when legacy revision advances and refuses silent rebase\nok 121 - draft retains acknowledged content when legacy revision advances and refuses silent rebase\n  ---\n  duration_ms: 242.168607\n  type: 'test'\n  ...\n# Subtest: draft v4 migration and backup retain prior facts and validate draft sources\nok 122 - draft v4 migration and backup retain prior facts and validate draft sources\n  ---\n  duration_ms: 514.182344\n  type: 'test'\n  ...\n# Subtest: draft versions and directions preserve exact upstream revision inputs\nok 123 - draft versions and directions preserve exact upstream revision inputs\n  ---\n  duration_ms: 204.229122\n  type: 'test'\n  ...\n# (node:23620) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: controlled execution multi-step proposals share one grant and never adopt\nok 124 - controlled execution multi-step proposals share one grant and never adopt\n  ---\n  duration_ms: 739.74966\n  type: 'test'\n  ...\n# Subtest: controlled submission fences takeover before launch and preserves unrelated responsibility\nok 125 - controlled submission fences takeover before launch and preserves unrelated responsibility\n  ---\n  duration_ms: 802.84316\n  type: 'test'\n  ...\n# Subtest: controlled submitted work retains cancel intent and idempotent late output without moving head\nok 126 - controlled submitted work retains cancel intent and idempotent late output without moving head\n  ---\n  duration_ms: 598.825938\n  type: 'test'\n  ...\n# Subtest: controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback\nok 127 - controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback\n  ---\n  duration_ms: 476.019853\n  type: 'test'\n  ...\n# Subtest: controlled result and control history survive backup with no old execution capability\nok 128 - controlled result and control history survive backup with no old execution capability\n  ---\n  duration_ms: 584.393094\n  type: 'test'\n  ...\n# Subtest: controlled output is durably observed before candidate commit and can be recovered without model session\nok 129 - controlled output is durably observed before candidate commit and can be recovered without model session\n  ---\n  duration_ms: 462.593697\n  type: 'test'\n  ...\n# Subtest: controlled host rejects artifact bypass and policy-mismatched receipt replay\nok 130 - controlled host rejects artifact bypass and policy-mismatched receipt replay\n  ---\n  duration_ms: 283.539421\n  type: 'test'\n  ...\n# Subtest: settled controlled late and failed outcomes close old work while retaining prior terminal outcomes\nok 131 - settled controlled late and failed outcomes close old work while retaining prior terminal outcomes\n  ---\n  duration_ms: 528.559008\n  type: 'test'\n  ...\n# (node:23621) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: execution durable success requires a real validated registered artifact and keeps creator facts separate\nok 132 - execution durable success requires a real validated registered artifact and keeps creator facts separate\n  ---\n  duration_ms: 646.985807\n  type: 'test'\n  ...\n# Subtest: execution validates bytes and sources, rejects fake completion fields and never completes a missing or corrupt artifact\nok 133 - execution validates bytes and sources, rejects fake completion fields and never completes a missing or corrupt artifact\n  ---\n  duration_ms: 843.799723\n  type: 'test'\n  ...\n# Subtest: execution retries add independent Attempts; expired and wrong ownership are fenced, bounded retries never restart success\nok 134 - execution retries add independent Attempts; expired and wrong ownership are fenced, bounded retries never restart success\n  ---\n  duration_ms: 1314.805304\n  type: 'test'\n  ...\n# Subtest: execution two workers race, duplicate claims and result submissions produce one effective owner and one candidate\nok 135 - execution two workers race, duplicate claims and result submissions produce one effective owner and one candidate\n  ---\n  duration_ms: 972.10965\n  type: 'test'\n  ...\n# Subtest: execution registration, projection, receipt and event faults roll back all success facts together\nok 136 - execution registration, projection, receipt and event faults roll back all success facts together\n  ---\n  duration_ms: 437.741689\n  type: 'test'\n  ...\n# Subtest: execution two mock iterations in fresh processes bind predecessor and refreshed upstream snapshot within one responsibility\nok 137 - execution two mock iterations in fresh processes bind predecessor and refreshed upstream snapshot within one responsibility\n  ---\n  duration_ms: 700.013937\n  type: 'test'\n  ...\n# Subtest: execution stale queued inputs stop dispatch; target competition preserves explicit P2b conflict without success or adoption\nok 138 - execution stale queued inputs stop dispatch; target competition preserves explicit P2b conflict without success or adoption\n  ---\n  duration_ms: 281.345434\n  type: 'test'\n  ...\n# Subtest: execution trusted control is checked on every operation and replay, scope and public tool paths cannot self authorize\nok 139 - execution trusted control is checked on every operation and replay, scope and public tool paths cannot self authorize\n  ---\n  duration_ms: 119.03434\n  type: 'test'\n  ...\n# Subtest: execution SIGKILL after persisted artifact keeps unfinished facts and retries with a new fenced Attempt\nok 140 - execution SIGKILL after persisted artifact keeps unfinished facts and retries with a new fenced Attempt\n  ---\n  duration_ms: 1649.201107\n  type: 'test'\n  ...\n# Subtest: execution populated v8 upgrade and complete v9 restore preserve creator, candidate and unfinished attempt facts\nok 141 - execution populated v8 upgrade and complete v9 restore preserve creator, candidate and unfinished attempt facts\n  ---\n  duration_ms: 366.364093\n  type: 'test'\n  ...\n# Subtest: execution identical worker labels and visible IDs cannot reuse a claim without its private capability\nok 142 - execution identical worker labels and visible IDs cannot reuse a claim without its private capability\n  ---\n  duration_ms: 220.971111\n  type: 'test'\n  ...\n# Subtest: execution disk delay crossing lease expiry rolls back staged facts; explicit expiry reconciliation never redispatches\nok 143 - execution disk delay crossing lease expiry rolls back staged facts; explicit expiry reconciliation never redispatches\n  ---\n  duration_ms: 310.388363\n  type: 'test'\n  ...\n# Subtest: execution backup rejects unrecorded failed and interrupted transitions\nok 144 - execution backup rejects unrecorded failed and interrupted transitions\n  ---\n  duration_ms: 136.656368\n  type: 'test'\n  ...\n# Subtest: execution new Attempt always gets a fresh capability even if caller supplies a previous lease key\nok 145 - execution new Attempt always gets a fresh capability even if caller supplies a previous lease key\n  ---\n  duration_ms: 86.35322\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=179\n# Subtest: execution scheduler reconciles expired exhausted Attempt before refusing another attempt\nok 146 - execution scheduler reconciles expired exhausted Attempt before refusing another attempt\n  ---\n  duration_ms: 191.958903\n  type: 'test'\n  ...\n# Subtest: execution backup rejects false success, wrong provenance and broken event or artifact relationships\nok 147 - execution backup rejects false success, wrong provenance and broken event or artifact relationships\n  ---\n  duration_ms: 82.979127\n  type: 'test'\n  ...\n# Subtest: execution trusted control validates persistent historical run scope as well as synthetic scope\nok 148 - execution trusted control validates persistent historical run scope as well as synthetic scope\n  ---\n  duration_ms: 43.480682\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=27\n# (node:23622) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: real image adapter stays disabled by default and injected transport receives exact frozen request without persisting credentials\nok 149 - real image adapter stays disabled by default and injected transport receives exact frozen request without persisting credentials\n  ---\n  duration_ms: 7377.84415\n  type: 'test'\n  ...\n# Subtest: real adapter fixture lost-response never retries or declares usable media\nok 150 - real adapter fixture lost-response never retries or declares usable media\n  ---\n  duration_ms: 236.735828\n  type: 'test'\n  ...\n# Subtest: real adapter fixture url-only never retries or declares usable media\nok 151 - real adapter fixture url-only never retries or declares usable media\n  ---\n  duration_ms: 246.507449\n  type: 'test'\n  ...\n# Subtest: real adapter fixture wrong-type never retries or declares usable media\nok 152 - real adapter fixture wrong-type never retries or declares usable media\n  ---\n  duration_ms: 249.878934\n  type: 'test'\n  ...\n# Subtest: real adapter fixture too-many-results never retries or declares usable media\nok 153 - real adapter fixture too-many-results never retries or declares usable media\n  ---\n  duration_ms: 224.288724\n  type: 'test'\n  ...\n# Subtest: real adapter fixture credential-missing never retries or declares usable media\nok 154 - real adapter fixture credential-missing never retries or declares usable media\n  ---\n  duration_ms: 201.774217\n  type: 'test'\n  ...\n# (node:23623) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: dry-run is read-only; bridge import reopens with original bytes and stable source mappings\nok 155 - dry-run is read-only; bridge import reopens with original bytes and stable source mappings\n  ---\n  duration_ms: 334.227216\n  type: 'test'\n  ...\n# Subtest: stale plans, malformed sources and ambiguous source changes cannot write objects\nok 156 - stale plans, malformed sources and ambiguous source changes cannot write objects\n  ---\n  duration_ms: 176.986278\n  type: 'test'\n  ...\n# Subtest: writer explicit versions preserve names and old revisions without adopting or overwriting\nok 157 - writer explicit versions preserve names and old revisions without adopting or overwriting\n  ---\n  duration_ms: 438.978466\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=93\n# Subtest: concurrent import requests share one durable receipt and one mapping set\nok 158 - concurrent import requests share one durable receipt and one mapping set\n  ---\n  duration_ms: 1371.195357\n  type: 'test'\n  ...\n# Subtest: event failure rolls back the complete import; retry keeps immutable provenance\nok 159 - event failure rolls back the complete import; retry keeps immutable provenance\n  ---\n  duration_ms: 241.357973\n  type: 'test'\n  ...\n# Subtest: JSON and fenced Markdown retain both artifacts while reusing source identities\nok 160 - JSON and fenced Markdown retain both artifacts while reusing source identities\n  ---\n  duration_ms: 244.059691\n  type: 'test'\n  ...\n# Subtest: source identity is project scoped and namespace is bound to its explicit branch\nok 161 - source identity is project scoped and namespace is bound to its explicit branch\n  ---\n  duration_ms: 350.761872\n  type: 'test'\n  ...\n# Subtest: dry-run does not migrate v2 storage; command upgrades without rewriting prior facts\nok 162 - dry-run does not migrate v2 storage; command upgrades without rewriting prior facts\n  ---\n  duration_ms: 280.029743\n  type: 'test'\n  ...\n# Subtest: writer revisions cannot silently move a document to another episode or overwrite local candidate heads\nok 163 - writer revisions cannot silently move a document to another episode or overwrite local candidate heads\n  ---\n  duration_ms: 202.488642\n  type: 'test'\n  ...\n# Subtest: namespace cannot conceal another source project and distinct snapshots remain queryable\nok 164 - namespace cannot conceal another source project and distinct snapshots remain queryable\n  ---\n  duration_ms: 174.675589\n  type: 'test'\n  ...\n# Subtest: A and B import ordered repeated dialogue as candidates with queryable line provenance\nok 165 - A and B import ordered repeated dialogue as candidates with queryable line provenance\n  ---\n  duration_ms: 234.861916\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=90\n# Subtest: legacy JSON maps registry, scene and shot facts into deterministic text entities\nok 166 - legacy JSON maps registry, scene and shot facts into deterministic text entities\n  ---\n  duration_ms: 5.388851\n  type: 'test'\n  ...\n# Subtest: legacy JSON parses one fenced document and reports rejectable malformed facts with source locations\nok 167 - legacy JSON parses one fenced document and reports rejectable malformed facts with source locations\n  ---\n  duration_ms: 2.576789\n  type: 'test'\n  ...\n# Subtest: writer text keeps explicit document identity and rejects ambiguous same document versions\nok 168 - writer text keeps explicit document identity and rejects ambiguous same document versions\n  ---\n  duration_ms: 0.514052\n  type: 'test'\n  ...\n# Subtest: legacy text A and B preserve ordered source lines while leaving unregistered speakers unresolved\nok 169 - legacy text A and B preserve ordered source lines while leaving unregistered speakers unresolved\n  ---\n  duration_ms: 2.200016\n  type: 'test'\n  ...\n# Subtest: strict source envelopes and malformed nested legacy facts are rejected as diagnostics\nok 170 - strict source envelopes and malformed nested legacy facts are rejected as diagnostics\n  ---\n  duration_ms: 1.200075\n  type: 'test'\n  ...\n# Subtest: registry aliases, appearance refs, optional variants and line fields remain explicit\nok 171 - registry aliases, appearance refs, optional variants and line fields remain explicit\n  ---\n  duration_ms: 1.688312\n  type: 'test'\n  ...\n# Subtest: legacy text detects duplicate episode and scene headings, scene parent mismatch, and empty shots\nok 172 - legacy text detects duplicate episode and scene headings, scene parent mismatch, and empty shots\n  ---\n  duration_ms: 0.45416\n  type: 'test'\n  ...\n# Subtest: multiline writer bodies and long dialogue stay intact; malformed line containers diagnose instead of throwing\nok 173 - multiline writer bodies and long dialogue stay intact; malformed line containers diagnose instead of throwing\n  ---\n  duration_ms: 1.928433\n  type: 'test'\n  ...\n# Subtest: legacy identity and relation diagnostics pinpoint each independently invalid source claim\nok 174 - legacy identity and relation diagnostics pinpoint each independently invalid source claim\n  ---\n  duration_ms: 4.656042\n  type: 'test'\n  ...\n# Subtest: text scene numbers and repeated episode identities across files never merge silently\nok 175 - text scene numbers and repeated episode identities across files never merge silently\n  ---\n  duration_ms: 0.793947\n  type: 'test'\n  ...\n# (node:23625) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening false\nok 176 - local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening false\n  ---\n  duration_ms: 2255.215421\n  type: 'test'\n  ...\n# Subtest: local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening true\nok 177 - local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening true\n  ---\n  duration_ms: 1730.219062\n  type: 'test'\n  ...\n# Subtest: local reception refuses absent host/session, altered replay, forged edits, mismatched scope and stale inputs\nok 178 - local reception refuses absent host/session, altered replay, forged edits, mismatched scope and stale inputs\n  ---\n  duration_ms: 1185.898551\n  type: 'test'\n  ...\n# Subtest: local reception invalid bytes, SQLite seams and filesystem write/fsync/rename failures leave no success facts\nok 179 - local reception invalid bytes, SQLite seams and filesystem write/fsync/rename failures leave no success facts\n  ---\n  duration_ms: 570.55655\n  type: 'test'\n  ...\n# Subtest: local reception backup closure catches missing, corrupt and removed receipts; restores all facts and bytes\nok 180 - local reception backup closure catches missing, corrupt and removed receipts; restores all facts and bytes\n  ---\n  duration_ms: 517.215124\n  type: 'test'\n  ...\n# Subtest: local v13 additive migration is atomic, four first opens and eight same-key receives serialize\nok 181 - local v13 additive migration is atomic, four first opens and eight same-key receives serialize\n  ---\n  duration_ms: 962.671327\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=212\n# Subtest: populated v13 generation and unknown survive upgrade; local targets do not overwrite unrelated requirements or generated adoption\nok 182 - populated v13 generation and unknown survive upgrade; local targets do not overwrite unrelated requirements or generated adoption\n  ---\n  duration_ms: 927.728196\n  type: 'test'\n  ...\n# (node:23626) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: image two workers and eight concurrent result replays commit one submission and one candidate\nok 183 - image two workers and eight concurrent result replays commit one submission and one candidate\n  ---\n  duration_ms: 2973.41915\n  type: 'test'\n  ...\n# Subtest: image process death after supplier acceptance preserves unknown and recovery never submits again\nok 184 - image process death after supplier acceptance preserves unknown and recovery never submits again\n  ---\n  duration_ms: 1594.393517\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=77\n# Subtest: image v12 populated migration, four concurrent first opens, DDL and batch rollback preserve old facts\nok 185 - image v12 populated migration, four concurrent first opens, DDL and batch rollback preserve old facts\n  ---\n  duration_ms: 1367.651699\n  type: 'test'\n  ...\n# (node:23627) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: image batch pins adopted requirements; PNG candidates, preview, approval, adoption and local redo stay independent\nok 186 - image batch pins adopted requirements; PNG candidates, preview, approval, adoption and local redo stay independent\n  ---\n  duration_ms: 2936.284031\n  type: 'test'\n  ...\n# Subtest: image production rejects stale adopted inputs, out of scope references and changed configuration\nok 187 - image production rejects stale adopted inputs, out of scope references and changed configuration\n  ---\n  duration_ms: 1362.975881\n  type: 'test'\n  ...\n# Subtest: PNG receiver rejects disguised, corrupt, truncated, trailing, unsupported and undecodable bytes\nok 188 - PNG receiver rejects disguised, corrupt, truncated, trailing, unsupported and undecodable bytes\n  ---\n  duration_ms: 1.185404\n  type: 'test'\n  ...\n# Subtest: media observation rejects bytes before any usable receipt or candidate\nok 189 - media observation rejects bytes before any usable receipt or candidate\n  ---\n  duration_ms: 678.791507\n  type: 'test'\n  ...\n# Subtest: media observation rejects hash before any usable receipt or candidate\nok 190 - media observation rejects hash before any usable receipt or candidate\n  ---\n  duration_ms: 444.22531\n  type: 'test'\n  ...\n# Subtest: media observation rejects dimensions before any usable receipt or candidate\nok 191 - media observation rejects dimensions before any usable receipt or candidate\n  ---\n  duration_ms: 346.420255\n  type: 'test'\n  ...\n# Subtest: media observation rejects provenance before any usable receipt or candidate\nok 192 - media observation rejects provenance before any usable receipt or candidate\n  ---\n  duration_ms: 300.163593\n  type: 'test'\n  ...\n# Subtest: media observation rejects config before any usable receipt or candidate\nok 193 - media observation rejects config before any usable receipt or candidate\n  ---\n  duration_ms: 238.411228\n  type: 'test'\n  ...\n# Subtest: media receipt history is immutable and generic revision writes cannot mint media candidates\nok 194 - media receipt history is immutable and generic revision writes cannot mint media candidates\n  ---\n  duration_ms: 281.971322\n  type: 'test'\n  ...\n# Subtest: accepted response loss keeps unknown and shared cap=1 occupied; reconciliation never resubmits\nok 195 - accepted response loss keeps unknown and shared cap=1 occupied; reconciliation never resubmits\n  ---\n  duration_ms: 348.819742\n  type: 'test'\n  ...\n# Subtest: takeover fences unsubmitted work and late image stays durable without a candidate or adoption\nok 196 - takeover fences unsubmitted work and late image stays durable without a candidate or adoption\n  ---\n  duration_ms: 495.023191\n  type: 'test'\n  ...\n# Subtest: image narrowing after claim cancels reservation and prevents the external launch callback\nok 197 - image narrowing after claim cancels reservation and prevents the external launch callback\n  ---\n  duration_ms: 236.695453\n  type: 'test'\n  ...\n# Subtest: binary ingest and candidate transaction failures roll back success and retain a recoverable observation\nok 198 - binary ingest and candidate transaction failures roll back success and retain a recoverable observation\n  ---\n  duration_ms: 338.873211\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=102\n# Subtest: media backup requires actual bytes and rejects missing or corrupt image closure\nok 199 - media backup requires actual bytes and rejects missing or corrupt image closure\n  ---\n  duration_ms: 484.344172\n  type: 'test'\n  ...\n# (node:23628) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: organization discovers all purposes without Episode or object-list truncation\nok 200 - organization discovers all purposes without Episode or object-list truncation\n  ---\n  duration_ms: 3924.950426\n  type: 'test'\n  ...\n# Subtest: organization reading uses exact selections, exposes gaps and alternatives, never writes facts\nok 201 - organization reading uses exact selections, exposes gaps and alternatives, never writes facts\n  ---\n  duration_ms: 464.827745\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=254\n# Subtest: organization HTTP changes only explicit targets, replays and rejects conflicts atomically\nok 202 - organization HTTP changes only explicit targets, replays and rejects conflicts atomically\n  ---\n  duration_ms: 320.22257\n  type: 'test'\n  ...\n# Subtest: organization queries reject foreign branch and malformed query scope\nok 203 - organization queries reject foreign branch and malformed query scope\n  ---\n  duration_ms: 32.599186\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=35\n# (node:23629) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: declined and changed review snapshots issue no approval; caller mutation cannot alter a confirmed intent\nok 204 - declined and changed review snapshots issue no approval; caller mutation cannot alter a confirmed intent\n  ---\n  duration_ms: 253.499563\n  type: 'test'\n  ...\n# Subtest: expired grants, expired sessions and removed membership fail closed without consuming approval\nok 205 - expired grants, expired sessions and removed membership fail closed without consuming approval\n  ---\n  duration_ms: 256.318089\n  type: 'test'\n  ...\n# Subtest: event failure rolls back approval use and all adopted facts; same signed command then succeeds\nok 206 - event failure rolls back approval use and all adopted facts; same signed command then succeeds\n  ---\n  duration_ms: 261.841776\n  type: 'test'\n  ...\n# Subtest: immutable content and decision history survive reopen; corrupt or missing blobs cannot be adopted\nok 207 - immutable content and decision history survive reopen; corrupt or missing blobs cannot be adopted\n  ---\n  duration_ms: 459.752673\n  type: 'test'\n  ...\n# Subtest: additive P0a schema upgrade preserves object, receipt and event bytes\nok 208 - additive P0a schema upgrade preserves object, receipt and event bytes\n  ---\n  duration_ms: 510.786959\n  type: 'test'\n  ...\n# Subtest: missing unrelated candidate does not block adopting an independent object\nok 209 - missing unrelated candidate does not block adopting an independent object\n  ---\n  duration_ms: 472.627301\n  type: 'test'\n  ...\n# (node:23630) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: candidate, preview, approval and adoption remain independent; old content survives rollback\nok 210 - candidate, preview, approval and adoption remain independent; old content survives rollback\n  ---\n  duration_ms: 683.787979\n  type: 'test'\n  ...\n# Subtest: head conflicts, malformed content and unresolved references preserve all existing revisions\nok 211 - head conflicts, malformed content and unresolved references preserve all existing revisions\n  ---\n  duration_ms: 467.480673\n  type: 'test'\n  ...\n# Subtest: fork, explicit merge, lock/unlock and rollback preserve independent branch facts\nok 212 - fork, explicit merge, lock/unlock and rollback preserve independent branch facts\n  ---\n  duration_ms: 1074.39508\n  type: 'test'\n  ...\n# Subtest: exact pinned inputs report impact and stale status; explicit retained baseline and old branch remain usable\nok 213 - exact pinned inputs report impact and stale status; explicit retained baseline and old branch remain usable\n  ---\n  duration_ms: 1037.97191\n  type: 'test'\n  ...\n# Subtest: two members concurrently adopt with one winner; exact replay survives restart without duplicate decisions\nok 214 - two members concurrently adopt with one winner; exact replay survives restart without duplicate decisions\n  ---\n  duration_ms: 710.04119\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=56\n# Subtest: project, object, branch and action boundaries reject foreign references and spoofed identities\nok 215 - project, object, branch and action boundaries reject foreign references and spoofed identities\n  ---\n  duration_ms: 387.822074\n  type: 'test'\n  ...\n# Subtest: explicit cross-branch adoption retains source lineage and does not silently merge candidate heads\nok 216 - explicit cross-branch adoption retains source lineage and does not silently merge candidate heads\n  ---\n  duration_ms: 317.235662\n  type: 'test'\n  ...\n# Subtest: adoption requires separate approval and rechecks upstream inputs when consuming a signed command\nok 217 - adoption requires separate approval and rechecks upstream inputs when consuming a signed command\n  ---\n  duration_ms: 253.838774\n  type: 'test'\n  ...\n# (node:23631) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: P3a zero Episode stable source survives rename order head and document reorganization\nok 218 - P3a zero Episode stable source survives rename order head and document reorganization\n  ---\n  duration_ms: 695.959112\n  type: 'test'\n  ...\n# Subtest: P3a serial stable source survives rename order head and document reorganization\nok 219 - P3a serial stable source survives rename order head and document reorganization\n  ---\n  duration_ms: 846.77502\n  type: 'test'\n  ...\n# Subtest: P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts\nok 220 - P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts\n  ---\n  duration_ms: 574.924918\n  type: 'test'\n  ...\n# Subtest: P3a immutable source legacy binding and stale Shot baseline preserve historical revisions and receipts\nok 221 - P3a immutable source legacy binding and stale Shot baseline preserve historical revisions and receipts\n  ---\n  duration_ms: 972.302277\n  type: 'test'\n  ...\n# Subtest: P3a transaction faults at source position receipt and event leave no partial business writes\nok 222 - P3a transaction faults at source position receipt and event leave no partial business writes\n  ---\n  duration_ms: 205.905426\n  type: 'test'\n  ...\n# Subtest: P3a eight process replay and competing old baseline commit exactly one fact\nok 223 - P3a eight process replay and competing old baseline commit exactly one fact\n  ---\n  duration_ms: 569.483565\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=462\n# Subtest: P3a every supported v1 through v10 opens and legacy backup restores without rewriting old facts\nok 224 - P3a every supported v1 through v10 opens and legacy backup restores without rewriting old facts\n  ---\n  duration_ms: 2789.179221\n  type: 'test'\n  ...\n# Subtest: P3a backup detects source relationship and exact span corruption\nok 225 - P3a backup detects source relationship and exact span corruption\n  ---\n  duration_ms: 114.582583\n  type: 'test'\n  ...\n# Subtest: P3a backup rechecks exact source bytes even when receipt and event agree\nok 226 - P3a backup rechecks exact source bytes even when receipt and event agree\n  ---\n  duration_ms: 28.409833\n  type: 'test'\n  ...\n# Subtest: P3a migration failure rolls back new DDL and preserves populated v10 facts\nok 227 - P3a migration failure rolls back new DDL and preserves populated v10 facts\n  ---\n  duration_ms: 137.881535\n  type: 'test'\n  ...\n# Subtest: P3a new Shot can explicitly use an old exact Revision after the head changes\nok 228 - P3a new Shot can explicitly use an old exact Revision after the head changes\n  ---\n  duration_ms: 31.723217\n  type: 'test'\n  ...\n# Subtest: P3a backup rejects missing entire source or position instead of degrading to legacy\nok 229 - P3a backup rejects missing entire source or position instead of degrading to legacy\n  ---\n  duration_ms: 43.365741\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=105\n# (node:23632) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: query survives SQLite closing after observing a live shm sidecar\nok 230 - query survives SQLite closing after observing a live shm sidecar\n  ---\n  duration_ms: 116.127741\n  type: 'test'\n  ...\n# Subtest: query rejects linked, dangling and non-file -wal sidecars\nok 231 - query rejects linked, dangling and non-file -wal sidecars\n  ---\n  duration_ms: 176.18115\n  type: 'test'\n  ...\n# Subtest: query rejects linked, dangling and non-file -shm sidecars\nok 232 - query rejects linked, dangling and non-file -shm sidecars\n  ---\n  duration_ms: 187.971183\n  type: 'test'\n  ...\n# Subtest: query rejects linked, dangling and non-file -journal sidecars\nok 233 - query rejects linked, dangling and non-file -journal sidecars\n  ---\n  duration_ms: 130.217628\n  type: 'test'\n  ...\n# Subtest: query propagates sidecar access and IO errors\nok 234 - query propagates sidecar access and IO errors\n  ---\n  duration_ms: 110.492608\n  type: 'test'\n  ...\n# Subtest: command survives SQLite closing after observing a live shm sidecar\nok 235 - command survives SQLite closing after observing a live shm sidecar\n  ---\n  duration_ms: 208.212102\n  type: 'test'\n  ...\n# Subtest: command rejects linked, dangling and non-file -wal sidecars\nok 236 - command rejects linked, dangling and non-file -wal sidecars\n  ---\n  duration_ms: 221.767922\n  type: 'test'\n  ...\n# Subtest: command rejects linked, dangling and non-file -shm sidecars\nok 237 - command rejects linked, dangling and non-file -shm sidecars\n  ---\n  duration_ms: 187.530167\n  type: 'test'\n  ...\n# Subtest: command rejects linked, dangling and non-file -journal sidecars\nok 238 - command rejects linked, dangling and non-file -journal sidecars\n  ---\n  duration_ms: 192.093881\n  type: 'test'\n  ...\n# Subtest: command propagates sidecar access and IO errors\nok 239 - command propagates sidecar access and IO errors\n  ---\n  duration_ms: 118.536888\n  type: 'test'\n  ...\n# Subtest: backup survives SQLite closing after observing a live shm sidecar\nok 240 - backup survives SQLite closing after observing a live shm sidecar\n  ---\n  duration_ms: 307.834927\n  type: 'test'\n  ...\n# Subtest: backup rejects linked, dangling and non-file -wal sidecars\nok 241 - backup rejects linked, dangling and non-file -wal sidecars\n  ---\n  duration_ms: 141.505551\n  type: 'test'\n  ...\n# Subtest: backup rejects linked, dangling and non-file -shm sidecars\nok 242 - backup rejects linked, dangling and non-file -shm sidecars\n  ---\n  duration_ms: 133.543325\n  type: 'test'\n  ...\n# Subtest: backup rejects linked, dangling and non-file -journal sidecars\nok 243 - backup rejects linked, dangling and non-file -journal sidecars\n  ---\n  duration_ms: 153.744567\n  type: 'test'\n  ...\n# Subtest: backup propagates sidecar access and IO errors\nok 244 - backup propagates sidecar access and IO errors\n  ---\n  duration_ms: 126.046571\n  type: 'test'\n  ...\n# (node:23633) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: event insertion failure rolls back object and receipt; same key can retry safely\nok 245 - event insertion failure rolls back object and receipt; same key can retry safely\n  ---\n  duration_ms: 93.165617\n  type: 'test'\n  ...\n# Subtest: 20 concurrent processes replay one command with one object, receipt and event\nok 246 - 20 concurrent processes replay one command with one object, receipt and event\n  ---\n  duration_ms: 566.660971\n  type: 'test'\n  ...\n# Subtest: 20 concurrent allocations keep all identities despite identical labels\nok 247 - 20 concurrent allocations keep all identities despite identical labels\n  ---\n  duration_ms: 647.296457\n  type: 'test'\n  ...\n# Subtest: two competing metadata renames yield one success and one explicit conflict\nok 248 - two competing metadata renames yield one success and one explicit conflict\n  ---\n  duration_ms: 328.326384\n  type: 'test'\n  ...\n# Subtest: concurrent project bootstrap replays the same project and persists one creation\nok 249 - concurrent project bootstrap replays the same project and persists one creation\n  ---\n  duration_ms: 457.942104\n  type: 'test'\n  ...\n# Subtest: copied foreign database is rejected, including cached command results\nok 250 - copied foreign database is rejected, including cached command results\n  ---\n  duration_ms: 125.235207\n  type: 'test'\n  ...\n# Subtest: unknown schema fails closed without replacing existing data\nok 251 - unknown schema fails closed without replacing existing data\n  ---\n  duration_ms: 116.089414\n  type: 'test'\n  ...\n# Subtest: invalid project paths and symlinked stores fail before writes; missing reads create nothing\nok 252 - invalid project paths and symlinked stores fail before writes; missing reads create nothing\n  ---\n  duration_ms: 118.266933\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=43\n# Subtest: CLI returns structured failure and nonzero exit for malformed JSON and forbidden fields\nok 253 - CLI returns structured failure and nonzero exit for malformed JSON and forbidden fields\n  ---\n  duration_ms: 539.331129\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=16\n# (node:23634) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: real review CLI requires local terminal and exact confirmation; cancellation leaves no decision\nok 254 - real review CLI requires local terminal and exact confirmation; cancellation leaves no decision\n  ---\n  duration_ms: 1217.364132\n  type: 'test'\n  ...\n# (node:23636) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: workspace mock continues two durable iterations and keeps drafts, approvals and selection separate\nok 255 - workspace mock continues two durable iterations and keeps drafts, approvals and selection separate\n  ---\n  duration_ms: 3321.959435\n  type: 'test'\n  ...\n# Subtest: workspace running takeover fences real control and a concurrent member save survives\nok 256 - workspace running takeover fences real control and a concurrent member save survives\n  ---\n  duration_ms: 1176.733202\n  type: 'test'\n  ...\n# Subtest: workspace rejects absent agent permission and external executor without creating control facts\nok 257 - workspace rejects absent agent permission and external executor without creating control facts\n  ---\n  duration_ms: 196.157549\n  type: 'test'\n  ...\n# Subtest: workspace concurrent control commands preserve conflict and never silently overwrite\nok 258 - workspace concurrent control commands preserve conflict and never silently overwrite\n  ---\n  duration_ms: 131.176167\n  type: 'test'\n  ...\n# Subtest: workspace candidate conflict preserves second member revision and both private drafts\nok 259 - workspace candidate conflict preserves second member revision and both private drafts\n  ---\n  duration_ms: 1142.546659\n  type: 'test'\n  ...\n# Subtest: workspace start lost-response replay returns same run after completion and refuses changed input\nok 260 - workspace start lost-response replay returns same run after completion and refuses changed input\n  ---\n  duration_ms: 1112.623088\n  type: 'test'\n  ...\n# Subtest: workspace rejects real executor, cross-branch control, unknown fields and foreign attempts\nok 261 - workspace rejects real executor, cross-branch control, unknown fields and foreign attempts\n  ---\n  duration_ms: 288.664698\n  type: 'test'\n  ...\n# Subtest: workspace recovery cannot settle a foreign live observed mock attempt\nok 262 - workspace recovery cannot settle a foreign live observed mock attempt\n  ---\n  duration_ms: 83.178172\n  type: 'test'\n  ...\n# Subtest: workspace can change its default while exactly preserving another branch defaults\nok 263 - workspace can change its default while exactly preserving another branch defaults\n  ---\n  duration_ms: 90.019302\n  type: 'test'\n  ...\n# Subtest: workspace narrow input preserves applicable default direction and explicit override priority\nok 264 - workspace narrow input preserves applicable default direction and explicit override priority\n  ---\n  duration_ms: 114.083088\n  type: 'test'\n  ...\n# Subtest: workspace honors displayed two MiB input authorization for a large valid document\nok 265 - workspace honors displayed two MiB input authorization for a large valid document\n  ---\n  duration_ms: 173.452606\n  type: 'test'\n  ...\n# Subtest: workspace rejects continuous run without derivation permission before creating work\nok 266 - workspace rejects continuous run without derivation permission before creating work\n  ---\n  duration_ms: 117.044667\n  type: 'test'\n  ...\n# (node:23637) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: P3b workspace configured Codex seam receives pinned structured context and only creates candidate\nok 267 - P3b workspace configured Codex seam receives pinned structured context and only creates candidate\n  ---\n  duration_ms: 2181.312917\n  type: 'test'\n  ...\n# Subtest: P3b current av-takeover fences unsubmitted proposals\nok 268 - P3b current av-takeover fences unsubmitted proposals\n  ---\n  duration_ms: 972.611613\n  type: 'test'\n  ...\n# Subtest: P3b current av-narrow fences unsubmitted proposals\nok 269 - P3b current av-narrow fences unsubmitted proposals\n  ---\n  duration_ms: 1020.979542\n  type: 'test'\n  ...\n# Subtest: P3b invalid structured Codex output non-JSON is durable failed observation never accepted revision\nok 270 - P3b invalid structured Codex output non-JSON is durable failed observation never accepted revision\n  ---\n  duration_ms: 1048.615492\n  type: 'test'\n  ...\n# Subtest: P3b invalid structured Codex output null row is durable failed observation never accepted revision\nok 271 - P3b invalid structured Codex output null row is durable failed observation never accepted revision\n  ---\n  duration_ms: 863.570939\n  type: 'test'\n  ...\n# Subtest: P3b workspace save edits preserves proposals and old permissions do not gain execution\nok 272 - P3b workspace save edits preserves proposals and old permissions do not gain execution\n  ---\n  duration_ms: 104.295633\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=88\n# Subtest: P3b local redelegation preserves default contract and replay while fencing in-flight output\nok 273 - P3b local redelegation preserves default contract and replay while fencing in-flight output\n  ---\n  duration_ms: 1111.322539\n  type: 'test'\n  ...\n# (node:23638) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: image workspace batch shared authorization comparison adoption local redo and reopen false\nok 274 - image workspace batch shared authorization comparison adoption local redo and reopen false\n  ---\n  duration_ms: 3711.447001\n  type: 'test'\n  ...\n# Subtest: image workspace batch shared authorization comparison adoption local redo and reopen true\nok 275 - image workspace batch shared authorization comparison adoption local redo and reopen true\n  ---\n  duration_ms: 1552.11688\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=47\n# Subtest: image workspace refuses foreign scope, arbitrary provider parameters and absent control permission\nok 276 - image workspace refuses foreign scope, arbitrary provider parameters and absent control permission\n  ---\n  duration_ms: 293.380915\n  type: 'test'\n  ...\n# (node:23676) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: trusted local file HTTP entry, human confirmation and reopening false\nok 277 - trusted local file HTTP entry, human confirmation and reopening false\n  ---\n  duration_ms: 2251.318624\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=42\n# Subtest: trusted local file HTTP entry, human confirmation and reopening true\nok 278 - trusted local file HTTP entry, human confirmation and reopening true\n  ---\n  duration_ms: 1456.639576\n  type: 'test'\n  ...\n# (node:23722) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: workspace saves authenticated immutable candidates and requires two explicit review decisions\nok 279 - workspace saves authenticated immutable candidates and requires two explicit review decisions\n  ---\n  duration_ms: 697.955348\n  type: 'test'\n  ...\n# Subtest: workspace rejects unauthenticated/cross-origin clients, author spoofing and wrong project scope\nok 280 - workspace rejects unauthenticated/cross-origin clients, author spoofing and wrong project scope\n  ---\n  duration_ms: 326.032208\n  type: 'test'\n  ...\n# Subtest: workspace review cancellation and changes while reading cannot authorize adoption\nok 281 - workspace review cancellation and changes while reading cannot authorize adoption\n  ---\n  duration_ms: 358.112187\n  type: 'test'\n  ...\n# Subtest: workspace preserves pinned inputs and rejects stale saves, expiry and event failures without partial writes\nok 282 - workspace preserves pinned inputs and rejects stale saves, expiry and event failures without partial writes\n  ---\n  duration_ms: 349.523485\n  type: 'test'\n  ...\n# Subtest: private workspace policy and browser surface enforce the operator boundary\nok 283 - private workspace policy and browser surface enforce the operator boundary\n  ---\n  duration_ms: 227.167761\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=55\n# Subtest: workspace draft routes retain trusted author and reject arbitrary direction scopes\nok 284 - workspace draft routes retain trusted author and reject arbitrary direction scopes\n  ---\n  duration_ms: 499.383933\n  type: 'test'\n  ...\n1..284\n# tests 284\n# suites 0\n# pass 284\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 8779.284493\n",
+    "stderr": "",
+    "error": null
+  },
+  "smoke": {
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-name-pattern=duplicate display numbers across projects|command replay is canonical|immutable content and decision history survive|event failure rolls back approval|candidate, preview, approval and adoption remain independent",
+      "tests/core.test.mjs",
+      "tests/revisions.test.mjs",
+      "tests/review-storage.test.mjs"
+    ],
+    "exitCode": 0,
+    "durationMs": 313,
+    "stdout": "TAP version 13\n# P0A_ASSERTIONS=14\n# (node:23902) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: duplicate display numbers across projects never become identity or cross-project access\nok 1 - duplicate display numbers across projects never become identity or cross-project access\n  ---\n  duration_ms: 30.408893\n  type: 'test'\n  ...\n# Subtest: command replay is canonical, durable and payload-bound, with per-project keys\nok 2 - command replay is canonical, durable and payload-bound, with per-project keys\n  ---\n  duration_ms: 24.668693\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=20\n# (node:23903) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: event failure rolls back approval use and all adopted facts; same signed command then succeeds\nok 3 - event failure rolls back approval use and all adopted facts; same signed command then succeeds\n  ---\n  duration_ms: 40.292513\n  type: 'test'\n  ...\n# Subtest: immutable content and decision history survive reopen; corrupt or missing blobs cannot be adopted\nok 4 - immutable content and decision history survive reopen; corrupt or missing blobs cannot be adopted\n  ---\n  duration_ms: 35.494903\n  type: 'test'\n  ...\n# P0A_ASSERTIONS=8\n# (node:23904) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: candidate, preview, approval and adoption remain independent; old content survives rollback\nok 5 - candidate, preview, approval and adoption remain independent; old content survives rollback\n  ---\n  duration_ms: 79.43487\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 212.872185\n",
+    "stderr": "",
+    "error": null
+  },
+  "syntax": [
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/audiovisual.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/backup-cli.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/backup.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/candidates.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 89,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/cli.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/codex-executor.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 91,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/codex-protocol.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 81,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/collaboration.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/content-store.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/context.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 89,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/contracts.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/control.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/controlled-runner.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/core.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 90,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/creation.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/drafts.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/execution-control.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 89,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/execution.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 90,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/fake-image-provider.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 85,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/image-codec.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 92,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/image-runner.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/imports.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/legacy-parser.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/local-images.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/media.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/mock-executor.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/openai-image-adapter.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 85,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/organization.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/review-cli.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/review.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/revisions.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 93,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/shots.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/workspace-agent.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/workspace-av.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/workspace-cli.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 85,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/workspace-images.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "src/workspace.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "web/av.js"
+      ],
+      "exitCode": 0,
+      "durationMs": 89,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "web/images.js"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "web/workspace.js"
+      ],
+      "exitCode": 0,
+      "durationMs": 85,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/audiovisual.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 85,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/av-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/backup.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 83,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/browser-driver.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/candidates-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/candidates-worker.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/candidates.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/codex-isolation.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 89,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/codex-preparation.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/codex-protocol.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/collaboration-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/collaboration.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/context-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/context.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/control-boundaries.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 90,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/control-faults.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 85,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/control-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 83,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/control-races.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/control.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 91,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/controlled-runner.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/controlled-worker.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 85,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/core.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 91,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/creation.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/drafts.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/execution-control.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/execution-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/execution-worker.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 89,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/execution.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/image-adapter.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/imports.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 83,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/legacy-parser.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/local-images-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/local-images-worker.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/local-images.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/media-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 91,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/media-reliability.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/media-worker.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/media.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 92,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/organization-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/organization.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/p0b-support.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/p0d-restore.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 84,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/p0d-support.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/review-storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/revisions.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 92,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/shots-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/shots.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 90,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/sidecar.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/storage.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 85,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/support.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/terminal.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 85,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/workspace-agent.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 92,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/workspace-av.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 91,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/workspace-fixture.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 86,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/workspace-images.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 85,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/workspace-local-images.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/workspace.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "docs/evidence/p4a09/browser.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 85,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "docs/evidence/p4a09/demo.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 88,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "docs/evidence/p4a09/host.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "docs/evidence/p4a09/restore.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "docs/evidence/p4a09/verify.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 87,
+      "stdout": "",
+      "stderr": "",
+      "error": null
+    }
+  ],
+  "browser": {
+    "command": [
+      "node",
+      "docs/evidence/p4a09/browser.mjs",
+      "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4a09/acceptance/screens"
+    ],
+    "exitCode": 0,
+    "durationMs": 4167,
+    "stdout": "{\n  \"passed\": true,\n  \"realCreativeSamples\": false,\n  \"scenarios\": [\n    {\n      \"serial\": false,\n      \"syntheticOnly\": true,\n      \"explicitFileChooser\": true,\n      \"candidates\": 3,\n      \"originalBytesEqual\": true,\n      \"rejectApproveAdoptSeparate\": true,\n      \"closedPageAndKilledHost\": true,\n      \"reopenedAndContinued\": true\n    },\n    {\n      \"serial\": true,\n      \"syntheticOnly\": true,\n      \"explicitFileChooser\": true,\n      \"candidates\": 3,\n      \"originalBytesEqual\": true,\n      \"rejectApproveAdoptSeparate\": true,\n      \"closedPageAndKilledHost\": true,\n      \"reopenedAndContinued\": true\n    }\n  ],\n  \"browser\": {\n    \"protocolVersion\": \"1.3\",\n    \"product\": \"Chrome/154.0.8037.99\",\n    \"revision\": \"@45889d77830582727fe00dbfd614bcb7aac35caa\",\n    \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36\",\n    \"jsVersion\": \"15.4.80.20\"\n  }\n}\n",
+    "stderr": "(node:24013) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:24031) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:24034) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:24036) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:24038) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+    "error": null
+  },
+  "recovery": {
+    "command": [
+      "node",
+      "docs/evidence/p4a09/demo.mjs"
+    ],
+    "exitCode": 0,
+    "durationMs": 4212,
+    "stdout": "{\n  \"passed\": true,\n  \"realCreativeSamples\": false,\n  \"scenarios\": [\n    {\n      \"serial\": false,\n      \"mode\": \"offline\",\n      \"command\": [\n        \"sandbox-exec\",\n        \"-p\",\n        \"(version 1)(allow default)(deny network*)(deny file-read* (subpath \\\"/private/tmp/p0b-ISCqCe\\\"))\",\n        \"/usr/local/Cellar/node@22/22.23.2_1/bin/node\",\n        \"/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4a09/restore.mjs\",\n        \"/private/tmp/p4a09-recovery-Vu91rd/false-backup\",\n        \"/private/tmp/p4a09-recovery-Vu91rd/false-offline\",\n        \"/private/tmp/p0b-ISCqCe/18486ace-e009-43f9-af66-3494bea9a027\",\n        \"/private/tmp/p4a09-recovery-Vu91rd/false-expected.json\",\n        \"offline\"\n      ],\n      \"exitCode\": 0,\n      \"stdout\": \"{\\\"passed\\\":true,\\\"mode\\\":\\\"offline\\\",\\\"originalReadDenied\\\":true,\\\"network\\\":\\\"denied\\\",\\\"tables\\\":44,\\\"blobs\\\":19,\\\"statuses\\\":[\\\"cancel_requested\\\",\\\"succeeded\\\",\\\"succeeded\\\",\\\"unknown\\\"],\\\"allFactsAndBytesEqual\\\":true,\\\"continuedLocalReceptionReviewAndFakeExecution\\\":true,\\\"syntheticOnly\\\":true}\\n\",\n      \"stderr\": \"(node:24049) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\n(Use `node --trace-warnings ...` to show where the warning was created)\\n\"\n    },\n    {\n      \"serial\": false,\n      \"mode\": \"workspace\",\n      \"command\": [\n        \"sandbox-exec\",\n        \"-p\",\n        \"(version 1)(allow default)(deny network*)(deny file-read* (subpath \\\"/private/tmp/p0b-ISCqCe\\\"))(allow network-inbound (local ip \\\"localhost:*\\\"))(allow network-outbound (remote ip \\\"localhost:*\\\"))\",\n        \"/usr/local/Cellar/node@22/22.23.2_1/bin/node\",\n        \"/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4a09/restore.mjs\",\n        \"/private/tmp/p4a09-recovery-Vu91rd/false-backup\",\n        \"/private/tmp/p4a09-recovery-Vu91rd/false-workspace\",\n        \"/private/tmp/p0b-ISCqCe/18486ace-e009-43f9-af66-3494bea9a027\",\n        \"/private/tmp/p4a09-recovery-Vu91rd/false-expected.json\",\n        \"workspace\"\n      ],\n      \"exitCode\": 0,\n      \"stdout\": \"{\\\"passed\\\":true,\\\"mode\\\":\\\"workspace\\\",\\\"originalReadDenied\\\":true,\\\"network\\\":\\\"localhost-only\\\",\\\"tables\\\":44,\\\"blobs\\\":19,\\\"statuses\\\":[\\\"cancel_requested\\\",\\\"succeeded\\\",\\\"succeeded\\\",\\\"unknown\\\"],\\\"allFactsAndBytesEqual\\\":true,\\\"continuedLocalReceptionReviewAndFakeExecution\\\":true,\\\"syntheticOnly\\\":true}\\n\",\n      \"stderr\": \"(node:24050) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\n(Use `node --trace-warnings ...` to show where the warning was created)\\n\"\n    },\n    {\n      \"serial\": true,\n      \"mode\": \"offline\",\n      \"command\": [\n        \"sandbox-exec\",\n        \"-p\",\n        \"(version 1)(allow default)(deny network*)(deny file-read* (subpath \\\"/private/tmp/p0b-Z6vLZ9\\\"))\",\n        \"/usr/local/Cellar/node@22/22.23.2_1/bin/node\",\n        \"/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4a09/restore.mjs\",\n        \"/private/tmp/p4a09-recovery-Vu91rd/true-backup\",\n        \"/private/tmp/p4a09-recovery-Vu91rd/true-offline\",\n        \"/private/tmp/p0b-Z6vLZ9/58fcd78c-e0ba-4e0a-8234-57e17e47dc3d\",\n        \"/private/tmp/p4a09-recovery-Vu91rd/true-expected.json\",\n        \"offline\"\n      ],\n      \"exitCode\": 0,\n      \"stdout\": \"{\\\"passed\\\":true,\\\"mode\\\":\\\"offline\\\",\\\"originalReadDenied\\\":true,\\\"network\\\":\\\"denied\\\",\\\"tables\\\":44,\\\"blobs\\\":19,\\\"statuses\\\":[\\\"cancel_requested\\\",\\\"succeeded\\\",\\\"succeeded\\\",\\\"unknown\\\"],\\\"allFactsAndBytesEqual\\\":true,\\\"continuedLocalReceptionReviewAndFakeExecution\\\":true,\\\"syntheticOnly\\\":true}\\n\",\n      \"stderr\": \"(node:24051) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\n(Use `node --trace-warnings ...` to show where the warning was created)\\n\"\n    },\n    {\n      \"serial\": true,\n      \"mode\": \"workspace\",\n      \"command\": [\n        \"sandbox-exec\",\n        \"-p\",\n        \"(version 1)(allow default)(deny network*)(deny file-read* (subpath \\\"/private/tmp/p0b-Z6vLZ9\\\"))(allow network-inbound (local ip \\\"localhost:*\\\"))(allow network-outbound (remote ip \\\"localhost:*\\\"))\",\n        \"/usr/local/Cellar/node@22/22.23.2_1/bin/node\",\n        \"/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4a09/restore.mjs\",\n        \"/private/tmp/p4a09-recovery-Vu91rd/true-backup\",\n        \"/private/tmp/p4a09-recovery-Vu91rd/true-workspace\",\n        \"/private/tmp/p0b-Z6vLZ9/58fcd78c-e0ba-4e0a-8234-57e17e47dc3d\",\n        \"/private/tmp/p4a09-recovery-Vu91rd/true-expected.json\",\n        \"workspace\"\n      ],\n      \"exitCode\": 0,\n      \"stdout\": \"{\\\"passed\\\":true,\\\"mode\\\":\\\"workspace\\\",\\\"originalReadDenied\\\":true,\\\"network\\\":\\\"localhost-only\\\",\\\"tables\\\":44,\\\"blobs\\\":19,\\\"statuses\\\":[\\\"cancel_requested\\\",\\\"succeeded\\\",\\\"succeeded\\\",\\\"unknown\\\"],\\\"allFactsAndBytesEqual\\\":true,\\\"continuedLocalReceptionReviewAndFakeExecution\\\":true,\\\"syntheticOnly\\\":true}\\n\",\n      \"stderr\": \"(node:24052) ExperimentalWarning: SQLite is an experimental feature and might change at any time\\n(Use `node --trace-warnings ...` to show where the warning was created)\\n\"\n    }\n  ]\n}\n",
+    "stderr": "(node:24046) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+    "error": null
+  },
+  "generationBrowser": {
+    "command": [
+      "node",
+      "docs/evidence/p4a/browser.mjs"
+    ],
+    "exitCode": 0,
+    "durationMs": 3865,
+    "stdout": "{\n  \"passed\": true,\n  \"scenarios\": [\n    {\n      \"serial\": false,\n      \"targets\": 2,\n      \"candidates\": 3,\n      \"adopted\": \"2b59a4d5-b514-4a1d-bc83-b6b7b2286859\",\n      \"localRedoOnly\": true,\n      \"actualPNGDecoded\": true,\n      \"reopened\": true\n    },\n    {\n      \"serial\": true,\n      \"targets\": 2,\n      \"candidates\": 3,\n      \"adopted\": \"434c104d-027c-4695-a684-2819baf9f8b7\",\n      \"localRedoOnly\": true,\n      \"actualPNGDecoded\": true,\n      \"reopened\": true\n    }\n  ],\n  \"browser\": {\n    \"protocolVersion\": \"1.3\",\n    \"product\": \"Chrome/154.0.8037.99\",\n    \"revision\": \"@45889d77830582727fe00dbfd614bcb7aac35caa\",\n    \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36\",\n    \"jsVersion\": \"15.4.80.20\"\n  }\n}\n",
+    "stderr": "(node:24053) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+    "error": null
+  },
+  "mutations": [
+    {
+      "name": "ignore content hash",
+      "file": "src/local-images.mjs",
+      "from": "if(hash(bytes)!==c.payload.contentHash)",
+      "to": "if(false)",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=refuses absent host",
+        "tests/local-images.test.mjs"
+      ],
+      "exitCode": 1,
+      "durationMs": 427,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=8\n# (node:24089) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: local reception refuses absent host/session, altered replay, forged edits, mismatched scope and stale inputs\nnot ok 1 - local reception refuses absent host/session, altered replay, forged edits, mismatched scope and stale inputs\n  ---\n  duration_ms: 188.759769\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-iVX4Ky/tests/local-images.test.mjs:27:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n  operator: 'throws'\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-iVX4Ky/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-iVX4Ky/tests/local-images.test.mjs:30:36)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 324.068916\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "ignore adopted inputs",
+      "file": "src/local-images.mjs",
+      "from": "fail('STALE_EXECUTION_INPUT');",
+      "to": "{}",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=refuses absent host",
+        "tests/local-images.test.mjs"
+      ],
+      "exitCode": 1,
+      "durationMs": 590,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=14\n# (node:24091) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: local reception refuses absent host/session, altered replay, forged edits, mismatched scope and stale inputs\nnot ok 1 - local reception refuses absent host/session, altered replay, forged edits, mismatched scope and stale inputs\n  ---\n  duration_ms: 351.117803\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-wWuB2r/tests/local-images.test.mjs:27:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n  operator: 'throws'\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-wWuB2r/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-wWuB2r/tests/local-images.test.mjs:34:145)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 490.612598\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "allow forged generic revision",
+      "file": "src/local-images.mjs",
+      "from": "if(t&&receiving.get(db)!==p)",
+      "to": "if(false)",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=refuses absent host",
+        "tests/local-images.test.mjs"
+      ],
+      "exitCode": 1,
+      "durationMs": 426,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=10\n# (node:24093) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: local reception refuses absent host/session, altered replay, forged edits, mismatched scope and stale inputs\nnot ok 1 - local reception refuses absent host/session, altered replay, forged edits, mismatched scope and stale inputs\n  ---\n  duration_ms: 188.399862\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-qNqWM8/tests/local-images.test.mjs:27:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n  operator: 'throws'\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-qNqWM8/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-qNqWM8/tests/local-images.test.mjs:31:9)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 323.225851\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "ignore local backup relation closure",
+      "file": "src/backup.mjs",
+      "from": "/  validateLocalImageFacts\\([^\\n]+\\);/g",
+      "to": "",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=backup closure catches",
+        "tests/local-images.test.mjs"
+      ],
+      "exitCode": 1,
+      "durationMs": 682,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=8\n# (node:24095) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: local reception backup closure catches missing, corrupt and removed receipts; restores all facts and bytes\nnot ok 1 - local reception backup closure catches missing, corrupt and removed receipts; restores all facts and bytes\n  ---\n  duration_ms: 446.289447\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-DmMMRQ/tests/local-images.test.mjs:45:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n  operator: 'throws'\n  stack: |-\n    Proxy.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-DmMMRQ/tests/support.mjs:10:48)\n    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-DmMMRQ/tests/local-images.test.mjs:50:302)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 582.030628\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    },
+    {
+      "name": "allow adoption after rejection without reapproval",
+      "file": "src/revisions.mjs",
+      "from": "if(latest?.action!=='approveRevision')",
+      "to": "if(!latest)",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=two candidates, reject",
+        "tests/local-images.test.mjs"
+      ],
+      "exitCode": 1,
+      "durationMs": 631,
+      "stdout": "TAP version 13\n# P0A_ASSERTIONS=32\n# (node:24097) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening false\nnot ok 1 - local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening false\n  ---\n  duration_ms: 204.420633\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-mdvKyO/tests/local-images.test.mjs:14:34'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected rejection.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n  operator: 'rejects'\n  stack: |-\n    async TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-mdvKyO/tests/local-images.test.mjs:20:165)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening true\nnot ok 2 - local PNG exact scope, two candidates, reject / approve / adopt, replacement and reopening true\n  ---\n  duration_ms: 188.467217\n  type: 'test'\n  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-mdvKyO/tests/local-images.test.mjs:14:34'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected rejection.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n  operator: 'rejects'\n  stack: |-\n    async TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a09-mutation-mdvKyO/tests/local-images.test.mjs:20:165)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 0\n# fail 2\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 527.446054\n",
+      "stderr": "",
+      "error": null,
+      "detected": true
+    }
+  ],
+  "limits": [
+    "Only synthetic engineering PNG; no authorized real creative images available in repository",
+    "No external calls, uploads or provider qualification",
+    "Current full tests include related P2/P3; no historical stage stress or old real evidence rebound",
+    "Rollback may preserve unreferenced/pending bytes; never a successful receipt",
+    "Creator/origin can be null; source and permission are member declarations"
+  ],
+  "regressionSelection": {
+    "reason": "v14 additive schema and shared Revision/review/backup; targeted file/SQLite, migration, concurrency, full current behavior, five smoke, both image UI paths and OS restoration. No old lock/sidecar algorithm change.",
+    "smokePattern": "duplicate display numbers across projects|command replay is canonical|immutable content and decision history survive|event failure rolls back approval|candidate, preview, approval and adoption remain independent"
+  }
+}

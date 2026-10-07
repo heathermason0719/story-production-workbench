@@ -530,7 +530,7 @@ schema v12只加不可变登记表/触发器，v11→v12同原迁移事务检查
 
 ## 真实图片来源与作品接收
 
-本节定义后续真实图片入口的来源合同，不把现有生成接收接口描述成已支持文件导入。图片作品身份由项目、准确需求/目标、不可变内容与来源确定，不能由供应商URL、模型名、当前目录或“订阅内”标签代替。图像provider是可替换的生产来源，文本provider选择不决定媒体身份。
+本节定义真实图片入口的来源合同；本地入口落实见下文P4a-09，既有生成接收接口不承担文件导入。图片作品身份由项目、准确需求/目标、不可变内容与来源确定，不能由供应商URL、模型名、当前目录或“订阅内”标签代替。图像provider是可替换的生产来源，文本provider选择不决定媒体身份。
 
 允许用户显式选择的图片导入、本地或免费能力、订阅内可用能力及另获授权付费生成。接收必须保存实际字节并核验可解码类型、大小/尺寸、内容hash、准确需求/方案/Shot和输入基线、提交者与来源说明；已知原作者/生成方、配置、许可及加工步骤如实追溯，未知项明示。导入者不等于原作者，导入收据/本地处理身份不冒充远端生成request/remote ID，不能给来源不明的文件伪造provider/model/prompt。若有转换，须保留原始字节/散列和可追溯派生关系；不为最小入口预先承诺更多编码格式。
 
@@ -538,7 +538,7 @@ schema v12只加不可变登记表/触发器，v11→v12同原迁移事务检查
 
 接收只建立候选及来源事实，不自动预览、批准或采用。同一需求可接收两份独立真实图片供比较；局部替换/返修产生新候选，旧字节、候选、采用与来源保持。坏文件、越项目/需求、过时基线、幂等冲突及事务失败必须明确处理，不能留下宣称成功的半事实。全部保留图片、来源/接收记录、候选、人审、任务和unknown/取消事实进入原备份闭包，禁原根禁网络恢复后可继续操作。
 
-fake可证明工程接缝，但不能作为Alpha真实图片验收材料；导入真实图片也不能证明其声称provider的生成能力。Alpha的作品链验收与生成provider正式使用前的资格验证分别见[P4a增量gate](delivery.md#p4a-真实图片入口与provider资格)。字段/API和最小必要兼容增量在该入口施工时据现场确定，不将本节视作schema升级或既有API放宽。
+fake可证明工程接缝，但不能作为Alpha真实图片验收材料；导入真实图片也不能证明其声称provider的生成能力。Alpha的作品链验收与生成provider正式使用前的资格验证分别见[P4a增量gate](delivery.md#p4a-真实图片入口与provider资格)。字段/API与最小v14兼容增量见下文P4a-09，不放宽既有生成API。
 
 ## P4a 图像批次与共用媒体接收合同
 
@@ -559,3 +559,19 @@ schema v13加性增加`image_batches`、`image_targets`、`media_receipts`。目
 备份闭包包括新表、原控制/任务/候选/决定、PNG原字节及全部原blob；重新校验媒体来源关系、清单、实际可解码字节与散列。缺失、损坏或只有清单不可声明完整。恢复到新目录不复活旧会话/批准/lease，也不恢复fake供应商或真实凭据；无原供应商账本时未知任务仍未知。恢复后新的本机宿主可明确重新委派其他/新工作并继续Core与工作区操作。
 
 真实供应商接缝仅由受信宿主启用。`openai-image-adapter.mjs`固定候选联调配置，私密凭据只由宿主回调读取并送官方端点；不进入项目事实、输出、备份或共享日志。默认拒绝真实网络，工作区始终fake。HTTP不接受供应商、模型、路径、执行器或作者。原交付待授权范围见[P4a真实授权边界](evidence/p4a/README.md#真实供应商授权边界)，保留为该适配器资格验证提案；本地通过不关闭其真实联调gate，其他真实图片入口也不代替该provider资格。Alpha不以启用该付费路径为必要条件。
+
+## P4a-09 显式本地图片接收合同
+
+`receiveLocalImage` 仅由受信本机宿主调用 `Core.receiveLocalImage(command, memberSession, bytes)`；普通JSON命令、Agent工具和生成执行器不能取得此能力。工作区文件选择器先在浏览器本机预览，再把显式选择的文件发送给同源127.0.0.1宿主；不接收路径/URL、不扫描目录、不转换原图、不发起生成任务或外部调用。支持范围沿原PNG校验：非交错8-bit RGB/RGBA、16 MiB以内、各边1～4096。浏览器能显示不代表后台校验通过。
+
+命令沿原信封及幂等收据，payload为 `branchId / planId / planRevisionId / requirementId / objectId / expectedHead / contentHash / source`。首次接收objectId和expectedHead为null；同一branch、方案准确Revision、requirement只建立一个本地图片目标，后续明确传该objectId及准确head进行CAS追加。目标冻结准确Shot需求与方案全部输入；必须为当前已采用方案且所有递归输入仍为采用基线。文件名、显示编号、最新head均不能推导方案归属；方案或输入过时拒绝新接收，旧历史保留。输入变化后的新方案Revision建立新目标，不原地改写旧目标。
+
+schema v14仅加不可变 `local_image_targets` 与 `local_image_receipts`，生成路径的v13三表不变。本地候选是原Revision服务创建的不可变text/v1清单，正文为 `local-image/v1`；这仍是既有Candidate/Revision语义，不写agent_candidates、不虚构Run/Attempt或远端身份。每份接收登记准确Revision、原始字节hash、实际PNG类型/尺寸/大小、basisHash、receiptId及受信会话得出的receiver。`source.description`和`source.permission`是必填的用户来源/使用许可声明；`creator`（原作者/生成方）、`origin`（来源渠道）未知为null；已知生成配置或加工经过可如实写在说明中。receiver是导入者，不等于原作者；没有provider/model/prompt/requestId/remoteId占位字段。本入口记录来源声明，不自动证明版权或第三方生成能力。
+
+`localImageTargets / localImageTarget / localImageBytes` 查询同库事实和已校验内容字节。候选正文只能由接收事务创建，通用createRevision不能向登记目标写假媒体；目标不能被organizeDocument移到别的Episode。接收不改preview、Selection或已有决定；相同成员/命令/输入/来源重放只返回同一收据且重新核对已存字节，换材料或来源产生幂等冲突。新的显式命令可保留同内容的独立修订，存储按hash复用。
+
+拒用使用既有人审确认宿主及decisions表的 `rejectRevision` 动作，字段同approveRevision，需准确Revision、expectedSelection、输入基线、理由和一次性批准令牌；浏览器需approveRevision权限。它与批准均不移动Selection，不删除图片或旧采用；一个候选若在批准后被拒用，再次采用前须重新明确批准。决定顺序按持久事件序号，备份恢复不依赖rowid。预览、批准和正式采用仍分别执行；返修是向同一目标接收新图片，不覆盖旧候选。已采用图片后来被拒用仍保留原采用事实，替换须另行批准/采用新候选。
+
+接收在原项目BEGIN IMMEDIATE事务中核验范围、来源、字节，落内容、登记候选和接收事实、写收据/事件后提交。失败不发布成功事实；原内容库允许保全事务回滚后未引用或pending字节，这些不是候选或可用媒体，不自动清理。备份必须闭合所有本地接收/Revision/来源/决定和实际字节，校验准确方案/需求/输入关系与清单hash，保留原生成任务、unknown/cancel及授权事实；缺失/损坏拒绝完整备份或恢复。恢复禁用旧会话/凭据，重新取得受信成员会话后可沿同一入口继续。
+
+工程fixture只验证接收合同；两份获准真实创作PNG的双形态比较、人审、重开及隔离恢复是独立最终材料gate，见[P4a-09验收](delivery.md#p4a-真实图片入口与provider资格)。不能用截图、色块或fake产物补成真实PASS，亦不改变原P4a-08资格状态。

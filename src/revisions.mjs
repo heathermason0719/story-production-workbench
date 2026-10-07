@@ -1,8 +1,9 @@
+import { validateLocalRevision,validateLocalReview } from './local-images.mjs';
 import { validateMediaRevision,validateMediaReview } from './media.mjs';
 import { validateAVRevision } from './audiovisual.mjs';
 import { readContent, writeContent } from './content-store.mjs';
 import { fail, keys, id, name, newId, canonical, hash } from './contracts.mjs';
-export const reviewCommands = ['approveRevision', 'adoptRevision', 'setLock'];
+export const reviewCommands = ['approveRevision', 'adoptRevision', 'rejectRevision', 'setLock'];
 export const revisionCommands = ['createBranch', 'createRevision', 'previewRevision', ...reviewCommands];
 export const revisionQueries = ['branch', 'branches', 'branchObject', 'revision', 'revisions', 'selectionHistory', 'reviewHistory', 'inspectImpact'];
 export const revisionSchema = `
@@ -27,6 +28,7 @@ const fields = {
   createBranch: ['name', 'fromBranchId', 'expectedSourceVersion'],
   createRevision: ['branchId', 'objectId', 'parentRevisionIds', 'expectedHead', 'content', 'inputs'],
   previewRevision: ['branchId', 'objectId', 'revisionId'],
+  rejectRevision: ['branchId', 'objectId', 'revisionId', 'expectedSelection', 'baseline', 'reason'],
   approveRevision: ['branchId', 'objectId', 'revisionId', 'expectedSelection', 'baseline', 'reason'],
   adoptRevision: ['branchId', 'objectId', 'revisionId', 'expectedSelection', 'baseline', 'reason'],
   setLock: ['branchId', 'objectId', 'revisionId', 'expectedSelection', 'locked', 'reason']
@@ -111,13 +113,18 @@ export function inputStatus(db, branchId, revisionId) {
 }
 export function reviewView(db,c) {
   validateMediaReview(db,c.payload);
+  validateLocalReview(db,c.payload);
   const p=c.payload, current=state(db,p.branchId,p.objectId), target=revision(db,p.revisionId,p.objectId);
   if (current.selectionVersion !== p.expectedSelection) fail('SELECTION_CONFLICT', { current });
   if (c.type === 'adoptRevision' && current.locked && current.selection !== p.revisionId) fail('SELECTION_LOCKED', { current });
   if (c.type === 'setLock' && current.selection !== p.revisionId) fail('SELECTION_CONFLICT', { current });
   const staleInputs=inputStatus(db,p.branchId,p.revisionId);
   if (c.type !== 'setLock' && staleInputs.length && p.baseline !== 'retain') fail('STALE_INPUTS', { staleInputs });
-  if (c.type === 'adoptRevision' && !db.prepare("SELECT id FROM decisions WHERE branch_id=? AND object_id=? AND revision_id=? AND action='approveRevision' LIMIT 1").get(p.branchId,p.objectId,p.revisionId)) fail('REVISION_NOT_APPROVED');
+  if (c.type === 'adoptRevision') {
+    // A later rejection requires a new explicit approval. It never moves Selection.
+    const latest=db.prepare("SELECT d.action FROM decisions d JOIN approval_grants g ON g.id=d.grant_id JOIN events e ON e.command_id=g.used_command WHERE d.branch_id=? AND d.object_id=? AND d.revision_id=? AND d.action IN ('approveRevision','rejectRevision') ORDER BY e.sequence DESC LIMIT 1").get(p.branchId,p.objectId,p.revisionId);
+    if(latest?.action!=='approveRevision')fail('REVISION_NOT_APPROVED');
+  }
   return { projectId:c.projectId, commandId:c.commandId, action:c.type, object:objectExists(db,p.objectId), branch: { branchId:p.branchId,name:branch(db,p.branchId).name }, current, target, staleInputs, baseline:p.baseline ?? null, reason:p.reason, locked:p.locked ?? null };
 }
 export function executeRevision(db,c,actor) {
@@ -138,6 +145,7 @@ export function executeRevision(db,c,actor) {
   if (c.type === 'createRevision') {
     validateAVRevision(db,p);
     validateMediaRevision(db,p,actor);
+    validateLocalRevision(db,p);
     if (current.head !== p.expectedHead) fail('HEAD_CONFLICT', { currentHead:current.head });
     for (const parent of p.parentRevisionIds) revision(db,parent,p.objectId);
     if (current.head && !p.parentRevisionIds.includes(current.head)) fail('HEAD_PARENT_REQUIRED');
@@ -157,7 +165,7 @@ export function executeRevision(db,c,actor) {
   const view=reviewView(db,c);
   const decisionId=newId();
   db.prepare('INSERT INTO decisions VALUES (?,?,?,?,?,?,?,?,?,?)').run(decisionId,p.branchId,p.objectId,p.revisionId,c.type,actor.actorId,actor.grantId,p.baseline ?? 'current',p.reason,JSON.stringify(view.target.inputs));
-  if (c.type === 'approveRevision') return { decisionId,actorId:actor.actorId,grantId:actor.grantId,action:c.type,revisionId:p.revisionId,objectId:p.objectId,branchId:p.branchId };
+  if (['approveRevision','rejectRevision'].includes(c.type)) return { decisionId,actorId:actor.actorId,grantId:actor.grantId,action:c.type,revisionId:p.revisionId,objectId:p.objectId,branchId:p.branchId };
   ensureState(db,p);
   const selected=c.type === 'adoptRevision' ? p.revisionId : current.selection;
   const locked=c.type === 'setLock' ? p.locked : current.locked;

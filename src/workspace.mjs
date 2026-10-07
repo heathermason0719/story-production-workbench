@@ -125,8 +125,8 @@ export async function startWorkspace({root,policy,avRuntime}) {
     }
     if(path==='/api/review') {
       keys(p,['projectId','objectId','revisionId','expectedSelection','reason','action','baseline'],['projectId','objectId','revisionId','expectedSelection','reason','action']);const e=scope(p);
-      if(!['approveRevision','adoptRevision'].includes(p.action)) fail('INVALID_REVIEW_ACTION');
-      allow(e,p.action);
+      if(!['approveRevision','adoptRevision','rejectRevision'].includes(p.action)) fail('INVALID_REVIEW_ACTION');
+      allow(e,p.action==='rejectRevision'?'approveRevision':p.action);
       if(pending.size>=32) fail('TOO_MANY_PENDING_REVIEWS');
       const c=command(e,p.action,{branchId:e.branchId,objectId:p.objectId,revisionId:p.revisionId,expectedSelection:p.expectedSelection,baseline:p.baseline??'current',reason:p.reason});
       const reviewId=newId();let view,challenge,release;
@@ -163,7 +163,7 @@ export async function startWorkspace({root,policy,avRuntime}) {
       const identity=accesses.get(access);
       if(req.url!=='/api/connect'&&!identity)fail('FORBIDDEN');
       const chunks=[];let bytes=0;
-      for await(const chunk of req) {bytes+=chunk.length;if(bytes>1024*1024) fail('REQUEST_TOO_LARGE');chunks.push(chunk);}
+      for await(const chunk of req) {bytes+=chunk.length;if(bytes>(req.url==='/api/image-import'?23*1024*1024:1024*1024)) fail('REQUEST_TOO_LARGE');chunks.push(chunk);}
       let p;try {p=JSON.parse(Buffer.concat(chunks).toString('utf8'));} catch {fail('INVALID_JSON');}
       if(req.url==='/api/connect') {
         keys(p,['key'],['key']);const next=identities.get(p.key);if(!next)fail('FORBIDDEN');

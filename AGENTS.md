@@ -225,3 +225,16 @@ node docs/evidence/p4a/real.mjs --real --accept-unknown-cost
 `evidence:p4a`运行本包/当前全套、五项既有smoke、语法、本包双作品Chrome及OS禁原根禁网络/仅localhost恢复继续、原P3b完整验收（含P3a/P0c/P2f恢复）、本包隔离变异。双worker/八进程接收重放、受理后SIGKILL、cap=1未知占额、v12四进程升级、DDL/批次/落盘接收/候选/收据事件故障按实际风险验证；不机械重跑旧P0百轮或P1f/P2i。结果stdout、进度stderr；只能用新证据路径，不覆盖本包development/results/governance或旧结果。需要已有Chrome与macOS sandbox-exec，不跳gate；check仍仅语法。
 
 工作区图像入口固定fake，不接受远端配置或凭据。`real.mjs`无flag只打印待授权边界，不读凭据、不外发；两个显式flag仍须当前任务另有真实调用授权，并由宿主私有环境提供对应账户的OPENAI_API_KEY，不自动探测/切换账户。真实接缝不自动重试，HTTP失联或查询不支持保持unknown，取消仅本地。常规验收只能注入合成transport；不得把本地PASS表述为P4a-08或Alpha完成。
+
+P4a-09显式本地图片入口在 `src/local-images.mjs`、既有 `workspace-images` 与 `/images`。schema v14加性登记本地准确目标及接收事实，保留v13生成三表与原任务链；Core `receiveLocalImage(command, memberSession, bytes)` 仅给受信本机宿主。浏览器只选显式文件并送同源loopback，来源与许可声明不得冒充provider生成事实；Agent/普通JSON CLI不能接收此私有字节能力。`rejectRevision`沿原可信确认并保留旧采用，再次采用已拒用候选须重新批准。
+
+```sh
+node --test tests/local-images.test.mjs tests/workspace-local-images.test.mjs
+node docs/evidence/p4a09/browser.mjs <新的截图目录>
+node docs/evidence/p4a09/demo.mjs
+npm run evidence:p4a09 -- <新的结果目录>
+```
+
+`evidence:p4a09`运行本包、相关P4a及当前全套（含P2/P3）、五项既有核心smoke、语法、双形态真实Chrome文件选择/候选/人审/宿主进程强退重开、OS禁原根禁网络及仅localhost恢复并继续原接收/人审和旧fake任务，以及本包隔离变异。需要已有Chrome、loopback与macOS sandbox-exec宿主权限，不跳gate。升级fixture剥离新增v14空表以保留其原旧库语义；旧P0～P4a证据/验收脚本不覆盖或重绑定。v13首次升级/DDL、八进程接收重放、双写者CAS、文件写入/fsync/rename、目标/Revision/来源/收据/事件及缺失损坏闭包按实际风险验证；未改变旧锁/sidecar，不机械重跑旧P0百轮/P1f/P2i组合。`check`加查local-images，仍只检查语法。
+
+本包自动验收仅使用明确合成PNG，输出区分工程PASS与真实样例pending。禁止把这些图片或浏览器截图当作真实创作样例；没有两份明确获准材料时完成独立工程验证并保留最终材料gate，不自行寻找、下载或生成替代素材。真实服务始终不调用，原P4a-08保持其历史pending。新结果目录必须不存在；已保存的结果/失败日志/截图不覆盖。

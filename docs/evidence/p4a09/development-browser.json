@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "realCreativeSamples": false,
+  "scenarios": [
+    {
+      "serial": false,
+      "syntheticOnly": true,
+      "explicitFileChooser": true,
+      "candidates": 3,
+      "originalBytesEqual": true,
+      "rejectApproveAdoptSeparate": true,
+      "closedPageAndKilledHost": true,
+      "reopenedAndContinued": true
+    },
+    {
+      "serial": true,
+      "syntheticOnly": true,
+      "explicitFileChooser": true,
+      "candidates": 3,
+      "originalBytesEqual": true,
+      "rejectApproveAdoptSeparate": true,
+      "closedPageAndKilledHost": true,
+      "reopenedAndContinued": true
+    }
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/154.0.8037.99",
+    "revision": "@45889d77830582727fe00dbfd614bcb7aac35caa",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+    "jsVersion": "15.4.80.20"
+  }
+}

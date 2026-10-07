@@ -13,3 +13,6 @@
 #requirements label, #targets label { display:flex; align-items:center; gap:.6rem; margin:.6rem 0; }
 #requirements input[type=checkbox], #targets input[type=checkbox] { width:auto; margin:0; }
 #targets pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+
+#localConsent { width:auto; }
+#localPreview { object-fit:contain; }

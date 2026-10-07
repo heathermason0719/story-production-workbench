@@ -14,7 +14,19 @@ export function workspaceImages(core,projects){
   const childId=(base,suffix)=>{const h=hash(base+suffix);return `${h.slice(0,8)}-${h.slice(8,12)}-4${h.slice(13,16)}-8${h.slice(17,20)}-${h.slice(20,32)}`;};
   async function api(path,p,e){
     const allow=a=>{if(!e.actions.includes(a))fail('ACTION_NOT_ALLOWED');};
-    if(path==='/api/image-state'){keys(p,['projectId'],['projectId']);return {batches:q(e,'imageBatches',{branchId:e.branchId}),plans:q(e,'avPlans',{branchId:e.branchId}),control:q(e,'projectControl'),runs:q(e,'executionRuns').filter(r=>r.spec.binding.toolId==='image-production'&&r.spec.binding.branchId===e.branchId).map(r=>q(e,'executionRun',{runId:r.runId})),config:fakeImageConfig,controls:q(e,'imageBatches',{branchId:e.branchId}).flatMap(b=>b.targets.map(t=>q(e,'effectiveControl',{branchId:e.branchId,documentId:t.objectId,responsibility:'image'})))};}
+    if(path==='/api/image-state'){keys(p,['projectId'],['projectId']);return {localTargets:q(e,'localImageTargets',{branchId:e.branchId}),batches:q(e,'imageBatches',{branchId:e.branchId}),plans:q(e,'avPlans',{branchId:e.branchId}),control:q(e,'projectControl'),runs:q(e,'executionRuns').filter(r=>r.spec.binding.toolId==='image-production'&&r.spec.binding.branchId===e.branchId).map(r=>q(e,'executionRun',{runId:r.runId})),config:fakeImageConfig,controls:q(e,'imageBatches',{branchId:e.branchId}).flatMap(b=>b.targets.map(t=>q(e,'effectiveControl',{branchId:e.branchId,documentId:t.objectId,responsibility:'image'})))};}
+    if(path==='/api/image-import'){
+      allow('edit');keys(p,['projectId','commandId','planId','planRevisionId','requirementId','objectId','expectedHead','source','base64'],['projectId','commandId','planId','planRevisionId','requirementId','objectId','expectedHead','source','base64']);
+      if(typeof p.base64!=='string'||p.base64.length>Math.ceil(16*1024*1024/3)*4||p.base64.length%4!==0||/[^A-Za-z0-9+/=]/.test(p.base64))fail('INVALID_LOCAL_IMAGE');
+      const bytes=Buffer.from(p.base64,'base64');if(bytes.toString('base64')!==p.base64)fail('INVALID_LOCAL_IMAGE');
+      return core.receiveLocalImage(cmd(e,'receiveLocalImage',{branchId:e.branchId,planId:p.planId,planRevisionId:p.planRevisionId,requirementId:p.requirementId,objectId:p.objectId,expectedHead:p.expectedHead,contentHash:hash(bytes),source:p.source},p.commandId),e.session,bytes);
+    }
+    if(['/api/image-local-bytes','/api/image-local-preview'].includes(path)){
+      const fields=['projectId','objectId','revisionId',...(path.endsWith('preview')?['commandId']:[])];keys(p,fields,fields);
+      const t=q(e,'localImageTarget',{objectId:p.objectId});if(t.basis.branchId!==e.branchId)fail('CONTROL_SCOPE_MISMATCH');
+      if(path.endsWith('bytes'))return q(e,'localImageBytes',{objectId:p.objectId,revisionId:p.revisionId});
+      allow('edit');return core.execute(cmd(e,'previewRevision',{branchId:e.branchId,objectId:p.objectId,revisionId:p.revisionId},p.commandId));
+    }
     if(path==='/api/image-bytes'){keys(p,['projectId','objectId','attemptId'],['projectId','objectId','attemptId']);const t=target(e,p.objectId);if(!t.receipts.some(m=>m.requestId===p.attemptId))fail('MEDIA_NOT_FOUND');return q(e,'imageBytes',{attemptId:p.attemptId});}
     if(path==='/api/image-create'){allow('edit');keys(p,['projectId','commandId','planId','revisionId','requirementIds'],['projectId','commandId','planId','revisionId','requirementIds']);return core.executeHumanRevision(cmd(e,'createImageBatch',{branchId:e.branchId,planId:p.planId,revisionId:p.revisionId,requirementIds:p.requirementIds,config:structuredClone(fakeImageConfig)},p.commandId),e.session);}
     if(path==='/api/image-start'){allow('executeAgent');keys(p,['projectId','commandId','objectId','authorizationId'],['projectId','commandId','objectId','authorizationId']);target(e,p.objectId);return prepareImageRun({core,projectId:e.projectId,objectId:p.objectId,authorizationId:p.authorizationId,commandId:p.commandId});}

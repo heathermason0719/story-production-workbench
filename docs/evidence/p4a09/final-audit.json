@@ -1,0 +1,34 @@
+{
+  "resultSha256": "a1a1594f2d8e53850f65faaf78ff890f54a478ab2fedb48eedb06d74ce5f69bf",
+  "targetHashesChecked": 187,
+  "targetMismatches": [],
+  "historicalEvidenceChanges": [],
+  "newTextWhitespaceErrors": [],
+  "checks": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "docs/evidence/verify.py"
+      ],
+      "exitCode": 1,
+      "stdout": "{\n  \"source_files\": 249,\n  \"source_inventory_and_bytes_mode_mtime_unchanged\": false,\n  \"local_markdown_links_checked\": 694,\n  \"errors\": [\n    {\n      \"source_changed\": \".DS_Store\",\n      \"field\": \"sha256\"\n    },\n    {\n      \"source_changed\": \".DS_Store\",\n      \"field\": \"mtime_ns\"\n    }\n  ],\n  \"limitations\": \"Checks file targets, not Markdown fragment anchors, web availability, or architectural semantics.\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "markdownFileLinksPassed": true,
+  "knownGovernanceDifference": ".DS_Store sha256/mtime only; donor and baseline unchanged by this task",
+  "engineeringPassed": true,
+  "realCreativeSamples": false,
+  "gatePassed": false
+}

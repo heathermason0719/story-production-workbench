@@ -295,7 +295,7 @@ Alpha图片路径可从显式文件或实际可用的本地/免费/订阅/付费
 
 最窄补充优先采用显式本地图片接收：不依赖网络或额外生成费用，且无需完整导入器/资产库。后续施工只扩展该入口实际需要的来源区分和兼容校验；不得给导入图片伪造一次fake供应商生成、远端身份或模型参数来迁就现有清单。需要本地处理任务时复用原执行内核，纯接收也须原幂等/事务/人审/恢复合同。源文件只读，项目拥有的实际字节进入内容寻址库与备份；格式不支持时明确拒绝，不能静默转码后丢原始来源。
 
-下面P4a v13生成路径保持原行为，当前没有因这段目标方案新增API/schema。OpenAI Images adapter继续保留且默认禁用；其真实资格验证在决定正式使用该provider前进行，不是Alpha额外付费的必要门槛。原P4a-08 pending不因替代图片入口改变。视频与人声的P4b真实适配及P5a看片汇合仍按[delivery](delivery.md#最短工作包与依赖)。
+下面P4a v13生成路径保持原行为；本地来源的最小API/schema增量见下文P4a-09。OpenAI Images adapter继续保留且默认禁用；其真实资格验证在决定正式使用该provider前进行，不是Alpha额外付费的必要门槛。原P4a-08 pending不因替代图片入口改变。视频与人声的P4b真实适配及P5a看片汇合仍按[delivery](delivery.md#最短工作包与依赖)。
 
 ## P4a 图像媒体局部实现
 
@@ -306,3 +306,13 @@ Alpha图片路径可从显式文件或实际可用的本地/免费/订阅/付费
 [image-runner.mjs](../src/image-runner.mjs)承担准确快照准备及只查询不重提交的对账；[fake-image-provider.mjs](../src/fake-image-provider.mjs)用独立合成供应商账本模拟服务受理、回执丢失和取消后晚到。该账本不属于作品DB或备份，只用于观察提交次数及模拟远端；恢复项目本身不依赖它。真实供应商按同一prepare/launch/query能力接缝替换；[OpenAI接缝](../src/openai-image-adapter.mjs)固定官方端点、单张PNG参数、一次HTTP请求、无自动重试/重定向，凭据为私有闭包。查询未提供的能力明确返回unknown，取消仅停止本地等待。常规验收只注入fixture transport，不启动网络。
 
 [workspace-images.mjs](../src/workspace-images.mjs)与[/images](../web/images.html)沿已有本机会话、动作许可及人审确认提供批次/共享授权/候选图片比较/局部重做/接管/取消/重开。浏览器通过已授权同源接口取PNG并用Blob URL展示，不依赖外链；新增CSP仅允许img的blob，不放宽脚本或网络域。工作区不提供真实供应商开关。新批次无授权，HTTP委派按所选目标局部覆盖，不改现有项目默认职责；调度仅推进ready，未知任务须显式查询。
+
+## P4a-09 本地图片入口
+
+`src/local-images.mjs` 实现v14加性schema、准确目标/来源/接收验证与查询。Core新增受信 `receiveLocalImage` 方法，将会话成员和私有Buffer接入既有事务、幂等、Revision及事件；命令本身仅携带内容hash，不把原文件路径或字节塞进日志。只在接收事务内部短暂允许Revision写入登记目标，其他写入口仍拒绝。没有新增队列、生成adapter或Agent权限。
+
+`workspace-images` 的 `image-import` 需要已有edit权限，只接收准确项目/方案/需求/head、来源声明和显式文件base64；branch及receiver由宿主确定。该单一路由的JSON上限为23 MiB以容纳16 MiB原始PNG，其他路由保留1 MiB限制；解码须canonical base64并通过共用inspectPNG。浏览器文件预览只用本机Blob URL；发送后以持久接收事实渲染比较，待重试请求保留同一命令和冻结输入，刷新后先核对已有候选。`image-local-bytes / image-local-preview` 有项目/分支/目标核验；人审沿原review/confirm，不接受浏览器作者、模型、供应商或路径。
+
+内容仍落同一 `blobs/<sha256>`，原字节不转换。本地清单与生成清单使用不同schema及来源表示，均复用text/v1 Revision、决定和Selection。工作区分列本地图片候选与原fake生成批次，不声称已有通用Asset管理或跨生产来源的统一选片器。`rejectRevision`复用既有可信确认和decisions，无新状态表；采用检查最后一次批准/拒用，拒用不撤销既有Selection。
+
+backup按v14精确schema封装两表及其content_hash闭包，接收关系/字节验证在创建、核验和恢复均执行；v1～v13旧包仍按自身schema恢复，首次可写Core打开增量升级。文件先落盘、业务后提交，沿用未引用/pending内容保全规则，不声称文件系统和SQLite是单一事务。验证范围见[delivery](delivery.md#p4a-真实图片入口与provider资格)，结果状态只由CURRENT及新目标证据说明。
