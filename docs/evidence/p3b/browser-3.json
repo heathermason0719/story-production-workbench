@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "scenarios": [
+    {
+      "serial": false,
+      "episodeCount": 0,
+      "firstId": "a31e91e1-c1e7-4c1d-ad1c-5712622bb435",
+      "secondId": "c66f4179-1098-465d-819a-7baab0956483",
+      "versions": 3,
+      "adopted": "a7bf7930-8692-4257-9c1f-fcd669c91cfc",
+      "sourceStarts": [
+        0,
+        3
+      ],
+      "mockCandidateSeparated": true,
+      "reopenedAndContinued": true
+    },
+    {
+      "serial": true,
+      "episodeCount": 1,
+      "firstId": "8d88e3ea-0ba9-4f94-8200-4c7a6f0d2f63",
+      "secondId": "d195ecb9-d097-45e3-a7e2-432ab29f8d61",
+      "versions": 3,
+      "adopted": "1a23b26e-ee81-47cb-b46b-1fc9f69f8be4",
+      "sourceStarts": [
+        0,
+        3
+      ],
+      "mockCandidateSeparated": true,
+      "reopenedAndContinued": true
+    }
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/154.0.8037.97",
+    "revision": "@b510e9d7cd3a2fbd78d0ddc42234103206c5f78d",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+    "jsVersion": "15.4.80.20"
+  }
+}

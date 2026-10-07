@@ -1,3 +1,4 @@
+import { validateMediaBinding } from './media.mjs';
 import { fail, keys, id, name, newId, canonical, hash } from './contracts.mjs';
 import { validateAgentBinding, validateAgentCall, authorizeAgent, contextSources, queryCandidate } from './candidates.mjs';
 import { queryContext, decodeContext } from './context.mjs';
@@ -68,6 +69,7 @@ function context(db,b) {return queryContext(db,{type:'contextSnapshot',projectId
 function authorizeBinding(db,control,run,binding,operation) {
   if(typeof control==='object') {
     const agent={binding,policy:control},authorization=authorizeAgent(db,agent,'submitCandidate');
+    validateMediaBinding(db,binding,control,authorization.snapshot);
     const checked=authorizePersistentAgent(db,control,binding,authorization.snapshot,'execute');
     if(run.spec.responsibility!==control.responsibility||run.spec.maxIterations>checked.current.rule.maxIterations)fail('CONTROL_SCOPE_MISMATCH');
     if(operation==='createExecutionRun'&&checked.current.startRevisionId!==null&&binding.expectedHead!==checked.current.startRevisionId)fail('REDELEGATION_START_REQUIRED');
@@ -76,6 +78,7 @@ function authorizeBinding(db,control,run,binding,operation) {
     if(created&&canonical(JSON.parse(created.payload).basis.candidateBasis.policy)!==canonical(control))fail('EXECUTION_POLICY_MISMATCH');
     return {basis:{schema:'persistent-execution-control/v1',scope:scopeFor(run),candidateBasis:authorization.basis},agent,authorization};
   }
+  validateMediaBinding(db,binding,null,context(db,binding));
   let basis;
   const agent={binding,control:({historicalDelegation})=>{
     basis=control({operation,scope:scopeFor(run),binding:structuredClone(binding),historicalDelegation});

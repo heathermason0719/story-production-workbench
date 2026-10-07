@@ -1,0 +1,59 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "evidence:p4a",
+    "--",
+    "docs/evidence/p4a/screens-final"
+  ],
+  "exitCode": 0,
+  "rawStdout": "docs/evidence/p4a/local-validation.json",
+  "rawStdoutSha256": "4a456240e6c2375ad4341fe75a4f16a332b4aac14c2f7944f04470f6c04b43e7",
+  "jsonBody": "docs/evidence/p4a/results.json",
+  "jsonBodySha256": "9d2124ca9aa56791c3cd3222c816fffcf4b6af751b03daca03cacd7be51514e8",
+  "extraction": "Exact suffix starting at first JSON object; npm prelude retained in raw stdout",
+  "extractedBodyBytesEqual": true,
+  "targetFiles": 179,
+  "targetMismatches": [],
+  "targetUnchangedDuringRun": true,
+  "localGatesPassed": true,
+  "realGate": "pending-explicit-real-provider-authorization",
+  "diffCheck": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "statusOnlyUpdatesExcluded": [
+    "docs/CURRENT.md",
+    "docs/evidence/README.md"
+  ],
+  "governance": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/evidence/verify.py"
+    ],
+    "exitCode": 1,
+    "result": "docs/evidence/p4a/governance.json",
+    "sha256": "dae5fa284f818af5e1fd15a8d4407885c06742bb8db47265807fbf4641c5fbfd",
+    "localLinksChecked": 661,
+    "brokenLinks": [],
+    "knownDonorMismatch": [
+      {
+        "source_changed": ".DS_Store",
+        "field": "sha256"
+      },
+      {
+        "source_changed": ".DS_Store",
+        "field": "mtime_ns"
+      }
+    ],
+    "donorFilesOtherwiseMatching": 248,
+    "donorModifiedByTask": false
+  }
+}

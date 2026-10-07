@@ -3,3 +3,13 @@
 .purpose-group{flex:1 1 280px}.purpose-group .card{width:100%;margin-bottom:8px}article{border-top:1px solid #d9ded3;padding:16px 0}article input{max-width:220px}article .card{margin-top:8px}#reading pre{max-height:none}#organization{margin:18px 0}#organization button{margin-top:12px}
 #agent-panel{margin-top:32px;background:#f8faf5}#agent-panel h3{margin:0}#agent-state{padding:10px 12px;background:#e8eee1;border-radius:6px;overflow-wrap:anywhere}.agent-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.agent-facts>div{border:1px solid #d9ded3;background:#fffef9;padding:10px;border-radius:6px;overflow-wrap:anywhere}.agent-facts strong,.agent-facts span{display:block}.agent-facts strong{font-size:12px;color:#59675a}.agent-facts span{font-size:13px}.agent-fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:14px 0}.agent-material{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin:8px 0}.agent-material label{font-weight:400}.agent-material input{width:auto}.agent-actions{flex-wrap:wrap}#agent-pending{overflow-wrap:anywhere}#agent-runs article{border-top:1px solid #d9ded3;padding:12px 0}#agent-runs h4{margin:4px 0}#agent-runs pre{font-size:12px}#agent-runs button{margin:4px}#agent-runs details{margin:8px 0}@media(max-width:700px){.agent-facts,.agent-fields,.agent-material{grid-template-columns:1fr}}
 #agent-action-fields{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}#agent-action-fields label{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:400}#agent-action-fields input{width:auto;margin:0}
+
+.av-page fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0;padding:16px;border:1px solid #ccd3c8;border-radius:8px}.av-page fieldset legend{font-weight:600}.av-page fieldset textarea{width:100%}.av-page .comparison{display:grid;grid-template-columns:1fr 1fr;gap:16px}.av-page .comparison pre{white-space:pre-wrap;max-height:420px;overflow:auto;padding:12px}.av-page #script-text{max-height:220px;overflow:auto;white-space:pre-wrap}.av-page select{max-width:100%}@media(max-width:700px){.av-page fieldset,.av-page .comparison{grid-template-columns:1fr}}
+
+.image-comparison { display:flex; flex-wrap:wrap; gap:1rem; }
+.image-comparison article { max-width:360px; padding:1rem; border:1px solid #888; overflow-wrap:anywhere; }
+.image-comparison img { object-fit:contain; image-rendering:auto; }
+
+#requirements label, #targets label { display:flex; align-items:center; gap:.6rem; margin:.6rem 0; }
+#requirements input[type=checkbox], #targets input[type=checkbox] { width:auto; margin:0; }
+#targets pre { white-space:pre-wrap; overflow-wrap:anywhere; }

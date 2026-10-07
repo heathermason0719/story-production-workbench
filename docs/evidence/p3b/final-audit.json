@@ -1,0 +1,85 @@
+{
+  "productAcceptancePassed": true,
+  "allGates": {
+    "P3b-01": {
+      "passed": true,
+      "evidence": "two forms, exact sources, editable structured proposals and reopen"
+    },
+    "P3b-02": {
+      "passed": true,
+      "evidence": "independent schemes, historic edit parents, explicit human approval and adoption"
+    },
+    "P3b-03": {
+      "passed": true,
+      "evidence": "repeated dialogue exact offsets, changed appearance/voice impact, bad references and generic bypass rejection"
+    },
+    "P3b-04": {
+      "passed": true,
+      "evidence": "workspace trusted Codex adapter seam and mock; permissions, current control, in-flight takeover/redelegation, structured candidates only"
+    },
+    "P3b-05": {
+      "passed": true,
+      "evidence": "v1-v11 original backups/upgrades, all facts/bytes/queries, OS isolation and continued Core/workspace"
+    },
+    "P3b-06": {
+      "passed": true,
+      "evidence": "current related behavior, five smoke cases, DDL/write faults, 4-way upgrade/8-way replay/2-way CAS and hashes"
+    }
+  },
+  "boundTargetsChecked": 104,
+  "targetMismatches": [],
+  "historicalEvidenceFilesComparedWithHEAD": 423,
+  "historicalEvidenceChanged": [],
+  "allowedEditedEvidenceSources": [
+    "docs/evidence/README.md",
+    "docs/evidence/p3a/demo.mjs"
+  ],
+  "donorFilesChecked": 249,
+  "donorBaselineDifferences": [
+    {
+      "path": ".DS_Store",
+      "fields": {
+        "sha256": {
+          "baseline": "b0c3dcf00470e751a66a7ea13035c9023ca8776f5789d87740ad00ef23caabe8",
+          "observed": "939180ccda0b3a13f8cefdc620fe9c599ef64f77231794635eee043c9c26ad2a"
+        },
+        "mtime_ns": {
+          "baseline": 1790059776908166885,
+          "observed": 1791174874181296316
+        }
+      }
+    }
+  ],
+  "donorPreservationPassed": false,
+  "donorAction": "Read-only comparison; no donor writes or baseline refresh. Cause of root .DS_Store change is not established.",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "docs/evidence/p3b/verify.mjs",
+        "docs/evidence/p3b/screens-final"
+      ],
+      "exitCode": 0,
+      "evidence": "results.json"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "exitCode": 0,
+      "evidence": "check-final.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

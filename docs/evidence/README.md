@@ -611,3 +611,45 @@ schema v11保全原表并加shot_sources/shot_positions；旧测试只调整当�
 相关回归运行全部现有P0/P1/P2行为（含升级/备份/事务/控制与执行故障）、原P0c两集导入示例及原P2f控制链OS恢复，不调用真实模型。未改原锁/sidecar、UI或Codex适配器，未运行旧P0百轮、P1f/P2i完整阶段组合或新增真实调用，不将这些旧记录重新绑定为本轮PASS。新API仅是受信本机Core/CLI入口；旧createObject/P0c Shot仍明确legacy-unbound，不能当已解析来源使用。单Shot一个不可变来源范围，影响查询不自动推断文本差异、失效正式采用或执行任务；多来源/完整视听方案/媒体/UI仍属后续包。
 
 [开发全套](p3a/development-all.tap)和[开发恢复](p3a/development-demo.json)保留外层沙箱阻止localhost/sandbox_apply的失败；[宿主全套](p3a/host-tests.tap)、[宿主恢复](p3a/host-demo.json)在不删gate的宿主环境通过。[首轮完整输出](p3a/initial-validation.json)含npm命令前缀，11项/235项与8项变异通过；[补强来源闭包后的结果](p3a/results.json)为12项/236项通过，最终结果再把实际使用的bridge及历史Codex协议fixture纳入散列绑定。最后一次目标散列复核、[语法](p3a/check.log)、[治理](p3a/governance.json)及差异检查用于收口。CURRENT及本索引在验收后更新，不在实现目标散列集内；旧证据、供体和Git提交状态保持原样。
+
+## E32 P3b 最小视听准备与需求编辑
+
+[最终统一验收](p3b/results.json)与[进度stderr](p3b/results.stderr)保存P3b-01～06全部PASS、实际命令/退出、环境、目标SHA256及运行期间不变检查。实现为[audiovisual](../../src/audiovisual.mjs)、[工作区受信适配](../../src/workspace-av.mjs)及[视听页](../../web/av.html)，字段/边界见[合同](../domain.md#p3b-最小视听提案合同)。复现：
+
+```sh
+node --test tests/audiovisual.test.mjs tests/workspace-av.test.mjs
+node docs/evidence/p3b/browser.mjs <新的截图目录>
+node docs/evidence/p3b/demo.mjs
+npm run evidence:p3b
+npm run check
+python3 -B docs/evidence/verify.py
+```
+
+最终13项本包测试/214次计数断言，当前全套249项/2517次计数断言，0失败/跳过；计数不是未埋点原生assert的全量总数，含轮询的计数会随调度略变。五项既有smoke/42次断言覆盖身份/隔离、幂等、不可变历史、批准事件回滚、候选/预览/批准/采用分离，准确pattern在结果中。9项P3b临时副本变异全部检出：项目范围、准确散列、重复台词坐标、typed输入依赖、局部影响、历史返修起点、备份登记闭包、旧权限和通用Revision绕过。
+
+真实Chrome 154.0.8037.97双作品闭环见[短片截图](p3b/screens-final/short.png)、[连载截图](p3b/screens-final/serial.png)：从准确剧本创建Shot、两方案可编辑/保存/比较、独立可信批准采用、mock候选不自动采用、关页及服务重开后继续人工返修。Codex受信配置与原prepare/launch入口通过函数fixture验证准确ContextSnapshot、固定执行器/权限与候选；在途接管不提交、局部重新委派可继续，默认合同不被覆盖。实际CLI/模型没有调用，不能把此fixture解释为真实内容联调或创作质量。
+
+可靠性范围由v12加性schema、typed Revision/候选验证、上下文材料扩展、控制接收和备份修改确定：四进程首次升级、八进程同键、双进程旧head竞争，DDL/登记/Revision/收据/事件故障回滚，缺失登记备份拒绝。两作品各在sandbox-exec禁原根禁网络下逐表/blob/查询恢复相等，再继续Core保存及重放；另在禁原根、只允许localhost的隔离器中恢复工作区并继续编辑/批准/采用。每次39表、21 blob、4项查询；既有导入、控制、执行和P3a来源历史保持。网络全禁模式实测socket拒绝，两个模式均实测原根文件拒绝。结果逐场景保留实际profile和退出码。
+
+原P3a完整验收嵌入最终JSON（12项/462次断言、8项变异，含当前全套、P0c导入及P2f OS控制恢复），不跳其内部gate。覆盖v1～v11旧schema/旧包保全升级及当前新闭包。旧测试只补当前schema期望/构造旧库时删除新空表；P3a示例同样显式还原准确v10/v11，旧结果保持不变。没有修改原sidecar/锁算法，不重跑P0百轮、完整P1f/P2i阶段组合，不把历史真实调用记录重新绑定本轮目标。
+
+[首轮统一PASS](p3b/acceptance-initial.json)为12项/248项；其后补结构化数组空行明确失败和私有配置严格校验，最终为13项/249项。早期[浏览器失败](p3b/browser-initial.json)暴露cue来源按钮未随关联镜头刷新，已修复；[全套初验](p3b/development-all.tap)含旧P3a故障注入列表误加新表的一项失败，恢复原列表后通过。恢复[初验](p3b/recovery-initial.json)为SQL行对象原型与JSON期望比较问题；[第二次](p3b/recovery-2.json)定位影响查询缺排序，已改稳定UUID顺序；[第三次](p3b/recovery-3.json)及最终统一恢复通过。原始记录保留，不覆盖失败或历史证据。
+
+最终[语法检查](p3b/check.log)、[最终治理检查](p3b/governance-final.json)及[目标散列与历史保全复核](p3b/final-audit.json)用于收口。CURRENT和本索引在产品验收后更新，不进入实现目标散列集。治理初验的缺失final-audit链接在收口文件生成后修复；供体根目录`.DS_Store`的sha256与mtime仍不同于基线，最终治理命令如实exit 1，其他248个文件匹配。本轮没有写入供体，未改基线或恢复该元数据；变动来源无法据此判断，不能宣称供体整体保全PASS。所有产品验收资料为临时合成；没有真实模型/媒体、用户素材迁移或Git发布操作。本包只有最小typed文字准备，不含完整VisualPlan生态、二进制媒体、EditPlan/播放器；视听编辑仅显式保存，30分钟会话及真人长期使用仍待Alpha。
+
+
+## E33 P4a 图像媒体纵向与共用接收
+
+[本地统一结果](p4a/results.json)绑定179个实现/合同/测试/fixture/验收脚本SHA256，P4a-01～07通过，P4a-08明确pending-explicit-real-provider-authorization；fullP4aPassed=false。准确命令、退出码、原始stdout/stderr、环境和断言均保留。入口为[验收器](p4a/verify.mjs)，限制和后续真实边界见[本包说明](p4a/README.md)。
+
+实际运行 `npm run evidence:p4a -- docs/evidence/p4a/screens-final`，退出0。[原始stdout](p4a/local-validation.json)保留npm命令前缀；results.json只逐字节提取其JSON正文，没有改写结论。[进度stderr](p4a/results.stderr)及[收口复核](p4a/final-audit.json)记录提取散列、目标再核验和差异检查。后续复验用新路径，可直接 `node docs/evidence/p4a/verify.mjs <新截图目录>` 避免npm前缀；不覆盖本轮记录。
+
+26项针对性/253次计数断言、275项当前全套/2771次计数断言、五项核心smoke/42次断言通过，均0失败/跳过；原生未埋点assert不计入断言统计。8项隔离变异检出PNG CRC、采用输入过时、冻结配置、内容hash、模型身份、伪造媒体Revision、恢复闭包和unknown防重发。完整P3b验收内嵌（13项及9变异），继续完整P3a及P0c/P2f隔离恢复，不删原gate；当前全套包含既有P2控制/领取/故障与P3a/P3b测试。
+
+双worker只一次有效提交，八进程结果重放仅一候选，八进程批次重放仅一批次；合成供应商账本保存提交次数。受理后进程SIGKILL与响应丢失保留稳定request/remote identity及unknown，同一共享授权cap=1阻止后续提交，对账只查询不重发。接管/收窄阻止未提交工作，取消晚到仅保全媒体；接收/候选/收据/事件及v12升级DDL注入失败不产生宣称成功的半成品。四进程升级及已填充v12旧包恢复保全，缺失或损坏字节/接收登记拒绝完整备份。
+
+真实Chrome 154.0.8037.99分别完成短片/连载的两目标、三PNG候选实际解码、局部重做、预览与单独批准采用、关页/宿主重开：[短片](p4a/screens-final/short.png)、[连载](p4a/screens-final/serial.png)。双作品各在禁原根禁网络、禁原根仅localhost两种OS隔离中恢复42表/15 blob与全部查询，字节/hash及succeeded/cancel_requested/unknown保持，随后继续Core或工作区图像/人审链。实测原根读取拒绝，全禁模式socket拒绝；恢复不继承旧会话/lease，使用显式新本地授权继续。
+
+[恢复初验](p4a/development-recovery.json)发现授权查询缺稳定顺序，[浏览器初验](p4a/development-browser.json)发现新批次误继承旧复选目标；修复后[恢复](p4a/development-recovery-2.json)、[浏览器](p4a/development-browser-2.json)及最终统一验收通过。[全套初验](p4a/development-suite-initial.log)保留旧schema fixture尚未剥离新表及外层沙箱限制的失败。原始失败不覆盖；未为环境跳过Chrome/sandbox gate。未修改原SQLite锁/sidecar，不重复无关旧P0百轮或P1f/P2i完整阶段组合。
+
+[治理检查](p4a/governance.json)仍exit 1，仅供体根`.DS_Store`散列/mtime与既有基线不同，其余248项匹配；本轮不触碰该文件、供体或历史基线，不宣称供体整体保全PASS。CURRENT和本索引为验收后状态同步，排除在实现目标散列集外。P3b既有未提交改动保留；没有真实生成调用、真实作品外发、资产迁移或commit/push/merge/tag/deploy。实际供应商费用/查询/取消/PNG兼容性未由fake证明，P4a最终gate仍开放。

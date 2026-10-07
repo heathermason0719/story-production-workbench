@@ -72,11 +72,11 @@ function source(db, projectId, reference) {
   if (reference.projectId !== projectId) fail('CROSS_PROJECT_REFERENCE');
   const doc = db.prepare('SELECT id,project_id,kind,name,parent_id,version FROM objects WHERE id=? AND project_id=?').get(reference.documentId, projectId);
   if (!doc) fail('DOCUMENT_NOT_FOUND');
-  if (doc.kind !== 'Document') fail('CONTEXT_DOCUMENT_REQUIRED');
+  if (!['Document','Character','Location','Variant','VoiceProfile'].includes(doc.kind)) fail('CONTEXT_DOCUMENT_REQUIRED');
   const rev = db.prepare('SELECT * FROM revisions WHERE id=? AND object_id=?').get(reference.revisionId, reference.documentId);
   if (!rev) fail('REVISION_NOT_FOUND');
   return { ...reference, contentHash: rev.content_hash, documentName: doc.name, documentVersion: doc.version,
-    episodeId: doc.parent_id, revisionBranchId: rev.branch_id, parents: JSON.parse(rev.parents), inputs: JSON.parse(rev.inputs), author: JSON.parse(rev.author),
+    episodeId: doc.kind==='Document'?doc.parent_id:null, revisionBranchId: rev.branch_id, parents: JSON.parse(rev.parents), inputs: JSON.parse(rev.inputs), author: JSON.parse(rev.author),
     imports: db.prepare('SELECT m.receipt_id,m.artifact_id,a.namespace,a.content_hash,a.source_key,a.source_snapshot,a.path,m.entity_key,m.semantic_type,m.locator FROM import_mappings m JOIN source_artifacts a ON a.id=m.artifact_id WHERE m.revision_id=? ORDER BY m.receipt_id,m.entity_key').all(rev.id).map(r => ({...r, locator: JSON.parse(r.locator)})) };
 }
 function body(db, s) {

@@ -1,3 +1,5 @@
+import { validateMediaRevision,validateMediaReview } from './media.mjs';
+import { validateAVRevision } from './audiovisual.mjs';
 import { readContent, writeContent } from './content-store.mjs';
 import { fail, keys, id, name, newId, canonical, hash } from './contracts.mjs';
 export const reviewCommands = ['approveRevision', 'adoptRevision', 'setLock'];
@@ -108,6 +110,7 @@ export function inputStatus(db, branchId, revisionId) {
   visit(revision(db,revisionId)); return problems;
 }
 export function reviewView(db,c) {
+  validateMediaReview(db,c.payload);
   const p=c.payload, current=state(db,p.branchId,p.objectId), target=revision(db,p.revisionId,p.objectId);
   if (current.selectionVersion !== p.expectedSelection) fail('SELECTION_CONFLICT', { current });
   if (c.type === 'adoptRevision' && current.locked && current.selection !== p.revisionId) fail('SELECTION_LOCKED', { current });
@@ -133,6 +136,8 @@ export function executeRevision(db,c,actor) {
   }
   const current=state(db,p.branchId,p.objectId);
   if (c.type === 'createRevision') {
+    validateAVRevision(db,p);
+    validateMediaRevision(db,p,actor);
     if (current.head !== p.expectedHead) fail('HEAD_CONFLICT', { currentHead:current.head });
     for (const parent of p.parentRevisionIds) revision(db,parent,p.objectId);
     if (current.head && !p.parentRevisionIds.includes(current.head)) fail('HEAD_PARENT_REQUIRED');

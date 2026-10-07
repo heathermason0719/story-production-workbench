@@ -1,0 +1,98 @@
+P3b: --test tests/audiovisual.test.mjs tests/workspace-av.test.mjs
+P3b: --test --test-reporter=tap tests/audiovisual.test.mjs tests/backup.test.mjs tests/candidates.test.mjs tests/codex-isolation.test.mjs tests/codex-preparation.test.mjs tests/codex-protocol.test.mjs tests/collaboration.test.mjs tests/context.test.mjs tests/control-boundaries.test.mjs tests/control-faults.test.mjs tests/control-races.test.mjs tests/control.test.mjs tests/controlled-runner.test.mjs tests/core.test.mjs tests/creation.test.mjs tests/drafts.test.mjs tests/execution-control.test.mjs tests/execution.test.mjs tests/imports.test.mjs tests/legacy-parser.test.mjs tests/organization.test.mjs tests/review-storage.test.mjs tests/revisions.test.mjs tests/shots.test.mjs tests/sidecar.test.mjs tests/storage.test.mjs tests/terminal.test.mjs tests/workspace-agent.test.mjs tests/workspace-av.test.mjs tests/workspace.test.mjs
+P3b: --test --test-reporter=tap --test-name-pattern=duplicate display numbers across projects|command replay is canonical|immutable content and decision history survive|event failure rolls back approval|candidate, preview, approval and adoption remain independent tests/core.test.mjs tests/revisions.test.mjs tests/review-storage.test.mjs
+P3b: --check src/audiovisual.mjs
+P3b: --check src/backup-cli.mjs
+P3b: --check src/backup.mjs
+P3b: --check src/candidates.mjs
+P3b: --check src/cli.mjs
+P3b: --check src/codex-executor.mjs
+P3b: --check src/codex-protocol.mjs
+P3b: --check src/collaboration.mjs
+P3b: --check src/content-store.mjs
+P3b: --check src/context.mjs
+P3b: --check src/contracts.mjs
+P3b: --check src/control.mjs
+P3b: --check src/controlled-runner.mjs
+P3b: --check src/core.mjs
+P3b: --check src/creation.mjs
+P3b: --check src/drafts.mjs
+P3b: --check src/execution-control.mjs
+P3b: --check src/execution.mjs
+P3b: --check src/imports.mjs
+P3b: --check src/legacy-parser.mjs
+P3b: --check src/mock-executor.mjs
+P3b: --check src/organization.mjs
+P3b: --check src/review-cli.mjs
+P3b: --check src/review.mjs
+P3b: --check src/revisions.mjs
+P3b: --check src/shots.mjs
+P3b: --check src/workspace-agent.mjs
+P3b: --check src/workspace-av.mjs
+P3b: --check src/workspace-cli.mjs
+P3b: --check src/workspace.mjs
+P3b: --check tests/audiovisual.test.mjs
+P3b: --check tests/av-fixture.mjs
+P3b: --check tests/backup.test.mjs
+P3b: --check tests/browser-driver.mjs
+P3b: --check tests/candidates-fixture.mjs
+P3b: --check tests/candidates-worker.mjs
+P3b: --check tests/candidates.test.mjs
+P3b: --check tests/codex-isolation.test.mjs
+P3b: --check tests/codex-preparation.test.mjs
+P3b: --check tests/codex-protocol.test.mjs
+P3b: --check tests/collaboration-fixture.mjs
+P3b: --check tests/collaboration.test.mjs
+P3b: --check tests/context-fixture.mjs
+P3b: --check tests/context.test.mjs
+P3b: --check tests/control-boundaries.test.mjs
+P3b: --check tests/control-faults.test.mjs
+P3b: --check tests/control-fixture.mjs
+P3b: --check tests/control-races.test.mjs
+P3b: --check tests/control.test.mjs
+P3b: --check tests/controlled-runner.test.mjs
+P3b: --check tests/controlled-worker.mjs
+P3b: --check tests/core.test.mjs
+P3b: --check tests/creation.test.mjs
+P3b: --check tests/drafts.test.mjs
+P3b: --check tests/execution-control.test.mjs
+P3b: --check tests/execution-fixture.mjs
+P3b: --check tests/execution-worker.mjs
+P3b: --check tests/execution.test.mjs
+P3b: --check tests/imports.test.mjs
+P3b: --check tests/legacy-parser.test.mjs
+P3b: --check tests/organization-fixture.mjs
+P3b: --check tests/organization.test.mjs
+P3b: --check tests/p0b-support.mjs
+P3b: --check tests/p0d-restore.mjs
+P3b: --check tests/p0d-support.mjs
+P3b: --check tests/review-storage.test.mjs
+P3b: --check tests/revisions.test.mjs
+P3b: --check tests/shots-fixture.mjs
+P3b: --check tests/shots.test.mjs
+P3b: --check tests/sidecar.test.mjs
+P3b: --check tests/storage.test.mjs
+P3b: --check tests/support.mjs
+P3b: --check tests/terminal.test.mjs
+P3b: --check tests/workspace-agent.test.mjs
+P3b: --check tests/workspace-av.test.mjs
+P3b: --check tests/workspace-fixture.mjs
+P3b: --check tests/workspace.test.mjs
+P3b: --check web/av.js
+P3b: --check web/workspace.js
+P3b: --check docs/evidence/p3b/browser.mjs
+P3b: --check docs/evidence/p3b/demo.mjs
+P3b: --check docs/evidence/p3b/restore.mjs
+P3b: --check docs/evidence/p3b/verify.mjs
+P3b: docs/evidence/p3b/browser.mjs docs/evidence/p3b/screens-acceptance
+P3b: docs/evidence/p3b/demo.mjs
+P3b: docs/evidence/p3a/verify.mjs
+P3b: --test --test-name-pattern=rejects wrong scope tests/audiovisual.test.mjs
+P3b: --test --test-name-pattern=rejects wrong scope tests/audiovisual.test.mjs
+P3b: --test --test-name-pattern=rejects wrong scope tests/audiovisual.test.mjs
+P3b: --test --test-name-pattern=rejects wrong scope tests/audiovisual.test.mjs
+P3b: --test --test-name-pattern=two independent proposals tests/audiovisual.test.mjs
+P3b: --test --test-name-pattern=registry migration tests/audiovisual.test.mjs
+P3b: --test --test-name-pattern=registry migration tests/audiovisual.test.mjs
+P3b: --test --test-name-pattern=old permissions tests/workspace-av.test.mjs
+P3b: --test --test-name-pattern=rejects wrong scope tests/audiovisual.test.mjs

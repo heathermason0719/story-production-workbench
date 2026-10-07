@@ -195,3 +195,33 @@ P2i工程组合入口在 `docs/evidence/p2i/`：`verify.mjs` 运行新增双作�
 P3a双形态Shot在 `src/shots.mjs`、`tests/shots*.mjs` 与 `docs/evidence/p3a/`。schema v11仅加来源/顺序表，复用Core事务与对象版本；专用createShot支持显式项目级/所选Episode，旧createObject/导入Shot保留Episode及未绑定来源状态。来源绑定准确剧本Revision/blob/Unicode码点范围，不跟head或当前组织漂移；不扩Agent工具、浏览器权限或媒体执行。
 
 `evidence:p3a`运行本包测试、当前全套（含相关P0/P1/P2故障及升级）、五项既有核心smoke、语法、原P0c示例/P2f隔离恢复、本包八项临时副本变异。新增可靠性验证包含八进程重放、双写者CAS、v1～v10各四进程首次升级、DDL/来源/顺序/收据/事件故障，以及零Episode/连载的v10旧包和v11新包禁原根禁网络恢复并继续Core操作。需macOS sandbox-exec宿主权限；不跳gate、不运行真实模型或媒体。结果stdout、进度stderr，后续复验使用新结果路径，不覆盖本目录development/host/results/governance。原锁/sidecar未变，不机械重跑P0百轮或P1f/P2i全组合；check只新增shots语法，仍不是lint/build。
+
+
+P3b最小视听合同在 `src/audiovisual.mjs`、受信适配在 `src/workspace-av.mjs`、界面在 `web/av.html` / `web/av.js`。schema v12只新增不可变Document类型/范围登记，结构化av-plan/v1正文沿原text/v1 Revision、候选、人审和Selection；不从JSON自动注册类型或采用。ContextSnapshot加性接受准确人物/地点/造型/声音文字材料，执行目标仍是Document。
+
+```sh
+node --test tests/audiovisual.test.mjs tests/workspace-av.test.mjs
+node docs/evidence/p3b/browser.mjs [新的截图目录]
+node docs/evidence/p3b/demo.mjs
+npm run evidence:p3b
+```
+
+`evidence:p3b`运行本包/当前全套、五项既有核心smoke、语法、双作品真实Chrome方案/人审/mock/重开、OS禁原根禁网络恢复及仅localhost恢复工作区继续、原P3a完整验收（含P0c/P2f恢复回归）和本包隔离变异。需已有Chrome和sandbox-exec宿主权限，不跳gate。针对v12迁移/事务/控制补四进程升级、八进程重放、两进程CAS、DDL/登记/Revision/收据/事件回滚、在途接管及重新委派；不机械重跑P0百轮或P1f/P2i组合。只用临时合成数据；结果stdout、进度stderr，不覆盖p3b已有开发/失败/最终结果或截图。`check`增加相关源码和web脚本，仍只是语法检查。
+
+工作区默认mock；私有项目配置显式 `avCodex:{model,version,reasoningEffort}` 才接现有受信Codex宿主，还须controlAgent/executeAgent和准确单次ProductionAuthorization。常规验收只注入受信fixture，不启动真实CLI/模型。任务未另获明确授权时，不配置真实调用或发送材料；浏览器不接受执行器/模型/路径/作者参数，Agent不能取得人审能力。该页显式保存，无自动草稿；历史返修/保留旧输入人审为显式动作。P3b不代表完整VisualPlan、二进制Asset、媒体执行、播放器、真人创作质量或Alpha就绪。
+
+
+P4a图像工程在 `src/media.mjs`、`src/image-codec.mjs`、`src/image-runner.mjs`、`src/fake-image-provider.mjs`、`src/workspace-images.mjs` 与 `web/images.*`。schema v13仅加不可变批次/需求目标/媒体收据；typed Document清单复用原Revision、AgentCandidate及人审Selection，PNG原字节沿既有内容库。Run/WorkItem/Attempt、共享授权/占额、unknown与取消仍只有原P2事实源。
+
+```sh
+node --test tests/media.test.mjs tests/media-reliability.test.mjs tests/image-adapter.test.mjs tests/workspace-images.test.mjs
+node docs/evidence/p4a/browser.mjs [新的截图目录]
+node docs/evidence/p4a/demo.mjs
+npm run evidence:p4a
+node docs/evidence/p4a/real.mjs
+node docs/evidence/p4a/real.mjs --real --accept-unknown-cost
+```
+
+`evidence:p4a`运行本包/当前全套、五项既有smoke、语法、本包双作品Chrome及OS禁原根禁网络/仅localhost恢复继续、原P3b完整验收（含P3a/P0c/P2f恢复）、本包隔离变异。双worker/八进程接收重放、受理后SIGKILL、cap=1未知占额、v12四进程升级、DDL/批次/落盘接收/候选/收据事件故障按实际风险验证；不机械重跑旧P0百轮或P1f/P2i。结果stdout、进度stderr；只能用新证据路径，不覆盖本包development/results/governance或旧结果。需要已有Chrome与macOS sandbox-exec，不跳gate；check仍仅语法。
+
+工作区图像入口固定fake，不接受远端配置或凭据。`real.mjs`无flag只打印待授权边界，不读凭据、不外发；两个显式flag仍须当前任务另有真实调用授权，并由宿主私有环境提供对应账户的OPENAI_API_KEY，不自动探测/切换账户。真实接缝不自动重试，HTTP失联或查询不支持保持unknown，取消仅本地。常规验收只能注入合成transport；不得把本地PASS表述为P4a-08或Alpha完成。

@@ -1,3 +1,4 @@
+import { receiveMedia,mediaSubmission } from './media.mjs';
 import { fail, keys, id, name, canonical, hash, newId } from './contracts.mjs';
 import { authorizeExecution, fresh } from './execution.mjs';
 import { validateAgentCall, contextSources } from './candidates.mjs';
@@ -5,13 +6,13 @@ import { queryContext } from './context.mjs';
 import { writeContent, readContent } from './content-store.mjs';
 import { settleControlledAttempt } from './control.mjs';
 
-export const controlledCommands=['admitControlledSubmission','launchControlledSubmission','observeControlledResult','observeControlledPartial','receiveControlledResult','recordControlledOutcome','recordControlledEvent','reconcileControlledAttempt','refreshControlledAttempt'];
+export const controlledCommands=['reconcileImageSubmission','admitControlledSubmission','launchControlledSubmission','observeControlledResult','observeControlledPartial','receiveControlledResult','recordControlledOutcome','recordControlledEvent','reconcileControlledAttempt','refreshControlledAttempt'];
 const exact=(x,fs)=>keys(x,fs,fs,'INVALID_CONTROLLED_COMMAND');
 const closed=['succeeded','failed','cancelled','late','conflict'];
 const ownership=['attemptId','workerId'];
 export function validateControlledCommand(c) {
   exact(c,['projectId','commandId','type','expectedVersion','payload']);id(c.projectId);id(c.commandId);if(c.expectedVersion!==null)fail('INVALID_CONTROLLED_COMMAND');
-  const fs={admitControlledSubmission:ownership,launchControlledSubmission:ownership,
+  const fs={reconcileImageSubmission:[...ownership,'requestId','remoteId'],admitControlledSubmission:ownership,launchControlledSubmission:ownership,
     observeControlledResult:[...ownership,'output','sources','usage','provenance'],observeControlledPartial:[...ownership,'output','sources','usage','provenance'],receiveControlledResult:[...ownership,'output','sources','usage','provenance'],recordControlledOutcome:[...ownership,'status','diagnostic','usage'],
     recordControlledEvent:[...ownership,'event'],reconcileControlledAttempt:['attemptId'],refreshControlledAttempt:ownership}[c.type];
   if(!fs)fail('INVALID_CONTROLLED_COMMAND');exact(c.payload,fs);id(c.payload.attemptId);if(c.payload.workerId!==undefined)name(c.payload.workerId);
@@ -19,6 +20,7 @@ export function validateControlledCommand(c) {
     validateAgentCall({tool:'submitCandidate',arguments:{requestId:c.commandId,output:c.payload.output,sources:c.payload.sources}},{allowedTools:['submitCandidate']});
     const p=c.payload.provenance;exact(p,['executorId','adapterVersion','cliVersion','model','sessionId']);for(const k of ['executorId','adapterVersion','cliVersion','model'])name(p[k]);if(p.sessionId!==null)name(p.sessionId);
   }
+  if(c.type==='reconcileImageSubmission'){id(c.payload.requestId);if(c.payload.requestId!==c.payload.attemptId||typeof c.payload.remoteId!=='string'||!/^[a-zA-Z0-9._-]{1,160}$/.test(c.payload.remoteId))fail('INVALID_MEDIA_REQUEST');}
   if(c.payload.usage!==undefined&&c.payload.usage!==null) {
     exact(c.payload.usage,['inputTokens','cachedInputTokens','outputTokens']);for(const n of Object.values(c.payload.usage))if(!Number.isSafeInteger(n)||n<0)fail('INVALID_USAGE');
   }
@@ -48,7 +50,12 @@ function active(a,w,host) {
 }
 export function executeControlled(db,c,host,dispatch) {
   const {a,d,w,request}=authorizeControlled(db,c,host),p=c.payload,now=Date.now();let status=d.status,extra={};
-  if(c.type==='admitControlledSubmission') {
+  if(c.type==='reconcileImageSubmission') {
+    if(!mediaSubmission(db,request.binding)||d.status!=='unknown'||d.submitted_at===null)fail('EXECUTION_RECONCILIATION_REQUIRED');
+    active(a,w,host);authorizeExecution(db,c,host);fresh(db,request.binding);
+    status='submitted';extra={requestId:p.requestId,remoteId:p.remoteId};
+    db.prepare('UPDATE execution_dispatches SET status=?,diagnostic=NULL WHERE attempt_id=?').run(status,a.id);
+  } else if(c.type==='admitControlledSubmission') {
     const auth=authorizeExecution(db,c,host);active(a,w,host);fresh(db,request.binding);
     if(d.status!=='reserved')fail('EXECUTION_RECONCILIATION_REQUIRED');
     status='unknown';db.prepare('UPDATE execution_dispatches SET status=?,submitted_at=?,diagnostic=? WHERE attempt_id=?').run(status,now,'submission-admitted-not-confirmed',a.id);
@@ -62,11 +69,12 @@ export function executeControlled(db,c,host,dispatch) {
     // was already committed. A crash/rollback after spawn leaves unknown, never
     // a retryable ready item. No lock is held during model/network execution.
     const started=host.launch(Object.freeze({attemptId:a.id,request:structuredClone(request),input:auth.authorization.snapshot.input,
-      inputHash:request.inputHash,sources:contextSources(auth.authorization.snapshot)}));
+      media:mediaSubmission(db,request.binding),inputHash:request.inputHash,sources:contextSources(auth.authorization.snapshot)}));
     exact(started,['processId']);if(!Number.isSafeInteger(started.processId)||started.processId<1)fail('INVALID_EXECUTOR_LAUNCH');
     extra={processId:started.processId};
   } else if(['observeControlledResult','observeControlledPartial','receiveControlledResult'].includes(c.type)) {
     if(d.submitted_at===null)fail('EXECUTION_SUBMISSION_REQUIRED');
+    receiveMedia(db,c,host,request);
     const old=db.prepare('SELECT * FROM execution_deliveries WHERE attempt_id=?').get(a.id);
     const digest=hash(canonical(p.output)),sources=canonical(p.sources);
     if(old) {

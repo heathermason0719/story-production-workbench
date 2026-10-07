@@ -1,0 +1,112 @@
+P4a: --test tests/media.test.mjs tests/media-reliability.test.mjs tests/image-adapter.test.mjs tests/workspace-images.test.mjs
+P4a: --test --test-reporter=tap tests/audiovisual.test.mjs tests/backup.test.mjs tests/candidates.test.mjs tests/codex-isolation.test.mjs tests/codex-preparation.test.mjs tests/codex-protocol.test.mjs tests/collaboration.test.mjs tests/context.test.mjs tests/control-boundaries.test.mjs tests/control-faults.test.mjs tests/control-races.test.mjs tests/control.test.mjs tests/controlled-runner.test.mjs tests/core.test.mjs tests/creation.test.mjs tests/drafts.test.mjs tests/execution-control.test.mjs tests/execution.test.mjs tests/image-adapter.test.mjs tests/imports.test.mjs tests/legacy-parser.test.mjs tests/media-reliability.test.mjs tests/media.test.mjs tests/organization.test.mjs tests/review-storage.test.mjs tests/revisions.test.mjs tests/shots.test.mjs tests/sidecar.test.mjs tests/storage.test.mjs tests/terminal.test.mjs tests/workspace-agent.test.mjs tests/workspace-av.test.mjs tests/workspace-images.test.mjs tests/workspace.test.mjs
+P4a: --test --test-reporter=tap --test-name-pattern=duplicate display numbers across projects|command replay is canonical|immutable content and decision history survive|event failure rolls back approval|candidate, preview, approval and adoption remain independent tests/core.test.mjs tests/revisions.test.mjs tests/review-storage.test.mjs
+P4a: --check src/audiovisual.mjs
+P4a: --check src/backup-cli.mjs
+P4a: --check src/backup.mjs
+P4a: --check src/candidates.mjs
+P4a: --check src/cli.mjs
+P4a: --check src/codex-executor.mjs
+P4a: --check src/codex-protocol.mjs
+P4a: --check src/collaboration.mjs
+P4a: --check src/content-store.mjs
+P4a: --check src/context.mjs
+P4a: --check src/contracts.mjs
+P4a: --check src/control.mjs
+P4a: --check src/controlled-runner.mjs
+P4a: --check src/core.mjs
+P4a: --check src/creation.mjs
+P4a: --check src/drafts.mjs
+P4a: --check src/execution-control.mjs
+P4a: --check src/execution.mjs
+P4a: --check src/fake-image-provider.mjs
+P4a: --check src/image-codec.mjs
+P4a: --check src/image-runner.mjs
+P4a: --check src/imports.mjs
+P4a: --check src/legacy-parser.mjs
+P4a: --check src/media.mjs
+P4a: --check src/mock-executor.mjs
+P4a: --check src/openai-image-adapter.mjs
+P4a: --check src/organization.mjs
+P4a: --check src/review-cli.mjs
+P4a: --check src/review.mjs
+P4a: --check src/revisions.mjs
+P4a: --check src/shots.mjs
+P4a: --check src/workspace-agent.mjs
+P4a: --check src/workspace-av.mjs
+P4a: --check src/workspace-cli.mjs
+P4a: --check src/workspace-images.mjs
+P4a: --check src/workspace.mjs
+P4a: --check tests/audiovisual.test.mjs
+P4a: --check tests/av-fixture.mjs
+P4a: --check tests/backup.test.mjs
+P4a: --check tests/browser-driver.mjs
+P4a: --check tests/candidates-fixture.mjs
+P4a: --check tests/candidates-worker.mjs
+P4a: --check tests/candidates.test.mjs
+P4a: --check tests/codex-isolation.test.mjs
+P4a: --check tests/codex-preparation.test.mjs
+P4a: --check tests/codex-protocol.test.mjs
+P4a: --check tests/collaboration-fixture.mjs
+P4a: --check tests/collaboration.test.mjs
+P4a: --check tests/context-fixture.mjs
+P4a: --check tests/context.test.mjs
+P4a: --check tests/control-boundaries.test.mjs
+P4a: --check tests/control-faults.test.mjs
+P4a: --check tests/control-fixture.mjs
+P4a: --check tests/control-races.test.mjs
+P4a: --check tests/control.test.mjs
+P4a: --check tests/controlled-runner.test.mjs
+P4a: --check tests/controlled-worker.mjs
+P4a: --check tests/core.test.mjs
+P4a: --check tests/creation.test.mjs
+P4a: --check tests/drafts.test.mjs
+P4a: --check tests/execution-control.test.mjs
+P4a: --check tests/execution-fixture.mjs
+P4a: --check tests/execution-worker.mjs
+P4a: --check tests/execution.test.mjs
+P4a: --check tests/image-adapter.test.mjs
+P4a: --check tests/imports.test.mjs
+P4a: --check tests/legacy-parser.test.mjs
+P4a: --check tests/media-fixture.mjs
+P4a: --check tests/media-reliability.test.mjs
+P4a: --check tests/media-worker.mjs
+P4a: --check tests/media.test.mjs
+P4a: --check tests/organization-fixture.mjs
+P4a: --check tests/organization.test.mjs
+P4a: --check tests/p0b-support.mjs
+P4a: --check tests/p0d-restore.mjs
+P4a: --check tests/p0d-support.mjs
+P4a: --check tests/review-storage.test.mjs
+P4a: --check tests/revisions.test.mjs
+P4a: --check tests/shots-fixture.mjs
+P4a: --check tests/shots.test.mjs
+P4a: --check tests/sidecar.test.mjs
+P4a: --check tests/storage.test.mjs
+P4a: --check tests/support.mjs
+P4a: --check tests/terminal.test.mjs
+P4a: --check tests/workspace-agent.test.mjs
+P4a: --check tests/workspace-av.test.mjs
+P4a: --check tests/workspace-fixture.mjs
+P4a: --check tests/workspace-images.test.mjs
+P4a: --check tests/workspace.test.mjs
+P4a: --check web/av.js
+P4a: --check web/images.js
+P4a: --check web/workspace.js
+P4a: --check docs/evidence/p4a/browser.mjs
+P4a: --check docs/evidence/p4a/demo.mjs
+P4a: --check docs/evidence/p4a/real.mjs
+P4a: --check docs/evidence/p4a/restore.mjs
+P4a: --check docs/evidence/p4a/verify.mjs
+P4a: docs/evidence/p4a/browser.mjs docs/evidence/p4a/screens-final
+P4a: docs/evidence/p4a/demo.mjs
+P4a: docs/evidence/p3b/verify.mjs
+P4a: docs/evidence/p4a/real.mjs
+P4a: --test --test-name-pattern=PNG receiver tests/media.test.mjs
+P4a: --test --test-name-pattern=rejects stale adopted tests/media.test.mjs
+P4a: --test --test-name-pattern=rejects stale adopted tests/media.test.mjs
+P4a: --test --test-name-pattern=observation rejects hash tests/media.test.mjs
+P4a: --test --test-name-pattern=observation rejects config tests/media.test.mjs
+P4a: --test --test-name-pattern=generic revision writes tests/media.test.mjs
+P4a: --test --test-name-pattern=backup requires actual bytes tests/media.test.mjs
+P4a: --test --test-name-pattern=accepted response loss tests/media.test.mjs

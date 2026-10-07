@@ -34,9 +34,9 @@ export async function runControlledStep({core,projectId,policy,workId,workerId,e
     let received,payload;
     if(observed.output) {
       payload={...own,output:observed.output,sources:core.query({type:'executionRun',projectId,runId:a.runId}).workItems.find(w=>w.workId===workId).sources,usage:observed.usage,provenance:observed.provenance};
-      try {call(observed.status==='succeeded'?'observeControlledResult':'observeControlledPartial',payload);}
+      try {if(observed.bytes)host.observeMedia(command('observeControlledResult',payload),observed.bytes);else call(observed.status==='succeeded'?'observeControlledResult':'observeControlledPartial',payload);}
       catch(error) {
-        if(!['AUTHORIZATION_OUTPUT_LIMIT','CANDIDATE_SOURCE_MISMATCH','EXECUTOR_PROVENANCE_MISMATCH','INVALID_CANDIDATE_OUTPUT','INVALID_USAGE'].includes(error.code))throw error;
+        if(!/^(?:INVALID_IMAGE|UNSUPPORTED_IMAGE|MEDIA_CONTENT|MEDIA_PROVENANCE|INVALID_MEDIA)/.test(error.code??'')&&!['AUTHORIZATION_OUTPUT_LIMIT','CANDIDATE_SOURCE_MISMATCH','EXECUTOR_PROVENANCE_MISMATCH','INVALID_CANDIDATE_OUTPUT','INVALID_USAGE'].includes(error.code))throw error;
         const diagnostic=error.code??'RESULT_OBSERVATION_FAILED';
         // An invalid bounded result is a recorded failure; an interrupted
         // producer remains unknown even when its partial output is rejected.
@@ -47,7 +47,10 @@ export async function runControlledStep({core,projectId,policy,workId,workerId,e
     }
     if(observed.output&&observed.status==='succeeded') {
       onObserved({attempt:a,observed}); // fault-injection seam after durable output
-      received=call('receiveControlledResult',payload);
+      try {received=call('receiveControlledResult',payload);} catch(error) {
+        if(!/^(?:AV_|INVALID_AV_|DUPLICATE_AV_)/.test(error.code??''))throw error;
+        received=call('recordControlledOutcome',{...own,status:'failed',diagnostic:error.code,usage:observed.usage});
+      }
     } else received=call('recordControlledOutcome',{...own,status:observed.status==='cancelled'?'unknown':observed.status,diagnostic:observed.diagnostic??'EXECUTION_DISCONNECTED',usage:observed.usage});
     return {attempt:a.attemptId,runId:a.runId,observed,received,cancelSent,observerFailure};
   } catch(error) {

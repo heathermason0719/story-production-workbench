@@ -1,0 +1,1578 @@
+
+> story-production-workbench@0.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# (node:88709) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P3b two independent proposals exact repeated dialogue and human adoption false
+ok 1 - P3b two independent proposals exact repeated dialogue and human adoption false
+  ---
+  duration_ms: 1053.869644
+  type: 'test'
+  ...
+# Subtest: P3b two independent proposals exact repeated dialogue and human adoption true
+ok 2 - P3b two independent proposals exact repeated dialogue and human adoption true
+  ---
+  duration_ms: 790.026457
+  type: 'test'
+  ...
+# Subtest: P3b rejects wrong scope references repeated text misbinding and generic revision bypass
+ok 3 - P3b rejects wrong scope references repeated text misbinding and generic revision bypass
+  ---
+  duration_ms: 167.916026
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=97
+# Subtest: P3b atomic proposal rollback replay and concurrent old-head writers
+ok 4 - P3b atomic proposal rollback replay and concurrent old-head writers
+  ---
+  duration_ms: 550.832364
+  type: 'test'
+  ...
+# Subtest: P3b populated v11 upgrade and original backup preserve P3a and P0 history
+ok 5 - P3b populated v11 upgrade and original backup preserve P3a and P0 history
+  ---
+  duration_ms: 578.531671
+  type: 'test'
+  ...
+# (node:88710) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: complete backup restores unadopted revisions and project facts into a new root
+ok 6 - complete backup restores unadopted revisions and project facts into a new root
+  ---
+  duration_ms: 213.033947
+  type: 'test'
+  ...
+# Subtest: all facts, branch histories, receipts and bytes survive with credentials disabled
+ok 7 - all facts, branch histories, receipts and bytes survive with credentials disabled
+  ---
+  duration_ms: 1034.934017
+  type: 'test'
+  ...
+# Subtest: offline restore under OS denial of original content root and network
+ok 8 - offline restore under OS denial of original content root and network
+  ---
+  duration_ms: 867.583084
+  type: 'test'
+  ...
+# Subtest: backup rejects missing content and leaves no successful package
+ok 9 - backup rejects missing content and leaves no successful package
+  ---
+  duration_ms: 50.04783
+  type: 'test'
+  ...
+# Subtest: backup rejects wrong hash content and leaves no successful package
+ok 10 - backup rejects wrong hash content and leaves no successful package
+  ---
+  duration_ms: 55.52075
+  type: 'test'
+  ...
+# Subtest: backup rejects symlink content and leaves no successful package
+ok 11 - backup rejects symlink content and leaves no successful package
+  ---
+  duration_ms: 65.260589
+  type: 'test'
+  ...
+# Subtest: backup rejects external filename content and leaves no successful package
+ok 12 - backup rejects external filename content and leaves no successful package
+  ---
+  duration_ms: 54.320275
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package lost blob
+ok 13 - verify and restore reject package lost blob
+  ---
+  duration_ms: 92.863995
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package damaged blob
+ok 14 - verify and restore reject package damaged blob
+  ---
+  duration_ms: 77.127681
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package manifest omission
+ok 15 - verify and restore reject package manifest omission
+  ---
+  duration_ms: 71.693511
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package schema changed
+ok 16 - verify and restore reject package schema changed
+  ---
+  duration_ms: 72.607192
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package database changed
+ok 17 - verify and restore reject package database changed
+  ---
+  duration_ms: 69.11516
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package extra file
+ok 18 - verify and restore reject package extra file
+  ---
+  duration_ms: 72.155681
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package missing seal
+ok 19 - verify and restore reject package missing seal
+  ---
+  duration_ms: 74.480946
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package path traversal
+ok 20 - verify and restore reject package path traversal
+  ---
+  duration_ms: 69.085148
+  type: 'test'
+  ...
+# Subtest: new directories only: originals, existing targets and symlink aliases never overwritten
+ok 21 - new directories only: originals, existing targets and symlink aliases never overwritten
+  ---
+  duration_ms: 94.347018
+  type: 'test'
+  ...
+# Subtest: embedded recognizable credentials block backup without altering creative bytes: api_key
+ok 22 - embedded recognizable credentials block backup without altering creative bytes: api_key
+  ---
+  duration_ms: 28.783487
+  type: 'test'
+  ...
+# Subtest: embedded recognizable credentials block backup without altering creative bytes: {"access_token"
+ok 23 - embedded recognizable credentials block backup without altering creative bytes: {"access_token"
+  ---
+  duration_ms: 30.695299
+  type: 'test'
+  ...
+# Subtest: embedded recognizable credentials block backup without altering creative bytes: -----BEGIN
+ok 24 - embedded recognizable credentials block backup without altering creative bytes: -----BEGIN
+  ---
+  duration_ms: 29.55719
+  type: 'test'
+  ...
+# Subtest: embedded recognizable credentials block backup without altering creative bytes: Bearer
+ok 25 - embedded recognizable credentials block backup without altering creative bytes: Bearer
+  ---
+  duration_ms: 32.477447
+  type: 'test'
+  ...
+# Subtest: embedded recognizable credentials block backup without altering creative bytes: https
+ok 26 - embedded recognizable credentials block backup without altering creative bytes: https
+  ---
+  duration_ms: 35.229734
+  type: 'test'
+  ...
+# Subtest: embedded recognizable credentials block backup without altering creative bytes: xoxb-12345678901234567890123456789012
+ok 27 - embedded recognizable credentials block backup without altering creative bytes: xoxb-12345678901234567890123456789012
+  ---
+  duration_ms: 29.661996
+  type: 'test'
+  ...
+# Subtest: unknown schema, external reference schema and mismatched project fail closed
+ok 28 - unknown schema, external reference schema and mismatched project fail closed
+  ---
+  duration_ms: 29.187381
+  type: 'test'
+  ...
+# Subtest: consistent snapshot includes live WAL commits and rejects dangling semantic references
+ok 29 - consistent snapshot includes live WAL commits and rejects dangling semantic references
+  ---
+  duration_ms: 74.81858
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=104
+# Subtest: backup waits for a concurrent project writer before snapshotting
+ok 30 - backup waits for a concurrent project writer before snapshotting
+  ---
+  duration_ms: 247.726953
+  type: 'test'
+  ...
+# Subtest: unmaterialized structured external resources explicitly block completeness
+ok 31 - unmaterialized structured external resources explicitly block completeness
+  ---
+  duration_ms: 22.768501
+  type: 'test'
+  ...
+# Subtest: unmaterialized structured external resources explicitly block completeness
+ok 32 - unmaterialized structured external resources explicitly block completeness
+  ---
+  duration_ms: 26.602336
+  type: 'test'
+  ...
+# Subtest: unmodeled project resource directory cannot be silently omitted
+ok 33 - unmodeled project resource directory cannot be silently omitted
+  ---
+  duration_ms: 8.00688
+  type: 'test'
+  ...
+# Subtest: schema v1 restores without silently migrating source or losing schema
+ok 34 - schema v1 restores without silently migrating source or losing schema
+  ---
+  duration_ms: 14.181237
+  type: 'test'
+  ...
+# Subtest: schema v2 restores without silently migrating source or losing schema
+ok 35 - schema v2 restores without silently migrating source or losing schema
+  ---
+  duration_ms: 27.521875
+  type: 'test'
+  ...
+# Subtest: fresh database excludes deleted credential bytes and leaves source credential records unchanged
+ok 36 - fresh database excludes deleted credential bytes and leaves source credential records unchanged
+  ---
+  duration_ms: 158.098153
+  type: 'test'
+  ...
+# (node:88711) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption
+ok 37 - candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption
+  ---
+  duration_ms: 486.593328
+  type: 'test'
+  ...
+# Subtest: candidate strict tool boundary rejects malformed outputs, identity, sources, paths, SQL and authority
+ok 38 - candidate strict tool boundary rejects malformed outputs, identity, sources, paths, SQL and authority
+  ---
+  duration_ms: 302.969782
+  type: 'test'
+  ...
+# Subtest: candidate control checked on every call including replay and cannot be inferred from snapshot or text
+ok 39 - candidate control checked on every call including replay and cannot be inferred from snapshot or text
+  ---
+  duration_ms: 425.814146
+  type: 'test'
+  ...
+# Subtest: candidate source binding rejects blocked, cross-project, missing, hash and baseline mismatches
+ok 40 - candidate source binding rejects blocked, cross-project, missing, hash and baseline mismatches
+  ---
+  duration_ms: 301.61547
+  type: 'test'
+  ...
+# Subtest: candidate reference prose and imported pseudo commands stay data and cannot expand the host allowlist
+ok 41 - candidate reference prose and imported pseudo commands stay data and cannot expand the host allowlist
+  ---
+  duration_ms: 291.995842
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=200
+# Subtest: candidate multiprocess same-key replay and stale-head competition preserve output without forged parents
+ok 42 - candidate multiprocess same-key replay and stale-head competition preserve output without forged parents
+  ---
+  duration_ms: 777.468907
+  type: 'test'
+  ...
+# Subtest: candidate receipt and event failures roll back revision, head and candidate atomically
+ok 43 - candidate receipt and event failures roll back revision, head and candidate atomically
+  ---
+  duration_ms: 135.420567
+  type: 'test'
+  ...
+# Subtest: candidate populated v7 upgrade and v8 backup restore preserve all old facts, context and conflict output
+ok 44 - candidate populated v7 upgrade and v8 backup restore preserve all old facts, context and conflict output
+  ---
+  duration_ms: 377.117195
+  type: 'test'
+  ...
+# Subtest: candidate backup rejects corrupt provenance, parent, author, output and conflict relationships
+ok 45 - candidate backup rejects corrupt provenance, parent, author, output and conflict relationships
+  ---
+  duration_ms: 158.686614
+  type: 'test'
+  ...
+# Subtest: candidate summary, excerpt, repeated sources and empty target preserve exact lineage; ambiguous dependencies refuse
+ok 46 - candidate summary, excerpt, repeated sources and empty target preserve exact lineage; ambiguous dependencies refuse
+  ---
+  duration_ms: 106.960419
+  type: 'test'
+  ...
+# Subtest: Codex process OS profile denies authority data human credentials unrelated materials and shell execution
+ok 47 - Codex process OS profile denies authority data human credentials unrelated materials and shell execution
+  ---
+  duration_ms: 493.353949
+  type: 'test'
+  ...
+# Subtest: explicit High creative run reaches CLI without a silent Low override
+ok 48 - explicit High creative run reaches CLI without a silent Low override
+  ---
+  duration_ms: 5.502467
+  type: 'test'
+  ...
+# Subtest: unsupported reasoning effort is rejected before creating a submission
+ok 49 - unsupported reasoning effort is rejected before creating a submission
+  ---
+  duration_ms: 1.217378
+  type: 'test'
+  ...
+# Subtest: recorded real successful turn is not an auth failure because stderr timestamp contains 401
+ok 50 - recorded real successful turn is not an auth failure because stderr timestamp contains 401
+  ---
+  duration_ms: 3.805155
+  type: 'test'
+  ...
+# Subtest: Codex JSONL accepts split UTF8 chunks and binds final schema usage session
+ok 51 - Codex JSONL accepts split UTF8 chunks and binds final schema usage session
+  ---
+  duration_ms: 0.452033
+  type: 'test'
+  ...
+# Subtest: Codex malformed missing final unsupported events auth and rate errors remain diagnostics
+ok 52 - Codex malformed missing final unsupported events auth and rate errors remain diagnostics
+  ---
+  duration_ms: 0.596887
+  type: 'test'
+  ...
+# Subtest: Codex exit zero cannot succeed with empty final or missing turn completion
+ok 53 - Codex exit zero cannot succeed with empty final or missing turn completion
+  ---
+  duration_ms: 0.270998
+  type: 'test'
+  ...
+# (node:88715) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: collaboration shared authority conflict recovery zero Episode
+ok 54 - collaboration shared authority conflict recovery zero Episode
+  ---
+  duration_ms: 1563.890609
+  type: 'test'
+  ...
+# Subtest: collaboration shared authority conflict recovery serial
+ok 55 - collaboration shared authority conflict recovery serial
+  ---
+  duration_ms: 917.091513
+  type: 'test'
+  ...
+# Subtest: collaboration capabilities isolate identities actions replay and project membership without member slots
+ok 56 - collaboration capabilities isolate identities actions replay and project membership without member slots
+  ---
+  duration_ms: 299.881451
+  type: 'test'
+  ...
+# Subtest: collaboration stale same-member draft and initial-base writes preserve exact submitted text atomically
+ok 57 - collaboration stale same-member draft and initial-base writes preserve exact submitted text atomically
+  ---
+  duration_ms: 160.194452
+  type: 'test'
+  ...
+# Subtest: collaboration populated v5 migration preserves drafts and old backups before member isolation
+ok 58 - collaboration populated v5 migration preserves drafts and old backups before member isolation
+  ---
+  duration_ms: 195.291236
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=174
+# Subtest: collaboration organization records session operator and rejects stale shared metadata
+ok 59 - collaboration organization records session operator and rejects stale shared metadata
+  ---
+  duration_ms: 143.389002
+  type: 'test'
+  ...
+# (node:88716) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: context freezes adopted baseline, exploration, provenance and synthetic historical basis without altering P1
+ok 60 - context freezes adopted baseline, exploration, provenance and synthetic historical basis without altering P1
+  ---
+  duration_ms: 539.287716
+  type: 'test'
+  ...
+# Subtest: context diagnostics locate cross-project, missing, wrong revision, stale adoption and unknown schemas
+ok 61 - context diagnostics locate cross-project, missing, wrong revision, stale adoption and unknown schemas
+  ---
+  duration_ms: 344.165101
+  type: 'test'
+  ...
+# Subtest: context bounded full, excerpt, omission and sourced summary remain explicit
+ok 62 - context bounded full, excerpt, omission and sourced summary remain explicit
+  ---
+  duration_ms: 446.943953
+  type: 'test'
+  ...
+# Subtest: context zero Episode and 60 Episode local scope never load unrelated bodies
+ok 63 - context zero Episode and 60 Episode local scope never load unrelated bodies
+  ---
+  duration_ms: 1599.832259
+  type: 'test'
+  ...
+# Subtest: context unknown content schema, missing and corrupt blobs produce diagnostic snapshots
+ok 64 - context unknown content schema, missing and corrupt blobs produce diagnostic snapshots
+  ---
+  duration_ms: 97.395624
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=153
+# Subtest: context immutable records, transaction rollback and fresh process replay/rebuild
+ok 65 - context immutable records, transaction rollback and fresh process replay/rebuild
+  ---
+  duration_ms: 391.519997
+  type: 'test'
+  ...
+# Subtest: context v6 populated upgrade and old backup preserve all P0 P1 facts and bytes
+ok 66 - context v6 populated upgrade and old backup preserve all P0 P1 facts and bytes
+  ---
+  duration_ms: 146.769812
+  type: 'test'
+  ...
+# Subtest: context backup retains snapshots and rejects broken relationships, rewritten text and sensitive basis
+ok 67 - context backup retains snapshots and rejects broken relationships, rewritten text and sensitive basis
+  ---
+  duration_ms: 179.54547
+  type: 'test'
+  ...
+# (node:88717) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: narrowing cannot add tools iterations or descendants and only changes selected responsibility
+ok 68 - narrowing cannot add tools iterations or descendants and only changes selected responsibility
+  ---
+  duration_ms: 187.542273
+  type: 'test'
+  ...
+# Subtest: override expiration never resurrects an old control hash or a superseded instruction
+ok 69 - override expiration never resurrects an old control hash or a superseded instruction
+  ---
+  duration_ms: 268.628766
+  type: 'test'
+  ...
+# Subtest: default delegation alone grants neither calls nor adoption and hard unknown amount caps are rejected
+ok 70 - default delegation alone grants neither calls nor adoption and hard unknown amount caps are rejected
+  ---
+  duration_ms: 146.284891
+  type: 'test'
+  ...
+# Subtest: expired grants changed models and stale input are blocked before process launch
+ok 71 - expired grants changed models and stale input are blocked before process launch
+  ---
+  duration_ms: 367.488082
+  type: 'test'
+  ...
+# Subtest: call and concurrent caps are shared by split runs and retries while unknown retains its slot
+ok 72 - call and concurrent caps are shared by split runs and retries while unknown retains its slot
+  ---
+  duration_ms: 439.572885
+  type: 'test'
+  ...
+# Subtest: takeover manual continuation and exact redelegation preserve old queue and require fresh authorization
+ok 73 - takeover manual continuation and exact redelegation preserve old queue and require fresh authorization
+  ---
+  duration_ms: 278.595442
+  type: 'test'
+  ...
+# Subtest: forged input hashes unauthorized material and output bounds fail at trusted boundaries
+ok 74 - forged input hashes unauthorized material and output bounds fail at trusted boundaries
+  ---
+  duration_ms: 250.722955
+  type: 'test'
+  ...
+# Subtest: authorization input byte cap and revocation apply independently of default delegation
+ok 75 - authorization input byte cap and revocation apply independently of default delegation
+  ---
+  duration_ms: 310.971393
+  type: 'test'
+  ...
+# (node:88718) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: controlled candidate rollback at revisions
+ok 76 - controlled candidate rollback at revisions
+  ---
+  duration_ms: 454.763006
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at agent_candidates
+ok 77 - controlled candidate rollback at agent_candidates
+  ---
+  duration_ms: 323.932638
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at execution_deliveries
+ok 78 - controlled candidate rollback at execution_deliveries
+  ---
+  duration_ms: 386.535925
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at receipts
+ok 79 - controlled candidate rollback at receipts
+  ---
+  duration_ms: 256.050982
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at events
+ok 80 - controlled candidate rollback at events
+  ---
+  duration_ms: 259.77193
+  type: 'test'
+  ...
+# Subtest: control command and cancellation intents roll back together on event failure
+ok 81 - control command and cancellation intents roll back together on event failure
+  ---
+  duration_ms: 186.13825
+  type: 'test'
+  ...
+# Subtest: backup rejects drifted controlled status rather than interpreting unknown as retryable failure
+ok 82 - backup rejects drifted controlled status rather than interpreting unknown as retryable failure
+  ---
+  duration_ms: 161.321371
+  type: 'test'
+  ...
+# Subtest: legacy synthetic failure reason beginning controlled remains valid backup history
+ok 83 - legacy synthetic failure reason beginning controlled remains valid backup history
+  ---
+  duration_ms: 279.420022
+  type: 'test'
+  ...
+# (node:88719) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: two processes atomically compete for a shared one-call quota across split work
+ok 84 - two processes atomically compete for a shared one-call quota across split work
+  ---
+  duration_ms: 560.753998
+  type: 'test'
+  ...
+# Subtest: two trusted members in different processes preserve a conflict at the same control baseline
+ok 85 - two trusted members in different processes preserve a conflict at the same control baseline
+  ---
+  duration_ms: 509.0088
+  type: 'test'
+  ...
+# Subtest: ordered control-before-submit in separate processes never crosses launch boundary
+ok 86 - ordered control-before-submit in separate processes never crosses launch boundary
+  ---
+  duration_ms: 505.517408
+  type: 'test'
+  ...
+# Subtest: ordered submit-before-control records real local launch admission and subsequent cancel request
+ok 87 - ordered submit-before-control records real local launch admission and subsequent cancel request
+  ---
+  duration_ms: 512.231824
+  type: 'test'
+  ...
+# Subtest: process killed after launch leaves unknown and cannot cause automatic resubmission
+ok 88 - process killed after launch leaves unknown and cannot cause automatic resubmission
+  ---
+  duration_ms: 487.491649
+  type: 'test'
+  ...
+# Subtest: eight processes replay one result transaction and notification loss does not duplicate revisions
+ok 89 - eight processes replay one result transaction and notification loss does not duplicate revisions
+  ---
+  duration_ms: 444.022536
+  type: 'test'
+  ...
+# (node:88720) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: control accepts only configured trusted member commands, never ordinary execute
+ok 90 - control accepts only configured trusted member commands, never ordinary execute
+  ---
+  duration_ms: 134.559071
+  type: 'test'
+  ...
+# Subtest: control local takeover preserves unrelated scope and default through reopen
+ok 91 - control local takeover preserves unrelated scope and default through reopen
+  ---
+  duration_ms: 323.283861
+  type: 'test'
+  ...
+# Subtest: control conflicting members retain both instructions without silently applying stale one
+ok 92 - control conflicting members retain both instructions without silently applying stale one
+  ---
+  duration_ms: 170.090353
+  type: 'test'
+  ...
+# Subtest: control restoring default content creates a new record and redelegation requires exact start
+ok 93 - control restoring default content creates a new record and redelegation requires exact start
+  ---
+  duration_ms: 288.924788
+  type: 'test'
+  ...
+# Subtest: control v9 migration and backup preserve history while old member sessions stay disabled
+ok 94 - control v9 migration and backup preserve history while old member sessions stay disabled
+  ---
+  duration_ms: 601.228424
+  type: 'test'
+  ...
+# (node:88721) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: trusted runner routes actual executor events and output through durable observation and candidate boundary
+ok 95 - trusted runner routes actual executor events and output through durable observation and candidate boundary
+  ---
+  duration_ms: 461.337408
+  type: 'test'
+  ...
+# Subtest: durable takeover interrupts a submitted process and retains unconfirmed cancellation
+ok 96 - durable takeover interrupts a submitted process and retains unconfirmed cancellation
+  ---
+  duration_ms: 314.004407
+  type: 'test'
+  ...
+# Subtest: formed output survives controller failure before candidate transaction and model session loss
+ok 97 - formed output survives controller failure before candidate transaction and model session loss
+  ---
+  duration_ms: 391.640512
+  type: 'test'
+  ...
+# Subtest: known prepare failure settles before-launch failure and frees only concurrent capacity
+ok 98 - known prepare failure settles before-launch failure and frees only concurrent capacity
+  ---
+  duration_ms: 245.862789
+  type: 'test'
+  ...
+# Subtest: interrupted valid partial output is durable but cannot settle unknown or become a candidate
+ok 99 - interrupted valid partial output is durable but cannot settle unknown or become a candidate
+  ---
+  duration_ms: 276.472867
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=58
+# (node:88722) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: replaying project creation after reopen returns one identity and one event
+ok 100 - replaying project creation after reopen returns one identity and one event
+  ---
+  duration_ms: 49.356535
+  type: 'test'
+  ...
+# Subtest: duplicate display numbers across projects never become identity or cross-project access
+ok 101 - duplicate display numbers across projects never become identity or cross-project access
+  ---
+  duration_ms: 209.806207
+  type: 'test'
+  ...
+# Subtest: rename preserves stable identity and rejects stale metadata versions
+ok 102 - rename preserves stable identity and rejects stale metadata versions
+  ---
+  duration_ms: 170.756719
+  type: 'test'
+  ...
+# Subtest: command replay is canonical, durable and payload-bound, with per-project keys
+ok 103 - command replay is canonical, durable and payload-bound, with per-project keys
+  ---
+  duration_ms: 131.285564
+  type: 'test'
+  ...
+# Subtest: strict command envelopes reject spoofed identity and P0b/production operations
+ok 104 - strict command envelopes reject spoofed identity and P0b/production operations
+  ---
+  duration_ms: 50.323911
+  type: 'test'
+  ...
+# Subtest: object parents must exist in the same project with compatible kinds
+ok 105 - object parents must exist in the same project with compatible kinds
+  ---
+  duration_ms: 179.279205
+  type: 'test'
+  ...
+# Subtest: 60 synthetic episodes can be paged and events resumed without duplicate effects
+ok 106 - 60 synthetic episodes can be paged and events resumed without duplicate effects
+  ---
+  duration_ms: 646.322885
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=117
+# (node:88723) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: short film documents have explicit purposes, project ownership and no episodes after reopen
+ok 107 - short film documents have explicit purposes, project ownership and no episodes after reopen
+  ---
+  duration_ms: 395.873218
+  type: 'test'
+  ...
+# Subtest: creation boundaries reject invalid purposes, parents and positions atomically
+ok 108 - creation boundaries reject invalid purposes, parents and positions atomically
+  ---
+  duration_ms: 150.746839
+  type: 'test'
+  ...
+# Subtest: creation and member-edit event failure roll back organization, head, author and receipts
+ok 109 - creation and member-edit event failure roll back organization, head, author and receipts
+  ---
+  duration_ms: 125.655225
+  type: 'test'
+  ...
+# Subtest: human edit sessions expire, revoke and remain scoped to one project, including replay
+ok 110 - human edit sessions expire, revoke and remain scoped to one project, including replay
+  ---
+  duration_ms: 215.263297
+  type: 'test'
+  ...
+# Subtest: populated v3 upgrade and old-format backup preserve all prior facts without inferred roles or authors
+ok 111 - populated v3 upgrade and old-format backup preserve all prior facts without inferred roles or authors
+  ---
+  duration_ms: 790.335798
+  type: 'test'
+  ...
+# Subtest: current schema backup preserves organization and human authors but disables old edit sessions
+ok 112 - current schema backup preserves organization and human authors but disables old edit sessions
+  ---
+  duration_ms: 195.930123
+  type: 'test'
+  ...
+# Subtest: review history chronological query survives logical backup reconstruction
+ok 113 - review history chronological query survives logical backup reconstruction
+  ---
+  duration_ms: 535.109919
+  type: 'test'
+  ...
+# Subtest: serial episode order and script relationships change independently with optimistic concurrency
+ok 114 - serial episode order and script relationships change independently with optimistic concurrency
+  ---
+  duration_ms: 64.256171
+  type: 'test'
+  ...
+# Subtest: member edits persist distinct server-derived authors and preserve immutable candidates and adoption
+ok 115 - member edits persist distinct server-derived authors and preserve immutable candidates and adoption
+  ---
+  duration_ms: 102.436159
+  type: 'test'
+  ...
+# Subtest: backup rejects mismatched creation kinds and missing human membership rather than declaring complete
+ok 116 - backup rejects mismatched creation kinds and missing human membership rather than declaring complete
+  ---
+  duration_ms: 55.065882
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=117
+# (node:88724) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: draft lifecycle zero episode autosave fork adoption independence
+ok 117 - draft lifecycle zero episode autosave fork adoption independence
+  ---
+  duration_ms: 1092.935462
+  type: 'test'
+  ...
+# Subtest: draft lifecycle serial autosave fork adoption independence
+ok 118 - draft lifecycle serial autosave fork adoption independence
+  ---
+  duration_ms: 759.80376
+  type: 'test'
+  ...
+# Subtest: draft rejects spoofed sessions stale updates foreign sources and rolls back every write
+ok 119 - draft rejects spoofed sessions stale updates foreign sources and rolls back every write
+  ---
+  duration_ms: 160.494417
+  type: 'test'
+  ...
+# Subtest: draft retains acknowledged content when legacy revision advances and refuses silent rebase
+ok 120 - draft retains acknowledged content when legacy revision advances and refuses silent rebase
+  ---
+  duration_ms: 90.987586
+  type: 'test'
+  ...
+# Subtest: draft v4 migration and backup retain prior facts and validate draft sources
+ok 121 - draft v4 migration and backup retain prior facts and validate draft sources
+  ---
+  duration_ms: 276.066727
+  type: 'test'
+  ...
+# Subtest: draft versions and directions preserve exact upstream revision inputs
+ok 122 - draft versions and directions preserve exact upstream revision inputs
+  ---
+  duration_ms: 99.826239
+  type: 'test'
+  ...
+# (node:88725) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: controlled execution multi-step proposals share one grant and never adopt
+ok 123 - controlled execution multi-step proposals share one grant and never adopt
+  ---
+  duration_ms: 536.053453
+  type: 'test'
+  ...
+# Subtest: controlled submission fences takeover before launch and preserves unrelated responsibility
+ok 124 - controlled submission fences takeover before launch and preserves unrelated responsibility
+  ---
+  duration_ms: 456.122096
+  type: 'test'
+  ...
+# Subtest: controlled submitted work retains cancel intent and idempotent late output without moving head
+ok 125 - controlled submitted work retains cancel intent and idempotent late output without moving head
+  ---
+  duration_ms: 335.456078
+  type: 'test'
+  ...
+# Subtest: controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback
+ok 126 - controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback
+  ---
+  duration_ms: 223.18546
+  type: 'test'
+  ...
+# Subtest: controlled result and control history survive backup with no old execution capability
+ok 127 - controlled result and control history survive backup with no old execution capability
+  ---
+  duration_ms: 407.377483
+  type: 'test'
+  ...
+# Subtest: controlled output is durably observed before candidate commit and can be recovered without model session
+ok 128 - controlled output is durably observed before candidate commit and can be recovered without model session
+  ---
+  duration_ms: 205.310401
+  type: 'test'
+  ...
+# Subtest: controlled host rejects artifact bypass and policy-mismatched receipt replay
+ok 129 - controlled host rejects artifact bypass and policy-mismatched receipt replay
+  ---
+  duration_ms: 145.040395
+  type: 'test'
+  ...
+# Subtest: settled controlled late and failed outcomes close old work while retaining prior terminal outcomes
+ok 130 - settled controlled late and failed outcomes close old work while retaining prior terminal outcomes
+  ---
+  duration_ms: 274.824515
+  type: 'test'
+  ...
+# (node:88726) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: execution durable success requires a real validated registered artifact and keeps creator facts separate
+ok 131 - execution durable success requires a real validated registered artifact and keeps creator facts separate
+  ---
+  duration_ms: 537.147229
+  type: 'test'
+  ...
+# Subtest: execution validates bytes and sources, rejects fake completion fields and never completes a missing or corrupt artifact
+ok 132 - execution validates bytes and sources, rejects fake completion fields and never completes a missing or corrupt artifact
+  ---
+  duration_ms: 486.050624
+  type: 'test'
+  ...
+# Subtest: execution retries add independent Attempts; expired and wrong ownership are fenced, bounded retries never restart success
+ok 133 - execution retries add independent Attempts; expired and wrong ownership are fenced, bounded retries never restart success
+  ---
+  duration_ms: 696.224652
+  type: 'test'
+  ...
+# Subtest: execution two workers race, duplicate claims and result submissions produce one effective owner and one candidate
+ok 134 - execution two workers race, duplicate claims and result submissions produce one effective owner and one candidate
+  ---
+  duration_ms: 735.133339
+  type: 'test'
+  ...
+# Subtest: execution registration, projection, receipt and event faults roll back all success facts together
+ok 135 - execution registration, projection, receipt and event faults roll back all success facts together
+  ---
+  duration_ms: 179.736099
+  type: 'test'
+  ...
+# Subtest: execution two mock iterations in fresh processes bind predecessor and refreshed upstream snapshot within one responsibility
+ok 136 - execution two mock iterations in fresh processes bind predecessor and refreshed upstream snapshot within one responsibility
+  ---
+  duration_ms: 476.997333
+  type: 'test'
+  ...
+# Subtest: execution stale queued inputs stop dispatch; target competition preserves explicit P2b conflict without success or adoption
+ok 137 - execution stale queued inputs stop dispatch; target competition preserves explicit P2b conflict without success or adoption
+  ---
+  duration_ms: 192.994676
+  type: 'test'
+  ...
+# Subtest: execution trusted control is checked on every operation and replay, scope and public tool paths cannot self authorize
+ok 138 - execution trusted control is checked on every operation and replay, scope and public tool paths cannot self authorize
+  ---
+  duration_ms: 64.919463
+  type: 'test'
+  ...
+# Subtest: execution SIGKILL after persisted artifact keeps unfinished facts and retries with a new fenced Attempt
+ok 139 - execution SIGKILL after persisted artifact keeps unfinished facts and retries with a new fenced Attempt
+  ---
+  duration_ms: 1598.599129
+  type: 'test'
+  ...
+# Subtest: execution populated v8 upgrade and complete v9 restore preserve creator, candidate and unfinished attempt facts
+ok 140 - execution populated v8 upgrade and complete v9 restore preserve creator, candidate and unfinished attempt facts
+  ---
+  duration_ms: 273.268698
+  type: 'test'
+  ...
+# Subtest: execution identical worker labels and visible IDs cannot reuse a claim without its private capability
+ok 141 - execution identical worker labels and visible IDs cannot reuse a claim without its private capability
+  ---
+  duration_ms: 176.711416
+  type: 'test'
+  ...
+# Subtest: execution disk delay crossing lease expiry rolls back staged facts; explicit expiry reconciliation never redispatches
+ok 142 - execution disk delay crossing lease expiry rolls back staged facts; explicit expiry reconciliation never redispatches
+  ---
+  duration_ms: 272.406206
+  type: 'test'
+  ...
+# Subtest: execution backup rejects unrecorded failed and interrupted transitions
+ok 143 - execution backup rejects unrecorded failed and interrupted transitions
+  ---
+  duration_ms: 103.852329
+  type: 'test'
+  ...
+# Subtest: execution new Attempt always gets a fresh capability even if caller supplies a previous lease key
+ok 144 - execution new Attempt always gets a fresh capability even if caller supplies a previous lease key
+  ---
+  duration_ms: 59.323472
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=179
+# Subtest: execution scheduler reconciles expired exhausted Attempt before refusing another attempt
+ok 145 - execution scheduler reconciles expired exhausted Attempt before refusing another attempt
+  ---
+  duration_ms: 167.592784
+  type: 'test'
+  ...
+# Subtest: execution backup rejects false success, wrong provenance and broken event or artifact relationships
+ok 146 - execution backup rejects false success, wrong provenance and broken event or artifact relationships
+  ---
+  duration_ms: 70.965688
+  type: 'test'
+  ...
+# Subtest: execution trusted control validates persistent historical run scope as well as synthetic scope
+ok 147 - execution trusted control validates persistent historical run scope as well as synthetic scope
+  ---
+  duration_ms: 35.9387
+  type: 'test'
+  ...
+# (node:88727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: dry-run is read-only; bridge import reopens with original bytes and stable source mappings
+ok 148 - dry-run is read-only; bridge import reopens with original bytes and stable source mappings
+  ---
+  duration_ms: 242.631226
+  type: 'test'
+  ...
+# Subtest: stale plans, malformed sources and ambiguous source changes cannot write objects
+ok 149 - stale plans, malformed sources and ambiguous source changes cannot write objects
+  ---
+  duration_ms: 193.956176
+  type: 'test'
+  ...
+# Subtest: writer explicit versions preserve names and old revisions without adopting or overwriting
+ok 150 - writer explicit versions preserve names and old revisions without adopting or overwriting
+  ---
+  duration_ms: 218.137649
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=93
+# Subtest: concurrent import requests share one durable receipt and one mapping set
+ok 151 - concurrent import requests share one durable receipt and one mapping set
+  ---
+  duration_ms: 1033.627436
+  type: 'test'
+  ...
+# Subtest: event failure rolls back the complete import; retry keeps immutable provenance
+ok 152 - event failure rolls back the complete import; retry keeps immutable provenance
+  ---
+  duration_ms: 124.394607
+  type: 'test'
+  ...
+# Subtest: JSON and fenced Markdown retain both artifacts while reusing source identities
+ok 153 - JSON and fenced Markdown retain both artifacts while reusing source identities
+  ---
+  duration_ms: 121.10211
+  type: 'test'
+  ...
+# Subtest: source identity is project scoped and namespace is bound to its explicit branch
+ok 154 - source identity is project scoped and namespace is bound to its explicit branch
+  ---
+  duration_ms: 170.883174
+  type: 'test'
+  ...
+# Subtest: dry-run does not migrate v2 storage; command upgrades without rewriting prior facts
+ok 155 - dry-run does not migrate v2 storage; command upgrades without rewriting prior facts
+  ---
+  duration_ms: 126.300234
+  type: 'test'
+  ...
+# Subtest: writer revisions cannot silently move a document to another episode or overwrite local candidate heads
+ok 156 - writer revisions cannot silently move a document to another episode or overwrite local candidate heads
+  ---
+  duration_ms: 84.415907
+  type: 'test'
+  ...
+# Subtest: namespace cannot conceal another source project and distinct snapshots remain queryable
+ok 157 - namespace cannot conceal another source project and distinct snapshots remain queryable
+  ---
+  duration_ms: 95.116743
+  type: 'test'
+  ...
+# Subtest: A and B import ordered repeated dialogue as candidates with queryable line provenance
+ok 158 - A and B import ordered repeated dialogue as candidates with queryable line provenance
+  ---
+  duration_ms: 91.129905
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=90
+# Subtest: legacy JSON maps registry, scene and shot facts into deterministic text entities
+ok 159 - legacy JSON maps registry, scene and shot facts into deterministic text entities
+  ---
+  duration_ms: 5.307062
+  type: 'test'
+  ...
+# Subtest: legacy JSON parses one fenced document and reports rejectable malformed facts with source locations
+ok 160 - legacy JSON parses one fenced document and reports rejectable malformed facts with source locations
+  ---
+  duration_ms: 2.052545
+  type: 'test'
+  ...
+# Subtest: writer text keeps explicit document identity and rejects ambiguous same document versions
+ok 161 - writer text keeps explicit document identity and rejects ambiguous same document versions
+  ---
+  duration_ms: 0.606925
+  type: 'test'
+  ...
+# Subtest: legacy text A and B preserve ordered source lines while leaving unregistered speakers unresolved
+ok 162 - legacy text A and B preserve ordered source lines while leaving unregistered speakers unresolved
+  ---
+  duration_ms: 2.266635
+  type: 'test'
+  ...
+# Subtest: strict source envelopes and malformed nested legacy facts are rejected as diagnostics
+ok 163 - strict source envelopes and malformed nested legacy facts are rejected as diagnostics
+  ---
+  duration_ms: 1.169427
+  type: 'test'
+  ...
+# Subtest: registry aliases, appearance refs, optional variants and line fields remain explicit
+ok 164 - registry aliases, appearance refs, optional variants and line fields remain explicit
+  ---
+  duration_ms: 1.173127
+  type: 'test'
+  ...
+# Subtest: legacy text detects duplicate episode and scene headings, scene parent mismatch, and empty shots
+ok 165 - legacy text detects duplicate episode and scene headings, scene parent mismatch, and empty shots
+  ---
+  duration_ms: 0.43128
+  type: 'test'
+  ...
+# Subtest: multiline writer bodies and long dialogue stay intact; malformed line containers diagnose instead of throwing
+ok 166 - multiline writer bodies and long dialogue stay intact; malformed line containers diagnose instead of throwing
+  ---
+  duration_ms: 1.63554
+  type: 'test'
+  ...
+# Subtest: legacy identity and relation diagnostics pinpoint each independently invalid source claim
+ok 167 - legacy identity and relation diagnostics pinpoint each independently invalid source claim
+  ---
+  duration_ms: 3.677415
+  type: 'test'
+  ...
+# Subtest: text scene numbers and repeated episode identities across files never merge silently
+ok 168 - text scene numbers and repeated episode identities across files never merge silently
+  ---
+  duration_ms: 0.608439
+  type: 'test'
+  ...
+# (node:88729) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: organization discovers all purposes without Episode or object-list truncation
+ok 169 - organization discovers all purposes without Episode or object-list truncation
+  ---
+  duration_ms: 2157.264917
+  type: 'test'
+  ...
+# Subtest: organization reading uses exact selections, exposes gaps and alternatives, never writes facts
+ok 170 - organization reading uses exact selections, exposes gaps and alternatives, never writes facts
+  ---
+  duration_ms: 283.261461
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=254
+# Subtest: organization HTTP changes only explicit targets, replays and rejects conflicts atomically
+ok 171 - organization HTTP changes only explicit targets, replays and rejects conflicts atomically
+  ---
+  duration_ms: 210.692071
+  type: 'test'
+  ...
+# Subtest: organization queries reject foreign branch and malformed query scope
+ok 172 - organization queries reject foreign branch and malformed query scope
+  ---
+  duration_ms: 15.006486
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=35
+# (node:88730) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: declined and changed review snapshots issue no approval; caller mutation cannot alter a confirmed intent
+ok 173 - declined and changed review snapshots issue no approval; caller mutation cannot alter a confirmed intent
+  ---
+  duration_ms: 227.110323
+  type: 'test'
+  ...
+# Subtest: expired grants, expired sessions and removed membership fail closed without consuming approval
+ok 174 - expired grants, expired sessions and removed membership fail closed without consuming approval
+  ---
+  duration_ms: 227.848109
+  type: 'test'
+  ...
+# Subtest: event failure rolls back approval use and all adopted facts; same signed command then succeeds
+ok 175 - event failure rolls back approval use and all adopted facts; same signed command then succeeds
+  ---
+  duration_ms: 148.196016
+  type: 'test'
+  ...
+# Subtest: immutable content and decision history survive reopen; corrupt or missing blobs cannot be adopted
+ok 176 - immutable content and decision history survive reopen; corrupt or missing blobs cannot be adopted
+  ---
+  duration_ms: 225.688805
+  type: 'test'
+  ...
+# Subtest: additive P0a schema upgrade preserves object, receipt and event bytes
+ok 177 - additive P0a schema upgrade preserves object, receipt and event bytes
+  ---
+  duration_ms: 289.315397
+  type: 'test'
+  ...
+# Subtest: missing unrelated candidate does not block adopting an independent object
+ok 178 - missing unrelated candidate does not block adopting an independent object
+  ---
+  duration_ms: 246.517679
+  type: 'test'
+  ...
+# (node:88731) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: candidate, preview, approval and adoption remain independent; old content survives rollback
+ok 179 - candidate, preview, approval and adoption remain independent; old content survives rollback
+  ---
+  duration_ms: 516.568079
+  type: 'test'
+  ...
+# Subtest: head conflicts, malformed content and unresolved references preserve all existing revisions
+ok 180 - head conflicts, malformed content and unresolved references preserve all existing revisions
+  ---
+  duration_ms: 352.087778
+  type: 'test'
+  ...
+# Subtest: fork, explicit merge, lock/unlock and rollback preserve independent branch facts
+ok 181 - fork, explicit merge, lock/unlock and rollback preserve independent branch facts
+  ---
+  duration_ms: 606.682311
+  type: 'test'
+  ...
+# Subtest: exact pinned inputs report impact and stale status; explicit retained baseline and old branch remain usable
+ok 182 - exact pinned inputs report impact and stale status; explicit retained baseline and old branch remain usable
+  ---
+  duration_ms: 539.268039
+  type: 'test'
+  ...
+# Subtest: two members concurrently adopt with one winner; exact replay survives restart without duplicate decisions
+ok 183 - two members concurrently adopt with one winner; exact replay survives restart without duplicate decisions
+  ---
+  duration_ms: 500.363525
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=56
+# Subtest: project, object, branch and action boundaries reject foreign references and spoofed identities
+ok 184 - project, object, branch and action boundaries reject foreign references and spoofed identities
+  ---
+  duration_ms: 227.972794
+  type: 'test'
+  ...
+# Subtest: explicit cross-branch adoption retains source lineage and does not silently merge candidate heads
+ok 185 - explicit cross-branch adoption retains source lineage and does not silently merge candidate heads
+  ---
+  duration_ms: 145.215639
+  type: 'test'
+  ...
+# Subtest: adoption requires separate approval and rechecks upstream inputs when consuming a signed command
+ok 186 - adoption requires separate approval and rechecks upstream inputs when consuming a signed command
+  ---
+  duration_ms: 120.037807
+  type: 'test'
+  ...
+# (node:88732) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P3a zero Episode stable source survives rename order head and document reorganization
+ok 187 - P3a zero Episode stable source survives rename order head and document reorganization
+  ---
+  duration_ms: 557.447614
+  type: 'test'
+  ...
+# Subtest: P3a serial stable source survives rename order head and document reorganization
+ok 188 - P3a serial stable source survives rename order head and document reorganization
+  ---
+  duration_ms: 513.773434
+  type: 'test'
+  ...
+# Subtest: P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts
+ok 189 - P3a rejects wrong project revision scope range text hash and stale document baseline without partial facts
+  ---
+  duration_ms: 282.282934
+  type: 'test'
+  ...
+# Subtest: P3a immutable source legacy binding and stale Shot baseline preserve historical revisions and receipts
+ok 190 - P3a immutable source legacy binding and stale Shot baseline preserve historical revisions and receipts
+  ---
+  duration_ms: 510.575457
+  type: 'test'
+  ...
+# Subtest: P3a transaction faults at source position receipt and event leave no partial business writes
+not ok 191 - P3a transaction faults at source position receipt and event leave no partial business writes
+  ---
+  duration_ms: 66.619762
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/shots.test.mjs:97:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    Proxy.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/support.mjs:10:48)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/shots.test.mjs:103:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P3a eight process replay and competing old baseline commit exactly one fact
+ok 192 - P3a eight process replay and competing old baseline commit exactly one fact
+  ---
+  duration_ms: 445.463511
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=449
+# Subtest: P3a every supported v1 through v10 opens and legacy backup restores without rewriting old facts
+ok 193 - P3a every supported v1 through v10 opens and legacy backup restores without rewriting old facts
+  ---
+  duration_ms: 2164.897775
+  type: 'test'
+  ...
+# Subtest: P3a backup detects source relationship and exact span corruption
+ok 194 - P3a backup detects source relationship and exact span corruption
+  ---
+  duration_ms: 77.755997
+  type: 'test'
+  ...
+# Subtest: P3a backup rechecks exact source bytes even when receipt and event agree
+ok 195 - P3a backup rechecks exact source bytes even when receipt and event agree
+  ---
+  duration_ms: 21.984028
+  type: 'test'
+  ...
+# Subtest: P3a migration failure rolls back new DDL and preserves populated v10 facts
+ok 196 - P3a migration failure rolls back new DDL and preserves populated v10 facts
+  ---
+  duration_ms: 103.411117
+  type: 'test'
+  ...
+# Subtest: P3a new Shot can explicitly use an old exact Revision after the head changes
+ok 197 - P3a new Shot can explicitly use an old exact Revision after the head changes
+  ---
+  duration_ms: 19.082576
+  type: 'test'
+  ...
+# Subtest: P3a backup rejects missing entire source or position instead of degrading to legacy
+ok 198 - P3a backup rejects missing entire source or position instead of degrading to legacy
+  ---
+  duration_ms: 23.156568
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=105
+# (node:88733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: query survives SQLite closing after observing a live shm sidecar
+ok 199 - query survives SQLite closing after observing a live shm sidecar
+  ---
+  duration_ms: 86.283537
+  type: 'test'
+  ...
+# Subtest: query rejects linked, dangling and non-file -wal sidecars
+ok 200 - query rejects linked, dangling and non-file -wal sidecars
+  ---
+  duration_ms: 175.883994
+  type: 'test'
+  ...
+# Subtest: query rejects linked, dangling and non-file -shm sidecars
+ok 201 - query rejects linked, dangling and non-file -shm sidecars
+  ---
+  duration_ms: 188.960007
+  type: 'test'
+  ...
+# Subtest: query rejects linked, dangling and non-file -journal sidecars
+ok 202 - query rejects linked, dangling and non-file -journal sidecars
+  ---
+  duration_ms: 101.5724
+  type: 'test'
+  ...
+# Subtest: query propagates sidecar access and IO errors
+ok 203 - query propagates sidecar access and IO errors
+  ---
+  duration_ms: 45.816008
+  type: 'test'
+  ...
+# Subtest: command survives SQLite closing after observing a live shm sidecar
+ok 204 - command survives SQLite closing after observing a live shm sidecar
+  ---
+  duration_ms: 84.639834
+  type: 'test'
+  ...
+# Subtest: command rejects linked, dangling and non-file -wal sidecars
+ok 205 - command rejects linked, dangling and non-file -wal sidecars
+  ---
+  duration_ms: 135.026566
+  type: 'test'
+  ...
+# Subtest: command rejects linked, dangling and non-file -shm sidecars
+ok 206 - command rejects linked, dangling and non-file -shm sidecars
+  ---
+  duration_ms: 128.245478
+  type: 'test'
+  ...
+# Subtest: command rejects linked, dangling and non-file -journal sidecars
+ok 207 - command rejects linked, dangling and non-file -journal sidecars
+  ---
+  duration_ms: 155.169431
+  type: 'test'
+  ...
+# Subtest: command propagates sidecar access and IO errors
+ok 208 - command propagates sidecar access and IO errors
+  ---
+  duration_ms: 63.903986
+  type: 'test'
+  ...
+# Subtest: backup survives SQLite closing after observing a live shm sidecar
+ok 209 - backup survives SQLite closing after observing a live shm sidecar
+  ---
+  duration_ms: 145.593999
+  type: 'test'
+  ...
+# Subtest: backup rejects linked, dangling and non-file -wal sidecars
+ok 210 - backup rejects linked, dangling and non-file -wal sidecars
+  ---
+  duration_ms: 70.933629
+  type: 'test'
+  ...
+# Subtest: backup rejects linked, dangling and non-file -shm sidecars
+ok 211 - backup rejects linked, dangling and non-file -shm sidecars
+  ---
+  duration_ms: 69.795858
+  type: 'test'
+  ...
+# Subtest: backup rejects linked, dangling and non-file -journal sidecars
+ok 212 - backup rejects linked, dangling and non-file -journal sidecars
+  ---
+  duration_ms: 99.180212
+  type: 'test'
+  ...
+# Subtest: backup propagates sidecar access and IO errors
+ok 213 - backup propagates sidecar access and IO errors
+  ---
+  duration_ms: 44.602817
+  type: 'test'
+  ...
+# (node:88734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: event insertion failure rolls back object and receipt; same key can retry safely
+ok 214 - event insertion failure rolls back object and receipt; same key can retry safely
+  ---
+  duration_ms: 56.969274
+  type: 'test'
+  ...
+# Subtest: 20 concurrent processes replay one command with one object, receipt and event
+ok 215 - 20 concurrent processes replay one command with one object, receipt and event
+  ---
+  duration_ms: 554.381594
+  type: 'test'
+  ...
+# Subtest: 20 concurrent allocations keep all identities despite identical labels
+ok 216 - 20 concurrent allocations keep all identities despite identical labels
+  ---
+  duration_ms: 807.211218
+  type: 'test'
+  ...
+# Subtest: two competing metadata renames yield one success and one explicit conflict
+ok 217 - two competing metadata renames yield one success and one explicit conflict
+  ---
+  duration_ms: 206.227144
+  type: 'test'
+  ...
+# Subtest: concurrent project bootstrap replays the same project and persists one creation
+ok 218 - concurrent project bootstrap replays the same project and persists one creation
+  ---
+  duration_ms: 244.053599
+  type: 'test'
+  ...
+# Subtest: copied foreign database is rejected, including cached command results
+ok 219 - copied foreign database is rejected, including cached command results
+  ---
+  duration_ms: 50.687275
+  type: 'test'
+  ...
+# Subtest: unknown schema fails closed without replacing existing data
+ok 220 - unknown schema fails closed without replacing existing data
+  ---
+  duration_ms: 28.726079
+  type: 'test'
+  ...
+# Subtest: invalid project paths and symlinked stores fail before writes; missing reads create nothing
+ok 221 - invalid project paths and symlinked stores fail before writes; missing reads create nothing
+  ---
+  duration_ms: 22.044126
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=43
+# Subtest: CLI returns structured failure and nonzero exit for malformed JSON and forbidden fields
+ok 222 - CLI returns structured failure and nonzero exit for malformed JSON and forbidden fields
+  ---
+  duration_ms: 555.566973
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=16
+# (node:88735) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real review CLI requires local terminal and exact confirmation; cancellation leaves no decision
+ok 223 - real review CLI requires local terminal and exact confirmation; cancellation leaves no decision
+  ---
+  duration_ms: 1110.993381
+  type: 'test'
+  ...
+# (node:88736) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: workspace mock continues two durable iterations and keeps drafts, approvals and selection separate
+ok 224 - workspace mock continues two durable iterations and keeps drafts, approvals and selection separate
+  ---
+  duration_ms: 2638.081494
+  type: 'test'
+  ...
+# Subtest: workspace running takeover fences real control and a concurrent member save survives
+ok 225 - workspace running takeover fences real control and a concurrent member save survives
+  ---
+  duration_ms: 441.99827
+  type: 'test'
+  ...
+# Subtest: workspace rejects absent agent permission and external executor without creating control facts
+ok 226 - workspace rejects absent agent permission and external executor without creating control facts
+  ---
+  duration_ms: 93.445413
+  type: 'test'
+  ...
+# Subtest: workspace concurrent control commands preserve conflict and never silently overwrite
+ok 227 - workspace concurrent control commands preserve conflict and never silently overwrite
+  ---
+  duration_ms: 84.581354
+  type: 'test'
+  ...
+# Subtest: workspace candidate conflict preserves second member revision and both private drafts
+ok 228 - workspace candidate conflict preserves second member revision and both private drafts
+  ---
+  duration_ms: 1048.678903
+  type: 'test'
+  ...
+# Subtest: workspace start lost-response replay returns same run after completion and refuses changed input
+ok 229 - workspace start lost-response replay returns same run after completion and refuses changed input
+  ---
+  duration_ms: 1092.224465
+  type: 'test'
+  ...
+# Subtest: workspace rejects real executor, cross-branch control, unknown fields and foreign attempts
+ok 230 - workspace rejects real executor, cross-branch control, unknown fields and foreign attempts
+  ---
+  duration_ms: 281.372167
+  type: 'test'
+  ...
+# Subtest: workspace recovery cannot settle a foreign live observed mock attempt
+ok 231 - workspace recovery cannot settle a foreign live observed mock attempt
+  ---
+  duration_ms: 59.66674
+  type: 'test'
+  ...
+# Subtest: workspace can change its default while exactly preserving another branch defaults
+ok 232 - workspace can change its default while exactly preserving another branch defaults
+  ---
+  duration_ms: 70.608225
+  type: 'test'
+  ...
+# Subtest: workspace narrow input preserves applicable default direction and explicit override priority
+ok 233 - workspace narrow input preserves applicable default direction and explicit override priority
+  ---
+  duration_ms: 91.320555
+  type: 'test'
+  ...
+# Subtest: workspace honors displayed two MiB input authorization for a large valid document
+ok 234 - workspace honors displayed two MiB input authorization for a large valid document
+  ---
+  duration_ms: 140.317715
+  type: 'test'
+  ...
+# Subtest: workspace rejects continuous run without derivation permission before creating work
+ok 235 - workspace rejects continuous run without derivation permission before creating work
+  ---
+  duration_ms: 78.999527
+  type: 'test'
+  ...
+# (node:88737) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P3b workspace configured Codex seam receives pinned structured context and only creates candidate
+ok 236 - P3b workspace configured Codex seam receives pinned structured context and only creates candidate
+  ---
+  duration_ms: 1540.96422
+  type: 'test'
+  ...
+# Subtest: P3b current av-takeover fences unsubmitted proposals
+ok 237 - P3b current av-takeover fences unsubmitted proposals
+  ---
+  duration_ms: 590.710152
+  type: 'test'
+  ...
+# Subtest: P3b current av-narrow fences unsubmitted proposals
+ok 238 - P3b current av-narrow fences unsubmitted proposals
+  ---
+  duration_ms: 547.317529
+  type: 'test'
+  ...
+# Subtest: P3b invalid structured Codex output is durable failed observation never accepted revision
+ok 239 - P3b invalid structured Codex output is durable failed observation never accepted revision
+  ---
+  duration_ms: 826.593337
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=58
+# Subtest: P3b workspace save edits preserves proposals and old permissions do not gain execution
+ok 240 - P3b workspace save edits preserves proposals and old permissions do not gain execution
+  ---
+  duration_ms: 100.318598
+  type: 'test'
+  ...
+# (node:88738) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: workspace saves authenticated immutable candidates and requires two explicit review decisions
+ok 241 - workspace saves authenticated immutable candidates and requires two explicit review decisions
+  ---
+  duration_ms: 571.414763
+  type: 'test'
+  ...
+# Subtest: workspace rejects unauthenticated/cross-origin clients, author spoofing and wrong project scope
+ok 242 - workspace rejects unauthenticated/cross-origin clients, author spoofing and wrong project scope
+  ---
+  duration_ms: 257.530941
+  type: 'test'
+  ...
+# Subtest: workspace review cancellation and changes while reading cannot authorize adoption
+ok 243 - workspace review cancellation and changes while reading cannot authorize adoption
+  ---
+  duration_ms: 309.992048
+  type: 'test'
+  ...
+# Subtest: workspace preserves pinned inputs and rejects stale saves, expiry and event failures without partial writes
+ok 244 - workspace preserves pinned inputs and rejects stale saves, expiry and event failures without partial writes
+  ---
+  duration_ms: 241.834485
+  type: 'test'
+  ...
+# Subtest: private workspace policy and browser surface enforce the operator boundary
+ok 245 - private workspace policy and browser surface enforce the operator boundary
+  ---
+  duration_ms: 144.418394
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=55
+# Subtest: workspace draft routes retain trusted author and reject arbitrary direction scopes
+ok 246 - workspace draft routes retain trusted author and reject arbitrary direction scopes
+  ---
+  duration_ms: 294.456343
+  type: 'test'
+  ...
+1..246
+# tests 246
+# suites 0
+# pass 245
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6390.726309

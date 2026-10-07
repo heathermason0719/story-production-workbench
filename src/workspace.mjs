@@ -1,3 +1,5 @@
+import { workspaceImages } from './workspace-images.mjs';
+import { workspaceAV } from './workspace-av.mjs';
 import { createServer } from 'node:http';
 import { readFileSync, lstatSync } from 'node:fs';
 import { Core, DomainError, newId } from './core.mjs';
@@ -20,7 +22,8 @@ function validatePolicy(policy) {
   if(!Array.isArray(policy.projects)||!policy.projects.length) fail('INVALID_WORKSPACE_POLICY');
   const seen=new Set();
   for(const p of policy.projects) {
-    keys(p,['projectId','branchId','members','access'],['projectId','branchId','members',...(multi?['access']:[])],'INVALID_WORKSPACE_POLICY');id(p.projectId);id(p.branchId);
+    keys(p,['projectId','branchId','members','access','avCodex'],['projectId','branchId','members',...(multi?['access']:[])],'INVALID_WORKSPACE_POLICY');id(p.projectId);id(p.branchId);
+    if(Object.hasOwn(p,'avCodex')){keys(p.avCodex,['model','version','reasoningEffort'],['model','version','reasoningEffort'],'INVALID_WORKSPACE_POLICY');if(typeof p.avCodex.model!=='string'||!p.avCodex.model.trim()||typeof p.avCodex.version!=='string'||!p.avCodex.version.trim()||!['low','medium','high'].includes(p.avCodex.reasoningEffort))fail('INVALID_WORKSPACE_POLICY');}
     validateReviewHost({members:p.members,confirm:()=>{}});
     if(seen.has(p.projectId)) fail('INVALID_WORKSPACE_POLICY');seen.add(p.projectId);
     if(p.access){
@@ -37,13 +40,17 @@ function validatePolicy(policy) {
 }
 const resources={
   '/':['../web/workspace.html','text/html; charset=utf-8'],
+  '/images':['../web/images.html','text/html; charset=utf-8'],
+  '/images.js':['../web/images.js','text/javascript; charset=utf-8'],
+  '/av':['../web/av.html','text/html; charset=utf-8'],
+  '/av.js':['../web/av.js','text/javascript; charset=utf-8'],
   '/workspace.js':['../web/workspace.js','text/javascript; charset=utf-8'],
   '/workspace.css':['../web/workspace.css','text/css; charset=utf-8']
 };
 
 // Operator-launched local member-capability host. No arbitrary command, actor,
 // filesystem, SQL, session-minting or approval-token route is exposed.
-export async function startWorkspace({root,policy}) {
+export async function startWorkspace({root,policy,avRuntime}) {
   const actorIds=validatePolicy(policy);policy=structuredClone(policy);
   const identities=new Map(),accesses=new Map(),pending=new Map(),core=new Core(root);
   const cookieName='workbench_'+token().slice(0,12);
@@ -59,6 +66,8 @@ export async function startWorkspace({root,policy}) {
     identities.set(token(),{actorId,entries});
   }
   const agent=workspaceAgent(core,policy.projects);
+  const av=workspaceAV(core,policy.projects,avRuntime);
+  const images=workspaceImages(core,policy.projects);
   let origin;
   const command=(e,type,payload,commandId=newId())=>({projectId:e.projectId,commandId,type,expectedVersion:null,payload});
   function cancel(reviewId) {
@@ -71,6 +80,8 @@ export async function startWorkspace({root,policy}) {
     function scope(p) {const e=entry(p.projectId);id(p.objectId);core.query({projectId:p.projectId,type:'document',objectId:p.objectId});return e;}
     function allow(e,action){if(!e.actions.includes(action))fail('ACTION_NOT_ALLOWED');}
 
+    if(path.startsWith('/api/image-'))return images.api(path,p,entry(p.projectId));
+    if(path.startsWith('/api/av-'))return av.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/agent-'))return agent.api(path,p,entry(p.projectId));
 
     if(path==='/api/projects') {
@@ -113,11 +124,11 @@ export async function startWorkspace({root,policy}) {
       return core.executeHumanRevision(command(e,'createRevision',{objectId:p.objectId,branchId:e.branchId,expectedHead:p.expectedHead,parentRevisionIds:p.expectedHead?[p.expectedHead]:[],content:{schema:'text/v1',text:p.text},inputs},p.commandId),e.session);
     }
     if(path==='/api/review') {
-      keys(p,['projectId','objectId','revisionId','expectedSelection','reason','action'],['projectId','objectId','revisionId','expectedSelection','reason','action']);const e=scope(p);
+      keys(p,['projectId','objectId','revisionId','expectedSelection','reason','action','baseline'],['projectId','objectId','revisionId','expectedSelection','reason','action']);const e=scope(p);
       if(!['approveRevision','adoptRevision'].includes(p.action)) fail('INVALID_REVIEW_ACTION');
       allow(e,p.action);
       if(pending.size>=32) fail('TOO_MANY_PENDING_REVIEWS');
-      const c=command(e,p.action,{branchId:e.branchId,objectId:p.objectId,revisionId:p.revisionId,expectedSelection:p.expectedSelection,baseline:'current',reason:p.reason});
+      const c=command(e,p.action,{branchId:e.branchId,objectId:p.objectId,revisionId:p.revisionId,expectedSelection:p.expectedSelection,baseline:p.baseline??'current',reason:p.reason});
       const reviewId=newId();let view,challenge,release;
       const host=new Core(root,{members:e.members,confirm:(v,c)=>{view=v;challenge=c;return new Promise(resolve=>{release=resolve;});}});
       const completion=host.confirmReview(c,e.session).then(approvalToken=>host.execute({...c,approvalToken}));
@@ -139,7 +150,7 @@ export async function startWorkspace({root,policy}) {
   const server=createServer(async(req,res)=>{
     const send=(status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(value));};
     res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
-    res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
+    res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
     try {
       if(req.headers.host!==new URL(origin).host) fail('FORBIDDEN');
       const pathname=new URL(req.url,origin).pathname;
@@ -170,6 +181,8 @@ export async function startWorkspace({root,policy}) {
   origin=`http://127.0.0.1:${server.address().port}`;
   const sessions=[...identities].map(([key,i])=>({actorId:i.actorId,url:origin+'/#'+key}));
   return {url:sessions[0].url,sessions,close:async()=>{
+    await images.close();
+    await av.close();
     await agent.close();
     for(const key of pending.keys()) cancel(key);
     const done=new Promise(resolve=>server.close(resolve));server.closeAllConnections();await done;

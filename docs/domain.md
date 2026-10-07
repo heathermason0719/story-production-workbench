@@ -493,3 +493,47 @@ Agent 的每次候选仍由 P2b 创建准确 tool Revision 与父链/来源；�
 影响查询只返回实际绑定所给准确Revision的Shot；可选range也使用旧Revision坐标，只取相交区间。不同文档/修订及不相交范围不混入。它是依赖查询，不自动推断两版文本差异、不判定创作失效、不修改既有inspectImpact返回结构/Selection，也不启动任务。调用方若已有准确变更区间可筛选，否则用整修订查询查看依赖。
 
 schema v11加性增加shot_sources及shot_positions，v1～v10沿原升级链保全历史，v10→v11只建空表/索引/触发器。来源、对象、顺序、收据/事件同一事务提交；失败全部回滚，同键同请求重放返回原结果，换请求冲突。备份支持准确v1～v11 schema，旧包不先升级；新表纳入全部历史闭包，验证对象/修订/收据/事件关系和源blob选段。恢复禁用既有凭据规则不变；新目录可显式继续本机Core写入。验收见[P3a gates](delivery.md#p3a-双形态-shot-归属与准确来源切片)与[E31](evidence/README.md#e31-p3a-双形态-shot-与准确来源)。
+
+## P3b 最小视听提案合同
+
+这是供P4消费的最小结构化准备，不是完整VisualPlan/Asset/AudioCue/EditPlan系统。`createAVPlan`创建普通Document身份和不可变类型/范围登记（`av_documents`），明确`branchId`、`episodeId`及非空`shotIds`。短片可零Episode；连载所有Shot须为同一明确Episode的P3a已绑定来源。旧未绑定Shot不能冒充准确来源。两个方案使用不同Document UUID，可同名、同来源、各自留存/比较/采用；登记后不能通过普通文档组织命令改变方案Episode范围。
+
+方案Revision继续采用原`text/v1`不可变内容封装，text中是严格校验的`av-plan/v1` JSON。登记决定类型，不从模型输出或旧正文猜类型，也不改写旧Revision。body字段为`schema/projectId/episodeId/shots/cues/requirements`：
+
+- `shots`为有序非空数组，每项`shotId/description/references`；Shot须在登记范围内，来源由其不可变P3a SourceSpan唯一确定，不用相同台词搜索或最新head。可少于登记全集，顺序属于本方案版本，不改其他方案或Shot的全局顺序。
+- `references`每项`role/objectId/revisionId/contentHash`，role为character/location/appearance/voice，分别校验Character/Location/Variant/VoiceProfile种类和准确Revision归属/散列。每个方案内同一对象只接受一个准确Revision，遇混用明确拒绝，不自动折叠。同项目Variant父关系与VoiceProfile可选人物归属沿P0约束。
+- `cues`每项`cueId/kind/shotIds/source/voice/instruction`。kind为dialogue/narration/music/effect/ambience；source为null或`{shotId,start,end,text}`，码点坐标必须落在所指Shot的原剧本范围内并与原blob逐字匹配。对白必有source，对白/旁白必有准确VoiceProfile三元引用。cue UUID在本方案Revision内唯一；后续消费者使用方案Revision+cueId定位，不把不同方案的局部UUID当全局对象。
+- `requirements`每项`requirementId/targetType/targetId/medium/description/references`；目标必须存在于本Revision的shot/cue，medium为image/video/audio，身份定位同样带方案Revision。这里只表达需求，无供应商、二进制Asset、时间轴或隐式执行。
+
+`saveAVRevision`需要`objectId/branchId/expectedHead/proposal`，可带`sourceRevisionId`记录从哪个准确旧版本返修；新Revision父链保留当前写入基线及显式旧起点。服务从已验证结构计算原剧本和人物/地点/造型/声音的准确inputs。通用createRevision、草稿留存及P2候选路径也必须通过类型校验，不能绕过登记写入普通文字或缺失依赖。所有写入沿原收据幂等与head CAS；对象/登记/Revision/收据/事件失败同事务回滚。`createAVReference`只为四类最小引用建立身份和文字Revision，编辑新版本不自动采用。
+
+`avPlan/avPlans/avMaterials/avImpact`读取原事实。impact按被引用的准确Revision返回方案Revision及真正依赖的shot/cue/requirement，需求继承所指目标的依赖。`affected`提示与当前明确Selection不同的准确引用（包括未采用探索输入）；不是删除、自动重绑或强制失效。旧方案/旧基线保留可读，使用旧输入时沿原`baseline=retain`人审。查询按稳定UUID顺序返回版本，UUID不是时间或显示序号。正式采用仍是该方案Document的原Selection；多方案之间不暗设唯一获胜者。
+
+人编保存和Agent执行成功都不构成采用。比较后独立的approveRevision与adoptRevision继续绑定准确Revision、inputs、成员会话和挑战；只有受信人审宿主可签发。工作区的“保留旧输入基线”是显式人审选项，不是模型许可。
+
+工作区`/av`沿原会话/成员权限提供来源Shot、方案、引用、cue及需求编辑，显式保存后可重开。此编辑器无自动草稿：尚未保存的编辑有离开保护，可能丢失的网络响应保留原请求键重试；其他会刷新的动作要求先保存。方案/版本和人审选择均为准确ID。`av-delegate`首次可建立项目合同，已有合同时只为当前方案建立局部delegate覆盖；接管/只读收窄/重新委派沿P2原控制事实，不改其他职责默认合同。
+
+ContextSnapshot材料入口加性接受Character/Location/Variant/VoiceProfile的准确文字Revision，旧`documentId`字段在此也表示这些材料对象ID；非Document没有Episode，明确列入委派和授权后才能使用。原Document快照不重新解释，P2候选/执行目标仍是Document。方案的完整准确Revision输入与P3a坐标一同进入快照；Agent不读成员草稿、不取得Core、lease、人审或宿主控制能力。
+
+宿主默认固定本机mock；只有私有项目配置明确`avCodex:{model,version,reasoningEffort}`才接原probeCodex/prepareCodex/launchCodex。浏览器不能自选执行器、模型、路径或作者；仍须成员显式controlAgent/executeAgent、准确即时合同、单次授权及原P2提交前/结果接收时校验。结构错误输出保留失败观察，不建Revision；有效输出仅经原候选网关留存，接管/收窄/过期/新head继续阻断未授权结果。没有新的任务库或媒体执行器。真实调用需要另外明确授权，本包工程证据只用mock和受信Codex适配接缝fixture。
+
+schema v12只加不可变登记表/触发器，v11→v12同原迁移事务检查锁后版本，不给旧对象赋予新类型。备份白名单接受v1～v12，校验登记/收据/事件、Shot范围、typed正文及准确inputs，新增与全部旧历史同一闭包。旧包先原样恢复，Core首次打开再升级；恢复后旧会话/lease禁用不变。验收见[P3b gates](delivery.md#p3b-最小视听准备与需求编辑)与[E32](evidence/README.md#e32-p3b-最小视听准备与需求编辑)。
+
+
+## P4a 图像批次与共用媒体接收合同
+
+本切片以已采用的准确P3b方案及其中1～20项Shot/image需求为入口。`createImageBatch`核方案Selection及其直接/递归依赖的准确采用；不接受当前head猜测、cue/video/audio需求或不在方案中的ID。批次仅登记目标、输入、配置与调用预览，不授予执行权、不移动Selection。每个目标为不可变登记的Document，初始`image-request/v1`清单和后续`image-result/v1`清单沿text/v1 Revision保存；它是图像需求的准确作品事实，不是可任意编辑的普通正文，也不是另一套任务或采用系统。
+
+schema v13加性增加`image_batches`、`image_targets`、`media_receipts`。目标冻结project/branch/planRevision/requirement/inputs及provider/model/adapterVersion、宽高、seed（无能力时null）、quality/background/outputFormat与maxBytes。输入传输范围为显式所选方案、其准确文字依赖和本目标起点；没有隐式素材目录、私有草稿、网络URL下载或二进制参考外发。改配置需要建立新批次并重新授权；局部重做保持原配置，沿同一目标新Run形成新候选。
+
+受信宿主使用原CreationContract/UserOverride/ProductionAuthorization，职责为image；每个准确目标仍绑定ContextSnapshot、Run/WorkItem/Attempt与原控制basis。一个批次由一组既有Run组成（每个目标一个WorkItem），批次表不保存执行状态。共享授权确定maxCalls/maxConcurrent/文字输入输出界限，媒体自身另有冻结的1～16MiB接收上限及不超过4096×4096像素；不将原文字额度放大为二进制额度。领取、提交意图、启动、占额及取消沿原事务。cap=1针对同一共享ProductionAuthorization，包括reserved/submitted/unknown/cancel_requested；新授权是独立、明确的创作者决定，不是对未确认提交的自动重试。
+
+稳定requestId为Attempt UUID，提交意图先持久化，再允许受信适配器启动。真实或fake执行器只拿冻结输入和观察回调，没有Core、lease或人审能力。供应商已受理后响应丢失保持unknown，占额不释放；重开、超时、下载/解码失败不会自动重新生成。fake供应商持久call账本支持独立查询与进程强退；账本仅为合成远端，不是项目任务事实源。`reconcileImageSubmission`只在受信宿主确认相同request/remote identity且原lease及控制仍有效时把unknown恢复为submitted；失去lease、取消或接管后的字节只沿原晚到路径保全，不产生可采用候选或恢复任务链。
+
+共用接收`controlledExecutionHost.observeMedia`把字节作为宿主侧独立参数传入；命令/收据仅保留准确清单。当前支持8-bit非交错RGB/RGBA PNG，验证完整签名、所有chunk CRC、完整zlib流、像素大小、解压长度与每条扫描线filter；支持列出的无像素语义元数据，不接受动画PNG、未知关键chunk、JPEG/WebP或仅URL。类型、实际尺寸/字节数、SHA256、request/remote身份、provider/model/adapterVersion必须一致。有效字节先沿原内容库fsync/rename，再在原SQLite事务提交不可变媒体收据及原持久观察；业务失败时不留下成功/候选半事实，可能存在未引用字节，按既有保留规则纳入备份，不自动清理。
+
+候选、预览、批准与采用仍为四种不同事实。只有经过接收且非晚到的原P2候选可以生成人审图像修订；通用Revision/Agent工具不能靠伪造清单获得媒体身份，初始需求清单不能批准/采用。人审仍核准确revision/selection版本/依赖；保留旧输入须走原显式retain决定。比较与局部返修不覆盖旧候选、旧Selection或取消记录。
+
+备份闭包包括新表、原控制/任务/候选/决定、PNG原字节及全部原blob；重新校验媒体来源关系、清单、实际可解码字节与散列。缺失、损坏或只有清单不可声明完整。恢复到新目录不复活旧会话/批准/lease，也不恢复fake供应商或真实凭据；无原供应商账本时未知任务仍未知。恢复后新的本机宿主可明确重新委派其他/新工作并继续Core与工作区操作。
+
+真实供应商接缝仅由受信宿主启用。`openai-image-adapter.mjs`固定候选联调配置，私密凭据只由宿主回调读取并送官方端点；不进入项目事实、输出、备份或共享日志。默认拒绝真实网络，工作区始终fake。HTTP不接受供应商、模型、路径、执行器或作者。具体待授权范围见[P4a真实授权边界](evidence/p4a/README.md#真实供应商授权边界)；本地通过不关闭真实联调gate。

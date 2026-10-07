@@ -25,7 +25,7 @@ try {
     const shotCommand=()=>s.command('createShot',{name:'合成局部镜头',displayNumber:1,episodeId:episode?.objectId??null,position:1,source});
     const directory=join(s.root,s.projectId);
     // Exercise populated old v10 packages with the original exact schema.
-    const db=new DatabaseSync(join(directory,'metadata.sqlite'));db.exec('DROP TABLE shot_sources; DROP TABLE shot_positions; PRAGMA user_version=10');db.close();
+    const db=new DatabaseSync(join(directory,'metadata.sqlite'));db.exec('DROP TABLE media_receipts; DROP TABLE image_targets; DROP TABLE image_batches; DROP TABLE av_documents; DROP TABLE shot_sources; DROP TABLE shot_positions; PRAGMA user_version=10');db.close();
     for(const version of [10,11]) {
       let shot;
       if(version===11) {
@@ -38,7 +38,8 @@ try {
       // Read v10 via read-only import query / already saved facts: a normal Core
       // query upgrades by contract, so record shared queries before downgrade below.
       const queries=requests.map(q=>({query:{projectId:s.projectId,...q},result:s.query(q.type,Object.fromEntries(Object.entries(q).filter(([k])=>k!=='type')))}));
-      if(version===10) {const db=new DatabaseSync(join(directory,'metadata.sqlite'));db.exec('DROP TABLE shot_sources; DROP TABLE shot_positions; PRAGMA user_version=10');db.close();}
+      if(version===10) {const db=new DatabaseSync(join(directory,'metadata.sqlite'));db.exec('DROP TABLE media_receipts; DROP TABLE image_targets; DROP TABLE image_batches; DROP TABLE av_documents; DROP TABLE shot_sources; DROP TABLE shot_positions; PRAGMA user_version=10');db.close();}
+      if(version===11) {const db=new DatabaseSync(join(directory,'metadata.sqlite'));db.exec('DROP TABLE media_receipts; DROP TABLE image_targets; DROP TABLE image_batches; DROP TABLE av_documents; PRAGMA user_version=11');db.close();}
       const expected={projectId:s.projectId,branchId:s.branch,head:shot?facts(directory).branch_objects.find(x=>x.branch_id===s.branch&&x.object_id===doc.objectId).head:rev.revisionId,legacyShotId:legacy?.objectId??null,
         tables:facts(directory),blobs:contentBytes(directory),queries,continueCommand:shotCommand()};
       // A legacy Episode can only bind a source from that same Episode.

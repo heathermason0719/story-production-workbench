@@ -1,0 +1,88 @@
+TAP version 13
+# (node:90333) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P3b two independent proposals exact repeated dialogue and human adoption false
+ok 1 - P3b two independent proposals exact repeated dialogue and human adoption false
+  ---
+  duration_ms: 270.951926
+  type: 'test'
+  ...
+# Subtest: P3b two independent proposals exact repeated dialogue and human adoption true
+ok 2 - P3b two independent proposals exact repeated dialogue and human adoption true
+  ---
+  duration_ms: 240.139
+  type: 'test'
+  ...
+# Subtest: P3b rejects wrong scope references repeated text misbinding and generic revision bypass
+ok 3 - P3b rejects wrong scope references repeated text misbinding and generic revision bypass
+  ---
+  duration_ms: 49.682627
+  type: 'test'
+  ...
+# Subtest: P3b atomic proposal rollback replay and concurrent old-head writers
+ok 4 - P3b atomic proposal rollback replay and concurrent old-head writers
+  ---
+  duration_ms: 349.733921
+  type: 'test'
+  ...
+# Subtest: P3b populated v11 upgrade and original backup preserve P3a and P0 history
+ok 5 - P3b populated v11 upgrade and original backup preserve P3a and P0 history
+  ---
+  duration_ms: 377.531984
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=113
+# Subtest: P3b registry migration failure concurrency and missing closure fail explicitly
+ok 6 - P3b registry migration failure concurrency and missing closure fail explicitly
+  ---
+  duration_ms: 216.684522
+  type: 'test'
+  ...
+# (node:90334) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P3b workspace configured Codex seam receives pinned structured context and only creates candidate
+ok 7 - P3b workspace configured Codex seam receives pinned structured context and only creates candidate
+  ---
+  duration_ms: 854.457413
+  type: 'test'
+  ...
+# Subtest: P3b current av-takeover fences unsubmitted proposals
+ok 8 - P3b current av-takeover fences unsubmitted proposals
+  ---
+  duration_ms: 323.801622
+  type: 'test'
+  ...
+# Subtest: P3b current av-narrow fences unsubmitted proposals
+ok 9 - P3b current av-narrow fences unsubmitted proposals
+  ---
+  duration_ms: 325.663806
+  type: 'test'
+  ...
+# Subtest: P3b invalid structured Codex output is durable failed observation never accepted revision
+ok 10 - P3b invalid structured Codex output is durable failed observation never accepted revision
+  ---
+  duration_ms: 791.669032
+  type: 'test'
+  ...
+# Subtest: P3b workspace save edits preserves proposals and old permissions do not gain execution
+ok 11 - P3b workspace save edits preserves proposals and old permissions do not gain execution
+  ---
+  duration_ms: 71.895124
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=84
+# Subtest: P3b local redelegation preserves default contract and replay while fencing in-flight output
+ok 12 - P3b local redelegation preserves default contract and replay while fencing in-flight output
+  ---
+  duration_ms: 907.243903
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3435.516277

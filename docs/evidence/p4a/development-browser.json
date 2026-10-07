@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "scenarios": [],
+  "error": {
+    "message": "UI wait failed: document.querySelector('#status').textContent==='事实已刷新'; 图像候选\n文字工作区 · 视听方案\n\n本机合成图像 · 不调用真实服务。生成、预览和正式采用分别记录。\n\n作品 \n合成-v1-作品\n刷新事实\n\nMEDIA_REQUIREMENT_SCOPE\n\n从已采用需求建立批次\n方案\n车站近景\n合成第二镜头\n建立所选需求批次\n批次与授权\n2f7c3b2c-c23c-4cdf-b040-bd0a9f14553c\n59b4f8e1-4a61-4090-836a-d3b612145e67\n合成第二镜头\n车站近景\n\n2 项冻结需求；fake-image / synthetic-png；32×32 PNG；每项至多 1048576 字节。授权按所选项一次调用，共享并发 1。\n\n委派所选需求授权本机生成开始 / 局部重做接管所选需求取消所选需求\n候选并列比较\n\n先选中准确候选，再分别批准和采用；旧候选始终保留。\n\n合成第二镜头\n车站近景",
+    "stack": "Error: UI wait failed: document.querySelector('#status').textContent==='事实已刷新'; 图像候选\n文字工作区 · 视听方案\n\n本机合成图像 · 不调用真实服务。生成、预览和正式采用分别记录。\n\n作品 \n合成-v1-作品\n刷新事实\n\nMEDIA_REQUIREMENT_SCOPE\n\n从已采用需求建立批次\n方案\n车站近景\n合成第二镜头\n建立所选需求批次\n批次与授权\n2f7c3b2c-c23c-4cdf-b040-bd0a9f14553c\n59b4f8e1-4a61-4090-836a-d3b612145e67\n合成第二镜头\n车站近景\n\n2 项冻结需求；fake-image / synthetic-png；32×32 PNG；每项至多 1048576 字节。授权按所选项一次调用，共享并发 1。\n\n委派所选需求授权本机生成开始 / 局部重做接管所选需求取消所选需求\n候选并列比较\n\n先选中准确候选，再分别批准和采用；旧候选始终保留。\n\n合成第二镜头\n车站近景\n    at Object.wait (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/browser-driver.mjs:27:174)\n    at async file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4a/browser.mjs:12:85"
+  }
+}

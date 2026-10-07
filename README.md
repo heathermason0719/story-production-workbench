@@ -122,4 +122,12 @@ P1a提供显式文档用途、作品归属、可选分集关联与独立顺序�
 `node docs/evidence/p1a/demo.mjs`演示零集短片和60集合成连载的同一修订/人审基础以及禁原根、禁网络恢复；`npm run evidence:p1a`运行相关验收，需macOS sandbox-exec。旧v1～v3对象升级不猜用途/顺序、不改旧作者；旧备份可原样恢复，P1a组织事实随备份保存，P1d草稿/方向扩展为v5，P1e成员草稿与冲突保留扩展为v6；旧v4/v5升级保留旧事实。范围与结果见[E18](docs/evidence/README.md#e18-p1a-创作文档与作者合同)。
 
 
-本机Core/JSON CLI另提供双形态Shot工程入口：`createShot`可在零Episode短片或明确所选Episode下保存镜头，绑定准确剧本Revision及码点来源范围；改名、排序、剧本新稿不改旧来源。`shot`/`shots`/`inspectShotImpact`查询可重开读取，备份包含这些事实。命令字段与旧Episode镜头兼容边界见[P3a合同](docs/domain.md#p3a-双形态-shot-与准确来源合同)，`npm run evidence:p3a`复现合成验收。此入口尚无镜头UI、完整视听方案或媒体生成。
+本机Core/JSON CLI另提供双形态Shot工程入口：`createShot`可在零Episode短片或明确所选Episode下保存镜头，绑定准确剧本Revision及码点来源范围；改名、排序、剧本新稿不改旧来源。`shot`/`shots`/`inspectShotImpact`查询可重开读取，备份包含这些事实。命令字段与旧Episode镜头兼容边界见[P3a合同](docs/domain.md#p3a-双形态-shot-与准确来源合同)，`npm run evidence:p3a`复现合成验收。工作区“视听准备”入口现提供这些来源镜头及下述最小方案编辑；完整视听系统与媒体生成仍待后续包。
+
+
+工作区连接后可从“视听准备”进入 `/av`：选择准确剧本版本与码点范围保存镜头，勾选同一局部来源的镜头创建方案，编辑画面、人物/地点/造型/声音版本、cue与素材需求，再显式保存。多个方案可并存比较，从旧版返修保留起点；批准和正式采用各自通过原成员挑战确认。该页不自动保存，离开前应完成“保存提案版本”；网络未确认时使用原请求重试。
+
+视听Agent默认使用本机合成mock。受信宿主可在单个项目私有配置中另设 `avCodex:{"model":"明确授权模型","version":"已有CLI版本","reasoningEffort":"high"}` 接现有Codex适配器，同时显式授予成员controlAgent/executeAgent，界面再次明确材料、委派和一次授权。此配置不构成外部调用授权；实际使用须已有相应账户/模型/材料外发许可。本包验收不调用真实模型，浏览器无法自选执行器或扩大范围。操作、结构与旧基线边界见[P3b合同](docs/domain.md#p3b-最小视听提案合同)，`npm run evidence:p3b`复现工程验收。没有媒体生成或二进制素材接收。
+
+
+本机工作区的「图像候选」入口（`/images`）可从已采用视听方案建立合成图像批次，分别委派/授权/生成，比较实际PNG候选并独立批准/采用，支持局部重做及重开。当前页面固定fake供应商，不会调用真实图像服务；真实供应商仍待单独授权联调，范围见[P4a证据与边界](docs/evidence/p4a/README.md)。

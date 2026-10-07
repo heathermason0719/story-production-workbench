@@ -268,3 +268,24 @@ P2h接入检查发现旧适配器固定Low及合成改写指令，不能代表�
 v11增加不可变shot_sources（Shot/Revision索引、延期核验的收据外键、冻结source payload）及shot_positions。对象版本复用原objects.version，使改名/编号/排序/首次绑定共享CAS；位置允许并列，不用编号或位置制造身份。来源引用不可变Revision，不受head/selection/文档重新组织影响。inspectShotImpact按准确Revision索引和可选原坐标区间读取，不改原修订影响API。选择单一不可变来源范围是本包最小实现，不提前冻结VisualPlan或多源映射设计。
 
 v10→v11在BEGIN IMMEDIATE中核项目身份和锁后版本，仅加空结构；旧版本沿已支持升级链进入。备份精确白名单扩至v11，同时校验历史来源与收据/事件和实际blob片段；不以当前Document用途/父关系重解释历史。恢复先保全旧schema与事实，Core首次打开再升级；会话/批准/执行lease禁用规则保持。验收覆盖v1～v10原包、四进程首次升级、八进程同键重放、双写者旧基线竞争、DDL及写入后段故障，以及两形态v10/v11的OS隔离恢复后继续Core操作。未修改原锁/sidecar、P2控制或执行算法。
+
+## P3b 最小视听准备实现
+
+[audiovisual.mjs](../src/audiovisual.mjs)提供范围登记、严格av-plan/v1验证、保存和查询。v12唯一新增表av_documents以既有Document UUID为键，冻结Episode/Shot集合和创建收据；方案正文、准确inputs、父链、人审和Selection复用原Revision域。所有创建/保存仍在Core同一事务执行，无第二正文或采用状态。通用Revision与Agent候选在写入前共用typed验证，冲突候选也不能跳过；备份独立按闭包重新验证。查询影响从历史结构派生，不额外维护可漂移依赖表；UUID排序保证恢复后结果稳定。
+
+[workspace-av.mjs](../src/workspace-av.mjs)是原工作区受信适配器，[av.html](../web/av.html)/[av.js](../web/av.js)提供显式保存、并列方案、准确来源和独立人审界面。该页共享工作区会话与HTTP控制边界，没有自动草稿或新认证。历史返修记录实际起点；UI不把本地编辑或比较选择当作品事实。成员控制规则与普通文字Agent职责分开，局部覆盖保全项目已有默认合同。
+
+最小引用使用既有Character/Location/Variant/VoiceProfile及text/v1；ContextSnapshot材料解析加性支持这些种类，仍校验准确Revision/基线/委派范围，目标继续为Document。工作区从方案准确inputs构造快照与一次执行授权；原Run/WorkItem/Attempt、额度和结果候选链保持权威。可信私有avCodex配置接现有probe/prepare/launch，默认mock，浏览器没有执行器选择参数。适配器测试仅由startWorkspace的受信进程注入函数fixture；私有JSON策略和HTTP不能注入函数、Core或任意命令。模型格式错误转换为已观察的失败结果，保留原始产物而不建立正式方案。
+
+v11→v12沿原BEGIN IMMEDIATE及锁后版本复核，只加空表，旧schema恢复先不升级。新登记、方案/引用历史、控制/候选及全部旧事实进入原备份闭包；恢复后用新宿主会话继续编辑/批准采用。专项验证为DDL/登记/修订/收据/事件故障、四进程升级、八进程同键、双进程CAS、工作区在途接管、双形态OS禁原根禁网络恢复，以及仅localhost恢复工作区继续。未修改旧sidecar/锁策略，不引入通用媒体目录、二进制接收、媒体任务或播放器。
+
+
+## P4a 图像媒体局部实现
+
+[media.mjs](../src/media.mjs)提供v13不可变批次/目标登记及共用字节接收；目标Document的typed清单复用原Revision/AgentCandidate/ReviewDecision/Selection。没有新队列或状态机：批次通过目标关联原Run，原WorkItem/Attempt、execution_dispatches及事件承载状态、取消、unknown与额度；跨目标共享原ProductionAuthorization。`validateMediaBinding`在原执行事务核准确配置、材料范围及当前采用，旧文字行为保持兼容。
+
+[image-codec.mjs](../src/image-codec.mjs)使用Node内置zlib验证有界PNG并重建RGB/RGBA像素，不添加第三方依赖。媒体和文字沿同一内容寻址库，PNG通过`readBytes/writeBytes`访问，不交给JSON解析器。受信observeMedia在原观察事务内核字节、持久化内容、登记media_receipts；候选接收沿原controlled result和Agent候选子事务，typed校验阻止普通正文路径绕过。备份白名单和闭包增加v13/媒体引用，既有未知schema、凭据禁用、路径与sidecar策略不变。
+
+[image-runner.mjs](../src/image-runner.mjs)承担准确快照准备及只查询不重提交的对账；[fake-image-provider.mjs](../src/fake-image-provider.mjs)用独立合成供应商账本模拟服务受理、回执丢失和取消后晚到。该账本不属于作品DB或备份，只用于观察提交次数及模拟远端；恢复项目本身不依赖它。真实供应商按同一prepare/launch/query能力接缝替换；[OpenAI接缝](../src/openai-image-adapter.mjs)固定官方端点、单张PNG参数、一次HTTP请求、无自动重试/重定向，凭据为私有闭包。查询未提供的能力明确返回unknown，取消仅停止本地等待。常规验收只注入fixture transport，不启动网络。
+
+[workspace-images.mjs](../src/workspace-images.mjs)与[/images](../web/images.html)沿已有本机会话、动作许可及人审确认提供批次/共享授权/候选图片比较/局部重做/接管/取消/重开。浏览器通过已授权同源接口取PNG并用Blob URL展示，不依赖外链；新增CSP仅允许img的blob，不放宽脚本或网络域。工作区不提供真实供应商开关。新批次无授权，HTTP委派按所选目标局部覆盖，不改现有项目默认职责；调度仅推进ready，未知任务须显式查询。

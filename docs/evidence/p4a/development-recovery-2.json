@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "scenarios": [
+    {
+      "serial": false,
+      "mode": "offline",
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-ocxMUG\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4a/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a-recovery-t3fPjx/false-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a-recovery-t3fPjx/false-offline",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-ocxMUG/becd0964-0e9c-4e7e-b2b5-a7bccb8c950d",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a-recovery-t3fPjx/false-expected.json",
+        "offline"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"mode\":\"offline\",\"originalReadDenied\":true,\"network\":\"denied\",\"tables\":42,\"blobs\":15,\"statuses\":[\"cancel_requested\",\"succeeded\",\"succeeded\",\"unknown\"],\"allFactsAndBytesEqual\":true,\"continued\":true}\n",
+      "stderr": "(node:3126) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "serial": false,
+      "mode": "workspace",
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-ocxMUG\"))(allow network-inbound (local ip \"localhost:*\"))(allow network-outbound (remote ip \"localhost:*\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4a/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a-recovery-t3fPjx/false-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a-recovery-t3fPjx/false-workspace",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-ocxMUG/becd0964-0e9c-4e7e-b2b5-a7bccb8c950d",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a-recovery-t3fPjx/false-expected.json",
+        "workspace"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"mode\":\"workspace\",\"originalReadDenied\":true,\"network\":\"localhost-only\",\"tables\":42,\"blobs\":15,\"statuses\":[\"cancel_requested\",\"succeeded\",\"succeeded\",\"unknown\"],\"allFactsAndBytesEqual\":true,\"continued\":true}\n",
+      "stderr": "(node:3127) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "serial": true,
+      "mode": "offline",
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-lKxi3G\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4a/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a-recovery-t3fPjx/true-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a-recovery-t3fPjx/true-offline",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-lKxi3G/387d96e5-7e48-4630-9745-1a460e25423b",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a-recovery-t3fPjx/true-expected.json",
+        "offline"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"mode\":\"offline\",\"originalReadDenied\":true,\"network\":\"denied\",\"tables\":42,\"blobs\":15,\"statuses\":[\"cancel_requested\",\"succeeded\",\"succeeded\",\"unknown\"],\"allFactsAndBytesEqual\":true,\"continued\":true}\n",
+      "stderr": "(node:3128) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "serial": true,
+      "mode": "workspace",
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-lKxi3G\"))(allow network-inbound (local ip \"localhost:*\"))(allow network-outbound (remote ip \"localhost:*\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4a/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a-recovery-t3fPjx/true-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a-recovery-t3fPjx/true-workspace",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-lKxi3G/387d96e5-7e48-4630-9745-1a460e25423b",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4a-recovery-t3fPjx/true-expected.json",
+        "workspace"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"mode\":\"workspace\",\"originalReadDenied\":true,\"network\":\"localhost-only\",\"tables\":42,\"blobs\":15,\"statuses\":[\"cancel_requested\",\"succeeded\",\"succeeded\",\"unknown\"],\"allFactsAndBytesEqual\":true,\"continued\":true}\n",
+      "stderr": "(node:3129) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    }
+  ]
+}
