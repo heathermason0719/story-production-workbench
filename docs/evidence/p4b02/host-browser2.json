@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "scenarios": [
+    {
+      "serial": false,
+      "targets": 2,
+      "candidates": 3,
+      "previousSelection": "49ce8a52-2456-4313-98ff-b7bd838a8b47",
+      "finalSelection": "a8f6030f-2dba-4afa-9eec-ce56da43c299",
+      "rejectApproveAdoptSeparate": true,
+      "decodedAudio": [
+        {
+          "duration": 0.5404081632653062,
+          "sampleRate": 44100,
+          "channels": 1,
+          "nonzero": true
+        },
+        {
+          "duration": 0.5965532879818594,
+          "sampleRate": 44100,
+          "channels": 1,
+          "nonzero": true
+        },
+        {
+          "duration": 0.5965532879818594,
+          "sampleRate": 44100,
+          "channels": 1,
+          "nonzero": true
+        }
+      ],
+      "localRedoOnly": true,
+      "actualWAVDecoded": true,
+      "reopened": true
+    },
+    {
+      "serial": true,
+      "targets": 2,
+      "candidates": 3,
+      "previousSelection": "5491eb64-3a07-4d72-80b7-75c49cf4eb3b",
+      "finalSelection": "b7940c91-2ad6-44a2-9d21-5551212d6b3a",
+      "rejectApproveAdoptSeparate": true,
+      "decodedAudio": [
+        {
+          "duration": 0.5404081632653062,
+          "sampleRate": 44100,
+          "channels": 1,
+          "nonzero": true
+        },
+        {
+          "duration": 0.5965532879818594,
+          "sampleRate": 44100,
+          "channels": 1,
+          "nonzero": true
+        },
+        {
+          "duration": 0.5965532879818594,
+          "sampleRate": 44100,
+          "channels": 1,
+          "nonzero": true
+        }
+      ],
+      "localRedoOnly": true,
+      "actualWAVDecoded": true,
+      "reopened": true
+    }
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/154.0.8037.99",
+    "revision": "@45889d77830582727fe00dbfd614bcb7aac35caa",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+    "jsVersion": "15.4.80.20"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "syntheticOnly": true,
+  "text": "这是合成验收。请在下一站下车。",
+  "voice": "Tingting",
+  "rate": 160,
+  "sampleRate": 22050,
+  "source": "installed macOS /usr/bin/say local synthesis",
+  "sample": {
+    "mimeType": "audio/wav",
+    "byteLength": 172354,
+    "codec": "pcm_s16le",
+    "sampleRate": 22050,
+    "channels": 1,
+    "bitsPerSample": 16,
+    "sampleFrames": 84129,
+    "durationMs": 3815.374149659864,
+    "timeBase": {
+      "numerator": 1,
+      "denominator": 22050
+    },
+    "nonSilentFrames": 76935
+  },
+  "sampleSha256": "4ff11f75ef3b8fb2cdd3cf6ad6f7327394347a823f47ac5ce53b8f9d59902e32",
+  "sourceSha256": "ba013b864fc1917dafbd26f2be32dee57dc706325d66ef0158322cf29b7ed09a",
+  "testsSha256": "7972e9c02dc1dbdd334fb7a709f7c3ef8619dbd5a7b19cbec4496a67e3c535d8",
+  "saySha256": "7e18f00a6cb9cab34f084e26ed0148d5b86cb929e8e98cc891b31627fea7a4c2",
+  "nodeVersion": "v22.23.2",
+  "validation": {
+    "tests": 10,
+    "failures": 0,
+    "offlineCommand": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1)(allow default)(deny network*)",
+      "/usr/local/bin/node",
+      "--test",
+      "tests/audio-codec.test.mjs"
+    ],
+    "independentDecoder": "ffmpeg PCM s16le exact length and timing plus varied nonzero waveform",
+    "mutation": "nonSilentFrames permanently zero detected"
+  },
+  "limitations": {
+    "humanListening": false,
+    "remoteCalls": false,
+    "nativeSynthesisRate": "Only22050; native16000 caused crash134/139; no conversion or silent fallback",
+    "firstRed": "module absent; subsequent semantic mutation also rejected"
+  }
+}

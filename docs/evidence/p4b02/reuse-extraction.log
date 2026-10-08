@@ -1,0 +1,268 @@
+TAP version 13
+# P0A_ASSERTIONS=27
+# (node:72432) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real image adapter stays disabled by default and injected transport receives exact frozen request without persisting credentials
+ok 1 - real image adapter stays disabled by default and injected transport receives exact frozen request without persisting credentials
+  ---
+  duration_ms: 5720.552113
+  type: 'test'
+  ...
+# Subtest: real adapter fixture lost-response never retries or declares usable media
+ok 2 - real adapter fixture lost-response never retries or declares usable media
+  ---
+  duration_ms: 223.407875
+  type: 'test'
+  ...
+# Subtest: real adapter fixture url-only never retries or declares usable media
+ok 3 - real adapter fixture url-only never retries or declares usable media
+  ---
+  duration_ms: 220.095185
+  type: 'test'
+  ...
+# Subtest: real adapter fixture wrong-type never retries or declares usable media
+ok 4 - real adapter fixture wrong-type never retries or declares usable media
+  ---
+  duration_ms: 228.858638
+  type: 'test'
+  ...
+# Subtest: real adapter fixture too-many-results never retries or declares usable media
+ok 5 - real adapter fixture too-many-results never retries or declares usable media
+  ---
+  duration_ms: 233.492869
+  type: 'test'
+  ...
+# Subtest: real adapter fixture credential-missing never retries or declares usable media
+ok 6 - real adapter fixture credential-missing never retries or declares usable media
+  ---
+  duration_ms: 231.124297
+  type: 'test'
+  ...
+# (node:72433) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: image batch pins adopted requirements; PNG candidates, preview, approval, adoption and local redo stay independent
+ok 7 - image batch pins adopted requirements; PNG candidates, preview, approval, adoption and local redo stay independent
+  ---
+  duration_ms: 670.249171
+  type: 'test'
+  ...
+# Subtest: image production rejects stale adopted inputs, out of scope references and changed configuration
+ok 8 - image production rejects stale adopted inputs, out of scope references and changed configuration
+  ---
+  duration_ms: 262.929223
+  type: 'test'
+  ...
+# Subtest: PNG receiver rejects disguised, corrupt, truncated, trailing, unsupported and undecodable bytes
+ok 9 - PNG receiver rejects disguised, corrupt, truncated, trailing, unsupported and undecodable bytes
+  ---
+  duration_ms: 0.859009
+  type: 'test'
+  ...
+# Subtest: media observation rejects bytes before any usable receipt or candidate
+ok 10 - media observation rejects bytes before any usable receipt or candidate
+  ---
+  duration_ms: 242.668638
+  type: 'test'
+  ...
+# Subtest: media observation rejects hash before any usable receipt or candidate
+ok 11 - media observation rejects hash before any usable receipt or candidate
+  ---
+  duration_ms: 237.35757
+  type: 'test'
+  ...
+# Subtest: media observation rejects dimensions before any usable receipt or candidate
+ok 12 - media observation rejects dimensions before any usable receipt or candidate
+  ---
+  duration_ms: 225.132302
+  type: 'test'
+  ...
+# Subtest: media observation rejects provenance before any usable receipt or candidate
+ok 13 - media observation rejects provenance before any usable receipt or candidate
+  ---
+  duration_ms: 234.899591
+  type: 'test'
+  ...
+# Subtest: media observation rejects config before any usable receipt or candidate
+ok 14 - media observation rejects config before any usable receipt or candidate
+  ---
+  duration_ms: 236.507309
+  type: 'test'
+  ...
+# Subtest: media receipt history is immutable and generic revision writes cannot mint media candidates
+ok 15 - media receipt history is immutable and generic revision writes cannot mint media candidates
+  ---
+  duration_ms: 259.294472
+  type: 'test'
+  ...
+# Subtest: accepted response loss keeps unknown and shared cap=1 occupied; reconciliation never resubmits
+ok 16 - accepted response loss keeps unknown and shared cap=1 occupied; reconciliation never resubmits
+  ---
+  duration_ms: 319.620779
+  type: 'test'
+  ...
+# Subtest: takeover fences unsubmitted work and late image stays durable without a candidate or adoption
+ok 17 - takeover fences unsubmitted work and late image stays durable without a candidate or adoption
+  ---
+  duration_ms: 465.333569
+  type: 'test'
+  ...
+# Subtest: image narrowing after claim cancels reservation and prevents the external launch callback
+ok 18 - image narrowing after claim cancels reservation and prevents the external launch callback
+  ---
+  duration_ms: 214.144088
+  type: 'test'
+  ...
+# Subtest: binary ingest and candidate transaction failures roll back success and retain a recoverable observation
+ok 19 - binary ingest and candidate transaction failures roll back success and retain a recoverable observation
+  ---
+  duration_ms: 340.175698
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=102
+# Subtest: media backup requires actual bytes and rejects missing or corrupt image closure
+ok 20 - media backup requires actual bytes and rejects missing or corrupt image closure
+  ---
+  duration_ms: 488.79183
+  type: 'test'
+  ...
+# (node:72434) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: video confirmed failure retries with a new Attempt under the same frozen authorization and consumes its call cap
+ok 21 - video confirmed failure retries with a new Attempt under the same frozen authorization and consumes its call cap
+  ---
+  duration_ms: 1081.607338
+  type: 'test'
+  ...
+# Subtest: video cancellation retains unknown, blocks further calls and preserves late bytes without a candidate
+ok 22 - video cancellation retains unknown, blocks further calls and preserves late bytes without a candidate
+  ---
+  duration_ms: 800.722785
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=26
+# Subtest: two independent video runs at one head keep the winning revision and retain the other as conflict
+ok 23 - two independent video runs at one head keep the winning revision and retain the other as conflict
+  ---
+  duration_ms: 1515.289985
+  type: 'test'
+  ...
+# Subtest: video frozen authorization cannot be forged, revoked, or widened by tools or an executor
+ok 24 - video frozen authorization cannot be forged, revoked, or widened by tools or an executor
+  ---
+  duration_ms: 244.858437
+  type: 'test'
+  ...
+# (node:72435) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: video zero Episode freezes an adopted Shot requirement without an image prerequisite
+ok 25 - video zero Episode freezes an adopted Shot requirement without an image prerequisite
+  ---
+  duration_ms: 242.814623
+  type: 'test'
+  ...
+# Subtest: video serial scope freezes an adopted Shot requirement without an image prerequisite
+ok 26 - video serial scope freezes an adopted Shot requirement without an image prerequisite
+  ---
+  duration_ms: 208.686246
+  type: 'test'
+  ...
+# Subtest: video batch pins adopted requirements; decoded MP4 candidates, preview, approval, adoption and local redo stay independent
+ok 27 - video batch pins adopted requirements; decoded MP4 candidates, preview, approval, adoption and local redo stay independent
+  ---
+  duration_ms: 5708.93697
+  type: 'test'
+  ...
+# Subtest: video production rejects stale adopted inputs, out of scope references and changed configuration
+ok 28 - video production rejects stale adopted inputs, out of scope references and changed configuration
+  ---
+  duration_ms: 264.641671
+  type: 'test'
+  ...
+# Subtest: media observation rejects bytes before any usable receipt or candidate
+ok 29 - media observation rejects bytes before any usable receipt or candidate
+  ---
+  duration_ms: 417.95119
+  type: 'test'
+  ...
+# Subtest: media observation rejects hash before any usable receipt or candidate
+ok 30 - media observation rejects hash before any usable receipt or candidate
+  ---
+  duration_ms: 496.485692
+  type: 'test'
+  ...
+# Subtest: media observation rejects dimensions before any usable receipt or candidate
+ok 31 - media observation rejects dimensions before any usable receipt or candidate
+  ---
+  duration_ms: 650.49294
+  type: 'test'
+  ...
+# Subtest: media observation rejects duration before any usable receipt or candidate
+ok 32 - media observation rejects duration before any usable receipt or candidate
+  ---
+  duration_ms: 488.069656
+  type: 'test'
+  ...
+# Subtest: media observation rejects streams before any usable receipt or candidate
+ok 33 - media observation rejects streams before any usable receipt or candidate
+  ---
+  duration_ms: 504.06638
+  type: 'test'
+  ...
+# Subtest: media observation rejects provenance before any usable receipt or candidate
+ok 34 - media observation rejects provenance before any usable receipt or candidate
+  ---
+  duration_ms: 398.840762
+  type: 'test'
+  ...
+# Subtest: media observation rejects config before any usable receipt or candidate
+ok 35 - media observation rejects config before any usable receipt or candidate
+  ---
+  duration_ms: 396.43485
+  type: 'test'
+  ...
+# Subtest: media receipt history is immutable and generic revision writes cannot mint media candidates
+ok 36 - media receipt history is immutable and generic revision writes cannot mint media candidates
+  ---
+  duration_ms: 832.982597
+  type: 'test'
+  ...
+# Subtest: accepted response loss keeps unknown and shared cap=1 occupied; reconciliation never resubmits
+ok 37 - accepted response loss keeps unknown and shared cap=1 occupied; reconciliation never resubmits
+  ---
+  duration_ms: 1947.898081
+  type: 'test'
+  ...
+# Subtest: takeover fences unsubmitted work and late video stays durable without a candidate or adoption
+ok 38 - takeover fences unsubmitted work and late video stays durable without a candidate or adoption
+  ---
+  duration_ms: 1151.053184
+  type: 'test'
+  ...
+# Subtest: video narrowing after claim cancels reservation and prevents the external launch callback
+ok 39 - video narrowing after claim cancels reservation and prevents the external launch callback
+  ---
+  duration_ms: 210.347994
+  type: 'test'
+  ...
+# Subtest: binary ingest and candidate transaction failures roll back success and retain a recoverable observation
+ok 40 - binary ingest and candidate transaction failures roll back success and retain a recoverable observation
+  ---
+  duration_ms: 2037.603908
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=128
+# Subtest: media backup requires actual bytes and rejects missing or corrupt video closure
+ok 41 - media backup requires actual bytes and rejects missing or corrupt video closure
+  ---
+  duration_ms: 1260.264055
+  type: 'test'
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17395.714725

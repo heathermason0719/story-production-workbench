@@ -595,3 +595,21 @@ schema v15 只加不可变 `video_batches`、`video_targets`、`video_receipts`�
 备份仍为原闭包，加入三表及实际视频原字节，并复核方案/需求/输入/执行/观察/候选关系、媒体清单和完整解码。v1～v14 旧包按自身 schema 恢复后加性升级，P0～P4a-09 事实不重解释。恢复禁用旧会话/批准/lease，不备份供应商账本或凭据；未知结果保持未知。全新目录在禁读原项目根、禁外网后，可比较原字节及全部事实并在显式新委派/授权下继续视频与人审。
 
 本包工程 PASS 与真实视频 provider 资格 pending 分开报告；没有真实生成调用、真实创作质量、人声/非人声素材生产、EditPlan、完整播放器或 Alpha 就绪结论。可复核 gate 见 [P4b-01](delivery.md#p4b-01-视频最小生产纵向链)。
+
+## P4b-02 人声与非人声接收合同
+
+`createAudioBatch` 从当前已采用的准确 P3b 方案选择 1～20 项 Cue/audio 需求；仅 dialogue/narration 进入生成路径，两者都须有准确台词 source 与 VoiceProfile 引用。来源保留剧本 Revision/blob/Unicode 码点范围、原台词、Cue 的跨镜头 shotIds、VoiceProfile Revision/hash、需求和方案 Revision，身份是 `(planRevisionId, cueId, requirementId)`，不是台词文字、显示编号或当前 head。音乐、音效、环境声通过下述显式接收入口，不冒充人声生成。相邻集或其他作品的同文台词、镜头、需求不能替代准确引用。
+
+每项冻结 timing 为 `anchorShotId / startMs / intendedDurationMs`：锚点必须在 Cue 的 shotIds 中，起点是相对该镜头的毫秒偏移（0～3,600,000），预期时长1～60,000毫秒。接收清单保存实际 sampleFrames、采样时基、源入点0/出点sampleFrames、实际时长、相对终点及预期时长差值。真实时长不被裁剪或拉伸来伪装符合预期；关系供后续EditPlan消费，本包不推定镜头绝对时间线、不混音、不自动口型同步。
+
+`audioBasisStatus` 区分准确 Cue 直接依赖受影响项、方案Selection变化及沿原递归输入规则得出的 productionBlockers；`audioImpact(revisionId)` 列出引用该准确修订的目标及 Cue/shotIds。改了另一个 VoiceProfile 不把本 Cue 标成直接受影响，但同一方案的旧递归基线可阻止新生产；这是旧输入控制合同，不能静默放宽。旧目标、候选、来源和采用不重绑；返修选择同一准确目标追加候选，或基于新方案Revision建新目标。人审保留旧基线须显式使用原 retain 决定。
+
+schema v16 加性登记 `audio_batches / audio_targets / audio_receipts / local_audio_targets / local_audio_receipts`。生成目标仍为Document，初始audio-request/v1和结果audio-result/v1沿text/v1 Revision；职责audio、工具audio-production，原ProductionAuthorization、Run/WorkItem/Attempt、共享占额、lease、unknown、取消和晚到保持唯一事实源。`reconcileAudioSubmission`只在准确Attempt/remote、有效lease及现行控制下恢复接收；查询不提交。确认失败可在剩余额度内新Attempt重试，受理丢回执/进程死亡的unknown不自动重发；取消是本地意图，晚到字节保全但不形成可采用候选。
+
+首版仅支持原始 RIFF/WAVE PCM signed 16-bit little-endian：单/双声道，8/16/22.05/24/32/44.1/48 kHz，最长60秒、最大16 MiB。校验完整RIFF/chunk边界、fmt/data唯一性、采样排列/字节率/对齐/样本总数及每个原始PCM样本；拒绝压缩WAV、float、额外数据/截断/未知不支持chunk、错误类型及越界，不静默转码。SHA256针对收到的完整原字节，媒体信息与清单逐项比对。生成配置另冻结maxBytes/maxDurationMs、provider/model/adapterVersion及声音渲染参数；结果必须匹配准确Cue身份、VoiceProfile、spokenTextHash和时间关系，并含非静音采样。
+
+fake路径调用本机已安装macOS `/usr/bin/say`，以准确台词产生真实人声WAV；工作区固定Tingting、22050Hz单声道，语速160±10的两个端点按该目标提交序号交替，实际渲染语速持久记录。输入文本通过私有UTF-8文件传入，禁止语音引擎控制序列；无网络、无真实材料或声纹克隆。VoiceProfile引用是准确创作身份，fake固定系统声音不证明能实现该资料的音色或创作意图；解码与非静音证据不是真人听感/读音质量验收。实际声音供应商仍须另获授权、通过独立资格验证。
+
+`Core.receiveLocalAudio(command, memberSession, bytes)`仅给受信本机宿主，普通JSON/Agent/执行器不可取得。payload沿本地图片接收字段并增加timing，要求明确已采用方案中的music/effect/ambience Cue。首次objectId/expectedHead为null，同branch+planRevision+requirement唯一目标，后续以准确head CAS追加；时间/来源基线不可原地改写。原WAV完整保留，local-audio/v1包含receiptId/basisHash/contentHash/实际媒体信息/placement、会话receiver与必填source.description/source.permission，creator/origin未知为null；不虚构provider、model、远端请求、Run或费用。声明是提交者提供的来源/许可依据，不自动证明版权。
+
+两种来源都使用原预览、拒用、批准、采用和历史；接收或执行成功不改变Selection，拒用保留旧采用，再次采用被拒候选须重新批准。通用修订不能伪造登记声音，初始请求不可人审采用，目标不可迁到另一Episode。原事务把内容、接收、Revision/候选、收据事件闭合；失败不发布成功事实，未引用/pending字节仍保全。备份包含五表与全部原字节，并重建准确方案/Cue/来源/时间、任务观察/候选/决定关系；旧v1～v15按原schema恢复、可写打开再升级。恢复不复活旧会话/lease或供应商账本，unknown仍未知；新会话和显式新委派/授权可继续声音生产、接收及独立人审。

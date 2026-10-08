@@ -1,3 +1,5 @@
+import { validateAudioBinding,audioSubmission,receiveAudio,validateAudioRevision,validateAudioReview } from './audio.mjs';
+import { validateGeneratedBinding,receiveGeneratedMedia,validateGeneratedRevision,validateGeneratedReview } from './media-reception.mjs';
 import { validateVideoBinding,videoSubmission,receiveVideo,validateVideoRevision,validateVideoReview } from './video.mjs';
 import { inputStatus } from './revisions.mjs';
 import { fail,keys,id,name,newId,canonical,hash } from './contracts.mjs';
@@ -46,38 +48,12 @@ export function executeMedia(db,c,author,save){
   }
   return {batchId:c.commandId,targets,expectedCalls:targets.length,executionPermission:'none'};
 }
-export function validateMediaBinding(db,b,policy,s){
-  const row=registered(db,b.documentId);if(!row)return validateVideoBinding(db,b,policy,s);
-  const r=JSON.parse(row.request),config=r.config;
-  if(!policy||policy.responsibility!=='image'||canonical(policy.executor)!==canonical({id:config.provider,version:config.adapterVersion,model:config.model}))fail('MEDIA_EXECUTOR_MISMATCH');
-  if(b.branchId!==r.branchId||b.projectId!==r.projectId||b.toolId!=='image-production'||s.request.tools.text!==row.request)fail('MEDIA_INPUT_MISMATCH');
-  const wanted=[{objectId:b.documentId,revisionId:b.expectedHead},...r.inputs];
-  if(s.materials.length!==wanted.length||s.materials.some(m=>m.status!=='included'||m.representation.type!=='full'||!wanted.some(i=>i.objectId===m.reference.documentId&&i.revisionId===m.reference.revisionId)||m.baseline!==(m.reference.documentId===b.documentId?'exploration':'adopted')))fail('MEDIA_INPUT_MISMATCH');
-  currentInputs(db,r);
-}
-export function mediaSubmission(db,b){const r=registered(db,b.documentId);return r?{request:JSON.parse(r.request),requestHash:r.request_hash}:videoSubmission(db,b);}
+export function validateMediaBinding(db,b,policy,s){const row=registered(db,b.documentId);if(!row){validateVideoBinding(db,b,policy,s);return validateAudioBinding(db,b,policy,s);}return validateGeneratedBinding(db,b,policy,s,{row,responsibility:'image',currentInputs});}
+export function mediaSubmission(db,b){const r=registered(db,b.documentId);return r?{request:JSON.parse(r.request),requestHash:r.request_hash}:videoSubmission(db,b)??audioSubmission(db,b);}
 function manifestValue(output){let m;try{m=JSON.parse(output.text);}catch{fail('INVALID_MEDIA_MANIFEST');}exact(m,['schema','requestHash','requestId','remoteId','contentHash','mimeType','byteLength','width','height','provider','model','adapterVersion']);if(m.schema!=='image-result/v1'||m.mimeType!=='image/png')fail('INVALID_MEDIA_MANIFEST');id(m.requestId);if(typeof m.remoteId!=='string'||!/^[a-zA-Z0-9._-]{1,160}$/.test(m.remoteId))fail('INVALID_MEDIA_MANIFEST');digest(m.contentHash);digest(m.requestHash);return m;}
-export function receiveMedia(db,c,host,request){
-  const target=registered(db,request.binding.documentId);if(!target)return receiveVideo(db,c,host,request);
-  const m=manifestValue(c.payload.output),r=JSON.parse(target.request),config=r.config;
-  if(m.requestId!==c.payload.attemptId||m.requestHash!==target.request_hash||m.provider!==config.provider||m.model!==config.model||m.adapterVersion!==config.adapterVersion||c.payload.provenance.sessionId!==m.remoteId||c.payload.provenance.cliVersion!==config.adapterVersion||c.payload.provenance.adapterVersion!==config.adapterVersion)fail('MEDIA_PROVENANCE_MISMATCH');
-  const remote=db.prepare('SELECT manifest FROM media_receipts WHERE attempt_id!=?').all(m.requestId).map(x=>JSON.parse(x.manifest));if(remote.some(x=>x.provider===m.provider&&x.remoteId===m.remoteId))fail('MEDIA_REMOTE_ID_CONFLICT');
-  const reconciled=db.prepare("SELECT payload FROM execution_dispatch_events WHERE attempt_id=? AND kind='reconcileImageSubmission' ORDER BY sequence DESC LIMIT 1").get(m.requestId);if(reconciled&&JSON.parse(reconciled.payload).remoteId!==m.remoteId)fail('MEDIA_PROVENANCE_MISMATCH');
-  const old=db.prepare('SELECT * FROM media_receipts WHERE attempt_id=?').get(m.requestId);
-  if(old&&old.manifest!==canonical(m))fail('EXECUTION_ARTIFACT_CONFLICT');
-  const bytes=host.mediaBytes===undefined?readBytes(db,m.contentHash):Buffer.from(host.mediaBytes);
-  const actual=inspectPNG(bytes,{maxBytes:config.maxBytes});
-  if(hash(bytes)!==m.contentHash||Object.entries(actual).some(([k,v])=>m[k]!==v)||m.width!==config.parameters.width||m.height!==config.parameters.height)fail('MEDIA_CONTENT_MISMATCH');
-  if(!old){if(c.type!=='observeControlledResult'||host.mediaBytes===undefined)fail('MEDIA_RECEIPT_REQUIRED');writeBytes(db,bytes);db.prepare('INSERT INTO media_receipts VALUES (?,?,?,?,?)').run(m.requestId,c.commandId,target.object_id,m.contentHash,canonical(m));}
-}
-export function validateMediaRevision(db,p,actor){
-  const t=registered(db,p.objectId);if(!t)return validateVideoRevision(db,p,actor);
-  const m=manifestValue(p.content),receipt=db.prepare('SELECT * FROM media_receipts WHERE attempt_id=? AND object_id=?').get(m.requestId,p.objectId);
-  if(actor?.kind!=='tool'||actor.toolId!=='image-production'||!receipt||receipt.manifest!==canonical(m)||!db.prepare('SELECT 1 FROM execution_deliveries WHERE attempt_id=? AND late=0').get(m.requestId))fail('MEDIA_RECEIPT_REQUIRED');
-  if(JSON.parse(t.request).inputs.some(i=>!p.inputs.some(x=>x.objectId===i.objectId&&x.revisionId===i.revisionId)))fail('MEDIA_INPUT_MISMATCH');
-  inspectPNG(readBytes(db,m.contentHash),{maxBytes:JSON.parse(t.request).config.maxBytes});
-}
-export function validateMediaReview(db,p){if(!registered(db,p.objectId))return validateVideoReview(db,p);const candidate=db.prepare('SELECT 1 FROM agent_candidates WHERE object_id=? AND revision_id=?').get(p.objectId,p.revisionId);if(!candidate)fail('MEDIA_CANDIDATE_REQUIRED');const r=readContent(db,db.prepare('SELECT content_hash FROM revisions WHERE id=?').get(p.revisionId).content_hash),m=manifestValue(r);inspectPNG(readBytes(db,m.contentHash));}
+export function receiveMedia(db,c,host,request){const target=registered(db,request.binding.documentId);if(!target)return audioSubmission(db,request.binding)?receiveAudio(db,c,host,request):receiveVideo(db,c,host,request);return receiveGeneratedMedia(db,c,host,{target,receiptTable:'media_receipts',reconcileCommand:'reconcileImageSubmission',manifestValue,inspect:(bytes,config)=>inspectPNG(bytes,{maxBytes:config.maxBytes}),validateRequested:(m,r)=>{if(m.width!==r.config.parameters.width||m.height!==r.config.parameters.height)fail('MEDIA_CONTENT_MISMATCH');}});}
+export function validateMediaRevision(db,p,actor){const target=registered(db,p.objectId);if(!target){validateVideoRevision(db,p,actor);return validateAudioRevision(db,p,actor);}return validateGeneratedRevision(db,p,actor,{target,receiptTable:'media_receipts',toolId:'image-production',manifestValue,inspect:(bytes,config)=>inspectPNG(bytes,{maxBytes:config.maxBytes})});}
+export function validateMediaReview(db,p){if(!registered(db,p.objectId)){validateVideoReview(db,p);return validateAudioReview(db,p);}return validateGeneratedReview(db,p,{manifestValue,inspect:inspectPNG});}
 export function queryMedia(db,q){
   if(q.type==='imageBytes'){const r=db.prepare('SELECT * FROM media_receipts WHERE attempt_id=?').get(q.attemptId);if(!r)fail('MEDIA_NOT_FOUND');const bytes=readBytes(db,r.content_hash);inspectPNG(bytes);return {manifest:JSON.parse(r.manifest),base64:bytes.toString('base64')};}
   if(q.type==='imageTarget'){

@@ -1,0 +1,156 @@
+P4b-02: node --test tests/audio-codec.test.mjs tests/audio-production.test.mjs tests/audio-reliability.test.mjs tests/audio.test.mjs tests/audiovisual.test.mjs tests/local-audio.test.mjs tests/workspace-audio.test.mjs tests/workspace-local-audio.test.mjs
+P4b-02: node --test tests/video.test.mjs tests/video-reliability.test.mjs tests/video-control.test.mjs tests/workspace-videos.test.mjs tests/media.test.mjs tests/media-reliability.test.mjs tests/image-adapter.test.mjs tests/workspace-images.test.mjs tests/local-images.test.mjs tests/workspace-local-images.test.mjs tests/audiovisual.test.mjs tests/shots.test.mjs tests/execution-control.test.mjs tests/control-boundaries.test.mjs
+P4b-02: node --test --test-reporter=tap tests/audio-codec.test.mjs tests/audio-production.test.mjs tests/audio-reliability.test.mjs tests/audio.test.mjs tests/audiovisual.test.mjs tests/backup.test.mjs tests/candidates.test.mjs tests/codex-isolation.test.mjs tests/codex-preparation.test.mjs tests/codex-protocol.test.mjs tests/collaboration.test.mjs tests/context.test.mjs tests/control-boundaries.test.mjs tests/control-faults.test.mjs tests/control-races.test.mjs tests/control.test.mjs tests/controlled-runner.test.mjs tests/core.test.mjs tests/creation.test.mjs tests/drafts.test.mjs tests/execution-control.test.mjs tests/execution.test.mjs tests/image-adapter.test.mjs tests/imports.test.mjs tests/legacy-parser.test.mjs tests/local-audio.test.mjs tests/local-images.test.mjs tests/media-reliability.test.mjs tests/media.test.mjs tests/organization.test.mjs tests/review-storage.test.mjs tests/revisions.test.mjs tests/shots.test.mjs tests/sidecar.test.mjs tests/storage.test.mjs tests/terminal.test.mjs tests/video-codec.test.mjs tests/video-control.test.mjs tests/video-faults.test.mjs tests/video-reliability.test.mjs tests/video.test.mjs tests/workspace-agent.test.mjs tests/workspace-audio.test.mjs tests/workspace-av.test.mjs tests/workspace-images.test.mjs tests/workspace-local-audio.test.mjs tests/workspace-local-images.test.mjs tests/workspace-videos.test.mjs tests/workspace.test.mjs
+P4b-02: node --test --test-reporter=tap --test-name-pattern=duplicate display numbers across projects|command replay is canonical|immutable content and decision history survive|event failure rolls back approval|candidate, preview, approval and adoption remain independent tests/core.test.mjs tests/revisions.test.mjs tests/review-storage.test.mjs
+P4b-02: node --check src/audio-basis.mjs
+P4b-02: node --check src/audio-codec.mjs
+P4b-02: node --check src/audio-runner.mjs
+P4b-02: node --check src/audio.mjs
+P4b-02: node --check src/audiovisual.mjs
+P4b-02: node --check src/backup-cli.mjs
+P4b-02: node --check src/backup.mjs
+P4b-02: node --check src/candidates.mjs
+P4b-02: node --check src/cli.mjs
+P4b-02: node --check src/codex-executor.mjs
+P4b-02: node --check src/codex-protocol.mjs
+P4b-02: node --check src/collaboration.mjs
+P4b-02: node --check src/content-store.mjs
+P4b-02: node --check src/context.mjs
+P4b-02: node --check src/contracts.mjs
+P4b-02: node --check src/control.mjs
+P4b-02: node --check src/controlled-runner.mjs
+P4b-02: node --check src/core.mjs
+P4b-02: node --check src/creation.mjs
+P4b-02: node --check src/drafts.mjs
+P4b-02: node --check src/execution-control.mjs
+P4b-02: node --check src/execution.mjs
+P4b-02: node --check src/fake-audio-provider.mjs
+P4b-02: node --check src/fake-image-provider.mjs
+P4b-02: node --check src/fake-video-provider.mjs
+P4b-02: node --check src/image-codec.mjs
+P4b-02: node --check src/image-runner.mjs
+P4b-02: node --check src/imports.mjs
+P4b-02: node --check src/legacy-parser.mjs
+P4b-02: node --check src/local-audio.mjs
+P4b-02: node --check src/local-images.mjs
+P4b-02: node --check src/media-reception.mjs
+P4b-02: node --check src/media-runner.mjs
+P4b-02: node --check src/media.mjs
+P4b-02: node --check src/mock-executor.mjs
+P4b-02: node --check src/openai-image-adapter.mjs
+P4b-02: node --check src/organization.mjs
+P4b-02: node --check src/review-cli.mjs
+P4b-02: node --check src/review.mjs
+P4b-02: node --check src/revisions.mjs
+P4b-02: node --check src/shots.mjs
+P4b-02: node --check src/video-codec.mjs
+P4b-02: node --check src/video-runner.mjs
+P4b-02: node --check src/video.mjs
+P4b-02: node --check src/workspace-agent.mjs
+P4b-02: node --check src/workspace-audio.mjs
+P4b-02: node --check src/workspace-av.mjs
+P4b-02: node --check src/workspace-cli.mjs
+P4b-02: node --check src/workspace-images.mjs
+P4b-02: node --check src/workspace-videos.mjs
+P4b-02: node --check src/workspace.mjs
+P4b-02: node --check web/audio.js
+P4b-02: node --check web/av.js
+P4b-02: node --check web/images.js
+P4b-02: node --check web/videos.js
+P4b-02: node --check web/workspace.js
+P4b-02: node --check tests/audio-codec.test.mjs
+P4b-02: node --check tests/audio-fixture.mjs
+P4b-02: node --check tests/audio-legacy-fixture.mjs
+P4b-02: node --check tests/audio-production.test.mjs
+P4b-02: node --check tests/audio-reliability.test.mjs
+P4b-02: node --check tests/audio-worker.mjs
+P4b-02: node --check tests/audio.test.mjs
+P4b-02: node --check tests/audiovisual.test.mjs
+P4b-02: node --check tests/av-fixture.mjs
+P4b-02: node --check tests/backup.test.mjs
+P4b-02: node --check tests/browser-driver.mjs
+P4b-02: node --check tests/candidates-fixture.mjs
+P4b-02: node --check tests/candidates-worker.mjs
+P4b-02: node --check tests/candidates.test.mjs
+P4b-02: node --check tests/codex-isolation.test.mjs
+P4b-02: node --check tests/codex-preparation.test.mjs
+P4b-02: node --check tests/codex-protocol.test.mjs
+P4b-02: node --check tests/collaboration-fixture.mjs
+P4b-02: node --check tests/collaboration.test.mjs
+P4b-02: node --check tests/context-fixture.mjs
+P4b-02: node --check tests/context.test.mjs
+P4b-02: node --check tests/control-boundaries.test.mjs
+P4b-02: node --check tests/control-faults.test.mjs
+P4b-02: node --check tests/control-fixture.mjs
+P4b-02: node --check tests/control-races.test.mjs
+P4b-02: node --check tests/control.test.mjs
+P4b-02: node --check tests/controlled-runner.test.mjs
+P4b-02: node --check tests/controlled-worker.mjs
+P4b-02: node --check tests/core.test.mjs
+P4b-02: node --check tests/creation.test.mjs
+P4b-02: node --check tests/drafts.test.mjs
+P4b-02: node --check tests/execution-control.test.mjs
+P4b-02: node --check tests/execution-fixture.mjs
+P4b-02: node --check tests/execution-worker.mjs
+P4b-02: node --check tests/execution.test.mjs
+P4b-02: node --check tests/image-adapter.test.mjs
+P4b-02: node --check tests/imports.test.mjs
+P4b-02: node --check tests/legacy-parser.test.mjs
+P4b-02: node --check tests/local-audio.test.mjs
+P4b-02: node --check tests/local-images-fixture.mjs
+P4b-02: node --check tests/local-images-worker.mjs
+P4b-02: node --check tests/local-images.test.mjs
+P4b-02: node --check tests/media-fixture.mjs
+P4b-02: node --check tests/media-reliability.test.mjs
+P4b-02: node --check tests/media-worker.mjs
+P4b-02: node --check tests/media.test.mjs
+P4b-02: node --check tests/organization-fixture.mjs
+P4b-02: node --check tests/organization.test.mjs
+P4b-02: node --check tests/p0b-support.mjs
+P4b-02: node --check tests/p0d-restore.mjs
+P4b-02: node --check tests/p0d-support.mjs
+P4b-02: node --check tests/review-storage.test.mjs
+P4b-02: node --check tests/revisions.test.mjs
+P4b-02: node --check tests/shots-fixture.mjs
+P4b-02: node --check tests/shots.test.mjs
+P4b-02: node --check tests/sidecar.test.mjs
+P4b-02: node --check tests/storage.test.mjs
+P4b-02: node --check tests/support.mjs
+P4b-02: node --check tests/terminal.test.mjs
+P4b-02: node --check tests/video-codec.test.mjs
+P4b-02: node --check tests/video-control.test.mjs
+P4b-02: node --check tests/video-faults.test.mjs
+P4b-02: node --check tests/video-fixture.mjs
+P4b-02: node --check tests/video-legacy-fixture.mjs
+P4b-02: node --check tests/video-reliability.test.mjs
+P4b-02: node --check tests/video-worker.mjs
+P4b-02: node --check tests/video.test.mjs
+P4b-02: node --check tests/workspace-agent.test.mjs
+P4b-02: node --check tests/workspace-audio.test.mjs
+P4b-02: node --check tests/workspace-av.test.mjs
+P4b-02: node --check tests/workspace-fixture.mjs
+P4b-02: node --check tests/workspace-images.test.mjs
+P4b-02: node --check tests/workspace-local-audio.test.mjs
+P4b-02: node --check tests/workspace-local-images.test.mjs
+P4b-02: node --check tests/workspace-videos.test.mjs
+P4b-02: node --check tests/workspace.test.mjs
+P4b-02: node --check docs/evidence/p4b02/browser.mjs
+P4b-02: node --check docs/evidence/p4b02/demo.mjs
+P4b-02: node --check docs/evidence/p4b02/local-browser.mjs
+P4b-02: node --check docs/evidence/p4b02/restore.mjs
+P4b-02: node --check docs/evidence/p4b02/verify.mjs
+P4b-02: node docs/evidence/p4b02/browser.mjs /Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4b02/acceptance/screens
+P4b-02: node docs/evidence/p4b02/demo.mjs
+P4b-02: node docs/evidence/p4a/browser.mjs
+P4b-02: node docs/evidence/p4b01/browser.mjs
+P4b-02: node docs/evidence/p4b02/local-browser.mjs /Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4b02/acceptance/local-screens
+P4b-02: node docs/evidence/p4a09/browser.mjs
+P4b-02: node docs/evidence/p4a09/demo.mjs
+P4b-02: node docs/evidence/p2f/demo.mjs
+P4b-02: node --test --test-name-pattern=audio production rejects tests/audio-production.test.mjs
+P4b-02: node --test --test-name-pattern=media observation rejects hash tests/audio-production.test.mjs
+P4b-02: node --test --test-name-pattern=media receipt history tests/audio-production.test.mjs
+P4b-02: node --test --test-name-pattern=media backup requires tests/audio-production.test.mjs
+P4b-02: node --test --test-name-pattern=media observation rejects voice tests/audio-production.test.mjs
+P4b-02: node --test --test-name-pattern=media observation rejects placement tests/audio-production.test.mjs
+P4b-02: node --test --test-name-pattern=media observation rejects provenance tests/audio-production.test.mjs

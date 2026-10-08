@@ -1,0 +1,40 @@
+{
+  "results": {
+    "engineeringPassed": false,
+    "gatePassed": false,
+    "realSpeechProviderQualified": false,
+    "alphaReady": false,
+    "status": "engineering-failed",
+    "focused": {
+      "tests": 56,
+      "passed": 56,
+      "failed": 0,
+      "skipped": 0,
+      "countedAssertions": 850
+    },
+    "related": {
+      "tests": 97,
+      "passed": 97,
+      "failed": 0,
+      "skipped": 0,
+      "countedAssertions": 1417
+    },
+    "suite": {
+      "tests": 366,
+      "passed": 365,
+      "failed": 1,
+      "skipped": 0,
+      "countedAssertions": 4149
+    },
+    "smoke": {
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "countedAssertions": 42
+    },
+    "mutationsDetected": 6
+  },
+  "targetUnchangedDuringRun": true,
+  "resultFile": "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4b02/acceptance/results.json"
+}

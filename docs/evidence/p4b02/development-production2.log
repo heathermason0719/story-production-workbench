@@ -1,0 +1,158 @@
+TAP version 13
+# (node:76553) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: audio batch pins adopted requirements; decoded WAV candidates, preview, approval, adoption and local redo stay independent
+not ok 1 - audio batch pins adopted requirements; decoded WAV candidates, preview, approval, adoption and local redo stay independent
+  ---
+  duration_ms: 1154.387544
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/audio-production.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected "actual" to be strictly unequal to:
+    
+    'f7ca49b0a77808ed3dd707df255112eedf2ca163b5a8314df2641294288eb9c2'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'f7ca49b0a77808ed3dd707df255112eedf2ca163b5a8314df2641294288eb9c2'
+  actual: 'f7ca49b0a77808ed3dd707df255112eedf2ca163b5a8314df2641294288eb9c2'
+  operator: 'notStrictEqual'
+  stack: |-
+    Proxy.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/support.mjs:10:48)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/audio-production.test.mjs:24:148)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: audio production rejects stale adopted inputs, out of scope references and changed configuration
+ok 2 - audio production rejects stale adopted inputs, out of scope references and changed configuration
+  ---
+  duration_ms: 272.326156
+  type: 'test'
+  ...
+# Subtest: media observation rejects bytes before any usable receipt or candidate
+ok 3 - media observation rejects bytes before any usable receipt or candidate
+  ---
+  duration_ms: 588.43743
+  type: 'test'
+  ...
+# Subtest: media observation rejects hash before any usable receipt or candidate
+ok 4 - media observation rejects hash before any usable receipt or candidate
+  ---
+  duration_ms: 597.557959
+  type: 'test'
+  ...
+# Subtest: media observation rejects sampleRate before any usable receipt or candidate
+ok 5 - media observation rejects sampleRate before any usable receipt or candidate
+  ---
+  duration_ms: 624.871103
+  type: 'test'
+  ...
+# Subtest: media observation rejects duration before any usable receipt or candidate
+ok 6 - media observation rejects duration before any usable receipt or candidate
+  ---
+  duration_ms: 717.466697
+  type: 'test'
+  ...
+# Subtest: media observation rejects voice before any usable receipt or candidate
+ok 7 - media observation rejects voice before any usable receipt or candidate
+  ---
+  duration_ms: 627.161242
+  type: 'test'
+  ...
+# Subtest: media observation rejects cue before any usable receipt or candidate
+ok 8 - media observation rejects cue before any usable receipt or candidate
+  ---
+  duration_ms: 605.997865
+  type: 'test'
+  ...
+# Subtest: media observation rejects text before any usable receipt or candidate
+ok 9 - media observation rejects text before any usable receipt or candidate
+  ---
+  duration_ms: 649.691635
+  type: 'test'
+  ...
+# Subtest: media observation rejects placement before any usable receipt or candidate
+ok 10 - media observation rejects placement before any usable receipt or candidate
+  ---
+  duration_ms: 613.497739
+  type: 'test'
+  ...
+# Subtest: media observation rejects provenance before any usable receipt or candidate
+ok 11 - media observation rejects provenance before any usable receipt or candidate
+  ---
+  duration_ms: 596.778931
+  type: 'test'
+  ...
+# Subtest: media observation rejects config before any usable receipt or candidate
+ok 12 - media observation rejects config before any usable receipt or candidate
+  ---
+  duration_ms: 640.275739
+  type: 'test'
+  ...
+# Subtest: media receipt history is immutable and generic revision writes cannot mint media candidates
+ok 13 - media receipt history is immutable and generic revision writes cannot mint media candidates
+  ---
+  duration_ms: 658.951777
+  type: 'test'
+  ...
+# Subtest: accepted response loss keeps unknown and shared cap=1 occupied; reconciliation never resubmits
+ok 14 - accepted response loss keeps unknown and shared cap=1 occupied; reconciliation never resubmits
+  ---
+  duration_ms: 1098.822846
+  type: 'test'
+  ...
+# Subtest: takeover fences unsubmitted work and late audio stays durable without a candidate or adoption
+ok 15 - takeover fences unsubmitted work and late audio stays durable without a candidate or adoption
+  ---
+  duration_ms: 887.123419
+  type: 'test'
+  ...
+# Subtest: audio narrowing after claim cancels reservation and prevents the external launch callback
+ok 16 - audio narrowing after claim cancels reservation and prevents the external launch callback
+  ---
+  duration_ms: 243.64432
+  type: 'test'
+  ...
+# Subtest: binary ingest and candidate transaction failures roll back success and retain a recoverable observation
+ok 17 - binary ingest and candidate transaction failures roll back success and retain a recoverable observation
+  ---
+  duration_ms: 1110.472584
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=115
+# Subtest: media backup requires actual bytes and rejects missing or corrupt audio closure
+ok 18 - media backup requires actual bytes and rejects missing or corrupt audio closure
+  ---
+  duration_ms: 862.674822
+  type: 'test'
+  ...
+# file:///Users/xiaobaimac/Developer/story-production-workbench/src/workspace.mjs:1
+# import { workspaceAudio } from './workspace-audio.mjs';
+#          ^^^^^^^^^^^^^^
+# SyntaxError: The requested module './workspace-audio.mjs' does not provide an export named 'workspaceAudio'
+#     at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
+#     at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.23.2
+# Subtest: tests/workspace-audio.test.mjs
+not ok 2 - tests/workspace-audio.test.mjs
+  ---
+  duration_ms: 151.614145
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-audio.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 17
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12695.261502

@@ -1,0 +1,165 @@
+TAP version 13
+# (node:75020) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: audio batch pins adopted requirements; decoded WAV candidates, preview, approval, adoption and local redo stay independent
+ok 1 - audio batch pins adopted requirements; decoded WAV candidates, preview, approval, adoption and local redo stay independent
+  ---
+  duration_ms: 1278.704581
+  type: 'test'
+  ...
+# Subtest: audio production rejects stale adopted inputs, out of scope references and changed configuration
+ok 2 - audio production rejects stale adopted inputs, out of scope references and changed configuration
+  ---
+  duration_ms: 261.157104
+  type: 'test'
+  ...
+# Subtest: media observation rejects bytes before any usable receipt or candidate
+not ok 3 - media observation rejects bytes before any usable receipt or candidate
+  ---
+  duration_ms: 577.594606
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/audio-production.test.mjs:50:116'
+  failureType: 'testCodeFailure'
+  error: 'INVALID_AUDIO_BYTES'
+  code: 'INVALID_AUDIO_BYTES'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    inspectAudio (file:///Users/xiaobaimac/Developer/story-production-workbench/src/audio-codec.mjs:19:141)
+    inspect (file:///Users/xiaobaimac/Developer/story-production-workbench/src/audio.mjs:52:31)
+    receiveGeneratedMedia (file:///Users/xiaobaimac/Developer/story-production-workbench/src/media-reception.mjs:20:106)
+    receiveAudio (file:///Users/xiaobaimac/Developer/story-production-workbench/src/audio.mjs:53:192)
+    receiveMedia (file:///Users/xiaobaimac/Developer/story-production-workbench/src/media.mjs:54:158)
+    executeControlled (file:///Users/xiaobaimac/Developer/story-production-workbench/src/execution-control.mjs:78:5)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:495:52)
+    Object.observeMedia (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:360:27)
+    runControlledStep (file:///Users/xiaobaimac/Developer/story-production-workbench/src/controlled-runner.mjs:37:35)
+  ...
+# Subtest: media observation rejects hash before any usable receipt or candidate
+ok 4 - media observation rejects hash before any usable receipt or candidate
+  ---
+  duration_ms: 578.697549
+  type: 'test'
+  ...
+# Subtest: media observation rejects sampleRate before any usable receipt or candidate
+ok 5 - media observation rejects sampleRate before any usable receipt or candidate
+  ---
+  duration_ms: 581.393836
+  type: 'test'
+  ...
+# Subtest: media observation rejects duration before any usable receipt or candidate
+ok 6 - media observation rejects duration before any usable receipt or candidate
+  ---
+  duration_ms: 581.972995
+  type: 'test'
+  ...
+# Subtest: media observation rejects voice before any usable receipt or candidate
+ok 7 - media observation rejects voice before any usable receipt or candidate
+  ---
+  duration_ms: 596.929859
+  type: 'test'
+  ...
+# Subtest: media observation rejects cue before any usable receipt or candidate
+ok 8 - media observation rejects cue before any usable receipt or candidate
+  ---
+  duration_ms: 585.723679
+  type: 'test'
+  ...
+# Subtest: media observation rejects text before any usable receipt or candidate
+ok 9 - media observation rejects text before any usable receipt or candidate
+  ---
+  duration_ms: 569.609605
+  type: 'test'
+  ...
+# Subtest: media observation rejects placement before any usable receipt or candidate
+ok 10 - media observation rejects placement before any usable receipt or candidate
+  ---
+  duration_ms: 566.76627
+  type: 'test'
+  ...
+# Subtest: media observation rejects provenance before any usable receipt or candidate
+ok 11 - media observation rejects provenance before any usable receipt or candidate
+  ---
+  duration_ms: 587.887902
+  type: 'test'
+  ...
+# Subtest: media observation rejects config before any usable receipt or candidate
+ok 12 - media observation rejects config before any usable receipt or candidate
+  ---
+  duration_ms: 577.488608
+  type: 'test'
+  ...
+# Subtest: media receipt history is immutable and generic revision writes cannot mint media candidates
+ok 13 - media receipt history is immutable and generic revision writes cannot mint media candidates
+  ---
+  duration_ms: 597.137671
+  type: 'test'
+  ...
+# Subtest: accepted response loss keeps unknown and shared cap=1 occupied; reconciliation never resubmits
+ok 14 - accepted response loss keeps unknown and shared cap=1 occupied; reconciliation never resubmits
+  ---
+  duration_ms: 997.38529
+  type: 'test'
+  ...
+# Subtest: takeover fences unsubmitted work and late audio stays durable without a candidate or adoption
+ok 15 - takeover fences unsubmitted work and late audio stays durable without a candidate or adoption
+  ---
+  duration_ms: 808.964675
+  type: 'test'
+  ...
+# Subtest: audio narrowing after claim cancels reservation and prevents the external launch callback
+ok 16 - audio narrowing after claim cancels reservation and prevents the external launch callback
+  ---
+  duration_ms: 223.764357
+  type: 'test'
+  ...
+# Subtest: binary ingest and candidate transaction failures roll back success and retain a recoverable observation
+ok 17 - binary ingest and candidate transaction failures roll back success and retain a recoverable observation
+  ---
+  duration_ms: 1016.480314
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=119
+# Subtest: media backup requires actual bytes and rejects missing or corrupt audio closure
+not ok 18 - media backup requires actual bytes and rejects missing or corrupt audio closure
+  ---
+  duration_ms: 851.58186
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/audio-production.test.mjs:107:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /MEDIA_RELATION_MISMATCH/. Input:
+    
+    'Error: AUDIO_RELATION_MISMATCH'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'AUDIO_RELATION_MISMATCH'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    bad (file:///Users/xiaobaimac/Developer/story-production-workbench/src/audio.mjs:73:16)
+    validateAudioFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/audio.mjs:94:316)
+    validateFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:129:3)
+    createBackup (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:306:53)
+    file:///Users/xiaobaimac/Developer/story-production-workbench/tests/audio-production.test.mjs:114:20
+    getActual (node:assert:609:5)
+    throws (node:assert:757:24)
+    Proxy.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/support.mjs:10:48)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/audio-production.test.mjs:114:9)
+  operator: 'throws'
+  stack: |-
+    Proxy.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/support.mjs:10:48)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/audio-production.test.mjs:114:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 16
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11976.167277

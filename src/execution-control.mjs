@@ -6,13 +6,13 @@ import { queryContext } from './context.mjs';
 import { writeContent, readContent } from './content-store.mjs';
 import { settleControlledAttempt } from './control.mjs';
 
-export const controlledCommands=['reconcileVideoSubmission','reconcileImageSubmission','admitControlledSubmission','launchControlledSubmission','observeControlledResult','observeControlledPartial','receiveControlledResult','recordControlledOutcome','recordControlledEvent','reconcileControlledAttempt','refreshControlledAttempt'];
+export const controlledCommands=['reconcileAudioSubmission','reconcileVideoSubmission','reconcileImageSubmission','admitControlledSubmission','launchControlledSubmission','observeControlledResult','observeControlledPartial','receiveControlledResult','recordControlledOutcome','recordControlledEvent','reconcileControlledAttempt','refreshControlledAttempt'];
 const exact=(x,fs)=>keys(x,fs,fs,'INVALID_CONTROLLED_COMMAND');
 const closed=['succeeded','failed','cancelled','late','conflict'];
 const ownership=['attemptId','workerId'];
 export function validateControlledCommand(c) {
   exact(c,['projectId','commandId','type','expectedVersion','payload']);id(c.projectId);id(c.commandId);if(c.expectedVersion!==null)fail('INVALID_CONTROLLED_COMMAND');
-  const fs={reconcileVideoSubmission:[...ownership,'requestId','remoteId'],reconcileImageSubmission:[...ownership,'requestId','remoteId'],admitControlledSubmission:ownership,launchControlledSubmission:ownership,
+  const fs={reconcileAudioSubmission:[...ownership,'requestId','remoteId'],reconcileVideoSubmission:[...ownership,'requestId','remoteId'],reconcileImageSubmission:[...ownership,'requestId','remoteId'],admitControlledSubmission:ownership,launchControlledSubmission:ownership,
     observeControlledResult:[...ownership,'output','sources','usage','provenance'],observeControlledPartial:[...ownership,'output','sources','usage','provenance'],receiveControlledResult:[...ownership,'output','sources','usage','provenance'],recordControlledOutcome:[...ownership,'status','diagnostic','usage'],
     recordControlledEvent:[...ownership,'event'],reconcileControlledAttempt:['attemptId'],refreshControlledAttempt:ownership}[c.type];
   if(!fs)fail('INVALID_CONTROLLED_COMMAND');exact(c.payload,fs);id(c.payload.attemptId);if(c.payload.workerId!==undefined)name(c.payload.workerId);
@@ -20,7 +20,7 @@ export function validateControlledCommand(c) {
     validateAgentCall({tool:'submitCandidate',arguments:{requestId:c.commandId,output:c.payload.output,sources:c.payload.sources}},{allowedTools:['submitCandidate']});
     const p=c.payload.provenance;exact(p,['executorId','adapterVersion','cliVersion','model','sessionId']);for(const k of ['executorId','adapterVersion','cliVersion','model'])name(p[k]);if(p.sessionId!==null)name(p.sessionId);
   }
-  if(['reconcileImageSubmission','reconcileVideoSubmission'].includes(c.type)){id(c.payload.requestId);if(c.payload.requestId!==c.payload.attemptId||typeof c.payload.remoteId!=='string'||!/^[a-zA-Z0-9._-]{1,160}$/.test(c.payload.remoteId))fail('INVALID_MEDIA_REQUEST');}
+  if(['reconcileImageSubmission','reconcileVideoSubmission','reconcileAudioSubmission'].includes(c.type)){id(c.payload.requestId);if(c.payload.requestId!==c.payload.attemptId||typeof c.payload.remoteId!=='string'||!/^[a-zA-Z0-9._-]{1,160}$/.test(c.payload.remoteId))fail('INVALID_MEDIA_REQUEST');}
   if(c.payload.usage!==undefined&&c.payload.usage!==null) {
     exact(c.payload.usage,['inputTokens','cachedInputTokens','outputTokens']);for(const n of Object.values(c.payload.usage))if(!Number.isSafeInteger(n)||n<0)fail('INVALID_USAGE');
   }
@@ -50,9 +50,9 @@ function active(a,w,host) {
 }
 export function executeControlled(db,c,host,dispatch) {
   const {a,d,w,request}=authorizeControlled(db,c,host),p=c.payload,now=Date.now();let status=d.status,extra={};
-  if(['reconcileImageSubmission','reconcileVideoSubmission'].includes(c.type)) {
+  if(['reconcileImageSubmission','reconcileVideoSubmission','reconcileAudioSubmission'].includes(c.type)) {
     const media=mediaSubmission(db,request.binding);
-    if(!media||media.request.schema!==(c.type==='reconcileVideoSubmission'?'video-request/v1':'image-request/v1')||d.status!=='unknown'||d.submitted_at===null)fail('EXECUTION_RECONCILIATION_REQUIRED');
+    if(!media||media.request.schema!==({reconcileVideoSubmission:'video-request/v1',reconcileAudioSubmission:'audio-request/v1',reconcileImageSubmission:'image-request/v1'}[c.type])||d.status!=='unknown'||d.submitted_at===null)fail('EXECUTION_RECONCILIATION_REQUIRED');
     active(a,w,host);authorizeExecution(db,c,host);fresh(db,request.binding);
     status='submitted';extra={requestId:p.requestId,remoteId:p.remoteId};
     db.prepare('UPDATE execution_dispatches SET status=?,diagnostic=NULL WHERE attempt_id=?').run(status,a.id);

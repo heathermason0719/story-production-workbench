@@ -253,3 +253,15 @@ npm run evidence:p4b01 -- <新的结果目录>
 `evidence:p4b01` 在新目录记录本包、相关 P2/P3/P4a/P4a-09、当前全套、五项核心 smoke、语法、双形态真实 Chrome 比较/拒用/批准采用/重开、混合图像与视频事实的禁原根禁网络/仅localhost恢复，以及临时副本变异。需要 Chrome 和 macOS sandbox-exec 宿主能力，不跳 gate。覆盖双 worker、八进程结果/批次重放、同 head 竞争、受理后 SIGKILL、同授权重试/cap、媒体落盘/事务/DDL 和已填充 v14 四进程升级；未改旧锁/sidecar，不机械重跑 P0 百轮/P1f/P2i。check 新增视频源码/web 语法，仍不是 lint/build。历史验收脚本/日志不覆盖，旧版本测试夹具只剥离新增空表以保持其原版本语义。
 
 视频生成字节为合成工程 fixture，验收分列工程 PASS、真实视频 provider 资格 pending 和 Alpha 未完成。不启用真实服务、不外发作品、不自动继续人声或 P4b-02；真实路径及材料/费用须另获授权。恢复不复制合成供应商账本/凭据，不让 unknown 自动重发；新操作由新本机宿主显式委派/授权。
+
+P4b-02声音在 `src/audio-basis.mjs`、`src/audio.mjs`、`src/audio-codec.mjs`、`src/audio-runner.mjs`、`src/fake-audio-provider.mjs`、`src/local-audio.mjs`、`src/workspace-audio.mjs` 与 `web/audio.*`。schema v16加声音五表，复用原执行/候选/人审/内容/恢复；`media-runner`与`media-reception`收敛固定受信共用接缝。生成沿准确对白/旁白Cue；本地入口仅music/effect/ambience，来源许可不冒充provider。Agent/普通JSON不可获得私有字节接收能力。
+
+```sh
+node --test tests/audio*.test.mjs tests/local-audio.test.mjs tests/workspace-audio.test.mjs tests/workspace-local-audio.test.mjs
+node docs/evidence/p4b02/browser.mjs [新的截图目录]
+node docs/evidence/p4b02/local-browser.mjs [新的截图目录]
+node docs/evidence/p4b02/demo.mjs
+npm run evidence:p4b02 -- <新的结果目录>
+```
+
+验收运行本包、相关P2/P3/P4a/P4b01、当前全套、五项既有smoke、双worker/八进程/已填充v15四进程升级/DDL及媒体事务故障、两形态混合媒体OS隔离恢复和本包变异。原图像/视频浏览器及P2控制恢复仍执行；不机械重跑P0百轮/P1f/P2i。需已有Chrome、ffmpeg/ffprobe、macOS sandbox-exec及已安装`/usr/bin/say`/Tingting。缺少宿主能力不跳gate，不修改产品迁就临时环境。只用合成声音/资料，严禁据此宣称真实TTS资格或Alpha。`check`新增声音及共用代码的语法检查，仍不是lint/build。不覆盖本包development/host/acceptance或旧证据。真实模型/人声/媒体调用与外发仍须另授权；本包停止在P4b-02。

@@ -1,3 +1,4 @@
+import { workspaceAudio } from './workspace-audio.mjs';
 import { workspaceVideos } from './workspace-videos.mjs';
 import { workspaceImages } from './workspace-images.mjs';
 import { workspaceAV } from './workspace-av.mjs';
@@ -41,6 +42,8 @@ function validatePolicy(policy) {
 }
 const resources={
   '/':['../web/workspace.html','text/html; charset=utf-8'],
+  '/audio':['../web/audio.html','text/html; charset=utf-8'],
+  '/audio.js':['../web/audio.js','text/javascript; charset=utf-8'],
   '/videos':['../web/videos.html','text/html; charset=utf-8'],
   '/videos.js':['../web/videos.js','text/javascript; charset=utf-8'],
   '/images':['../web/images.html','text/html; charset=utf-8'],
@@ -71,6 +74,7 @@ export async function startWorkspace({root,policy,avRuntime}) {
   const agent=workspaceAgent(core,policy.projects);
   const av=workspaceAV(core,policy.projects,avRuntime);
   const images=workspaceImages(core,policy.projects);
+  const audio=workspaceAudio(core,policy.projects);
   const videos=workspaceVideos(core,policy.projects);
   let origin;
   const command=(e,type,payload,commandId=newId())=>({projectId:e.projectId,commandId,type,expectedVersion:null,payload});
@@ -84,6 +88,7 @@ export async function startWorkspace({root,policy,avRuntime}) {
     function scope(p) {const e=entry(p.projectId);id(p.objectId);core.query({projectId:p.projectId,type:'document',objectId:p.objectId});return e;}
     function allow(e,action){if(!e.actions.includes(action))fail('ACTION_NOT_ALLOWED');}
 
+    if(path.startsWith('/api/audio-'))return audio.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/video-'))return videos.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/image-'))return images.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/av-'))return av.api(path,p,entry(p.projectId));
@@ -168,7 +173,7 @@ export async function startWorkspace({root,policy,avRuntime}) {
       const identity=accesses.get(access);
       if(req.url!=='/api/connect'&&!identity)fail('FORBIDDEN');
       const chunks=[];let bytes=0;
-      for await(const chunk of req) {bytes+=chunk.length;if(bytes>(req.url==='/api/image-import'?23*1024*1024:1024*1024)) fail('REQUEST_TOO_LARGE');chunks.push(chunk);}
+      for await(const chunk of req) {bytes+=chunk.length;if(bytes>(['/api/image-import','/api/audio-import'].includes(req.url)?23*1024*1024:1024*1024)) fail('REQUEST_TOO_LARGE');chunks.push(chunk);}
       let p;try {p=JSON.parse(Buffer.concat(chunks).toString('utf8'));} catch {fail('INVALID_JSON');}
       if(req.url==='/api/connect') {
         keys(p,['key'],['key']);const next=identities.get(p.key);if(!next)fail('FORBIDDEN');
@@ -188,6 +193,7 @@ export async function startWorkspace({root,policy,avRuntime}) {
   return {url:sessions[0].url,sessions,close:async()=>{
     await images.close();
     await videos.close();
+    await audio.close();
     await av.close();
     await agent.close();
     for(const key of pending.keys()) cancel(key);

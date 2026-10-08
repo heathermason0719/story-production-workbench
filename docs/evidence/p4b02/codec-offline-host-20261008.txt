@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: PCM16 mono and stereo report exact sample timing and threshold frame counts
+ok 1 - PCM16 mono and stereo report exact sample timing and threshold frame counts
+  ---
+  duration_ms: 2.135678
+  type: 'test'
+  ...
+# Subtest: bounded native metadata chunks and correctly padded odd lengths are accepted
+ok 2 - bounded native metadata chunks and correctly padded odd lengths are accepted
+  ---
+  duration_ms: 0.199642
+  type: 'test'
+  ...
+# Subtest: wrong containers and unsupported encodings cannot masquerade as WAV
+ok 3 - wrong containers and unsupported encodings cannot masquerade as WAV
+  ---
+  duration_ms: 0.445819
+  type: 'test'
+  ...
+# Subtest: truncation, trailing garbage, duplicate required chunks and invalid layout are rejected
+ok 4 - truncation, trailing garbage, duplicate required chunks and invalid layout are rejected
+  ---
+  duration_ms: 0.359395
+  type: 'test'
+  ...
+# Subtest: byte, duration and metadata limits cannot be widened by caller options
+ok 5 - byte, duration and metadata limits cannot be widened by caller options
+  ---
+  duration_ms: 8.171716
+  type: 'test'
+  ...
+# Subtest: speech requests reject voice/path injection, control markup and invalid bounds before synthesis
+ok 6 - speech requests reject voice/path injection, control markup and invalid bounds before synthesis
+  ---
+  duration_ms: 0.316571
+  type: 'test'
+  ...
+# Subtest: Chinese local speech independently decodes to varied nonzero PCM with exact timing
+ok 7 - Chinese local speech independently decodes to varied nonzero PCM with exact timing
+  ---
+  duration_ms: 895.478959
+  type: 'test'
+  ...
+# Subtest: installed English voice synthesizes actual speech in the native fixed profile
+ok 8 - installed English voice synthesizes actual speech in the native fixed profile
+  ---
+  duration_ms: 838.956791
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1872.832522

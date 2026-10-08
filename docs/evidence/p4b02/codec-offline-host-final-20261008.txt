@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: PCM16 mono and stereo report exact sample timing and threshold frame counts
+ok 1 - PCM16 mono and stereo report exact sample timing and threshold frame counts
+  ---
+  duration_ms: 2.119221
+  type: 'test'
+  ...
+# Subtest: bounded native metadata chunks and correctly padded odd lengths are accepted
+ok 2 - bounded native metadata chunks and correctly padded odd lengths are accepted
+  ---
+  duration_ms: 0.179536
+  type: 'test'
+  ...
+# Subtest: wrong containers and unsupported encodings cannot masquerade as WAV
+ok 3 - wrong containers and unsupported encodings cannot masquerade as WAV
+  ---
+  duration_ms: 0.494466
+  type: 'test'
+  ...
+# Subtest: truncation, trailing garbage, duplicate required chunks and invalid layout are rejected
+ok 4 - truncation, trailing garbage, duplicate required chunks and invalid layout are rejected
+  ---
+  duration_ms: 0.322821
+  type: 'test'
+  ...
+# Subtest: required chunks, literal FourCC bytes and padding are checked without salvage
+ok 5 - required chunks, literal FourCC bytes and padding are checked without salvage
+  ---
+  duration_ms: 0.192991
+  type: 'test'
+  ...
+# Subtest: all receiving rates preserve raw sample count and duration without conversion
+ok 6 - all receiving rates preserve raw sample count and duration without conversion
+  ---
+  duration_ms: 0.171085
+  type: 'test'
+  ...
+# Subtest: byte, duration and metadata limits cannot be widened by caller options
+ok 7 - byte, duration and metadata limits cannot be widened by caller options
+  ---
+  duration_ms: 8.920323
+  type: 'test'
+  ...
+# Subtest: speech requests reject voice/path injection, control markup and invalid bounds before synthesis
+ok 8 - speech requests reject voice/path injection, control markup and invalid bounds before synthesis
+  ---
+  duration_ms: 0.344158
+  type: 'test'
+  ...
+# Subtest: Chinese local speech independently decodes to varied nonzero PCM with exact timing
+ok 9 - Chinese local speech independently decodes to varied nonzero PCM with exact timing
+  ---
+  duration_ms: 898.856272
+  type: 'test'
+  ...
+# Subtest: installed English voice synthesizes actual speech in the native fixed profile
+ok 10 - installed English voice synthesizes actual speech in the native fixed profile
+  ---
+  duration_ms: 832.981211
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1869.409941

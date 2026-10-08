@@ -328,3 +328,15 @@ backup按v14精确schema封装两表及其content_hash闭包，接收关系/字�
 [workspace-videos.mjs](../src/workspace-videos.mjs)与 [/videos](../web/videos.html)使用既有本机会话及 controlAgent/executeAgent 权限；准确需求选择、局部授权/重做、单候选 HTML video 播放、比较与人审均消费原 Core。媒体以同源接收的字节构造 Blob URL，CSP 仅额外允许 media-src blob，不允许远端视频下载。该页是候选检查入口，不承担连续看片、声音、时间线或 EditPlan。
 
 backup 精确 schema 白名单扩至 v15，视频 content_hash 沿原全部 blob 闭包；新旧控制/任务/图像/视频/人审事实和字节逐项验证。迁移在原 BEGIN IMMEDIATE、项目身份及锁后版本复核中只增加空结构，不修改旧锁/sidecar。可靠性覆盖领取竞争/结果重放、同 head 冲突、受理后进程死亡、文件及数据库故障、v14 已填充图片/unknown 升级、双形态 OS 隔离恢复后继续视频与人审；不机械重跑无关原 P0 百轮/P1f/P2i。
+
+## P4b-02 声音与有限媒体复用
+
+[audio-basis.mjs](../src/audio-basis.mjs)冻结并重建准确Cue、直接依赖和采样时间关系；[audio.mjs](../src/audio.mjs)登记三张生成事实表，[local-audio.mjs](../src/local-audio.mjs)登记两张显式非人声接收表。v15→v16沿原BEGIN IMMEDIATE、项目身份与锁后版本复核加空结构，不新增任务、额度、资产或人审事实源。Revision/候选/人审接缝核登记类型；备份精确白名单和原blob闭包扩至v16，重建方案/Shot/Voice/来源/时间及观察关系。
+
+[media-runner.mjs](../src/media-runner.mjs)收敛已稳定的准确材料/ContextSnapshot准备、原Run启动和只查询对账；图像、视频、声音wrapper仍保留原工具身份、提示词、执行职责及对账命令。[media-reception.mjs](../src/media-reception.mjs)收敛绑定材料、provider/remote来源、hash与实际探测信息对比、内容落盘/不可变接收及候选/人审来源校验。固定受信模块参数决定表名和校验器，不能由HTTP或模型注册。PNG像素验证、MP4全帧验证、PCM样本验证及各自领域配置保持独立；本地图片/非人声的来源许可与成员接收继续独立，不伪装生成。原图像/视频持久字段和命令名不变，相关行为、浏览器及混合恢复提供回归证据。
+
+[audio-codec.mjs](../src/audio-codec.mjs)直接解码原PCM16样本，验证RIFF与有界元数据，不引入通用转码依赖。[fake-audio-provider.mjs](../src/fake-audio-provider.mjs)用已安装`/usr/bin/say`离线合成人声；文字在私有临时文件中传给固定可执行文件，30秒超时，输出实际WAV后完整验证。现场仅22050Hz本机合成稳定，其他采样率仅接收，不尝试有崩溃/截断证据的本机输出设置。合成供应商call账本只用于模拟外部受理和计数，不入项目备份、不成为作品状态源。实际供应商接缝仍为prepare/launch/query，未实现真实网络TTS。
+
+[workspace-audio.mjs](../src/workspace-audio.mjs)与[/audio](../web/audio.html)沿原会话/权限提供准确需求、起点/预期时长、mock授权执行、试听比较、拒用/批准/采用和显式本地WAV接收。生成固定本机fake；导入需edit，生成需controlAgent/executeAgent，人审走原review/confirm。浏览器使用同源字节及audio Blob播放，CSP不开放远端音频；`audio-import`和`image-import`各允许23MiB JSON以容纳16MiB原文件的base64，其余接口仍1MiB。来源/许可必填，时间、原始byte/hash和变化诊断可见；该页不是混音器或连续播放器。
+
+专项风险验证包含五表DDL失败、已填充v15四进程升级、双worker/八进程重放、受理后SIGKILL、落盘/接收/候选/事件事务失败、cap=1未知占额、双形态混合媒体全库及字节OS隔离恢复后继续。没有修改旧SQLite/sidecar算法，普通包不重跑无关P0百轮/P1f/P2i组合。工程验收不关闭实际TTS/视频资格、真人质量或Alpha门槛。

@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: PCM16 mono and stereo report exact sample timing and threshold frame counts
+not ok 1 - PCM16 mono and stereo report exact sample timing and threshold frame counts
+  ---
+  duration_ms: 3.382954
+  type: 'test'
+  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/codec-mutation-koyw8D/tests/audio-codec.test.mjs:20:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        bitsPerSample: 16,
+        byteLength: 52,
+        channels: 1,
+        codec: 'pcm_s16le',
+        durationMs: 0.5,
+        mimeType: 'audio/wav',
+    +   nonSilentFrames: 0,
+    -   nonSilentFrames: 2,
+        sampleFrames: 4,
+        sampleRate: 8000,
+        timeBase: {
+          denominator: 8000,
+          numerator: 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    mimeType: 'audio/wav'
+    byteLength: 52
+    codec: 'pcm_s16le'
+    sampleRate: 8000
+    channels: 1
+    bitsPerSample: 16
+    sampleFrames: 4
+    durationMs: 0.5
+    timeBase:
+      numerator: 1
+      denominator: 8000
+    nonSilentFrames: 2
+  actual:
+    mimeType: 'audio/wav'
+    byteLength: 52
+    codec: 'pcm_s16le'
+    sampleRate: 8000
+    channels: 1
+    bitsPerSample: 16
+    sampleFrames: 4
+    durationMs: 0.5
+    timeBase:
+      numerator: 1
+      denominator: 8000
+    nonSilentFrames: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/codec-mutation-koyw8D/tests/audio-codec.test.mjs:21:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: bounded native metadata chunks and correctly padded odd lengths are accepted
+ok 2 - bounded native metadata chunks and correctly padded odd lengths are accepted
+  ---
+  duration_ms: 0.245668
+  type: 'test'
+  ...
+# Subtest: wrong containers and unsupported encodings cannot masquerade as WAV
+ok 3 - wrong containers and unsupported encodings cannot masquerade as WAV
+  ---
+  duration_ms: 0.462915
+  type: 'test'
+  ...
+# Subtest: truncation, trailing garbage, duplicate required chunks and invalid layout are rejected
+ok 4 - truncation, trailing garbage, duplicate required chunks and invalid layout are rejected
+  ---
+  duration_ms: 0.38748
+  type: 'test'
+  ...
+# Subtest: required chunks, literal FourCC bytes and padding are checked without salvage
+ok 5 - required chunks, literal FourCC bytes and padding are checked without salvage
+  ---
+  duration_ms: 0.209029
+  type: 'test'
+  ...
+# Subtest: all receiving rates preserve raw sample count and duration without conversion
+ok 6 - all receiving rates preserve raw sample count and duration without conversion
+  ---
+  duration_ms: 0.175332
+  type: 'test'
+  ...
+# Subtest: byte, duration and metadata limits cannot be widened by caller options
+ok 7 - byte, duration and metadata limits cannot be widened by caller options
+  ---
+  duration_ms: 8.001065
+  type: 'test'
+  ...
+# Subtest: speech requests reject voice/path injection, control markup and invalid bounds before synthesis
+ok 8 - speech requests reject voice/path injection, control markup and invalid bounds before synthesis
+  ---
+  duration_ms: 0.352296
+  type: 'test'
+  ...
+# Subtest: Chinese local speech independently decodes to varied nonzero PCM with exact timing
+not ok 9 - Chinese local speech independently decodes to varied nonzero PCM with exact timing
+  ---
+  duration_ms: 372.409955
+  type: 'test'
+  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/codec-mutation-koyw8D/tests/audio-codec.test.mjs:59:1'
+  failureType: 'testCodeFailure'
+  error: 'SPEECH_SYNTHESIS_FAILED'
+  code: 'SPEECH_SYNTHESIS_FAILED'
+  stack: |-
+    fail (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/codec-mutation-koyw8D/src/contracts.mjs:6:48)
+    syntheticSpeech (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/codec-mutation-koyw8D/src/audio-codec.mjs:74:79)
+    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/codec-mutation-koyw8D/tests/audio-codec.test.mjs:60:15)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: installed English voice synthesizes actual speech in the native fixed profile
+not ok 10 - installed English voice synthesizes actual speech in the native fixed profile
+  ---
+  duration_ms: 387.500495
+  type: 'test'
+  location: '/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/codec-mutation-koyw8D/tests/audio-codec.test.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: 'SPEECH_SYNTHESIS_FAILED'
+  code: 'SPEECH_SYNTHESIS_FAILED'
+  stack: |-
+    fail (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/codec-mutation-koyw8D/src/contracts.mjs:6:48)
+    syntheticSpeech (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/codec-mutation-koyw8D/src/audio-codec.mjs:74:79)
+    TestContext.<anonymous> (file:///private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/codec-mutation-koyw8D/tests/audio-codec.test.mjs:70:27)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 7
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 914.357091

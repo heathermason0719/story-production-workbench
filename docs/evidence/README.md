@@ -682,3 +682,15 @@ python3 -B docs/evidence/verify.py
 [首次结果](p4b01/acceptance/results.json)保留实际UI刷新竞态：打开人审弹窗同时刷新候选，与确认刷新交叠可能恢复旧勾选。修复后慢媒体读取验证开弹窗不启动刷新，委派/授权/执行前后选择保持准确。[第二次结果](p4b01/acceptance-final/results.json)中局部重做已通过，但UI采样仅等seeked偶发早于帧呈现；改验收脚本等待requestVideoFrameCallback，产品不因采样限制修改。两次失败不覆盖，不伪装成最终通过记录。
 
 [治理校验](p4b01/governance-final.json)保留既有供体根`.DS_Store`差异，其他248项一致，本地Markdown链接无错误；本轮不修改供体或历史基线，不宣称整体供体保全PASS。没有真实生成调用、真实材料外发、用户资产迁移或commit/push/merge/tag/deploy。停在P4b-01；人声、非人声素材生产、EditPlan、完整看片器和真实视频供应商验证均未包含。
+
+## E36 P4b-02 人声与非人声最小工程链
+
+[最终统一验收](p4b02/acceptance-final/results.json)声音工程PASS，真实人声供应商资格未验，Alpha false；233个实现/测试/合同/验收文件在运行期间不变。[复现与边界](p4b02/README.md)保留实际命令、输出、环境和先前失败。[最终审计](p4b02/final-audit.json)记录README使用说明/CURRENT/本索引收尾的文档增量及当前工具/文件指纹，不把验收后的说明文档当成重新运行过的测试。截图：[人声短片](p4b02/acceptance-final/screens/short.png)、[人声连载](p4b02/acceptance-final/screens/serial.png)、[本地声音短片](p4b02/acceptance-final/local-screens/short.png)、[本地声音连载](p4b02/acceptance-final/local-screens/serial.png)。
+
+本包及直接AV基线56项/850次计数断言、相关P2/P3/P4a/P4b01回归97项/1417次、当前全套366项/4151次、五项既有核心smoke/42次，全部0失败/跳过；七项隔离变异检出。schema v16仅加五张声音表，固定受信媒体准备/对账/接收与来源守卫有限收敛，原图片/视频合同与事实不变。人声使用本机已安装Tingting引擎生成实际PCM16 WAV，非人声保留显式选择的原WAV/来源/许可，试听/预览/拒用/批准/采用互不代替；fake固定系统声音不证明VoiceProfile目标音色、台词读音或真人创作质量。[离线声音探针](p4b02/codec-provenance-20261008.json)与[合成人声样本](p4b02/codec-synthetic-sample.wav)保留实际字节及工具来源。
+
+双worker/八进程重放、受理后SIGKILL/unknown不重发、确认失败重试/共享占额/取消晚到、已填充v15四进程升级、五表DDL及媒体接收/候选/收据事件回滚均通过。短片/连载×全禁网络/仅localhost共四组禁原根恢复，各52表/41个blob与准确查询全等；原生成/本地图片、视频、控制、unknown/cancel/late及人审不变，恢复后继续人声生产、本地声音接收及独立拒用/批准/采用。两个声音浏览器、原图像/视频浏览器、P4a-09及P2f恢复均通过；未机械重跑P0百轮/P1f/P2i组合。
+
+[首次验收](p4b02/acceptance/results.json)保存全套并发项目初始化一次失败（当时断言未记录子进程详情）和一项未检出变异；增加断言诊断后[30轮240进程记录](p4b02/bootstrap-diagnostic.log)未复现，最终全套通过。根因未明，未修改锁策略，也不声称该竞态已修复。变异脚本此前替换共享接收中较早的同名报错而非候选守卫；精确定位后七项全部检出。独立审查定位合法WAV超过HTTP1MiB限制，已将audio-import与image-import明确限定23MiB、其他接口仍1MiB，6秒48kHz双声道原字节回归通过。默认沙箱Chrome失败转宿主同测；Blob fetch被CSP拒绝改同源字节验证，不放宽产品CSP。
+
+[治理检查](p4b02/governance-final.json)只保留既有供体根`.DS_Store`差异，其余248个身份及Markdown本地链接结果可复核；本轮不改供体/旧基线，不宣称完整供体保全PASS。真实视频/人声资格、EditPlan/连续看片、真实材料与集中真人Alpha仍独立待验。没有真实付费调用、材料外发、资产迁移或commit/push/merge/tag/deploy；停在P4b-02。

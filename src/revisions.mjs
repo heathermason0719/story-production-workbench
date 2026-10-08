@@ -1,3 +1,4 @@
+import { validateLocalAudioRevision,validateLocalAudioReview } from './local-audio.mjs';
 import { validateLocalRevision,validateLocalReview } from './local-images.mjs';
 import { validateMediaRevision,validateMediaReview } from './media.mjs';
 import { validateAVRevision } from './audiovisual.mjs';
@@ -114,6 +115,7 @@ export function inputStatus(db, branchId, revisionId) {
 export function reviewView(db,c) {
   validateMediaReview(db,c.payload);
   validateLocalReview(db,c.payload);
+  validateLocalAudioReview(db,c.payload);
   const p=c.payload, current=state(db,p.branchId,p.objectId), target=revision(db,p.revisionId,p.objectId);
   if (current.selectionVersion !== p.expectedSelection) fail('SELECTION_CONFLICT', { current });
   if (c.type === 'adoptRevision' && current.locked && current.selection !== p.revisionId) fail('SELECTION_LOCKED', { current });
@@ -146,6 +148,7 @@ export function executeRevision(db,c,actor) {
     validateAVRevision(db,p);
     validateMediaRevision(db,p,actor);
     validateLocalRevision(db,p);
+    validateLocalAudioRevision(db,p);
     if (current.head !== p.expectedHead) fail('HEAD_CONFLICT', { currentHead:current.head });
     for (const parent of p.parentRevisionIds) revision(db,parent,p.objectId);
     if (current.head && !p.parentRevisionIds.includes(current.head)) fail('HEAD_PARENT_REQUIRED');

@@ -1,0 +1,40 @@
+{
+  "results": {
+    "engineeringPassed": true,
+    "gatePassed": true,
+    "realSpeechProviderQualified": false,
+    "alphaReady": false,
+    "status": "audio-engineering-pass-real-provider-pending",
+    "focused": {
+      "tests": 56,
+      "passed": 56,
+      "failed": 0,
+      "skipped": 0,
+      "countedAssertions": 850
+    },
+    "related": {
+      "tests": 97,
+      "passed": 97,
+      "failed": 0,
+      "skipped": 0,
+      "countedAssertions": 1417
+    },
+    "suite": {
+      "tests": 366,
+      "passed": 366,
+      "failed": 0,
+      "skipped": 0,
+      "countedAssertions": 4151
+    },
+    "smoke": {
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "countedAssertions": 42
+    },
+    "mutationsDetected": 7
+  },
+  "targetUnchangedDuringRun": true,
+  "resultFile": "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4b02/acceptance-final/results.json"
+}

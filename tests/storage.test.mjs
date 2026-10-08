@@ -79,7 +79,7 @@ test('concurrent project bootstrap replays the same project and persists one cre
   const projectId = newId();
   const request = { ...s.command('createProject', { name: '并发建项目' }), projectId };
   const results = await Promise.all(Array.from({ length: 8 }, () => invoke(s.root, 'command', request)));
-  assert.ok(results.every(r => r.status === 0 && r.body.ok));
+  assert.ok(results.every(r => r.status === 0 && r.body.ok), JSON.stringify(results));
   assert.ok(results.every(r => r.body.result.projectId === projectId));
   assert.equal(s.core.query({ projectId, type: 'events' }).length, 1);
 });
