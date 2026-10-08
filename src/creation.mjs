@@ -53,6 +53,7 @@ export function executeCreation(db,c) {
   if(p.objectId) {
     const current=object(db,objectId,kind);
     if(isDocument&&db.prepare("SELECT 1 FROM sqlite_master WHERE name='local_image_targets'").get()&&db.prepare('SELECT 1 FROM local_image_targets WHERE object_id=?').get(objectId))fail('MEDIA_SCOPE_IMMUTABLE');
+    if(isDocument&&db.prepare("SELECT 1 FROM sqlite_master WHERE name='video_targets'").get()&&db.prepare('SELECT 1 FROM video_targets WHERE object_id=?').get(objectId))fail('MEDIA_SCOPE_IMMUTABLE');
     if(isDocument&&db.prepare("SELECT 1 FROM sqlite_master WHERE name='image_targets'").get()&&db.prepare('SELECT 1 FROM image_targets WHERE object_id=?').get(objectId))fail('MEDIA_SCOPE_IMMUTABLE');
     if(isDocument&&db.prepare("SELECT 1 FROM sqlite_master WHERE name='av_documents'").get()){const av=db.prepare('SELECT episode_id FROM av_documents WHERE object_id=?').get(objectId);if(av&&av.episode_id!==p.episodeId)fail('AV_SCOPE_IMMUTABLE');}
     if(current.version!==c.expectedVersion) fail('VERSION_CONFLICT',{currentVersion:current.version});

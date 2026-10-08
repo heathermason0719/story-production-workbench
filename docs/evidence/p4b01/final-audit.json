@@ -1,0 +1,2092 @@
+{
+  "engineeringPassed": true,
+  "realVideoProviderQualification": "pending",
+  "alphaReady": false,
+  "sourceTargetFiles": 207,
+  "sourceTargetStillMatches": true,
+  "resultSha256": "cc5896f696b04d3b82994dc6a9500762c49e65fc54ec0b2a4ab54fa53751f9b4",
+  "head": "84529418f17d6c155205d2696b64a43fb5e66d2a",
+  "toolSha256": {
+    "/usr/local/Cellar/node@22/22.23.2_1/bin/node": "33f93c272aaaa24e27a89d1d494368d0f2a83fce926300b26612207410091097",
+    "/usr/local/Cellar/ffmpeg/9.0.1/bin/ffmpeg": "f6e911cd468a8bc086fb26f5c41c4a4411baec434e1307e50c47fa8f09719da7",
+    "/usr/local/Cellar/ffmpeg/9.0.1/bin/ffprobe": "e546fdb800ce026dd04d478de805691e088fcce4a7ce6d7e24b9dbdbd8aad60e",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome": "764f5f6ee523e6d52caf6e56ce7501e932c4f6e52d06d267887cb7ea70350102",
+    "/usr/bin/sandbox-exec": "540b28e030b3228cd767059b3d067108713c86069cf6ab74102b24d1d7b5149d"
+  },
+  "toolsUnchanged": true,
+  "independentReview": {
+    "initialImplementationFiles": {
+      "src/video.mjs": "7f45906ea43cd5bc164d00e40e6305eece0f8c0d78cd9bb81a194de3dc767f6a",
+      "src/video-codec.mjs": "52392419e7a551c70c915135cd15621d7dc3d5c3a8a8330f58883e0e30feaab5",
+      "src/video-runner.mjs": "a0f7101835b257ed4402d728568275414191867615dd68208a0aca5dc0e74f3a",
+      "src/fake-video-provider.mjs": "8cea7e0ddb79f84871c9913d69fa388595266153ddf610ff20102b2af73721f2",
+      "src/workspace-videos.mjs": "470718400a4d40d793d81459a489e7cbad48065764f4767d8ae9a9b64624d8c6",
+      "src/media.mjs": "bc2355f4ecd1d47c185e04373f6dc572d3d4886e2a166f175b4e52b1d73cb5ed",
+      "src/core.mjs": "e042e100e7ec41d408bd02eece98ed1cfa73ed094b5d5a94233fae1491b009b8",
+      "src/backup.mjs": "310e4ead4af38a40e44261791a4406b4c50ccf4f3c0b6fc0ca7dbc47abfd4cb8",
+      "src/creation.mjs": "95c6203b562b37a7d3e7de9eb13aecb479d224dfcf35d9a857a9c74bc3413e86",
+      "src/controlled-runner.mjs": "2051fadaeeaefca23241c7a593184b37f64dabb696af7545c3e3dc0f3c9624c2",
+      "src/execution-control.mjs": "2b61061de937c5cc4b0d47abb9010ee6362900d4b2e93de5ce9d70662efb1bd3",
+      "src/workspace.mjs": "2b6ccaad03e61b695058d443c5adce2f592cc640885f65481e9f06c670998369",
+      "web/videos.js": "a86bb94a797734fefcba3b05c4eea82db94181becd97cdd4bbda6ffd06935574",
+      "web/videos.html": "82362dc7ec7e6b693c5d8f083c9a3a469b8a2957315c24f5a9f36e1e656e3796"
+    },
+    "initialFindingCount": 0,
+    "independentVideoTestsPassed": 32,
+    "deltaFiles": {
+      "web/videos.js": "7fa999fc908398f6f898f944dbe58c9c22e01350b48fbd9c9a8edb7eb149159b",
+      "docs/evidence/p4b01/browser.mjs": "5f4c86b29818c382d84512bf13b99fd7b75a0958bf10bc4a0fee3f0c76c596b5"
+    },
+    "deltaFindingCount": 0,
+    "scope": "Initial implementation and browser review-refresh race fix. Final presented-frame sampling changed only the evidence script; product delta remains the reviewed videos.js. Independent Chrome environment could not start; host Chrome evidence is in final results."
+  },
+  "historicalEvidenceFilesUnchanged": 508,
+  "historicalEvidence": [
+    {
+      "path": "docs/evidence/baseline/codex-app-server-help.txt",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/baseline/codex-exec-help.txt",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/baseline/codex-version.txt",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/baseline/delivery-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/baseline/environment.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/baseline/source-manifest.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/baseline/verification.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/bridge/README.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/bridge/local-media-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/bridge/local_media_probe.py",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/bridge/node-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/bridge/parse_probe.py",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/bridge/probe.cjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/bridge/python-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/bridge/synthetic-export.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/bridge/synthetic-export.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/feasibility/candidate-preservation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/feasibility/canvas-results.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/feasibility/canvas_contract_test.go",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/feasibility/canvas_ui_probe.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/feasibility/dependency-observations.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/feasibility/prepare_canvas_slice.py",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/feasibility/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/feasibility/scenarios.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/feasibility/source-map.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/feasibility/thin_core_probe.py",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0/before.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0/governance.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0/reproduce.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0a/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0a/fixture.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0a/governance.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0a/red.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0a/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0a/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0b/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0b/fixture.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0b/governance.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0b/red.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0b/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0b/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0c/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0c/governance.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0c/red.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0c/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0c/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0d/baseline-diagnostic.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0d/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0d/governance-initial.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0d/governance.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0d/red.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0d/regression-failure.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0d/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p0d/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1a/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1a/governance.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1a/p0-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1a/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1a/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1b/browser.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1b/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1b/governance.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1b/p0-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1b/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1b/screenshots/serial-comparison.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1b/screenshots/serial.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1b/screenshots/short-film-comparison.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1b/screenshots/short-film.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1b/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1c/accepted-screenshots/serial-reading.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1c/accepted-screenshots/short-film-reading.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1c/browser.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1c/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1c/governance.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1c/initial-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1c/p0-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1c/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1c/screenshots/serial-reading.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1c/screenshots/short-film-reading.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1c/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1d/browser.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1d/governance.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1d/initial-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1d/p0-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1d/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1d/screenshots/serial-directions.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1d/screenshots/short-film-directions.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1d/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1e/browser.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1e/governance.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1e/initial-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1e/p0-initial-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1e/p0-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1e/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1e/screenshots/serial-conflict.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1e/screenshots/serial-decisions.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1e/screenshots/short-film-conflict.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1e/screenshots/short-film-decisions.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1e/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1f/browser.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1f/governance.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1f/host.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1f/initial-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1f/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1f/screenshots/serial-conflict.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1f/screenshots/serial-reading.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1f/screenshots/serial-restored-continued.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1f/screenshots/short-film-conflict.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1f/screenshots/short-film-reading.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1f/screenshots/short-film-restored-continued.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1f/second-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1f/third-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p1f/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2a/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2a/governance.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2a/host-demo.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2a/host-demo.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2a/initial-demo.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2a/initial-demo.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2a/initial-regression.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2a/initial-tests.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2a/initial-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2a/initial-validation.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2a/p1-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2a/p1-regression.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2a/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2a/results.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2a/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/development-tests.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/governance.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/host-demo.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/host-demo.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/initial-demo.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/initial-demo.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/initial-regression.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/initial-tests.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/initial-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/initial-validation.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/results.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/screenshots/serial-agent-comparison.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/screenshots/short-agent-comparison.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2b/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/development-tests-2.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/development-tests.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/governance.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/host-demo.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/host-demo.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/initial-red.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/initial-regression.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/initial-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/initial-validation.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/restore.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/results.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/review-baseline.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/review-edge-green.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/review-edge-red.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/review-fixes.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/review-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/review-validation.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/review.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/screenshots/serial-execution-candidate.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/screenshots/short-execution-candidate.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2c/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2d/baseline-host-restore.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2d/baseline-tests.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2d/baseline.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2d/red-control.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/cli-help.txt",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/cli-version.txt",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/isolation-development-2.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/isolation-development-3.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/isolation-development.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-cancel-development-1.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-cancel-development-1.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-cancel-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-cancel-final.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-development-1.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-development-1.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-development-2.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-development-2.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-development-3.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-development-3.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-development-4.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-development-4.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-development-5.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-development-5.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-development-6.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-development-6.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real-final.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/real.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2e/red-protocol.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/development-1.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/development-all-1.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/governance-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/governance.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/initial-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/initial-validation.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/legacy-reason-red.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/offline-development-1.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/offline-development-1.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/offline-development-2.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/offline-development-2.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/offline-review-2.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/offline-review-2.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/offline-review-3.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/offline-review-3.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/offline-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/offline-review.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/partial-red.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/preservation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/races-development-1.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/red-observation.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/restore.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/results.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/review-focused-2.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/review-green-2.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/review-green-3.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/review-green-4.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/review-green.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/review-red.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/review.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2f/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/browser-final-2.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/browser-final-3.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/browser-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/derive-red.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/development-1.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/development-2.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/development-all-1.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/direction-red.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/focused-final-preflight.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/focused-stable.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/governance-complete.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/governance-development.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/governance-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/host-all-1.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/input-bound-red.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/mutation-assertions-green.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/preservation-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/preservation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/red.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/restore.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/results-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/results-final.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/results.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/review-green-2.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/review-green-3.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/review-green-4.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/review-green-5.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/review-green.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/review-red.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/review.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-final/serial-candidate.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-final/serial-diagnostics.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-final/serial-intervened.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-final/serial-reconnected.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-final/serial-reopened.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-final/serial-restored-continued.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-final/short-candidate.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-final/short-diagnostics.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-final/short-intervened.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-final/short-reconnected.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-final/short-reopened.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-final/short-restored-continued.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-proof3/serial-candidate.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-proof3/serial-diagnostics.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-proof3/serial-intervened.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-proof3/serial-reconnected.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-proof3/serial-reopened.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-proof3/serial-restored-continued.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-proof3/short-candidate.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-proof3/short-diagnostics.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-proof3/short-intervened.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-proof3/short-reconnected.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-proof3/short-reopened.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots-proof3/short-restored-continued.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots/serial-candidate.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots/serial-diagnostics.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots/serial-intervened.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots/serial-reconnected.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots/serial-reopened.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots/serial-restored-continued.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots/short-candidate.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots/short-diagnostics.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots/short-intervened.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots/short-reconnected.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots/short-reopened.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/screenshots/short-restored-continued.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2g/workspace.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2h/control-visibility.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2h/core-smoke.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2h/engineering-focused.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2h/engineering.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2h/governance-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2h/initial-exploration.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2h/isolation-launch-failure.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2h/preparation-red.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2h/session-metadata.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2h/syntax.txt",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/adversarial-command.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/adversarial.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/adversarial.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/combination-command.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/combination.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/combination.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/p1f-command.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/p1f.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/p1f.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/p2f-command.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/p2f.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/p2f.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/p2g-command.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/p2g.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/p2g.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/reuse-provenance.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/summary.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/target.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/adversarial-command.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/adversarial.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/adversarial.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/combination-command.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/combination.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/combination.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/local-summary.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/p1f-command.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/p1f.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/p1f.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/p2f-command.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/p2f.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/p2f.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/p2g-command.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/p2g.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/p2g.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/summary.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance/target.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/adversarial.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/combined-run.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/combined-run.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/completion-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/development-adversarial.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/development-adversarial.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/development-combination-2.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/development-combination-2.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/development-combination-host-2.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/development-combination-host-2.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/development-combination-host-3.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/development-combination-host-3.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/development-combination-host.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/development-combination-host.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/development-combination.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/development-combination.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/final-run.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/final-run.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/governance-complete.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/governance-current.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/governance-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/governance-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/inherited-cli-binding-gap.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/local-run.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/local-run.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/preservation-current.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/prior-evidence.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/real-cancel-command.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/real-cancel.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/real-cancel.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/real-candidate-command.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/real-candidate.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/real-candidate.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/real.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/restore.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p2i/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/check.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/development-all.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/development-demo.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/development-demo.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/development-final-tests.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/development-tests.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/governance.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/host-demo.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/host-demo.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/host-tests.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/initial-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/initial-validation.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/restore.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/results-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/results-final.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/results.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3a/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/acceptance-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/acceptance-initial.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/browser-2.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/browser-2.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/browser-3.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/browser-3.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/browser-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/browser-initial.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/browser.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/check-final.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/check.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/development-all-2.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/development-all.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/development-tests-2.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/development-tests.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/development-workspace.tap",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/final-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/governance-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/governance.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/recovery-2.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/recovery-2.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/recovery-3.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/recovery-3.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/recovery-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/recovery-initial.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/restore.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/results.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/screens-2/serial.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/screens-2/short.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/screens-3/serial.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/screens-3/short.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/screens-acceptance/serial.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/screens-acceptance/short.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/screens-final/serial.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/screens-final/short.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p3b/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/README.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/browser.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/development-browser-2.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/development-browser.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/development-recovery-2.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/development-recovery.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/development-screens-2/serial.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/development-screens-2/short.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/development-suite-initial.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/final-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/governance.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/local-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/real.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/restore.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/results.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/screens-final/serial.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/screens-final/short.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/README.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/acceptance.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/acceptance.stdout",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/acceptance/results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/acceptance/screens/serial.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/acceptance/screens/short.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/browser.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/demo.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/development-browser.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/development-browser.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/development-local-2.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/development-local.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/development-recovery.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/development-recovery.stderr",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/development-screens/serial.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/development-screens/short.png",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/development-suite.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/development-workspace-host.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/development-workspace-sandbox.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/final-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/governance-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/governance.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/host.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/real-material-acceptance.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/restore.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/p4a09/verify.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/public-donors/check-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/public-donors/checks.py",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/public-donors/external-observations.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/public-donors/sources.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/verify.py",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/visual/README.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/visual/e2e.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/visual/environment-freeze.txt",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/visual/isolate.py",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/visual/probe-initial.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/visual/probe-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/visual/probe.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/visual/probe.py",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/visual/regression.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/visual/sitecustomize.py",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/visual/source-hashes.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/writer/README.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/writer/probe.cjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/writer/probe.log",
+      "unchanged": true
+    },
+    {
+      "path": "docs/evidence/writer/syntax-check.json",
+      "unchanged": true
+    }
+  ],
+  "statusDocuments": {
+    "docs/CURRENT.md": "4fdcefe892f7b4a767f58ca08edddf8e71b10e151f3cee441680c846f9bf69b3",
+    "docs/evidence/README.md": "c4a0730d5a9966e327cc92d227ffdbf72607adeccf420cd08c5865165d8fec53"
+  },
+  "diffCheck": {
+    "exitCode": 0,
+    "output": ""
+  },
+  "governanceResult": "governance-final.json",
+  "limits": [
+    "No real generation, external creative materials, asset migration or Git history/publication actions",
+    "Old donor .DS_Store difference is retained; no aggregate donor preservation PASS",
+    "No unrelated historical P0/P1/P2 stage stress rerun"
+  ]
+}

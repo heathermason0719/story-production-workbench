@@ -575,3 +575,23 @@ schema v14仅加不可变 `local_image_targets` 与 `local_image_receipts`，生
 接收在原项目BEGIN IMMEDIATE事务中核验范围、来源、字节，落内容、登记候选和接收事实、写收据/事件后提交。失败不发布成功事实；原内容库允许保全事务回滚后未引用或pending字节，这些不是候选或可用媒体，不自动清理。备份必须闭合所有本地接收/Revision/来源/决定和实际字节，校验准确方案/需求/输入关系与清单hash，保留原生成任务、unknown/cancel及授权事实；缺失/损坏拒绝完整备份或恢复。恢复禁用旧会话/凭据，重新取得受信成员会话后可沿同一入口继续。
 
 工程fixture只验证接收合同；两份获准真实创作PNG的双形态比较、人审、重开及隔离恢复是独立最终材料gate，见[P4a-09验收](delivery.md#p4a-真实图片入口与provider资格)。不能用截图、色块或fake产物补成真实PASS，亦不改变原P4a-08资格状态。
+
+## P4b-01 最小视频生产合同
+
+`createVideoBatch` 从当前明确采用的准确 P3b 方案选择 1～20 项 Shot/video 需求。零 Episode 与所选 Episode 使用同一入口；方案、剧本及文字参考的直接/递归采用基线都必须仍有效。目标冻结 project/branch/planRevision/requirement/inputs、provider/model/adapterVersion、strategy、媒体参数和 maxBytes。显示编号、改名、文件名、未采用的新 head 不改变它；更新已采用的上游则阻止新执行。批次只登记生产目标，不签发授权、不修改采用。
+
+首版策略是 `text-to-video`，只传准确文字材料，不要求或隐式生成图片，不接受首尾帧、图片 URL 或目录扫描。图片参考策略未实现；将来实际启用这种策略时再加入准确图片修订依赖及相应授权/恢复验证，不能以当前文字参考伪装二进制图片输入。视频职责与作品事实分开，provider 可经受信 prepare/launch/query 接缝替换，切换配置须新冻结目标和明确授权。
+
+schema v15 只加不可变 `video_batches`、`video_targets`、`video_receipts`。目标仍是 Document，初始 `video-request/v1` 与候选 `video-result/v1` 清单沿 text/v1 Revision；没有第二 Run/WorkItem/Attempt、状态机或额度账本。执行职责为 `video`，工具身份 `video-production`；原 CreationContract/UserOverride/ProductionAuthorization 核验准确材料与配置，原 cap 包括 reserved/submitted/unknown/cancel_requested。确认失败后的重试是新的 Attempt，继续消耗同一授权 maxCalls；unknown 不因超时、重开或无法查询而自动重发。
+
+首版接收 profile 为非 fragmented MP4、单 H.264/yuv420p 静音恒定帧率视频：宽高均为 2～640 偶数、1～30 fps、1～300 帧、最长 10 秒、最大 16 MiB。冻结参数为 width/height/fps/frameCount/seed/outputFormat，时长由帧数及帧率定义；工作区固定本机 fake 的 64×48、4 fps、8 帧。容器完整边界、完整解码、逐帧尺寸/时间戳/帧数、实际时长与流信息共同验证，拒绝空流、PNG 冒充 MP4、截断、坏码流、超界、附带音轨或不支持的格式；不静默转码。缺少本机 ffmpeg/ffprobe 明确失败，不降级为文件头验证。
+
+`controlledExecutionHost.observeMedia` 继续是唯一受信生成字节接收入口。清单含原始字节 SHA256、mimeType、byteLength、width/height、durationMs/fps/frameCount/streams，以及准确 requestHash/Attempt requestId/remoteId/provider/model/adapterVersion。接收先完整验证，再经原内容库写入/fsync/rename，在原事务登记视频收据与持久观察；失败不发布成功半事实，未引用或 pending 字节仍按原规则保全。普通 JSON、Agent、浏览器不能直接提交二进制观察或凭清单伪造视频候选。
+
+`reconcileVideoSubmission` 只是原受控执行中的模态限定对账命令，不新增执行事实源。query 不调用 submit；只有同 Attempt/remote identity、有效 lease、控制及输入才可继续原接收。取消、接管、lease 丢失后的结果保留原来源与原取消/控制事件，并标注 late，不自动形成可采用候选或恢复失效后继。取消只说明本地意图，fake 不能证明远端撤单或费用结算。
+
+同一需求的独立视频候选可查询/播放/并列比较、预览、拒用、批准和正式采用。它们沿原 Candidate/ReviewDecision/Selection；局部重做新增候选，不覆盖旧字节、旧决定、旧采用或无关目标。初始需求清单不能批准/采用，执行器没有人审能力，拒用后再次采用须重新批准。工作区只开放固定 fake，不提供 provider/模型/路径/凭据/作者注入；受信成员的显式控制与执行权限保持原合同。
+
+备份仍为原闭包，加入三表及实际视频原字节，并复核方案/需求/输入/执行/观察/候选关系、媒体清单和完整解码。v1～v14 旧包按自身 schema 恢复后加性升级，P0～P4a-09 事实不重解释。恢复禁用旧会话/批准/lease，不备份供应商账本或凭据；未知结果保持未知。全新目录在禁读原项目根、禁外网后，可比较原字节及全部事实并在显式新委派/授权下继续视频与人审。
+
+本包工程 PASS 与真实视频 provider 资格 pending 分开报告；没有真实生成调用、真实创作质量、人声/非人声素材生产、EditPlan、完整播放器或 Alpha 就绪结论。可复核 gate 见 [P4b-01](delivery.md#p4b-01-视频最小生产纵向链)。

@@ -1,0 +1,52 @@
+(node:35993) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+before delegate [
+  { id: '084d6be4-8221-4081-94df-c7c875c9d58a', checked: true },
+  { id: 'c3888f63-96b9-4faf-8dfa-6a4d1cf5e781', checked: false }
+]
+after delegate [
+  { id: '084d6be4-8221-4081-94df-c7c875c9d58a', checked: true },
+  { id: 'c3888f63-96b9-4faf-8dfa-6a4d1cf5e781', checked: false }
+]
+before authorize [
+  { id: '084d6be4-8221-4081-94df-c7c875c9d58a', checked: true },
+  { id: 'c3888f63-96b9-4faf-8dfa-6a4d1cf5e781', checked: false }
+]
+after authorize [
+  { id: '084d6be4-8221-4081-94df-c7c875c9d58a', checked: true },
+  { id: 'c3888f63-96b9-4faf-8dfa-6a4d1cf5e781', checked: false }
+]
+before start [
+  { id: '084d6be4-8221-4081-94df-c7c875c9d58a', checked: true },
+  { id: 'c3888f63-96b9-4faf-8dfa-6a4d1cf5e781', checked: false }
+]
+after start [
+  { id: '084d6be4-8221-4081-94df-c7c875c9d58a', checked: true },
+  { id: 'c3888f63-96b9-4faf-8dfa-6a4d1cf5e781', checked: false }
+]
+decoded [{"first":[158,113,250,255],"last":[107,200,62,255],"width":64,"height":48,"duration":2},{"first":[46,91,26,255],"last":[251,178,101,255],"width":64,"height":48,"duration":2},{"first":[224,41,171,255],"last":[170,132,240,255],"width":64,"height":48,"duration":2}]
+before delegate [
+  { id: '4b34adff-2c0f-4bc3-9de0-b03fe18abfbe', checked: true },
+  { id: 'b7fa67bb-a0ce-4b85-a46f-abf8344710eb', checked: false }
+]
+after delegate [
+  { id: '4b34adff-2c0f-4bc3-9de0-b03fe18abfbe', checked: true },
+  { id: 'b7fa67bb-a0ce-4b85-a46f-abf8344710eb', checked: false }
+]
+before authorize [
+  { id: '4b34adff-2c0f-4bc3-9de0-b03fe18abfbe', checked: true },
+  { id: 'b7fa67bb-a0ce-4b85-a46f-abf8344710eb', checked: false }
+]
+after authorize [
+  { id: '4b34adff-2c0f-4bc3-9de0-b03fe18abfbe', checked: true },
+  { id: 'b7fa67bb-a0ce-4b85-a46f-abf8344710eb', checked: false }
+]
+before start [
+  { id: '4b34adff-2c0f-4bc3-9de0-b03fe18abfbe', checked: true },
+  { id: 'b7fa67bb-a0ce-4b85-a46f-abf8344710eb', checked: false }
+]
+after start [
+  { id: '4b34adff-2c0f-4bc3-9de0-b03fe18abfbe', checked: true },
+  { id: 'b7fa67bb-a0ce-4b85-a46f-abf8344710eb', checked: false }
+]
+decoded [{"first":[195,96,107,255],"last":[141,183,178,255],"width":64,"height":48,"duration":2},{"first":[90,114,208,255],"last":[35,206,35,255],"width":64,"height":48,"duration":2},{"first":[57,131,93,255],"last":[2,221,165,255],"width":64,"height":48,"duration":2}]

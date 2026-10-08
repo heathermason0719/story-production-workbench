@@ -1,0 +1,542 @@
+TAP version 13
+# P0A_ASSERTIONS=30
+# Subtest: video receiver fully decodes moving frames and records actual timing and streams
+ok 1 - video receiver fully decodes moving frames and records actual timing and streams
+  ---
+  duration_ms: 248.029217
+  type: 'test'
+  ...
+# Subtest: video receiver rejects forged containers, PNG as MP4, empty tracks, truncation and broken packet data
+ok 2 - video receiver rejects forged containers, PNG as MP4, empty tracks, truncation and broken packet data
+  ---
+  duration_ms: 189.613295
+  type: 'test'
+  ...
+# Subtest: video profile rejects audio, excessive dimensions/duration and unsupported codecs without silent conversion
+ok 3 - video profile rejects audio, excessive dimensions/duration and unsupported codecs without silent conversion
+  ---
+  duration_ms: 508.637806
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=0
+# (node:18360) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: video confirmed failure retries with a new Attempt under the same frozen authorization and consumes its call cap
+not ok 4 - video confirmed failure retries with a new Attempt under the same frozen authorization and consumes its call cap
+  ---
+  duration_ms: 255.79926
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video-control.test.mjs:9:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-control.test.mjs:10:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: video cancellation retains unknown, blocks further calls and preserves late bytes without a candidate
+not ok 5 - video cancellation retains unknown, blocks further calls and preserves late bytes without a candidate
+  ---
+  duration_ms: 216.936516
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video-control.test.mjs:21:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-control.test.mjs:22:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: two independent video runs at one head keep the winning revision and retain the other as conflict
+not ok 6 - two independent video runs at one head keep the winning revision and retain the other as conflict
+  ---
+  duration_ms: 206.768343
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video-control.test.mjs:33:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-control.test.mjs:34:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: video frozen authorization cannot be forged, revoked, or widened by tools or an executor
+not ok 7 - video frozen authorization cannot be forged, revoked, or widened by tools or an executor
+  ---
+  duration_ms: 223.4142
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video-control.test.mjs:43:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-control.test.mjs:44:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# P0A_ASSERTIONS=0
+# (node:18361) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: video content write fsync rename and observation transaction faults never publish partial success
+not ok 8 - video content write fsync rename and observation transaction faults never publish partial success
+  ---
+  duration_ms: 259.747618
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video-faults.test.mjs:11:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-faults.test.mjs:12:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# (node:18362) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: video two workers and eight concurrent result replays commit one submission and one candidate
+not ok 9 - video two workers and eight concurrent result replays commit one submission and one candidate
+  ---
+  duration_ms: 258.571858
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video-reliability.test.mjs:15:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-reliability.test.mjs:16:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: video v15 upgrade preserves populated v14 generated and local images, reviews, unknown and cancellation
+ok 10 - video v15 upgrade preserves populated v14 generated and local images, reviews, unknown and cancellation
+  ---
+  duration_ms: 1343.407875
+  type: 'test'
+  ...
+# Subtest: video process death after supplier acceptance preserves unknown and recovery never submits again
+not ok 11 - video process death after supplier acceptance preserves unknown and recovery never submits again
+  ---
+  duration_ms: 192.020644
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video-reliability.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-reliability.test.mjs:37:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# P0A_ASSERTIONS=101
+# Subtest: video v14 populated migration, four concurrent first opens, DDL and batch rollback preserve old facts
+not ok 12 - video v14 populated migration, four concurrent first opens, DDL and batch rollback preserve old facts
+  ---
+  duration_ms: 722.523534
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video-reliability.test.mjs:43:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-reliability.test.mjs:50:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# P0A_ASSERTIONS=18
+# (node:18363) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: video zero Episode freezes an adopted Shot requirement without an image prerequisite
+ok 13 - video zero Episode freezes an adopted Shot requirement without an image prerequisite
+  ---
+  duration_ms: 263.879832
+  type: 'test'
+  ...
+# Subtest: video serial scope freezes an adopted Shot requirement without an image prerequisite
+ok 14 - video serial scope freezes an adopted Shot requirement without an image prerequisite
+  ---
+  duration_ms: 218.843711
+  type: 'test'
+  ...
+# Subtest: video batch pins adopted requirements; decoded MP4 candidates, preview, approval, adoption and local redo stay independent
+not ok 15 - video batch pins adopted requirements; decoded MP4 candidates, preview, approval, adoption and local redo stay independent
+  ---
+  duration_ms: 206.188839
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:38:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:39:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: video production rejects stale adopted inputs, out of scope references and changed configuration
+not ok 16 - video production rejects stale adopted inputs, out of scope references and changed configuration
+  ---
+  duration_ms: 211.772051
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:62:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:63:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: media observation rejects bytes before any usable receipt or candidate
+not ok 17 - media observation rejects bytes before any usable receipt or candidate
+  ---
+  duration_ms: 180.361651
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:75:93'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:76:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: media observation rejects hash before any usable receipt or candidate
+not ok 18 - media observation rejects hash before any usable receipt or candidate
+  ---
+  duration_ms: 187.128649
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:75:93'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:76:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: media observation rejects dimensions before any usable receipt or candidate
+not ok 19 - media observation rejects dimensions before any usable receipt or candidate
+  ---
+  duration_ms: 189.110534
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:75:93'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:76:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: media observation rejects duration before any usable receipt or candidate
+not ok 20 - media observation rejects duration before any usable receipt or candidate
+  ---
+  duration_ms: 183.71254
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:75:93'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:76:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: media observation rejects streams before any usable receipt or candidate
+not ok 21 - media observation rejects streams before any usable receipt or candidate
+  ---
+  duration_ms: 194.37869
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:75:93'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:76:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: media observation rejects provenance before any usable receipt or candidate
+not ok 22 - media observation rejects provenance before any usable receipt or candidate
+  ---
+  duration_ms: 195.432886
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:75:93'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:76:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: media observation rejects config before any usable receipt or candidate
+not ok 23 - media observation rejects config before any usable receipt or candidate
+  ---
+  duration_ms: 176.543929
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:75:93'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:76:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: media receipt history is immutable and generic revision writes cannot mint media candidates
+not ok 24 - media receipt history is immutable and generic revision writes cannot mint media candidates
+  ---
+  duration_ms: 186.825419
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:81:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:82:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: accepted response loss keeps unknown and shared cap=1 occupied; reconciliation never resubmits
+not ok 25 - accepted response loss keeps unknown and shared cap=1 occupied; reconciliation never resubmits
+  ---
+  duration_ms: 176.390451
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:89:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:90:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: takeover fences unsubmitted work and late video stays durable without a candidate or adoption
+not ok 26 - takeover fences unsubmitted work and late video stays durable without a candidate or adoption
+  ---
+  duration_ms: 175.370948
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:100:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:101:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: video narrowing after claim cancels reservation and prevents the external launch callback
+not ok 27 - video narrowing after claim cancels reservation and prevents the external launch callback
+  ---
+  duration_ms: 173.740453
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:111:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:112:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: binary ingest and candidate transaction failures roll back success and retain a recoverable observation
+not ok 28 - binary ingest and candidate transaction failures roll back success and retain a recoverable observation
+  ---
+  duration_ms: 191.769694
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:118:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:119:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: media backup requires actual bytes and rejects missing or corrupt video closure
+not ok 29 - media backup requires actual bytes and rejects missing or corrupt video closure
+  ---
+  duration_ms: 174.04374
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:132:1'
+  failureType: 'testCodeFailure'
+  error: 'REDELEGATION_START_REQUIRED'
+  code: 'REDELEGATION_START_REQUIRED'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)
+    validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)
+    Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)
+    control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)
+    authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)
+    addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video.test.mjs:133:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 6
+# fail 23
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3438.586246

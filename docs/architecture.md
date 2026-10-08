@@ -316,3 +316,15 @@ Alpha图片路径可从显式文件或实际可用的本地/免费/订阅/付费
 内容仍落同一 `blobs/<sha256>`，原字节不转换。本地清单与生成清单使用不同schema及来源表示，均复用text/v1 Revision、决定和Selection。工作区分列本地图片候选与原fake生成批次，不声称已有通用Asset管理或跨生产来源的统一选片器。`rejectRevision`复用既有可信确认和decisions，无新状态表；采用检查最后一次批准/拒用，拒用不撤销既有Selection。
 
 backup按v14精确schema封装两表及其content_hash闭包，接收关系/字节验证在创建、核验和恢复均执行；v1～v13旧包仍按自身schema恢复，首次可写Core打开增量升级。文件先落盘、业务后提交，沿用未引用/pending内容保全规则，不声称文件系统和SQLite是单一事务。验证范围见[delivery](delivery.md#p4a-真实图片入口与provider资格)，结果状态只由CURRENT及新目标证据说明。
+
+## P4b-01 视频最小实现
+
+[video.mjs](../src/video.mjs)增加 v15 冻结批次/需求目标/接收三表。Core 命令与查询分派加性接入；原 `media.mjs` 的绑定、提交输入、字节接收、Revision 与人审校验接缝按已登记目标分派视频。视频专用配置/清单与 PNG 合同隔离，底层内容库、事务、幂等、候选和采用仍共用。`reconcileVideoSubmission` 复用原 controlled dispatch/event/lease/额度，仅核对应模态；图像命令和历史事件保留原名及语义。
+
+[video-codec.mjs](../src/video-codec.mjs)调用现有本机 ffprobe/ffmpeg，使用私有临时字节文件、固定 mov demuxer、file 协议白名单、关闭外部 data reference、无 shell、15 秒进程超时与有界输出。先验证顶层 MP4 box 完整性，再读单流信息，最后严格解码全部帧并校验 framehash 的尺寸/时间戳/帧数；只保存原字节与探测事实，不把转换后的文件冒充原视频。Node 不缓存解码帧，hash 输出有界；本机 synthetic 生成器编码真实变化的 RGB 帧，供应商 fixture 中不造假 MP4 文件头。工具由受信宿主 PATH 或 WORKBENCH_FFMPEG/WORKBENCH_FFPROBE 选择，不从请求取路径；发行打包未冻结，验收记录实际版本/可执行文件 hash，不新增 npm 包。
+
+[video-runner.mjs](../src/video-runner.mjs)准备准确 ContextSnapshot/有界 Run 和只查询的对账；[fake-video-provider.mjs](../src/fake-video-provider.mjs)以独立合成供应商账本模拟受理、丢回执、查询、取消与晚到。只有受信宿主持 Core/授权/lease，执行器仅得冻结输入。账本是测试远端，不在项目备份内，也不承载项目任务状态。没有真实网络实现或真实 provider 资格声明。
+
+[workspace-videos.mjs](../src/workspace-videos.mjs)与 [/videos](../web/videos.html)使用既有本机会话及 controlAgent/executeAgent 权限；准确需求选择、局部授权/重做、单候选 HTML video 播放、比较与人审均消费原 Core。媒体以同源接收的字节构造 Blob URL，CSP 仅额外允许 media-src blob，不允许远端视频下载。该页是候选检查入口，不承担连续看片、声音、时间线或 EditPlan。
+
+backup 精确 schema 白名单扩至 v15，视频 content_hash 沿原全部 blob 闭包；新旧控制/任务/图像/视频/人审事实和字节逐项验证。迁移在原 BEGIN IMMEDIATE、项目身份及锁后版本复核中只增加空结构，不修改旧锁/sidecar。可靠性覆盖领取竞争/结果重放、同 head 冲突、受理后进程死亡、文件及数据库故障、v14 已填充图片/unknown 升级、双形态 OS 隔离恢复后继续视频与人审；不机械重跑无关原 P0 百轮/P1f/P2i。

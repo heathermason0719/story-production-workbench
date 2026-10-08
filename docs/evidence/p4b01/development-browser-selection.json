@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "scenarios": [],
+  "error": {
+    "message": "Unterminated template (1:5)",
+    "stack": "SyntaxError: Unterminated template (1:5)\n    at pp$4.raise (node:internal/deps/acorn/acorn/dist/acorn:3766:15)\n    at pp.readTmplToken (node:internal/deps/acorn/acorn/dist/acorn:6020:49)\n    at pp.tryReadTemplateToken (node:internal/deps/acorn/acorn/dist/acorn:5997:12)\n    at types.q_tmpl [as override] (node:internal/deps/acorn/acorn/dist/acorn:2447:69)\n    at pp.nextToken (node:internal/deps/acorn/acorn/dist/acorn:5472:50)\n    at pp.next (node:internal/deps/acorn/acorn/dist/acorn:5434:10)\n    at pp.getToken (node:internal/deps/acorn/acorn/dist/acorn:5438:10)\n    at Object.next (node:internal/deps/acorn/acorn/dist/acorn:5449:32)\n    at getFirstExpression (node:internal/errors/error_source:83:14)\n    at getErrorSourceExpression (node:internal/errors/error_source:159:10)"
+  }
+}

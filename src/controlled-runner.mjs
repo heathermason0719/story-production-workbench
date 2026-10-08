@@ -36,7 +36,7 @@ export async function runControlledStep({core,projectId,policy,workId,workerId,e
       payload={...own,output:observed.output,sources:core.query({type:'executionRun',projectId,runId:a.runId}).workItems.find(w=>w.workId===workId).sources,usage:observed.usage,provenance:observed.provenance};
       try {if(observed.bytes)host.observeMedia(command('observeControlledResult',payload),observed.bytes);else call(observed.status==='succeeded'?'observeControlledResult':'observeControlledPartial',payload);}
       catch(error) {
-        if(!/^(?:INVALID_IMAGE|UNSUPPORTED_IMAGE|MEDIA_CONTENT|MEDIA_PROVENANCE|INVALID_MEDIA)/.test(error.code??'')&&!['AUTHORIZATION_OUTPUT_LIMIT','CANDIDATE_SOURCE_MISMATCH','EXECUTOR_PROVENANCE_MISMATCH','INVALID_CANDIDATE_OUTPUT','INVALID_USAGE'].includes(error.code))throw error;
+        if(!/^(?:INVALID_IMAGE|UNSUPPORTED_IMAGE|INVALID_VIDEO|UNSUPPORTED_VIDEO|VIDEO_BOUNDS|MEDIA_CONTENT|MEDIA_PROVENANCE|INVALID_MEDIA)/.test(error.code??'')&&!['AUTHORIZATION_OUTPUT_LIMIT','CANDIDATE_SOURCE_MISMATCH','EXECUTOR_PROVENANCE_MISMATCH','INVALID_CANDIDATE_OUTPUT','INVALID_USAGE'].includes(error.code))throw error;
         const diagnostic=error.code??'RESULT_OBSERVATION_FAILED';
         // An invalid bounded result is a recorded failure; an interrupted
         // producer remains unknown even when its partial output is rejected.

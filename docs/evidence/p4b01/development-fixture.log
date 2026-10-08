@@ -1,0 +1,134 @@
+TAP version 13
+# (node:13160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P3b two independent proposals exact repeated dialogue and human adoption false
+ok 1 - P3b two independent proposals exact repeated dialogue and human adoption false
+  ---
+  duration_ms: 383.251325
+  type: 'test'
+  ...
+# Subtest: P3b two independent proposals exact repeated dialogue and human adoption true
+ok 2 - P3b two independent proposals exact repeated dialogue and human adoption true
+  ---
+  duration_ms: 346.471878
+  type: 'test'
+  ...
+# Subtest: P3b rejects wrong scope references repeated text misbinding and generic revision bypass
+ok 3 - P3b rejects wrong scope references repeated text misbinding and generic revision bypass
+  ---
+  duration_ms: 66.925775
+  type: 'test'
+  ...
+# Subtest: P3b atomic proposal rollback replay and concurrent old-head writers
+ok 4 - P3b atomic proposal rollback replay and concurrent old-head writers
+  ---
+  duration_ms: 405.251674
+  type: 'test'
+  ...
+# Subtest: P3b populated v11 upgrade and original backup preserve P3a and P0 history
+ok 5 - P3b populated v11 upgrade and original backup preserve P3a and P0 history
+  ---
+  duration_ms: 397.138822
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=104
+# Subtest: P3b registry migration failure concurrency and missing closure fail explicitly
+not ok 6 - P3b registry migration failure concurrency and missing closure fail explicitly
+  ---
+  duration_ms: 194.243607
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/audiovisual.test.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    15 !== 14
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 14
+  actual: 15
+  operator: 'strictEqual'
+  stack: |-
+    Proxy.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/support.mjs:10:48)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/audiovisual.test.mjs:30:181)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# (node:13161) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: context freezes adopted baseline, exploration, provenance and synthetic historical basis without altering P1
+ok 7 - context freezes adopted baseline, exploration, provenance and synthetic historical basis without altering P1
+  ---
+  duration_ms: 142.342391
+  type: 'test'
+  ...
+# Subtest: context diagnostics locate cross-project, missing, wrong revision, stale adoption and unknown schemas
+ok 8 - context diagnostics locate cross-project, missing, wrong revision, stale adoption and unknown schemas
+  ---
+  duration_ms: 65.26414
+  type: 'test'
+  ...
+# Subtest: context bounded full, excerpt, omission and sourced summary remain explicit
+ok 9 - context bounded full, excerpt, omission and sourced summary remain explicit
+  ---
+  duration_ms: 85.749538
+  type: 'test'
+  ...
+# Subtest: context zero Episode and 60 Episode local scope never load unrelated bodies
+ok 10 - context zero Episode and 60 Episode local scope never load unrelated bodies
+  ---
+  duration_ms: 640.546398
+  type: 'test'
+  ...
+# Subtest: context unknown content schema, missing and corrupt blobs produce diagnostic snapshots
+ok 11 - context unknown content schema, missing and corrupt blobs produce diagnostic snapshots
+  ---
+  duration_ms: 79.031429
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=135
+# Subtest: context immutable records, transaction rollback and fresh process replay/rebuild
+ok 12 - context immutable records, transaction rollback and fresh process replay/rebuild
+  ---
+  duration_ms: 338.772324
+  type: 'test'
+  ...
+# Subtest: context v6 populated upgrade and old backup preserve all P0 P1 facts and bytes
+not ok 13 - context v6 populated upgrade and old backup preserve all P0 P1 facts and bytes
+  ---
+  duration_ms: 90.007287
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/context.test.mjs:123:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    15 !== 14
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 14
+  actual: 15
+  operator: 'strictEqual'
+  stack: |-
+    Proxy.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/support.mjs:10:48)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/context.test.mjs:130:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: context backup retains snapshots and rejects broken relationships, rewritten text and sensitive basis
+ok 14 - context backup retains snapshots and rejects broken relationships, rewritten text and sensitive basis
+  ---
+  duration_ms: 183.351848
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 12
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1948.293133

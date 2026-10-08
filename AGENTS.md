@@ -238,3 +238,18 @@ npm run evidence:p4a09 -- <新的结果目录>
 `evidence:p4a09`运行本包、相关P4a及当前全套（含P2/P3）、五项既有核心smoke、语法、双形态真实Chrome文件选择/候选/人审/宿主进程强退重开、OS禁原根禁网络及仅localhost恢复并继续原接收/人审和旧fake任务，以及本包隔离变异。需要已有Chrome、loopback与macOS sandbox-exec宿主权限，不跳gate。升级fixture剥离新增v14空表以保留其原旧库语义；旧P0～P4a证据/验收脚本不覆盖或重绑定。v13首次升级/DDL、八进程接收重放、双写者CAS、文件写入/fsync/rename、目标/Revision/来源/收据/事件及缺失损坏闭包按实际风险验证；未改变旧锁/sidecar，不机械重跑旧P0百轮/P1f/P2i组合。`check`加查local-images，仍只检查语法。
 
 本包自动验收仅使用明确合成PNG，输出区分工程PASS与真实样例pending。禁止把这些图片或浏览器截图当作真实创作样例；没有两份明确获准材料时完成独立工程验证并保留最终材料gate，不自行寻找、下载或生成替代素材。真实服务始终不调用，原P4a-08保持其历史pending。新结果目录必须不存在；已保存的结果/失败日志/截图不覆盖。
+
+P4b-01 视频在 `src/video.mjs`、`src/video-codec.mjs`、`src/video-runner.mjs`、`src/fake-video-provider.mjs`、`src/workspace-videos.mjs` 与 `web/videos.*`。schema v15 仅加不可变视频目标/批次/接收，原 Run/WorkItem/Attempt/额度/unknown/取消/人审与内容库保持唯一事实源。
+
+```sh
+node --test tests/video*.test.mjs tests/workspace-videos.test.mjs
+node docs/evidence/p4b01/browser.mjs [新的截图目录]
+node docs/evidence/p4b01/demo.mjs
+npm run evidence:p4b01 -- <新的结果目录>
+```
+
+视频需要已有本机 ffmpeg/ffprobe（受信 PATH，或 WORKBENCH_FFMPEG/WORKBENCH_FFPROBE），缺失明确报错，不安装或用伪文件头降级。首版仅静音单流 MP4/H.264/yuv420p、2～640 偶数宽高、1～30 fps、1～300 帧、最长10秒/16 MiB；工作区固定 fake 的两秒小视频。无图片生成前置，未支持图片参考策略，不接受路径/URL/真实 provider/凭据注入。
+
+`evidence:p4b01` 在新目录记录本包、相关 P2/P3/P4a/P4a-09、当前全套、五项核心 smoke、语法、双形态真实 Chrome 比较/拒用/批准采用/重开、混合图像与视频事实的禁原根禁网络/仅localhost恢复，以及临时副本变异。需要 Chrome 和 macOS sandbox-exec 宿主能力，不跳 gate。覆盖双 worker、八进程结果/批次重放、同 head 竞争、受理后 SIGKILL、同授权重试/cap、媒体落盘/事务/DDL 和已填充 v14 四进程升级；未改旧锁/sidecar，不机械重跑 P0 百轮/P1f/P2i。check 新增视频源码/web 语法，仍不是 lint/build。历史验收脚本/日志不覆盖，旧版本测试夹具只剥离新增空表以保持其原版本语义。
+
+视频生成字节为合成工程 fixture，验收分列工程 PASS、真实视频 provider 资格 pending 和 Alpha 未完成。不启用真实服务、不外发作品、不自动继续人声或 P4b-02；真实路径及材料/费用须另获授权。恢复不复制合成供应商账本/凭据，不让 unknown 自动重发；新操作由新本机宿主显式委派/授权。

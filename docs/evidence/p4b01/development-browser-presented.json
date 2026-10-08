@@ -1,0 +1,140 @@
+{
+  "passed": true,
+  "scenarios": [
+    {
+      "serial": false,
+      "targets": 2,
+      "candidates": 3,
+      "previousSelection": "20c53ff1-9750-45e8-8569-3ecc169dbb39",
+      "finalSelection": "82a646cd-3464-4ca6-946d-a2bf8b7789f1",
+      "rejectApproveAdoptSeparate": true,
+      "decodedFrames": [
+        {
+          "first": [
+            40,
+            63,
+            245,
+            255
+          ],
+          "last": [
+            249,
+            159,
+            68,
+            255
+          ],
+          "width": 64,
+          "height": 48,
+          "duration": 2
+        },
+        {
+          "first": [
+            127,
+            117,
+            105,
+            255
+          ],
+          "last": [
+            74,
+            206,
+            177,
+            255
+          ],
+          "width": 64,
+          "height": 48,
+          "duration": 2
+        },
+        {
+          "first": [
+            75,
+            15,
+            60,
+            255
+          ],
+          "last": [
+            24,
+            104,
+            129,
+            255
+          ],
+          "width": 64,
+          "height": 48,
+          "duration": 2
+        }
+      ],
+      "localRedoOnly": true,
+      "actualMP4Decoded": true,
+      "reopened": true
+    },
+    {
+      "serial": true,
+      "targets": 2,
+      "candidates": 3,
+      "previousSelection": "39ec3f9b-8c47-4b37-92ae-8f66188547bc",
+      "finalSelection": "a097bed3-9461-49ca-8f5c-59c65be67158",
+      "rejectApproveAdoptSeparate": true,
+      "decodedFrames": [
+        {
+          "first": [
+            4,
+            24,
+            31,
+            255
+          ],
+          "last": [
+            207,
+            112,
+            106,
+            255
+          ],
+          "width": 64,
+          "height": 48,
+          "duration": 2
+        },
+        {
+          "first": [
+            193,
+            66,
+            66,
+            255
+          ],
+          "last": [
+            138,
+            155,
+            136,
+            255
+          ],
+          "width": 64,
+          "height": 48,
+          "duration": 2
+        },
+        {
+          "first": [
+            151,
+            28,
+            110,
+            255
+          ],
+          "last": [
+            96,
+            117,
+            187,
+            255
+          ],
+          "width": 64,
+          "height": 48,
+          "duration": 2
+        }
+      ],
+      "localRedoOnly": true,
+      "actualMP4Decoded": true,
+      "reopened": true
+    }
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/154.0.8037.99",
+    "revision": "@45889d77830582727fe00dbfd614bcb7aac35caa",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+    "jsVersion": "15.4.80.20"
+  }
+}

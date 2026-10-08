@@ -1,3 +1,4 @@
+import { workspaceVideos } from './workspace-videos.mjs';
 import { workspaceImages } from './workspace-images.mjs';
 import { workspaceAV } from './workspace-av.mjs';
 import { createServer } from 'node:http';
@@ -40,6 +41,8 @@ function validatePolicy(policy) {
 }
 const resources={
   '/':['../web/workspace.html','text/html; charset=utf-8'],
+  '/videos':['../web/videos.html','text/html; charset=utf-8'],
+  '/videos.js':['../web/videos.js','text/javascript; charset=utf-8'],
   '/images':['../web/images.html','text/html; charset=utf-8'],
   '/images.js':['../web/images.js','text/javascript; charset=utf-8'],
   '/av':['../web/av.html','text/html; charset=utf-8'],
@@ -68,6 +71,7 @@ export async function startWorkspace({root,policy,avRuntime}) {
   const agent=workspaceAgent(core,policy.projects);
   const av=workspaceAV(core,policy.projects,avRuntime);
   const images=workspaceImages(core,policy.projects);
+  const videos=workspaceVideos(core,policy.projects);
   let origin;
   const command=(e,type,payload,commandId=newId())=>({projectId:e.projectId,commandId,type,expectedVersion:null,payload});
   function cancel(reviewId) {
@@ -80,6 +84,7 @@ export async function startWorkspace({root,policy,avRuntime}) {
     function scope(p) {const e=entry(p.projectId);id(p.objectId);core.query({projectId:p.projectId,type:'document',objectId:p.objectId});return e;}
     function allow(e,action){if(!e.actions.includes(action))fail('ACTION_NOT_ALLOWED');}
 
+    if(path.startsWith('/api/video-'))return videos.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/image-'))return images.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/av-'))return av.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/agent-'))return agent.api(path,p,entry(p.projectId));
@@ -150,7 +155,7 @@ export async function startWorkspace({root,policy,avRuntime}) {
   const server=createServer(async(req,res)=>{
     const send=(status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(value));};
     res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
-    res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
+    res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; media-src blob:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
     try {
       if(req.headers.host!==new URL(origin).host) fail('FORBIDDEN');
       const pathname=new URL(req.url,origin).pathname;
@@ -182,6 +187,7 @@ export async function startWorkspace({root,policy,avRuntime}) {
   const sessions=[...identities].map(([key,i])=>({actorId:i.actorId,url:origin+'/#'+key}));
   return {url:sessions[0].url,sessions,close:async()=>{
     await images.close();
+    await videos.close();
     await av.close();
     await agent.close();
     for(const key of pending.keys()) cancel(key);

@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "scenarios": [],
+  "error": {
+    "message": "REDELEGATION_START_REQUIRED",
+    "stack": "Error: REDELEGATION_START_REQUIRED\n    at fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)\n    at validateControlCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/control.mjs:48:88)\n    at validateCommand (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:40:60)\n    at #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:391:23)\n    at Object.execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:325:27)\n    at control (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:18:139)\n    at authorize (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:23:5)\n    at addVideoFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/video-fixture.mjs:27:22)\n    at async file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4b01/demo.mjs:16:10"
+  }
+}

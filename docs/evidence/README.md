@@ -669,3 +669,16 @@ python3 -B docs/evidence/verify.py
 [最终治理检查](p4a09/governance-final.json)退出1，仅既有供体根`.DS_Store`散列/mtime差异；其他248项一致，Markdown本地文件链接无错误。本轮不改供体、`.DS_Store`或历史基线，不宣称整体供体保全PASS。没有真实模型/媒体调用、外发/上传、用户资产迁移或commit/push/merge/tag/deploy；没有额外生成或下载图片以伪装真实样例。工程外最终仅待两份明确获准真实创作PNG及使用/来源声明，再在两种形态复现作品链与隔离恢复。
 
 **2026-10-08真实材料补验（历史工程证据不覆盖）**：[补验JSON](p4a09/real-material-acceptance.json)独立记录用户自行以Image 2.5生成并声明许可的两份真实创作PNG。短片/连载各由真人通过`/images`完成同需求两候选、拒用、重新批准及采用，现行采用B、旧A/决定保留，两份接收字节散列与实际素材相符；短片还完成宿主重启读取。每种作品在全禁网络/禁原项目与仅localhost/禁原项目下独立恢复，各44表/13份内容逐项一致；恢复副本继续接收、批准和采用真实图片。四组隔离脚本退出0；首次隔离探针因误查存储根而非项目目录得到ENOENT，修正探针后四组重跑通过，非产品恢复故障。原A含有效`bKGD`块、当前接收器拒绝；使用仅去掉该块且IDAT字节不变的兼容副本，原文件未改，兼容性缺口留待窄修。原[工程结果](p4a09/acceptance/results.json)仍保留当时`realCreativeSamples=false/gatePassed=false`，新补验仅据独立证据令**P4a-09新gate通过**；原P4a-08付费图像provider资格继续pending，P4b/P5a及完整Alpha未成立。
+
+
+## E35 P4b-01 视频最小生产纵向链
+
+[最终统一结果](p4b01/acceptance-20261008/results.json)工程PASS，真实视频provider资格pending，Alpha未就绪。207个实际实现/测试/合同/验收脚本散列在运行期间不变；[最终审计与工具指纹](p4b01/final-audit.json)复核交付时散列、独立审查、Git HEAD与旧证据保全。[复现入口及gate](p4b01/README.md)，双作品Chrome截图见[短片](p4b01/acceptance-20261008/screens/short.png)、[连载](p4b01/acceptance-20261008/screens/serial.png)。
+
+32项本包/381次计数断言、69项相关P2/P3/图像回归/1083次、当前全套316项/3409次、五项核心smoke/42次全部通过，0失败/跳过；六项隔离变异检出。真实H.264 MP4全帧解码拒绝伪头/PNG/空轨/损坏/截断/越界；正常、同授权重试及耗尽、双worker/八进程重放/双写者CAS、受理后SIGKILL、unknown不重发、取消晚到及各落盘/事务/DDL故障通过。schema v15只加三张媒体事实表，旧任务/额度/人审事实源不变。
+
+双作品Chrome各完成两准确Shot需求/三候选、局部重做、预览/拒用/重新批准采用、旧采用及无关镜头保留、关页/服务重开；实际呈现首末帧像素不同。双作品×全禁网络/仅localhost四组禁原根新目录恢复各47表/26个blob，完整事实/字节/hash/准确查询一致，原图像与视频succeeded/unknown/cancel_requested/late保留，恢复后新授权继续视频及人审。原生成图像/本地图片浏览器及P4a-09/P2f恢复亦通过；没有重跑无关旧P0百轮或P1f/P2i组合。
+
+[首次结果](p4b01/acceptance/results.json)保留实际UI刷新竞态：打开人审弹窗同时刷新候选，与确认刷新交叠可能恢复旧勾选。修复后慢媒体读取验证开弹窗不启动刷新，委派/授权/执行前后选择保持准确。[第二次结果](p4b01/acceptance-final/results.json)中局部重做已通过，但UI采样仅等seeked偶发早于帧呈现；改验收脚本等待requestVideoFrameCallback，产品不因采样限制修改。两次失败不覆盖，不伪装成最终通过记录。
+
+[治理校验](p4b01/governance-final.json)保留既有供体根`.DS_Store`差异，其他248项一致，本地Markdown链接无错误；本轮不修改供体或历史基线，不宣称整体供体保全PASS。没有真实生成调用、真实材料外发、用户资产迁移或commit/push/merge/tag/deploy。停在P4b-01；人声、非人声素材生产、EditPlan、完整看片器和真实视频供应商验证均未包含。

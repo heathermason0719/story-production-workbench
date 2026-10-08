@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "syntheticOnly": true,
+  "scenarios": [
+    {
+      "serial": false,
+      "mode": "offline",
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-yHfKNc\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4b01/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4b01-restore-DbhbSX/false-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4b01-restore-DbhbSX/false-offline",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-yHfKNc/cbb73675-624f-4fe6-8468-b2b34718ba5f",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4b01-restore-DbhbSX/false-expected.json",
+        "offline"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"mode\":\"offline\",\"originalReadDenied\":true,\"network\":\"denied\",\"tables\":47,\"blobs\":26,\"statuses\":[\"cancel_requested\",\"late\",\"succeeded\",\"succeeded\",\"succeeded\",\"unknown\",\"unknown\"],\"allFactsAndBytesEqual\":true,\"continuedVideoExecutionAndReview\":true,\"oldImageFactsUnchanged\":true,\"syntheticOnly\":true}\n",
+      "stderr": "(node:19252) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "serial": false,
+      "mode": "workspace",
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-yHfKNc\"))(allow network-inbound (local ip \"localhost:*\"))(allow network-outbound (remote ip \"localhost:*\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4b01/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4b01-restore-DbhbSX/false-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4b01-restore-DbhbSX/false-workspace",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-yHfKNc/cbb73675-624f-4fe6-8468-b2b34718ba5f",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4b01-restore-DbhbSX/false-expected.json",
+        "workspace"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"mode\":\"workspace\",\"originalReadDenied\":true,\"network\":\"localhost-only\",\"tables\":47,\"blobs\":26,\"statuses\":[\"cancel_requested\",\"late\",\"succeeded\",\"succeeded\",\"succeeded\",\"unknown\",\"unknown\"],\"allFactsAndBytesEqual\":true,\"continuedVideoExecutionAndReview\":true,\"oldImageFactsUnchanged\":true,\"syntheticOnly\":true}\n",
+      "stderr": "(node:19473) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "serial": true,
+      "mode": "offline",
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-gtovqx\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4b01/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4b01-restore-DbhbSX/true-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4b01-restore-DbhbSX/true-offline",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-gtovqx/e1e49458-c3a1-4e1d-9913-e40efa454119",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4b01-restore-DbhbSX/true-expected.json",
+        "offline"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"mode\":\"offline\",\"originalReadDenied\":true,\"network\":\"denied\",\"tables\":47,\"blobs\":26,\"statuses\":[\"cancel_requested\",\"late\",\"succeeded\",\"succeeded\",\"succeeded\",\"unknown\",\"unknown\"],\"allFactsAndBytesEqual\":true,\"continuedVideoExecutionAndReview\":true,\"oldImageFactsUnchanged\":true,\"syntheticOnly\":true}\n",
+      "stderr": "(node:19874) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "serial": true,
+      "mode": "workspace",
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-gtovqx\"))(allow network-inbound (local ip \"localhost:*\"))(allow network-outbound (remote ip \"localhost:*\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p4b01/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4b01-restore-DbhbSX/true-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4b01-restore-DbhbSX/true-workspace",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-gtovqx/e1e49458-c3a1-4e1d-9913-e40efa454119",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p4b01-restore-DbhbSX/true-expected.json",
+        "workspace"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"mode\":\"workspace\",\"originalReadDenied\":true,\"network\":\"localhost-only\",\"tables\":47,\"blobs\":26,\"statuses\":[\"cancel_requested\",\"late\",\"succeeded\",\"succeeded\",\"succeeded\",\"unknown\",\"unknown\"],\"allFactsAndBytesEqual\":true,\"continuedVideoExecutionAndReview\":true,\"oldImageFactsUnchanged\":true,\"syntheticOnly\":true}\n",
+      "stderr": "(node:19993) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    }
+  ]
+}

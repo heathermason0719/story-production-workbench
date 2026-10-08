@@ -1,0 +1,26 @@
+(node:35589) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+before delegate [
+  { id: '464e2f28-6190-4c2f-b500-cb408208e920', checked: true },
+  { id: '97a2e482-3244-4fc7-a360-1a113a6e351a', checked: false }
+]
+after delegate [
+  { id: '464e2f28-6190-4c2f-b500-cb408208e920', checked: true },
+  { id: '97a2e482-3244-4fc7-a360-1a113a6e351a', checked: false }
+]
+before authorize [
+  { id: '464e2f28-6190-4c2f-b500-cb408208e920', checked: true },
+  { id: '97a2e482-3244-4fc7-a360-1a113a6e351a', checked: false }
+]
+after authorize [
+  { id: '464e2f28-6190-4c2f-b500-cb408208e920', checked: true },
+  { id: '97a2e482-3244-4fc7-a360-1a113a6e351a', checked: false }
+]
+before start [
+  { id: '464e2f28-6190-4c2f-b500-cb408208e920', checked: true },
+  { id: '97a2e482-3244-4fc7-a360-1a113a6e351a', checked: false }
+]
+after start [
+  { id: '464e2f28-6190-4c2f-b500-cb408208e920', checked: true },
+  { id: '97a2e482-3244-4fc7-a360-1a113a6e351a', checked: false }
+]
