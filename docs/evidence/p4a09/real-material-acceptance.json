@@ -1,0 +1,123 @@
+{
+  "schema": "p4a09-real-material-acceptance/v1",
+  "observedOn": "2026-10-08",
+  "implementationHead": "3f48391",
+  "evidenceRole": "Supplemental real-material acceptance; does not rewrite historical synthetic engineering evidence.",
+  "historicalEngineeringResult": "acceptance/results.json",
+  "summary": {
+    "realCreativeSamples": true,
+    "realMaterialGatePassed": true,
+    "p4a09GatePassed": true,
+    "engineeringGatePreviouslyPassed": true,
+    "originalP4a08RealProviderGate": "pending",
+    "alphaEngineeringReady": false,
+    "actualImageGenerationAPICallsDuringAcceptance": 0
+  },
+  "materials": {
+    "creatorClaim": "User explicitly stated both inputs were self-generated using Image 2.5 and permitted local functional tests.",
+    "permissionBasis": "User-declared permission; not independent legal verification",
+    "a": {
+      "originalSha256": "be24bec04d8b6aa43e662fb4950483af3ec6b0de32d52bd3bd3d452f3b973d23",
+      "importedSha256": "c7ed91a9e8924141f8602e0a7851eb39a049f07b1a6c49b439d895694c5a6280",
+      "bytes": 277465,
+      "width": 1600,
+      "height": 1080,
+      "conversion": "Original user-provided PNG contained standard bKGD ancillary chunk rejected by current receiver. A lossless compatibility copy omitting bKGD only was actually imported.",
+      "preservedIDATSha256": "a8b6218456bba76e25ec1c6093a2dfa830c67a892e2ebd64ba24d30cf694f6bf",
+      "originalSourceModified": false
+    },
+    "b": {
+      "importedSha256": "70e828697d6c70bd9fe1d1404efef4d649779d63e6e3e974024995ed310ca884",
+      "bytes": 2122237,
+      "width": 1448,
+      "height": 1086,
+      "importedWithoutConversion": true
+    },
+    "fileContentsAndPrivateSourcePathsCommitted": false
+  },
+  "observedLive": {
+    "short": {
+      "targetId": "fe1111f3-9f67-46e0-a758-b8da73abeb0e",
+      "aRevisionId": "713cb11c-2704-450e-b487-27616853fee3",
+      "bRevisionId": "b3c43af5-bb9e-4d96-a75a-7f342852c259",
+      "finalAdoptedRevisionId": "b3c43af5-bb9e-4d96-a75a-7f342852c259",
+      "receivedCandidates": 2,
+      "history": "A approved/adopted; B previewed/rejected then approved/adopted; A retained.",
+      "realBytesMatchOriginalDeclaredHashes": true,
+      "applicationHostRestartAndRequeryPassed": true
+    },
+    "serial": {
+      "targetId": "d2a27085-5573-4490-8de6-1d38f12e2a86",
+      "aRevisionId": "615af687-5b66-4026-b53f-8d26494ecd94",
+      "bRevisionId": "a1a1f435-80de-4bf9-bd03-b7ad088178ed",
+      "finalAdoptedRevisionId": "a1a1f435-80de-4bf9-bd03-b7ad088178ed",
+      "receivedCandidates": 2,
+      "history": "A approved/adopted; B previewed/rejected then approved/adopted; A retained.",
+      "realBytesMatchOriginalDeclaredHashes": true
+    }
+  },
+  "independentIsolation": {
+    "code": "macOS sandbox-exec; source project directory read denied; offline means all network denied; workspace means localhost only",
+    "runCommand": "node <private-test-session>/run-real-recovery.mjs",
+    "scriptSha256": {
+      "runner": "a07989876bc400f162dc5f8094a48da0552d63faf50c154f04cf3fbd5cc99a14",
+      "isolatedVerifier": "09969ed508dfdf2b531880d6a8d7d2d9281c6703e518db5d97d8b58a4b05b152"
+    },
+    "correctedRun": "2026-10-08T04:29:06.755Z",
+    "scenes": [
+      {
+        "project": "short",
+        "mode": "offline",
+        "exitCode": 0,
+        "tables": 44,
+        "contentObjects": 13,
+        "passed": true
+      },
+      {
+        "project": "short",
+        "mode": "localhost-only",
+        "exitCode": 0,
+        "tables": 44,
+        "contentObjects": 13,
+        "passed": true
+      },
+      {
+        "project": "serial",
+        "mode": "offline",
+        "exitCode": 0,
+        "tables": 44,
+        "contentObjects": 13,
+        "passed": true
+      },
+      {
+        "project": "serial",
+        "mode": "localhost-only",
+        "exitCode": 0,
+        "tables": 44,
+        "contentObjects": 13,
+        "passed": true
+      }
+    ],
+    "assertions": {
+      "backupCreateAndVerifyPassed": true,
+      "sourceProjectReadBlocked": true,
+      "restoredDatabaseTablesEqual": true,
+      "restoredAllStoredContentBytesEqual": true,
+      "twoOriginalCandidatesAndFinalBSelectionRetainedBeforeContinuation": true,
+      "restoredNewIndependentHumanSession": true,
+      "originalRealImageBytesReimportedAsThirdCandidateInRestoreCopy": true,
+      "postRestoreHumanApprovalAndAdoptionPassed": true,
+      "resumedImageBytesHashEqual": true,
+      "originalProjectUntouchedByRestoreContinuation": true
+    },
+    "initialHarnessFailure": "A first test run exited 1 because the test harness checked a nonexistent database path at storage-root level (ENOENT). It was corrected to the original project directory. Four fresh scenarios then exited 0. The first failure was not a product restore failure.",
+    "privateScriptAndBackupCopiesKeptOutsideRepository": true
+  },
+  "evidenceLimits": [
+    "Historical acceptance/results.json remains engineering-only with gatePassed=false; its results were not overwritten. The new supplemental material evidence closes the new P4a-09 material gate.",
+    "The real-user-test projects had no previously submitted fake/unknown/cancel tasks; their mixed restoration is separately verified by the original E34 synthetic engineering acceptance on the same implementation.",
+    "The original A PNG with bKGD was rejected despite being a valid PNG. Only the documented compatibility copy passed; this is an observed PNG-profile limitation to consider in targeted repair.",
+    "Permission/source are user declarations, not independently authenticated provider identity or copyright adjudication.",
+    "No provider qualification, video generation, voice production or full Alpha Engineering Ready is implied."
+  ]
+}
