@@ -57,6 +57,7 @@ export function executeCreation(db,c) {
     for(const table of ['audio_targets','local_audio_targets'])if(isDocument&&db.prepare('SELECT 1 FROM sqlite_master WHERE name=?').get(table)&&db.prepare(`SELECT 1 FROM ${table} WHERE object_id=?`).get(objectId))fail('MEDIA_SCOPE_IMMUTABLE');
     if(isDocument&&db.prepare("SELECT 1 FROM sqlite_master WHERE name='image_targets'").get()&&db.prepare('SELECT 1 FROM image_targets WHERE object_id=?').get(objectId))fail('MEDIA_SCOPE_IMMUTABLE');
     if(isDocument&&db.prepare("SELECT 1 FROM sqlite_master WHERE name='av_documents'").get()){const av=db.prepare('SELECT episode_id FROM av_documents WHERE object_id=?').get(objectId);if(av&&av.episode_id!==p.episodeId)fail('AV_SCOPE_IMMUTABLE');}
+    if(isDocument&&db.prepare("SELECT 1 FROM sqlite_master WHERE name='edit_documents'").get()){const edit=db.prepare('SELECT episode_id FROM edit_documents WHERE object_id=?').get(objectId);if(edit&&edit.episode_id!==p.episodeId)fail('EDIT_SCOPE_IMMUTABLE');}
     if(current.version!==c.expectedVersion) fail('VERSION_CONFLICT',{currentVersion:current.version});
   }
   if(!isDocument && db.prepare('SELECT object_id FROM episode_positions WHERE position=? AND object_id<>?').get(p.position,objectId)) fail('EPISODE_POSITION_CONFLICT');

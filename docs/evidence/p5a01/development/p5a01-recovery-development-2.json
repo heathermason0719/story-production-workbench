@@ -1,0 +1,5336 @@
+{
+  "passed": true,
+  "syntheticOnly": true,
+  "scenarios": [
+    {
+      "serial": false,
+      "mode": "offline",
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-aB9bcY\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p5a01/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p5a01-restore-Jbi9OG/false-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p5a01-restore-Jbi9OG/false-offline",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-aB9bcY/bf4b4973-d8bd-495b-8b16-656c7acb2d09",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p5a01-restore-Jbi9OG/false-expected.json",
+        "offline"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"passed\": true,\n  \"mode\": \"offline\",\n  \"serial\": false,\n  \"originalReadDenied\": true,\n  \"network\": \"denied\",\n  \"schema\": 17,\n  \"tables\": 53,\n  \"blobs\": 23,\n  \"allFactsAndBytesEqualBeforeContinue\": true,\n  \"oldMediaCandidatesAndPlanRegistryUnchanged\": true,\n  \"oldCredentialsRejected\": true,\n  \"continuedRevision\": true,\n  \"playback\": null\n}\n",
+      "stderr": "(node:29765) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "playback": null,
+      "browser": null
+    },
+    {
+      "serial": false,
+      "mode": "workspace",
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-aB9bcY\"))(allow network-inbound (local ip \"localhost:*\"))(allow network-outbound (remote ip \"localhost:*\"))(allow network-bind (local ip \"localhost:*\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p5a01/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p5a01-restore-Jbi9OG/false-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p5a01-restore-Jbi9OG/false-workspace",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-aB9bcY/bf4b4973-d8bd-495b-8b16-656c7acb2d09",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p5a01-restore-Jbi9OG/false-expected.json",
+        "workspace"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"passed\": true,\n  \"mode\": \"workspace\",\n  \"serial\": false,\n  \"originalReadDenied\": true,\n  \"network\": \"localhost-only\",\n  \"schema\": 17,\n  \"tables\": 53,\n  \"blobs\": 23,\n  \"allFactsAndBytesEqualBeforeContinue\": true,\n  \"oldMediaCandidatesAndPlanRegistryUnchanged\": true,\n  \"oldCredentialsRejected\": true,\n  \"continuedRevision\": true,\n  \"playback\": null\n}\n",
+      "stderr": "(node:29880) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "playback": {
+        "samples": [
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 0,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 0,
+            "videoDrift": 0,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 0,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 0.07577,
+            "videoDrift": 0.07577,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 59320,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 0.141866,
+            "videoDrift": 0.082546,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 146395,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 0.22514,
+            "videoDrift": 0.07874500000000001,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 210249,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 0.292349,
+            "videoDrift": 0.08210000000000003,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 297324,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 0.375349,
+            "videoDrift": 0.07802500000000001,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 378594,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 0.458568,
+            "videoDrift": 0.07997399999999999,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 442449,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 0.525598,
+            "videoDrift": 0.08314900000000003,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 529524,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 0.608576,
+            "videoDrift": 0.07905200000000001,
+            "rms": 0.14762524836493218,
+            "activeCueIds": [
+              "5009fcf5-88a1-49d0-a7a6-88f2e55e4660"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 593379,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 0.675983,
+            "videoDrift": 0.08260400000000001,
+            "rms": 0.1800534782478185,
+            "activeCueIds": [
+              "5009fcf5-88a1-49d0-a7a6-88f2e55e4660"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 680454,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 0.758475,
+            "videoDrift": 0.07802100000000001,
+            "rms": 0.10699292411903114,
+            "activeCueIds": [
+              "5009fcf5-88a1-49d0-a7a6-88f2e55e4660"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 761723,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 0.841994,
+            "videoDrift": 0.08027099999999998,
+            "rms": 0.024146336071416166,
+            "activeCueIds": [
+              "5009fcf5-88a1-49d0-a7a6-88f2e55e4660"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 825578,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 0.908593,
+            "videoDrift": 0.08301499999999995,
+            "rms": 0.16182166841877713,
+            "activeCueIds": [
+              "5009fcf5-88a1-49d0-a7a6-88f2e55e4660"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 912653,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 0.992091,
+            "videoDrift": 0.0794379999999999,
+            "rms": 0.1667393565353148,
+            "activeCueIds": [
+              "5009fcf5-88a1-49d0-a7a6-88f2e55e4660"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 976508,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 1.058449,
+            "videoDrift": 0.08194099999999993,
+            "rms": 0.14013994710906025,
+            "activeCueIds": [
+              "5009fcf5-88a1-49d0-a7a6-88f2e55e4660"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1063583,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 1.141942,
+            "videoDrift": 0.07835900000000007,
+            "rms": 0.010389330130489493,
+            "activeCueIds": [
+              "5009fcf5-88a1-49d0-a7a6-88f2e55e4660"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1127438,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 1.208638,
+            "videoDrift": 0.08120000000000016,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1208707,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 1.292056,
+            "videoDrift": 0.08334900000000012,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1295782,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 1.375154,
+            "videoDrift": 0.079372,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1359637,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 1.442504,
+            "videoDrift": 0.08286700000000002,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1446712,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 1.525247,
+            "videoDrift": 0.07853500000000002,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1510567,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 1.591943,
+            "videoDrift": 0.08137600000000011,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1597642,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 1.675519,
+            "videoDrift": 0.07787699999999997,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1661497,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 1.741916,
+            "videoDrift": 0.08041900000000002,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1742766,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 1.825013,
+            "videoDrift": 0.08224699999999996,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1829841,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 1.908553,
+            "videoDrift": 0.0787119999999999,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1893696,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 1.975265,
+            "videoDrift": 0.081569,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1980771,
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "kind": "video",
+            "videoTime": 2,
+            "videoDrift": 0.01922899999999994,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2044626,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 0.042714,
+            "videoDrift": -0.001911999999999997,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2125896,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 0.126061,
+            "videoDrift": 0.00016499999999999848,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2212971,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 0.20943,
+            "videoDrift": -0.0035409999999999886,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2276825,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 0.276014,
+            "videoDrift": -0.0008110000000000062,
+            "rms": 0.15256461863431975,
+            "activeCueIds": [
+              "b7f81461-8031-4d63-bc33-4ab99a4e75ed"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2363900,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 0.359772,
+            "videoDrift": -0.0041280000000000205,
+            "rms": 0.15027753820973724,
+            "activeCueIds": [
+              "b7f81461-8031-4d63-bc33-4ab99a4e75ed"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2427755,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 0.425907,
+            "videoDrift": -0.0018480000000000163,
+            "rms": 0.1520558641404806,
+            "activeCueIds": [
+              "b7f81461-8031-4d63-bc33-4ab99a4e75ed"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2509025,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 0.509445,
+            "videoDrift": 0.00042000000000008697,
+            "rms": 0.14991903756611716,
+            "activeCueIds": [
+              "b7f81461-8031-4d63-bc33-4ab99a4e75ed"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2578685,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 0.576085,
+            "videoDrift": -0.0026000000000000467,
+            "rms": 0.15037000091086108,
+            "activeCueIds": [
+              "b7f81461-8031-4d63-bc33-4ab99a4e75ed"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2659955,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 0.65957,
+            "videoDrift": -0.0003849999999999687,
+            "rms": 0.1515794490880231,
+            "activeCueIds": [
+              "b7f81461-8031-4d63-bc33-4ab99a4e75ed"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2747029,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 0.742412,
+            "videoDrift": -0.004617000000000093,
+            "rms": 0.15173914734537658,
+            "activeCueIds": [
+              "b7f81461-8031-4d63-bc33-4ab99a4e75ed"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2810884,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 0.809451,
+            "videoDrift": -0.0014330000000000176,
+            "rms": 0.15261440966431333,
+            "activeCueIds": [
+              "b7f81461-8031-4d63-bc33-4ab99a4e75ed"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2897959,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 0.893303,
+            "videoDrift": -0.0046559999999999935,
+            "rms": 0.15004858995213385,
+            "activeCueIds": [
+              "b7f81461-8031-4d63-bc33-4ab99a4e75ed"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2961814,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 0.959505,
+            "videoDrift": -0.0023089999999998945,
+            "rms": 0.15182934694062308,
+            "activeCueIds": [
+              "b7f81461-8031-4d63-bc33-4ab99a4e75ed"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3043084,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 1.042923,
+            "videoDrift": -0.0001609999999998557,
+            "rms": 0.15012986705714254,
+            "activeCueIds": [
+              "b7f81461-8031-4d63-bc33-4ab99a4e75ed"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3112744,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 1.110025,
+            "videoDrift": -0.002718999999999916,
+            "rms": 0.15013062611103717,
+            "activeCueIds": [
+              "b7f81461-8031-4d63-bc33-4ab99a4e75ed"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3194014,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 1.192469,
+            "videoDrift": -0.0015449999999999076,
+            "rms": 0.151830045319885,
+            "activeCueIds": [
+              "b7f81461-8031-4d63-bc33-4ab99a4e75ed"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3281088,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 1.276479,
+            "videoDrift": -0.004609000000000085,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3344943,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 1.342818,
+            "videoDrift": -0.0021249999999999325,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3426213,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 1.425892,
+            "videoDrift": -0.0003210000000000157,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3495873,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 1.492522,
+            "videoDrift": -0.003351000000000104,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3577143,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 1.575731,
+            "videoDrift": -0.0014119999999999688,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3658413,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 1.659195,
+            "videoDrift": 0.0007820000000000604,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3728073,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 1.726196,
+            "videoDrift": -0.0018769999999999065,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3809342,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 1.809274,
+            "videoDrift": -0.00006799999999995698,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3879002,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 1.876235,
+            "videoDrift": -0.002766999999999964,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3960272,
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "kind": "video",
+            "videoTime": 1.959593,
+            "videoDrift": -0.0006790000000000962,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": false,
+            "clock": "running",
+            "tick": 4000000,
+            "ended": true,
+            "rms": 0,
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+                "tick": 3252063
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "kind": "audio-scheduled",
+            "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+            "startTick": 500000,
+            "endTick": 1096553,
+            "sourceIn": 0,
+            "sourceOut": 13154,
+            "sampleRate": 22050
+          },
+          {
+            "kind": "audio-scheduled",
+            "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+            "startTick": 2250000,
+            "endTick": 3250000,
+            "sourceIn": 0,
+            "sourceOut": 8000,
+            "sampleRate": 8000
+          },
+          {
+            "kind": "shot-start",
+            "shotId": "43ba215a-9832-4be0-8d4c-4313b70bf764",
+            "plannedTick": 0,
+            "actualTick": 0,
+            "kindOfClip": "video"
+          },
+          {
+            "kind": "audio-ended",
+            "cueId": "5009fcf5-88a1-49d0-a7a6-88f2e55e4660",
+            "tick": 1098413
+          },
+          {
+            "kind": "shot-start",
+            "shotId": "3f481d48-9874-4a05-b6f0-016ed4ef3f7a",
+            "plannedTick": 2000000,
+            "actualTick": 2009796,
+            "kindOfClip": "video"
+          },
+          {
+            "kind": "audio-ended",
+            "cueId": "b7f81461-8031-4d63-bc33-4ab99a4e75ed",
+            "tick": 3252063
+          }
+        ],
+        "twoVideoShots": true,
+        "independentAudioActuallyRendered": true,
+        "timelineMicroseconds": 4000000
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/154.0.8037.99",
+        "revision": "@45889d77830582727fe00dbfd614bcb7aac35caa",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+        "jsVersion": "15.4.80.20"
+      }
+    },
+    {
+      "serial": true,
+      "mode": "offline",
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-qNL1JD\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p5a01/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p5a01-restore-Jbi9OG/true-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p5a01-restore-Jbi9OG/true-offline",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-qNL1JD/565827a4-00dd-4452-a976-7cb016c2dc9b",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p5a01-restore-Jbi9OG/true-expected.json",
+        "offline"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"passed\": true,\n  \"mode\": \"offline\",\n  \"serial\": true,\n  \"originalReadDenied\": true,\n  \"network\": \"denied\",\n  \"schema\": 17,\n  \"tables\": 53,\n  \"blobs\": 23,\n  \"allFactsAndBytesEqualBeforeContinue\": true,\n  \"oldMediaCandidatesAndPlanRegistryUnchanged\": true,\n  \"oldCredentialsRejected\": true,\n  \"continuedRevision\": true,\n  \"playback\": null\n}\n",
+      "stderr": "(node:30241) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "playback": null,
+      "browser": null
+    },
+    {
+      "serial": true,
+      "mode": "workspace",
+      "command": [
+        "sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-read* (subpath \"/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-qNL1JD\"))(allow network-inbound (local ip \"localhost:*\"))(allow network-outbound (remote ip \"localhost:*\"))(allow network-bind (local ip \"localhost:*\"))",
+        "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+        "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p5a01/restore.mjs",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p5a01-restore-Jbi9OG/true-backup",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p5a01-restore-Jbi9OG/true-workspace",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p0b-qNL1JD/565827a4-00dd-4452-a976-7cb016c2dc9b",
+        "/private/var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/p5a01-restore-Jbi9OG/true-expected.json",
+        "workspace"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"passed\": true,\n  \"mode\": \"workspace\",\n  \"serial\": true,\n  \"originalReadDenied\": true,\n  \"network\": \"localhost-only\",\n  \"schema\": 17,\n  \"tables\": 53,\n  \"blobs\": 23,\n  \"allFactsAndBytesEqualBeforeContinue\": true,\n  \"oldMediaCandidatesAndPlanRegistryUnchanged\": true,\n  \"oldCredentialsRejected\": true,\n  \"continuedRevision\": true,\n  \"playback\": null\n}\n",
+      "stderr": "(node:30358) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "playback": {
+        "samples": [
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 0,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 0,
+            "videoDrift": 0,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 0,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 0.076042,
+            "videoDrift": 0.076042,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 65125,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 0.142425,
+            "videoDrift": 0.0773,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 146395,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 0.225327,
+            "videoDrift": 0.078932,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 210249,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 0.292008,
+            "videoDrift": 0.081759,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 297324,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 0.375275,
+            "videoDrift": 0.07795100000000005,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 361179,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 0.442018,
+            "videoDrift": 0.08083900000000005,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 448254,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 0.525525,
+            "videoDrift": 0.07727100000000003,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 529524,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 0.609615,
+            "videoDrift": 0.08009100000000002,
+            "rms": 0.14762524836493218,
+            "activeCueIds": [
+              "657ba9ed-9bed-4c7a-884e-3b2acb58785e"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 593379,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 0.675572,
+            "videoDrift": 0.08219299999999996,
+            "rms": 0.1800534782478185,
+            "activeCueIds": [
+              "657ba9ed-9bed-4c7a-884e-3b2acb58785e"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 680454,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 0.758711,
+            "videoDrift": 0.07825700000000002,
+            "rms": 0.10699292411903114,
+            "activeCueIds": [
+              "657ba9ed-9bed-4c7a-884e-3b2acb58785e"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 744308,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 0.826322,
+            "videoDrift": 0.08201400000000003,
+            "rms": 0.019717073716213007,
+            "activeCueIds": [
+              "657ba9ed-9bed-4c7a-884e-3b2acb58785e"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 831383,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 0.908678,
+            "videoDrift": 0.077295,
+            "rms": 0.14412863263194034,
+            "activeCueIds": [
+              "657ba9ed-9bed-4c7a-884e-3b2acb58785e"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 895238,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 0.97533,
+            "videoDrift": 0.08009200000000005,
+            "rms": 0.13660211102682618,
+            "activeCueIds": [
+              "657ba9ed-9bed-4c7a-884e-3b2acb58785e"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 976508,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 1.058617,
+            "videoDrift": 0.08210899999999988,
+            "rms": 0.14013994710906025,
+            "activeCueIds": [
+              "657ba9ed-9bed-4c7a-884e-3b2acb58785e"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1063583,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 1.1428,
+            "videoDrift": 0.07921700000000009,
+            "rms": 0.010389330130489493,
+            "activeCueIds": [
+              "657ba9ed-9bed-4c7a-884e-3b2acb58785e"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1127438,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 1.208694,
+            "videoDrift": 0.081256,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1214512,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 1.292291,
+            "videoDrift": 0.07777900000000004,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1278367,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 1.358624,
+            "videoDrift": 0.08025700000000002,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1365442,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 1.442892,
+            "videoDrift": 0.07745000000000002,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1429297,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 1.509612,
+            "videoDrift": 0.08031499999999991,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1510567,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 1.592913,
+            "videoDrift": 0.08234600000000003,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1597642,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 1.675345,
+            "videoDrift": 0.07770300000000008,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1661497,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 1.742936,
+            "videoDrift": 0.08143900000000004,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1745669,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 1.82567,
+            "videoDrift": 0.08000099999999999,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1812426,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 1.891886,
+            "videoDrift": 0.07945999999999986,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1893696,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 1.975226,
+            "videoDrift": 0.08152999999999988,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 1963356,
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "kind": "video",
+            "videoTime": 2,
+            "videoDrift": 0.0366439999999999,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2044626,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 0.042403,
+            "videoDrift": -0.002222999999999996,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2131701,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 0.126587,
+            "videoDrift": -0.005114000000000007,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2195556,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 0.192446,
+            "videoDrift": -0.0031100000000000017,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2276825,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 0.276603,
+            "videoDrift": -0.00022199999999999998,
+            "rms": 0.15256461863431975,
+            "activeCueIds": [
+              "43e7e551-a2ae-40c3-8feb-e0481577bcac"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2346485,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 0.343173,
+            "videoDrift": -0.0033119999999999816,
+            "rms": 0.1501865448091235,
+            "activeCueIds": [
+              "43e7e551-a2ae-40c3-8feb-e0481577bcac"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2427755,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 0.426145,
+            "videoDrift": -0.0016100000000000003,
+            "rms": 0.1520558641404806,
+            "activeCueIds": [
+              "43e7e551-a2ae-40c3-8feb-e0481577bcac"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2514830,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 0.509478,
+            "videoDrift": -0.005352000000000023,
+            "rms": 0.14947979705256437,
+            "activeCueIds": [
+              "43e7e551-a2ae-40c3-8feb-e0481577bcac"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2578685,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 0.576542,
+            "videoDrift": -0.002143000000000006,
+            "rms": 0.15037000091086108,
+            "activeCueIds": [
+              "43e7e551-a2ae-40c3-8feb-e0481577bcac"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2659955,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 0.660033,
+            "videoDrift": 0.0000780000000000225,
+            "rms": 0.15105626157161178,
+            "activeCueIds": [
+              "43e7e551-a2ae-40c3-8feb-e0481577bcac"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2729615,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 0.725731,
+            "videoDrift": -0.0038839999999999986,
+            "rms": 0.14947365912760208,
+            "activeCueIds": [
+              "43e7e551-a2ae-40c3-8feb-e0481577bcac"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2810884,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 0.809768,
+            "videoDrift": -0.0011160000000000059,
+            "rms": 0.15261440966431333,
+            "activeCueIds": [
+              "43e7e551-a2ae-40c3-8feb-e0481577bcac"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2880544,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 0.876033,
+            "videoDrift": -0.004511000000000043,
+            "rms": 0.150431780525333,
+            "activeCueIds": [
+              "43e7e551-a2ae-40c3-8feb-e0481577bcac"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 2961814,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 0.959148,
+            "videoDrift": -0.002665999999999946,
+            "rms": 0.15182934694062308,
+            "activeCueIds": [
+              "43e7e551-a2ae-40c3-8feb-e0481577bcac"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3048889,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 1.043323,
+            "videoDrift": -0.00556599999999996,
+            "rms": 0.1495294714229766,
+            "activeCueIds": [
+              "43e7e551-a2ae-40c3-8feb-e0481577bcac"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3112744,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 1.109195,
+            "videoDrift": -0.0035490000000000244,
+            "rms": 0.15013062611103717,
+            "activeCueIds": [
+              "43e7e551-a2ae-40c3-8feb-e0481577bcac"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3194014,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 1.193029,
+            "videoDrift": -0.0009850000000000136,
+            "rms": 0.151830045319885,
+            "activeCueIds": [
+              "43e7e551-a2ae-40c3-8feb-e0481577bcac"
+            ],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3263673,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 1.259389,
+            "videoDrift": -0.0042839999999999545,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3344943,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 1.34238,
+            "videoDrift": -0.002563000000000093,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3414603,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 1.409656,
+            "videoDrift": -0.004947000000000035,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3495873,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 1.493314,
+            "videoDrift": -0.002558999999999978,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3577143,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 1.576172,
+            "videoDrift": -0.0009710000000000552,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3646803,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 1.642652,
+            "videoDrift": -0.004151000000000016,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3728073,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 1.725697,
+            "videoDrift": -0.0023759999999999337,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3797732,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 1.792448,
+            "videoDrift": -0.005284000000000066,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3879002,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 1.87672,
+            "videoDrift": -0.0022820000000001173,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": true,
+            "clock": "running",
+            "tick": 3942857,
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "kind": "video",
+            "videoTime": 1.942602,
+            "videoDrift": -0.00025500000000011624,
+            "rms": 0,
+            "activeCueIds": [],
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "tick": 3252063
+              }
+            ]
+          },
+          {
+            "running": false,
+            "clock": "running",
+            "tick": 4000000,
+            "ended": true,
+            "rms": 0,
+            "events": [
+              {
+                "kind": "audio-scheduled",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "startTick": 500000,
+                "endTick": 1096553,
+                "sourceIn": 0,
+                "sourceOut": 13154,
+                "sampleRate": 22050
+              },
+              {
+                "kind": "audio-scheduled",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "startTick": 2250000,
+                "endTick": 3250000,
+                "sourceIn": 0,
+                "sourceOut": 8000,
+                "sampleRate": 8000
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+                "plannedTick": 0,
+                "actualTick": 0,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+                "tick": 1098413
+              },
+              {
+                "kind": "shot-start",
+                "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+                "plannedTick": 2000000,
+                "actualTick": 2009796,
+                "kindOfClip": "video"
+              },
+              {
+                "kind": "audio-ended",
+                "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+                "tick": 3252063
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "kind": "audio-scheduled",
+            "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+            "startTick": 500000,
+            "endTick": 1096553,
+            "sourceIn": 0,
+            "sourceOut": 13154,
+            "sampleRate": 22050
+          },
+          {
+            "kind": "audio-scheduled",
+            "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+            "startTick": 2250000,
+            "endTick": 3250000,
+            "sourceIn": 0,
+            "sourceOut": 8000,
+            "sampleRate": 8000
+          },
+          {
+            "kind": "shot-start",
+            "shotId": "f3daf80a-a241-4068-8e7d-e94c6f71319b",
+            "plannedTick": 0,
+            "actualTick": 0,
+            "kindOfClip": "video"
+          },
+          {
+            "kind": "audio-ended",
+            "cueId": "657ba9ed-9bed-4c7a-884e-3b2acb58785e",
+            "tick": 1098413
+          },
+          {
+            "kind": "shot-start",
+            "shotId": "e218881d-0bbc-401e-8440-15dc200b7b99",
+            "plannedTick": 2000000,
+            "actualTick": 2009796,
+            "kindOfClip": "video"
+          },
+          {
+            "kind": "audio-ended",
+            "cueId": "43e7e551-a2ae-40c3-8feb-e0481577bcac",
+            "tick": 3252063
+          }
+        ],
+        "twoVideoShots": true,
+        "independentAudioActuallyRendered": true,
+        "timelineMicroseconds": 4000000
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/154.0.8037.99",
+        "revision": "@45889d77830582727fe00dbfd614bcb7aac35caa",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+        "jsVersion": "15.4.80.20"
+      }
+    }
+  ]
+}

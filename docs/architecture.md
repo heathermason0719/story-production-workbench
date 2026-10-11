@@ -363,3 +363,15 @@ Qwen Flash的最小HTTP适配在`bailian-qwen-speech.mjs`与`qwen-speech-contrac
 
 
 Qwen实测WAV兼容复用`wav-lengths.mjs`的两个长度字算法，`cosy-wav.mjs`和`qwen-wav.mjs`只保留各自封装身份；Qwen helper在HTTP完成/原件留存后生成派生，audio用Qwen持久HTTP证据而非Cosy WS证据核验。原blob使用既有同事务接收和备份引用，未改变存储/事务算法。原有效配置仍adapterVersion 1，新增packaging schema及本轮源码散列区分增量；历史版本不迁移或重写。`recover-qwen-wav.mjs`只恢复原备份的新副本并追加late；`replay-qwen-wav.mjs`明确使用真实字节和合成HTTP验证新候选，原真实身份独立记于origin，合成Attempt/remote ID不冒充真实来源事件。私有原件、完整恢复包与公开结果分离。
+
+## P5a-01 编辑计划与连续播放器
+
+[edit-plan.mjs](../src/edit-plan.mjs)实现v17类型登记、严格edit-plan/v1验证、准确P4素材解析及状态/闭包检查。Core在既有事务、身份校验、幂等收据和事件内分派创建/保存/查询；Revision和reviewView接入类型与素材校验，backup扩展精确schema及内容关系验证。原SQLite锁、sidecar、lease、P4接收/执行与provider不变。该登记不是新的Asset库或执行系统。
+
+[edit-compose.mjs](../src/edit-compose.mjs)是浏览器和合成fixture共用的纯初始装配：只消费明确选定的素材Revision，视频完整源帧、主动静帧两秒、声音完整采样及既有锚点偏移，输出待验证提案。Core从准确方案/需求/接收/候选重新校验，浏览器JSON不具有事实权限。素材catalog的采用状态不替代提案中的准确引用；同镜头的图片不会自动填补视频。
+
+[workspace-edit.mjs](../src/workspace-edit.mjs)和[/edit](../web/edit.html)复用loopback成员会话、edit动作许可、原review/confirm挑战及同源字节入口；创建、历史留存、人审、正式看片和候选/旧基线预览各自可见。UI不接受任意branch/作者/路径/provider，未配置真实供应商，不扩Agent工具。显式留存支持关闭重开，尚不提供时间调整UI和会话续期。
+
+[edit-player.js](../web/edit-player.js)预读并解码计划固定的原MP4/PNG/WAV，通过Blob URL显示画面、Web Audio BufferSource独立调度声音。Web Audio currentTime为单一播放时钟，requestAnimationFrame切换画面并限制视频漂移；每Cue有独立增益节点和准确采样入出点。画面切换、Cue起止、当前秒数和实际渲染电平可观察，原媒体不转码或覆写。每次播放从头开始，停止/换修订/换项目销毁旧播放节点；浏览器解码或play失败明确停止。CSP沿原self/blob边界，不增加远端网络权限。初期验收界限是前台Chrome小范围连续看片，非离线成片渲染、专业同步精度或大体量性能承诺。
+
+本包证据独立绑定实现、合同、测试和脚本；覆盖v16四进程升级、八进程创建重放、双写者CAS、DDL/登记/Revision/收据/事件故障、双形态Chrome时间轨迹及禁原根/断网和仅localhost恢复。仅localhost恢复复用P1f的隔离权威宿主加独立Chrome，媒体仍仅由受限宿主提供；不为Chrome Unix socket放宽宿主网络规则。

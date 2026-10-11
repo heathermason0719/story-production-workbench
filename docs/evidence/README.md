@@ -733,3 +733,11 @@ python3 -B docs/evidence/verify.py
 本包短片/连载×禁原根禁网络/仅localhost四组恢复，各52表/46个blob及准确查询全等，保留旧图像/视频/声音/unknown/cancel/late/人审，恢复后预览与独立合成人审通过；原P4b-02混合恢复、P2f恢复与原视频/两类声音Chrome回归通过。真实宿主入口另用[视频注入fixture](p4b03/acceptance-final/video-probe-fixture/results.json)及[人声注入fixture](p4b03/acceptance-final/speech-probe-fixture/results.json)走留存原字节、备份、离线恢复和localhost预览全路径，realCallMade/providerQualified均为false，未自动批准采用；这些原字节是合成工程证据，不能冒充真实生成材料。
 
 [首次开发失败](p4b03/sealed-history/development-1.log.redacted.json)是新测试恢复API参数错误，后续通过；[隔离环境失败](p4b03/sealed-history/development-isolation-1.log.redacted.json)是外层拒绝sandbox_apply，[宿主同gate补验](p4b03/development-isolation-2.log)通过，未跳过隔离器或放宽产品。[第一轮完整验收](p4b03/sealed-history/acceptance-1/results.json.redacted.json)保留真实探针恢复收口补充前的目标，最终结果不覆盖它。既有供体根`.DS_Store`差异保留，其余248个文件身份与文档链接由治理检查复核；没有供体修改、真实模型调用、资产迁移或Git历史/发布操作。
+
+## E38 P5a-01 准确 EditPlan 与连续看片
+
+[独立验收](p5a01/acceptance/results.json)本包8项/168次断言、直接相关137项/1961次断言、当前全套644项/4312次断言、五项核心smoke/42次断言全部0失败/跳过；5项变异检出，298份绑定目标及1331份历史证据在运行中不变。[复现入口与边界](p5a01/README.md)登记唯一命令及完整原输出/环境/hash。
+
+双形态actual Chrome：两个不同合成视频连续4秒，2秒切镜，人声从0.5秒起、第二镜头后0.25秒独立提示音实际渲染，原采样结束后归零；关页/宿主重开继续准确旧修订。已采用、未采用/已换采用、缺失/损坏、过时、错误范围及主动静帧有Core/HTTP/浏览器证据，缺视频不改图。八进程同键、双写者CAS、已填充v16四进程升级/DDL失败与六处事务失败、备份篡改拒绝均通过。两作品×断网/仅localhost四组禁原根恢复，各53表/23个Blob全等，原P4接收/候选/来源保全、旧凭据失效，继续留存/可信人审及隔离宿主供料下实际Chrome看片；原混合媒体/P2控制恢复及P4视频/声音Chrome回归通过。
+
+[开发失败](p5a01/development.json)及其原日志保留，修正测试/fixture和旧schema期待；Chrome Unix socket受断网规则限制时沿既有P1f方式使用隔离权威宿主与独立浏览器，不放宽宿主gate。[治理结果](p5a01/governance.json)分别报告文档链接与既有供体.DS_Store差异，不把后者记为保全PASS。只关闭P5a-01；P5a-02时间调整/会话续期和P5a-03真实三模态最终组合未实施，Alpha=false，无真实供应商调用、资产迁移或Git历史/发布。

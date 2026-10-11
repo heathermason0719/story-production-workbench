@@ -1,0 +1,43 @@
+TAP version 13
+# (node:13353) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EditPlan exact multimodal scope, rational source time, history and separate decisions false
+ok 1 - EditPlan exact multimodal scope, rational source time, history and separate decisions false
+  ---
+  duration_ms: 9689.201395
+  type: 'test'
+  ...
+# Subtest: EditPlan exact multimodal scope, rational source time, history and separate decisions true
+ok 2 - EditPlan exact multimodal scope, rational source time, history and separate decisions true
+  ---
+  duration_ms: 9932.625859
+  type: 'test'
+  ...
+# Subtest: EditPlan rejects wrong project, scope, material identity, ambiguous and malformed time relations
+ok 3 - EditPlan rejects wrong project, scope, material identity, ambiguous and malformed time relations
+  ---
+  duration_ms: 5018.7517
+  type: 'test'
+  ...
+# Subtest: EditPlan detects missing and corrupt exact bytes, unadopted media and stale input without substitution
+ok 4 - EditPlan detects missing and corrupt exact bytes, unadopted media and stale input without substitution
+  ---
+  duration_ms: 12131.77489
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=113
+# Subtest: Explicit still clip is distinct and no receipt, revision, event or registry fault leaves a partial plan
+ok 5 - Explicit still clip is distinct and no receipt, revision, event or registry fault leaves a partial plan
+  ---
+  duration_ms: 4946.150728
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 41877.881555

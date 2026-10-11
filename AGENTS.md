@@ -345,3 +345,14 @@ node docs/evidence/p4b03/verify-qwen-wav.mjs <用户指定原Qwen结果目录> <
 ```
 
 均只读显式原件/备份，不取Key、不真实生成；需宿主sandbox-exec完成禁原根/禁网络及仅localhost恢复。原Attempt只能补late，真实字节合成协议候选不得称真实资格。验收器运行Qwen/Cosy/v3.5/Wan针对性、相关音频/P2/P3/备份回归、五项smoke、8进程重放/回滚/缺源与真实字节恢复；不机械重跑无关压力。新增check覆盖共享算法及Qwen封装。完整媒体/数据库/备份/日志只能写仓库外新私有目录，公开只存结果/hash/脚本；历史不覆盖，真实调用需新的单次仅免费授权。
+
+P5a-01准确EditPlan在 `src/edit-plan.mjs`，初始装配在 `src/edit-compose.mjs`，受信工作区在 `src/workspace-edit.mjs` 和 `web/edit*`。schema v17仅增加不可变类型/范围登记，沿原Document/Revision/Selection；P4接收、执行、provider与SQLite锁/sidecar不改。`/edit`读取计划固定的原素材，正式看片与候选/旧基线预览区分，不将缺视频替为图片。
+
+```sh
+node --test tests/edit-plan.test.mjs tests/edit-reliability.test.mjs tests/workspace-edit.test.mjs
+node docs/evidence/p5a01/browser.mjs [新的截图目录]
+node docs/evidence/p5a01/demo.mjs
+npm run evidence:p5a01 -- <新结果目录>
+```
+
+验收运行本包、当前全套、直接修订/备份/P3/P4/控制回归、五项既有核心smoke、双形态Chrome实际时间及声音、禁原根断网/仅localhost恢复和临时副本变异。新增v17风险验八进程创建重放、双写者CAS、已填充v16四进程升级/DDL失败及登记/Revision/收据/事件回滚。需既有Chrome/sandbox-exec宿主能力；localhost恢复采用隔离宿主和独立Chrome，不能为Chrome私有socket放宽宿主网络gate。结果必须新目录，不覆盖development/acceptance/历史失败和截图；不真实生成/外发、不机械重跑旧P0百轮/P1f/P2i。check增查三个源码及两web脚本，仍仅语法检查。P5a-02时间调整/会话续期与P5a-03真实三模态组合留后续，本包PASS不等于Alpha。

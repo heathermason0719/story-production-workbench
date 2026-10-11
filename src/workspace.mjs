@@ -1,3 +1,4 @@
+import { workspaceEdit } from './workspace-edit.mjs';
 import { workspaceAudio } from './workspace-audio.mjs';
 import { workspaceVideos } from './workspace-videos.mjs';
 import { workspaceImages } from './workspace-images.mjs';
@@ -41,6 +42,10 @@ function validatePolicy(policy) {
   return actorIds;
 }
 const resources={
+  '/edit':['../web/edit.html','text/html; charset=utf-8'],
+  '/edit.js':['../web/edit.js','text/javascript; charset=utf-8'],
+  '/edit-compose.mjs':['./edit-compose.mjs','text/javascript; charset=utf-8'],
+  '/edit-player.js':['../web/edit-player.js','text/javascript; charset=utf-8'],
   '/':['../web/workspace.html','text/html; charset=utf-8'],
   '/audio':['../web/audio.html','text/html; charset=utf-8'],
   '/audio.js':['../web/audio.js','text/javascript; charset=utf-8'],
@@ -76,6 +81,7 @@ export async function startWorkspace({root,policy,avRuntime}) {
   const images=workspaceImages(core,policy.projects);
   const audio=workspaceAudio(core,policy.projects);
   const videos=workspaceVideos(core,policy.projects);
+  const edit=workspaceEdit(core);
   let origin;
   const command=(e,type,payload,commandId=newId())=>({projectId:e.projectId,commandId,type,expectedVersion:null,payload});
   function cancel(reviewId) {
@@ -88,6 +94,7 @@ export async function startWorkspace({root,policy,avRuntime}) {
     function scope(p) {const e=entry(p.projectId);id(p.objectId);core.query({projectId:p.projectId,type:'document',objectId:p.objectId});return e;}
     function allow(e,action){if(!e.actions.includes(action))fail('ACTION_NOT_ALLOWED');}
 
+    if(path.startsWith('/api/edit-'))return edit.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/audio-'))return audio.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/video-'))return videos.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/image-'))return images.api(path,p,entry(p.projectId));

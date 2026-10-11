@@ -1,0 +1,52 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "docs/evidence/verify.py"
+  ],
+  "exitCode": 1,
+  "result": {
+    "source_files": 249,
+    "source_inventory_and_bytes_mode_mtime_unchanged": false,
+    "local_markdown_links_checked": 845,
+    "errors": [
+      {
+        "source_changed": ".DS_Store",
+        "field": "sha256"
+      },
+      {
+        "source_changed": ".DS_Store",
+        "field": "mtime_ns"
+      }
+    ],
+    "limitations": "Checks file targets, not Markdown fragment anchors, web availability, or architectural semantics."
+  },
+  "stderr": "",
+  "previousDonorErrorComparison": {
+    "reference": "docs/evidence/p4b03/qwen-wav-compatibility-final/governance.json",
+    "sameErrors": true
+  },
+  "targetHashesStillMatchAcceptance": true,
+  "historicalEvidenceUnchanged": true,
+  "sourceBindings": 298,
+  "historicalFiles": 1331,
+  "stateAndIndexSha256": {
+    "docs/CURRENT.md": "025ed19c9340470d05b7343384a05832fa40371b2408da5c167d19b3241d763a",
+    "docs/evidence/README.md": "c943f5cd7d53aef3fae82597e196a88222b1a0619f765cfac46efac26ee97bf0",
+    "docs/evidence/p5a01/acceptance/results.json": "3e1bb1a865f0d3e953a56735f207559b44994ae481551c97f3fd297900c46b70",
+    "docs/evidence/p5a01/development.json": "cadd3d3e894cde7cc1a42d17587d488b32bdddea8cafa1156c989cb09989c024"
+  },
+  "diffCheck": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "gitHead": "caf7c46cf5cacc160346066435444694d7da0766",
+  "gitHistoryActions": false,
+  "limitations": "845 local file links pass. Donor verification still fails on existing root .DS_Store sha256/mtime; donor preservation is not claimed as a complete PASS. Donor files and historical evidence were not rewritten."
+}

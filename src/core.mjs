@@ -1,3 +1,4 @@
+import { editSchema,editCommands,editQueries,validateEditCommand,validateEditQuery,executeEdit,queryEdit } from './edit-plan.mjs';
 import { audioSchema,audioCommands,audioQueries,validateAudioCommand,validateAudioQuery,executeAudio,queryAudio } from './audio.mjs';
 import { localAudioSchema,validateLocalAudioCommand,checkLocalAudioBytes,executeLocalAudio,validateLocalAudioQuery,queryLocalAudio,localAudioQueries } from './local-audio.mjs';
 import { videoSchema,videoCommands,videoQueries,validateVideoCommand,validateVideoQuery,executeVideo,queryVideo } from './video.mjs';
@@ -33,6 +34,7 @@ const parents = {
 const kinds = Object.keys(parents);
 const commands = ['createProject', 'renameProject', 'createObject', 'renameObject'];
 function validateCommand(c) {
+  if (plain(c) && editCommands.includes(c.type)) return validateEditCommand(c);
   if (plain(c) && c.type==='receiveLocalAudio') return validateLocalAudioCommand(c);
   if (plain(c) && audioCommands.includes(c.type)) return validateAudioCommand(c);
   if (plain(c) && c.type==='receiveLocalImage') return validateLocalImageCommand(c);
@@ -72,6 +74,7 @@ function validateCommand(c) {
   return hash(canonical(c));
 }
 function validateQuery(q) {
+  if (plain(q) && editQueries.includes(q.type)) return validateEditQuery(q);
   if (plain(q) && localAudioQueries.includes(q.type)) return validateLocalAudioQuery(q);
   if (plain(q) && audioQueries.includes(q.type)) return validateAudioQuery(q);
   if (plain(q) && localImageQueries.includes(q.type)) return validateLocalImageQuery(q);
@@ -166,12 +169,12 @@ export class Core {
             if (db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n) {
               fail('UNSUPPORTED_SCHEMA');
             }
-            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema + executionSchema + controlSchema + shotSchema + avSchema + mediaSchema + localImageSchema + videoSchema + audioSchema + localAudioSchema);
-          } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].includes(version)) fail('UNSUPPORTED_SCHEMA');
+            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema + executionSchema + controlSchema + shotSchema + avSchema + mediaSchema + localImageSchema + videoSchema + audioSchema + localAudioSchema + editSchema);
+          } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].includes(version)) fail('UNSUPPORTED_SCHEMA');
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
         db.exec('PRAGMA journal_mode=WAL');
-      } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].includes(version)) fail('UNSUPPORTED_SCHEMA');
+      } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].includes(version)) fail('UNSUPPORTED_SCHEMA');
       // Additive local schema upgrade; never import donor data or rewrite P0a receipts.
       if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 1) {
         db.exec('BEGIN IMMEDIATE');
@@ -277,6 +280,9 @@ export class Core {
       }
       if(!readOnly && db.prepare('PRAGMA user_version').get().user_version===15){
         db.exec('BEGIN IMMEDIATE');try{const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();if(owner&&owner.id!==projectId)fail('PROJECT_MISMATCH');if(db.prepare('PRAGMA user_version').get().user_version===15)db.exec(audioSchema + localAudioSchema);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
+      }
+      if(!readOnly && db.prepare('PRAGMA user_version').get().user_version===16){
+        db.exec('BEGIN IMMEDIATE');try{const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();if(owner&&owner.id!==projectId)fail('PROJECT_MISMATCH');if(db.prepare('PRAGMA user_version').get().user_version===16)db.exec(editSchema);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
       }
       bindStore(db, join(directory, 'blobs'));
       return db;
@@ -386,7 +392,7 @@ export class Core {
     return this.#execute(command,sessionToken);
   }
   executeHumanRevision(command, sessionToken) {
-    if (!plain(command) || !['createRevision',...draftCommands,...avCommands,...mediaCommands,...videoCommands,...audioCommands].includes(command.type)) fail('INVALID_HUMAN_EDIT');
+    if (!plain(command) || !['createRevision',...draftCommands,...avCommands,...mediaCommands,...videoCommands,...audioCommands,...editCommands].includes(command.type)) fail('INVALID_HUMAN_EDIT');
     if (typeof sessionToken !== 'string' || !/^[a-f0-9]{64}$/.test(sessionToken)) fail('INVALID_MEMBER_SESSION');
     return this.#execute(command, sessionToken);
   }
@@ -460,6 +466,8 @@ export class Core {
           db.prepare('INSERT INTO objects VALUES (?, ?, ?, ?, ?, ?, 1)').run(
             objectId, projectId, p.kind, p.name, p.displayNumber ?? null, parentId);
           result = this.#object(db, objectId, projectId);
+        } else if (editCommands.includes(type)) {
+          result=executeEdit(db,command,author,executeRevision);
         } else if (type==='receiveLocalAudio') {
           result=executeLocalAudio(db,command,author,localBytes,executeRevision);
         } else if (audioCommands.includes(type)) {
@@ -534,6 +542,7 @@ export class Core {
       const project = this.#project(db, projectId);
       if(agent)authorizeAgent(db,agent,tool);
       const author=sessionToken===undefined?null:memberAuthor(db,sessionToken);
+      if (editQueries.includes(type)) return queryEdit(db,query);
       if (localAudioQueries.includes(type)) return queryLocalAudio(db,query);
       if (audioQueries.includes(type)) return queryAudio(db,query);
       if (localImageQueries.includes(type)) return queryLocalImage(db,query);

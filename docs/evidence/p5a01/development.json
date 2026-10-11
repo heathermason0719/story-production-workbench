@@ -1,0 +1,43 @@
+{
+  "scope": "P5a-01 development records, synthetic only; final acceptance is separate",
+  "observedFailures": [
+    {
+      "command": "node --test tests/edit-plan.test.mjs",
+      "tests": 5,
+      "passed": 2,
+      "failed": 3,
+      "assertions": 74,
+      "causes": [
+        "Test expected a new valid untrusted command to replay a different human fingerprint; corrected to exercise the same command ID",
+        "Fixture local-image result lacks top-level Revision contentHash; use the exact Core Revision reference"
+      ]
+    },
+    {
+      "log": "development/p5a01-focused-2.tap",
+      "tests": 5,
+      "passed": 4,
+      "failed": 1,
+      "cause": "Same still-reference fixture issue; corrected before focused-3"
+    },
+    {
+      "log": "development/p5a01-suite-development.tap",
+      "tests": 644,
+      "passed": 643,
+      "failed": 1,
+      "cause": "Unknown-schema backup test restored hardcoded v16 after temporary v99 while database now v17; test restores current schema, no product weakening"
+    },
+    {
+      "log": "development/p5a01-browser-initial.err",
+      "cause": "Outer agent sandbox prevents Chrome launch; identical browser gate run on host"
+    },
+    {
+      "log": "development/p5a01-recovery-development.json",
+      "cause": "Chrome ProcessSingleton Unix socket is disallowed in localhost-only profile; reuse P1f isolated authority plus independent Chrome. Original-root/network authority restrictions preserved"
+    }
+  ],
+  "corrections": [
+    "No original media/provider or SQLite locking changes",
+    "Initial Core/reliability/Chrome/recovery successes retained independently",
+    "Final acceptance binds final sources and reruns affected checks"
+  ]
+}

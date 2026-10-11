@@ -1,0 +1,13 @@
+(node:13284) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+file:///Users/xiaobaimac/Developer/story-production-workbench/tests/browser-driver.mjs:16
+    child.once('exit',()=>{clearTimeout(timer);reject(Error('Chrome exited before debugger: '+stderr.slice(-500)));});
+                                                      ^
+
+Error: Chrome exited before debugger: 
+    at ChildProcess.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/browser-driver.mjs:16:55)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:531:35)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+
+Node.js v22.23.2

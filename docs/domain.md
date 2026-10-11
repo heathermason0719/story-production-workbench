@@ -650,3 +650,17 @@ Qwen当前采用一次同步非流式HTTP POST，使用`input`参数和`SpeechSy
 P4b-03 Qwen实测WAV增量：共享`wav-lengths.mjs`只实现固定44字节PCM16/22050Hz/单声道头中RIFF=0x7fffffbf、data=0x7fffff9b两个长度字的可逆修正；通用inspectAudio、PCM、其他头字段不放宽。Cosy v1仍保留原`cosyvoice-wav-lengths/v1`和WS完成合同；Qwen使用独立`qwen-tts-wav-lengths/v1`，不借用Cosy身份或事件。两者均记录原hash/长度、PCM hash/原长度值，最终hash指派生字节，受信接收/读取/人审/备份/恢复必须同时核验两份blob及关系。
 
 Qwen派生接收再次核对原Attempt唯一且有序的submit-intent→HTTP 200→response-complete→download-source→original-bytes，供应商request_id/audio.id及原流hash/长度一致。只允许明确packaging对应的完整下载之后单次INVALID_AUDIO_BYTES历史检查失败；真正transport timeout、供应商失败、本地停止、前置/重复错误或缺完成事实仍拒绝。该例外证明已下载的原件完成，不改变原unknown历史、授权或lease。首次真实产物离线补接收在新恢复副本只能late，无候选/人审/采用；真实字节加合成HTTP的双形态候选验证必须明确标记offline replay，不能关闭真实provider资格。用户试听满意不等于准确Revision的批准/采用。
+
+## P5a-01 准确 EditPlan 与连续看片合同
+
+schema v17仅增加不可变 `edit_documents` 类型/范围登记，作品计划仍是同库Document上的text/v1 Revision（正文 `edit-plan/v1`），不新增媒体、任务、人审或采用事实源。`createEditPlan`原子创建登记与初稿；`saveEditRevision`以expectedHead CAS留存，sourceRevisionId绑定所看历史，父修订保留当前头和历史来源。普通createRevision同样接受类型验证，不允许写未校验正文；组织命令不能改变登记Episode。旧未登记EditPlan文字身份仍不代表连续看片计划。
+
+登记固定同项目方案身份、准确Episode/null及非空镜头范围。每份Revision固定准确AV方案Revision/contentHash、显式镜头顺序和素材Document/Revision/contentHash；素材必须有对应P4不可变接收及候选证据，不能用请求稿、任意Asset文字或供应商URL代替。视频/图片需对应同准确方案的Shot需求，声音需对应同准确方案的Cue及其冻结锚点。镜头准确来源沿P3a不可变SourceSpan，查询呈现原剧本Revision/blob/码点；不跟随当前head、组织顺序、preview或新候选漂移。
+
+时间线固定为1/1,000,000秒整数tick、单个连续画面轨；视频源入出点是CFR帧序号，独立声音源入出点是PCM采样序号，分别保留原1/fps和1/sampleRate时基。时间线长度由原有理数时长四舍五入，误差最多0.5微秒，源序号不舍弃、不伸缩原媒体。初始组合使用完整素材，声音绝对起点=所选锚点镜头startTick+原startMs×1000，gain=1；声音不得越出所看片段。明确选择图片产生两秒 `still` 片段，绝不把缺视频自动转为静帧。该整数时基与源有理数关系为后续调整保留接缝，不提供专业后期交换或渲染成片。
+
+缺失material=null可留存为待修计划；明确未采用/过时素材也可保留准确计划和候选预览。查询分别报告缺失、未采用/已换采用、过时输入、原字节不可读取/损坏及声音越界。读取核hash和原P4 codec；有封装派生的声音还核原blob存在。预览必须所有片段可读、声音在范围内；正式看片必须计划本身及所有准确素材/依赖当前采用且无阻塞。旧计划不因诊断改变。原可信人审分别批准/采用；缺失、不可读或从未采用的素材拒绝人审，保留曾采用的旧基线须明确retain，正式看片仍显示过时并阻断，用户可主动旧基线预览。
+
+`editPlan/editPlans/editMaterials/editPlayback/editMediaBytes`经唯一Core读取。媒体字节接口只能读取该准确计划修订内的已证明素材，不接受路径、URL、模型、作者或执行器。浏览器不签发成员、批准或真实生产授权。保存、preview、ReviewDecision和Selection各自保留；计划保存不会重写原P4候选、媒体或采用。
+
+备份精确白名单扩至v17；重建登记/创建收据/来源/修订依赖及时间关系，素材闭包仍沿P4接收事实。v16旧包按原schema恢复，首次可写Core打开原子加空登记；恢复禁用原会话和批准凭据，以新可信成员会话继续。可复核合同见[P5a-01验收](delivery.md#p5a-最小看片分包)。

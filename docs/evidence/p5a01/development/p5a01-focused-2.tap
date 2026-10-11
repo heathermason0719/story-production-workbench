@@ -1,0 +1,58 @@
+TAP version 13
+# (node:11806) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EditPlan exact multimodal scope, rational source time, history and separate decisions false
+ok 1 - EditPlan exact multimodal scope, rational source time, history and separate decisions false
+  ---
+  duration_ms: 10124.006401
+  type: 'test'
+  ...
+# Subtest: EditPlan exact multimodal scope, rational source time, history and separate decisions true
+ok 2 - EditPlan exact multimodal scope, rational source time, history and separate decisions true
+  ---
+  duration_ms: 9799.260301
+  type: 'test'
+  ...
+# Subtest: EditPlan rejects wrong project, scope, material identity, ambiguous and malformed time relations
+ok 3 - EditPlan rejects wrong project, scope, material identity, ambiguous and malformed time relations
+  ---
+  duration_ms: 4889.43043
+  type: 'test'
+  ...
+# Subtest: EditPlan detects missing and corrupt exact bytes, unadopted media and stale input without substitution
+ok 4 - EditPlan detects missing and corrupt exact bytes, unadopted media and stale input without substitution
+  ---
+  duration_ms: 11730.990663
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=100
+# Subtest: Explicit still clip is distinct and no receipt, revision, event or registry fault leaves a partial plan
+not ok 5 - Explicit still clip is distinct and no receipt, revision, event or registry fault leaves a partial plan
+  ---
+  duration_ms: 4590.686045
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/edit-plan.test.mjs:38:1'
+  failureType: 'testCodeFailure'
+  error: 'INVALID_EDIT_REFERENCE'
+  code: 'INVALID_EDIT_REFERENCE'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    ref (file:///Users/xiaobaimac/Developer/story-production-workbench/src/edit-plan.mjs:19:137)
+    exactRevision (file:///Users/xiaobaimac/Developer/story-production-workbench/src/edit-plan.mjs:24:39)
+    material (file:///Users/xiaobaimac/Developer/story-production-workbench/src/edit-plan.mjs:29:17)
+    validateEditProposal (file:///Users/xiaobaimac/Developer/story-production-workbench/src/edit-plan.mjs:58:11)
+    executeEdit (file:///Users/xiaobaimac/Developer/story-production-workbench/src/edit-plan.mjs:88:52)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:470:18)
+    Core.executeHumanRevision (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:397:25)
+    Object.create (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/edit-fixture.mjs:36:41)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/edit-plan.test.mjs:39:174)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 41286.690829

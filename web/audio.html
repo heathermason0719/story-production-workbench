@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>声音候选工作区</title><link rel="stylesheet" href="/workspace.css"><script src="/audio.js" defer></script></head><body>
-<header><h1>声音候选</h1><nav><a href="/">文字工作区</a> · <a href="/videos">视频候选</a> · <a href="/av">视听方案</a></nav></header><main>
+<header><h1>声音候选</h1><nav><a href="/">文字工作区</a> · <a href="/videos">视频候选</a> · <a href="/av">视听方案</a> · <a href="/edit">连续看片</a></nav></header><main>
 <p>本机离线人声引擎产生对白 / 旁白；音乐、音效和环境声由显式本地 WAV 文件接收。接收 / 生成、预览、人审和正式采用分别记录。</p>
 <label>作品 <select id="project"></select></label><button id="refresh">刷新事实</button><p id="status" role="status"></p>
 <section><h2>从已采用需求建立批次</h2><select id="plan"></select><label>相对 Cue 首镜头起点（毫秒）<input id="startMs" type="number" min="0" value="0"></label><label>预期时长（毫秒）<input id="durationMs" type="number" min="1" value="1500"></label><div id="requirements"></div><button id="create">建立所选需求批次</button></section>
