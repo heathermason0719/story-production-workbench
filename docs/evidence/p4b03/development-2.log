@@ -1,0 +1,168 @@
+TAP version 13
+# (node:99023) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Bailian disabled by default and frozen native configuration rejects drift
+ok 1 - Bailian disabled by default and frozen native configuration rejects drift
+  ---
+  duration_ms: 198.739615
+  type: 'test'
+  ...
+# Subtest: Wan async submit query receive exact chain and backup false
+ok 2 - Wan async submit query receive exact chain and backup false
+  ---
+  duration_ms: 4623.578361
+  type: 'test'
+  ...
+# Subtest: Wan async submit query receive exact chain and backup true
+ok 3 - Wan async submit query receive exact chain and backup true
+  ---
+  duration_ms: 4470.18642
+  type: 'test'
+  ...
+# Subtest: Wan lost response never creates a second submit
+ok 4 - Wan lost response never creates a second submit
+  ---
+  duration_ms: 218.157229
+  type: 'test'
+  ...
+# Subtest: Wan 401 response never creates a second submit
+ok 5 - Wan 401 response never creates a second submit
+  ---
+  duration_ms: 213.257724
+  type: 'test'
+  ...
+# Subtest: Wan 500 response never creates a second submit
+ok 6 - Wan 500 response never creates a second submit
+  ---
+  duration_ms: 216.866953
+  type: 'test'
+  ...
+# Subtest: Wan malformed response never creates a second submit
+ok 7 - Wan malformed response never creates a second submit
+  ---
+  duration_ms: 222.77047
+  type: 'test'
+  ...
+# Subtest: Wan no-task response never creates a second submit
+ok 8 - Wan no-task response never creates a second submit
+  ---
+  duration_ms: 225.123821
+  type: 'test'
+  ...
+# Subtest: Wan restored adapter queries durable task identity; failed query does not settle generation
+ok 9 - Wan restored adapter queries durable task identity; failed query does not settle generation
+  ---
+  duration_ms: 231.234348
+  type: 'test'
+  ...
+# Subtest: Wan remote boundary FAILED
+ok 10 - Wan remote boundary FAILED
+  ---
+  duration_ms: 224.147325
+  type: 'test'
+  ...
+# Subtest: Wan remote boundary CANCELED
+ok 11 - Wan remote boundary CANCELED
+  ---
+  duration_ms: 228.177806
+  type: 'test'
+  ...
+# Subtest: Wan remote boundary UNKNOWN
+ok 12 - Wan remote boundary UNKNOWN
+  ---
+  duration_ms: 231.470694
+  type: 'test'
+  ...
+# Subtest: Wan remote boundary wrong-task
+ok 13 - Wan remote boundary wrong-task
+  ---
+  duration_ms: 231.090501
+  type: 'test'
+  ...
+# Subtest: Wan remote boundary evil-url
+ok 14 - Wan remote boundary evil-url
+  ---
+  duration_ms: 237.199055
+  type: 'test'
+  ...
+# Subtest: Wan remote boundary broken-media
+ok 15 - Wan remote boundary broken-media
+  ---
+  duration_ms: 223.4315
+  type: 'test'
+  ...
+# Subtest: Cosy duplex exact cue original stream and independent human review false
+ok 16 - Cosy duplex exact cue original stream and independent human review false
+  ---
+  duration_ms: 492.738738
+  type: 'test'
+  ...
+# Subtest: Cosy duplex exact cue original stream and independent human review true
+ok 17 - Cosy duplex exact cue original stream and independent human review true
+  ---
+  duration_ms: 471.631783
+  type: 'test'
+  ...
+# Subtest: Cosy auth does not create candidate or retry
+ok 18 - Cosy auth does not create candidate or retry
+  ---
+  duration_ms: 207.29824
+  type: 'test'
+  ...
+# Subtest: Cosy failure does not create candidate or retry
+ok 19 - Cosy failure does not create candidate or retry
+  ---
+  duration_ms: 215.420313
+  type: 'test'
+  ...
+# Subtest: Cosy disconnect does not create candidate or retry
+ok 20 - Cosy disconnect does not create candidate or retry
+  ---
+  duration_ms: 220.884069
+  type: 'test'
+  ...
+# Subtest: Cosy timeout does not create candidate or retry
+ok 21 - Cosy timeout does not create candidate or retry
+  ---
+  duration_ms: 306.358856
+  type: 'test'
+  ...
+# Subtest: Cosy early-bytes does not create candidate or retry
+ok 22 - Cosy early-bytes does not create candidate or retry
+  ---
+  duration_ms: 210.649915
+  type: 'test'
+  ...
+# Subtest: Cosy wrong-id does not create candidate or retry
+ok 23 - Cosy wrong-id does not create candidate or retry
+  ---
+  duration_ms: 213.793578
+  type: 'test'
+  ...
+# Subtest: Cosy duplicate-start does not create candidate or retry
+ok 24 - Cosy duplicate-start does not create candidate or retry
+  ---
+  duration_ms: 213.3213
+  type: 'test'
+  ...
+# Subtest: Cosy bad-wav does not create candidate or retry
+ok 25 - Cosy bad-wav does not create candidate or retry
+  ---
+  duration_ms: 221.43708
+  type: 'test'
+  ...
+# Subtest: provider protocol event excludes secrets and unbounded response fields
+ok 26 - provider protocol event excludes secrets and unbounded response fields
+  ---
+  duration_ms: 0.132895
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15536.435586

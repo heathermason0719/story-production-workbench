@@ -1,6 +1,7 @@
 import { newId,canonical,fail } from './contracts.mjs';
 import { delegationFor } from './control.mjs';
 import { runControlledStep } from './controlled-runner.mjs';
+import { bailianEvent } from './bailian-contract.mjs';
 // Fixed trusted module configuration, not an HTTP/Agent-extensible registry.
 // Image, video and speech share preparation/reconciliation while retaining
 // their historical tool names, prompts, policies and typed domain validation.
@@ -24,8 +25,11 @@ export function mediaRunner({responsibility,targetQuery,promptText,reconcileComm
   const run=core.query({projectId,type:'executionRun',runId}),work=run.workItems.find(w=>w.attempts.some(a=>a.attemptId===attemptId)),a=work?.attempts.find(a=>a.attemptId===attemptId);
   if(!a?.runtime)fail('EXECUTION_NOT_FOUND');
   const policy=a.runtime.request.policy,host=core.controlledExecutionHost(policy),own={attemptId,workerId:a.workerId};
-  const observed=await adapter.query({requestId:attemptId,request:a.runtime.request});
-  if(!observed||observed.status==='unknown')return host.execute(command(projectId,'recordControlledOutcome',{...own,status:'unknown',diagnostic:'REMOTE_STATUS_UNKNOWN',usage:null}));
+  const t=target(core,projectId,a.runtime.request.binding.documentId);
+  const observed=await adapter.query({requestId:attemptId,request:a.runtime.request,media:{request:t.request,requestHash:t.requestHash},events:a.runtime.events,onEvent:e=>{
+   const event=bailianEvent(e);if(event)host.execute(command(projectId,'recordControlledEvent',{...own,event}));
+  }});
+  if(!observed||observed.status==='unknown')return host.execute(command(projectId,'recordControlledOutcome',{...own,status:'unknown',diagnostic:observed?.diagnostic??'REMOTE_STATUS_UNKNOWN',usage:null}));
   if(observed.status!=='succeeded')return host.execute(command(projectId,'recordControlledOutcome',{...own,status:observed.status==='cancelled'?'cancelled':'failed',diagnostic:'REMOTE_TERMINAL_CONFIRMED',usage:null}));
   if(leaseKey&&a.runtime.status==='unknown')host.execute(command(projectId,reconcileCommand,{...own,requestId:attemptId,remoteId:observed.provenance.sessionId}),leaseKey);
   const payload={...own,output:observed.output,sources:work.sources,usage:null,provenance:observed.provenance};

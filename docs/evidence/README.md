@@ -694,3 +694,42 @@ python3 -B docs/evidence/verify.py
 [首次验收](p4b02/acceptance/results.json)保存全套并发项目初始化一次失败（当时断言未记录子进程详情）和一项未检出变异；增加断言诊断后[30轮240进程记录](p4b02/bootstrap-diagnostic.log)未复现，最终全套通过。根因未明，未修改锁策略，也不声称该竞态已修复。变异脚本此前替换共享接收中较早的同名报错而非候选守卫；精确定位后七项全部检出。独立审查定位合法WAV超过HTTP1MiB限制，已将audio-import与image-import明确限定23MiB、其他接口仍1MiB，6秒48kHz双声道原字节回归通过。默认沙箱Chrome失败转宿主同测；Blob fetch被CSP拒绝改同源字节验证，不放宽产品CSP。
 
 [治理检查](p4b02/governance-final.json)只保留既有供体根`.DS_Store`差异，其余248个身份及Markdown本地链接结果可复核；本轮不改供体/旧基线，不宣称完整供体保全PASS。真实视频/人声资格、EditPlan/连续看片、真实材料与集中真人Alpha仍独立待验。没有真实付费调用、材料外发、资产迁移或commit/push/merge/tag/deploy；停在P4b-02。
+
+## E37 P4b-03 百炼双路径离线工程与真实资格边界
+
+**最新双路径资格（2026-10-12）**：[Wan 3.0视频 + Qwen Flash人声独立真人采用与后审恢复证据](p4b03/final-real-qualification.json)核验两次各自有效的真实生产Attempt、候选、用户批准/采用、采用后的完全断网与仅localhost隔离恢复；视频13份/人声14份Blob散列一致。私有视频/人声、原结果、后审备份与隔离恢复结果留在仓库外，公共汇总只含原/派生媒体散列及私有报告hash。历史离线/unknown/late及v1失败不覆盖；原探针providerQualified=false是当时尚未人审的事实。P4b-03所选两条真实资格已关闭，P5a组合EditPlan/看片与Alpha仍未完成；模型实际费用未核验。
+
+[Qwen首次真实WAV兼容增量](p4b03/qwen-wav-compatibility-final/results.json)通过270项针对性、126项相关回归和5项smoke及专项并发/回滚/缺源/隔离恢复。共享两字段长度算法，Qwen HTTP完成与封装身份独立，Cosy旧合同保留，严格通用WAV及Wan不改。[既有原件接收恢复](p4b03/qwen-wav-compatibility-final/existing-qwen.json)保持首份真实unknown报告，原/派生/PCM及准确来源核验通过，原Attempt仅late、候选0；[双形态真实字节合成HTTP验证](p4b03/qwen-wav-compatibility-final/real-byte-replay.json)各候选1/人审0/Selection空，四组恢复通过，不算新真实provider资格。有效真实候选、用户批准采用和其后恢复仍pending，Ready for Final Real Call；本轮真实调用0，独立新单次仅免费授权摘要见[当前说明](p4b03/README.md#qwen首次真实wav兼容与最终调用准备)。历史结果不覆盖，私有媒体/SQLite/完整备份/日志留仓库外。
+
+
+[当前Qwen Flash独立验收](p4b03/qwen-offline-final/results.json)通过216项针对性（新增60项）、117项相关回归和5项核心smoke，0失败/跳过；180份绑定文件及689份历史证据保持。HTTP非流式系统音色`xieshurou_v3.1`绑定新VoiceProfile/准确Cue，完成响应/request_id/audio.id/Token/下载来源/原WAV沿既有作品链；旧Cosy分支与Wan保留。新双形态四组OS恢复及原混合媒体/P2控制恢复通过，候选与人审/采用独立；本轮无真实调用，实际Flash兼容、真人审阅采用及其后真实恢复仍pending。未改schema/锁/lease/队列，无全套/Chrome/P0压力重复。
+
+[官方协议与用户额度观察](p4b03/qwen-offline-final/official-contract.json)区分公开标价、用户报告的100万Token/剩71天及程序未验证状态；Cosy v3.5因无免费额度暂缓，Next不纳入。新调用须审查[准确摘要](p4b03/README.md#qwen-flash当前人声资格主线)、确认Flash用完即停已生效并单独授权；只免费、无自动重试/切换。原媒体/数据库/完整备份/日志只在仓库外私有结果根；公开只留脱敏JSON/散列，历史失败与原资格结论不覆盖。
+
+[CosyVoice v3.5-flash独立离线验收](p4b03/cosy35-offline-final/results.json)通过156项针对性、117项相关音频/控制/备份回归及5项核心smoke，0失败/跳过；172份实现/合同/测试/脚本绑定，681份历史证据保持。文字设计创建/一次就绪查询与WS合成独立授权，准确新voice_id绑定新VoiceProfile及冻结需求；原v1配置/候选/采用不替换。新短片/连载注入探针各候选1、人审0、Selection空，四组OS隔离恢复同时保全原作品事实/音频与私有设计试听附件；原混合媒体/P2控制恢复通过。未改schema/lease/锁/Wan实现，未机械重跑全套/Chrome/P0百轮；没有真实调用或凭据读取。
+
+[官方协议与费用核查](p4b03/cosy35-offline-final/official-contract.json)及[冻结分阶段调用清单](p4b03/README.md#cosyvoice-v35-flash文字设计迁移)区分公开规则、用户账户确认和程序未核验事实；只免费，禁止额外费用/自动重试/切换，真实设计/合成/新模型封装兼容及人审资格均pending。[v1历史核验](p4b03/cosy35-offline-final/v1-history-observation.json)保留原成功WAV散列及第二次InvalidParameter无音频结果，失败原因/模型是否下线未证实；旧unknown/late/not-qualified保持。完整新运行附件/备份/日志只在本机私有结果根，公开目录不收录媒体或私人路径。
+
+[视频兼容与双路径最终离线验收](p4b03/video-compatibility-final/results.json)通过120项针对性、144项相关回归及5项核心smoke；无真实新调用。准确OSS加速主机无认证下载，未声明SAR需原生容器显示证据及全帧核验，原MP4/hash不变。[原视频补接收](p4b03/video-compatibility-final/existing-video.json)与[原人声复验](p4b03/video-compatibility-final/existing-audio.json)各两组OS隔离恢复通过，原任务仅late、候选/人审0。[真实字节合成协议重放](p4b03/video-compatibility-final/real-byte-replay.json)验证双模态×双形态候选及8组恢复，不作为新真实调用资格。原混合媒体/P2恢复与两条注入探针恢复通过；未机械重跑全套/Chrome/历史压力。最终视频、人声资格独立pending：仍需新增单次仅免费授权、正式候选后的可信真人审阅及其后恢复。
+
+[证据封存清单](p4b03/sealed-history/manifest.json)记录685份原件的私有归档校验及8份另存脱敏副本，原件/hash不覆盖。以下涉及私有路径的历史原报告链接改指**带原hash的脱敏副本**，不是追溯改写旧验收；完整媒体/数据库/备份/base64输入被Git排除，仍保存在本机私有结果根。本轮完整运行输出同样保留私有，公开目录只收录适宜报告/散列及复现脚本。[最终审计](p4b03/video-compatibility-final/final-audit.json)确认163份源码绑定、664份历史文件和两份私有原输入不变；治理仅有既有供体根.DS_Store差异，791个本地文档链接无错误。
+
+[实测WAV兼容最终专项验收](p4b03/sealed-history/wav-compatibility-final/results.json.redacted.json)93项针对性、97项相关回归、5项smoke全部通过；含新原blob写入/备份引用的八进程重放、事务故障、缺失原件及删派生说明拒绝、混合媒体/P2恢复。通用inspectAudio、原schema/lease/人审不变；只对有完整任务证据的CosyVoice实测44字节头做两长度字段显式派生。未重跑无关全套/Chrome/历史压力。
+
+[既有真实原产物离线复用](p4b03/wav-compatibility-final/real-reuse/results.json)保留原始19,500字节与SHA256，记录派生hash和完整PCM不变的9728帧/22050Hz/单声道/441.179ms；原/派生同库blob在禁原根禁网络及仅localhost两种隔离恢复后可核验取回。未请求供应商或读取额外凭据。原任务已不活跃且租约过期，补接收只能为late：候选/人审均0、Selection不变；完整真实人声资格仍pending，原unknown/not-qualified不追溯改写。无需二次生成来修复或恢复这些字节；新真实候选验证若需要生成必须另获授权。
+
+[首轮离线恢复失败](p4b03/wav-recovery-real-1/results.json)为验证脚本成员字段错误，非音频解码故障；[独立补验](p4b03/wav-recovery-real-2/results.json)通过。[前一轮专项结果](p4b03/sealed-history/wav-compatibility/results.json.redacted.json)92项针对性保留，最终结果增加拒绝删派生说明的断言，不覆盖任何原始/历史记录。下面费用/空间验证保留其运行时范围，不代表当前真实资格已通过。
+
+[仅免费费用边界独立复验](p4b03/sealed-history/free-only-authorization/results.json.redacted.json)为当前探针增量证据：24项授权拒绝/声明测试、44项协议、21项相关控制及5项smoke通过，两条注入探针的完整备份/隔离恢复通过；150份实现/测试/合同/脚本绑定，276份历史文件原字节保全。旧`--accept-unknown-cost`拒绝；真实探针要求仅免费限制及两项用户控制台确认，声明来源与未验证的账户/供应商保证明确分离。未读取真实Key、未真实调用；额外付费未授权。未重跑全套、Chrome或无关压力，下述结果保留各自历史范围，旧费用命令及接受不确定费用文字不再适用于当前许可。
+
+用户控制台已纠正Workspace ID为`ws-bbvmt4369h4054cj`（cn-beijing），此前`6969398`是API Key记录ID。[纠正后独立验收](p4b03/sealed-history/workspace-correction/results.json.redacted.json)为业务空间纠正时的离线结果：244份源码/合同/测试/脚本绑定，44项本包、156项相关、410项全套与5项smoke全部通过，5项变异检出；混合隔离恢复、原媒体浏览器、[视频探针注入](p4b03/workspace-correction/video-probe-fixture/results.json)和[人声探针注入](p4b03/workspace-correction/speech-probe-fixture/results.json)全部通过，正确空间配置进入作品事实链且无批准/采用。真实调用为0，视频/人声资格、真实兼容性和费用仍pending，Alpha false。
+
+[历史保全](p4b03/workspace-correction/history-preservation.json)逐文件核对167份旧证据全部原字节不变。下述原验收保持历史语义：其错误空间配置不能证明当前真实接口/账户空间正确，也没有真实资格。当前首次调用仅以[纠正摘要](p4b03/README.md#冻结的首次联调摘要)为待授权依据。
+
+[原离线验收](p4b03/sealed-history/acceptance-final/results.json.redacted.json)当时工程PASS/Ready for Real Call，真实视频与真实人声分别pending，实际媒体兼容性和费用未知，Alpha false；244个实现/合同/测试/验收文件在运行期间不变，暂停恢复后的散列复核亦一致。[复核入口与冻结授权摘要](p4b03/README.md)明确北京业务空间、首次模型/两项合成输入/各一次、外发与费用边界。用户指定配置不等于批准调用；常规测试不读取真实Key或启动真实provider。
+
+本包41项、直接相关156项、全套407项、五项既有核心smoke全部0失败/跳过；五项隔离变异检出。覆盖Wan异步提交、鉴权拒绝、原task_id查询、丢回执/超时/失败/未知不重发、恶意下载来源拒绝、完整原视频及取消晚到；Cosy认证握手、帧mask/分片/ping/关闭、准确task身份、task-started后单次提交文本、流式字节/usage、完整完成、断线/本地停止和WAV拒收。供应商数字usage存在原Attempt事件，不伪造token/金额；原schema/锁/lease与人审权限不变。
+
+本包短片/连载×禁原根禁网络/仅localhost四组恢复，各52表/46个blob及准确查询全等，保留旧图像/视频/声音/unknown/cancel/late/人审，恢复后预览与独立合成人审通过；原P4b-02混合恢复、P2f恢复与原视频/两类声音Chrome回归通过。真实宿主入口另用[视频注入fixture](p4b03/acceptance-final/video-probe-fixture/results.json)及[人声注入fixture](p4b03/acceptance-final/speech-probe-fixture/results.json)走留存原字节、备份、离线恢复和localhost预览全路径，realCallMade/providerQualified均为false，未自动批准采用；这些原字节是合成工程证据，不能冒充真实生成材料。
+
+[首次开发失败](p4b03/sealed-history/development-1.log.redacted.json)是新测试恢复API参数错误，后续通过；[隔离环境失败](p4b03/sealed-history/development-isolation-1.log.redacted.json)是外层拒绝sandbox_apply，[宿主同gate补验](p4b03/development-isolation-2.log)通过，未跳过隔离器或放宽产品。[第一轮完整验收](p4b03/sealed-history/acceptance-1/results.json.redacted.json)保留真实探针恢复收口补充前的目标，最终结果不覆盖它。既有供体根`.DS_Store`差异保留，其余248个文件身份与文档链接由治理检查复核；没有供体修改、真实模型调用、资产迁移或Git历史/发布操作。

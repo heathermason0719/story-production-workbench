@@ -1,0 +1,12 @@
+{
+  "phase": "development before missing import/event envelope correction",
+  "passed": false,
+  "logSha256": "c9135961b70e5d62262766fd8a0a197513a9f727ad42e02c5322d11dfdd9878e",
+  "testFailures": 5,
+  "diagnoses": [
+    "Shared mechanics extraction omitted fail import from the unchanged Cosy completion guard; restored import",
+    "New completion-error fixture had the wrong persisted event envelope; corrected to actual bailian.qwen-speech event serialization"
+  ],
+  "finalIndependentValidation": "results.json",
+  "privateRawLog": "development-failure.log"
+}

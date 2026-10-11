@@ -1,0 +1,81 @@
+{
+  "reviewedOn": "2026-10-11",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "xieshurou_v3.1",
+  "region": "cn-beijing",
+  "workspaceId": "ws-bbvmt4369h4054cj",
+  "chosenProtocol": "synchronous non-streaming HTTP",
+  "sources": [
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/qwen-audio-tts-http-api",
+      "facts": [
+        "Workspace-specific SpeechSynthesizer POST; parameters in input, not the Cosy WebSocket payload.",
+        "WAV and 22050Hz supported. Freeze rate=1, pitch=1, volume=50.",
+        "Non-streaming completion: request_id, finish_reason=stop, audio.id and temporary audio.url.",
+        "3.1 Flash reports input_tokens/output_tokens/total_tokens rather than old character-only billing.",
+        "Official URL example uses exact Beijing OSS host over HTTP; adapter explicitly upgrades to HTTPS and hashes both locators, never leaks bearer credentials."
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/non-realtime-tts-user-guide",
+      "facts": [
+        "HTTP non-streaming produces a complete audio URL valid 24 hours.",
+        "No synthesis retry is authorized if a locator expires or download fails."
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/qwen-audio-tts-voice-list",
+      "facts": [
+        "xieshurou_v3.1 is a system voice supported by qwen-audio-3.1-tts-flash, for Mandarin.",
+        "System and designed/cloned voices are distinct identities; cannot interchange longxiaobai or a Cosy voice_id."
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-tts-flash",
+      "facts": [
+        "Beijing published list price: CNY1.5 per million input tokens, CNY12 per million output tokens.",
+        "Supports HTTP and WebSocket; this qualification implements only the narrow HTTP path."
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
+      "facts": [
+        "Quota balances and quota-stop activation may lag.",
+        "Per-model allowance is separate; new model needs its own effective free-tier-only protection."
+      ]
+    }
+  ],
+  "userReportedAccountObservation": {
+    "source": "current-user-console-report-not-program-verification",
+    "flash": {
+      "remainingTokens": 1000000,
+      "validityDaysRemainingAtReport": 71
+    },
+    "next": {
+      "remainingTokens": 1000000,
+      "validityDaysRemainingAtReport": 71,
+      "outOfScope": true
+    },
+    "cosyvoice-v3.5-flash": {
+      "availableFreeQuota": false,
+      "deferred": true
+    },
+    "flashFreeQuotaStopEffective": "confirmation still required"
+  },
+  "boundaries": {
+    "realCallsThisTurn": 0,
+    "providerQualified": false,
+    "realOutputCompatibility": "pending",
+    "realHumanReviewAndAdoption": "pending",
+    "postHumanRealBackupRecovery": "pending",
+    "accountStateVerifiedByProgram": false,
+    "providerZeroCostGuaranteeVerified": false,
+    "amount": null,
+    "additionalPaidRiskAuthorized": false,
+    "voiceCreationCalls": 0,
+    "maxSynthesisSubmissions": 1,
+    "maxInitialDownloads": 1,
+    "automaticRetry": false,
+    "automaticModelSwitch": false
+  }
+}

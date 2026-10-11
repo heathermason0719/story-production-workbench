@@ -1,0 +1,8 @@
+{
+  "originalFile": "development-isolation-1.log",
+  "originalSha256": "eeacfb421f2445cef20fb61ece98a61c5a6a8520d63ae87d95f1a236dc138240",
+  "redactions": [
+    "Absolute user-directory paths; historical original preserved in private archive"
+  ],
+  "historicalRecord": "(node:99397) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n{\n  \"passed\": false,\n  \"scenarios\": [\n    {\n      \"serial\": false,\n      \"mode\": \"offline\",\n      \"exitCode\": 71,\n      \"stdout\": \"\",\n      \"stderr\": \"sandbox-exec: sandbox_apply: Operation not permitted\\n\"\n    }\n  ],\n  \"error\": {\n    \"message\": \"{\\\"serial\\\":false,\\\"mode\\\":\\\"offline\\\",\\\"exitCode\\\":71,\\\"stdout\\\":\\\"\\\",\\\"stderr\\\":\\\"sandbox-exec: sandbox_apply: Operation not permitted\\\\n\\\"}\\n\\n71 !== 0\\n\",\n    \"stack\": \"AssertionError [ERR_ASSERTION]: {\\\"serial\\\":false,\\\"mode\\\":\\\"offline\\\",\\\"exitCode\\\":71,\\\"stdout\\\":\\\"\\\",\\\"stderr\\\":\\\"sandbox-exec: sandbox_apply: Operation not permitted\\\\n\\\"}\\n\\n71 !== 0\\n\\n    at file://<private-local-path>\"\n  }\n}\n"
+}

@@ -1,0 +1,199 @@
+{
+  "scope": "Offline recovery of the existing real completed CosyVoice task; no new remote requests",
+  "realCallsThisRun": 0,
+  "originalProbeResultHash": "a9b9546c75d3b14b7859667f8f447dcb1300abf1cbe482023d28847c57b1e8e3",
+  "originalProbePreserved": true,
+  "sourceFileHashes": {
+    "audio-050da229864b9a1cc3903edd86cbe8bfb57630073655ca4a477dd8dc375a9ba7.wav": "050da229864b9a1cc3903edd86cbe8bfb57630073655ca4a477dd8dc375a9ba7",
+    "backup/COMPLETE": "a270840ecddacb564929d042decd0d3130149a658ca75161e9cb8da5cdf7122f",
+    "backup/blobs/18fb5aa1d4510501cc0443d4f3596e6bc8d1931c1850a3f8fad485b14b805aca": "18fb5aa1d4510501cc0443d4f3596e6bc8d1931c1850a3f8fad485b14b805aca",
+    "backup/blobs/351c6a1de110de493f4b891ad9dab744d94c6e5b7f3dd5f2e8dafaab1943b72f": "351c6a1de110de493f4b891ad9dab744d94c6e5b7f3dd5f2e8dafaab1943b72f",
+    "backup/blobs/5bb4caf4a5d34c015bdd5b677cad396be67799d47267fd44bbb33b60ab4b1ce1": "5bb4caf4a5d34c015bdd5b677cad396be67799d47267fd44bbb33b60ab4b1ce1",
+    "backup/blobs/602fb147e1389c9b5acccad74dbe17fd0ab11591d6fe1be94053cd38700f3704": "602fb147e1389c9b5acccad74dbe17fd0ab11591d6fe1be94053cd38700f3704",
+    "backup/blobs/7ce0d8955b7a674d4d8e75d7a5e0af61ee18832ddeb7c97c7c30e9289ca59ddd": "7ce0d8955b7a674d4d8e75d7a5e0af61ee18832ddeb7c97c7c30e9289ca59ddd",
+    "backup/blobs/960bde6ee33052c8dd1fdd447903e2bd06d19e40f42e690b8092b7028b4778de": "960bde6ee33052c8dd1fdd447903e2bd06d19e40f42e690b8092b7028b4778de",
+    "backup/blobs/ae45e721128ec20f7a61205cb7ae5144d169adff26e82ef633a3f84a298b8624": "ae45e721128ec20f7a61205cb7ae5144d169adff26e82ef633a3f84a298b8624",
+    "backup/blobs/c32a4c773ac921074f77d805ec04e054d8c8eff76c5555d9dd3f6221b13943f8": "c32a4c773ac921074f77d805ec04e054d8c8eff76c5555d9dd3f6221b13943f8",
+    "backup/blobs/c531c627d0721cdb6754e2f774d0e4d8e4875f9bbd8861aab0337ad3521ae875": "c531c627d0721cdb6754e2f774d0e4d8e4875f9bbd8861aab0337ad3521ae875",
+    "backup/blobs/f1cbf948faad54626e4449b74ae03b1b7560a70c7dba8b983a68bc6bc65647ca": "f1cbf948faad54626e4449b74ae03b1b7560a70c7dba8b983a68bc6bc65647ca",
+    "backup/blobs/f231e8e3e589e778dbd977db34ef5fab3a7df89bebf63dcfc3e1cc5378b6f621": "f231e8e3e589e778dbd977db34ef5fab3a7df89bebf63dcfc3e1cc5378b6f621",
+    "backup/manifest.json": "02d551d266712388c0aac58f9f55334c1952a453c70de6cbbe510ce9552fff86",
+    "backup/metadata.sqlite": "eb84fbfb1c28625d29642d22e4e332c0e3e547cf8bd064d2e56a49e5ad9f78d6",
+    "backup/schema.json": "d744eb88222d8d76e6f5be26ba49f84b8ba68f22413afb6a8e282dc2f9046ca8",
+    "intent.json": "cb0cee30b300800807c9b97bb5a3ae25bd64923e7fc06ec8cb1526043a442029",
+    "results.json": "a9b9546c75d3b14b7859667f8f447dcb1300abf1cbe482023d28847c57b1e8e3"
+  },
+  "originalProbeStatus": "unknown/not-qualified",
+  "projectId": "15083552-7b22-4d00-83cf-c0a2f3a9dd1d",
+  "runId": "341f5283-e5b1-497a-94b0-bc2db5179576",
+  "attemptId": "de5d0bd5-0276-466e-8ff8-be795d10682e",
+  "targetId": "5da128e5-d54f-4e8c-9699-fc5217f097ee",
+  "requestHash": "f57d00a868dba6fcdaa228d63493f23639bcafc78bf3feec7b037cd9d822243e",
+  "protocol": [
+    {
+      "path": "cosy",
+      "stage": "run-task",
+      "taskId": "de5d0bd5-0276-466e-8ff8-be795d10682e"
+    },
+    {
+      "path": "cosy",
+      "stage": "task-started",
+      "taskId": "de5d0bd5-0276-466e-8ff8-be795d10682e"
+    },
+    {
+      "path": "cosy",
+      "stage": "task-finished",
+      "taskId": "de5d0bd5-0276-466e-8ff8-be795d10682e"
+    },
+    {
+      "path": "cosy",
+      "stage": "original-bytes",
+      "streamBytes": 19500,
+      "streamHash": "050da229864b9a1cc3903edd86cbe8bfb57630073655ca4a477dd8dc375a9ba7",
+      "taskId": "de5d0bd5-0276-466e-8ff8-be795d10682e"
+    }
+  ],
+  "manifest": {
+    "adapterVersion": "1",
+    "bitsPerSample": 16,
+    "byteLength": 19500,
+    "channels": 1,
+    "codec": "pcm_s16le",
+    "contentHash": "887ea11d1d75f9cdba8bf6ac2fa4d2d1b0325c5afc95ded4889e0e46cfa9ee8e",
+    "cueIdentity": {
+      "cueId": "c2dda6ce-ebde-4d58-ad3d-7995adc62565",
+      "planId": "20bf0ca2-0e6e-4e7a-a28a-3d9e6cbc30d4",
+      "planRevisionId": "70916b87-327b-4484-8c25-130b4709f77f",
+      "requirementId": "ab18a4f4-f853-47a3-b9fd-0adea6bf1934"
+    },
+    "durationMs": 441.1791383219955,
+    "mimeType": "audio/wav",
+    "model": "cosyvoice-v1",
+    "nonSilentFrames": 9103,
+    "packaging": {
+      "dataSizeBefore": 2147483547,
+      "originalByteLength": 19500,
+      "originalContentHash": "050da229864b9a1cc3903edd86cbe8bfb57630073655ca4a477dd8dc375a9ba7",
+      "pcmContentHash": "ccb13dffba07864ca4611ee76575e30d3071404147fee9f9ec545c5f30929a68",
+      "riffSizeBefore": 2147483583,
+      "schema": "cosyvoice-wav-lengths/v1"
+    },
+    "placement": {
+      "anchorShotId": "9b69dc73-ac8c-4b4e-89fa-8bb774f8554f",
+      "durationDeltaMs": -1058.8208616780046,
+      "endMs": 441.1791383219955,
+      "intendedDurationMs": 1500,
+      "sourceInSample": 0,
+      "sourceOutSample": 9728,
+      "startMs": 0,
+      "timeBase": {
+        "denominator": 22050,
+        "numerator": 1
+      }
+    },
+    "provider": "bailian-cosyvoice",
+    "remoteId": "de5d0bd5-0276-466e-8ff8-be795d10682e",
+    "rendering": {
+      "pitch": 1,
+      "rate": 1,
+      "voice": "longxiaobai",
+      "volume": 50
+    },
+    "requestHash": "f57d00a868dba6fcdaa228d63493f23639bcafc78bf3feec7b037cd9d822243e",
+    "requestId": "de5d0bd5-0276-466e-8ff8-be795d10682e",
+    "sampleFrames": 9728,
+    "sampleRate": 22050,
+    "schema": "audio-result/v1",
+    "spokenTextHash": "81fddea03ec6aa29ed52fc9b346ca130613650a71fd8d3ffc93077bc27806bc1",
+    "timeBase": {
+      "denominator": 22050,
+      "numerator": 1
+    },
+    "voice": {
+      "contentHash": "f1cbf948faad54626e4449b74ae03b1b7560a70c7dba8b983a68bc6bc65647ca",
+      "objectId": "42a6b1e6-31c2-4fdd-8ab1-bf5bb9c5e61b",
+      "revisionId": "5f2e49d0-9dcd-4c6a-a9ad-b6747d18fc66"
+    }
+  },
+  "received": {
+    "attemptId": "de5d0bd5-0276-466e-8ff8-be795d10682e",
+    "status": "late",
+    "contentHash": "bac158ed3cb9d80305be58b4e841adcbbbb563e02e2450aa41cf121ac6b04adf",
+    "late": true,
+    "reason": "EXECUTION_NOT_ACTIVE",
+    "provenance": {
+      "executorId": "bailian-cosyvoice",
+      "adapterVersion": "1",
+      "cliVersion": "1",
+      "model": "cosyvoice-v1",
+      "sessionId": "de5d0bd5-0276-466e-8ff8-be795d10682e"
+    },
+    "usage": null,
+    "amount": null,
+    "executionPermission": "none"
+  },
+  "originalFFprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "22050",
+        "channels": 1,
+        "duration": "0.441179"
+      }
+    ]
+  },
+  "pcmUnchanged": true,
+  "onlyChangedOffsets": [
+    {
+      "offset": 4,
+      "bytes": 4
+    },
+    {
+      "offset": 40,
+      "bytes": 4
+    }
+  ],
+  "backupSchema": 16,
+  "recovery": [
+    {
+      "mode": "offline",
+      "exitCode": 0,
+      "detail": {
+        "passed": true,
+        "mode": "offline",
+        "originalReadDenied": true,
+        "privateInputReadDenied": true,
+        "originalAndDerivedBytesEqual": true,
+        "originalFactsEqual": true,
+        "latePreserved": true,
+        "candidateCount": 0,
+        "reviewCount": 0,
+        "selection": null,
+        "trustedMediaRead": false
+      },
+      "passed": true
+    },
+    {
+      "mode": "loopback",
+      "exitCode": 1,
+      "detail": null,
+      "passed": false
+    }
+  ],
+  "originalAndDerivedRecoverable": false,
+  "candidateCount": 0,
+  "reviewCount": 0,
+  "selection": null,
+  "additionalGenerationRequiredForByteCompatibility": false,
+  "fullRealCandidateChain": false,
+  "realSpeechQualified": false,
+  "actualAmount": null,
+  "limits": [
+    "Expired/lost original lease: trusted reception is late only; no candidate or adoption",
+    "No new Attempt, no protocol event replay, no lease/authorization extension",
+    "Original unknown history retained; no retroactive PASS",
+    "Full candidate qualification remains pending; no second real generation authorized"
+  ]
+}

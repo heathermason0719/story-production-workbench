@@ -1,0 +1,87 @@
+{
+  "kind": "video",
+  "boundary": {
+    "region": "cn-beijing",
+    "workspaceId": "ws-bbvmt4369h4054cj",
+    "video": {
+      "config": {
+        "provider": "bailian-wan",
+        "adapterVersion": "1",
+        "model": "wan3.0-video",
+        "service": {
+          "region": "cn-beijing",
+          "workspaceId": "ws-bbvmt4369h4054cj"
+        },
+        "strategy": "text-to-video",
+        "parameters": {
+          "resolution": "480P",
+          "ratio": "1:1",
+          "duration": 5,
+          "audio": false,
+          "prompt_extend": false,
+          "seed": 1,
+          "watermark": false
+        },
+        "maxBytes": 16777216
+      },
+      "prompt": "清晨的公园里，一片绿色树叶随微风轻轻摇动，背景是柔和的阳光。固定镜头，画面平稳，无人物，无文字，无声音。",
+      "endpoint": "https://ws-bbvmt4369h4054cj.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis",
+      "maxSubmissions": 1
+    },
+    "speech": {
+      "config": {
+        "provider": "bailian-cosyvoice",
+        "adapterVersion": "1",
+        "model": "cosyvoice-v1",
+        "service": {
+          "region": "cn-beijing",
+          "workspaceId": "ws-bbvmt4369h4054cj"
+        },
+        "parameters": {
+          "voice": "longxiaobai",
+          "rate": 1,
+          "pitch": 1,
+          "volume": 50,
+          "sampleRate": 22050,
+          "channels": 1,
+          "outputFormat": "wav"
+        },
+        "maxBytes": 4194304,
+        "maxDurationMs": 30000
+      },
+      "text": "你好。",
+      "endpoint": "wss://ws-bbvmt4369h4054cj.cn-beijing.maas.aliyuncs.com/api-ws/v1/inference",
+      "maxTasks": 1
+    },
+    "credentials": "explicit host environment DASHSCOPE_API_KEY only",
+    "externalMaterials": "Only exact video prompt OR exact cue text and listed protocol parameters; no context snapshot, script, voice samples, photos, user assets or private paths",
+    "automaticRetry": false,
+    "amount": null,
+    "freeQuotaVerified": false,
+    "remoteCancel": "not implemented; local stop only"
+  },
+  "sourceSha256": {
+    "src/bailian-contract.mjs": "33dbba5c611ec66f46e6dae58da208bdc13692a6e3cbf0f08f8987eab646ada5",
+    "src/bailian-transport.mjs": "883e8c2728d8c7d1695ccd07f8e76dbc7d3426d2bbaec7656b203143ea6d1811",
+    "src/bailian-wan-adapter.mjs": "2c1d7e3adc452974558b15c3330191d811666cc7272ee65e4edfbbd1faa03390",
+    "src/bailian-cosy-adapter.mjs": "c2d569fda71aa811c29d043faea3ab9136ff697afa2120770eb045539da6e856",
+    "src/media-runner.mjs": "b11734c1a31921582e80f17b122c7b20724013d5df1cf3587c7b39fb3c7d1fc5",
+    "src/controlled-runner.mjs": "433efc57e928e52fb8dc2fb468815c5216dafcfd3c5e2200a2ca35fbea9d47b6",
+    "src/video.mjs": "c478c8380e4f3d49de6466bda0422856ce8ab5be9e01f4cdafe54f92552dfad2",
+    "src/audio.mjs": "b877a8991d2eb751d2360e825d04e793774682578aea59649ebc027a3431f34c",
+    "src/video-codec.mjs": "52392419e7a551c70c915135cd15621d7dc3d5c3a8a8330f58883e0e30feaab5",
+    "src/audio-codec.mjs": "ba013b864fc1917dafbd26f2be32dee57dc706325d66ef0158322cf29b7ed09a",
+    "src/core.mjs": "c916209a26d5c7e8113f25d3d9cfb13b079ada07275b9567859714b9377624fc",
+    "src/control.mjs": "8321ac1601e49232532e0f2828150050dcc6cde149bed6a759550536024a4c8a",
+    "src/execution.mjs": "39528c65e13b39a61c45f659a12a24fba2fbe9839798ced319cdde587fa51b8a",
+    "src/execution-control.mjs": "9517f9c09e546ae5b37be3604790dfb4893b8df70f452a487f2115bdcea67e51",
+    "src/media-reception.mjs": "b119fafca6dec51c84cde70cfa07cb3e00934dd88991416c27ad944fe371ffff",
+    "src/backup.mjs": "13f7b6a64a116e78b587264a0d3d66c34704d500ae3998f08b09c1f60e5f7854",
+    "tests/bailian-fixture.mjs": "edb5c4d4d57f3bcbd3ba076b8e5b75bd402ab6509b89088ea763ef48c08401a5",
+    "tests/av-fixture.mjs": "423a4afa9860b7482c5816c7d7d6ef7d46274e7c9a4767b0e07698fd28bc8994",
+    "tests/video-fixture.mjs": "d7f80b33f302e09273e314227f63a094c008a7dad6da5c890f665bcf9ee33f31",
+    "tests/audio-fixture.mjs": "63f93c58e897e76cd067392262da017f4b0e8cbeeef6556b3232fb6ae14cfa1f",
+    "docs/evidence/p4b03/real.mjs": "e82fd55828cf1ea30f4c6c62b124dfa8d6e28fb5892673df0cb7fd70a5e28e34",
+    "docs/evidence/p4b03/restore.mjs": "de7e43b3f7b52228672d4e287c0351e8c73db5128c66e4ecd994adbaa5378b21"
+  }
+}

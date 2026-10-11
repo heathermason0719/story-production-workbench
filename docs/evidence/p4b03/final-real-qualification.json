@@ -1,0 +1,94 @@
+{
+  "schema": "p4b03-final-real-qualification/v1",
+  "verifiedOn": "2026-10-12",
+  "scope": "P4b-03 selected Beijing providers; separate real video and real speech production chains, each human-reviewed and post-review restored. Not a combined EditPlan/playback/Alpha acceptance.",
+  "engineeringCompatibilityPassed": true,
+  "wanRealVideoQualified": true,
+  "qwenRealSpeechQualified": true,
+  "p4b03QualificationPassed": true,
+  "alphaReady": false,
+  "supplierBillingVerified": false,
+  "amountCharged": null,
+  "video": {
+    "provider": "bailian-wan",
+    "model": "wan3.0-video",
+    "originalMediaSha256": "1db4f4091c989adad16d8a0615f11b209e56abbb7294a27f1dc9f1ee44700019",
+    "videoFormat": {
+      "mimeType": "video/mp4",
+      "codec": "h264",
+      "width": 640,
+      "height": 640,
+      "frames": 150,
+      "fps": 30,
+      "durationMs": 5000
+    },
+    "realAttemptSucceeded": true,
+    "independentCandidateCount": 1,
+    "humanReviewActions": [
+      "approveRevision",
+      "adoptRevision"
+    ],
+    "selectionMatchesReviewedCandidate": true,
+    "postReviewBackupVerified": true,
+    "postReviewRecoveredBlobCount": 13,
+    "offlineIsolatedRestorePassed": true,
+    "localhostPreviewIsolatedRestorePassed": true,
+    "originalProjectReadDeniedDuringBothRecoveries": true
+  },
+  "speech": {
+    "provider": "bailian-qwen-speech",
+    "model": "qwen-audio-3.1-tts-flash",
+    "voice": "xieshurou_v3.1",
+    "text": "你好。",
+    "originalMediaSha256": "83731ee098f0f9bb714fa52f1b84e041065ddc7928c53e69339f6806b7b06359",
+    "acceptedMediaSha256": "24c85ff687d54c57ab22a6022906f5cf2ca713f60e76a41048cec674167d927e",
+    "wavPackaging": "qwen-tts-wav-lengths/v1",
+    "audioFormat": {
+      "mimeType": "audio/wav",
+      "codec": "pcm_s16le",
+      "sampleRate": 22050,
+      "channels": 1,
+      "durationMs": 1040,
+      "sampleFrames": 22932
+    },
+    "supplierUsage": {
+      "inputTokens": 3,
+      "outputTokens": 13,
+      "totalTokens": 16
+    },
+    "realAttemptSucceeded": true,
+    "independentCandidateCount": 1,
+    "humanReviewActions": [
+      "approveRevision",
+      "adoptRevision"
+    ],
+    "selectionMatchesReviewedCandidate": true,
+    "postReviewBackupVerified": true,
+    "postReviewRecoveredBlobCount": 14,
+    "offlineIsolatedRestorePassed": true,
+    "localhostPreviewIsolatedRestorePassed": true,
+    "originalProjectReadDeniedDuringBothRecoveries": true
+  },
+  "privateEvidenceHashes": {
+    "wanOriginalProbeResultsSha256": "799fdda206c63e1f6109cea155b11e45bae8e823bae87a83dd3e0ff1d04211f9",
+    "wanPostReviewQualificationSha256": "ddb649ea01c0ac0417b7103da5365494a50f171081bbae00ff55e4cf3ee6c5f9",
+    "wanPostReviewBackupManifestSha256": "60d4f49bb2171c3f9f05093673a2d4a10a08e7429e31fba6f2492af18944758e",
+    "wanOfflineRestoreResultSha256": "c1c529cc1f1f3960743846f1aaa7b6f6bcd048d74338d02027b549e66c6e3a43",
+    "wanPreviewRestoreResultSha256": "3f3bd087967e8b6a46bf3da1550284dbf7c482bd13fec8203dc3a52c5b3a72ea",
+    "qwenOriginalProbeResultsSha256": "407a22408c9e9aeab701d38dcc21876e4093b53e25d96d7d1c2a2214141ffcac",
+    "qwenPostReviewQualificationSha256": "e437aaa378c0a1e2f22d474fc35a93e37f12f3e995617796ff7eb666e3b125fe",
+    "qwenPostReviewBackupManifestSha256": "312aa02878e5d128fddaf6d4cb3e4136c2c1452339f9badce15f2eb4ebbb1b17",
+    "qwenOfflineRestoreResultSha256": "e3495f1edd7bdd202b259802bcfbb42898bc29cb105e19b1d72c49b1b30ca5c8",
+    "qwenPreviewRestoreResultSha256": "90baeefd6efa56975fb680b1827dc27483f92f31e053ac4e6c90a0d56c42b1b5"
+  },
+  "historicBoundaries": {
+    "originalFailedOrExpiredTasksNotRewritten": true,
+    "oldCosyV1OriginalFailurePreserved": true,
+    "cosy35VoiceDesignOfflineOnly": true,
+    "previousPendingQualificationReportsStillHistorical": true,
+    "realProviderCallsDuringPostReviewVerification": 0,
+    "noProviderSubstitution": true,
+    "noManualCommitOrPushPerformed": true
+  },
+  "notValidated": "P5a: one continuous real combined picture+video+speech EditPlan and player, cross-modal timing/continuity and final Alpha readiness; original P4a-08 external OpenAI image-provider gate remains pending but optional for chosen Alpha image source."
+}

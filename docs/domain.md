@@ -613,3 +613,40 @@ fake路径调用本机已安装macOS `/usr/bin/say`，以准确台词产生真�
 `Core.receiveLocalAudio(command, memberSession, bytes)`仅给受信本机宿主，普通JSON/Agent/执行器不可取得。payload沿本地图片接收字段并增加timing，要求明确已采用方案中的music/effect/ambience Cue。首次objectId/expectedHead为null，同branch+planRevision+requirement唯一目标，后续以准确head CAS追加；时间/来源基线不可原地改写。原WAV完整保留，local-audio/v1包含receiptId/basisHash/contentHash/实际媒体信息/placement、会话receiver与必填source.description/source.permission，creator/origin未知为null；不虚构provider、model、远端请求、Run或费用。声明是提交者提供的来源/许可依据，不自动证明版权。
 
 两种来源都使用原预览、拒用、批准、采用和历史；接收或执行成功不改变Selection，拒用保留旧采用，再次采用被拒候选须重新批准。通用修订不能伪造登记声音，初始请求不可人审采用，目标不可迁到另一Episode。原事务把内容、接收、Revision/候选、收据事件闭合；失败不发布成功事实，未引用/pending字节仍保全。备份包含五表与全部原字节，并重建准确方案/Cue/来源/时间、任务观察/候选/决定关系；旧v1～v15按原schema恢复、可写打开再升级。恢复不复活旧会话/lease或供应商账本，unknown仍未知；新会话和显式新委派/授权可继续声音生产、接收及独立人审。
+
+## P4b-03 百炼真实路径资格合同
+
+真实配置是原目标config的加性分支：bailian-wan/wan3.0-video及bailian-cosyvoice/cosyvoice-v1的service冻结cn-beijing和业务空间，参数分别为原生视频resolution/ratio/duration/audio/prompt_extend/seed/watermark与声音voice/rate/pitch/volume/sampleRate/channels/outputFormat。首验固定480P/1:1/5秒无声、longxiaobai/WAV/22050Hz；不改变旧fake配置语义，未来生产模型替换必须新目标与授权。视频完整解码profile不扩容，原生档位匹配方形480～640、30fps/150帧/5秒，实际尺寸保留；声音rate为供应商倍率，不冒充旧系统语音每分钟字数。
+
+Wan仅向供应商发送准确已冻结requirement.description；Cosy仅发送准确Cue source.text和列明参数。完整上下文、VoiceProfile正文/样本、作品身份与人审宿主不外发。采用方案、准确剧本/VoiceProfile修订和创作控制仍是本机生产核验依据。批次与首次外部调用许可分离，首次最多各一次，不从此前fake授权推定真实费用/外发许可。
+
+供应商请求身份、task_id、状态、可得数字usage、原流hash沿原execution_dispatch_events的有界message存储。供应商字符/视频秒数不能塞入token统计；未知usage/金额保持null。没有新的额度账本，原授权maxCalls=1约束同授权所有Run/Attempt，响应丢失或超时保持unknown而不重新生成。Wan凭原Attempt持久task_id只查询，查询鉴权失败不表示原任务失败；明确FAILED/CANCELED才对账终态。Cosy任务ID来自客户端Attempt UUID且须获task-started确认，文本只提交一次；完整task-finished与媒体解码缺一不可，断线/超时/本地停止不称远端取消，不提供伪查询。
+
+受信适配器不签发人审。生成成功经原observeMedia/接收/候选，Selection保持空或旧值；接管/取消/lease失效后的成功保留late与原来源，不能新建可采用候选。原接收profile不兼容时，真实宿主保留原产物及hash，记录失败边界，不静默转码。CosyVoice v1已完成流允许一项有证据的封装增量：仅44字节PCM16/22050Hz/单声道头中实测RIFF=0x7fffffbf与data=0x7fffff9b占位长度可改为实长；其他头、数据、采样及通用inspectAudio限制不变。audio-result/v1可加packaging（cosyvoice-wav-lengths/v1），记录原始hash/字节数、PCM hash及两个原长度值，最终hash仍指派生文件。接收须验证原Attempt的run-task、task-started、task-finished、original-bytes顺序、task/hash/长度一致；逆向恢复两个字段并按原hash核验后保存独立原blob，备份必须同时包含和验证原始/派生字节。未完成流、缺证据或源hash不符不得补头。备份核验仍覆盖实际原字节与原所有事实；真实材料及真实隔离恢复是独立资格证据，合成通过不能代替。
+
+P4b-03当前单次真实费用授权只允许免费：两模型的对应账户免费余额足够、额度有效、用完即停开启且生效是调用前提。受信宿主记录用户控制台确认及准确模型/空间，不能将声明或本地参数校验称作程序验证账户状态/供应商保证；金额未知仍为null，不代表接受付费。缺少确认拒绝调用，旧接受费用不确定性的授权文字不用于新任务。
+
+P4b-03既有真实流的离线补接收沿原Attempt及来源，不新建生成任务或回放协议。失效lease/恢复副本仍遵守晚到合同：保留接收清单和两份字节，记录late，不能自动创建候选、签发人审或移动Selection；旧unknown事件及首次not-qualified报告保持历史。此限制不能通过调时钟、复活lease、另建伪供应商任务绕过。
+
+P4b-03视频兼容增量：原文件未声明SAR时不声称其显式为1:1。只有单avc1样本项和轨道原生尺寸与解码尺寸一致、movie/track单位矩阵、无pasp/clap/track aperture及未知样本扩展，且全帧尺寸/像素格式一致、无相反SAR声明、原严格完整解码通过，才接受原字节。清单不伪造供应商SAR字段，独立证据记录容器显示依据，任何缩放/旋转/冲突或缺乏证明均拒绝。正式下载新增准确实测OSS加速主机，仍不带认证头、不跟随重定向。
+
+
+P4b-03文字声音设计迁移采用新的显式配置分支`bailian-cosyvoice/cosyvoice-v3.5-flash`（adapterVersion 2）；不改旧v1配置或longxiaobai来源。`voiceDesign`是受信宿主取得的`cosyvoice-designed-voice/v1`回执，固定文字设计请求、cn-beijing/Workspace、create/query request_id、准确voice_id/target_model、OK状态及原试听WAV/hash/采样/usage。新建VoiceProfile Revision正文规范化绑定整份回执；创建音频批次及备份校验均要求它与准确Cue.voice修订内容相等。单有模型名、系统音色、复刻URL或任意voice_id不能替代设计来源。
+
+音色创建是独立的受信供应商配置步骤，不伪装为Cue合成或生成候选；最多一次`voice-enrollment/create_voice`及一次`query_voice`。未就绪、响应丢失、身份错配均停止，不重复创建、不自动查询循环、不自动进入TTS。设计试听保留在私有附件包，不是作品对白；其hash与参数进入回执及VoiceProfile，完整附件须另随运行包保全/隔离恢复。后续TTS单独授权准确已返回且由用户接受的voice_id，复用既有ProductionAuthorization、Run/Attempt/额度/候选/人审/Selection。新音色的供应商状态无法离线证明，回执是受信宿主记录而非供应商数字签名或当前永久可用保证。
+
+新入口分别记录创建及就绪查询免费适用的用户确认、合成免费余额有效足够及用完即停已生效的用户确认；确认不足在读凭据前拒绝，参数不替代当前会话授权。公开免费规则、用户声明与程序可核事实分开；实际金额未知仍为null，不接受额外付费。v3.5当前只接收实际严格PCM16 WAV；不把v1实测占位长度修复推广到新模型。遇新封装差异先保留原始字节/hash并停止，不凭旧模型证据静默修复。WS task-finished中的可得累计字符usage与request_uuid亦保留；无可靠远端任务查询/取消时仍为unknown/本地停止。
+
+
+P4b-03当前人声资格主线新增显式`bailian-qwen-speech/qwen-audio-3.1-tts-flash`分支，系统音色固定`xieshurou_v3.1`。原CosyVoice v1与v3.5设计分支不改写、不作为新系统音色来源；Next不在本轮范围。新的VoiceProfile准确修订以`system-voice-profile/v1`绑定provider/model/space/voice及官方音色目录来源，批次创建及备份核验要求正文与冻结系统音色身份一致；不从旧longxiaobai或设计voice_id推断新音色。
+
+Qwen当前采用一次同步非流式HTTP POST，使用`input`参数和`SpeechSynthesizer`端点；HTTP 200、有效request_id/audio.id、finish_reason=stop和实际音频字节完整校验缺一不可。原Attempt UUID与供应商request_id分开，manifest.remoteId为后者。完成、下载来源散列、原字节hash/长度及可得input/output/total_tokens沿原事件持久化，媒体接收/备份再次核对同一Attempt完成链。供应商未提供cached tokens时不伪造Core usage字段，可得Token数字保留于协议事件，账单金额仍null。
+
+原临时URL仅用于一次无认证下载，不能冒充媒体。只接受官方示例的准确北京OSS主机；HTTP locator显式改用HTTPS下载并记录两URL的hash及httpsUpgrade，不发送明文签名URL，不将API Key发往OSS，不跟重定向。正常WAV严格验证后原样保存在既有内容库；Qwen首次真实下载已独立证明同一固定占位头，按下述显式派生处理。不转码；其他不兼容字节先留存私有原件，候选不成立。错误响应/未知/断线不重发，没有可靠远端查询/取消能力时如实unknown/本地停止。下载失败、URL失效或响应丢失不能以重新POST自动恢复。
+
+本轮仅免费许可仍需新的一次明确授权。用户报告本模型免费余额100万Token/剩71天是账户观察，不代表程序实时核验；对应“用完即停”已开启生效仍须确认。缺确认在读Key前拒绝；Cosy v3.5无可用免费额度暂缓，不回退至它或Next。成功候选后的真人审阅/批准/采用必须独立完成，最终真实资格需采用后备份与隔离恢复，不能用离线合成人审或技术接收通过代替。
+
+
+P4b-03 Qwen实测WAV增量：共享`wav-lengths.mjs`只实现固定44字节PCM16/22050Hz/单声道头中RIFF=0x7fffffbf、data=0x7fffff9b两个长度字的可逆修正；通用inspectAudio、PCM、其他头字段不放宽。Cosy v1仍保留原`cosyvoice-wav-lengths/v1`和WS完成合同；Qwen使用独立`qwen-tts-wav-lengths/v1`，不借用Cosy身份或事件。两者均记录原hash/长度、PCM hash/原长度值，最终hash指派生字节，受信接收/读取/人审/备份/恢复必须同时核验两份blob及关系。
+
+Qwen派生接收再次核对原Attempt唯一且有序的submit-intent→HTTP 200→response-complete→download-source→original-bytes，供应商request_id/audio.id及原流hash/长度一致。只允许明确packaging对应的完整下载之后单次INVALID_AUDIO_BYTES历史检查失败；真正transport timeout、供应商失败、本地停止、前置/重复错误或缺完成事实仍拒绝。该例外证明已下载的原件完成，不改变原unknown历史、授权或lease。首次真实产物离线补接收在新恢复副本只能late，无候选/人审/采用；真实字节加合成HTTP的双形态候选验证必须明确标记offline replay，不能关闭真实provider资格。用户试听满意不等于准确Revision的批准/采用。

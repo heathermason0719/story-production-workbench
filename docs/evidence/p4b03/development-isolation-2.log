@@ -1,0 +1,38 @@
+(node:99637) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "passed": true,
+  "syntheticOnly": true,
+  "realVideoQualified": false,
+  "realSpeechQualified": false,
+  "scenarios": [
+    {
+      "serial": false,
+      "mode": "offline",
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"mode\":\"offline\",\"originalReadDenied\":true,\"network\":\"denied\",\"tables\":52,\"blobs\":46,\"allOriginalFactsAndBytesEqual\":true,\"providerEventsRestored\":true,\"mediaPreviewAndSeparateReview\":false,\"syntheticOnly\":true}\n",
+      "stderr": "(node:99901) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "serial": false,
+      "mode": "workspace",
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"mode\":\"workspace\",\"originalReadDenied\":true,\"network\":\"localhost-only\",\"tables\":52,\"blobs\":46,\"allOriginalFactsAndBytesEqual\":true,\"providerEventsRestored\":true,\"mediaPreviewAndSeparateReview\":true,\"syntheticOnly\":true}\n",
+      "stderr": "(node:99941) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "serial": true,
+      "mode": "offline",
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"mode\":\"offline\",\"originalReadDenied\":true,\"network\":\"denied\",\"tables\":52,\"blobs\":46,\"allOriginalFactsAndBytesEqual\":true,\"providerEventsRestored\":true,\"mediaPreviewAndSeparateReview\":false,\"syntheticOnly\":true}\n",
+      "stderr": "(node:698) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "serial": true,
+      "mode": "workspace",
+      "exitCode": 0,
+      "stdout": "{\"passed\":true,\"mode\":\"workspace\",\"originalReadDenied\":true,\"network\":\"localhost-only\",\"tables\":52,\"blobs\":46,\"allOriginalFactsAndBytesEqual\":true,\"providerEventsRestored\":true,\"mediaPreviewAndSeparateReview\":true,\"syntheticOnly\":true}\n",
+      "stderr": "(node:728) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    }
+  ]
+}

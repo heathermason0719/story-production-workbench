@@ -1,0 +1,43 @@
+{
+  "sourceFiles": 172,
+  "sourceBindingsUnchanged": true,
+  "historicalFiles": 681,
+  "historicalBytesUnchanged": true,
+  "publicEvidenceChecked": [
+    {
+      "file": "speech-fixture-true.json",
+      "sha256": "f28ffe0b34ece4e5383e91ccc1b5d6c321b38623266e365cfab112db85cf30da"
+    },
+    {
+      "file": "v1-history-observation.json",
+      "sha256": "79456ae03902c51a69632a1cefff47afb22d9c9fed08ba490b2396382580b680"
+    },
+    {
+      "file": "results.json",
+      "sha256": "f25629dfca18d06908b89bdd9a1b4ced1aed9e2fc3e1cebddeeed1a2f9366f0c"
+    },
+    {
+      "file": "design-fixture.json",
+      "sha256": "cfc87f0c6faa9690f6de3d1a60fe45e61b1b8a9a6642d5f137852c08f2dba303"
+    },
+    {
+      "file": "official-contract.json",
+      "sha256": "b6e05a9a7cde0238280d708afb9f973fe28a94eff65f4d38bd6a4cce517181de"
+    },
+    {
+      "file": "speech-fixture-false.json",
+      "sha256": "04f897fb67b86d306e4aa3bfac39be8d96e53af3d7fd17fef391c4be2362e502"
+    }
+  ],
+  "publicHasMediaBackupsSecretsOrPrivatePaths": false,
+  "diffWhitespaceCheckPassed": true,
+  "governance": {
+    "localMarkdownLinks": 803,
+    "linkErrors": 0,
+    "existingDonorDSStoreDiscrepancyOnly": true,
+    "wholePreservationGatePassed": false
+  },
+  "realCallsThisTurn": 0,
+  "newCredentialsRead": false,
+  "gitHistoryOrPublicationActions": false
+}

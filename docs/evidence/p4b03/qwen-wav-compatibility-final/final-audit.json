@@ -1,0 +1,17 @@
+{
+  "sourceBindings": 186,
+  "sourceUnchanged": true,
+  "historicalFiles": 695,
+  "historicalUnchanged": true,
+  "firstRealInputFiles": 19,
+  "firstRealDirectoryUnchanged": true,
+  "originalV1Hash": "050da229864b9a1cc3903edd86cbe8bfb57630073655ca4a477dd8dc375a9ba7",
+  "originalV1Bytes": 19500,
+  "publicUnsafeFiles": [],
+  "rawMediaAndCompleteBackupsOutsideRepository": true,
+  "realCallsThisRun": 0,
+  "humanApprovalPerformed": false,
+  "commitPushPerformed": false,
+  "currentSha256": "64a857bc92d2d33e9a6ffbd7a131343c3cb362424033995d8551094e640f2b1a",
+  "evidenceIndexSha256": "9b031a95ee2b7d56ceab87a40664848c27347f42333dadbbcd0758ca9e0ef6c0"
+}

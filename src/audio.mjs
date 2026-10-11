@@ -4,7 +4,12 @@ import { inputStatus } from './revisions.mjs';
 import { fail,keys,id,name,newId,canonical,hash } from './contracts.mjs';
 import { readContent,readBytes,writeBytes } from './content-store.mjs';
 import { inspectAudio } from './audio-codec.mjs';
+import { originalCosyWav,requireCosyCompletion } from './cosy-wav.mjs';
+import { originalQwenWav } from './qwen-wav.mjs';
 import { queryAV } from './audiovisual.mjs';
+import { cosyProvider,validateBailianConfig } from './bailian-contract.mjs';
+import { qwenSpeechProvider,validateQwenSpeechConfig,qwenSystemVoiceProfile,requireQwenCompletion } from './qwen-speech-contract.mjs';
+import { designedVoiceProfile } from './cosy-design-contract.mjs';
 
 export const audioSchema=`
 CREATE TABLE audio_batches(id TEXT PRIMARY KEY REFERENCES receipts(command_id) DEFERRABLE INITIALLY DEFERRED,branch_id TEXT NOT NULL REFERENCES branches(id),payload TEXT NOT NULL) STRICT;
@@ -17,7 +22,10 @@ export const audioQueries=['audioBatches','audioBatch','audioTarget','audioBytes
 const exact=(x,f)=>keys(x,f,f,'INVALID_MEDIA_REQUEST');
 const digest=x=>{if(typeof x!=='string'||!/^[a-f0-9]{64}$/.test(x))fail('INVALID_MEDIA_REQUEST');};
 export function validateAudioConfig(c){
- exact(c,['provider','adapterVersion','model','parameters','maxBytes','maxDurationMs']);
+ exact(c,['provider','adapterVersion','model','parameters','maxBytes','maxDurationMs',...([cosyProvider,qwenSpeechProvider].includes(c.provider)?['service']:[]),...(Object.hasOwn(c,'voiceDesign')?['voiceDesign']:[])]);
+ if(c.provider!==cosyProvider&&Object.hasOwn(c,'voiceDesign'))fail('INVALID_AUDIO_REQUEST');
+ if(c.provider===cosyProvider){validateBailianConfig(c,'audio');return;}
+ if(c.provider===qwenSpeechProvider){validateQwenSpeechConfig(c);return;}
  for(const k of ['provider','adapterVersion','model']){name(c[k]);if(!/^[a-zA-Z0-9._-]{1,80}$/.test(c[k]))fail('INVALID_AUDIO_REQUEST');}
  exact(c.parameters,['voice','rate','variation','sampleRate','channels','outputFormat']);const p=c.parameters;name(p.voice);
  if(p.voice.length>80||!Number.isSafeInteger(p.rate)||p.rate<90||p.rate>290||!Number.isSafeInteger(p.variation)||p.variation<0||p.variation>10||p.sampleRate!==22050||p.channels!==1||p.outputFormat!=='wav'||!Number.isSafeInteger(c.maxBytes)||c.maxBytes<128||c.maxBytes>16*1024*1024||!Number.isSafeInteger(c.maxDurationMs)||c.maxDurationMs<100||c.maxDurationMs>60000)fail('INVALID_AUDIO_REQUEST');
@@ -33,7 +41,7 @@ export function executeAudio(db,c,author,save){
  const p=c.payload,plan=queryAV(db,{projectId:c.projectId,type:'avPlan',objectId:p.planId,branchId:p.branchId}),version=plan.versions.find(r=>r.revisionId===p.revisionId);
  if(!version||plan.state.selection!==p.revisionId)fail('MEDIA_ADOPTED_PLAN_REQUIRED');
  const requests=p.targets.map(t=>({schema:'audio-request/v1',...audioBasis({projectId:c.projectId,branchId:p.branchId,planId:p.planId,planRevisionId:p.revisionId},plan,version,t.requirementId,t.timing,'speech'),config:p.config}));
- requests.forEach(r=>requireCurrentAudioBasis(db,r));
+ requests.forEach(r=>{requireCurrentAudioBasis(db,r);if(r.config.provider===qwenSpeechProvider&&readContent(db,r.cue.voice.contentHash).text!==qwenSystemVoiceProfile(r.config))fail('VOICE_PROFILE_SYSTEM_MISMATCH');if(r.config.voiceDesign&&readContent(db,r.cue.voice.contentHash).text!==designedVoiceProfile(r.config.voiceDesign))fail('VOICE_PROFILE_DESIGN_MISMATCH');});
  db.prepare('INSERT INTO audio_batches VALUES (?,?,?)').run(c.commandId,p.branchId,canonical(p));const targets=[];
  for(const request of requests){const objectId=newId(),requestHash=hash(canonical(request));
   db.prepare("INSERT INTO objects VALUES (?,?,'Document',?,NULL,?,1)").run(objectId,c.projectId,'人声：'+request.requirement.description.slice(0,60),plan.episodeId);
@@ -44,15 +52,41 @@ export function executeAudio(db,c,author,save){
 export function validateAudioBinding(db,b,policy,s){const row=registered(db,b.documentId);if(!row){return;}return validateGeneratedBinding(db,b,policy,s,{row,responsibility:'audio',currentInputs:requireCurrentAudioBasis});}
 export function audioSubmission(db,b){const r=registered(db,b.documentId);return r?{request:JSON.parse(r.request),requestHash:r.request_hash}:null;}
 const audioFields=['mimeType','byteLength','codec','sampleRate','channels','bitsPerSample','sampleFrames','durationMs','timeBase','nonSilentFrames'];
-function manifestValue(output){let m;try{m=JSON.parse(output.text);}catch{fail('INVALID_MEDIA_MANIFEST');}exact(m,['schema','requestHash','requestId','remoteId','contentHash',...audioFields,'provider','model','adapterVersion','cueIdentity','voice','spokenTextHash','rendering','placement']);if(m.schema!=='audio-result/v1'||m.mimeType!=='audio/wav')fail('INVALID_MEDIA_MANIFEST');id(m.requestId);if(typeof m.remoteId!=='string'||!/^[a-zA-Z0-9._-]{1,160}$/.test(m.remoteId))fail('INVALID_MEDIA_MANIFEST');digest(m.contentHash);digest(m.requestHash);digest(m.spokenTextHash);return m;}
+function manifestValue(output){let m;try{m=JSON.parse(output.text);}catch{fail('INVALID_MEDIA_MANIFEST');}exact(m,['schema','requestHash','requestId','remoteId','contentHash',...audioFields,'provider','model','adapterVersion','cueIdentity','voice','spokenTextHash','rendering','placement',...(Object.hasOwn(m,'packaging')?['packaging']:[])]);if((Object.hasOwn(m,'packaging')&&(!m.packaging||typeof m.packaging!=='object'))||m.schema!=='audio-result/v1'||m.mimeType!=='audio/wav')fail('INVALID_MEDIA_MANIFEST');id(m.requestId);if(typeof m.remoteId!=='string'||!/^[a-zA-Z0-9._-]{1,160}$/.test(m.remoteId))fail('INVALID_MEDIA_MANIFEST');digest(m.contentHash);digest(m.requestHash);digest(m.spokenTextHash);return m;}
 export const audioCueIdentity=r=>({planId:r.planId,planRevisionId:r.planRevisionId,cueId:r.cue.cueId,requirementId:r.requirement.requirementId});
-function requested(m,r,actual){const p=r.config.parameters;exact(m.rendering,['voice','rate']);
- if(m.sampleRate!==p.sampleRate||m.channels!==p.channels||!actual.nonSilentFrames||canonical(m.cueIdentity)!==canonical(audioCueIdentity(r))||canonical(m.voice)!==canonical(r.cue.voice)||m.spokenTextHash!==hash(r.cue.source.text)||m.rendering.voice!==p.voice||!Number.isSafeInteger(m.rendering.rate)||Math.abs(m.rendering.rate-p.rate)>p.variation||canonical(m.placement)!==canonical(audioPlacement(r,actual)))fail('MEDIA_CONTENT_MISMATCH');
+function requested(m,r,actual){const p=r.config.parameters;exact(m.rendering,[cosyProvider,qwenSpeechProvider].includes(r.config.provider)?['voice','rate','pitch','volume']:['voice','rate']);
+ if([cosyProvider,qwenSpeechProvider].includes(r.config.provider)&&(m.rendering.pitch!==p.pitch||m.rendering.volume!==p.volume||m.rendering.rate!==p.rate))fail('MEDIA_CONTENT_MISMATCH');
+ if(m.sampleRate!==p.sampleRate||m.channels!==p.channels||!actual.nonSilentFrames||canonical(m.cueIdentity)!==canonical(audioCueIdentity(r))||canonical(m.voice)!==canonical(r.cue.voice)||m.spokenTextHash!==hash(r.cue.source.text)||m.rendering.voice!==p.voice||!Number.isSafeInteger(m.rendering.rate)||Math.abs(m.rendering.rate-p.rate)>(p.variation??0)||canonical(m.placement)!==canonical(audioPlacement(r,actual)))fail('MEDIA_CONTENT_MISMATCH');
 }
 const inspect=(bytes,config)=>inspectAudio(bytes,config?{maxBytes:config.maxBytes,maxDurationMs:config.maxDurationMs}:undefined);
-export function receiveAudio(db,c,host,request){const target=registered(db,request.binding.documentId);if(!target){if(host.mediaBytes!==undefined)fail('MEDIA_TARGET_REQUIRED');return;}return receiveGeneratedMedia(db,c,host,{target,receiptTable:'audio_receipts',reconcileCommand:'reconcileAudioSubmission',manifestValue,inspect,validateRequested:requested});}
+function originalPackagedWav(m,bytes){
+ if(m.provider===qwenSpeechProvider&&m.model==='qwen-audio-3.1-tts-flash')return originalQwenWav(bytes,m.packaging);
+ if(m.provider===cosyProvider&&m.model==='cosyvoice-v1'&&m.remoteId===m.requestId)return originalCosyWav(bytes,m.packaging);
+ fail('MEDIA_PROVENANCE_MISMATCH');
+}
+function packagingOriginal(m,bytes,events,config){
+ if(!m.packaging)return null;
+ if(config.provider===qwenSpeechProvider){requireQwenCompletion(events,m);return originalQwenWav(bytes,m.packaging);}
+ if(config.provider!==cosyProvider||config.model!=='cosyvoice-v1'||m.remoteId!==m.requestId)fail('MEDIA_PROVENANCE_MISMATCH');
+ requireCosyCompletion(events,m.remoteId,m.packaging);
+ return originalCosyWav(bytes,m.packaging);
+}
+export function receiveAudio(db,c,host,request){
+ const target=registered(db,request.binding.documentId);if(!target){if(host.mediaBytes!==undefined)fail('MEDIA_TARGET_REQUIRED');return;}
+ receiveGeneratedMedia(db,c,host,{target,receiptTable:'audio_receipts',reconcileCommand:'reconcileAudioSubmission',manifestValue,inspect,validateRequested:requested});
+ const m=manifestValue(c.payload.output);
+ if(JSON.parse(target.request).config.provider===qwenSpeechProvider){const events=db.prepare('SELECT payload FROM execution_dispatch_events WHERE attempt_id=? ORDER BY sequence').all(m.requestId).map(e=>({payload:JSON.parse(e.payload)}));requireQwenCompletion(events,m);}
+ if(JSON.parse(target.request).config.provider===cosyProvider){const events=db.prepare('SELECT payload FROM execution_dispatch_events WHERE attempt_id=? ORDER BY sequence').all(m.requestId).map(e=>({payload:JSON.parse(e.payload)}));requireCosyCompletion(events,m.remoteId,m.packaging??{originalContentHash:m.contentHash,originalByteLength:m.byteLength});}
+ if(m.packaging){
+  const bytes=host.mediaBytes===undefined?readBytes(db,m.contentHash):Buffer.from(host.mediaBytes);
+  const events=db.prepare('SELECT payload FROM execution_dispatch_events WHERE attempt_id=? ORDER BY sequence').all(m.requestId).map(e=>({payload:JSON.parse(e.payload)}));
+  const original=packagingOriginal(m,bytes,events,JSON.parse(target.request).config);
+  if(c.type==='observeControlledResult'&&host.mediaBytes!==undefined)writeBytes(db,original);
+  else if(!readBytes(db,m.packaging.originalContentHash).equals(original))fail('MEDIA_CONTENT_MISMATCH');
+ }
+}
 export function validateAudioRevision(db,p,actor){const target=registered(db,p.objectId);if(!target)return;return validateGeneratedRevision(db,p,actor,{target,receiptTable:'audio_receipts',toolId:'audio-production',manifestValue,inspect});}
-export function validateAudioReview(db,p){if(!registered(db,p.objectId))return;return validateGeneratedReview(db,p,{manifestValue,inspect});}
+export function validateAudioReview(db,p){if(!registered(db,p.objectId))return;validateGeneratedReview(db,p,{manifestValue,inspect});const revision=db.prepare('SELECT content_hash FROM revisions WHERE id=?').get(p.revisionId),m=manifestValue(readContent(db,revision.content_hash));if(m.packaging&&!readBytes(db,m.packaging.originalContentHash).equals(originalPackagedWav(m,readBytes(db,m.contentHash))))fail('MEDIA_CONTENT_MISMATCH');}
 export function queryAudio(db,q){
  if(q.type==='audioImpact'){
   if(!db.prepare('SELECT 1 FROM revisions WHERE id=?').get(q.revisionId))fail('REVISION_NOT_FOUND');
@@ -60,7 +94,7 @@ export function queryAudio(db,q){
   return rows.flatMap(t=>{const r=JSON.parse(t.basis),references=r.directDependencies.filter(i=>i.revisionId===q.revisionId);if(r.planRevisionId!==q.revisionId&&!references.length)return [];return [{objectId:t.object_id,planId:r.planId,planRevisionId:r.planRevisionId,cueId:r.cue.cueId,requirementId:r.requirement.requirementId,shotIds:r.cue.shotIds,references,planBaselineChanged:r.planRevisionId===q.revisionId}];});
  }
 
-  if(q.type==='audioBytes'){const r=db.prepare('SELECT * FROM audio_receipts WHERE attempt_id=?').get(q.attemptId);if(!r)fail('MEDIA_NOT_FOUND');const bytes=readBytes(db,r.content_hash);inspectAudio(bytes);return {manifest:JSON.parse(r.manifest),base64:bytes.toString('base64')};}
+  if(q.type==='audioBytes'){const r=db.prepare('SELECT * FROM audio_receipts WHERE attempt_id=?').get(q.attemptId);if(!r)fail('MEDIA_NOT_FOUND');const bytes=readBytes(db,r.content_hash);inspectAudio(bytes);const manifest=JSON.parse(r.manifest);if(manifest.packaging&&!readBytes(db,manifest.packaging.originalContentHash).equals(originalPackagedWav(manifest,bytes)))fail('MEDIA_CONTENT_MISMATCH');return {manifest,base64:bytes.toString('base64')};}
   if(q.type==='audioTarget'){
     const t=registered(db,q.objectId);if(!t)fail('MEDIA_NOT_FOUND');const r=JSON.parse(t.request),state=db.prepare('SELECT head,selection,preview,selection_version AS selectionVersion FROM branch_objects WHERE object_id=? AND branch_id=?').get(q.objectId,r.branchId);
     const candidates=db.prepare('SELECT payload FROM agent_candidates WHERE object_id=? ORDER BY id').all(q.objectId).map(c=>JSON.parse(c.payload));
@@ -79,6 +113,8 @@ export function validateAudioFacts(rows,projectId,bytesForHash){
   for(const t of members){const r=JSON.parse(t.request),rev=rows.revisions.find(x=>x.id===t.initial_revision_id),item=p.targets.find(x=>x.requirementId===r.requirement.requirementId),o=rows.objects.find(o=>o.id===t.object_id);
    if(r.schema!=='audio-request/v1'||hash(t.request)!==t.request_hash||r.projectId!==projectId||r.branchId!==p.branchId||r.planId!==p.planId||r.planRevisionId!==p.revisionId||canonical(r.config)!==canonical(p.config)||!item||canonical(item.timing)!==canonical(r.timing)||rev?.object_id!==t.object_id||o?.kind!=='Document'||o.project_id!==projectId||!result.targets.some(x=>x.objectId===t.object_id&&x.revisionId===rev.id&&x.requestHash===t.request_hash))bad();
    const {reg}=verifyAudioBasis(rows,r,bytesForHash,'speech');if(o.parent_id!==reg.episode_id)bad();
+   if(bytesForHash&&r.config.provider===qwenSpeechProvider&&JSON.parse(bytesForHash(r.cue.voice.contentHash)).text!==qwenSystemVoiceProfile(r.config))bad();
+   if(bytesForHash&&r.config.voiceDesign&&JSON.parse(bytesForHash(r.cue.voice.contentHash)).text!==designedVoiceProfile(r.config.voiceDesign))bad();
    if(bytesForHash&&JSON.parse(bytesForHash(rev.content_hash)).text!==t.request)bad();
    if(canonical(JSON.parse(rev.inputs).map(({objectId,revisionId,role})=>({objectId,revisionId,role})))!==canonical(r.inputs))bad();
   }
@@ -88,6 +124,9 @@ export function validateAudioFacts(rows,projectId,bytesForHash){
   const r=JSON.parse(t.request),config=r.config,observed=JSON.parse(event.payload).observation;
   if(canonical(JSON.parse(d.request).policy.executor)!==canonical({id:config.provider,version:config.adapterVersion,model:config.model})||observed.provenance.executorId!==m.provider||observed.provenance.model!==m.model||observed.provenance.adapterVersion!==m.adapterVersion||observed.provenance.cliVersion!==m.adapterVersion||observed.provenance.sessionId!==m.remoteId||m.provider!==config.provider||m.model!==config.model||m.adapterVersion!==config.adapterVersion)bad();
   requested(m,r,m);
+  if(config.provider===qwenSpeechProvider){const events=rows.execution_dispatch_events.filter(e=>e.attempt_id===m.requestId).sort((a,b)=>a.sequence-b.sequence).map(e=>({payload:JSON.parse(e.payload)}));requireQwenCompletion(events,m);}
+  if(config.provider===cosyProvider){const events=rows.execution_dispatch_events.filter(e=>e.attempt_id===m.requestId).sort((a,b)=>a.sequence-b.sequence).map(e=>({payload:JSON.parse(e.payload)}));requireCosyCompletion(events,m.remoteId,m.packaging??{originalContentHash:m.contentHash,originalByteLength:m.byteLength});}
+  if(m.packaging){const events=rows.execution_dispatch_events.filter(e=>e.attempt_id===m.requestId).sort((a,b)=>a.sequence-b.sequence).map(e=>({payload:JSON.parse(e.payload)}));if(config.provider===qwenSpeechProvider)requireQwenCompletion(events,m);else requireCosyCompletion(events,m.remoteId,m.packaging);if(bytesForHash){const original=packagingOriginal(m,bytesForHash(m.contentHash),events,config);if(!Buffer.from(bytesForHash(m.packaging.originalContentHash)).equals(original))bad();}}
   if(bytesForHash){const bytes=bytesForHash(m.contentHash),actual=inspect(bytes,config);if(hash(bytes)!==m.contentHash||Object.entries(actual).some(([k,v])=>canonical(m[k])!==canonical(v)))bad();requested(m,r,actual);}
  }
  for(const t of targets){for(const r of rows.revisions.filter(r=>r.object_id===t.object_id&&r.id!==t.initial_revision_id))if(!(rows.agent_candidates??[]).some(c=>c.revision_id===r.id&&c.object_id===t.object_id))bad();

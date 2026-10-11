@@ -1,0 +1,869 @@
+{
+  "scope": "Offline reuse of an externally downloaded existing Wan task artifact, user identified; persisted provider task success, not an adapter download at the time of the real probe",
+  "realCallsThisRun": 0,
+  "realVideoQualified": false,
+  "fullRealCandidateChain": false,
+  "originalProbePreserved": true,
+  "originalProbeResultHash": "bdacaac10c4781431d6d4eb7c7737657bea6bc093ca3c8518c0213c42b661d84",
+  "sourceFileHashes": {
+    "backup/COMPLETE": "5ed2b754734f4a32035838bff4ce716965eca3b33c974e43dd30e0294cbecefd",
+    "backup/blobs/18fb5aa1d4510501cc0443d4f3596e6bc8d1931c1850a3f8fad485b14b805aca": "18fb5aa1d4510501cc0443d4f3596e6bc8d1931c1850a3f8fad485b14b805aca",
+    "backup/blobs/346c8221aeac818ad20846c0899f9d08d4d8e166263d6dd6964849e1b4a2e30c": "346c8221aeac818ad20846c0899f9d08d4d8e166263d6dd6964849e1b4a2e30c",
+    "backup/blobs/351c6a1de110de493f4b891ad9dab744d94c6e5b7f3dd5f2e8dafaab1943b72f": "351c6a1de110de493f4b891ad9dab744d94c6e5b7f3dd5f2e8dafaab1943b72f",
+    "backup/blobs/5bb4caf4a5d34c015bdd5b677cad396be67799d47267fd44bbb33b60ab4b1ce1": "5bb4caf4a5d34c015bdd5b677cad396be67799d47267fd44bbb33b60ab4b1ce1",
+    "backup/blobs/6abc14429c6520e684df431cf92e1de5cc8e46a6f9cf0e38dbd41381fcaa80d3": "6abc14429c6520e684df431cf92e1de5cc8e46a6f9cf0e38dbd41381fcaa80d3",
+    "backup/blobs/7ce0d8955b7a674d4d8e75d7a5e0af61ee18832ddeb7c97c7c30e9289ca59ddd": "7ce0d8955b7a674d4d8e75d7a5e0af61ee18832ddeb7c97c7c30e9289ca59ddd",
+    "backup/blobs/960bde6ee33052c8dd1fdd447903e2bd06d19e40f42e690b8092b7028b4778de": "960bde6ee33052c8dd1fdd447903e2bd06d19e40f42e690b8092b7028b4778de",
+    "backup/blobs/ae45e721128ec20f7a61205cb7ae5144d169adff26e82ef633a3f84a298b8624": "ae45e721128ec20f7a61205cb7ae5144d169adff26e82ef633a3f84a298b8624",
+    "backup/blobs/c32a4c773ac921074f77d805ec04e054d8c8eff76c5555d9dd3f6221b13943f8": "c32a4c773ac921074f77d805ec04e054d8c8eff76c5555d9dd3f6221b13943f8",
+    "backup/blobs/f1cbf948faad54626e4449b74ae03b1b7560a70c7dba8b983a68bc6bc65647ca": "f1cbf948faad54626e4449b74ae03b1b7560a70c7dba8b983a68bc6bc65647ca",
+    "backup/blobs/f231e8e3e589e778dbd977db34ef5fab3a7df89bebf63dcfc3e1cc5378b6f621": "f231e8e3e589e778dbd977db34ef5fab3a7df89bebf63dcfc3e1cc5378b6f621",
+    "backup/manifest.json": "226e7dce7551cceeefe0e85c96a94a60fad778016e74525faf7ad8bb0bfc74e9",
+    "backup/metadata.sqlite": "572fc021b48733f9a87533ce6a6b29ea1fc96a0e23639071d72b7acbfed922a6",
+    "backup/schema.json": "d744eb88222d8d76e6f5be26ba49f84b8ba68f22413afb6a8e282dc2f9046ca8",
+    "intent.json": "4305c5849da35f7b0e7be084ba36795767ab55957c15f25e63715cfa28a02e6e",
+    "results.json": "bdacaac10c4781431d6d4eb7c7737657bea6bc093ca3c8518c0213c42b661d84",
+    "wan3-original-existing-task.mp4": "dd2784c0980be1d6451476ef5c3fa98cec9b6c0b2cb3f1004ff094cd96770472"
+  },
+  "originalProbeStatus": "unknown/not-qualified",
+  "projectId": "e6802413-8600-4245-82a5-59f1979a801a",
+  "runId": "b6d078b8-7240-4c5e-99d7-7f84befe7d1f",
+  "targetId": "a5b452fe-fbe8-4ff9-aaad-e035f908ea82",
+  "attemptId": "d6065f1b-14cb-49aa-878d-dc0233793b41",
+  "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704",
+  "requestHash": "0fd24ee1b8bd7acfbf6633d6957dd1c3b1cd8ee6a4de06a521c9288583d5f4c4",
+  "manifest": {
+    "adapterVersion": "1",
+    "byteLength": 3126185,
+    "contentHash": "dd2784c0980be1d6451476ef5c3fa98cec9b6c0b2cb3f1004ff094cd96770472",
+    "durationMs": 5000,
+    "fps": 30,
+    "frameCount": 150,
+    "height": 640,
+    "mimeType": "video/mp4",
+    "model": "wan3.0-video",
+    "provider": "bailian-wan",
+    "remoteId": "ffa66b02-badd-41e5-8019-1bb0d0338704",
+    "requestHash": "0fd24ee1b8bd7acfbf6633d6957dd1c3b1cd8ee6a4de06a521c9288583d5f4c4",
+    "requestId": "d6065f1b-14cb-49aa-878d-dc0233793b41",
+    "schema": "video-result/v1",
+    "streams": [
+      {
+        "codec": "h264",
+        "index": 0,
+        "pixelFormat": "yuv420p",
+        "timeBase": "1/15360",
+        "type": "video"
+      }
+    ],
+    "width": 640
+  },
+  "display": {
+    "basis": "native-mp4-display/v1",
+    "declaredSAR": null,
+    "trackWidth": 640,
+    "trackHeight": 640,
+    "movieMatrix": "identity",
+    "trackMatrix": "identity",
+    "sampleEntry": "avc1",
+    "pixelAspectAtom": "absent",
+    "transformation": "none"
+  },
+  "received": {
+    "attemptId": "d6065f1b-14cb-49aa-878d-dc0233793b41",
+    "status": "late",
+    "contentHash": "f52d7e5faf846bee992fc2139d71e0b6b0c8b9a7813c374cc5b6c072386e3aed",
+    "late": true,
+    "reason": "EXECUTION_NOT_ACTIVE",
+    "provenance": {
+      "executorId": "bailian-wan",
+      "adapterVersion": "1",
+      "cliVersion": "1",
+      "model": "wan3.0-video",
+      "sessionId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    "usage": null,
+    "amount": null,
+    "executionPermission": "none"
+  },
+  "recovery": [
+    {
+      "mode": "offline",
+      "exitCode": 0,
+      "detail": {
+        "passed": true,
+        "mode": "offline",
+        "originalReadDenied": true,
+        "privateInputReadDenied": true,
+        "originalBytesEqual": true,
+        "originalFactsEqual": true,
+        "latePreserved": true,
+        "candidateCount": 0,
+        "reviewCount": 0,
+        "selection": null,
+        "trustedMediaRead": false
+      },
+      "passed": true
+    },
+    {
+      "mode": "loopback",
+      "exitCode": 0,
+      "detail": {
+        "passed": true,
+        "mode": "loopback",
+        "originalReadDenied": true,
+        "privateInputReadDenied": true,
+        "originalBytesEqual": true,
+        "originalFactsEqual": true,
+        "latePreserved": true,
+        "candidateCount": 0,
+        "reviewCount": 0,
+        "selection": null,
+        "trustedMediaRead": true
+      },
+      "passed": true
+    }
+  ],
+  "originalRecoverable": true,
+  "candidateCount": 0,
+  "reviewCount": 0,
+  "selection": null,
+  "protocol": [
+    {
+      "path": "wan",
+      "stage": "submit-intent"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "eac88771-4b66-93ea-b1a2-bd368166e45e",
+      "stage": "submitted",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "PENDING",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "5f26b83c-4999-98f8-aee6-3e4db8b65464",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "RUNNING",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "dfa8b0b5-bef3-9c48-af1a-28628796f110",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "RUNNING",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "d2812e0e-bf54-9188-afbd-84c6cd824be8",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "RUNNING",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "23d3ed95-4542-990f-9753-fd660071e79b",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "RUNNING",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "51f6a464-759a-92d9-952b-90838f800dac",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "usage",
+      "video_count": 1
+    },
+    {
+      "duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "input_video_duration": 0,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "output_video_duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "fps": 30,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "SR": 480,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "path": "wan",
+      "stage": "SUCCEEDED",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "c42fccd1-4b67-9906-b794-9a371b215b52",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "usage",
+      "video_count": 1
+    },
+    {
+      "duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "input_video_duration": 0,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "output_video_duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "fps": 30,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "SR": 480,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "path": "wan",
+      "stage": "SUCCEEDED",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "71cb610d-777c-9063-8710-985e0bd32f93",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "usage",
+      "video_count": 1
+    },
+    {
+      "duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "input_video_duration": 0,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "output_video_duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "fps": 30,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "SR": 480,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "path": "wan",
+      "stage": "SUCCEEDED",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "98eed1a0-d975-9a98-87b2-a8d7027ac35d",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "usage",
+      "video_count": 1
+    },
+    {
+      "duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "input_video_duration": 0,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "output_video_duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "fps": 30,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "SR": 480,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "path": "wan",
+      "stage": "SUCCEEDED",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "1969b0ed-2ae2-91d9-8979-7d2297b5825e",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "usage",
+      "video_count": 1
+    },
+    {
+      "duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "input_video_duration": 0,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "output_video_duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "fps": 30,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "SR": 480,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "path": "wan",
+      "stage": "SUCCEEDED",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "63685a70-3cf7-97bc-8a64-d950fba36ab9",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "usage",
+      "video_count": 1
+    },
+    {
+      "duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "input_video_duration": 0,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "output_video_duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "fps": 30,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "SR": 480,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "path": "wan",
+      "stage": "SUCCEEDED",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "0e814825-429d-9ae8-b4dc-0834e7518a9b",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "usage",
+      "video_count": 1
+    },
+    {
+      "duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "input_video_duration": 0,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "output_video_duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "fps": 30,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "SR": 480,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "path": "wan",
+      "stage": "SUCCEEDED",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "fa3ae7c8-e4e8-9461-b8fe-5a71062d19e2",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "usage",
+      "video_count": 1
+    },
+    {
+      "duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "input_video_duration": 0,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "output_video_duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "fps": 30,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "SR": 480,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "path": "wan",
+      "stage": "SUCCEEDED",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "c6d455a0-0ec1-9ee5-89d1-98ee4ec87b33",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "usage",
+      "video_count": 1
+    },
+    {
+      "duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "input_video_duration": 0,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "output_video_duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "fps": 30,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "SR": 480,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "path": "wan",
+      "stage": "SUCCEEDED",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "dac2d8ef-26a8-98b1-8429-4a6ddecf253f",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "usage",
+      "video_count": 1
+    },
+    {
+      "duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "input_video_duration": 0,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "output_video_duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "fps": 30,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "SR": 480,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "path": "wan",
+      "stage": "SUCCEEDED",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "a921ebd1-ae9d-9911-823f-30e76e091f37",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "usage",
+      "video_count": 1
+    },
+    {
+      "duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "input_video_duration": 0,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "output_video_duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "fps": 30,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "SR": 480,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "path": "wan",
+      "stage": "SUCCEEDED",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "a4abd113-3436-9622-ac22-208fb4ae6e6c",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "usage",
+      "video_count": 1
+    },
+    {
+      "duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "input_video_duration": 0,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "output_video_duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "fps": 30,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "SR": 480,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "path": "wan",
+      "stage": "SUCCEEDED",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "b9456524-daf3-986d-9654-2dc51aaa9c28",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "usage",
+      "video_count": 1
+    },
+    {
+      "duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "input_video_duration": 0,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "output_video_duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "fps": 30,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "SR": 480,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "path": "wan",
+      "stage": "SUCCEEDED",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "fbe5572e-26f0-9b2e-b19e-8ebdca83f9e5",
+      "stage": "query",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    },
+    {
+      "path": "wan",
+      "stage": "usage",
+      "video_count": 1
+    },
+    {
+      "duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "input_video_duration": 0,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "output_video_duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "fps": 30,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "SR": 480,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "path": "wan",
+      "stage": "SUCCEEDED",
+      "taskId": "ffa66b02-badd-41e5-8019-1bb0d0338704"
+    }
+  ],
+  "actualAmount": null,
+  "sourceRelationship": "User-confirmed existing task download; original file SHA verified locally. No historical original-bytes callback or signed URL fabricated.",
+  "transformation": "none",
+  "limits": [
+    "Expired original Attempt retained as late; no lease resurrection or new task",
+    "Two in-memory transport responses test the adapter only; no external requests",
+    "Final real candidate and human review qualification pending"
+  ]
+}

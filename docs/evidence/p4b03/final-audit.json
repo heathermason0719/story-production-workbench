@@ -1,0 +1,34 @@
+{
+  "acceptance": "acceptance-final/results.json",
+  "acceptanceSha256": "157ed3e68544b803a571bdae041412d2396fc6b77344a8d33173f5b5cb0e20ca",
+  "boundFiles": 244,
+  "changedBoundFiles": [],
+  "acceptanceStillMatches": true,
+  "status": "ready-for-real-call-authorization-required",
+  "realCallsMade": 0,
+  "realVideoQualified": false,
+  "realSpeechQualified": false,
+  "alphaReady": false,
+  "statusDocuments": {
+    "docs/CURRENT.md": "2382ed279478191e4e4d3a9d53ecc8a7406257d6aa742ef6868d80ef8c510475",
+    "docs/evidence/README.md": "d795479375ee89fab576de3c7afd80d6eb1ce6a7c44f788a6311a84a2489251e"
+  },
+  "governance": {
+    "source_files": 249,
+    "source_inventory_and_bytes_mode_mtime_unchanged": false,
+    "local_markdown_links_checked": 765,
+    "errors": [
+      {
+        "source_changed": ".DS_Store",
+        "field": "sha256"
+      },
+      {
+        "source_changed": ".DS_Store",
+        "field": "mtime_ns"
+      }
+    ],
+    "limitations": "Checks file targets, not Markdown fragment anchors, web availability, or architectural semantics."
+  },
+  "diffCheckPassed": true,
+  "regressionNote": "Resume changed only CURRENT and evidence index; verified all 244 implementation/contract/test/evidence hashes against passing acceptance. No new product behavior or fault signal, so no redundant behavior/stress rerun."
+}

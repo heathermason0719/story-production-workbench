@@ -1,0 +1,293 @@
+{
+  "kind": "audio",
+  "model": "qwen-audio-3.1-tts-flash",
+  "mode": "fixture",
+  "serial": true,
+  "realCallMade": false,
+  "boundary": {
+    "region": "cn-beijing",
+    "workspaceId": "ws-bbvmt4369h4054cj",
+    "config": {
+      "provider": "bailian-qwen-speech",
+      "adapterVersion": "1",
+      "model": "qwen-audio-3.1-tts-flash",
+      "service": {
+        "region": "cn-beijing",
+        "workspaceId": "ws-bbvmt4369h4054cj"
+      },
+      "parameters": {
+        "voice": "xieshurou_v3.1",
+        "rate": 1,
+        "pitch": 1,
+        "volume": 50,
+        "sampleRate": 22050,
+        "channels": 1,
+        "outputFormat": "wav"
+      },
+      "maxBytes": 4194304,
+      "maxDurationMs": 30000
+    },
+    "endpoint": "https://ws-bbvmt4369h4054cj.cn-beijing.maas.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer",
+    "body": {
+      "model": "qwen-audio-3.1-tts-flash",
+      "input": {
+        "text": "你好。",
+        "voice": "xieshurou_v3.1",
+        "format": "wav",
+        "sample_rate": 22050,
+        "rate": 1,
+        "pitch": 1,
+        "volume": 50
+      }
+    },
+    "maxSubmissions": 1,
+    "maxInitialDownloads": 1,
+    "remoteQuery": false,
+    "remoteCancel": false,
+    "costPolicy": {
+      "mode": "free-only",
+      "additionalPaidChargesAuthorized": false,
+      "requiredUserConfirmations": [
+        "free-balance-sufficient",
+        "free-quota-exhaustion-stop-effective"
+      ],
+      "accountStateVerifiedByProgram": false,
+      "providerZeroCostGuaranteeVerified": false
+    },
+    "amount": null,
+    "externalMaterials": "Only the frozen synthetic text, model, system voice and synthesis parameters. No recordings, photos, script, VoiceProfile body, full context or private paths.",
+    "credentials": "explicit trusted DASHSCOPE_API_KEY environment only",
+    "download": "Exact documented Beijing OSS host only, HTTPS (documented HTTP locator explicitly upgraded), no API Key, no redirects, bounded original bytes",
+    "automaticRetry": false,
+    "automaticModelSwitch": false
+  },
+  "costAuthorization": {
+    "mode": "offline-fixture",
+    "additionalPaidChargesAuthorized": false,
+    "userConsoleConfirmation": null,
+    "accountStateVerifiedByProgram": false,
+    "providerZeroCostGuaranteeVerified": false
+  },
+  "sourceSha256": {
+    "src/bailian-contract.mjs": "a1e9e72dde56efd2a2a60aee9dfd52b31426b65dfc27dfd943a049399275d85d",
+    "src/bailian-transport.mjs": "883e8c2728d8c7d1695ccd07f8e76dbc7d3426d2bbaec7656b203143ea6d1811",
+    "src/qwen-speech-contract.mjs": "61a2c97f02374324cfa3741344b7af60a0316ab2bbfa576709257355d14f219e",
+    "src/bailian-qwen-speech.mjs": "5b4e873e86f2e7299e6bb07c22476fb41d50960d2ddf2efa372a7e0598b93a14",
+    "src/audio.mjs": "a4ce30b1dfb8632e2440a4318275eebd11a3e463dc58ab2726a922c82db13bdd",
+    "src/audio-basis.mjs": "b5001f3187c85603d0a1b7c816f45b701cb66676caec82cd75ee7d6f3a09845a",
+    "src/audio-codec.mjs": "ba013b864fc1917dafbd26f2be32dee57dc706325d66ef0158322cf29b7ed09a",
+    "src/audio-runner.mjs": "05851cfe6c8a508000446bdf0d53e8044a431736cfe45646c8f1edb4b6cd2d98",
+    "src/media-runner.mjs": "b11734c1a31921582e80f17b122c7b20724013d5df1cf3587c7b39fb3c7d1fc5",
+    "src/media-reception.mjs": "b119fafca6dec51c84cde70cfa07cb3e00934dd88991416c27ad944fe371ffff",
+    "src/controlled-runner.mjs": "433efc57e928e52fb8dc2fb468815c5216dafcfd3c5e2200a2ca35fbea9d47b6",
+    "src/execution-control.mjs": "9517f9c09e546ae5b37be3604790dfb4893b8df70f452a487f2115bdcea67e51",
+    "src/backup.mjs": "db2bc3f4c17891a965f3e42bf4eb5a5d80b3b36fac42cd8c8f90e289e942895f",
+    "tests/qwen-speech-fixture.mjs": "62d27a8139d7a7b87f234b71aa0dc0ab875138f15e35b8884f09ca2f6c379dc2",
+    "tests/audio-fixture.mjs": "63f93c58e897e76cd067392262da017f4b0e8cbeeef6556b3232fb6ae14cfa1f",
+    "tests/av-fixture.mjs": "423a4afa9860b7482c5816c7d7d6ef7d46274e7c9a4767b0e07698fd28bc8994",
+    "docs/evidence/p4b03/real-qwen.mjs": "b773c50d5d009e18fda7db1d09c9ba57bb7f515cca83d1fd78dbe0375a223221",
+    "docs/evidence/p4b03/qwen-authorization.mjs": "37bb53c8266aea0a588b98e77833120ff0e62cb18b852327c23dd56d2621e232",
+    "docs/evidence/p4b03/probe-authorization.mjs": "79add8382ef1d4f8733ef3e1a4c1ab27f147acdcc3fb3116860cfa23a51e6904",
+    "docs/evidence/p4b03/restore.mjs": "de7e43b3f7b52228672d4e287c0351e8c73db5128c66e4ecd994adbaa5378b21"
+  },
+  "providerQualified": false,
+  "amount": null,
+  "accountStateVerifiedByProgram": false,
+  "projectId": "aae950ab-bfd7-4b66-abd2-3f701ebe56c7",
+  "branchId": "bffd27eb-577f-4c5c-b76c-41b05ee23792",
+  "runId": "cb8d91a0-37b1-4765-9c11-82efc10924f8",
+  "targetId": "5fba5c37-9f72-4a28-b447-261d7dd24e0b",
+  "requestHash": "c01855afe257daf260bc4efc9b676159477c2f9f5d060b935d5f7800a84f5f8d",
+  "received": {
+    "attemptId": "6c447cd3-7e22-4101-8718-3ef48148b140",
+    "status": "succeeded",
+    "candidateId": "715ba297-2925-425d-b4c2-b41dc10b1c4c",
+    "revisionId": "7aece651-7a7e-445c-9e06-5b752d5d69df",
+    "contentHash": "1a5e25550f3a851e701fe74c4ad7048b98559cc55e5b85d1a0558ca766a14271",
+    "late": false,
+    "reason": "current",
+    "provenance": {
+      "executorId": "bailian-qwen-speech",
+      "adapterVersion": "1",
+      "cliVersion": "1",
+      "model": "qwen-audio-3.1-tts-flash",
+      "sessionId": "qwen-request"
+    },
+    "usage": null,
+    "amount": null,
+    "executionPermission": "none"
+  },
+  "error": null,
+  "artifacts": [
+    {
+      "file": "audio-f7ca49b0a77808ed3dd707df255112eedf2ca163b5a8314df2641294288eb9c2.wav",
+      "contentHash": "f7ca49b0a77808ed3dd707df255112eedf2ca163b5a8314df2641294288eb9c2",
+      "byteLength": 30404,
+      "remoteId": "qwen-request",
+      "transformation": "none"
+    }
+  ],
+  "protocol": [
+    {
+      "path": "qwen-speech",
+      "stage": "submit-intent",
+      "taskId": "6c447cd3-7e22-4101-8718-3ef48148b140"
+    },
+    {
+      "httpStatus": 200,
+      "path": "qwen-speech",
+      "requestId": "qwen-request",
+      "stage": "http-response",
+      "taskId": "6c447cd3-7e22-4101-8718-3ef48148b140"
+    },
+    {
+      "audioId": "audio-qwen-request",
+      "path": "qwen-speech",
+      "requestId": "qwen-request",
+      "stage": "response-complete",
+      "taskId": "6c447cd3-7e22-4101-8718-3ef48148b140"
+    },
+    {
+      "input_tokens": 4,
+      "output_tokens": 24,
+      "path": "qwen-speech",
+      "requestId": "qwen-request",
+      "stage": "usage",
+      "taskId": "6c447cd3-7e22-4101-8718-3ef48148b140",
+      "total_tokens": 28
+    },
+    {
+      "downloadHash": "7dd068a7a19889472456cc5a0027323d1999aff8da8a1bdf8ee77433db512cf2",
+      "httpsUpgrade": 0,
+      "path": "qwen-speech",
+      "requestId": "qwen-request",
+      "sourceHash": "7dd068a7a19889472456cc5a0027323d1999aff8da8a1bdf8ee77433db512cf2",
+      "stage": "download-source",
+      "taskId": "6c447cd3-7e22-4101-8718-3ef48148b140"
+    },
+    {
+      "path": "qwen-speech",
+      "requestId": "qwen-request",
+      "stage": "original-bytes",
+      "streamBytes": 30404,
+      "streamHash": "f7ca49b0a77808ed3dd707df255112eedf2ca163b5a8314df2641294288eb9c2",
+      "taskId": "6c447cd3-7e22-4101-8718-3ef48148b140"
+    }
+  ],
+  "media": [
+    {
+      "adapterVersion": "1",
+      "bitsPerSample": 16,
+      "byteLength": 30404,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "contentHash": "f7ca49b0a77808ed3dd707df255112eedf2ca163b5a8314df2641294288eb9c2",
+      "cueIdentity": {
+        "cueId": "2adb337a-ab63-4f68-9e2b-9133b3838f29",
+        "planId": "784a99fb-6f15-47d7-aeec-e327082ccc39",
+        "planRevisionId": "c9ec1c7c-0d05-4c9e-946e-1a130b6513b6",
+        "requirementId": "02a8b84d-4049-4711-8691-de9213ab6d6b"
+      },
+      "durationMs": 596.5532879818594,
+      "mimeType": "audio/wav",
+      "model": "qwen-audio-3.1-tts-flash",
+      "nonSilentFrames": 12358,
+      "placement": {
+        "anchorShotId": "a7f37e94-dc4f-4a52-a9d0-91d5933b4b78",
+        "durationDeltaMs": -903.4467120181406,
+        "endMs": 596.5532879818594,
+        "intendedDurationMs": 1500,
+        "sourceInSample": 0,
+        "sourceOutSample": 13154,
+        "startMs": 0,
+        "timeBase": {
+          "denominator": 22050,
+          "numerator": 1
+        }
+      },
+      "provider": "bailian-qwen-speech",
+      "remoteId": "qwen-request",
+      "rendering": {
+        "pitch": 1,
+        "rate": 1,
+        "voice": "xieshurou_v3.1",
+        "volume": 50
+      },
+      "requestHash": "c01855afe257daf260bc4efc9b676159477c2f9f5d060b935d5f7800a84f5f8d",
+      "requestId": "6c447cd3-7e22-4101-8718-3ef48148b140",
+      "sampleFrames": 13154,
+      "sampleRate": 22050,
+      "schema": "audio-result/v1",
+      "spokenTextHash": "81fddea03ec6aa29ed52fc9b346ca130613650a71fd8d3ffc93077bc27806bc1",
+      "timeBase": {
+        "denominator": 22050,
+        "numerator": 1
+      },
+      "voice": {
+        "contentHash": "5c803ff9ed10a36a0d29dce387dad380e0b911e9e87992a78608c9af8e492123",
+        "objectId": "ff0b02b7-6051-4b3a-aa6f-643864fe7d8f",
+        "revisionId": "9d02d9d1-a771-433c-afa9-6be9b4fbe982"
+      }
+    }
+  ],
+  "candidates": 1,
+  "reviews": [],
+  "selection": null,
+  "productionPathPassed": true,
+  "providerProductionQualified": false,
+  "humanReviewPending": false,
+  "recovery": [
+    {
+      "mode": "offline",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "mode": "offline",
+        "originalReadDenied": true,
+        "network": "denied",
+        "tables": 52,
+        "blobs": 13,
+        "allOriginalFactsAndBytesEqual": true,
+        "providerEventsRestored": true,
+        "mediaPreview": false,
+        "mediaPreviewAndSeparateReview": false,
+        "syntheticOnly": true
+      },
+      "passed": true
+    },
+    {
+      "mode": "preview",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "mode": "preview",
+        "originalReadDenied": true,
+        "network": "localhost-only",
+        "tables": 52,
+        "blobs": 13,
+        "allOriginalFactsAndBytesEqual": true,
+        "providerEventsRestored": true,
+        "mediaPreview": true,
+        "mediaPreviewAndSeparateReview": false,
+        "syntheticOnly": true
+      },
+      "passed": true
+    }
+  ],
+  "usage": {
+    "input_tokens": 4,
+    "output_tokens": 24,
+    "path": "qwen-speech",
+    "requestId": "qwen-request",
+    "stage": "usage",
+    "taskId": "6c447cd3-7e22-4101-8718-3ef48148b140",
+    "total_tokens": 28
+  },
+  "limits": [
+    "Single synchronous synthesis POST and bounded no-auth original-byte download; lost response has no supported remote query and never resubmits",
+    "No voice creation, no Next, no Cosy fallback, no automatic retries",
+    "Actual strict WAV compatibility awaits real output; incompatible originals retained without silent conversion",
+    "Token counters are supplier-reported; cached-token detail and actual bill unknown, no invented Core usage fields",
+    "User must independently review and adopt; final qualification requires post-review backup/restoration; this probe never approves"
+  ]
+}

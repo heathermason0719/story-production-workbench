@@ -1,4 +1,5 @@
 import { newId, fail, canonical } from './contracts.mjs';
+import { bailianEvent } from './bailian-contract.mjs';
 
 // This is a trusted host driver, never an Agent tool. Executors receive only
 // the exact submission and event callback. Core, grants and leases stay here.
@@ -15,7 +16,7 @@ export async function runControlledStep({core,projectId,policy,workId,workerId,e
       let prepared;
       try{prepared=executor.prepare(input);}catch(error){prepareFailure=error;throw error;}
       handle=executor.launch(prepared,{onEvent:e=>{
-        try {call('recordControlledEvent',{...own,event:{type:String(e.type).slice(0,200),message:'executor-protocol-event',sessionId:typeof e.thread_id==='string'?e.thread_id:null}});}
+        try {call('recordControlledEvent',{...own,event:bailianEvent(e)??{type:String(e.type).slice(0,200),message:'executor-protocol-event',sessionId:typeof e.thread_id==='string'?e.thread_id:null}});}
         catch(error){observerFailure=error.code??'EVENT_PERSISTENCE_FAILED';}
       }});
       return {processId:handle.processId};

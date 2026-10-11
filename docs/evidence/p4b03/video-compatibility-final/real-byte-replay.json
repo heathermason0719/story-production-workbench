@@ -1,0 +1,392 @@
+{
+  "passed": true,
+  "realCallsThisRun": 0,
+  "realProviderQualification": false,
+  "humanApprovalPerformed": false,
+  "results": [
+    {
+      "kind": "video",
+      "serial": false,
+      "realCallsThisRun": 0,
+      "protocol": "synthetic replay of existing real bytes",
+      "providerQualified": false,
+      "originalHash": "dd2784c0980be1d6451476ef5c3fa98cec9b6c0b2cb3f1004ff094cd96770472",
+      "manifest": {
+        "adapterVersion": "1",
+        "byteLength": 3126185,
+        "contentHash": "dd2784c0980be1d6451476ef5c3fa98cec9b6c0b2cb3f1004ff094cd96770472",
+        "durationMs": 5000,
+        "fps": 30,
+        "frameCount": 150,
+        "height": 640,
+        "mimeType": "video/mp4",
+        "model": "wan3.0-video",
+        "provider": "bailian-wan",
+        "remoteId": "offline-real-byte-replay",
+        "requestHash": "4aa2356a9e8a1461076778fb2d14d766882bc7a1a8cef5380888c540616b8351",
+        "requestId": "50bccbd7-dba7-417b-9b9d-6a9fa1be8878",
+        "schema": "video-result/v1",
+        "streams": [
+          {
+            "codec": "h264",
+            "index": 0,
+            "pixelFormat": "yuv420p",
+            "timeBase": "1/15360",
+            "type": "video"
+          }
+        ],
+        "width": 640
+      },
+      "requestHash": "4aa2356a9e8a1461076778fb2d14d766882bc7a1a8cef5380888c540616b8351",
+      "candidateCount": 1,
+      "reviewCount": 0,
+      "selection": null,
+      "unsignedReviewRejected": true,
+      "recovery": [
+        {
+          "mode": "offline",
+          "exitCode": 0,
+          "detail": {
+            "passed": true,
+            "mode": "offline",
+            "originalReadDenied": true,
+            "network": "denied",
+            "tables": 52,
+            "blobs": 13,
+            "allOriginalFactsAndBytesEqual": true,
+            "providerEventsRestored": true,
+            "mediaPreview": false,
+            "mediaPreviewAndSeparateReview": false,
+            "syntheticOnly": true
+          },
+          "passed": true
+        },
+        {
+          "mode": "preview",
+          "exitCode": 0,
+          "detail": {
+            "passed": true,
+            "mode": "preview",
+            "originalReadDenied": true,
+            "network": "localhost-only",
+            "tables": 52,
+            "blobs": 13,
+            "allOriginalFactsAndBytesEqual": true,
+            "providerEventsRestored": true,
+            "mediaPreview": true,
+            "mediaPreviewAndSeparateReview": false,
+            "syntheticOnly": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "kind": "video",
+      "serial": true,
+      "realCallsThisRun": 0,
+      "protocol": "synthetic replay of existing real bytes",
+      "providerQualified": false,
+      "originalHash": "dd2784c0980be1d6451476ef5c3fa98cec9b6c0b2cb3f1004ff094cd96770472",
+      "manifest": {
+        "adapterVersion": "1",
+        "byteLength": 3126185,
+        "contentHash": "dd2784c0980be1d6451476ef5c3fa98cec9b6c0b2cb3f1004ff094cd96770472",
+        "durationMs": 5000,
+        "fps": 30,
+        "frameCount": 150,
+        "height": 640,
+        "mimeType": "video/mp4",
+        "model": "wan3.0-video",
+        "provider": "bailian-wan",
+        "remoteId": "offline-real-byte-replay",
+        "requestHash": "e5b613823ca52b6b21e5d0ba652a1e754dc96a30659672de6c0d758d672cb7ab",
+        "requestId": "860b50b2-47f8-4a68-9b86-64112feba94e",
+        "schema": "video-result/v1",
+        "streams": [
+          {
+            "codec": "h264",
+            "index": 0,
+            "pixelFormat": "yuv420p",
+            "timeBase": "1/15360",
+            "type": "video"
+          }
+        ],
+        "width": 640
+      },
+      "requestHash": "e5b613823ca52b6b21e5d0ba652a1e754dc96a30659672de6c0d758d672cb7ab",
+      "candidateCount": 1,
+      "reviewCount": 0,
+      "selection": null,
+      "unsignedReviewRejected": true,
+      "recovery": [
+        {
+          "mode": "offline",
+          "exitCode": 0,
+          "detail": {
+            "passed": true,
+            "mode": "offline",
+            "originalReadDenied": true,
+            "network": "denied",
+            "tables": 52,
+            "blobs": 13,
+            "allOriginalFactsAndBytesEqual": true,
+            "providerEventsRestored": true,
+            "mediaPreview": false,
+            "mediaPreviewAndSeparateReview": false,
+            "syntheticOnly": true
+          },
+          "passed": true
+        },
+        {
+          "mode": "preview",
+          "exitCode": 0,
+          "detail": {
+            "passed": true,
+            "mode": "preview",
+            "originalReadDenied": true,
+            "network": "localhost-only",
+            "tables": 52,
+            "blobs": 13,
+            "allOriginalFactsAndBytesEqual": true,
+            "providerEventsRestored": true,
+            "mediaPreview": true,
+            "mediaPreviewAndSeparateReview": false,
+            "syntheticOnly": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "kind": "audio",
+      "serial": false,
+      "realCallsThisRun": 0,
+      "protocol": "synthetic replay of existing real bytes",
+      "providerQualified": false,
+      "originalHash": "050da229864b9a1cc3903edd86cbe8bfb57630073655ca4a477dd8dc375a9ba7",
+      "manifest": {
+        "adapterVersion": "1",
+        "bitsPerSample": 16,
+        "byteLength": 19500,
+        "channels": 1,
+        "codec": "pcm_s16le",
+        "contentHash": "887ea11d1d75f9cdba8bf6ac2fa4d2d1b0325c5afc95ded4889e0e46cfa9ee8e",
+        "cueIdentity": {
+          "cueId": "52bfd204-b120-40e3-a85f-8c248037bbe4",
+          "planId": "400f7b90-6a20-4086-a298-280c3debcf8f",
+          "planRevisionId": "654a435c-c2d0-41ae-8f75-15454c5c0af2",
+          "requirementId": "8756d4d0-9282-4473-8858-a8259e2e7a74"
+        },
+        "durationMs": 441.1791383219955,
+        "mimeType": "audio/wav",
+        "model": "cosyvoice-v1",
+        "nonSilentFrames": 9103,
+        "packaging": {
+          "dataSizeBefore": 2147483547,
+          "originalByteLength": 19500,
+          "originalContentHash": "050da229864b9a1cc3903edd86cbe8bfb57630073655ca4a477dd8dc375a9ba7",
+          "pcmContentHash": "ccb13dffba07864ca4611ee76575e30d3071404147fee9f9ec545c5f30929a68",
+          "riffSizeBefore": 2147483583,
+          "schema": "cosyvoice-wav-lengths/v1"
+        },
+        "placement": {
+          "anchorShotId": "1a8ece82-9a15-48c3-86af-721513e07e72",
+          "durationDeltaMs": -1058.8208616780046,
+          "endMs": 441.1791383219955,
+          "intendedDurationMs": 1500,
+          "sourceInSample": 0,
+          "sourceOutSample": 9728,
+          "startMs": 0,
+          "timeBase": {
+            "denominator": 22050,
+            "numerator": 1
+          }
+        },
+        "provider": "bailian-cosyvoice",
+        "remoteId": "42cc6a7d-6dcd-483d-80a4-c2593b986047",
+        "rendering": {
+          "pitch": 1,
+          "rate": 1,
+          "voice": "longxiaobai",
+          "volume": 50
+        },
+        "requestHash": "e939b5c6d18a63c490fae546b62b7160a5076ae125f0bec4a44387bf4251ddf8",
+        "requestId": "42cc6a7d-6dcd-483d-80a4-c2593b986047",
+        "sampleFrames": 9728,
+        "sampleRate": 22050,
+        "schema": "audio-result/v1",
+        "spokenTextHash": "81fddea03ec6aa29ed52fc9b346ca130613650a71fd8d3ffc93077bc27806bc1",
+        "timeBase": {
+          "denominator": 22050,
+          "numerator": 1
+        },
+        "voice": {
+          "contentHash": "f1cbf948faad54626e4449b74ae03b1b7560a70c7dba8b983a68bc6bc65647ca",
+          "objectId": "1a3aa9ac-efdc-4ee1-9d21-55f60ed09943",
+          "revisionId": "d7b92af3-e865-44eb-a978-04c7d3c3be6e"
+        }
+      },
+      "requestHash": "e939b5c6d18a63c490fae546b62b7160a5076ae125f0bec4a44387bf4251ddf8",
+      "candidateCount": 1,
+      "reviewCount": 0,
+      "selection": null,
+      "unsignedReviewRejected": true,
+      "recovery": [
+        {
+          "mode": "offline",
+          "exitCode": 0,
+          "detail": {
+            "passed": true,
+            "mode": "offline",
+            "originalReadDenied": true,
+            "network": "denied",
+            "tables": 52,
+            "blobs": 14,
+            "allOriginalFactsAndBytesEqual": true,
+            "providerEventsRestored": true,
+            "mediaPreview": false,
+            "mediaPreviewAndSeparateReview": false,
+            "syntheticOnly": true
+          },
+          "passed": true
+        },
+        {
+          "mode": "preview",
+          "exitCode": 0,
+          "detail": {
+            "passed": true,
+            "mode": "preview",
+            "originalReadDenied": true,
+            "network": "localhost-only",
+            "tables": 52,
+            "blobs": 14,
+            "allOriginalFactsAndBytesEqual": true,
+            "providerEventsRestored": true,
+            "mediaPreview": true,
+            "mediaPreviewAndSeparateReview": false,
+            "syntheticOnly": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "kind": "audio",
+      "serial": true,
+      "realCallsThisRun": 0,
+      "protocol": "synthetic replay of existing real bytes",
+      "providerQualified": false,
+      "originalHash": "050da229864b9a1cc3903edd86cbe8bfb57630073655ca4a477dd8dc375a9ba7",
+      "manifest": {
+        "adapterVersion": "1",
+        "bitsPerSample": 16,
+        "byteLength": 19500,
+        "channels": 1,
+        "codec": "pcm_s16le",
+        "contentHash": "887ea11d1d75f9cdba8bf6ac2fa4d2d1b0325c5afc95ded4889e0e46cfa9ee8e",
+        "cueIdentity": {
+          "cueId": "91ef7dfa-920e-4b40-b979-152e8be40de6",
+          "planId": "fa5ca208-7c13-4082-b762-d9421fa1a440",
+          "planRevisionId": "a4a311c1-b57f-4398-93f8-5257f9232686",
+          "requirementId": "10a49aae-1886-4508-992d-4e32df92d029"
+        },
+        "durationMs": 441.1791383219955,
+        "mimeType": "audio/wav",
+        "model": "cosyvoice-v1",
+        "nonSilentFrames": 9103,
+        "packaging": {
+          "dataSizeBefore": 2147483547,
+          "originalByteLength": 19500,
+          "originalContentHash": "050da229864b9a1cc3903edd86cbe8bfb57630073655ca4a477dd8dc375a9ba7",
+          "pcmContentHash": "ccb13dffba07864ca4611ee76575e30d3071404147fee9f9ec545c5f30929a68",
+          "riffSizeBefore": 2147483583,
+          "schema": "cosyvoice-wav-lengths/v1"
+        },
+        "placement": {
+          "anchorShotId": "af58e99d-c779-4b15-a986-223487b746e3",
+          "durationDeltaMs": -1058.8208616780046,
+          "endMs": 441.1791383219955,
+          "intendedDurationMs": 1500,
+          "sourceInSample": 0,
+          "sourceOutSample": 9728,
+          "startMs": 0,
+          "timeBase": {
+            "denominator": 22050,
+            "numerator": 1
+          }
+        },
+        "provider": "bailian-cosyvoice",
+        "remoteId": "83c9325f-c0a6-4505-9491-8a6682b1bdf1",
+        "rendering": {
+          "pitch": 1,
+          "rate": 1,
+          "voice": "longxiaobai",
+          "volume": 50
+        },
+        "requestHash": "fc7dd2fac166488a70100492c8a096f839b2d2dcf742df6f4e44651bb0206d88",
+        "requestId": "83c9325f-c0a6-4505-9491-8a6682b1bdf1",
+        "sampleFrames": 9728,
+        "sampleRate": 22050,
+        "schema": "audio-result/v1",
+        "spokenTextHash": "81fddea03ec6aa29ed52fc9b346ca130613650a71fd8d3ffc93077bc27806bc1",
+        "timeBase": {
+          "denominator": 22050,
+          "numerator": 1
+        },
+        "voice": {
+          "contentHash": "f1cbf948faad54626e4449b74ae03b1b7560a70c7dba8b983a68bc6bc65647ca",
+          "objectId": "f3aae51d-9c8e-4aee-b23e-cfd9f9e6ff51",
+          "revisionId": "c3709a88-bc6e-4bae-b7c9-c35fbe841c30"
+        }
+      },
+      "requestHash": "fc7dd2fac166488a70100492c8a096f839b2d2dcf742df6f4e44651bb0206d88",
+      "candidateCount": 1,
+      "reviewCount": 0,
+      "selection": null,
+      "unsignedReviewRejected": true,
+      "recovery": [
+        {
+          "mode": "offline",
+          "exitCode": 0,
+          "detail": {
+            "passed": true,
+            "mode": "offline",
+            "originalReadDenied": true,
+            "network": "denied",
+            "tables": 52,
+            "blobs": 14,
+            "allOriginalFactsAndBytesEqual": true,
+            "providerEventsRestored": true,
+            "mediaPreview": false,
+            "mediaPreviewAndSeparateReview": false,
+            "syntheticOnly": true
+          },
+          "passed": true
+        },
+        {
+          "mode": "preview",
+          "exitCode": 0,
+          "detail": {
+            "passed": true,
+            "mode": "preview",
+            "originalReadDenied": true,
+            "network": "localhost-only",
+            "tables": 52,
+            "blobs": 14,
+            "allOriginalFactsAndBytesEqual": true,
+            "providerEventsRestored": true,
+            "mediaPreview": true,
+            "mediaPreviewAndSeparateReview": false,
+            "syntheticOnly": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

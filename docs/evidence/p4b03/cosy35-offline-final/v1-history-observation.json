@@ -1,0 +1,56 @@
+{
+  "sourceReportSha256": "8deb86e3acb909f7507366fd11ff2df99920f16a49d264a21e5794bdd5e590cd",
+  "kind": "audio",
+  "realCallMade": true,
+  "config": {
+    "provider": "bailian-cosyvoice",
+    "adapterVersion": "1",
+    "model": "cosyvoice-v1",
+    "service": {
+      "region": "cn-beijing",
+      "workspaceId": "ws-bbvmt4369h4054cj"
+    },
+    "parameters": {
+      "voice": "longxiaobai",
+      "rate": 1,
+      "pitch": 1,
+      "volume": 50,
+      "sampleRate": 22050,
+      "channels": 1,
+      "outputFormat": "wav"
+    },
+    "maxBytes": 4194304,
+    "maxDurationMs": 30000
+  },
+  "received": {
+    "attemptId": "dd5938a2-115f-4776-ae94-c2c6239559e8",
+    "status": "failed",
+    "diagnostic": "BAILIAN_REMOTE_FAILED",
+    "usage": null,
+    "amount": null,
+    "executionPermission": "none"
+  },
+  "protocol": [
+    {
+      "path": "cosy",
+      "stage": "run-task",
+      "taskId": "dd5938a2-115f-4776-ae94-c2c6239559e8"
+    },
+    {
+      "code": "InvalidParameter",
+      "path": "cosy",
+      "stage": "task-failed",
+      "taskId": "dd5938a2-115f-4776-ae94-c2c6239559e8"
+    }
+  ],
+  "artifacts": [],
+  "providerQualified": false,
+  "originalSuccessfulV1Wav": {
+    "sha256": "050da229864b9a1cc3903edd86cbe8bfb57630073655ca4a477dd8dc375a9ba7",
+    "byteLength": 19500,
+    "unchanged": true
+  },
+  "cause": "InvalidParameter recorded; retirement or precise cause not established",
+  "historicalUnknownLatePromoted": false,
+  "newCallsThisTurn": 0
+}

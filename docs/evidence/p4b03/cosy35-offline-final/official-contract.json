@@ -1,0 +1,77 @@
+{
+  "reviewedOn": "2026-10-11",
+  "region": "cn-beijing",
+  "workspaceId": "ws-bbvmt4369h4054cj",
+  "targetModel": "cosyvoice-v3.5-flash",
+  "sources": [
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/voice-design-user-guide",
+      "facts": [
+        "Text voice design accepts a description without a recording.",
+        "CosyVoice voice creation is listed as free; per-account voice count limit applies."
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/tts-model",
+      "facts": [
+        "v3.5 has no built-in system voices; designed or cloned voices are separate sources."
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/voice-design-api-references",
+      "facts": [
+        "Workspace-specific Beijing customization POST uses model voice-enrollment, create_voice with target_model and preview text.",
+        "voice_prompt up to 500 characters; preview_text 15 through 200; alphanumeric prefix at most 10.",
+        "Preview rates 16000/24000/48000; formats pcm/wav/mp3. This profile freezes wav/24000.",
+        "Response voice_id, target_model, base64 preview_audio, request_id and available usage are retained without bearer data.",
+        "query_voice has OK, DEPLOYING and UNDEPLOYED states; only exact OK identity passes this profile."
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/cosyvoice-websocket-api",
+      "facts": [
+        "Dedicated Beijing workspace WSS inference endpoint with authenticated handshake."
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/cosyvoice-client-events",
+      "facts": [
+        "run-task, wait for task-started, continue-task text, finish-task.",
+        "Explicit target model and voice_id; frozen WAV/22050/PlainText, volume 50, rate 1, pitch 1."
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/cosyvoice-server-events",
+      "facts": [
+        "Task completion and binary bytes are separate evidence; failures/disconnections do not prove completion.",
+        "Available task-finished usage.characters and header.attributes.request_uuid are recorded."
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "facts": [
+        "China-site Beijing v3.5-flash published inference price: CNY 0.8 per 10000 input characters; output not charged.",
+        "Published newcomer allowance 10000 characters with a 90-day validity rule; does not establish this account balance or eligibility."
+      ]
+    },
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
+      "facts": [
+        "Model allowances are independent. Balance displays and quota-stop activation can be delayed.",
+        "Account user must confirm actual valid sufficient allowance and effective free-tier-only stop for v3.5-flash.",
+        "Published quota-stop response is HTTP 403 AllocationQuota.FreeTierOnly; do not retry or enable paid use."
+      ]
+    }
+  ],
+  "boundaries": {
+    "realCallsThisTurn": 0,
+    "accountStateVerifiedByProgram": false,
+    "providerZeroCostGuaranteeVerified": false,
+    "amount": null,
+    "additionalPaidRiskAuthorized": false,
+    "creationAndSpeechNeedSeparateAuthorization": true,
+    "realVoiceId": null,
+    "realOutputCompatibility": "pending",
+    "v1SentinelRepairAppliedToV35": false
+  }
+}

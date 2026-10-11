@@ -39,3 +39,25 @@ __pycache__/
 *.key
 credentials.json
 secrets.json
+
+# P4b-03 host-only payloads. Keep local historical originals; publish hashes,
+# sanitized evidence and reproduction scripts, never complete private runs.
+/docs/evidence/p4b03/**/backup/
+/docs/evidence/p4b03/**/work/
+/docs/evidence/p4b03/**/restored-*/
+/docs/evidence/p4b03/**/blobs/
+/docs/evidence/p4b03/**/*.sqlite*
+/docs/evidence/p4b03/**/*.mp4
+/docs/evidence/p4b03/**/*.wav
+/docs/evidence/p4b03/**/restore-expected.json
+/docs/evidence/p4b03/**/review-policy.json
+/docs/evidence/p4b03/**/bailian-probe.json
+# Raw historical reports with host paths: separate redacted copies are indexed.
+/docs/evidence/p4b03/acceptance-1/results.json
+/docs/evidence/p4b03/acceptance-final/results.json
+/docs/evidence/p4b03/workspace-correction/results.json
+/docs/evidence/p4b03/free-only-authorization/results.json
+/docs/evidence/p4b03/wav-compatibility/results.json
+/docs/evidence/p4b03/wav-compatibility-final/results.json
+/docs/evidence/p4b03/development-1.log
+/docs/evidence/p4b03/development-isolation-1.log

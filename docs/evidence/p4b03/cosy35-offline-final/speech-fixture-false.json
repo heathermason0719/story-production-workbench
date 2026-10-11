@@ -1,0 +1,302 @@
+{
+  "stage": "speech",
+  "mode": "fixture",
+  "serial": false,
+  "realCallMade": false,
+  "boundary": {
+    "region": "cn-beijing",
+    "workspaceId": "ws-bbvmt4369h4054cj",
+    "design": {
+      "endpoint": "https://ws-bbvmt4369h4054cj.cn-beijing.maas.aliyuncs.com/api/v1/services/audio/tts/customization",
+      "body": {
+        "model": "voice-enrollment",
+        "input": {
+          "action": "create_voice",
+          "target_model": "cosyvoice-v3.5-flash",
+          "voice_prompt": "成年女性的中文普通话声音，音色温暖清晰，中等音调，语速自然平稳，吐字准确，适合简短对白。不模仿任何具体人物。",
+          "preview_text": "你好，今天阳光很好，我们一起开始这段简短的声音测试。",
+          "prefix": "p4b03vd",
+          "language_hints": [
+            "zh"
+          ]
+        },
+        "parameters": {
+          "sample_rate": 24000,
+          "response_format": "wav"
+        }
+      },
+      "maxCreateRequests": 1,
+      "maxReadinessQueries": 1
+    },
+    "speech": {
+      "endpoint": "wss://ws-bbvmt4369h4054cj.cn-beijing.maas.aliyuncs.com/api-ws/v1/inference",
+      "model": "cosyvoice-v3.5-flash",
+      "text": "你好。",
+      "voice": "exact returned voice_id, separately accepted by user",
+      "parameters": {
+        "text_type": "PlainText",
+        "format": "wav",
+        "sample_rate": 22050,
+        "volume": 50,
+        "rate": 1,
+        "pitch": 1
+      },
+      "maxTasks": 1
+    },
+    "externalMaterials": "Design description and preview text to customization; exact short cue and accepted voice_id to TTS. No real recordings, photos, script, full context or private paths.",
+    "credentials": "explicit trusted DASHSCOPE_API_KEY environment only",
+    "additionalPaidChargesAuthorized": false,
+    "automaticRetry": false,
+    "automaticModelSwitch": false,
+    "accountStateVerifiedByProgram": false,
+    "providerZeroCostGuaranteeVerified": false
+  },
+  "costAuthorization": {
+    "mode": "offline-fixture",
+    "stage": "speech",
+    "model": "cosyvoice-v3.5-flash",
+    "targetModel": "cosyvoice-v3.5-flash",
+    "additionalPaidChargesAuthorized": false,
+    "userConfirmation": null,
+    "accountStateVerifiedByProgram": false,
+    "providerZeroCostGuaranteeVerified": false
+  },
+  "sourceSha256": {
+    "src/bailian-contract.mjs": "90c6c0090ff384b74ead84c85229cf60f7daa42587bd1902125580e29113f677",
+    "src/cosy-design-contract.mjs": "d5ac681c6aa28d018f55816a3f1c942c6e2347a322aaa5aa863003c0ceaa61ad",
+    "src/bailian-voice-design.mjs": "62575d1295779fa72faa53aa69595aa13d97859fea6de6562ae884456419e1a1",
+    "src/bailian-cosy-adapter.mjs": "7fe1aaa4b6b2282a65dd0e273ddd638507e21a41bb40aa2849fba2580af96b07",
+    "src/bailian-transport.mjs": "883e8c2728d8c7d1695ccd07f8e76dbc7d3426d2bbaec7656b203143ea6d1811",
+    "src/cosy-wav.mjs": "989018f5c7c1e191950f4b54ae4539bc35e3c6a5d5e7938a9c337e26b7e446f7",
+    "src/audio.mjs": "1d658bfa7f349a3d9580dd2c1fba0d3befbd1c04e13e9dfa1170b57dcddc4df9",
+    "src/audio-basis.mjs": "b5001f3187c85603d0a1b7c816f45b701cb66676caec82cd75ee7d6f3a09845a",
+    "src/audio-codec.mjs": "ba013b864fc1917dafbd26f2be32dee57dc706325d66ef0158322cf29b7ed09a",
+    "src/media-runner.mjs": "b11734c1a31921582e80f17b122c7b20724013d5df1cf3587c7b39fb3c7d1fc5",
+    "src/media-reception.mjs": "b119fafca6dec51c84cde70cfa07cb3e00934dd88991416c27ad944fe371ffff",
+    "src/controlled-runner.mjs": "433efc57e928e52fb8dc2fb468815c5216dafcfd3c5e2200a2ca35fbea9d47b6",
+    "src/execution-control.mjs": "9517f9c09e546ae5b37be3604790dfb4893b8df70f452a487f2115bdcea67e51",
+    "src/backup.mjs": "db2bc3f4c17891a965f3e42bf4eb5a5d80b3b36fac42cd8c8f90e289e942895f",
+    "tests/cosy35-fixture.mjs": "803ff926d3c96ef27c571bd76e57ba76bb55cfe62b6694b9361077eb66458a61",
+    "tests/audio-fixture.mjs": "63f93c58e897e76cd067392262da017f4b0e8cbeeef6556b3232fb6ae14cfa1f",
+    "tests/av-fixture.mjs": "423a4afa9860b7482c5816c7d7d6ef7d46274e7c9a4767b0e07698fd28bc8994",
+    "docs/evidence/p4b03/real-cosy35.mjs": "956617b5a09b92b8c703a8ccd41bb9ad8e7ba57617aec4918f5afe718d670108",
+    "docs/evidence/p4b03/cosy35-authorization.mjs": "3e4afa163139f0bf27db8afe972a2368e0109057748d64f8cf96c51cfc4ad15f",
+    "docs/evidence/p4b03/restore.mjs": "de7e43b3f7b52228672d4e287c0351e8c73db5128c66e4ecd994adbaa5378b21",
+    "docs/evidence/p4b03/restore-cosy35.mjs": "85a187f9005eb0d083227bb742ed843d070a14397d1151829ed1da5c26e21907"
+  },
+  "designReportHash": "cfc87f0c6faa9690f6de3d1a60fe45e61b1b8a9a6642d5f137852c08f2dba303",
+  "providerQualified": false,
+  "amount": null,
+  "accountStateVerifiedByProgram": false,
+  "projectId": "c1c2d19a-2207-4cd6-afa1-f06fa95065f4",
+  "branchId": "56ffa1cb-0faa-42a6-8dae-369cb9940479",
+  "runId": "c25be6dc-2812-4a61-b4b7-5737fe7c5ad8",
+  "targetId": "71009f3e-d170-4dd8-9160-ea55ab6d058a",
+  "requestHash": "bde2456fffbd655d24a1b68c347e7f3fe8f36dde3264c0350fd437a4fe4b9987",
+  "voiceDesign": {
+    "schema": "cosyvoice-designed-voice/v1",
+    "kind": "text-design",
+    "service": {
+      "region": "cn-beijing",
+      "workspaceId": "ws-bbvmt4369h4054cj"
+    },
+    "request": {
+      "model": "voice-enrollment",
+      "input": {
+        "action": "create_voice",
+        "target_model": "cosyvoice-v3.5-flash",
+        "voice_prompt": "成年女性的中文普通话声音，音色温暖清晰，中等音调，语速自然平稳，吐字准确，适合简短对白。不模仿任何具体人物。",
+        "preview_text": "你好，今天阳光很好，我们一起开始这段简短的声音测试。",
+        "prefix": "p4b03vd",
+        "language_hints": [
+          "zh"
+        ]
+      },
+      "parameters": {
+        "sample_rate": 24000,
+        "response_format": "wav"
+      }
+    },
+    "createRequestId": "design-create",
+    "queryRequestId": "design-query",
+    "voiceId": "cosyvoice-v3.5-flash-vd-p4b03vd-synthetic",
+    "targetModel": "cosyvoice-v3.5-flash",
+    "status": "OK",
+    "preview": {
+      "contentHash": "3bd374483ad8fad065c16f8a9235dbbee1ab51559361bcbf1f9d3cebbcfa1b24",
+      "byteLength": 16044,
+      "sampleRate": 24000,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "sampleFrames": 8000,
+      "durationMs": 333.3333333333333
+    },
+    "usage": {
+      "createCount": 1,
+      "queryCount": 1
+    }
+  },
+  "received": {
+    "attemptId": "b592f5b4-7ecf-4dac-bc27-6f18eb74c84d",
+    "status": "succeeded",
+    "candidateId": "80beb9bc-3357-4259-a05b-dd9b009d2550",
+    "revisionId": "08d44c30-cf8e-4be2-ac6e-dca11ba88af4",
+    "contentHash": "fa2c0904bc3f598005ecb2062b2d291514a539b074b4f45a90868e44edde5269",
+    "late": false,
+    "reason": "current",
+    "provenance": {
+      "executorId": "bailian-cosyvoice",
+      "adapterVersion": "2",
+      "cliVersion": "2",
+      "model": "cosyvoice-v3.5-flash",
+      "sessionId": "b592f5b4-7ecf-4dac-bc27-6f18eb74c84d"
+    },
+    "usage": null,
+    "amount": null,
+    "executionPermission": "none"
+  },
+  "error": null,
+  "artifacts": [
+    {
+      "contentHash": "f7ca49b0a77808ed3dd707df255112eedf2ca163b5a8314df2641294288eb9c2",
+      "byteLength": 30404,
+      "transformation": "concatenate-websocket-binary-frames"
+    }
+  ],
+  "protocol": [
+    {
+      "path": "cosy",
+      "stage": "run-task",
+      "taskId": "b592f5b4-7ecf-4dac-bc27-6f18eb74c84d"
+    },
+    {
+      "path": "cosy",
+      "stage": "task-started",
+      "taskId": "b592f5b4-7ecf-4dac-bc27-6f18eb74c84d"
+    },
+    {
+      "characters": 2,
+      "path": "cosy",
+      "stage": "usage",
+      "taskId": "b592f5b4-7ecf-4dac-bc27-6f18eb74c84d"
+    },
+    {
+      "path": "cosy",
+      "stage": "task-finished",
+      "taskId": "b592f5b4-7ecf-4dac-bc27-6f18eb74c84d"
+    },
+    {
+      "path": "cosy",
+      "stage": "original-bytes",
+      "streamBytes": 30404,
+      "streamHash": "f7ca49b0a77808ed3dd707df255112eedf2ca163b5a8314df2641294288eb9c2",
+      "taskId": "b592f5b4-7ecf-4dac-bc27-6f18eb74c84d"
+    }
+  ],
+  "media": [
+    {
+      "adapterVersion": "2",
+      "bitsPerSample": 16,
+      "byteLength": 30404,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "contentHash": "f7ca49b0a77808ed3dd707df255112eedf2ca163b5a8314df2641294288eb9c2",
+      "cueIdentity": {
+        "cueId": "123b90a3-3ad6-4c7a-9d2c-25bb9d56db33",
+        "planId": "829582df-7fdf-41b9-bc84-5863fa4ada6a",
+        "planRevisionId": "8f028849-c8d3-4292-8551-8e4cacf706ac",
+        "requirementId": "6e6b5187-03f9-4119-be96-669f43207b6b"
+      },
+      "durationMs": 596.5532879818594,
+      "mimeType": "audio/wav",
+      "model": "cosyvoice-v3.5-flash",
+      "nonSilentFrames": 12358,
+      "placement": {
+        "anchorShotId": "ff2ffaeb-c744-4f02-9532-7892c5b1d7cd",
+        "durationDeltaMs": -903.4467120181406,
+        "endMs": 596.5532879818594,
+        "intendedDurationMs": 1500,
+        "sourceInSample": 0,
+        "sourceOutSample": 13154,
+        "startMs": 0,
+        "timeBase": {
+          "denominator": 22050,
+          "numerator": 1
+        }
+      },
+      "provider": "bailian-cosyvoice",
+      "remoteId": "b592f5b4-7ecf-4dac-bc27-6f18eb74c84d",
+      "rendering": {
+        "pitch": 1,
+        "rate": 1,
+        "voice": "cosyvoice-v3.5-flash-vd-p4b03vd-synthetic",
+        "volume": 50
+      },
+      "requestHash": "bde2456fffbd655d24a1b68c347e7f3fe8f36dde3264c0350fd437a4fe4b9987",
+      "requestId": "b592f5b4-7ecf-4dac-bc27-6f18eb74c84d",
+      "sampleFrames": 13154,
+      "sampleRate": 22050,
+      "schema": "audio-result/v1",
+      "spokenTextHash": "81fddea03ec6aa29ed52fc9b346ca130613650a71fd8d3ffc93077bc27806bc1",
+      "timeBase": {
+        "denominator": 22050,
+        "numerator": 1
+      },
+      "voice": {
+        "contentHash": "d6f843a96f7532969506a94e0b5df03dff404f4ee63925c7e40dedf0980cdddd",
+        "objectId": "6ba3527d-4921-4405-8950-255774311490",
+        "revisionId": "6fcdd608-3fc4-417b-9807-c82a078d6e00"
+      }
+    }
+  ],
+  "candidates": 1,
+  "reviews": [],
+  "selection": null,
+  "productionPathPassed": true,
+  "providerProductionQualified": false,
+  "humanReviewPending": false,
+  "recovery": [
+    {
+      "mode": "offline",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "mode": "offline",
+        "originalReadDenied": true,
+        "network": "denied",
+        "tables": 52,
+        "blobs": 13,
+        "allOriginalFactsAndBytesEqual": true,
+        "providerEventsRestored": true,
+        "mediaPreview": false,
+        "mediaPreviewAndSeparateReview": false,
+        "syntheticOnly": true
+      },
+      "passed": true
+    },
+    {
+      "mode": "preview",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "mode": "preview",
+        "originalReadDenied": true,
+        "network": "localhost-only",
+        "tables": 52,
+        "blobs": 13,
+        "allOriginalFactsAndBytesEqual": true,
+        "providerEventsRestored": true,
+        "mediaPreview": true,
+        "mediaPreviewAndSeparateReview": false,
+        "syntheticOnly": true
+      },
+      "passed": true
+    }
+  ],
+  "limits": [
+    "v3.5 actual output compatibility is pending a separately authorized real call; original bytes retained on rejection",
+    "Strict WAV only; v1 sentinel repair not applied to v3.5",
+    "Design preview is a separate private attachment, not a dialogue candidate",
+    "No automatic human approval, adoption, remote cancellation or retry"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "sourceFiles": 180,
+  "sourceBindingsUnchanged": true,
+  "historicalFiles": 689,
+  "historicalBytesUnchanged": true,
+  "preservedPreviousImplementations": [
+    "src/bailian-wan-adapter.mjs",
+    "src/video-codec.mjs",
+    "src/video.mjs",
+    "src/bailian-cosy-adapter.mjs",
+    "src/cosy-wav.mjs",
+    "src/bailian-voice-design.mjs",
+    "src/cosy-design-contract.mjs",
+    "docs/evidence/p4b03/real-cosy35.mjs"
+  ],
+  "v1OriginalWavSha256": "050da229864b9a1cc3903edd86cbe8bfb57630073655ca4a477dd8dc375a9ba7",
+  "v1OriginalWavByteLength": 19500,
+  "v1FailureUnchanged": true,
+  "publicEvidenceChecked": [
+    {
+      "file": "speech-fixture-true.json",
+      "sha256": "aa50da6c93f58a56367110aed2e55c9224b48ee9ecf2e4532b58828b780d6ea9"
+    },
+    {
+      "file": "results.json",
+      "sha256": "cdcc8053e67f78633bb8dea4fc91ad457d58d2aed01601a482bee75285a46f90"
+    },
+    {
+      "file": "official-contract.json",
+      "sha256": "1dcfcc8c0f340baf06e2a47339d0f954b8b57abb3310cc4aab45be8436ffb5e2"
+    },
+    {
+      "file": "speech-fixture-false.json",
+      "sha256": "116d13c0c3a5b45761733d01a91082389815cb00c8ca046c74506b47c0be3572"
+    }
+  ],
+  "publicHasMediaBackupsSecretsOrPrivatePaths": false,
+  "diffWhitespaceCheckPassed": true,
+  "governance": {
+    "localMarkdownLinks": 811,
+    "linkErrors": 0,
+    "existingDonorDSStoreDiscrepancyOnly": true,
+    "wholePreservationGatePassed": false
+  },
+  "realCallsThisTurn": 0,
+  "newCredentialsRead": false,
+  "gitHistoryOrPublicationActions": false
+}

@@ -265,3 +265,83 @@ npm run evidence:p4b02 -- <新的结果目录>
 ```
 
 验收运行本包、相关P2/P3/P4a/P4b01、当前全套、五项既有smoke、双worker/八进程/已填充v15四进程升级/DDL及媒体事务故障、两形态混合媒体OS隔离恢复和本包变异。原图像/视频浏览器及P2控制恢复仍执行；不机械重跑P0百轮/P1f/P2i。需已有Chrome、ffmpeg/ffprobe、macOS sandbox-exec及已安装`/usr/bin/say`/Tingting。缺少宿主能力不跳gate，不修改产品迁就临时环境。只用合成声音/资料，严禁据此宣称真实TTS资格或Alpha。`check`新增声音及共用代码的语法检查，仍不是lint/build。不覆盖本包development/host/acceptance或旧证据。真实模型/人声/媒体调用与外发仍须另授权；本包停止在P4b-02。
+
+P4b-03百炼适配在 `src/bailian-{contract,transport,wan-adapter,cosy-adapter}.mjs`，沿schema v16与原控制/媒体事实，不加队列。工作区仍固定fake；真实provider默认禁用。北京业务空间ws-bbvmt4369h4054cj，首次冻结wan3.0-video及cosyvoice-v1/longxiaobai仅为资格验证，不是永久生产模型。
+
+```sh
+node --test tests/bailian.test.mjs tests/bailian-transport.test.mjs tests/bailian-probe-authorization.test.mjs
+node docs/evidence/p4b03/demo.mjs
+npm run evidence:p4b03 -- <不存在的新结果目录>
+node docs/evidence/p4b03/verify-free-only.mjs <不存在的新结果目录>
+node docs/evidence/p4b03/real.mjs
+node docs/evidence/p4b03/real.mjs --fixture --video --output <新合成结果目录>
+node docs/evidence/p4b03/real.mjs --fixture --speech --output <另一新合成结果目录>
+node docs/evidence/p4b03/real.mjs --real --video --free-only --user-confirm-free-balance --user-confirm-free-stop-effective --output <新结果目录>
+node docs/evidence/p4b03/real.mjs --real --speech --free-only --user-confirm-free-balance --user-confirm-free-stop-effective --output <另一新结果目录>
+```
+
+本包验收覆盖本包协议/故障、真实探针的两条注入fixture全路径（含隔离恢复/预览且不批准采用）、直接P2/P3/P4a/P4b及全套、五项核心smoke、原视频/声音Chrome、混合媒体OS禁原根禁网络/localhost恢复、P2f恢复和隔离变异；需要已有宿主能力，不跳gate。不改原锁/lease/SQLite schema，不重跑无关P0百轮/P1f/P2i。每次新目录，历史失败结果不覆盖，check仍仅语法。
+
+首次真实调用必须先给用户具体地域/业务空间/模型/接口、两项合成输入/参数、最多各1次、费用及额度风险、私有凭据入口/外发范围摘要并取得明确批准。无flag仅打印边界且不读取Key；两个真实命令仍须当前授权，单个命令只做一种模态且不自动重试/换模型。凭据只由用户设置的DASHSCOPE_API_KEY提供，禁止读取或复制mammoth-brain密钥；签名URL、Key、私有目录不写共享日志。媒体原字节保留，格式不兼容不静默转换。工程Ready不等于两个真实资格PASS，完整本包后停止，不进入P5a或Git历史/发布。
+
+P4b-03当前费用授权仅免费；真实探针须`--free-only`及两项`--user-confirm-*`控制台确认，旧`--accept-unknown-cost`一律拒绝。确认只作为用户声明，不等于程序核验或供应商零费用保证；条件未确认不取Key、不联网、不生成。`verify-free-only.mjs`仅执行费用边界窄修的针对性/相关授权/smoke及两条注入探针隔离恢复，不替代原完整验收器；每次新目录，普通验证不读取真实Key。
+
+P4b-03实测WAV窄兼容在`src/cosy-wav.mjs`；通用`inspectAudio`保持严格，只有持久完成/原流hash证据匹配的CosyVoice v1固定占位头可生成显式派生。接收/备份同时验证原始与派生blob；旧Attempt过期离线接收只保留late，不扩人审或lease能力。
+
+```sh
+node --test tests/cosy-wav.test.mjs
+node docs/evidence/p4b03/recover-wav.mjs <用户明确指定的既有真实结果目录> <不存在的新结果目录>
+node docs/evidence/p4b03/verify-wav.mjs <用户明确指定的既有真实结果目录> <不存在的新结果目录>
+```
+
+两个脚本仅离线读取指定原产物/备份，不读取凭据或启动网络生成。需宿主sandbox-exec；恢复检查禁原目录/禁网络及仅localhost读取。只读原结果，输出不得覆盖，私有输入路径不进入共享证据。verify-wav按音频接收/备份新增原blob风险运行并发、故障、相关回归、smoke和混合/真实字节隔离恢复；不重跑无关阶段组合。
+
+
+P4b-03真实视频窄兼容与封存复验（只读显式本机原产物；无凭据/生成）：
+
+```sh
+node --test tests/video-display.test.mjs tests/wan-download.test.mjs
+node docs/evidence/p4b03/recover-video.mjs <既有私有视频目录> <新私有输出目录>
+node docs/evidence/p4b03/replay-media.mjs <既有视频目录> <既有人声目录> <新私有输出目录>
+node docs/evidence/p4b03/verify-video.mjs <既有视频目录> <既有人声目录> <新私有运行目录> <新公开证据目录>
+node docs/evidence/p4b03/seal.mjs <新私有归档目录> <新公开脱敏目录>
+```
+
+verify-video须宿主sandbox-exec；运行相关codec/域名/授权拒绝、控制媒体故障、smoke及混合/真实字节隔离恢复，无新schema/lease/队列，不机械重跑无关全套/Chrome/P0压力。replay-media是合成协议加真实字节，不是新真实调用资格；两份旧Attempt保持late。seal保全原件并校验私有副本，公开只放hash、脱敏历史及复现脚本，Git排除完整媒体/备份和私有路径原报告；不自动add/commit。真实探针只报告生产技术链，最终资格须独立真人审阅及其后恢复；自动代码不得代签。
+
+
+P4b-03 CosyVoice文字声音设计迁移使用独立`real-cosy35.mjs`；无参数仅输出冻结清单。默认provider禁用，常规验证只注入transport；不读取真实凭据，不上传录音。新增复核命令：
+
+```sh
+node --test tests/cosy35.test.mjs tests/cosy35-authorization.test.mjs
+node docs/evidence/p4b03/real-cosy35.mjs
+node docs/evidence/p4b03/real-cosy35.mjs --fixture --design --output <新私有设计目录>
+node docs/evidence/p4b03/real-cosy35.mjs --fixture --speech [--serial] --voice-result <该设计结果JSON> --voice-id cosyvoice-v3.5-flash-vd-p4b03vd-synthetic --output <新私有合成目录>
+node docs/evidence/p4b03/verify-cosy35.mjs <新私有结果目录> <新公开证据目录> <用户明确给出的原v1失败JSON>
+```
+
+验收器要求Node v22.23.2和macOS sandbox-exec宿主能力，执行文字设计/WS/免费授权拒绝、相关音频/P2/P3/备份回归、五项核心smoke、原混合媒体/控制恢复及新短片/连载四组隔离恢复；不跳内部gate，不机械重跑全套/Chrome/P0百轮。完整试听/音频/SQLite/备份/日志只留私有新目录，公开证据仅适宜结果/散列。音色创建与合成是两份授权，具体参数和只免费确认见[P4b-03](docs/evidence/p4b03/README.md#cosyvoice-v35-flash文字设计迁移)；flag不代替当前会话许可。check增查设计适配和合同，仍只语法。
+
+
+P4b-03当前人声主线为Qwen Flash系统音色HTTP，CosyVoice v3.5设计工程保留但因用户账户无免费额度暂缓。新增命令：
+
+```sh
+node --test tests/qwen-speech.test.mjs tests/qwen-authorization.test.mjs
+node docs/evidence/p4b03/real-qwen.mjs
+node docs/evidence/p4b03/real-qwen.mjs --fixture [--serial] --output <新私有目录>
+node docs/evidence/p4b03/verify-qwen.mjs <新私有结果目录> <新公开证据目录> <用户明确给出的原v1失败JSON>
+```
+
+Qwen验收器运行本包HTTP/原字节/Token/身份/拒绝/仅免费授权和旧Cosy相关协议、117项所选音频/P2/P3/备份回归、五项核心smoke、双形态候选四组OS恢复、原混合媒体/P2控制恢复；需要sandbox-exec宿主能力，不删gate。默认不联网、不读Key；无参数仅输出冻结摘要。真实命令须先另获当前明确授权及本模型免费余额有效足够/用完即停生效确认，见[当前摘要](docs/evidence/p4b03/README.md#qwen-flash当前人声资格主线)。一次POST，下载不带Key、不盲目重新生成，成功停止等真人审阅；禁止自动人审/采用。check增查Qwen两个源码，仍只语法。
+
+
+P4b-03 Qwen实测WAV长度兼容复用`src/wav-lengths.mjs`，Cosy/Qwen封装与完成证据分别保留。窄增量验证命令：
+
+```sh
+node --test tests/qwen-wav.test.mjs tests/cosy-wav.test.mjs tests/qwen-speech.test.mjs
+node docs/evidence/p4b03/recover-qwen-wav.mjs <用户指定原Qwen结果目录> <新私有输出目录>
+node docs/evidence/p4b03/replay-qwen-wav.mjs <用户指定原Qwen结果目录> <新私有输出目录>
+node docs/evidence/p4b03/verify-qwen-wav.mjs <用户指定原Qwen结果目录> <新私有结果目录> <新公开证据目录>
+```
+
+均只读显式原件/备份，不取Key、不真实生成；需宿主sandbox-exec完成禁原根/禁网络及仅localhost恢复。原Attempt只能补late，真实字节合成协议候选不得称真实资格。验收器运行Qwen/Cosy/v3.5/Wan针对性、相关音频/P2/P3/备份回归、五项smoke、8进程重放/回滚/缺源与真实字节恢复；不机械重跑无关压力。新增check覆盖共享算法及Qwen封装。完整媒体/数据库/备份/日志只能写仓库外新私有目录，公开只存结果/hash/脚本；历史不覆盖，真实调用需新的单次仅免费授权。

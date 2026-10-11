@@ -1,0 +1,285 @@
+{
+  "kind": "video",
+  "realCallMade": false,
+  "providerQualified": false,
+  "providerProductionQualified": false,
+  "humanReviewPending": false,
+  "productionPathPassed": true,
+  "engineeringOnly": true,
+  "alphaReady": false,
+  "boundary": {
+    "region": "cn-beijing",
+    "workspaceId": "ws-bbvmt4369h4054cj",
+    "video": {
+      "config": {
+        "provider": "bailian-wan",
+        "adapterVersion": "1",
+        "model": "wan3.0-video",
+        "service": {
+          "region": "cn-beijing",
+          "workspaceId": "ws-bbvmt4369h4054cj"
+        },
+        "strategy": "text-to-video",
+        "parameters": {
+          "resolution": "480P",
+          "ratio": "1:1",
+          "duration": 5,
+          "audio": false,
+          "prompt_extend": false,
+          "seed": 1,
+          "watermark": false
+        },
+        "maxBytes": 16777216
+      },
+      "prompt": "清晨的公园里，一片绿色树叶随微风轻轻摇动，背景是柔和的阳光。固定镜头，画面平稳，无人物，无文字，无声音。",
+      "endpoint": "https://ws-bbvmt4369h4054cj.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis",
+      "maxSubmissions": 1
+    },
+    "speech": {
+      "config": {
+        "provider": "bailian-cosyvoice",
+        "adapterVersion": "1",
+        "model": "cosyvoice-v1",
+        "service": {
+          "region": "cn-beijing",
+          "workspaceId": "ws-bbvmt4369h4054cj"
+        },
+        "parameters": {
+          "voice": "longxiaobai",
+          "rate": 1,
+          "pitch": 1,
+          "volume": 50,
+          "sampleRate": 22050,
+          "channels": 1,
+          "outputFormat": "wav"
+        },
+        "maxBytes": 4194304,
+        "maxDurationMs": 30000
+      },
+      "text": "你好。",
+      "endpoint": "wss://ws-bbvmt4369h4054cj.cn-beijing.maas.aliyuncs.com/api-ws/v1/inference",
+      "maxTasks": 1
+    },
+    "credentials": "explicit host environment DASHSCOPE_API_KEY only",
+    "externalMaterials": "Only exact video prompt OR exact cue text and listed protocol parameters; no context snapshot, script, voice samples, photos, user assets or private paths",
+    "automaticRetry": false,
+    "amount": null,
+    "freeQuotaVerified": false,
+    "costPolicy": {
+      "mode": "free-only",
+      "additionalPaidChargesAuthorized": false,
+      "requiredUserConfirmations": [
+        "free-balance-sufficient",
+        "free-quota-exhaustion-stop-effective"
+      ],
+      "accountStateVerifiedByProgram": false,
+      "providerZeroCostGuaranteeVerified": false
+    },
+    "remoteCancel": "not implemented; local stop only"
+  },
+  "costAuthorization": {
+    "mode": "offline-fixture",
+    "additionalPaidChargesAuthorized": false,
+    "userConsoleConfirmation": null,
+    "accountStateVerifiedByProgram": false,
+    "providerZeroCostGuaranteeVerified": false
+  },
+  "sourceSha256": {
+    "src/bailian-contract.mjs": "33dbba5c611ec66f46e6dae58da208bdc13692a6e3cbf0f08f8987eab646ada5",
+    "src/bailian-transport.mjs": "883e8c2728d8c7d1695ccd07f8e76dbc7d3426d2bbaec7656b203143ea6d1811",
+    "src/bailian-wan-adapter.mjs": "a1dbcc2ebc578ac24db637750b6e4a6bcafa1ac353b4371f8652b70f7029271c",
+    "src/bailian-cosy-adapter.mjs": "0aa21ff3bd7272652ee22e19df05274e7466a620fb26c3ffdfc549c62edd8621",
+    "src/cosy-wav.mjs": "989018f5c7c1e191950f4b54ae4539bc35e3c6a5d5e7938a9c337e26b7e446f7",
+    "src/media-runner.mjs": "b11734c1a31921582e80f17b122c7b20724013d5df1cf3587c7b39fb3c7d1fc5",
+    "src/controlled-runner.mjs": "433efc57e928e52fb8dc2fb468815c5216dafcfd3c5e2200a2ca35fbea9d47b6",
+    "src/video.mjs": "c478c8380e4f3d49de6466bda0422856ce8ab5be9e01f4cdafe54f92552dfad2",
+    "src/audio.mjs": "0ec9005b8348b1e1767f68ad7abfd253d0ed8e1b73962a83f9610ab3ae005bcc",
+    "src/video-codec.mjs": "f407913ca3601c74c95e7be59b574fa131449b8cb8dc27b87b080993fdd77f7a",
+    "src/audio-codec.mjs": "ba013b864fc1917dafbd26f2be32dee57dc706325d66ef0158322cf29b7ed09a",
+    "src/core.mjs": "c916209a26d5c7e8113f25d3d9cfb13b079ada07275b9567859714b9377624fc",
+    "src/control.mjs": "8321ac1601e49232532e0f2828150050dcc6cde149bed6a759550536024a4c8a",
+    "src/execution.mjs": "39528c65e13b39a61c45f659a12a24fba2fbe9839798ced319cdde587fa51b8a",
+    "src/execution-control.mjs": "9517f9c09e546ae5b37be3604790dfb4893b8df70f452a487f2115bdcea67e51",
+    "src/media-reception.mjs": "b119fafca6dec51c84cde70cfa07cb3e00934dd88991416c27ad944fe371ffff",
+    "src/backup.mjs": "db2bc3f4c17891a965f3e42bf4eb5a5d80b3b36fac42cd8c8f90e289e942895f",
+    "tests/bailian-fixture.mjs": "edb5c4d4d57f3bcbd3ba076b8e5b75bd402ab6509b89088ea763ef48c08401a5",
+    "tests/av-fixture.mjs": "423a4afa9860b7482c5816c7d7d6ef7d46274e7c9a4767b0e07698fd28bc8994",
+    "tests/video-fixture.mjs": "d7f80b33f302e09273e314227f63a094c008a7dad6da5c890f665bcf9ee33f31",
+    "tests/audio-fixture.mjs": "63f93c58e897e76cd067392262da017f4b0e8cbeeef6556b3232fb6ae14cfa1f",
+    "docs/evidence/p4b03/real.mjs": "199cf084e4f052be3ae0071da4ae5ef85a4171a3c9c1b33feb51c95e856b3647",
+    "docs/evidence/p4b03/probe-authorization.mjs": "79add8382ef1d4f8733ef3e1a4c1ab27f147acdcc3fb3116860cfa23a51e6904",
+    "docs/evidence/p4b03/restore.mjs": "de7e43b3f7b52228672d4e287c0351e8c73db5128c66e4ecd994adbaa5378b21"
+  },
+  "projectId": "a6908a42-eb5b-4ea2-bf7a-a889f536ef24",
+  "branchId": "9ff062d6-c9ca-43f3-a640-e10be567f001",
+  "runId": "a2a5b982-c82c-45f9-82ff-eeb9bb645712",
+  "targetId": "93ab9fec-68b5-42c2-87f7-b0099548547c",
+  "requestHash": "72f43ccfc3832b4cde25bda38a6a4f7cb6ca7fac03281b89fc0790db38ddcedb",
+  "received": {
+    "attemptId": "5e5d4296-f5d0-453a-9c96-919abb99096b",
+    "status": "succeeded",
+    "candidateId": "d5a6dbbc-9980-4089-8cf3-9fa2dfba1822",
+    "revisionId": "77589fd8-4b6a-4589-9add-5630a15aec63",
+    "contentHash": "2953b3be5d136f1d320cf437248a774d52eb9c04bd161de9efa99c14e9ea74ff",
+    "late": false,
+    "reason": "current",
+    "provenance": {
+      "executorId": "bailian-wan",
+      "adapterVersion": "1",
+      "cliVersion": "1",
+      "model": "wan3.0-video",
+      "sessionId": "synthetic-wan"
+    },
+    "usage": null,
+    "amount": null,
+    "executionPermission": "none"
+  },
+  "error": null,
+  "media": [
+    {
+      "adapterVersion": "1",
+      "byteLength": 2035175,
+      "contentHash": "12bb53b8a838da08691d9ca23b77e442310e8a3b81e60329a99534e66db42816",
+      "durationMs": 5000,
+      "fps": 30,
+      "frameCount": 150,
+      "height": 480,
+      "mimeType": "video/mp4",
+      "model": "wan3.0-video",
+      "provider": "bailian-wan",
+      "remoteId": "synthetic-wan",
+      "requestHash": "72f43ccfc3832b4cde25bda38a6a4f7cb6ca7fac03281b89fc0790db38ddcedb",
+      "requestId": "5e5d4296-f5d0-453a-9c96-919abb99096b",
+      "schema": "video-result/v1",
+      "streams": [
+        {
+          "codec": "h264",
+          "index": 0,
+          "pixelFormat": "yuv420p",
+          "timeBase": "1/15360",
+          "type": "video"
+        }
+      ],
+      "width": 480
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "video-12bb53b8a838da08691d9ca23b77e442310e8a3b81e60329a99534e66db42816.mp4",
+      "contentHash": "12bb53b8a838da08691d9ca23b77e442310e8a3b81e60329a99534e66db42816",
+      "byteLength": 2035175,
+      "remoteId": "synthetic-wan",
+      "transformation": "none"
+    }
+  ],
+  "protocol": [
+    {
+      "path": "wan",
+      "stage": "submit-intent"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "synthetic-submit",
+      "stage": "submitted",
+      "taskId": "synthetic-wan"
+    },
+    {
+      "path": "wan",
+      "stage": "PENDING",
+      "taskId": "synthetic-wan"
+    },
+    {
+      "httpStatus": 200,
+      "path": "wan",
+      "stage": "http"
+    },
+    {
+      "path": "wan",
+      "requestId": "synthetic-query",
+      "stage": "query",
+      "taskId": "synthetic-wan"
+    },
+    {
+      "duration": 5,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "fps": 30,
+      "path": "wan",
+      "stage": "usage"
+    },
+    {
+      "path": "wan",
+      "stage": "SUCCEEDED",
+      "taskId": "synthetic-wan"
+    },
+    {
+      "path": "wan",
+      "stage": "original-bytes",
+      "streamBytes": 2035175,
+      "streamHash": "12bb53b8a838da08691d9ca23b77e442310e8a3b81e60329a99534e66db42816",
+      "taskId": "synthetic-wan"
+    }
+  ],
+  "selection": null,
+  "reviews": [],
+  "usageTokens": null,
+  "amount": null,
+  "freeQuotaVerified": false,
+  "backup": {
+    "schemaVersion": 16
+  },
+  "recovery": [
+    {
+      "mode": "offline",
+      "exitCode": 0,
+      "passed": true,
+      "result": {
+        "passed": true,
+        "mode": "offline",
+        "originalReadDenied": true,
+        "network": "denied",
+        "tables": 52,
+        "blobs": 13,
+        "allOriginalFactsAndBytesEqual": true,
+        "providerEventsRestored": true,
+        "mediaPreview": false,
+        "mediaPreviewAndSeparateReview": false,
+        "syntheticOnly": true
+      },
+      "error": null
+    },
+    {
+      "mode": "preview",
+      "exitCode": 0,
+      "passed": true,
+      "result": {
+        "passed": true,
+        "mode": "preview",
+        "originalReadDenied": true,
+        "network": "localhost-only",
+        "tables": 52,
+        "blobs": 13,
+        "allOriginalFactsAndBytesEqual": true,
+        "providerEventsRestored": true,
+        "mediaPreview": true,
+        "mediaPreviewAndSeparateReview": false,
+        "syntheticOnly": true
+      },
+      "error": null
+    }
+  ],
+  "limits": [
+    "Generated media remains unapproved and unadopted; preview only, no human creative quality claim",
+    "Provider billing/quota is not observable or hard capped here",
+    "No automatic second attempt; query unavailable without a durable task ID",
+    "A video beyond the bounded lease requires late retention, not automatic adoption",
+    "Original bytes retained even if incompatible; no silent conversion"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "boundFiles": 244,
+  "boundFilesStillMatch": true,
+  "historicalFiles": 167,
+  "historicalBytesStillMatch": true,
+  "engineeringPassed": true,
+  "realCalls": 0,
+  "governance": {
+    "source_files": 249,
+    "source_inventory_and_bytes_mode_mtime_unchanged": false,
+    "local_markdown_links_checked": 771,
+    "errors": [
+      {
+        "source_changed": ".DS_Store",
+        "field": "sha256"
+      },
+      {
+        "source_changed": ".DS_Store",
+        "field": "mtime_ns"
+      }
+    ],
+    "limitations": "Checks file targets, not Markdown fragment anchors, web availability, or architectural semantics."
+  }
+}

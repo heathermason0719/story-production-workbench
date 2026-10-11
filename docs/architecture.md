@@ -340,3 +340,26 @@ backup 精确 schema 白名单扩至 v15，视频 content_hash 沿原全部 blob
 [workspace-audio.mjs](../src/workspace-audio.mjs)与[/audio](../web/audio.html)沿原会话/权限提供准确需求、起点/预期时长、mock授权执行、试听比较、拒用/批准/采用和显式本地WAV接收。生成固定本机fake；导入需edit，生成需controlAgent/executeAgent，人审走原review/confirm。浏览器使用同源字节及audio Blob播放，CSP不开放远端音频；`audio-import`和`image-import`各允许23MiB JSON以容纳16MiB原文件的base64，其余接口仍1MiB。来源/许可必填，时间、原始byte/hash和变化诊断可见；该页不是混音器或连续播放器。
 
 专项风险验证包含五表DDL失败、已填充v15四进程升级、双worker/八进程重放、受理后SIGKILL、落盘/接收/候选/事件事务失败、cap=1未知占额、双形态混合媒体全库及字节OS隔离恢复后继续。没有修改旧SQLite/sidecar算法，普通包不重跑无关P0百轮/P1f/P2i组合。工程验收不关闭实际TTS/视频资格、真人质量或Alpha门槛。
+
+## P4b-03 百炼受信适配
+
+[bailian-contract](../src/bailian-contract.mjs)定义本包冻结的native参数/北京业务空间及协议事实白名单；旧视频/声音config与清单保持兼容。原runner新增白名单事件映射与对账上下文传递，不改schema、lease、锁或人审。状态/请求ID/供应商数字usage存在原Attempt事件内，临时URL和原始供应商JSON不持久化；无第二任务或资产事实源。
+
+[Wan adapter](../src/bailian-wan-adapter.mjs)只提交一次POST；prepare/launch、按原事件task_id的GET查询、原字节观察/候选接收分开。下载限北京OSS HTTPS及已实测的准确主机dashscope-a717.oss-accelerate.aliyuncs.com（不放开其他加速域名）、不随重定向，不向下载URL转交认证头。[Cosy adapter](../src/bailian-cosy-adapter.mjs)按run-task→task-started→continue/finish→binary/task-finished实现一次双向会话，无自动重连、查询或远端取消声明。[transport](../src/bailian-transport.mjs)用Node内置fetch/https/crypto实现有界HTTP及认证RFC6455握手、mask、fragment、ping/close、UTF-8/消息/流限制；注入transport仅供合成测试，不启用真实网络默认值，不新增依赖。
+
+真实宿主入口在[P4b-03证据](evidence/p4b03/README.md)；没有flag时不取环境凭据，受信显式allowNetwork才允许内置transport。只使用用户指定的DASHSCOPE_API_KEY，不读取其他仓库/全局账户配置。真实探针保存原媒体与原作品备份，无自动第二次提交或模型降级；真实输出不符旧解码profile时先留存事实。工作区原/videos与/audio可读取已接收媒体并沿原可信人审入口审阅，但生产入口仍固定fake，不向HTTP开放真实provider配置。
+
+P4b-03探针先以`probe-authorization.mjs`检查仅免费模式与受信用户对余额/用完即停生效的两项声明，再读取环境凭据。确认只记录用户来源，账户状态/供应商零费用保证的程序验证保持false；旧付费风险开关拒绝。未新增供应商账户查询、费用估算器或共享授权核心。
+
+P4b-03实测CosyVoice流式WAV长度兼容在[cosy-wav.mjs](../src/cosy-wav.mjs)：仅完整成功流的固定44字节头、两个实测占位字可修正；inspectAudio仍严格。适配器先保留/记录原字节，再输出带packaging的派生清单；audio接收在同事务内复核持久完成事件、逆向重建原字节并核hash后保存独立blob。backup内容引用增加原流hash，恢复必须验证原/派生/PCM与事件链。复用既有observeMedia字节入口，无新schema、队列、lease或人审能力。原Attempt失效后的离线恢复只有late，不新增候选或伪造新调用。
+
+P4b-03视频未声明SAR的窄兼容由video-codec中的nativeVideoDisplay复核：单avc1样本项、编码/样本/轨道原生尺寸一致、movie/track矩阵均单位矩阵，无pasp/clap/track aperture或未知样本扩展，再检查每帧尺寸/像素格式/SAR且完整严格解码。不补写SAR、不转码，旧manifest及原MP4/hash不变；只有这组正面容器证据可以接受未声明SAR，其他未知比例继续拒绝。
+
+
+P4b-03文字设计迁移在`cosy-design-contract.mjs`冻结设计输入和回执，在`bailian-voice-design.mjs`提供默认禁用网络的受信单次HTTP创建/就绪核验。`bailian-cosy-adapter.mjs`按显式已校验config选择旧v1或新v3.5，不路由/推荐/自动切换。新的`real-cosy35.mjs`将创建和合成拆成两个进程入口，各自私有意图/结果；合成先核验明确提供的完整同模式设计回执、实际试听hash和voice_id，再读环境凭据。来源回执进入原VoiceProfile/冻结请求，既有音频库保存最终合成原字节；设计试听附件独立存放和隔离恢复，不新增数据库、媒体类别、队列或人审权限。新入口只用于受信宿主，不向浏览器/Agent提供创建音色或签发人审能力；原Wan实现不变。
+
+
+Qwen Flash的最小HTTP适配在`bailian-qwen-speech.mjs`与`qwen-speech-contract.mjs`，复用既有受信HTTP transport、音频runner和媒体接收；不是Cosy协议换名，也不新增路由器、队列或schema。`bailian-contract`只加Qwen有界事件/Token白名单；audio加系统音色配置/准确VoiceProfile及完成证据守卫，旧Cosy分支保持。`real-qwen.mjs`单次生成、无认证下载、原字节留存和双模式隔离恢复后停止于人审；复用只免费声明守卫，浏览器仍无真实provider/凭据配置入口。私有工作区人审policy只允许批准/采用，不由探针调用。原始产物/完整运行备份保留仓库外；公开只存脱敏事实/hash，临时下载URL不落共享事件。
+
+
+Qwen实测WAV兼容复用`wav-lengths.mjs`的两个长度字算法，`cosy-wav.mjs`和`qwen-wav.mjs`只保留各自封装身份；Qwen helper在HTTP完成/原件留存后生成派生，audio用Qwen持久HTTP证据而非Cosy WS证据核验。原blob使用既有同事务接收和备份引用，未改变存储/事务算法。原有效配置仍adapterVersion 1，新增packaging schema及本轮源码散列区分增量；历史版本不迁移或重写。`recover-qwen-wav.mjs`只恢复原备份的新副本并追加late；`replay-qwen-wav.mjs`明确使用真实字节和合成HTTP验证新候选，原真实身份独立记于origin，合成Attempt/remote ID不冒充真实来源事件。私有原件、完整恢复包与公开结果分离。

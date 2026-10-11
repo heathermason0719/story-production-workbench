@@ -1,0 +1,53 @@
+{
+  "sourceFileCount": 163,
+  "sourceBindingsUnchanged": true,
+  "historicalFileCount": 664,
+  "historicalBytesUnchanged": true,
+  "originalPrivateInputs": {
+    "existing-video": {
+      "files": 18,
+      "unchanged": true,
+      "realCallsThisRun": 0
+    },
+    "existing-audio": {
+      "files": 18,
+      "unchanged": true,
+      "realCallsThisRun": 0
+    }
+  },
+  "archiveFileCount": 685,
+  "archiveVerified": true,
+  "newPrivateRuntimeReportHash": "48344c466e9b65d24bca93a8f0ee197e48ebc7836c1eca5c940beeb34d6994da",
+  "publishedReportMatchesPrivate": true,
+  "prospectiveGitPayloads": [],
+  "prospectiveGitPrivatePaths": [],
+  "gitPayloadBoundaryPassed": true,
+  "governance": {
+    "source_files": 249,
+    "source_inventory_and_bytes_mode_mtime_unchanged": false,
+    "local_markdown_links_checked": 791,
+    "errors": [
+      {
+        "source_changed": ".DS_Store",
+        "field": "sha256"
+      },
+      {
+        "source_changed": ".DS_Store",
+        "field": "mtime_ns"
+      }
+    ],
+    "limitations": "Checks file targets, not Markdown fragment anchors, web availability, or architectural semantics."
+  },
+  "governanceExitCode": 1,
+  "governanceLimit": "Pre-existing donor root .DS_Store hash/mtime mismatch only; no Markdown target errors. Donor untouched.",
+  "tools": {
+    "ffmpeg": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.0.1 Copyright (c) 2007-2026 the FFmpeg developers"
+  },
+  "realCallsThisRun": 0,
+  "providerQualification": {
+    "video": "pending fresh authorized task and independent human review/recovery",
+    "speech": "pending fresh authorized task and independent human review/recovery"
+  },
+  "gitMutations": []
+}

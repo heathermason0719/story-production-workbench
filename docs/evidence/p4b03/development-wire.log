@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: Bailian websocket handshake masks outbound frames and reassembles fragmented binary with ping
+ok 1 - Bailian websocket handshake masks outbound frames and reassembles fragmented binary with ping
+  ---
+  duration_ms: 4.933431
+  type: 'test'
+  ...
+# Subtest: Bailian websocket bounded failure 401
+ok 2 - Bailian websocket bounded failure 401
+  ---
+  duration_ms: 1.122054
+  type: 'test'
+  ...
+# Subtest: Bailian websocket bounded failure 403
+ok 3 - Bailian websocket bounded failure 403
+  ---
+  duration_ms: 0.325511
+  type: 'test'
+  ...
+# Subtest: Bailian websocket bounded failure 500
+ok 4 - Bailian websocket bounded failure 500
+  ---
+  duration_ms: 0.251313
+  type: 'test'
+  ...
+# Subtest: Bailian websocket bounded failure bad-accept
+ok 5 - Bailian websocket bounded failure bad-accept
+  ---
+  duration_ms: 0.300299
+  type: 'test'
+  ...
+# Subtest: Bailian websocket bounded failure masked-server
+ok 6 - Bailian websocket bounded failure masked-server
+  ---
+  duration_ms: 0.373857
+  type: 'test'
+  ...
+# Subtest: Bailian websocket bounded failure orphan-continuation
+ok 7 - Bailian websocket bounded failure orphan-continuation
+  ---
+  duration_ms: 0.274328
+  type: 'test'
+  ...
+# Subtest: Bailian websocket bounded failure invalid-utf8
+ok 8 - Bailian websocket bounded failure invalid-utf8
+  ---
+  duration_ms: 0.847209
+  type: 'test'
+  ...
+# Subtest: Bailian websocket bounded failure oversize
+ok 9 - Bailian websocket bounded failure oversize
+  ---
+  duration_ms: 0.738955
+  type: 'test'
+  ...
+# Subtest: Bailian websocket bounded failure fragment-overflow
+ok 10 - Bailian websocket bounded failure fragment-overflow
+  ---
+  duration_ms: 0.645985
+  type: 'test'
+  ...
+# Subtest: Bailian websocket bounded failure socket-error
+ok 11 - Bailian websocket bounded failure socket-error
+  ---
+  duration_ms: 0.402713
+  type: 'test'
+  ...
+# Subtest: Bailian websocket bounded failure aborted
+ok 12 - Bailian websocket bounded failure aborted
+  ---
+  duration_ms: 0.468171
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 147.14373

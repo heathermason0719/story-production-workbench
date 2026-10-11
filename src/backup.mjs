@@ -215,6 +215,11 @@ function contentReferences(rows) {
     const h=row[column]; if(!digestPattern.test(h)) fail('INCOMPLETE_CONTENT_REFERENCE');
     if(!refs.has(h)) refs.set(h,[]); refs.get(h).push({table,id:row.id??row.attempt_id});
   }
+  for(const row of rows.audio_receipts??[]){
+    const h=JSON.parse(row.manifest).packaging?.originalContentHash;if(h===undefined)continue;
+    if(!digestPattern.test(h))fail('INCOMPLETE_CONTENT_REFERENCE');
+    if(!refs.has(h))refs.set(h,[]);refs.get(h).push({table:'audio_receipts',id:row.attempt_id,role:'original-stream'});
+  }
   for(const value of refs.values()) value.sort((a,b)=>canonical(a).localeCompare(canonical(b),'en'));
   return refs;
 }
