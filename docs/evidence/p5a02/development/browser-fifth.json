@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "scenarios": [],
+  "error": {
+    "message": "{\"exceptionId\":1,\"text\":\"Uncaught\",\"lineNumber\":0,\"columnNumber\":81,\"scriptId\":\"35\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"\",\"scriptId\":\"35\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":81}]},\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"TypeError\",\"description\":\"TypeError: Cannot read properties of undefined (reading 'value')\\n    at <anonymous>:1:82\",\"objectId\":\"-4479449852551981568.3.2\"}}",
+    "stack": "Error: {\"exceptionId\":1,\"text\":\"Uncaught\",\"lineNumber\":0,\"columnNumber\":81,\"scriptId\":\"35\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"\",\"scriptId\":\"35\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":81}]},\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"TypeError\",\"description\":\"TypeError: Cannot read properties of undefined (reading 'value')\\n    at <anonymous>:1:82\",\"objectId\":\"-4479449852551981568.3.2\"}}\n    at Object.evaluate (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/browser-driver.mjs:26:155)\n    at async file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p5a02/browser.mjs:36:446"
+  }
+}

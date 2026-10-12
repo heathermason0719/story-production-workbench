@@ -1,0 +1,106 @@
+{
+  "schema": "p5a02-development/v1",
+  "baselineGitHead": "60e95505b1a0324302f17d0b6c77633e641c1a30",
+  "syntheticOnly": true,
+  "realExternalCalls": 0,
+  "files": {
+    "first-tests.log": "734e72bc8a16f9cb23c86601e4eff5c1a1273015ab1948c2b9ca8d7684d733a2",
+    "session-after-fix.log": "a68accc4d7decb2792df7e7581c59462f8ed13a61ae9e3cf0f15d98d74637315",
+    "p5a01-browser.json": "2076a0c8a58b318cec3bd712315c2bd94a45b82555a1af0c8399a5aa9890327c",
+    "browser-first.json": "35c357ce2245d30bb2ea9d12ca4006efb134c236612983346915d31ecfefedae",
+    "browser-second.json": "5f89c3e0ef36bf58ba7616142c74ae33b12a59987a7abe9db059ec254fb60065",
+    "browser-third.json": "e725c155566a9d5679ac087061659f0a90d96b869dc82744d58130584ab170c1",
+    "browser-fourth.json": "e7de365617eee82b14dfae0b5a2bb5546ff48e49f18fe30ddd11baee519f7a69",
+    "browser-fifth.json": "53eb197d8efdbd1fbb93d5bd501d28d3862ab1ed6053d6f1629049e98187f71b",
+    "browser-sixth.json": "c0a08ab13e2f2f291b029a85a0f55576ea319b33df571391eba18f1040058bc0",
+    "reliability-first.log": "ff7b100b4aae1abde5ce973540779ce37d817d7ac02c2efbd3479ee2f126946c",
+    "recovery-first.json": "1e8c79822fd4172dea6731b61c0e2106821e492cf678c75bdede64681f8954a7",
+    "session-review-tests.log": "8d343c072d8e7d5a1bb999a8880b0804eb0a9444262dc72d84cbbf2ac8bf420f",
+    "suite-first.log": "d4bf4d42cf5b442a8d7caf7b1d6521bda0b324808d64179d305ecbfc07d95061",
+    "terminal-first.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "terminal-second.json": "d55e0e270c29b12e3ea6d7be7e06cf7b6a9846ef964fa297daf5d4886405b4be",
+    "terminal-second.stderr": "e6497c1af2af9bcb0cfd3b137e734ea2881a3106eaeff2888bf669b105f75641",
+    "terminal-third.json": "0220ab5e88f7070c2431643c57fbd65b761cfd245d175565aa03f156b92eb51c",
+    "terminal-third.stderr": "eb677d7f2621f2394b4bd4e006c6d50403a042db576041306314396bb5d3ba98",
+    "expiry-visibility-before.json": "c2c3486f376ce0ef2d64f91b3e1000788c3f08cbbd473804da08165b13b9810d",
+    "edit-before-visibility.source.txt": "eaa91c24c5f9c53f51036eec69fc63ac24e2b3fbf3d591e5a1348b79af1d74d4",
+    "browser-before-visibility.source.txt": "cb2a0f2fc5ad8a219b2be97d5270781da7234f035887d48bf6b10a3bb225dd8a",
+    "expiry-nearest.json": "334c93c8c2c40e9f6c07eb1bb4a349c966b11871301d900d4ad1f71af7df2005",
+    "edit-nearest.source.txt": "e3c01d5be1b0438f6b3f5a1995238a135bbef6dcc9539eeffbbb4bed1ee7eb9a",
+    "expiry-centered.json": "b43a7c198e5e2567f1e7412211cff1172ae946ab4cd5c7f064cd0cf30d8ab905"
+  },
+  "failuresAndFixes": [
+    {
+      "evidence": "development/first-tests.log",
+      "result": "3 pass, 2 fail",
+      "cause": "Core copied trusted member/confirm but omitted new bounded sessionLifetimeMs, so short-lifetime test sessions stayed at default30min",
+      "fix": "preserve optional validated lifetime in trusted Core host; actual session expiry/reentry tests pass"
+    },
+    {
+      "evidence": "development/browser-first.json",
+      "cause": "reopen defaulted to the oldest Revision because empty select value overrode head",
+      "fix": "empty prior selection now defaults to saved head; browser-second passed both forms"
+    },
+    {
+      "evidence": "development/browser-third.json",
+      "cause": "real beforeunload dialog suspended CDP after requested reload",
+      "fix": "isolated driver explicitly accepts the next beforeunload, retaining product leave guard"
+    },
+    {
+      "evidence": "development/browser-fourth.json",
+      "cause": "14s fixture session expired during later formal playback while full suite ran concurrently; product correctly stopped playback",
+      "fix": "each later playback phase uses explicit trusted reentry; actual expiration gate retained"
+    },
+    {
+      "evidence": "development/browser-fifth.json",
+      "cause": "reload probe read the old settled status before the new page reconstructed controls",
+      "fix": "mark old execution context and wait for new loaded controls; sixth dual-form browser passed"
+    },
+    {
+      "evidence": "development/browser-sixth.json",
+      "cause": "code inspection found expired-page initialization could clear stored same-member buffer before reading it and could reenter without project state",
+      "fix": "expired reload restores only bound local buffer; renewed entry initializes projects before accurate refresh; exercised actual expired reload and unknown-response reload"
+    },
+    {
+      "evidence": [
+        "acceptance/aborted.json",
+        "development/terminal-second.json",
+        "development/terminal-second.stderr"
+      ],
+      "cause": "Synthetic macOS PTY driver stopped draining output while its parent requested HTTP; Node synchronous terminal console writes blocked before serving, watchdog then terminated driver. Initial independent run was aborted preserving raw progress logs.",
+      "fix": "Continue draining PTY while reading parent commands; signal cleanup is bounded. Actual workspace CLI r1/r2 passed in terminal-third without product workaround or gate removal."
+    },
+    {
+      "evidence": "development/expiry-visibility-before.json",
+      "cause": "Creator at bottom adjustment section could not see the actual expiry notice (top -2294px in 1000px viewport); matches CURRENT prior usability signal. Earlier acceptance-final passed its then-covered gates but is not the final package conclusion.",
+      "fix": "Expiry scrolls the notice into view, preserves raw buffer; add dual-form viewport assertion, rerun entire verifier bound to final source in acceptance-visible.",
+      "previousCompletedAcceptance": "acceptance-final/results.json",
+      "oldSourceSnapshot": "development/edit-before-visibility.source.txt",
+      "oldBrowserSnapshot": "development/browser-before-visibility.source.txt"
+    },
+    {
+      "evidence": [
+        "acceptance-visible/results.json",
+        "development/expiry-nearest.json"
+      ],
+      "cause": "All Core/regression/TTY/recovery/mutation gates passed but strict full-notice visibility failed: nearest-edge scroll put top at -0.21875px due fractional layout.",
+      "fix": "Center expiry notice without relaxing viewport assertion; browser report now retains actual geometry. New full final run in acceptance-current.",
+      "sourceSnapshot": "development/edit-nearest.source.txt"
+    }
+  ],
+  "successfulEvidence": [
+    "development/browser-sixth.json",
+    "development/recovery-first.json",
+    "development/reliability-first.log",
+    "development/session-review-tests.log",
+    "development/suite-first.log",
+    "development/terminal-third.json"
+  ],
+  "limits": [
+    "Development logs preserve observed failures without retroactive final-source binding; independent acceptance binds the complete final target.",
+    "No expiration-row edits or fake clock in new actual expiry gates."
+  ],
+  "finalAcceptance": "acceptance-current/results.json",
+  "finalPassed": true,
+  "finalTargetWebSha256": "9e684a602069b29ef9940cad427ce97c6ad09782f0062441018516bded689946"
+}

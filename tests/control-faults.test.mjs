@@ -29,5 +29,5 @@ test('backup rejects drifted controlled status rather than interpreting unknown 
 test('legacy synthetic failure reason beginning controlled remains valid backup history',async t=>{
  const {executionFixture}=await import('./execution-fixture.mjs');const s=await executionFixture(t),r=s.start(),a=s.claim(r.workId);
  s.call('failExecutionAttempt',{attemptId:a.attemptId,workerId:a.workerId,reason:'controlled-worker-failed'});
- assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:join(s.root,'legacy-reason')}).schemaVersion,17);
+ assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:join(s.root,'legacy-reason')}).schemaVersion,18);
 });

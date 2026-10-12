@@ -1,0 +1,24 @@
+{
+  "source_files": 249,
+  "source_inventory_and_bytes_mode_mtime_unchanged": false,
+  "local_markdown_links_checked": 858,
+  "errors": [
+    {
+      "source_changed": ".DS_Store",
+      "field": "sha256"
+    },
+    {
+      "source_changed": ".DS_Store",
+      "field": "mtime_ns"
+    },
+    {
+      "broken_link": "docs/evidence/p5a02/README.md",
+      "target": "development.json"
+    },
+    {
+      "broken_link": "docs/evidence/p5a02/README.md",
+      "target": "governance.json"
+    }
+  ],
+  "limitations": "Checks file targets, not Markdown fragment anchors, web availability, or architectural semantics."
+}

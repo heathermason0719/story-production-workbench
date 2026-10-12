@@ -1,3 +1,4 @@
+import { validateReuseRevision,validateReuseReview } from './media-reuse.mjs';
 import { validateEditRevision,validateEditReview } from './edit-plan.mjs';
 import { validateLocalAudioRevision,validateLocalAudioReview } from './local-audio.mjs';
 import { validateLocalRevision,validateLocalReview } from './local-images.mjs';
@@ -114,6 +115,7 @@ export function inputStatus(db, branchId, revisionId) {
   visit(revision(db,revisionId)); return problems;
 }
 export function reviewView(db,c) {
+  validateReuseReview(db,c.payload);
   validateEditReview(db,c.payload);
   validateMediaReview(db,c.payload);
   validateLocalReview(db,c.payload);
@@ -147,6 +149,7 @@ export function executeRevision(db,c,actor) {
   }
   const current=state(db,p.branchId,p.objectId);
   if (c.type === 'createRevision') {
+    validateReuseRevision(db,p);
     validateEditRevision(db,p);
     validateAVRevision(db,p);
     validateMediaRevision(db,p,actor);

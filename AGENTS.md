@@ -356,3 +356,32 @@ npm run evidence:p5a01 -- <新结果目录>
 ```
 
 验收运行本包、当前全套、直接修订/备份/P3/P4/控制回归、五项既有核心smoke、双形态Chrome实际时间及声音、禁原根断网/仅localhost恢复和临时副本变异。新增v17风险验八进程创建重放、双写者CAS、已填充v16四进程升级/DDL失败及登记/Revision/收据/事件回滚。需既有Chrome/sandbox-exec宿主能力；localhost恢复采用隔离宿主和独立Chrome，不能为Chrome私有socket放宽宿主网络gate。结果必须新目录，不覆盖development/acceptance/历史失败和截图；不真实生成/外发、不机械重跑旧P0百轮/P1f/P2i。check增查三个源码及两web脚本，仍仅语法检查。P5a-02时间调整/会话续期与P5a-03真实三模态组合留后续，本包PASS不等于Alpha。
+
+
+P5a-02调整算术在`src/edit-adjust.mjs`，工作区`web/edit.js`的未确认缓冲沿原EditPlan/CAS保存，`review/core/workspace/workspace-cli`增加受信有期限重新进入，无新schema或Agent权限。TTY启动器输入`r 成员序号`获取5分钟一次性原成员链接；HTTP只能消费，不能签发/换成员或扩大actions。凭据和重新进入链接不得进证据；恢复仍禁旧凭据。未确认标签暂存/本机下载不当作权威Revision，显式保存与人审采用分开。
+
+```sh
+node --test tests/edit-adjust.test.mjs tests/edit-adjust-reliability.test.mjs tests/session-reentry.test.mjs
+node docs/evidence/p5a02/browser.mjs [新的截图目录]
+node docs/evidence/p5a02/demo.mjs
+node docs/evidence/p5a02/terminal.mjs
+npm run evidence:p5a02 -- <新结果目录>
+```
+
+验收仅隔离合成媒体，运行本包及原EditPlan、成员/修订/备份/工作区直接回归、当前全套、五项核心smoke、实际Chrome调整时间/声音及实际短期限到期重入、八新会话进程重放/双写者CAS、事务故障和双形态四组隔离恢复。宿主可以缩短测试期限但不得超过原30分钟/5分钟；不得伪造时钟或修改到期行替代真实到期gate。需原Chrome/媒体工具/macOS sandbox-exec，不跳gate；不机械重跑旧P0百轮/P1f/P2i。check新增adjust语法仍非lint/build。所有结果写新目录，保留P5a-01与本包失败证据；无真实调用、真实资产修改、Git历史或P5a-03施工。
+
+
+P5a-03新增准确复用在 `src/media-reuse.mjs` / `src/media-reuse-source.mjs`，工作区 `src/workspace-reuse.mjs` / `web/reuse.*`，当前Codex接缝 `src/creator-tools*.mjs`。schema18加两张不可变用途表，沿原Core/Revision/Selection/内容库；源包档案不是第二套在线作品，源SQLite只能只读，不能通过Core查询升级原源库。CoreBackup须校验所有源blob/表/清单hash及新用途关系。原P4执行/接收/锁/lease不改。
+
+```sh
+node --test tests/media-reuse.test.mjs tests/creator-tools.test.mjs tests/edit-history.test.mjs
+npm run creator:tools -- <owner-only固定范围配置.json>
+node docs/evidence/p5a03/browser.mjs <私有来源配置.json>
+node docs/evidence/p5a03/common.mjs <同一私有配置.json> <新suffix>
+node docs/evidence/p5a03/recover-pair.mjs <私有配置.json> <私有共同作品index文件名> <新suffix>
+node docs/evidence/p5a03/verify.mjs <新公开结果目录> <私有已完成组合目录>
+```
+
+浏览器/恢复只复用显式指定已获准原件及采用后证据，不触发真实提供方；私有配置、素材、截图、原报告、完整源包与新备份留仓库外，公开结果仅脱敏摘要/hash。索引见 `docs/evidence/p5a03/README.md`，不得覆盖任何开发失败/恢复目录/旧结果。双作品共同工程成员是合成工程身份，实际会话/操作可核验，不冒充源用户的人审或真人体验。
+
+新事务/备份/主控权限风险须运行八接收进程重放、双写者CAS、v17四进程升级、DDL/Revision/接收/收据/事件回滚、来源闭包异常/权限与限额、共同后台完全断网及仅localhost恢复；当前全套、五项smoke及直接P5a02浏览器/恢复另跑。现场恢复排序/跨作品旧下拉值有定序和真实Chrome修复证据；原锁/lease/sidecar不改，不机械重复旧P0百轮/P1f/P2i。check增加新源码，仅语法；不将原资格旧PASS或mock代替P5a03真实组合gate。

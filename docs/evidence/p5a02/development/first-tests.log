@@ -1,0 +1,73 @@
+TAP version 13
+# (node:73862) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Adjusted EditPlan zero-Episode preserves exact history and frame/sample timing
+ok 1 - Adjusted EditPlan zero-Episode preserves exact history and frame/sample timing
+  ---
+  duration_ms: 5320.421578
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=46
+# Subtest: Adjusted EditPlan Episode-local preserves exact history and frame/sample timing
+ok 2 - Adjusted EditPlan Episode-local preserves exact history and frame/sample timing
+  ---
+  duration_ms: 5203.28273
+  type: 'test'
+  ...
+# Subtest: Adjustment seconds retain exact microseconds and reject misleading representations
+ok 3 - Adjustment seconds retain exact microseconds and reject misleading representations
+  ---
+  duration_ms: 0.21883
+  type: 'test'
+  ...
+# (node:73863) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Actual bounded session expiry, trusted re-entry, revoked membership and insertion failure
+not ok 4 - Actual bounded session expiry, trusted re-entry, revoked membership and insertion failure
+  ---
+  duration_ms: 85.027552
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/session-reentry.test.mjs:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    Proxy.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/support.mjs:10:48)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/session-reentry.test.mjs:12:100)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# P0A_ASSERTIONS=3
+# Subtest: Workspace re-entry is single-use, expiring, bound to member and configured actions
+not ok 5 - Workspace re-entry is single-use, expiring, bound to member and configured actions
+  ---
+  duration_ms: 218.856032
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/session-reentry.test.mjs:19:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'code')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/session-reentry.test.mjs:21:141)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10671.786986

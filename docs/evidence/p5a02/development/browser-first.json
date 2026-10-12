@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "scenarios": [],
+  "error": {
+    "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'b38b492c-5620-469e-af4f-fc71807eeb29'\n- 'de5cfa36-5596-4728-b440-8fbe3a7552ce'\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'b38b492c-5620-469e-af4f-fc71807eeb29'\n- 'de5cfa36-5596-4728-b440-8fbe3a7552ce'\n\n    at file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p5a02/browser.mjs:51:262"
+  }
+}

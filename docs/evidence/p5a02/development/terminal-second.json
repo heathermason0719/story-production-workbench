@@ -1,0 +1,1 @@
+{"passed":false,"error":{"message":"Terminal timeout","stack":"Error: Terminal timeout\n    at line (file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p5a02/terminal.mjs:10:282)\n    at async file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/p5a02/terminal.mjs:12:292"}}

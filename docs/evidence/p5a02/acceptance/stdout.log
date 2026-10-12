@@ -1,0 +1,4 @@
+
+> story-production-workbench@0.0.0 evidence:p5a02
+> node docs/evidence/p5a02/verify.mjs docs/evidence/p5a02/acceptance
+

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>创作工作区</title><link rel="stylesheet" href="/workspace.css"><script type="module" src="/workspace.js"></script></head>
+<body>
+  <header><div><span class="eyebrow">STORY WORKBENCH · 本机创作</span><h1>让每一稿都有来处</h1></div><p id="member">正在识别成员…</p></header>
+  <main>
+    <p><a href="/images">图像候选</a> · <a href="/videos">视频候选</a> · <a href="/av">进入视听准备、声音与素材需求</a></p>
+    <p id="message" role="status" aria-live="polite">正在打开工作区…</p><button id="retry-organization" hidden>重试同一次组织修改</button>
+    <section aria-labelledby="projects-title"><h2 id="projects-title">作品</h2><div id="projects" class="cards"></div></section>
+    <section id="documents-panel" hidden><div class="section-head"><div><h2 id="project-title"></h2><p id="project-context"></p></div><button id="refresh">重新读取作品</button></div><div class="actions"><button id="read-work">连续阅读正式剧本</button></div>
+      <p>组织关系属于整个作品，各工作线共享；顺序只修改指定分集，文档归属只修改指定文档。</p>
+      <h3>创作文档目录</h3><label for="find-document">按名称、用途或文档 ID 定位</label><input id="find-document" type="search"><div id="documents" class="cards"></div>
+      <div id="episodes-panel"><h3>分集组织</h3><p>顺序为正式位置值，可留空隙；已占用的位置不能覆盖。显示集号和标题不决定顺序。</p><div id="episodes"></div></div>
+    </section>
+    <section id="reading-panel" hidden><div class="section-head"><h2>连续阅读 · 正式采用稿</h2><button id="refresh-reading">重新读取正式稿</button></div><p>以下内容依据本次读取的明确修订。未采用不补候选；返回文档可比较候选并明确采用。多个剧本文档是独立方案，尚未指定唯一主剧本。</p><div id="reading"></div></section>
+    <section id="editor-panel" hidden>
+      <div class="section-head"><div><span class="eyebrow" id="document-context"></span><h2 id="document-title"></h2></div><span id="dirty" class="badge"></span></div>
+      <dl class="facts"><div><dt>正式采用</dt><dd id="selection"></dd></div><div><dt>当前写法的留存版本 / 编辑基线</dt><dd id="head"></dd></div></dl>
+      <p id="state-note"></p>
+      <details id="organization"><summary>文档用途与归属</summary><p id="organization-scope"></p><label for="document-purpose">用途</label><select id="document-purpose"></select><label for="document-episode">归属</label><select id="document-episode"></select><button id="organize-document">保存此文档组织关系</button></details><label for="direction">继续创作的写法</label><select id="direction"></select><p id="direction-source"></p><label for="editor">工作草稿</label><textarea id="editor" rows="12" spellcheck="false" autocomplete="off"></textarea>
+      <div class="actions"><button id="save" class="primary">保存版本</button><button id="save-draft">保存工作草稿</button><span>草稿自动保存不产生版本；显示“草稿已保存”后可关闭重开。尚未确认保存的输入在中断时可能丢失。保存版本不会批准或采用。</span></div>
+      <section id="conflict-panel" hidden><h3>我的冲突保留内容</h3><p>这些文字已由服务保留，关闭重开后仍可取回，尚未整合或正式采用。可复制全文，核对来源后从历史版本尝试新写法，再粘贴并保存版本。</p><div id="conflicts"></div></section>
+      <h3>历史与准确修订对照</h3><p>选择两个明确的修订。左右按行显示差异，红色为左侧不同内容，绿色为右侧不同内容。</p>
+      <div class="compare"><div><label for="left-revision">左侧修订</label><select id="left-revision"></select><p id="left-meta" class="revision-meta"></p><pre id="left-content"></pre></div><div><label for="right-revision">右侧修订 / 审阅目标</label><select id="right-revision"></select><p id="right-meta" class="revision-meta"></p><pre id="right-content"></pre></div></div>
+      <label for="direction-name">新写法名称</label><input id="direction-name" value="另一种写法" maxlength="500"><button id="fork">从右侧版本尝试新写法</button><p>保留当前写法，从选定历史版本另起草稿；正式采用保持不变。</p><div class="review-actions"><label for="reason">审阅理由</label><input id="reason" value="确认此稿符合本次创作意图" maxlength="500"><div class="actions"><button id="approve">审阅并批准右侧修订</button><button id="adopt">审阅并采用右侧修订</button></div><p>批准保留可用候选；采用改变正式版本。每次都将显示准确内容并等待你的确认。</p></div>
+      <h3>人审与采用记录</h3><ol id="reviews"></ol>
+      <section id="agent-panel" aria-labelledby="agent-title"><div class="section-head"><h3 id="agent-title">Agent 创作职责 · 本机 mock</h3><button id="agent-refresh">读取当前控制与运行</button></div>
+        <p id="agent-state" role="status" aria-live="polite">打开文档后读取权威状态。</p>
+        <div id="agent-facts" class="agent-facts"></div>
+        <label for="agent-direction">创作指令 / 调整说明</label><textarea id="agent-direction" rows="3" maxlength="16384" placeholder="写明这一职责的创作方向"></textarea>
+        <div class="agent-fields"><div><label for="agent-revision">准确起点修订</label><select id="agent-revision"></select></div><div><label for="agent-iterations">最多连续迭代</label><input id="agent-iterations" type="number" min="1" max="10" value="2"></div><div><label for="agent-calls">最多 mock 提交机会</label><input id="agent-calls" type="number" min="1" max="1000" value="2"></div></div>
+        <p>Agent 在当前配置的主工作线运行；如选历史或其他写法修订，请先将其留存为当前工作线的准确起点。运行前服务会再次核对当前输入。</p>
+        <details><summary>明确选择其他输入文档</summary><p>每份输入只选一个准确修订；没有选择的文档不会进入委派或运行。</p><div id="agent-materials"></div></details>
+        <fieldset id="agent-action-fields"><legend>允许的动作（收窄时取消所需动作）</legend><label><input type="checkbox" value="readContext" checked>读取上下文</label><label><input type="checkbox" value="candidateResult" checked>查询候选</label><label><input type="checkbox" value="submitCandidate" checked>提交候选</label><label><input type="checkbox" value="execute" checked>执行</label><label><input type="checkbox" value="derive" checked>继续派生</label></fieldset>
+        <p>授权仅用于 mock-text/1（synthetic）；并发上限 1，输入上限 2 MiB，输出上限 512 KiB，期限 1 小时。调用许可、创作委派与人审采用分别生效。</p>
+        <label for="agent-authorization">运行使用的明确授权</label><select id="agent-authorization"></select>
+        <div class="actions agent-actions"><button id="agent-default">建立 / 更新默认委派</button><button id="agent-authorize">授权这次 mock 范围</button><button id="agent-start" class="primary">从准确修订开始</button></div>
+        <div class="actions agent-actions"><button id="agent-takeover">接管</button><button id="agent-pause">暂停</button><button id="agent-cancel">取消</button><button id="agent-narrow">收窄到选定输入 / 迭代</button><button id="agent-delegate">从准确修订重新委派</button></div>
+        <p id="agent-pending" role="alert"></p><button id="agent-retry" hidden>重试同一次 Agent 请求</button><div id="agent-runs"></div>
+      </section>
+    </section>
+  </main>
+  <dialog id="review-dialog" aria-labelledby="review-title"><h2 id="review-title"></h2><p id="review-summary"></p><pre id="review-text"></pre><details><summary>核对完整审阅事实（作者、输入、预期状态）</summary><pre id="review-facts"></pre></details><p>确认以上事实后，输入本次确认码：<strong id="challenge"></strong></p><label for="answer">确认码</label><input id="answer" autocomplete="off"><div class="actions"><button id="confirm" class="primary">确认本次决定</button><button id="cancel">取消</button></div></dialog>
+</body></html>

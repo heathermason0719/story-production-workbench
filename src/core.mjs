@@ -1,3 +1,4 @@
+import { reuseSchema,reuseQueries,validateReuseCommand,checkReuseSource,executeReuse,validateReuseQuery,queryReuse,restoredReuseSources } from './media-reuse.mjs';
 import { editSchema,editCommands,editQueries,validateEditCommand,validateEditQuery,executeEdit,queryEdit } from './edit-plan.mjs';
 import { audioSchema,audioCommands,audioQueries,validateAudioCommand,validateAudioQuery,executeAudio,queryAudio } from './audio.mjs';
 import { localAudioSchema,validateLocalAudioCommand,checkLocalAudioBytes,executeLocalAudio,validateLocalAudioQuery,queryLocalAudio,localAudioQueries } from './local-audio.mjs';
@@ -6,7 +7,7 @@ import { localImageSchema,validateLocalImageCommand,executeLocalImage,validateLo
 import { mediaSchema,mediaCommands,mediaQueries,validateMediaCommand,validateMediaQuery,executeMedia,queryMedia } from './media.mjs';
 import { avSchema,avCommands,avQueries,validateAVCommand,validateAVQuery,executeAV,queryAV } from './audiovisual.mjs';
 import { shotSchema, shotCommands, shotQueries, validateShotCommand, validateShotQuery, executeShot, queryShot } from './shots.mjs';
-import { controlSchema, controlCommands, controlQueries, validateControlCommand, validateControlQuery, validateControlPermissions, validateExecutionPolicy, authorizeControl, executeControl, queryControl } from './control.mjs';
+import { controlSchema, controlCommands, controlQueries, validateControlCommand, validateControlQuery, validateControlPermissions, validateExecutionPolicy, authorizePersistentAgent, authorizeControl, executeControl, queryControl } from './control.mjs';
 import { controlledCommands, validateControlledCommand, executeControlled, queryDispatch, authorizeControlled } from './execution-control.mjs';
 import { executionSchema, executionCommands, executionQueries, validateExecutionCommand, validateExecutionQuery, authorizeExecution, executeExecution, queryExecution, executionResponse } from './execution.mjs';
 import { createHmac } from 'node:crypto';
@@ -20,7 +21,7 @@ import { creationSchema, creationCommands, creationQueries, validateCreationComm
 import { importSchema, importQueries, validateImportCommand, validateImportQuery, executeImport, queryImport } from './imports.mjs';
 import { newId, fail, plain, keys, id, name, number, canonical, hash } from './contracts.mjs';
 import { revisionSchema, revisionCommands, revisionQueries, reviewCommands, validateRevisionCommand, validateRevisionQuery, executeRevision, queryRevision } from './revisions.mjs';
-import { validateReviewHost, openSession, prepareReview, grantReview, consumeGrant, memberAuthor, token } from './review.mjs';
+import { validateReviewHost, openSession, reenterSession, inspectSession, prepareReview, grantReview, consumeGrant, memberAuthor, token } from './review.mjs';
 export { newId, DomainError } from './contracts.mjs';
 import { mkdirSync, existsSync, lstatSync } from 'node:fs';
 import { resolve, join } from 'node:path';
@@ -35,6 +36,7 @@ const kinds = Object.keys(parents);
 const commands = ['createProject', 'renameProject', 'createObject', 'renameObject'];
 function validateCommand(c) {
   if (plain(c) && editCommands.includes(c.type)) return validateEditCommand(c);
+  if (plain(c) && c.type==='receiveReusedMedia') return validateReuseCommand(c);
   if (plain(c) && c.type==='receiveLocalAudio') return validateLocalAudioCommand(c);
   if (plain(c) && audioCommands.includes(c.type)) return validateAudioCommand(c);
   if (plain(c) && c.type==='receiveLocalImage') return validateLocalImageCommand(c);
@@ -77,6 +79,7 @@ function validateQuery(q) {
   if (plain(q) && editQueries.includes(q.type)) return validateEditQuery(q);
   if (plain(q) && localAudioQueries.includes(q.type)) return validateLocalAudioQuery(q);
   if (plain(q) && audioQueries.includes(q.type)) return validateAudioQuery(q);
+  if (plain(q) && reuseQueries.includes(q.type)) return validateReuseQuery(q);
   if (plain(q) && localImageQueries.includes(q.type)) return validateLocalImageQuery(q);
   if (plain(q) && videoQueries.includes(q.type)) return validateVideoQuery(q);
   if (plain(q) && mediaQueries.includes(q.type)) return validateMediaQuery(q);
@@ -145,7 +148,7 @@ export class Core {
   #reviewHost;
   constructor(root, reviewHost) {
     validateReviewHost(reviewHost);
-    this.#reviewHost = reviewHost ? { members: structuredClone(reviewHost.members), confirm: reviewHost.confirm } : undefined;
+    this.#reviewHost = reviewHost ? { members: structuredClone(reviewHost.members), confirm: reviewHost.confirm, ...(reviewHost.sessionLifetimeMs===undefined?{}:{sessionLifetimeMs:reviewHost.sessionLifetimeMs}) } : undefined;
     if (typeof root !== 'string' || !root.trim()) fail('INVALID_STORAGE_ROOT');
     this.root = resolve(root);
   }
@@ -169,12 +172,12 @@ export class Core {
             if (db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n) {
               fail('UNSUPPORTED_SCHEMA');
             }
-            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema + executionSchema + controlSchema + shotSchema + avSchema + mediaSchema + localImageSchema + videoSchema + audioSchema + localAudioSchema + editSchema);
-          } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].includes(version)) fail('UNSUPPORTED_SCHEMA');
+            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema + executionSchema + controlSchema + shotSchema + avSchema + mediaSchema + localImageSchema + videoSchema + audioSchema + localAudioSchema + editSchema + reuseSchema);
+          } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].includes(version)) fail('UNSUPPORTED_SCHEMA');
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
         db.exec('PRAGMA journal_mode=WAL');
-      } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].includes(version)) fail('UNSUPPORTED_SCHEMA');
+      } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].includes(version)) fail('UNSUPPORTED_SCHEMA');
       // Additive local schema upgrade; never import donor data or rewrite P0a receipts.
       if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 1) {
         db.exec('BEGIN IMMEDIATE');
@@ -284,6 +287,9 @@ export class Core {
       if(!readOnly && db.prepare('PRAGMA user_version').get().user_version===16){
         db.exec('BEGIN IMMEDIATE');try{const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();if(owner&&owner.id!==projectId)fail('PROJECT_MISMATCH');if(db.prepare('PRAGMA user_version').get().user_version===16)db.exec(editSchema);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
       }
+      if(!readOnly && db.prepare('PRAGMA user_version').get().user_version===17){
+        db.exec('BEGIN IMMEDIATE');try{const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();if(owner&&owner.id!==projectId)fail('PROJECT_MISMATCH');if(db.prepare('PRAGMA user_version').get().user_version===17)db.exec(reuseSchema);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
+      }
       bindStore(db, join(directory, 'blobs'));
       return db;
     } catch (error) { db.close(); throw error; }
@@ -318,6 +324,12 @@ export class Core {
   }
   openReviewSession(projectId, actorId) {
     return this.#reviewTransaction(projectId, db => openSession(db, this.#reviewHost, actorId));
+  }
+  reenterReviewSession(projectId, actorId) {
+    return this.#reviewTransaction(projectId, db => reenterSession(db, this.#reviewHost, actorId));
+  }
+  inspectReviewSession(projectId, sessionToken) {
+    return this.#reviewTransaction(projectId, db => inspectSession(db, this.#reviewHost, sessionToken));
   }
   async confirmReview(command, sessionToken) {
     // Freeze the intent before crossing an asynchronous user-confirmation boundary.
@@ -375,8 +387,8 @@ export class Core {
   // a controller factory, storage paths or review capabilities, to an adapter.
   agentTools(binding, control) {
     validateAgentBinding(binding);
-    if(typeof control!=='function')fail('TRUSTED_AGENT_HOST_REQUIRED');
-    const agent={binding:structuredClone(binding),control};
+    if(typeof control!=='function')validateExecutionPolicy(control);
+    const agent={binding:structuredClone(binding),...(typeof control==='function'?{control}:{policy:structuredClone(control),creatorDirect:true})};
     return Object.freeze({call:raw=>{
       const c=validateAgentCall(raw,agent.binding),b=agent.binding;
       if(c.tool==='submitCandidate')return this.#execute({projectId:b.projectId,commandId:c.arguments.requestId,
@@ -385,6 +397,10 @@ export class Core {
         {projectId:b.projectId,type:'agentCandidate',candidateId:c.arguments.candidateId};
       return this.#query(q,undefined,agent,c.tool);
     }});
+  }
+  creatorBudget(binding,policy) {
+    validateAgentBinding(binding);validateExecutionPolicy(policy);const db=this.#open(binding.projectId,false);
+    try{this.#project(db,binding.projectId);const agent={binding,policy},authorization=authorizeAgent(db,agent,'readContext'),checked=authorizePersistentAgent(db,policy,binding,authorization.snapshot,'readContext'),used=db.prepare('SELECT payload FROM agent_candidates WHERE object_id=?').all(binding.documentId).filter(r=>{const p=JSON.parse(r.payload);return p.binding.toolId===binding.toolId&&p.basis.policy?.authorizationId===policy.authorizationId;}).length;return {used,limit:checked.current.rule.maxIterations,remaining:Math.max(0,checked.current.rule.maxIterations-used),writeBlocked:used>=checked.current.rule.maxIterations?'CONTROL_ITERATION_LIMIT':null};}finally{db.close();}
   }
   executeHumanOrganization(command, sessionToken) {
     if(!plain(command)||!['orderEpisode','organizeDocument'].includes(command.type))fail('INVALID_HUMAN_EDIT');
@@ -396,6 +412,12 @@ export class Core {
     if (typeof sessionToken !== 'string' || !/^[a-f0-9]{64}$/.test(sessionToken)) fail('INVALID_MEMBER_SESSION');
     return this.#execute(command, sessionToken);
   }
+  receiveReusedMedia(command,sessionToken,source) {
+    validateReuseCommand(command);checkReuseSource(command,source);
+    if(typeof sessionToken!=='string'||!/^[a-f0-9]{64}$/.test(sessionToken))fail('INVALID_MEMBER_SESSION');
+    return this.#execute(structuredClone(command),sessionToken,undefined,undefined,undefined,source);
+  }
+  reuseSources(projectId) {const db=this.#open(projectId,false);try{this.#project(db,projectId);return restoredReuseSources(db);}finally{db.close();}}
   receiveLocalAudio(command, sessionToken, bytes) {
     validateLocalAudioCommand(command);
     if(typeof sessionToken!=='string'||!/^[a-f0-9]{64}$/.test(sessionToken))fail('INVALID_MEMBER_SESSION');
@@ -411,6 +433,7 @@ export class Core {
   #execute(command, sessionToken, agent, executionHost, controlHost, localBytes) {
     let fingerprint = validateCommand(command);
     const { projectId, commandId, type, expectedVersion, payload: p } = command;
+    if(type==='receiveReusedMedia'&&localBytes===undefined)fail('TRUSTED_REUSE_HOST_REQUIRED');
     if(type==='receiveLocalAudio'&&localBytes===undefined)fail('TRUSTED_LOCAL_AUDIO_HOST_REQUIRED');
     if(type==='receiveLocalImage'&&localBytes===undefined)fail('TRUSTED_LOCAL_IMAGE_HOST_REQUIRED');
     if(type==='submitAgentCandidate'&&!agent)fail('TRUSTED_AGENT_HOST_REQUIRED',{locator:'command'});
@@ -439,6 +462,7 @@ export class Core {
         if (receipt) {
           if (receipt.fingerprint !== fingerprint) fail('IDEMPOTENCY_CONFLICT');
           const result=conflictResult(JSON.parse(receipt.result));
+          if(type==='receiveReusedMedia')queryReuse(db,{type:'reusedMediaBytes',objectId:result.objectId,revisionId:result.revisionId});
           if(type==='receiveLocalAudio')queryLocalAudio(db,{type:'localAudioBytes',objectId:result.objectId,revisionId:result.revisionId});
           if(type==='receiveLocalImage')queryLocalImage(db,{type:'localImageBytes',objectId:result.objectId,revisionId:result.revisionId});
           db.exec('COMMIT');committed=true;
@@ -468,6 +492,8 @@ export class Core {
           result = this.#object(db, objectId, projectId);
         } else if (editCommands.includes(type)) {
           result=executeEdit(db,command,author,executeRevision);
+        } else if (type==='receiveReusedMedia') {
+          result=executeReuse(db,command,author,localBytes,executeRevision);
         } else if (type==='receiveLocalAudio') {
           result=executeLocalAudio(db,command,author,localBytes,executeRevision);
         } else if (audioCommands.includes(type)) {
@@ -502,6 +528,12 @@ export class Core {
           };
           result=controlledCommands.includes(type)?executeControlled(db,command,executionHost,dispatch):executeExecution(db,command,executionHost,executionAuthorization,dispatch);
         } else if (type === 'submitAgentCandidate') {
+          if(agent.creatorDirect){
+            const checked=authorizePersistentAgent(db,agent.policy,agent.binding,authorization.snapshot,'submitCandidate');
+            if(Buffer.byteLength(p.output.text)>checked.authorization.limits.maxOutputBytes)fail('AUTHORIZATION_OUTPUT_LIMIT');
+            const count=db.prepare('SELECT payload FROM agent_candidates WHERE object_id=?').all(agent.binding.documentId).filter(r=>{const x=JSON.parse(r.payload);return x.binding.toolId===agent.binding.toolId&&x.basis.policy?.authorizationId===agent.policy.authorizationId;}).length;
+            if(count>=checked.current.rule.maxIterations)fail('CONTROL_ITERATION_LIMIT');
+          }
           result = executeCandidate(db,command,agent,authorization);
         } else if (type === 'createContextSnapshot') {
           result = executeContext(db, command);
@@ -545,6 +577,7 @@ export class Core {
       if (editQueries.includes(type)) return queryEdit(db,query);
       if (localAudioQueries.includes(type)) return queryLocalAudio(db,query);
       if (audioQueries.includes(type)) return queryAudio(db,query);
+      if (reuseQueries.includes(type)) return queryReuse(db,query);
       if (localImageQueries.includes(type)) return queryLocalImage(db,query);
       if (videoQueries.includes(type)) return queryVideo(db,query);
       if (mediaQueries.includes(type)) return queryMedia(db,query);

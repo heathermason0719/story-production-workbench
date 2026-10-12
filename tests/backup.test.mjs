@@ -116,7 +116,7 @@ test('unknown schema, external reference schema and mismatched project fail clos
   rejects(()=>packageAt(s,parent),['UNSUPPORTED_BACKUP_SCHEMA']);
   db.exec('DROP TABLE external_resources; PRAGMA user_version=99;');
   rejects(()=>packageAt(s,parent),['UNSUPPORTED_BACKUP_SCHEMA']);
-  db.exec('PRAGMA user_version=17;');
+  db.exec('PRAGMA user_version=18;');
   db.prepare('UPDATE projects SET id=?').run('11111111-1111-4111-8111-111111111111');db.close();
   rejects(()=>packageAt(s,parent),['PROJECT_MISMATCH']);
 });

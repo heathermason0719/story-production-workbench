@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "scenarios": [],
+  "error": {
+    "message": "CDP timeout Runtime.evaluate",
+    "stack": "Error: CDP timeout Runtime.evaluate\n    at Timeout._onTimeout (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/browser-driver.mjs:21:148)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)"
+  }
+}

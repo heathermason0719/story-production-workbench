@@ -1,3 +1,4 @@
+import { validateOrigin,inspectReusedMedia } from './media-reuse.mjs';
 import { keys,id,name,newId,canonical,hash,fail } from './contracts.mjs';
 import { readContent,readBytes } from './content-store.mjs';
 import { state,inputStatus } from './revisions.mjs';
@@ -18,8 +19,8 @@ const integer=(x,min=0,max=3600000000)=>{if(!Number.isSafeInteger(x)||x<min||x>m
 const list=(x,min=0)=>{if(!Array.isArray(x)||x.length<min||x.length>100)fail('INVALID_EDIT_PLAN');};
 const ref=r=>{exact(r,['objectId','revisionId','contentHash']);id(r.objectId);id(r.revisionId);if(!/^[a-f0-9]{64}$/.test(r.contentHash))fail('INVALID_EDIT_REFERENCE');};
 const bodyFor=(a,r)=>{try{return JSON.parse(a.content(r.content_hash).text);}catch(e){if(e.code)throw e;fail('INVALID_EDIT_PLAN');}};
-const tableNames=['objects','branches','revisions','av_documents','shot_sources','edit_documents','image_targets','media_receipts','video_targets','video_receipts','audio_targets','audio_receipts','local_image_targets','local_image_receipts','local_audio_targets','local_audio_receipts','agent_candidates'];
-function rowsFor(db){return Object.fromEntries(tableNames.map(t=>[t,db.prepare("SELECT 1 FROM sqlite_master WHERE name=?").get(t)?db.prepare(`SELECT * FROM ${t}`).all():[]]));}
+const tableNames=['objects','branches','revisions','av_documents','shot_sources','edit_documents','image_targets','media_receipts','video_targets','video_receipts','audio_targets','audio_receipts','local_image_targets','local_image_receipts','local_audio_targets','local_audio_receipts','agent_candidates','reused_media_targets','reused_media_receipts'];
+function rowsFor(db){return Object.fromEntries(tableNames.map(t=>[t,db.prepare("SELECT 1 FROM sqlite_master WHERE name=?").get(t)?db.prepare(t==='revisions'?`SELECT r.* FROM revisions r ORDER BY (SELECT MIN(e.sequence) FROM events e WHERE json_extract(e.result,'$.revisionId')=r.id),r.id`:`SELECT * FROM ${t}`).all():[]]));}
 function access(rows,content){return {rows,content,object:x=>rows.objects.find(o=>o.id===x),revision:x=>rows.revisions.find(r=>r.id===x)};}
 function exactRevision(a,r,projectId){ref(r);const v=a.revision(r.revisionId);if(!v||v.object_id!==r.objectId||v.content_hash!==r.contentHash||a.object(r.objectId)?.project_id!==projectId)fail('EDIT_REFERENCE_MISMATCH');return v;}
 
@@ -28,15 +29,15 @@ function exactRevision(a,r,projectId){ref(r);const v=a.revision(r.revisionId);if
 function material(a,r,projectId){
  const revision=exactRevision(a,r,projectId),m=bodyFor(a,revision);
  const profiles={ 'video-result/v1':['video','video_targets','video_receipts'], 'image-result/v1':['still','image_targets','media_receipts'], 'audio-result/v1':['audio','audio_targets','audio_receipts'], 'local-image/v1':['still','local_image_targets','local_image_receipts'], 'local-audio/v1':['audio','local_audio_targets','local_audio_receipts'] };
- const profile=profiles[m.schema];if(!profile)fail('EDIT_MEDIA_RECEIPT_REQUIRED');
+ const profile=m.schema==='reused-media/v1'?[m.kind,'reused_media_targets','reused_media_receipts']:profiles[m.schema];if(!profile)fail('EDIT_MEDIA_RECEIPT_REQUIRED');
  const [kind,targets,receipts]=profile,t=a.rows[targets].find(t=>t.object_id===r.objectId);
- const local=m.schema.startsWith('local-');
+ const local=m.schema.startsWith('local-')||m.schema==='reused-media/v1';
  const receipt=a.rows[receipts].find(x=>x.object_id===r.objectId&&(local?x.revision_id===r.revisionId:x.attempt_id===m.requestId)&&x.manifest===canonical(m));
  if(!t||!receipt||receipt.content_hash!==m.contentHash||(!local&&!a.rows.agent_candidates.some(c=>c.object_id===r.objectId&&c.revision_id===r.revisionId)))fail('EDIT_MEDIA_RECEIPT_REQUIRED');
  const basis=JSON.parse(t.request??t.basis);
  return {kind,reference:r,manifest:m,basis,revisionId:r.revisionId,sourceTimeBase:kind==='video'?{numerator:1,denominator:m.fps}:kind==='audio'?m.timeBase:null,sourceLength:kind==='video'?m.frameCount:kind==='audio'?m.sampleFrames:1};
 }
-function readable(db,m){if(m.manifest.packaging?.originalContentHash)readBytes(db,m.manifest.packaging.originalContentHash);const bytes=readBytes(db,m.manifest.contentHash),actual=({video:inspectVideo,audio:inspectAudio,still:inspectPNG})[m.kind](bytes);if(Object.entries(actual).some(([k,v])=>canonical(v)!==canonical(m.manifest[k])))fail('MEDIA_CONTENT_MISMATCH');return bytes;}
+function readable(db,m){if(m.manifest.originHash)validateOrigin(JSON.parse(JSON.parse(readBytes(db,m.manifest.originHash)).text),h=>readBytes(db,h));if(m.manifest.packaging?.originalContentHash)readBytes(db,m.manifest.packaging.originalContentHash);const bytes=readBytes(db,m.manifest.contentHash),actual=m.manifest.originHash?inspectReusedMedia(m.kind,bytes):({video:inspectVideo,audio:inspectAudio,still:inspectPNG})[m.kind](bytes);if(Object.entries(actual).some(([k,v])=>canonical(v)!==canonical(m.manifest[k])))fail('MEDIA_CONTENT_MISMATCH');return bytes;}
 function registry(db,id){return db.prepare("SELECT 1 FROM sqlite_master WHERE name='edit_documents'").get()?db.prepare('SELECT * FROM edit_documents WHERE object_id=?').get(id):null;}
 function duration(m,start,end){return Math.round((end-start)*m.sourceTimeBase.numerator*1000000/m.sourceTimeBase.denominator);}
 

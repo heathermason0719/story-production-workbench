@@ -1,0 +1,11 @@
+import { mkdtempSync,writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { workspaceFixture } from '../../../tests/workspace-fixture.mjs';
+import { startWorkspace } from '../../../src/workspace.mjs';
+const directory=mkdtempSync(join(tmpdir(),'p2g-workspace-')),f=await workspaceFixture(directory);
+for(const p of f.policy.projects)p.access=[{actorId:f.member.actorId,actions:['edit','organize','approveRevision','adoptRevision','controlAgent','executeAgent']}];
+writeFileSync(f.policyFile,JSON.stringify(f.policy,null,2),{mode:0o600});
+const host=await startWorkspace({root:f.root,policy:f.policy});
+console.log(`本机 mock 创作工作区（合成资料，数据停止后保留）\n数据根：${f.root}\n私有配置：${f.policyFile}\n仅交给对应成员的访问地址：${host.url}`);
+for(const signal of ['SIGINT','SIGTERM'])process.once(signal,async()=>{await host.close();process.exit(0);});

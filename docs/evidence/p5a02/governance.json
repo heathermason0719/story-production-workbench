@@ -1,0 +1,57 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "docs/evidence/verify.py"
+  ],
+  "exitCode": 1,
+  "result": {
+    "source_files": 249,
+    "source_inventory_and_bytes_mode_mtime_unchanged": false,
+    "local_markdown_links_checked": 870,
+    "errors": [
+      {
+        "source_changed": ".DS_Store",
+        "field": "sha256"
+      },
+      {
+        "source_changed": ".DS_Store",
+        "field": "mtime_ns"
+      }
+    ],
+    "limitations": "Checks file targets, not Markdown fragment anchors, web availability, or architectural semantics."
+  },
+  "stderr": "",
+  "previousDonorErrorComparison": {
+    "reference": "docs/evidence/p5a01/governance.json",
+    "sameErrors": true
+  },
+  "targetHashesStillMatchAcceptance": true,
+  "historicalEvidenceUnchanged": true,
+  "sourceBindings": 309,
+  "historicalFiles": 1353,
+  "stateAndIndexSha256": {
+    "docs/CURRENT.md": "2b53cbba290164eaefa407e63f3351c1229b1c9b7719fb5edbb0cc2fcb97550a",
+    "docs/evidence/README.md": "ec41a135a9015e438d41910ff26cd0d94ac40f5f9188e60e5136142775c6bbce",
+    "docs/evidence/p5a02/acceptance-current/results.json": "d74dda9cdb13dad448350a117cb47afb9a8a30ec3c6ebfcf1c3e3a8c102fb1aa",
+    "docs/evidence/p5a02/development.json": "43b56da3cc51765840719595be9c5e2676265d69c5dba8873c5b0f77ac29a471"
+  },
+  "diffCheck": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "gitHead": "60e95505b1a0324302f17d0b6c77633e641c1a30",
+  "python": {
+    "version": "3.14.7",
+    "executable": "/usr/local/opt/python@3.14/bin/python3.14",
+    "sha256": "b08b055365df6dcd3fff0b805b688428f0f6a01839303f22c0716780155c480d"
+  },
+  "gitHistoryActions": false,
+  "limitations": "870 local Markdown file links pass. Donor verifier exits 1 for the pre-existing .DS_Store sha256/mtime differences; complete donor preservation PASS is not claimed. Final target bindings and all historical evidence remain unchanged. Chrome is outside the protected recovery host; authority remains original-root denied and localhost-only."
+}

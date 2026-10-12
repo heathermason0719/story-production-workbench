@@ -22,7 +22,7 @@ test('video two workers and eight concurrent result replays commit one submissio
 
 test('video v15 upgrade preserves populated v14 generated and local images, reviews, unknown and cancellation',async t=>{
  const s=await videoLegacyFixture(t,true),directory=join(s.root,s.projectId),db=new DatabaseSync(join(directory,'metadata.sqlite'));
- db.exec('DROP TABLE edit_documents; DROP TABLE local_audio_receipts; DROP TABLE local_audio_targets; DROP TABLE audio_receipts; DROP TABLE audio_targets; DROP TABLE audio_batches; DROP TABLE video_receipts; DROP TABLE video_targets; DROP TABLE video_batches; PRAGMA user_version=14;');db.close();
+ db.exec('DROP TABLE reused_media_receipts; DROP TABLE reused_media_targets; DROP TABLE edit_documents; DROP TABLE local_audio_receipts; DROP TABLE local_audio_targets; DROP TABLE audio_receipts; DROP TABLE audio_targets; DROP TABLE audio_batches; DROP TABLE video_receipts; DROP TABLE video_targets; DROP TABLE video_batches; PRAGMA user_version=14;');db.close();
  const before=facts(directory),blobs=contentBytes(directory),backup=join(s.root,'populated-v14');
  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,14);
  assert.deepEqual(facts(restoreBackup({backup,destination:join(s.root,'restored-v14')}).projectDirectory),before);
@@ -42,7 +42,7 @@ test('video process death after supplier acceptance preserves unknown and recove
 });
 test('video v14 populated migration, four concurrent first opens, DDL and batch rollback preserve old facts',async t=>{
  const s=avFixture(t),p=s.create(),r=s.save(p.objectId,s.proposal()),dir=join(s.root,s.projectId),db=new DatabaseSync(join(dir,'metadata.sqlite'));
- db.exec('DROP TABLE edit_documents; DROP TABLE local_audio_receipts; DROP TABLE local_audio_targets; DROP TABLE audio_receipts; DROP TABLE audio_targets; DROP TABLE audio_batches; DROP TABLE video_receipts; DROP TABLE video_targets; DROP TABLE video_batches; PRAGMA user_version=14;');
+ db.exec('DROP TABLE reused_media_receipts; DROP TABLE reused_media_targets; DROP TABLE edit_documents; DROP TABLE local_audio_receipts; DROP TABLE local_audio_targets; DROP TABLE audio_receipts; DROP TABLE audio_targets; DROP TABLE audio_batches; DROP TABLE video_receipts; DROP TABLE video_targets; DROP TABLE video_batches; PRAGMA user_version=14;');
  const before=facts(dir),backup=join(s.root,'v14-backup');assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,14);assert.deepEqual(facts(restoreBackup({backup,destination:join(s.root,'old-restored')}).projectDirectory),before);
  db.exec('CREATE TABLE video_targets(fault TEXT) STRICT;');const fault=facts(dir);assert.throws(()=>s.query('videoBatches',{branchId:s.branch}),/already exists/);assert.deepEqual(facts(dir),fault);assert.equal(db.prepare('PRAGMA user_version').get().user_version,14);db.exec('DROP TABLE video_targets');db.close();
  const replies=await Promise.all(Array.from({length:4},()=>invoke(s.root,'query',{projectId:s.projectId,type:'videoBatches',branchId:s.branch})));assert.ok(replies.every(r=>r.status===0));for(const [k,v] of Object.entries(before))assert.deepEqual(facts(dir)[k],v);

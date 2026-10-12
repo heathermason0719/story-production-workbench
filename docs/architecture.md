@@ -370,8 +370,27 @@ Qwen实测WAV兼容复用`wav-lengths.mjs`的两个长度字算法，`cosy-wav.m
 
 [edit-compose.mjs](../src/edit-compose.mjs)是浏览器和合成fixture共用的纯初始装配：只消费明确选定的素材Revision，视频完整源帧、主动静帧两秒、声音完整采样及既有锚点偏移，输出待验证提案。Core从准确方案/需求/接收/候选重新校验，浏览器JSON不具有事实权限。素材catalog的采用状态不替代提案中的准确引用；同镜头的图片不会自动填补视频。
 
-[workspace-edit.mjs](../src/workspace-edit.mjs)和[/edit](../web/edit.html)复用loopback成员会话、edit动作许可、原review/confirm挑战及同源字节入口；创建、历史留存、人审、正式看片和候选/旧基线预览各自可见。UI不接受任意branch/作者/路径/provider，未配置真实供应商，不扩Agent工具。显式留存支持关闭重开，尚不提供时间调整UI和会话续期。
+[workspace-edit.mjs](../src/workspace-edit.mjs)和[/edit](../web/edit.html)复用loopback成员会话、edit动作许可、原review/confirm挑战及同源字节入口；创建、历史留存、人审、正式看片和候选/旧基线预览各自可见。UI不接受任意branch/作者/路径/provider，未配置真实供应商，不扩Agent工具。显式留存支持关闭重开；调整和可信重新进入由下述P5a-02增量提供。
 
 [edit-player.js](../web/edit-player.js)预读并解码计划固定的原MP4/PNG/WAV，通过Blob URL显示画面、Web Audio BufferSource独立调度声音。Web Audio currentTime为单一播放时钟，requestAnimationFrame切换画面并限制视频漂移；每Cue有独立增益节点和准确采样入出点。画面切换、Cue起止、当前秒数和实际渲染电平可观察，原媒体不转码或覆写。每次播放从头开始，停止/换修订/换项目销毁旧播放节点；浏览器解码或play失败明确停止。CSP沿原self/blob边界，不增加远端网络权限。初期验收界限是前台Chrome小范围连续看片，非离线成片渲染、专业同步精度或大体量性能承诺。
 
 本包证据独立绑定实现、合同、测试和脚本；覆盖v16四进程升级、八进程创建重放、双写者CAS、DDL/登记/Revision/收据/事件故障、双形态Chrome时间轨迹及禁原根/断网和仅localhost恢复。仅localhost恢复复用P1f的隔离权威宿主加独立Chrome，媒体仍仅由受限宿主提供；不为Chrome Unix socket放宽宿主网络规则。
+
+
+## P5a-02 调整缓冲与成员重新进入
+
+[edit-adjust.mjs](../src/edit-adjust.mjs)是纯提案算术，和浏览器共同使用准确catalog的帧/采样时基；没有存储或采用权。[/edit](../web/edit.js)维护绑定历史Revision及CAS基线的未确认缓冲，表单提供重排、裁切与独立声音时间/长度/增益，显式保存后仍沿workspace-edit/Core/Revision查询与原播放器执行。dirty状态阻止切项目/历史、人审及读取旧播放器；刷新不重置，冲突仅显式改CAS基线。sessionStorage和下载文件只作未确认恢复载体，不新增作品数据库或自动写入。
+
+[review](../src/review.mjs)在原review_sessions中新增受信重新进入及到期状态读取，不改schema、会话原行或批准事实。reenter只插入新的有期限会话并核验active/OS绑定；插入失败回滚，旧批准不能转给新会话。[workspace](../src/workspace.mjs)的issueReentry closure只返回给启动宿主；[启动器](../src/workspace-cli.mjs)仅在真实TTY接受固定r+成员序号操作。HTTP connect消费短期成员key，拒绝现有cookie跨成员、撤销同成员旧访问和未确认挑战；session状态接口只返回cookie绑定成员、已配项目/actions和期限，不返回任何session token或签发能力。
+
+浏览器轮询状态并按实际期限定时检查，停止到期播放，显式展示重新进入/未确认防丢；持有到期cookie本身不授予新会话。宿主可缩短会话/链接有效期供合成验证，上限仍是30分钟/5分钟，外部HTTP无期限参数。备份闭包和恢复去凭据机制沿v17；新隔离验收覆盖调整历史、同键多进程新会话、CAS/失败回滚、到期/成员/旧挑战及恢复工作区继续。原P4接收/供应商、SQLite锁/sidecar/lease与播放器时钟未重建。
+
+## P5a-03 来源证据与受限主控接缝
+
+`media-reuse-source`以固定hash读取原禁用凭据备份，`media-reuse`保存本地用途登记、准确Revision及来源归档闭包；复用Core事务、内容库、人审、Selection和备份，不改P4执行器/共用接收/lease/锁。原源包进入blob档案，不能变为第二套在线项目状态。每次读取仍检查原字节SHA256/可访问性；仅对已按字节hash检验的解码元数据使用最多16项进程缓存，不能用缓存掩盖缺失/损坏或替换新素材。backup支持v1～v18的准确schema及复用关系/全部源blob校验。
+
+`workspace-reuse`/`web/reuse.*`展示明确来源、当前许可/unknown/待审，并接收为独立候选；首次来源由受信启动器第三个私有配置参数给出，恢复后从Core档案重建，不需原P4目录。浏览器只提交来源hash和固定项目用途，不能传入文件路径/执行器/模型/作者。已有images/audio/edit页面承担文件选择、人审、连续看片及调整。
+
+`creator-tools-cli`读取owner-only配置并提供JSONL固定工具；当前Codex直接提案，复用persistent-control授权而不调用另一个模型。continue只自动更新同一目标的获授权后代，固定其余来源；Proposal限额沿Core同一事务/候选事实计数，无新队列或额度表。工程预置之后可持续调用这些工具和工作区动作，不手改数据库。
+
+最终组合使用新隔离副本把短片/连载放入同一根和工作区，两共同工程成员独立Chrome配置；已有历史作者不改名或合并为新身份。原媒体/源库/私有备份均保留，真实截图/完整包不进入Git。共同后台的完整双作品备份在禁原共同根/P4/图片根的完全断网与仅loopback宿主恢复后继续；Chrome仍独立于宿主sandbox，页面CSP保持self/blob。专业时间线、远程认证、真人体验与新供应商调用不在这个接缝里。

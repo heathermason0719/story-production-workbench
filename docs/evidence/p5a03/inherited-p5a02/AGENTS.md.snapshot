@@ -1,0 +1,371 @@
+# story-production-workbench 工作规则
+
+## 必须遵循的信息导航
+
+处理任何非平凡任务前，**必须先读取 `docs/PROJECT.md` 和 `docs/CURRENT.md`**，无需用户重复提示。前者是目标与边界，后者是已成立、进行中和待验证状态；不要从旧任务总结或供体README推断当前项目状态。
+
+仅在修改/推翻已有架构、技术选型、产品边界或数据策略，用户追问“为什么这样做/能否换成”，或拟议改动明显偏离已有方案时，再读取 `docs/DECISIONS.md`。其余文档按下面的任务信号读取，不要求每次通读全部文档。
+
+## 权威文档职责与更新
+
+| 文档/目录 | 唯一职责、谁需要读 | 更新条件 |
+|---|---|---|
+| `README.md` | 面向使用者的稳定入口、可用能力和使用方式 | 实质能力或使用方式稳定改变时；不写日常进度 |
+| `AGENTS.md` | Agent约束、导航、目录和命令 | 工作规则、导航或验证命令改变时 |
+| `docs/PROJECT.md` | 项目目标、产品范围、核心流程和成立条件 | 目标/范围/核心需求改变时；方向性转向还须记录DECISIONS |
+| `docs/CURRENT.md` | 当前实现/验证状态、阻塞、下一步、未决问题Q1～Q9 | 状态实质变化时替换相关内容；不追加开发日记 |
+| `docs/DECISIONS.md` | 重要长期决策的原因、替代方案和影响 | 新的重要决策或替代旧决策时；保留被取代原因 |
+| `docs/audit.md` | 旧快照事实/风险/46项去留及公开供体源码、许可、复用层级比较；选型/抽取/迁移时读 | 新证据或继承评估改变时；不是新产品完成状态 |
+| `docs/domain.md` | 对象、数据责任、修订/状态/命令不变量；数据/API/任务工作读 | 业务合同改变时，同时更新相应验收gate |
+| `docs/architecture.md` | 模块、存储、执行与Codex适配方案；技术实现时读 | 技术边界或机制改变时；理由由DECISIONS保存 |
+| `docs/delivery.md` | P0～P6依赖、工作包和AC01～AC15验收；施工/验收时读 | 拆分、依赖、验收要求改变时；不记录当前进度或重复未决清单 |
+| `docs/evidence/` | 可追溯的源码清单、合成fixture、探针及历史运行结果；查证时读 | 有必要的新验证时补证据索引；不将旧日志覆盖成新结果 |
+
+产品语义以PROJECT和domain为准，技术落实由architecture负责，执行验收由delivery负责。审计事实与目标方案必须区分；实现是否完成只看CURRENT及对应目标的有效证据。文档与代码/配置/测试冲突时先核实真实状态；不因历史文档存在更久就推定其正确。
+
+## 仓库边界与风险
+
+- 主目录 `story-production-workbench` 是目标仓。相邻 `workbench-source-lab` 中两个旧工作台是供体，只读取证；不修改其源码、配置、文档、用户数据或Git状态。
+- 供体启动、安装、测试甚至部分GET/读取函数可能迁移或改写数据。复现必须使用临时副本/合成数据，并先审查副作用。不能只靠旧 `MOCK_MODE` 阻断费用：审计已证实部分LLM路径绕开它。
+- 不因文档中列出P0～P6、供应商适配、迁移或部署方案就认为已获执行授权。当前任务只做用户要求及必要工作；普通实现细节自主决定，真实目标/范围/权限缺口才需询问。
+- 付费AI、图像/视频、远端素材上传、发布、用户资产迁移及破坏性清理需相应授权；不删除或原地覆盖旧资产。普通开发不自动授权commit、push、merge、rebase、tag或deploy。
+- 凭据不得进入版本控制、文档、导出或共享日志；保留的审计日志只包含合成数据。允许正常读取使用任务所需信息，安全判断以信息去向为准。
+- A7整套应用栈仍未冻结；P0a/P0b/P0c/P0d/P1a/P1b/P1c/P1d/P1e局部实现使用固定Node v22.23.2与内置SQLite，提供本地身份、text/v1修订、可信确认及备份恢复合同。P2c另提供本机合成mock持久执行内核；不得扩称为联网认证、媒体装配、真实模型执行或完整应用。新增build/test/lint命令须在本文件登记。
+
+## 回归选择与升级原则
+
+验证范围由本轮修改面、现场故障信号和[delivery](docs/delivery.md)中本包合同共同决定。下节列出的是可用命令及各验收器的执行范围，不是每轮必跑清单；历史工作包曾完成全套组合/压力验收，不自动要求后续普通包重复全部历史验证。
+
+| 场景 | 必须采用的验证范围 |
+|---|---|
+| 普通工作包 | 本包针对性测试与验收＋与修改面直接相关的既有P0/P1/P2回归＋轻量核心smoke。smoke从现有行为用例选取有界集合，至少覆盖基础身份/项目隔离、不可变修订、事务回滚/幂等、保存/批准/采用分离；记录实际用例与命令，不能以语法检查代替，也不把完整历史组合或高轮次压力包装为smoke |
+| 修改面相关的专项重型验证 | 有可靠性风险依据时，针对受影响机制升级并发、故障注入、恢复或压力验证；影响跨模块整体保证时扩大到完整组合。范围与强度须能对应具体风险，不自动连带运行无关历史压力测试 |
+| 阶段组合收口 | 按该阶段合同运行完整组合验收；例如P2i仍须满足P2i-02的当前全套、原P0/P1组合及P2各分包故障gate，不能用普通包smoke替代 |
+
+以下情况应评估并升级到相应重型验证，工程依据证据自主选择范围，无需逐项请求确认：
+
+- 直接修改事务、幂等、SQLite/存储、锁或lease、并发控制、路径安全、备份恢复等可靠性核心。
+- 出现新的并发、恢复、竞态或低概率故障信号，需要定序复现、故障注入或压力验证确认修复。
+- schema或核心架构发生足以影响既有整体保证的重大变化。
+- 本包针对性测试、相关回归或smoke出现异常，需要扩大验证范围。
+
+P0针对既有SQLite/sidecar竞态建立的100轮压力验证保留，但不再是普通包默认必跑项；是否重跑由相关改动、故障信号或明确组合合同决定。不采用“每N个包跑一次”的固定周期。验证选择及升级依据在本包既有证据或最终说明中交代，未运行的重型检查不得表述为本轮已通过。
+
+本规则不降低任何已定义的工作包gate，也不更改历史验收结论。当前包合同明确要求的并发、恢复、故障注入、压力或完整组合证据必须执行；例如P2c的双worker/原子领取及恢复gate仍必跑，但不因此自动重跑无关的旧P0 100轮压力。历史包的组合要求保留在其所属验收范围内，不向所有后续包机械继承；调用已有整包验收器时，不为加速而跳过其内部gate。
+
+纯文档/仓库治理修改只运行匹配修改面的文档校验与差异检查；未涉及产品行为时，不要求产品smoke或完整P0/P1压力验收。具体文档校验命令及供体保全边界见下节。
+
+## 验证命令
+
+工作目录为主仓根。P0a/P0b/P0c/P0d/P1a/P1b/P1c/P1d/P1e使用 `.node-version` 指定的Node v22.23.2，无第三方npm依赖，无需安装。P0b的合成伪终端测试另用Python 3标准库，P0d隔离验收另用macOS sandbox-exec。源码在 `src/`，行为测试在 `tests/`，历史/当前证据分别在 `docs/evidence/p0a/`、`docs/evidence/p0b/`、`docs/evidence/p0c/`、`docs/evidence/p0d/`：
+
+```sh
+npm test
+npm run check
+node docs/evidence/p0a/demo.mjs
+npm run evidence:p0a
+node docs/evidence/p0b/demo.mjs
+npm run evidence:p0b
+node docs/evidence/p0c/demo.mjs
+npm run evidence:p0c
+node docs/evidence/p0d/demo.mjs
+npm run evidence:p0d
+node docs/evidence/p0/reproduce.mjs
+node docs/evidence/p0/demo.mjs
+npm run evidence:p0
+node docs/evidence/p1a/demo.mjs
+npm run evidence:p1a
+npm run workspace -- <受信数据根> <私有工作区配置.json>
+npm run workspace:demo
+node docs/evidence/p1b/browser.mjs
+npm run evidence:p1b
+node docs/evidence/p1c/browser.mjs
+npm run evidence:p1c
+node docs/evidence/p1d/browser.mjs
+npm run evidence:p1d
+node docs/evidence/p1e/browser.mjs
+npm run evidence:p1e
+node docs/evidence/p1f/browser.mjs
+npm run evidence:p1f
+node docs/evidence/p2a/demo.mjs
+npm run evidence:p2a
+node --test tests/candidates.test.mjs
+node docs/evidence/p2b/demo.mjs
+npm run evidence:p2b
+node --test tests/execution.test.mjs
+node docs/evidence/p2c/demo.mjs
+npm run evidence:p2c
+node --test tests/control*.test.mjs tests/execution-control.test.mjs tests/codex-*.test.mjs
+node docs/evidence/p2f/demo.mjs
+npm run evidence:p2f
+node docs/evidence/p2e/real.mjs --real
+node docs/evidence/p2e/real.mjs --real --cancel
+node --test tests/workspace-agent.test.mjs
+node --test tests/codex-preparation.test.mjs tests/codex-protocol.test.mjs tests/controlled-runner.test.mjs tests/control-boundaries.test.mjs tests/control.test.mjs tests/execution-control.test.mjs
+node docs/evidence/p2g/demo.mjs
+npm run evidence:p2g
+npm run workspace:agent-demo
+node docs/evidence/p2i/demo.mjs
+node docs/evidence/p2i/adversarial.mjs
+npm run evidence:p2i -- <新的结果目录> [--local]
+node --test tests/shots.test.mjs
+node docs/evidence/p3a/demo.mjs
+npm run evidence:p3a
+npm run evidence:p2i -- <同一结果目录> --resume
+node docs/evidence/p2i/real.mjs --real [--cancel]
+```
+
+`check`仅检查语法，不是lint/build；`evidence:p0a`运行测试、示例及临时副本的四项变异检查，并向stdout输出环境、文件散列、断言数与原始结果。测试只用临时合成SQLite；不会更新已保存证据，后续运行不要覆盖 `docs/evidence/p0a/results.json`。内置SQLite在此Node版本仍有ExperimentalWarning，发行与完整崩溃验证未完成。JSON CLI是受限本机工程入口，不能签发人审批准；独立终端确认宿主与配置边界见 [P0b合同](docs/domain.md#p0b-本地修订与创作者确认合同)。不得将Core的受信confirm配置或review-cli暴露为Codex工具。
+
+`evidence:p0b`运行完整当前测试、源码语法、合成采用/回退示例及八项隔离变异检查，只向stdout输出；不要覆盖已保存的 `docs/evidence/p0b/results.json`。P0a证据保持历史快照，P0b的新结果不重写E13。两种验收器都只访问临时合成项目；不会运行真实AI或媒体任务。
+
+`evidence:p0c`运行全部当前测试、源码语法、bridge导入预演/重放示例和六项隔离变异检查，只向stdout输出。不要覆盖已保存的 `docs/evidence/p0c/results.json`；P0a/P0b保留历史快照。P0c仅处理显式提供的UTF-8合成文字，不扫描供体/真实资产目录，不运行旧系统或接入AI/媒体；详见 [P0c合同](docs/domain.md#p0c-本地解析与导入合同)。导入不会签发批准、改变采用，也不提供P0d备份恢复。
+
+`evidence:p0d`执行全套回归、语法检查、操作系统隔离恢复示例及八项临时副本变异，只输出stdout；不要覆盖已保存的 `docs/evidence/p0d/results.json`。P0d验收需macOS `/usr/bin/sandbox-exec`，其profile禁网络并禁读原合成内容根；若外层Agent沙箱不允许嵌套sandbox_apply，需在允许启动该隔离器的宿主环境运行相同命令，不删除或跳过隔离gate、不据此修改产品。旧E13～E15证据保持历史快照。备份API/CLI仅为本机工程入口，详见 [P0d合同](docs/domain.md#p0d-一致性备份与新目录恢复合同)，不能用于迁移真实资产或接入后续媒体服务。
+
+`evidence:p0`是P0a～P0d组合验收：100轮原20进程重放/20进程分配、20轮sidecar定序/安全回归、10轮全套测试、3轮组合恢复、四个现有分包验收器及4项新增隔离变异；只输出stdout，进度到stderr。需要与P0d相同的宿主隔离器权限，不跳过sandbox-exec。`p0/reproduce.mjs`只在临时git archive副本复现`3e2dae0`旧竞态，3轮真实SQLite定序关闭及最多100轮原并发测试，仅增加CLI/断言诊断；不切换主仓、不改供体。`p0/demo.mjs`以同一合成项目串联导入/竞争/备份及禁原根禁网络恢复。新证据在 `docs/evidence/p0/`；不要覆盖已保存的 `before.json`、`results.json`，后续运行保留独立结果，E13～E16不改写。
+
+`evidence:p1a`运行全部当前测试、源码/测试/验收脚本语法、零集短片及60集合成连载的OS隔离恢复和8项临时副本变异，只向stdout输出。需要与P0d相同的sandbox-exec宿主权限。新增合同/脚本在 `src/creation.mjs`、`tests/creation.test.mjs` 和 `docs/evidence/p1a/`；不要覆盖已保存的 `results.json`、`p0-regression.json`。`p0-regression.json`是本轮相同源码的P0组合复验，旧E13～E17保持历史快照。P1a不含工作区UI、联网认证或AI；人工编辑只使用经验证的P0成员会话，不将会话签发/宿主配置暴露为Codex工具。
+
+P1b工作区代码在 `src/workspace.mjs`、`src/workspace-cli.mjs` 与 `web/`，通过既有Core读写，无新数据库或npm依赖。`workspace`只监听本机127.0.0.1，私有配置确定成员及已有作品/工作线；不暴露任意命令、文件路径或作者参数。启动URL含临时访问密钥，不保存到证据、文档或版本控制。`workspace:demo`只建临时合成数据，停止后保留供再次进入；不是迁移真实资产。
+
+`evidence:p1b`包含当前全套、真实Chrome双作品闭环、异常关闭/服务重启、UI写入后的OS禁原根/禁网络恢复、P1a验收器及7项临时副本变异。Chrome默认使用 `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`，可由 `WORKBENCH_CHROME` 指定已有可执行文件；使用独立临时浏览器配置，不访问用户日常浏览器数据。需要与P0d相同的宿主隔离器权限；不因临时环境不能启动Chrome或sandbox-exec而改产品或跳过gate。`node docs/evidence/p1b/browser.mjs [新的截图目录]`可保存浏览器截图；不覆盖已有截图。证据在 `docs/evidence/p1b/`，后续复验不覆盖已保存的results/p0-regression或截图。P1b只验证单人成员和固定工作线，不宣称完整UI定稿、联网认证、真人使用或P1d/P1e完成。
+
+P1c作品组织/连续阅读查询在 `src/organization.mjs`，无新schema。`evidence:p1c`运行全套、语法、真实Chrome零集短片/多集组织与阅读闭环、重启及OS禁原根禁网络恢复，嵌套P1b（含P1a）验收及7项P1c隔离变异。环境权限要求同P1b。`node docs/evidence/p1c/browser.mjs [新的截图目录]`可保存新截图；结果在 `docs/evidence/p1c/`，不要覆盖已保存results/p0-regression/截图，后续复验只输出stdout或用新结果路径。P1c不引入主剧本选择、候选混排、批量重排、P1d/P1e或AI；组织跨分支共享，阅读仅消费明确正式修订。
+
+P1d工作草稿/文档新写法在 `src/drafts.mjs`，schema v5使用同库可更新草稿与准确历史来源；工作区自动保存不创建Revision，显式保存版本及正式采用分离。`evidence:p1d`运行当前全套、语法、真实Chrome短片/连载自动保存/留存/分叉/采用、正常关页/强退重开、三种丢响应重试、OS禁原根禁网络恢复、嵌套P1c（含P1b/P1a）及9项隔离变异。权限要求同P1c；`node docs/evidence/p1d/browser.mjs [新的截图目录]`保存新截图。新证据在 `docs/evidence/p1d/`，不覆盖已保存results/initial-validation/p0-regression或截图。草稿恢复仅保证服务已确认持久化的文本，未确认输入需自行保留；不宣称P1e、多设备、复杂合并或P2完成。
+
+P1e协作合同在 `src/collaboration.mjs`、`tests/collaboration.test.mjs` 和 `docs/evidence/p1e/`。schema v6按成员隔离草稿，保存不可变冲突正文；启动器为每个已配置成员发放独立访问链接，多人动作许可必须显式配置。不得把本机凭据交付说成远程实名认证，不将成员/会话签发暴露为浏览器或Codex工具。成员数量没有两槽或五人上限；最终角色/采用权/会签制度仍未冻结。
+
+`evidence:p1e`运行当前全套、语法、三独立Chrome配置的短片/连载协作、第三成员后加入、冲突全文取回/人工分叉、关页及强退/宿主重启、OS禁原根禁网络恢复，嵌套P1d（含P1c/P1b/P1a）及11项P1e隔离变异；接口另验证7成员、只读许可、跨成员确认拒绝和v5带正文升级。权限要求同P1d。`node docs/evidence/p1e/browser.mjs [新的截图目录]`保存新截图；后续不要覆盖已保存results/initial-validation/p0-regression/截图。冲突响应已确认保留的正文纳入恢复；未送达输入、自动合并、远程访问、真人长期协作或P2不在本轮验收结论内。
+
+P1f为P1a～P1e组合收口，脚本在 `docs/evidence/p1f/`。`evidence:p1f`运行真实Chrome零Episode短片/三Episode连载、三成员冲突与历史分叉、正常关页/浏览器及权威服务进程强退重启、OS禁原根禁网络恢复、恢复服务在禁原根/仅localhost网络下继续草稿/保存/明确批准采用，并嵌套完整P1e（含P1d/P1c/P1b/P1a）及原P0组合验收。权限要求同P1e，不跳过任何gate；`node docs/evidence/p1f/browser.mjs [新的截图目录]`可单独运行组合路径。只用临时合成数据和独立Chrome配置；不覆盖已保存的失败记录、results或截图，后续复验使用新路径或stdout。不把工程收口解释为真人长期使用、最终治理制度、远程登录或P2完成。
+
+P2a上下文合同在 `src/context.mjs`、`tests/context.test.mjs` 与 `docs/evidence/p2a/`。schema v7仅新增不可变ContextSnapshot表；Core `createContextSnapshot`及三个查询沿唯一命令/事实源，旧v1～v6保全升级。输入仅取显式选择的准确Document/Revision，可选Episode过滤；不默认读取私有草稿或以head替换采用。合同/覆盖只接受明确标识的合成fixture，快照历史不构成当前执行许可，不暴露为真实授权入口。
+
+`evidence:p2a`执行当前全套、源码/测试/新脚本语法、零Episode短片及60集局部范围的OS禁原根禁网络恢复、15项临时副本变异。权限要求同P0d；仅用临时合成资料，不调用模型、不扫描供体。结果只到stdout，进度到stderr；不覆盖 `docs/evidence/p2a/` 已保存的初验、失败或最终结果。P0/P1组合复验使用原 `evidence:p1f`（含P1a～P1e及原P0），输出到新的P2a证据路径；不改旧验收器或历史证据。`check`增查context源码，仍仅语法检查。不得将prepared或rebuild结果当作外部调用、真实委派或采用许可。
+
+P2b受限工具与候选合同在 `src/candidates.mjs`、`tests/candidates.test.mjs` 和 `docs/evidence/p2b/`。schema v8新增不可变候选/冲突记录；受信宿主构造 `Core.agentTools(binding, control)`，只把返回的call接口交给未来执行器/适配器，不暴露Core、控制回调、存储根或人审宿主。当前控制依据只允许明确标识的合成fixture，不构成P2d真实委派或继续执行许可。Agent不写成员草稿、不签发批准、不移动正式采用。
+
+`evidence:p2b`运行本包测试、当前全套、五项现有核心smoke、源码/测试/新脚本语法、真实Chrome零集短片/三集连载比较和独立批准/采用、OS禁原根禁网络恢复及22项隔离变异；结果stdout、进度stderr。新增schema/事务接缝重点验证八进程同键重放、两进程旧head竞争、候选/收据/事件失败回滚、已知v1～v7升级和v8完整恢复；没有修改sidecar/锁策略，不自动重跑旧P0百轮或完整P1f组合。环境要求同P1b；不得跳过Chrome或sandbox-exec。`node docs/evidence/p2b/demo.mjs [新的截图目录]`单独复现UI及恢复；不覆盖已保存initial/development/host/results/governance和截图。供体与历史证据保持原样，check仍仅语法检查。本包不含P2c/P2d/P2e或真实外部调用。
+
+P2c执行合同在 `src/execution.mjs`、`src/mock-executor.mjs`、`tests/execution*.mjs` 与 `docs/evidence/p2c/`。schema v9复用同库Run/WorkItem/Attempt/产物/事件；受信 `Core.executionHost(control)` 不能交给Agent、浏览器或普通JSON CLI，mock只得到准确输入和Attempt限定回调。控制仅接受明确合成依据，不是真实委派、外部调用许可或额度账本；领取私有leaseKey不入查询/收据/日志，备份禁用执行凭据；不写成员草稿、批准或Selection。
+
+`evidence:p2c`运行本包测试、当前全套、五项现有核心smoke、源码/测试/新脚本语法、真实Chrome零Episode/60集局部范围的两次独立进程迭代与关页/服务重开、OS禁原根禁网络恢复、原P2b完整验收、二十轮本包双worker与八进程结果重放、隔离变异。结果stdout、进度stderr。环境要求同P1b；不跳过Chrome/sandbox-exec。`node docs/evidence/p2c/demo.mjs [新的截图目录]`单独复现；不覆盖本包已保存的red/development/initial-validation/host/results/governance、截图或旧证据。测试涉及lease与事务，针对性并发/故障/恢复必跑；没有改旧sidecar/锁策略，不自动重跑旧P0百轮或完整P1f组合。check仍仅语法检查。本包没有P2d真实控制、P2e Codex适配或P2f完整介入恢复。
+
+P2d～P2f控制链源码在 `src/control.mjs`、`src/execution-control.mjs`、`src/controlled-runner.mjs`、`src/codex-protocol.mjs`、`src/codex-executor.mjs`。schema v10同库保存可信合同/覆盖/授权、共享额度、外部运行投影/事件及晚到产物。`controlHost`与`controlledExecutionHost`只给受信本机宿主，不交给Agent/浏览器/普通JSON CLI；模型进程不持Core、lease或人审能力。旧合成接缝继续用于历史验收，不是当前真实许可。
+
+`evidence:p2f`统一验收P2d-01～05/P2e-01～04/P2f-01～05，执行本轮针对性/全套行为、五项smoke、语法、独立进程竞态/故障、OS禁原根禁网络恢复与mock继续、原P2a/P2c完整验收（P2c含P2b）及本轮隔离变异；检查真实Codex证据与源码绑定，常规命令不触发真实模型。源码变动后，先按影响确认实际联调证据是否仍有效，不能拿旧记录冒充新目标。结果只输出stdout、进度stderr；`p2d/p2e/p2f`内所有初验/失败/最终结果保持历史，不覆盖。
+
+真实探针只有显式 `node docs/evidence/p2e/real.mjs --real [--cancel]` 才发起，必须有当前任务对现有账户/合成输入/有限调用的相应授权；脚本使用探测到的CLI及明确授权模型，不换账户/模型/提供方，不改全局Codex配置/代理/凭据。需要macOS sandbox-exec，不能移除隔离来迁就环境。安装标识的已存在有效文件因CLI实现须允许可写打开；探针核对全局关键文件内容未变。硬额度单位是受控提交机会/并发/输入输出字节，CLI内部HTTP重试和金额不伪装为可硬封顶；未知usage/金额为null。取消只证实本地停止，远端未确认保持unknown/cancel_requested。凭据、私有lease和宿主配置不进项目证据/备份。
+
+本轮未修改旧sidecar/SQLite锁策略；对同库控制/事务和备份的风险运行针对性竞态/故障与完整相关P2回归，不机械重跑旧P0百轮或完整P1f组合。P2g界面、P2h质量与P3/P4不在本轮范围。`check`增加五个新源码的语法检查，仍不是lint/build。
+
+P2g工作区适配在 `src/workspace-agent.mjs`、`src/workspace.mjs` 与 `web/`，无新schema或第二事实源。私有配置须显式授予 `controlAgent` / `executeAgent`；旧配置不自动升级权限。HTTP只能运行固定本机mock，不允许传入真实执行器、路径、Core、lease或作者。`workspace:agent-demo`只建临时合成资料并保留供重开，不读取真实资产。
+
+`evidence:p2g`独立验证P2g-01～04：本包接口/真实Chrome短片及多集局部闭环、第二成员并发、接管/收窄/重新委派、准确比较/单独批准采用、关页/浏览器及服务强退重开、v10实际事实禁原根禁网络恢复与恢复后继续；同时运行当前全套、五项核心smoke、相关控制故障/竞态和本包变异。源码/输入绑定且结果只输出stdout，进度stderr；需已有Chrome与macOS sandbox-exec宿主能力，不能跳gate。`node docs/evidence/p2g/demo.mjs [新的截图目录]`可单独复现；本目录初验/失败/最终结果和截图不覆盖。没有修改旧SQLite/sidecar策略，不机械重跑旧P0百轮或P1f整套；不触发真实Codex，不把工程操作结论扩称P2h质量/UI定稿。`check`增查适配器，仍仅语法检查。
+
+治理/文档修改使用Python 3标准库验证：
+
+```sh
+python3 -B docs/evidence/verify.py
+```
+
+该命令检查全部供体文件身份及Markdown本地文件链接，不验证锚点、网络链接、设计语义或产品功能；无供体快照时不能宣称保全通过。不要把新输出重定向覆盖历史 `docs/evidence/baseline/verification.json`。
+
+只有需要复核相应旧行为时才执行：
+
+```sh
+node docs/evidence/writer/probe.cjs
+node docs/evidence/bridge/probe.cjs ../workbench-source-lab/screenwriter_workbench_v1.8.8
+python3 -B docs/evidence/bridge/parse_probe.py ../workbench-source-lab/duanju-gen-enterprise
+```
+
+W/bridge历史Node环境为v22.23.2；parser探针已在Python3.9.6运行。bridge会刷新其合成输出文件，先确认是否确需重跑。视觉原测试需要Python3.10+及临时依赖、清空凭据/禁网络和子进程的隔离设置，**必须先读 `docs/evidence/visual/README.md` 的步骤**，不能在原目录直接跑。文档任务不机械重复供体测试，只有目标/输入/环境变化或新疑点才补对应验证。
+
+## 文档维护纪律
+
+不为一次任务另建报告、handoff或平行版本。新增长期文档前检查现有责任归属，确有独立职责才新增并补此表。状态变更更新CURRENT即可，不联动重写README；更改范围/技术决策/数据合同则按责任表同步。历史 `delivery-review.json` 的文件路径与散列指审计交付时快照，不能为匹配后续治理而重写历史。
+
+预览/临时QA异常不能单独判为产品故障；只有目标环境可复现或有实际可用性受损证据时才修复。范围外问题先报告，不擅自顺手修改。
+
+P2i工程组合入口在 `docs/evidence/p2i/`：`verify.mjs` 运行新增双作品组合/八项对抗、原完整P1f（含P1a～P1e及P0百轮）、P2g及P2f（含P2a/P2c/P2b），不跳过嵌套gate。必须提供新的结果目录；`--local`先执行无需真实联调记录的部分，`--resume`只在实现/合同/测试/验收脚本及环境完全同一散列时复用已完成命令。结果文件不覆盖。P2f可通过 `--real-candidate <路径> --real-cancel <路径>`选择新真实证据，仍逐文件严格绑定当前源码，不放松原成功/取消gate。P2i真实探针固定现有账户Sol/High、每次仅一项合成Attempt，只有当前明确授权且显式`--real`才允许调用；两个模式共需相应授权。常规验收不会发起模型调用。P2h保持deferred与原真人gate，不把P2i工程结果称为完整P2或P3施工许可。
+
+
+P3a双形态Shot在 `src/shots.mjs`、`tests/shots*.mjs` 与 `docs/evidence/p3a/`。schema v11仅加来源/顺序表，复用Core事务与对象版本；专用createShot支持显式项目级/所选Episode，旧createObject/导入Shot保留Episode及未绑定来源状态。来源绑定准确剧本Revision/blob/Unicode码点范围，不跟head或当前组织漂移；不扩Agent工具、浏览器权限或媒体执行。
+
+`evidence:p3a`运行本包测试、当前全套（含相关P0/P1/P2故障及升级）、五项既有核心smoke、语法、原P0c示例/P2f隔离恢复、本包八项临时副本变异。新增可靠性验证包含八进程重放、双写者CAS、v1～v10各四进程首次升级、DDL/来源/顺序/收据/事件故障，以及零Episode/连载的v10旧包和v11新包禁原根禁网络恢复并继续Core操作。需macOS sandbox-exec宿主权限；不跳gate、不运行真实模型或媒体。结果stdout、进度stderr，后续复验使用新结果路径，不覆盖本目录development/host/results/governance。原锁/sidecar未变，不机械重跑P0百轮或P1f/P2i全组合；check只新增shots语法，仍不是lint/build。
+
+
+P3b最小视听合同在 `src/audiovisual.mjs`、受信适配在 `src/workspace-av.mjs`、界面在 `web/av.html` / `web/av.js`。schema v12只新增不可变Document类型/范围登记，结构化av-plan/v1正文沿原text/v1 Revision、候选、人审和Selection；不从JSON自动注册类型或采用。ContextSnapshot加性接受准确人物/地点/造型/声音文字材料，执行目标仍是Document。
+
+```sh
+node --test tests/audiovisual.test.mjs tests/workspace-av.test.mjs
+node docs/evidence/p3b/browser.mjs [新的截图目录]
+node docs/evidence/p3b/demo.mjs
+npm run evidence:p3b
+```
+
+`evidence:p3b`运行本包/当前全套、五项既有核心smoke、语法、双作品真实Chrome方案/人审/mock/重开、OS禁原根禁网络恢复及仅localhost恢复工作区继续、原P3a完整验收（含P0c/P2f恢复回归）和本包隔离变异。需已有Chrome和sandbox-exec宿主权限，不跳gate。针对v12迁移/事务/控制补四进程升级、八进程重放、两进程CAS、DDL/登记/Revision/收据/事件回滚、在途接管及重新委派；不机械重跑P0百轮或P1f/P2i组合。只用临时合成数据；结果stdout、进度stderr，不覆盖p3b已有开发/失败/最终结果或截图。`check`增加相关源码和web脚本，仍只是语法检查。
+
+工作区默认mock；私有项目配置显式 `avCodex:{model,version,reasoningEffort}` 才接现有受信Codex宿主，还须controlAgent/executeAgent和准确单次ProductionAuthorization。常规验收只注入受信fixture，不启动真实CLI/模型。任务未另获明确授权时，不配置真实调用或发送材料；浏览器不接受执行器/模型/路径/作者参数，Agent不能取得人审能力。该页显式保存，无自动草稿；历史返修/保留旧输入人审为显式动作。P3b不代表完整VisualPlan、二进制Asset、媒体执行、播放器、真人创作质量或Alpha就绪。
+
+
+P4a图像工程在 `src/media.mjs`、`src/image-codec.mjs`、`src/image-runner.mjs`、`src/fake-image-provider.mjs`、`src/workspace-images.mjs` 与 `web/images.*`。schema v13仅加不可变批次/需求目标/媒体收据；typed Document清单复用原Revision、AgentCandidate及人审Selection，PNG原字节沿既有内容库。Run/WorkItem/Attempt、共享授权/占额、unknown与取消仍只有原P2事实源。
+
+```sh
+node --test tests/media.test.mjs tests/media-reliability.test.mjs tests/image-adapter.test.mjs tests/workspace-images.test.mjs
+node docs/evidence/p4a/browser.mjs [新的截图目录]
+node docs/evidence/p4a/demo.mjs
+npm run evidence:p4a
+node docs/evidence/p4a/real.mjs
+node docs/evidence/p4a/real.mjs --real --accept-unknown-cost
+```
+
+`evidence:p4a`运行本包/当前全套、五项既有smoke、语法、本包双作品Chrome及OS禁原根禁网络/仅localhost恢复继续、原P3b完整验收（含P3a/P0c/P2f恢复）、本包隔离变异。双worker/八进程接收重放、受理后SIGKILL、cap=1未知占额、v12四进程升级、DDL/批次/落盘接收/候选/收据事件故障按实际风险验证；不机械重跑旧P0百轮或P1f/P2i。结果stdout、进度stderr；只能用新证据路径，不覆盖本包development/results/governance或旧结果。需要已有Chrome与macOS sandbox-exec，不跳gate；check仍仅语法。
+
+工作区图像入口固定fake，不接受远端配置或凭据。`real.mjs`无flag只打印待授权边界，不读凭据、不外发；两个显式flag仍须当前任务另有真实调用授权，并由宿主私有环境提供对应账户的OPENAI_API_KEY，不自动探测/切换账户。真实接缝不自动重试，HTTP失联或查询不支持保持unknown，取消仅本地。常规验收只能注入合成transport；不得把本地PASS表述为P4a-08或Alpha完成。
+
+P4a-09显式本地图片入口在 `src/local-images.mjs`、既有 `workspace-images` 与 `/images`。schema v14加性登记本地准确目标及接收事实，保留v13生成三表与原任务链；Core `receiveLocalImage(command, memberSession, bytes)` 仅给受信本机宿主。浏览器只选显式文件并送同源loopback，来源与许可声明不得冒充provider生成事实；Agent/普通JSON CLI不能接收此私有字节能力。`rejectRevision`沿原可信确认并保留旧采用，再次采用已拒用候选须重新批准。
+
+```sh
+node --test tests/local-images.test.mjs tests/workspace-local-images.test.mjs
+node docs/evidence/p4a09/browser.mjs <新的截图目录>
+node docs/evidence/p4a09/demo.mjs
+npm run evidence:p4a09 -- <新的结果目录>
+```
+
+`evidence:p4a09`运行本包、相关P4a及当前全套（含P2/P3）、五项既有核心smoke、语法、双形态真实Chrome文件选择/候选/人审/宿主进程强退重开、OS禁原根禁网络及仅localhost恢复并继续原接收/人审和旧fake任务，以及本包隔离变异。需要已有Chrome、loopback与macOS sandbox-exec宿主权限，不跳gate。升级fixture剥离新增v14空表以保留其原旧库语义；旧P0～P4a证据/验收脚本不覆盖或重绑定。v13首次升级/DDL、八进程接收重放、双写者CAS、文件写入/fsync/rename、目标/Revision/来源/收据/事件及缺失损坏闭包按实际风险验证；未改变旧锁/sidecar，不机械重跑旧P0百轮/P1f/P2i组合。`check`加查local-images，仍只检查语法。
+
+本包自动验收仅使用明确合成PNG，输出区分工程PASS与真实样例pending。禁止把这些图片或浏览器截图当作真实创作样例；没有两份明确获准材料时完成独立工程验证并保留最终材料gate，不自行寻找、下载或生成替代素材。真实服务始终不调用，原P4a-08保持其历史pending。新结果目录必须不存在；已保存的结果/失败日志/截图不覆盖。
+
+P4b-01 视频在 `src/video.mjs`、`src/video-codec.mjs`、`src/video-runner.mjs`、`src/fake-video-provider.mjs`、`src/workspace-videos.mjs` 与 `web/videos.*`。schema v15 仅加不可变视频目标/批次/接收，原 Run/WorkItem/Attempt/额度/unknown/取消/人审与内容库保持唯一事实源。
+
+```sh
+node --test tests/video*.test.mjs tests/workspace-videos.test.mjs
+node docs/evidence/p4b01/browser.mjs [新的截图目录]
+node docs/evidence/p4b01/demo.mjs
+npm run evidence:p4b01 -- <新的结果目录>
+```
+
+视频需要已有本机 ffmpeg/ffprobe（受信 PATH，或 WORKBENCH_FFMPEG/WORKBENCH_FFPROBE），缺失明确报错，不安装或用伪文件头降级。首版仅静音单流 MP4/H.264/yuv420p、2～640 偶数宽高、1～30 fps、1～300 帧、最长10秒/16 MiB；工作区固定 fake 的两秒小视频。无图片生成前置，未支持图片参考策略，不接受路径/URL/真实 provider/凭据注入。
+
+`evidence:p4b01` 在新目录记录本包、相关 P2/P3/P4a/P4a-09、当前全套、五项核心 smoke、语法、双形态真实 Chrome 比较/拒用/批准采用/重开、混合图像与视频事实的禁原根禁网络/仅localhost恢复，以及临时副本变异。需要 Chrome 和 macOS sandbox-exec 宿主能力，不跳 gate。覆盖双 worker、八进程结果/批次重放、同 head 竞争、受理后 SIGKILL、同授权重试/cap、媒体落盘/事务/DDL 和已填充 v14 四进程升级；未改旧锁/sidecar，不机械重跑 P0 百轮/P1f/P2i。check 新增视频源码/web 语法，仍不是 lint/build。历史验收脚本/日志不覆盖，旧版本测试夹具只剥离新增空表以保持其原版本语义。
+
+视频生成字节为合成工程 fixture，验收分列工程 PASS、真实视频 provider 资格 pending 和 Alpha 未完成。不启用真实服务、不外发作品、不自动继续人声或 P4b-02；真实路径及材料/费用须另获授权。恢复不复制合成供应商账本/凭据，不让 unknown 自动重发；新操作由新本机宿主显式委派/授权。
+
+P4b-02声音在 `src/audio-basis.mjs`、`src/audio.mjs`、`src/audio-codec.mjs`、`src/audio-runner.mjs`、`src/fake-audio-provider.mjs`、`src/local-audio.mjs`、`src/workspace-audio.mjs` 与 `web/audio.*`。schema v16加声音五表，复用原执行/候选/人审/内容/恢复；`media-runner`与`media-reception`收敛固定受信共用接缝。生成沿准确对白/旁白Cue；本地入口仅music/effect/ambience，来源许可不冒充provider。Agent/普通JSON不可获得私有字节接收能力。
+
+```sh
+node --test tests/audio*.test.mjs tests/local-audio.test.mjs tests/workspace-audio.test.mjs tests/workspace-local-audio.test.mjs
+node docs/evidence/p4b02/browser.mjs [新的截图目录]
+node docs/evidence/p4b02/local-browser.mjs [新的截图目录]
+node docs/evidence/p4b02/demo.mjs
+npm run evidence:p4b02 -- <新的结果目录>
+```
+
+验收运行本包、相关P2/P3/P4a/P4b01、当前全套、五项既有smoke、双worker/八进程/已填充v15四进程升级/DDL及媒体事务故障、两形态混合媒体OS隔离恢复和本包变异。原图像/视频浏览器及P2控制恢复仍执行；不机械重跑P0百轮/P1f/P2i。需已有Chrome、ffmpeg/ffprobe、macOS sandbox-exec及已安装`/usr/bin/say`/Tingting。缺少宿主能力不跳gate，不修改产品迁就临时环境。只用合成声音/资料，严禁据此宣称真实TTS资格或Alpha。`check`新增声音及共用代码的语法检查，仍不是lint/build。不覆盖本包development/host/acceptance或旧证据。真实模型/人声/媒体调用与外发仍须另授权；本包停止在P4b-02。
+
+P4b-03百炼适配在 `src/bailian-{contract,transport,wan-adapter,cosy-adapter}.mjs`，沿schema v16与原控制/媒体事实，不加队列。工作区仍固定fake；真实provider默认禁用。北京业务空间ws-bbvmt4369h4054cj，首次冻结wan3.0-video及cosyvoice-v1/longxiaobai仅为资格验证，不是永久生产模型。
+
+```sh
+node --test tests/bailian.test.mjs tests/bailian-transport.test.mjs tests/bailian-probe-authorization.test.mjs
+node docs/evidence/p4b03/demo.mjs
+npm run evidence:p4b03 -- <不存在的新结果目录>
+node docs/evidence/p4b03/verify-free-only.mjs <不存在的新结果目录>
+node docs/evidence/p4b03/real.mjs
+node docs/evidence/p4b03/real.mjs --fixture --video --output <新合成结果目录>
+node docs/evidence/p4b03/real.mjs --fixture --speech --output <另一新合成结果目录>
+node docs/evidence/p4b03/real.mjs --real --video --free-only --user-confirm-free-balance --user-confirm-free-stop-effective --output <新结果目录>
+node docs/evidence/p4b03/real.mjs --real --speech --free-only --user-confirm-free-balance --user-confirm-free-stop-effective --output <另一新结果目录>
+```
+
+本包验收覆盖本包协议/故障、真实探针的两条注入fixture全路径（含隔离恢复/预览且不批准采用）、直接P2/P3/P4a/P4b及全套、五项核心smoke、原视频/声音Chrome、混合媒体OS禁原根禁网络/localhost恢复、P2f恢复和隔离变异；需要已有宿主能力，不跳gate。不改原锁/lease/SQLite schema，不重跑无关P0百轮/P1f/P2i。每次新目录，历史失败结果不覆盖，check仍仅语法。
+
+首次真实调用必须先给用户具体地域/业务空间/模型/接口、两项合成输入/参数、最多各1次、费用及额度风险、私有凭据入口/外发范围摘要并取得明确批准。无flag仅打印边界且不读取Key；两个真实命令仍须当前授权，单个命令只做一种模态且不自动重试/换模型。凭据只由用户设置的DASHSCOPE_API_KEY提供，禁止读取或复制mammoth-brain密钥；签名URL、Key、私有目录不写共享日志。媒体原字节保留，格式不兼容不静默转换。工程Ready不等于两个真实资格PASS，完整本包后停止，不进入P5a或Git历史/发布。
+
+P4b-03当前费用授权仅免费；真实探针须`--free-only`及两项`--user-confirm-*`控制台确认，旧`--accept-unknown-cost`一律拒绝。确认只作为用户声明，不等于程序核验或供应商零费用保证；条件未确认不取Key、不联网、不生成。`verify-free-only.mjs`仅执行费用边界窄修的针对性/相关授权/smoke及两条注入探针隔离恢复，不替代原完整验收器；每次新目录，普通验证不读取真实Key。
+
+P4b-03实测WAV窄兼容在`src/cosy-wav.mjs`；通用`inspectAudio`保持严格，只有持久完成/原流hash证据匹配的CosyVoice v1固定占位头可生成显式派生。接收/备份同时验证原始与派生blob；旧Attempt过期离线接收只保留late，不扩人审或lease能力。
+
+```sh
+node --test tests/cosy-wav.test.mjs
+node docs/evidence/p4b03/recover-wav.mjs <用户明确指定的既有真实结果目录> <不存在的新结果目录>
+node docs/evidence/p4b03/verify-wav.mjs <用户明确指定的既有真实结果目录> <不存在的新结果目录>
+```
+
+两个脚本仅离线读取指定原产物/备份，不读取凭据或启动网络生成。需宿主sandbox-exec；恢复检查禁原目录/禁网络及仅localhost读取。只读原结果，输出不得覆盖，私有输入路径不进入共享证据。verify-wav按音频接收/备份新增原blob风险运行并发、故障、相关回归、smoke和混合/真实字节隔离恢复；不重跑无关阶段组合。
+
+
+P4b-03真实视频窄兼容与封存复验（只读显式本机原产物；无凭据/生成）：
+
+```sh
+node --test tests/video-display.test.mjs tests/wan-download.test.mjs
+node docs/evidence/p4b03/recover-video.mjs <既有私有视频目录> <新私有输出目录>
+node docs/evidence/p4b03/replay-media.mjs <既有视频目录> <既有人声目录> <新私有输出目录>
+node docs/evidence/p4b03/verify-video.mjs <既有视频目录> <既有人声目录> <新私有运行目录> <新公开证据目录>
+node docs/evidence/p4b03/seal.mjs <新私有归档目录> <新公开脱敏目录>
+```
+
+verify-video须宿主sandbox-exec；运行相关codec/域名/授权拒绝、控制媒体故障、smoke及混合/真实字节隔离恢复，无新schema/lease/队列，不机械重跑无关全套/Chrome/P0压力。replay-media是合成协议加真实字节，不是新真实调用资格；两份旧Attempt保持late。seal保全原件并校验私有副本，公开只放hash、脱敏历史及复现脚本，Git排除完整媒体/备份和私有路径原报告；不自动add/commit。真实探针只报告生产技术链，最终资格须独立真人审阅及其后恢复；自动代码不得代签。
+
+
+P4b-03 CosyVoice文字声音设计迁移使用独立`real-cosy35.mjs`；无参数仅输出冻结清单。默认provider禁用，常规验证只注入transport；不读取真实凭据，不上传录音。新增复核命令：
+
+```sh
+node --test tests/cosy35.test.mjs tests/cosy35-authorization.test.mjs
+node docs/evidence/p4b03/real-cosy35.mjs
+node docs/evidence/p4b03/real-cosy35.mjs --fixture --design --output <新私有设计目录>
+node docs/evidence/p4b03/real-cosy35.mjs --fixture --speech [--serial] --voice-result <该设计结果JSON> --voice-id cosyvoice-v3.5-flash-vd-p4b03vd-synthetic --output <新私有合成目录>
+node docs/evidence/p4b03/verify-cosy35.mjs <新私有结果目录> <新公开证据目录> <用户明确给出的原v1失败JSON>
+```
+
+验收器要求Node v22.23.2和macOS sandbox-exec宿主能力，执行文字设计/WS/免费授权拒绝、相关音频/P2/P3/备份回归、五项核心smoke、原混合媒体/控制恢复及新短片/连载四组隔离恢复；不跳内部gate，不机械重跑全套/Chrome/P0百轮。完整试听/音频/SQLite/备份/日志只留私有新目录，公开证据仅适宜结果/散列。音色创建与合成是两份授权，具体参数和只免费确认见[P4b-03](docs/evidence/p4b03/README.md#cosyvoice-v35-flash文字设计迁移)；flag不代替当前会话许可。check增查设计适配和合同，仍只语法。
+
+
+P4b-03当前人声主线为Qwen Flash系统音色HTTP，CosyVoice v3.5设计工程保留但因用户账户无免费额度暂缓。新增命令：
+
+```sh
+node --test tests/qwen-speech.test.mjs tests/qwen-authorization.test.mjs
+node docs/evidence/p4b03/real-qwen.mjs
+node docs/evidence/p4b03/real-qwen.mjs --fixture [--serial] --output <新私有目录>
+node docs/evidence/p4b03/verify-qwen.mjs <新私有结果目录> <新公开证据目录> <用户明确给出的原v1失败JSON>
+```
+
+Qwen验收器运行本包HTTP/原字节/Token/身份/拒绝/仅免费授权和旧Cosy相关协议、117项所选音频/P2/P3/备份回归、五项核心smoke、双形态候选四组OS恢复、原混合媒体/P2控制恢复；需要sandbox-exec宿主能力，不删gate。默认不联网、不读Key；无参数仅输出冻结摘要。真实命令须先另获当前明确授权及本模型免费余额有效足够/用完即停生效确认，见[当前摘要](docs/evidence/p4b03/README.md#qwen-flash当前人声资格主线)。一次POST，下载不带Key、不盲目重新生成，成功停止等真人审阅；禁止自动人审/采用。check增查Qwen两个源码，仍只语法。
+
+
+P4b-03 Qwen实测WAV长度兼容复用`src/wav-lengths.mjs`，Cosy/Qwen封装与完成证据分别保留。窄增量验证命令：
+
+```sh
+node --test tests/qwen-wav.test.mjs tests/cosy-wav.test.mjs tests/qwen-speech.test.mjs
+node docs/evidence/p4b03/recover-qwen-wav.mjs <用户指定原Qwen结果目录> <新私有输出目录>
+node docs/evidence/p4b03/replay-qwen-wav.mjs <用户指定原Qwen结果目录> <新私有输出目录>
+node docs/evidence/p4b03/verify-qwen-wav.mjs <用户指定原Qwen结果目录> <新私有结果目录> <新公开证据目录>
+```
+
+均只读显式原件/备份，不取Key、不真实生成；需宿主sandbox-exec完成禁原根/禁网络及仅localhost恢复。原Attempt只能补late，真实字节合成协议候选不得称真实资格。验收器运行Qwen/Cosy/v3.5/Wan针对性、相关音频/P2/P3/备份回归、五项smoke、8进程重放/回滚/缺源与真实字节恢复；不机械重跑无关压力。新增check覆盖共享算法及Qwen封装。完整媒体/数据库/备份/日志只能写仓库外新私有目录，公开只存结果/hash/脚本；历史不覆盖，真实调用需新的单次仅免费授权。
+
+P5a-01准确EditPlan在 `src/edit-plan.mjs`，初始装配在 `src/edit-compose.mjs`，受信工作区在 `src/workspace-edit.mjs` 和 `web/edit*`。schema v17仅增加不可变类型/范围登记，沿原Document/Revision/Selection；P4接收、执行、provider与SQLite锁/sidecar不改。`/edit`读取计划固定的原素材，正式看片与候选/旧基线预览区分，不将缺视频替为图片。
+
+```sh
+node --test tests/edit-plan.test.mjs tests/edit-reliability.test.mjs tests/workspace-edit.test.mjs
+node docs/evidence/p5a01/browser.mjs [新的截图目录]
+node docs/evidence/p5a01/demo.mjs
+npm run evidence:p5a01 -- <新结果目录>
+```
+
+验收运行本包、当前全套、直接修订/备份/P3/P4/控制回归、五项既有核心smoke、双形态Chrome实际时间及声音、禁原根断网/仅localhost恢复和临时副本变异。新增v17风险验八进程创建重放、双写者CAS、已填充v16四进程升级/DDL失败及登记/Revision/收据/事件回滚。需既有Chrome/sandbox-exec宿主能力；localhost恢复采用隔离宿主和独立Chrome，不能为Chrome私有socket放宽宿主网络gate。结果必须新目录，不覆盖development/acceptance/历史失败和截图；不真实生成/外发、不机械重跑旧P0百轮/P1f/P2i。check增查三个源码及两web脚本，仍仅语法检查。P5a-02时间调整/会话续期与P5a-03真实三模态组合留后续，本包PASS不等于Alpha。
+
+
+P5a-02调整算术在`src/edit-adjust.mjs`，工作区`web/edit.js`的未确认缓冲沿原EditPlan/CAS保存，`review/core/workspace/workspace-cli`增加受信有期限重新进入，无新schema或Agent权限。TTY启动器输入`r 成员序号`获取5分钟一次性原成员链接；HTTP只能消费，不能签发/换成员或扩大actions。凭据和重新进入链接不得进证据；恢复仍禁旧凭据。未确认标签暂存/本机下载不当作权威Revision，显式保存与人审采用分开。
+
+```sh
+node --test tests/edit-adjust.test.mjs tests/edit-adjust-reliability.test.mjs tests/session-reentry.test.mjs
+node docs/evidence/p5a02/browser.mjs [新的截图目录]
+node docs/evidence/p5a02/demo.mjs
+node docs/evidence/p5a02/terminal.mjs
+npm run evidence:p5a02 -- <新结果目录>
+```
+
+验收仅隔离合成媒体，运行本包及原EditPlan、成员/修订/备份/工作区直接回归、当前全套、五项核心smoke、实际Chrome调整时间/声音及实际短期限到期重入、八新会话进程重放/双写者CAS、事务故障和双形态四组隔离恢复。宿主可以缩短测试期限但不得超过原30分钟/5分钟；不得伪造时钟或修改到期行替代真实到期gate。需原Chrome/媒体工具/macOS sandbox-exec，不跳gate；不机械重跑旧P0百轮/P1f/P2i。check新增adjust语法仍非lint/build。所有结果写新目录，保留P5a-01与本包失败证据；无真实调用、真实资产修改、Git历史或P5a-03施工。

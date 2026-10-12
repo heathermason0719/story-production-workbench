@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "aborted": true,
+  "reason": "Actual terminal probe blocked without timeout during HTTP/pipe exchange; terminated only this run synthetic processes, preserving available logs and directory. No historical gates skipped. Will rerun entire verifier with corrected bounded probe in a new directory.",
+  "stdoutSha256": "ab5f430965a1036dd9a23371aa1f0b64cabe5c39854ee182e4a6a3e009d127a2",
+  "stderrSha256": "7cc388163c709f4418a98ad642239df9f37a16b1b12cb60e8882be784d17c358",
+  "terminalScriptSha256": "4ab28895902ada40f5ab73ea9328f5f599b7979676c5ef5dd640bc9521361bb9",
+  "terminalHostSha256": "12e743ac8612241d11d378138f396eb21fd1728f9eccd6fddbd14a6f445dd4d8"
+}

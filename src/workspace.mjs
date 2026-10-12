@@ -1,3 +1,4 @@
+import { workspaceReuse } from './workspace-reuse.mjs';
 import { workspaceEdit } from './workspace-edit.mjs';
 import { workspaceAudio } from './workspace-audio.mjs';
 import { workspaceVideos } from './workspace-videos.mjs';
@@ -42,9 +43,12 @@ function validatePolicy(policy) {
   return actorIds;
 }
 const resources={
+  '/reuse':['../web/reuse.html','text/html; charset=utf-8'],
+  '/reuse.js':['../web/reuse.js','text/javascript; charset=utf-8'],
   '/edit':['../web/edit.html','text/html; charset=utf-8'],
   '/edit.js':['../web/edit.js','text/javascript; charset=utf-8'],
   '/edit-compose.mjs':['./edit-compose.mjs','text/javascript; charset=utf-8'],
+  '/edit-adjust.mjs':['./edit-adjust.mjs','text/javascript; charset=utf-8'],
   '/edit-player.js':['../web/edit-player.js','text/javascript; charset=utf-8'],
   '/':['../web/workspace.html','text/html; charset=utf-8'],
   '/audio':['../web/audio.html','text/html; charset=utf-8'],
@@ -61,7 +65,8 @@ const resources={
 
 // Operator-launched local member-capability host. No arbitrary command, actor,
 // filesystem, SQL, session-minting or approval-token route is exposed.
-export async function startWorkspace({root,policy,avRuntime}) {
+export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sessionLifetimeMs,reentryLifetimeMs=5*60*1000}) {
+  if(!Number.isSafeInteger(reentryLifetimeMs)||reentryLifetimeMs<1||reentryLifetimeMs>5*60*1000)fail('INVALID_WORKSPACE_POLICY');
   const actorIds=validatePolicy(policy);policy=structuredClone(policy);
   const identities=new Map(),accesses=new Map(),pending=new Map(),core=new Core(root);
   const cookieName='workbench_'+token().slice(0,12);
@@ -71,10 +76,10 @@ export async function startWorkspace({root,policy,avRuntime}) {
       const actions=p.access?.find(a=>a.actorId===actorId)?.actions??(p.access?null:allActions);
       if(!actions)continue;
       core.query({projectId:p.projectId,type:'branch',branchId:p.branchId});
-      const host=new Core(root,{members:p.members,confirm:()=>{throw new Error('UI_CONFIRMATION_REQUIRED');}});
+      const host=new Core(root,{members:p.members,confirm:()=>{throw new Error('UI_CONFIRMATION_REQUIRED');},...(sessionLifetimeMs===undefined?{}:{sessionLifetimeMs})});
       entries.set(p.projectId,{...p,actorId,actions,session:host.openReviewSession(p.projectId,actorId)});
     }
-    identities.set(token(),{actorId,entries});
+    identities.set(token(),{actorId,entries,expiresAt:Date.now()+30*60*1000});
   }
   const agent=workspaceAgent(core,policy.projects);
   const av=workspaceAV(core,policy.projects,avRuntime);
@@ -82,6 +87,7 @@ export async function startWorkspace({root,policy,avRuntime}) {
   const audio=workspaceAudio(core,policy.projects);
   const videos=workspaceVideos(core,policy.projects);
   const edit=workspaceEdit(core);
+  const reuse=workspaceReuse(core,reuseSources);
   let origin;
   const command=(e,type,payload,commandId=newId())=>({projectId:e.projectId,commandId,type,expectedVersion:null,payload});
   function cancel(reviewId) {
@@ -94,6 +100,16 @@ export async function startWorkspace({root,policy,avRuntime}) {
     function scope(p) {const e=entry(p.projectId);id(p.objectId);core.query({projectId:p.projectId,type:'document',objectId:p.objectId});return e;}
     function allow(e,action){if(!e.actions.includes(action))fail('ACTION_NOT_ALLOWED');}
 
+    if(path==='/api/session'){
+      keys(p,[],[]);
+      return {actorId,projects:[...entries.values()].map(e=>{
+        const host=new Core(root,{members:e.members,confirm:()=>{}});
+        try{return {projectId:e.projectId,actions:e.actions,...host.inspectReviewSession(e.projectId,e.session)};}
+        catch(error){return {projectId:e.projectId,actions:e.actions,invalid:true,code:error.code??'INVALID_MEMBER_SESSION'};}
+      })};
+    }
+
+    if(path.startsWith('/api/reuse-'))return reuse.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/edit-'))return edit.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/audio-'))return audio.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/video-'))return videos.api(path,p,entry(p.projectId));
@@ -184,8 +200,21 @@ export async function startWorkspace({root,policy,avRuntime}) {
       let p;try {p=JSON.parse(Buffer.concat(chunks).toString('utf8'));} catch {fail('INVALID_JSON');}
       if(req.url==='/api/connect') {
         keys(p,['key'],['key']);const next=identities.get(p.key);if(!next)fail('FORBIDDEN');
+        if(next.expiresAt<=Date.now())fail('REENTRY_LINK_EXPIRED');
         if(identity&&identity.actorId!==next.actorId)fail('SESSION_MEMBER_MISMATCH');
-        const credential=token();accesses.set(credential,next);
+        let connected=next;
+        if(next.reentry){
+          const entries=new Map();
+          for(const [projectId,e] of next.entries){
+            const host=new Core(root,{members:e.members,confirm:()=>{},...(sessionLifetimeMs===undefined?{}:{sessionLifetimeMs})});
+            entries.set(projectId,{...e,session:host.reenterReviewSession(projectId,next.actorId)});
+          }
+          connected={actorId:next.actorId,entries};
+          // Consume once, invalidate old access and pending confirmations.
+          for(const [key,value] of identities)if(value.actorId===next.actorId)identities.delete(key);
+          for(const [key,value] of accesses)if(value.actorId===next.actorId){for(const [reviewId,r] of pending)if(r.access===key)cancel(reviewId);accesses.delete(key);}
+        }
+        const credential=token();accesses.set(credential,connected);
         res.setHeader('Set-Cookie',`${cookieName}=${credential}; HttpOnly; SameSite=Strict; Path=/`);send(200,{ok:true});return;
       }
       send(200,{ok:true,result:await api(req.url,p,identity,access)});
@@ -197,7 +226,15 @@ export async function startWorkspace({root,policy,avRuntime}) {
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
   origin=`http://127.0.0.1:${server.address().port}`;
   const sessions=[...identities].map(([key,i])=>({actorId:i.actorId,url:origin+'/#'+key}));
-  return {url:sessions[0].url,sessions,close:async()=>{
+  return {url:sessions[0].url,sessions,issueReentry:actorId=>{
+    // Only the operator receives this closure; there is no HTTP mint route.
+    const original=sessions.find(s=>s.actorId===actorId);if(!original)fail('NOT_PROJECT_MEMBER');
+    const known=[...accesses.values(),...identities.values()].find(i=>i.actorId===actorId);
+    if(!known)fail('NOT_PROJECT_MEMBER');
+    for(const [key,i] of identities)if(i.actorId===actorId&&i.reentry)identities.delete(key);
+    const key=token(),expiresAt=Date.now()+reentryLifetimeMs;identities.set(key,{actorId,entries:known.entries,reentry:true,expiresAt});
+    return {actorId,url:origin+'/edit#'+key,expiresAt};
+  },close:async()=>{
     await images.close();
     await videos.close();
     await audio.close();

@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { readFileSync,writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { Core } from '../../../src/core.mjs';
+import { hash } from '../../../src/contracts.mjs';
+import { createBackup } from '../../../src/backup.mjs';
+import { facts,contentBytes } from '../../../tests/p0d-support.mjs';
+import { creatorTools } from '../../../src/creator-tools.mjs';
+const config=JSON.parse(readFileSync(process.argv[2])),out=[],report=[];
+for(const file of JSON.parse(readFileSync(join(config.privateRoot,'complete-index-v2.json')))){const e=JSON.parse(readFileSync(file)),label=e.serial?'serial':'short',cfg=JSON.parse(readFileSync(join(config.privateRoot,label+'-continue-tools.json'))),core=new Core(e.root),q=(type,p={})=>core.query({projectId:e.projectId,type,...p}),first=JSON.parse(readFileSync(join(config.privateRoot,label+'-continue-result-1.jsonl'))).result,second=JSON.parse(readFileSync(join(config.privateRoot,label+'-continue-result-2.jsonl')).toString().trim().split('\n').at(-1)).result;
+ assert.equal(first.status,'accepted');assert.equal(second.status,'accepted');assert.deepEqual(q('revision',{revisionId:second.revisionId}).parentRevisionIds,[first.revisionId]);assert.equal(q('branchObject',{branchId:e.branchId,objectId:cfg.binding.documentId}).selection,e.binding.expectedHead);const status=await creatorTools({core,binding:cfg.binding,policy:cfg.policy}).call({tool:'status',arguments:{}});assert.equal(status.budget.remaining,0);assert.equal(status.writeBlocked,'CONTROL_ITERATION_LIMIT');assert.deepEqual(q('editPlan',{branchId:e.branchId,objectId:e.objectId}),e.edit);
+ const backup=join(config.privateRoot,label+'-final-backup');createBackup({root:e.root,projectId:e.projectId,destination:backup});const expected={...e,backup,creatorPolicy:cfg.policy,binding:cfg.binding,toolsFile:join(config.privateRoot,label+'-continue-tools.json'),tables:facts(e.original),blobs:contentBytes(e.original)},expectedFile=join(config.privateRoot,label+'-final-expected.json');writeFileSync(expectedFile,JSON.stringify(expected),{flag:'wx',mode:0o600});out.push(expectedFile);report.push({serial:e.serial,first,second,actualCurrentCodexContinuousRevision:true,remaining:0,writeBlocked:status.writeBlocked,oldSelectionAndEditPreserved:true,retainedTables:Object.keys(expected.tables).length,retainedBlobs:Object.keys(expected.blobs).length,finalBackupManifestSha256:hash(readFileSync(join(backup,'manifest.json'))),newModelAndProviderCalls:0});
+}writeFileSync(join(config.privateRoot,'final-index.json'),JSON.stringify(out),{flag:'wx'});console.log(JSON.stringify({passed:true,scenarios:report},null,2));

@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>声音候选工作区</title><link rel="stylesheet" href="/workspace.css"><script src="/audio.js" defer></script></head><body>
+<header><h1>声音候选</h1><nav><a href="/reuse">准确媒体复用</a> · <a href="/">文字工作区</a> · <a href="/videos">视频候选</a> · <a href="/av">视听方案</a> · <a href="/edit">连续看片</a></nav></header><main>
+<p>本机离线人声引擎产生对白 / 旁白；音乐、音效和环境声由显式本地 WAV 文件接收。接收 / 生成、预览、人审和正式采用分别记录。</p>
+<label>作品 <select id="project"></select></label><button id="refresh">刷新事实</button><p id="status" role="status"></p>
+<section><h2>从已采用需求建立批次</h2><select id="plan"></select><label>相对 Cue 首镜头起点（毫秒）<input id="startMs" type="number" min="0" value="0"></label><label>预期时长（毫秒）<input id="durationMs" type="number" min="1" value="1500"></label><div id="requirements"></div><button id="create">建立所选需求批次</button></section>
+<section><h2>接收本地声音</h2><p>选择上方已采用方案，再选择准确非人声 Cue。文件仅传到本机作品后台。支持 WAV PCM16、单/双声道、8/16/22.05/24/32/44.1/48 kHz，最长60秒、最大16 MiB；保留原字节。接收者不等于原作者。</p>
+<label>准确需求 <select id="localRequirement"></select></label>
+<label>本地声音 <input id="localFile" type="file" accept="audio/wav,.wav"></label>
+<audio id="localPreview" controls hidden></audio>
+<label>来源说明 <input id="localDescription" maxlength="200"></label>
+<label>原作者 / 生成方（未知留空）<input id="localCreator" maxlength="200"></label>
+<label>来源渠道（未知留空）<input id="localOrigin" maxlength="200"></label>
+<label>使用许可依据 <input id="localPermission" maxlength="200"></label>
+<label><input id="localConsent" type="checkbox">我明确选择此文件，并确认获准用于此作品</label>
+<button id="localReceive">接收为新候选 / 局部替换</button><p>传输失败可重试同一请求；刷新后先核对已接收候选。旧声音及旧采用保留。</p>
+<div id="localCandidates"></div></section>
+<section><h2>合成批次与授权</h2><select id="batch"></select><div id="targets"></div><p id="bounds"></p>
+<button id="delegate">委派所选需求</button><button id="authorize">授权本机生成</button><button id="start">开始 / 局部重做</button><button id="takeover">接管所选需求</button><button id="cancel">取消所选需求</button><div id="runs"></div></section>
+<section><h2>候选并列比较</h2><p>先选中准确候选，再分别批准和采用；旧候选始终保留。</p><div id="candidates"></div></section>
+<dialog id="review"><h2>确认准确声音修订</h2><pre id="reviewText"></pre><button id="confirm">确认此决定</button><button id="dismiss">暂不确认</button></dialog>
+</main></body></html>

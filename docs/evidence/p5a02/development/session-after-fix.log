@@ -1,0 +1,25 @@
+TAP version 13
+# (node:74634) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Actual bounded session expiry, trusted re-entry, revoked membership and insertion failure
+ok 1 - Actual bounded session expiry, trusted re-entry, revoked membership and insertion failure
+  ---
+  duration_ms: 99.602205
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=26
+# Subtest: Workspace re-entry is single-use, expiring, bound to member and configured actions
+ok 2 - Workspace re-entry is single-use, expiring, bound to member and configured actions
+  ---
+  duration_ms: 404.215332
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 671.704594
