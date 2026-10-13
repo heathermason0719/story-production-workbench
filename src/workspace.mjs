@@ -11,6 +11,7 @@ import { keys, id, fail } from './contracts.mjs';
 import { token, validateReviewHost } from './review.mjs';
 import { workspaceAgent } from './workspace-agent.mjs';
 import { workspaceNavigation } from './workspace-navigation.mjs';
+import { workspaceMaterials } from './workspace-materials.mjs';
 
 export function readWorkspacePolicy(path) {
   const stat=lstatSync(path);
@@ -44,6 +45,8 @@ function validatePolicy(policy) {
   return actorIds;
 }
 const resources={
+  '/materials':['../web/materials.html','text/html; charset=utf-8'],
+  '/materials.js':['../web/materials.js','text/javascript; charset=utf-8'],
   '/overview':['../web/overview.html','text/html; charset=utf-8'],
   '/overview.js':['../web/overview.js','text/javascript; charset=utf-8'],
   '/navigation.js':['../web/navigation.js','text/javascript; charset=utf-8'],
@@ -96,6 +99,7 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sess
   const edit=workspaceEdit(core);
   const reuse=workspaceReuse(core,reuseSources);
   const navigation=workspaceNavigation(core);
+  const materials=workspaceMaterials(core);
   let origin;
   const command=(e,type,payload,commandId=newId())=>({projectId:e.projectId,commandId,type,expectedVersion:null,payload});
   function cancel(reviewId) {
@@ -118,6 +122,7 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sess
     }
 
     if(path==='/api/navigation')return navigation.api(path,p,entry(p.projectId));
+    if(path.startsWith('/api/material-'))return materials.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/reuse-'))return reuse.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/edit-'))return edit.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/audio-'))return audio.api(path,p,entry(p.projectId));
@@ -166,11 +171,20 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sess
       return core.executeHumanRevision(command(e,'createRevision',{objectId:p.objectId,branchId:e.branchId,expectedHead:p.expectedHead,parentRevisionIds:p.expectedHead?[p.expectedHead]:[],content:{schema:'text/v1',text:p.text},inputs},p.commandId),e.session);
     }
     if(path==='/api/review') {
-      keys(p,['projectId','objectId','revisionId','expectedSelection','reason','action','baseline'],['projectId','objectId','revisionId','expectedSelection','reason','action']);const e=scope(p);
+      keys(p,['projectId','objectId','revisionId','expectedSelection','reason','action','baseline','commandId'],['projectId','objectId','revisionId','expectedSelection','reason','action']);const e=scope(p);
+      if(p.commandId!==undefined)id(p.commandId);
+      if(p.commandId!==undefined){
+        // A resolved identifier cannot issue another member's apparent decision.
+        let after=0;
+        for(;;){const rows=core.query({projectId:e.projectId,type:'events',after,limit:200}),event=rows.find(x=>x.commandId===p.commandId);
+          if(event){if(event.result.actorId!==e.actorId)fail('ACTION_NOT_ALLOWED');fail('REVIEW_ALREADY_APPLIED');}
+          if(rows.length<200)break;after=rows.at(-1).sequence;
+        }
+      }
       if(!['approveRevision','adoptRevision','rejectRevision'].includes(p.action)) fail('INVALID_REVIEW_ACTION');
       allow(e,p.action==='rejectRevision'?'approveRevision':p.action);
       if(pending.size>=32) fail('TOO_MANY_PENDING_REVIEWS');
-      const c=command(e,p.action,{branchId:e.branchId,objectId:p.objectId,revisionId:p.revisionId,expectedSelection:p.expectedSelection,baseline:p.baseline??'current',reason:p.reason});
+      const c=command(e,p.action,{branchId:e.branchId,objectId:p.objectId,revisionId:p.revisionId,expectedSelection:p.expectedSelection,baseline:p.baseline??'current',reason:p.reason},p.commandId);
       const reviewId=newId();let view,challenge,release;
       const host=new Core(root,{members:e.members,confirm:(v,c)=>{view=v;challenge=c;return new Promise(resolve=>{release=resolve;});}});
       const completion=host.confirmReview(c,e.session).then(approvalToken=>host.execute({...c,approvalToken}));

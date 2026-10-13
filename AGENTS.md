@@ -412,3 +412,13 @@ npm run evidence:ux02a -- <新结果目录>
 ```
 
 验收为本包行为、直接AV/来源/导航/修订/工作区/媒体/看片/控制/会话回归、五项既有核心smoke、语法、实际Chrome双形态/局部/历史/同名/跨镜头/重复台词/缺失过时素材/权限/来源和准确返回/未确认刷新同键重试，以及原UX-01重入与深链专项。使用临时合成资料、独立Chrome和原本机媒体工具；外层沙箱禁loopback时在允许的宿主跑相同命令，不改产品/跳gate。所有结果写新目录，旧证据与供体不覆盖；check仍仅语法。未改存储/事务/锁/lease，不机械运行P0百轮/P1f/P2i；本包不启动真实供应商或后续UX-02b/03/04。AV的sessionStorage只作绑定成员/作品/准确版本的未确认标签缓冲，不是权威草稿或跨设备/关闭标签保证。
+
+UX-02b统一审阅在`src/workspace-materials.mjs`和`web/materials.*`，聚合原登记/候选/可信决定/Selection及准确旧计划；无新schema、候选库、provider或自动采用。原review可携commandId，失联只读核对原事件/准确成员决定，未落账需再次可信确认。意见与原请求的本标签暂存不保存确认凭据，不成为生成参数或作品草稿。
+
+```sh
+node --test tests/workspace-materials.test.mjs
+node docs/evidence/ux02b/browser.mjs <新截图与结果目录>
+npm run evidence:ux02b -- <新结果目录>
+```
+
+验收仅本机合成双形态/局部素材、独立Chrome配置，运行本包/原媒体接收/候选/人审/采用/看片及导航/会话/控制直接回归、五项既有smoke、语法、真实Chrome多来源/同名/旧方案/实际预览与比较、单目标mock返修、拒用重批、两成员定序冲突、失联原请求核对与自然到期重入、异常字节/权限及准确返回/重开。原UX-02a Chrome和原UX-01深链/重入专项保持完整gate。需要原Chrome与本机媒体工具；沙箱禁loopback时在宿主运行同一命令。新目录不覆盖旧失败/截图/证据，check仅增加相关语法检查；未改schema/事务/锁/lease/备份，不机械重跑P0百轮/P1f/P2i。无真实模型/媒体调用或材料外发，停在UX-02b，不扩称UX-03/04或P2h真人验收。

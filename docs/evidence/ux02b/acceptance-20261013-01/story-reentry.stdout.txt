@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "gates": {
+    "expiredWritesBlocked": true,
+    "cleanStoryControlsRestored": true,
+    "editAndVersionSave": true,
+    "historicalFork": true,
+    "independentHistoricalApproveAdopt": true
+  },
+  "afterReentry": {
+    "objectId": "02491bbc-57e5-40ee-8afd-45d543f3a868",
+    "revisionId": "6b109f30-8635-4c4d-9d84-c49c79f4b0a1",
+    "editorReadOnly": false,
+    "editorDisabled": false,
+    "saveDisabled": true,
+    "approveDisabled": false,
+    "adoptDisabled": false,
+    "forkDisabled": false
+  }
+}

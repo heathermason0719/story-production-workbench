@@ -1,0 +1,56 @@
+TAP version 13
+# (node:60533) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UX02b comparison and exact demand return URL preserves two independent targets and rejects forged locations
+ok 1 - UX02b comparison and exact demand return URL preserves two independent targets and rejects forged locations
+  ---
+  duration_ms: 3.038761
+  type: 'test'
+  ...
+# Subtest: UX02b read-only projection groups exact registered need, preserves independent adoption/source/history and bytes
+not ok 2 - UX02b read-only projection groups exact registered need, preserves independent adoption/source/history and bytes
+  ---
+  duration_ms: 15746.468851
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-materials.test.mjs:17:1'
+  failureType: 'testCodeFailure'
+  error: 'LOCAL_IMAGE_TARGET_EXISTS'
+  code: 'LOCAL_IMAGE_TARGET_EXISTS'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    executeLocalImage (file:///Users/xiaobaimac/Developer/story-production-workbench/src/local-images.mjs:38:239)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:502:18)
+    Core.receiveLocalImage (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:431:25)
+    ux02bFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/ux02b-fixture.mjs:41:24)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-materials.test.mjs:18:11)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: UX02b trustworthy independent review, reject/reapprove, CAS and member-bound lost response resolution
+not ok 3 - UX02b trustworthy independent review, reject/reapprove, CAS and member-bound lost response resolution
+  ---
+  duration_ms: 15568.983088
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-materials.test.mjs:41:1'
+  failureType: 'testCodeFailure'
+  error: 'LOCAL_IMAGE_TARGET_EXISTS'
+  code: 'LOCAL_IMAGE_TARGET_EXISTS'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    executeLocalImage (file:///Users/xiaobaimac/Developer/story-production-workbench/src/local-images.mjs:38:239)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:502:18)
+    Core.receiveLocalImage (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:431:25)
+    ux02bFixture (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/ux02b-fixture.mjs:41:24)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-materials.test.mjs:42:11)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 1
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 31485.610683

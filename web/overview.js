@@ -7,6 +7,7 @@ function renderCards(container,items,kind){
  container.replaceChildren();
  for(const item of items){const card=el('article','');card.className='overview-card';card.dataset.itemKind=kind;card.dataset.objectId=item.objectId??'';card.dataset.revisionId=item.revisionId??'';
   const metadata=data.objects.find(o=>o.objectId===item.objectId),type=types[item.type??metadata?.type]??'作品内容',title=item.name??metadata?.name??item.label??'待核对事项';
+  if(metadata?.materialLocation){const review=el('a','比较与审阅此准确素材');review.className='overview-open';review.href=navigation.href('/materials',{objectId:item.objectId,revisionId:item.revisionId??null,...metadata.materialLocation});card.append(review);}
   const label=el('span',type);label.className='overview-type';const heading=el('h3',title),identity=el('p',`对象 ${shortId(item.objectId)}${item.revisionId?' · 版本 '+shortId(item.revisionId):''}`);identity.className='overview-id';
   const episode=data.episodes.find(e=>e.objectId===(item.episodeId??metadata?.episodeId));card.append(label,heading,identity,el('p',episode?`${episode.name} · ${shortId(episode.objectId)}`:'作品级内容 · 无分集归属'));
   if(kind==='pending')card.append(el('p',item.runId?'执行产物已保存 · 等待准确人审':'候选已保存 · 无关联后台执行记录'));

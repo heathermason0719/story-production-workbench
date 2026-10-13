@@ -1,0 +1,49 @@
+TAP version 13
+# P0A_ASSERTIONS=14
+# (node:97687) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: duplicate display numbers across projects never become identity or cross-project access
+ok 1 - duplicate display numbers across projects never become identity or cross-project access
+  ---
+  duration_ms: 33.667764
+  type: 'test'
+  ...
+# Subtest: command replay is canonical, durable and payload-bound, with per-project keys
+ok 2 - command replay is canonical, durable and payload-bound, with per-project keys
+  ---
+  duration_ms: 27.887529
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=20
+# (node:97688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: event failure rolls back approval use and all adopted facts; same signed command then succeeds
+ok 3 - event failure rolls back approval use and all adopted facts; same signed command then succeeds
+  ---
+  duration_ms: 44.285971
+  type: 'test'
+  ...
+# Subtest: immutable content and decision history survive reopen; corrupt or missing blobs cannot be adopted
+ok 4 - immutable content and decision history survive reopen; corrupt or missing blobs cannot be adopted
+  ---
+  duration_ms: 39.832542
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=8
+# (node:97689) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: candidate, preview, approval and adoption remain independent; old content survives rollback
+ok 5 - candidate, preview, approval and adoption remain independent; old content survives rollback
+  ---
+  duration_ms: 92.206283
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 232.063249

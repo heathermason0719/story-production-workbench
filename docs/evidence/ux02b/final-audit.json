@@ -1,0 +1,187 @@
+{
+  "schema": "ux02b-final-audit/v1",
+  "engineeringPassed": true,
+  "requirements": {
+    "unified_exact_need_multisource_identity_and_history": [
+      "targeted test 2",
+      "Chrome dual-work comparison",
+      "Chrome wrong comparison/standalone need"
+    ],
+    "review_status_and_independent_selection": [
+      "targeted test 2/3",
+      "Chrome reject/reapprove/two-members/historical adoption"
+    ],
+    "actual_image_video_audio_preview_and_compare": [
+      "Chrome dual-work media playback observations and screenshots"
+    ],
+    "readable_trusted_member_review_and_adoption_impact": [
+      "Chrome approval/adoption summaries",
+      "targeted test 3 CAS/member-bound resolution"
+    ],
+    "same_frozen_retry_vs_upstream_revision_and_authorization": [
+      "Chrome sameFrozenTargetLocalRetryOnly",
+      "Chrome upstreamChangeExactSchemeReturn",
+      "current original production endpoints"
+    ],
+    "return_location_reload_reopen_restart": [
+      "Chrome exact return, original shot/cue, dual slots, authority restart"
+    ],
+    "unconfirmed_input_conflict_unknown_response_expiry_and_permissions": [
+      "Chrome conflict, lost confirmation, offline read, different-location recovery, expiry/reentry, readonly"
+    ],
+    "original_reception_candidate_review_adoption_playback": [
+      "157 direct regressions",
+      "UX-01 media Chrome 10 gates",
+      "UX-02a Chrome 19 gates",
+      "UX-01 four expiry/deep-link modes"
+    ],
+    "engineering_report_screenshots_failure_retention_and_commands": [
+      "docs/evidence/ux02b/README.md",
+      "acceptance/results.json and raw stdout/stderr",
+      "all prior raw evidence retained"
+    ],
+    "no_second_candidate_db_auto_adoption_real_calls_or_later_ux": [
+      "current source diff",
+      "same schema18 original Core and bounded mocks",
+      "Chrome browsePreviewDoNotWrite"
+    ],
+    "current_source_matches_evidence": [
+      "219 source file hashes equal"
+    ],
+    "current_document_links_and_donor_boundary": [
+      "governance-final.json: local links valid, known historical donor .DS_Store differences explicitly not PASS"
+    ]
+  },
+  "acceptance": "docs/evidence/ux02b/acceptance-20261013-01/results.json",
+  "currentBoundSourceCount": 219,
+  "currentBoundSourceChanges": [],
+  "historicalEvidenceChanges": [],
+  "intentionallyUpdatedMutableIndexes": [
+    "docs/evidence/README.md",
+    "docs/evidence/ux02b/README.md"
+  ],
+  "headUnchanged": true,
+  "requiredChromeGates": [
+    "shortMultiSourceExactComparisonMediaReload",
+    "serialLocalMultiSourceExactComparisonMediaReload",
+    "browsePreviewDoNotWrite",
+    "originalShotAndCueSurviveForwardReturn",
+    "zeroAssociatedSoundNeedReadable",
+    "invalidComparisonDoesNotPickCandidate",
+    "exactReceptionRepairReturn",
+    "upstreamChangeExactSchemeReturn",
+    "sameFrozenTargetLocalRetryOnly",
+    "rejectReapproveTwoMembersAndHistoricalAdoption",
+    "concurrentReviewKeepsExactRequestAndNotes",
+    "lostConfirmationReloadReconcileOnce",
+    "unconfirmedOpinionAndConnectionPreserved",
+    "differentLocationRecoversOriginalOpinion",
+    "unreadableCandidateNoFallback",
+    "readonlyBrowseWithoutHumanRights",
+    "responsiveAndKeyboard",
+    "authorityRestartExactComparison",
+    "naturalExpiryReentryPreservesOpinion"
+  ],
+  "screenshots": {
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/comparison-1280.png": {
+      "sha256": "4fa5628dce95a7d618e6aa6499b3ab6a7994c7b25f13bb59b352926fed47523e",
+      "width": 1280,
+      "height": 2323
+    },
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/comparison-1440.png": {
+      "sha256": "527ff61062626c77ff0bc470151cab171b206d1ffeccc67cc3a87115636fec1c",
+      "width": 1440,
+      "height": 2215
+    },
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/comparison-390.png": {
+      "sha256": "f4df6f6a3c36830a0caefeef2abdf99098c0ff87bba40106486e041236d27244",
+      "width": 390,
+      "height": 4493
+    },
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/creator-readable-approval.png": {
+      "sha256": "977245496fc629fae573173ea2c760574bfaf8c1ca3e0bcc37272cb83b05c6b9",
+      "width": 1200,
+      "height": 1000
+    },
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/lost-confirmation-reconciled.png": {
+      "sha256": "62255c33bfde70ea037948b8e7161a6f2b9a6841ffa0c7e981dfa8c6c2349c6e",
+      "width": 1200,
+      "height": 2345
+    },
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/natural-expiry-notes.png": {
+      "sha256": "fdfe616dd10b5aa70e5a8afacaffbd8453e1ed2a9c575bc36a61463d5e7fa96d",
+      "width": 390,
+      "height": 4885
+    },
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/second-member-adoption.png": {
+      "sha256": "c665f57e1724263d1a0587052f13c8543a6fe62f0810983e6d56e123f174f6cd",
+      "width": 1200,
+      "height": 1000
+    },
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/selected-target-local-retry.png": {
+      "sha256": "005a8f0e57733f071219a098b4b2938f5a6ca2c825e6b390f8ad0c6b67c14e65",
+      "width": 1200,
+      "height": 2540
+    },
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/serial-image-comparison.png": {
+      "sha256": "d49a39b3ea3bb3d697a0acbdb5a91e98e5c49a6b6d49074d4ca01ce559482ea4",
+      "width": 1200,
+      "height": 2345
+    },
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/serial-independent-audio.png": {
+      "sha256": "5c437311c5a51e1ed03b2dbca1da02c89b692248e41979702d4929b6798a8ff1",
+      "width": 1200,
+      "height": 2017
+    },
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/serial-video-reuse.png": {
+      "sha256": "a6909ddbc17c2353c2bbb2226ea5b78bbe4c0fb48a2e9cc2d665c44e7126546f",
+      "width": 1200,
+      "height": 2151
+    },
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/short-image-comparison.png": {
+      "sha256": "d38e75c28299a55d6f51f5929f7836577d87c167b950a596c529cc7a0d0b28c8",
+      "width": 1440,
+      "height": 2259
+    },
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/short-independent-audio.png": {
+      "sha256": "3c9885116be070457a0308e9b2773d889ba354cb43d971709a69fafa07eef1dd",
+      "width": 1200,
+      "height": 2017
+    },
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/short-video-reuse.png": {
+      "sha256": "5449ddecccf5a2840307c4ff51cd935cef50870bbf6e606d0830c39b13e5ec95",
+      "width": 1200,
+      "height": 2151
+    },
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/standalone-sound-need.png": {
+      "sha256": "2d02e78da10279cfdd041808d46d261e6ba6f3b035ca9b05fb64a7e7bffad1c0",
+      "width": 1200,
+      "height": 1117
+    },
+    "docs/evidence/ux02b/acceptance-20261013-01/screenshots/unreadable-exact-candidate.png": {
+      "sha256": "e5dc8cf1abc87acb7c6559adc99d9e69fb7a805c1b126a14b46a5ee79fdd17b7",
+      "width": 1200,
+      "height": 2345
+    }
+  },
+  "localMarkdownLinksChecked": 989,
+  "localMarkdownLinksPassed": true,
+  "fullDonorPreservationPassed": false,
+  "knownDonorDifference": [
+    {
+      "source_changed": ".DS_Store",
+      "field": "sha256"
+    },
+    {
+      "source_changed": ".DS_Store",
+      "field": "mtime_ns"
+    }
+  ],
+  "remainingBoundaries": [
+    "P2h two-human/long-term quality",
+    "dense long-series capacity",
+    "UX-03/04",
+    "real supplier/free-prompt generation",
+    "closed-tab/cross-device unconfirmed buffer guarantee"
+  ]
+}

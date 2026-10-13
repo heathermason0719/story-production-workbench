@@ -57,6 +57,7 @@ export function createAVBrowser({navigation,onError,onEdit,canSelect}){
         else item.append(node('p','新接收或生产须先核对并正式采用此准确方案；现有素材仍可查看。'));
       }
       if(r.references.length)item.append(references(r.references));list.append(item);
+      item.append(link('汇总比较与审阅此需求的候选','/materials',{planId:state.objectId,planRevisionId:state.revisionId,requirementId:r.requirementId}));
     }
     return list;
   }

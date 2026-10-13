@@ -411,3 +411,11 @@ Qwen实测WAV兼容复用`wav-lengths.mjs`的两个长度字算法，`cosy-wav.m
 [av-browser.js](../web/av-browser.js)将保存方案阅读与显式编辑分开，镜头列表/详情及独立声音同页；[source-range.js](../web/source-range.js)处理Unicode码点高亮和正文划选，写入仍经过原Core验证。共享位置增加方案内shot/cue、原文start/end、准确素材需求/看片准备及同作品`from`返回定位；参数只识别位置，不授予访问或执行权。返回限固定`/av`本机路径，拒绝外域、跨作品、嵌套返回和无效参数。故事/原媒体/看片页面仅适配准确定位与返回；已有能力和播放器保持。
 
 AV标签缓冲沿原明确Revision及CAS基线保留正文/表单/原请求；后台总览轮询不重载正文。导航保留工程和权限关键事实，其余原编辑/来源创建/身份版本/委派表单按需展开。浏览聚合是UX-02b可复用的准确需求与来源接缝，未提供新的统一比较、人审确认或批量采用。
+
+## UX-02b 统一素材观察与可信审阅
+
+[workspace-materials.mjs](../src/workspace-materials.mjs)在既有受信工作区提供固定material-state/bytes/review-result路由，从原生成/本地/复用登记与editMaterials、reviewHistory、EditPlan读取。候选保持原对象/修订身份，独立采用不合并；准确方案、需求、目标及媒介决定关联，旧版本单列。原codec/原字节能力核验，单候选异常不猜测替代。多个Core查询是观察，不宣称整体事务快照；不增加schema或第二事实源。
+
+[materials.js](../web/materials.js)与[/materials](../web/materials.html)复用UX-01壳和来源返回，按准确位置保留两个比较槽；同源Blob预览与原review/confirm消费原成员动作许可。review仅加可选commandId，原可信快照、批准签发和采用事务不变；review-result只在原事件的decisionId及当前成员/Branch/对象/Revision均匹配时返回是否落账，不发凭据或新命令。失联暂存原意图，核对后未落账必须重新看过与确认，不盲目重放旧批准。
+
+意见/请求仅在本标签按成员/作品/准确位置暂存，确认码和凭据不保存；前端导航守卫保留未确认输入，原会话到期/重入停止媒体并恢复缓冲。返修到原接收或固定mock生产目标，上游修订到原准确方案，EditPlan来源仍固定。无需引入新事务、provider、播放时钟、远端权限或任务中心；验收按本包人审并发/失联及直接P3/P4/P5a回归选择。

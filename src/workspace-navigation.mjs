@@ -1,7 +1,7 @@
 import { keys, id, fail } from './contracts.mjs';
 
 const routes={story:'/',av:'/av',image:'/images',video:'/videos',audio:'/audio',edit:'/edit',reuse:'/reuse',shot:'/av',reference:'/av'};
-const paths=new Set(['/overview',...Object.values(routes)]);
+const paths=new Set(['/overview','/materials',...Object.values(routes)]);
 const referenceKinds=['Character','Location','Variant','VoiceProfile'];
 const exceptional=new Set(['unknown','cancel_requested','late','failed','cancelled','interrupted','expired','conflict']);
 const label=(name,identifier)=>`${name} · ${identifier.slice(0,8)}`;
@@ -39,13 +39,13 @@ export function workspaceNavigation(core) {
     for(const row of q('avPlans',{branchId:e.branchId}))register(row,'av',{planId:row.objectId});
     for(const [query,type] of [['imageBatches','image'],['videoBatches','video'],['audioBatches','audio']]) {
       for(const batch of q(query,{branchId:e.branchId}))for(const row of batch.targets) {
-        register(row,type,{batchId:batch.batchId,planId:row.request.planId});
+        register(row,type,{batchId:batch.batchId,planId:row.request.planId,materialLocation:{planId:row.request.planId,planRevisionId:row.request.planRevisionId,requirementId:row.request.requirement.requirementId}});
         requestRevisions.add(row.initialRevisionId);
       }
     }
     for(const [query,type,source] of [['localImageTargets','image','local-image'],['localAudioTargets','audio','local-audio'],['reusedMediaTargets','reuse','reuse']]) {
       for(const row of q(query,{branchId:e.branchId})) {
-        register(row,type,{planId:row.basis.planId});
+        register(row,type,{planId:row.basis.planId,materialLocation:{planId:row.basis.planId,planRevisionId:row.basis.planRevisionId,requirementId:row.basis.requirement.requirementId}});
         for(const candidate of row.candidates)candidateRecords.set(candidate.revisionId,{candidateId:null,source});
       }
     }
@@ -90,7 +90,7 @@ export function workspaceNavigation(core) {
     const requestedObject=targetObjectId?all.get(targetObjectId):null;
     if(targetObjectId&&!requestedObject)fail('NAV_TARGET_NOT_FOUND');
     if(requestedObject&&!included(requestedObject))fail('NAV_SCOPE_MISMATCH');
-    if(requestedObject&&p.path&&requestedObject.path!==p.path)fail('NAV_ROUTE_MISMATCH');
+    if(requestedObject&&p.path&&requestedObject.path!==p.path&&!(p.path==='/materials'&&requestedObject.materialLocation))fail('NAV_ROUTE_MISMATCH');
 
     const objects=[...all.values()].filter(included);
     const runByCandidate=new Map(),runs=[],attention=[];

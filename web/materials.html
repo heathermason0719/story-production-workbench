@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>素材审阅</title><link rel="stylesheet" href="/workspace.css"><script type="module" src="/materials.js"></script></head>
+<body><main class="materials-page">
+  <section class="material-heading"><span class="eyebrow">看过之后，由你决定</span><h2>素材候选与审阅</h2><p>同一准确需求的候选一起查看。浏览、批准与正式采用分别记录。</p>
+    <div class="material-selectors"><label>视听方案<select id="material-plan"></select></label><label>方案准确版本<select id="material-version"></select></label><label>镜头或声音需求<select id="material-requirement"></select></label></div>
+    <p id="material-status" role="status" aria-live="polite"></p><button id="material-refresh">刷新已有事实</button>
+  </section>
+  <section id="material-context" hidden></section>
+  <div class="material-layout"><section class="material-library"><div class="section-head"><h2>已有候选</h2><span id="material-count" class="badge"></span></div><p>当前需求与旧方案来源分开标明。每个素材目标保留自己的采用记录。</p><div id="material-list"></div></section>
+    <div class="material-work"><section><h2>并列查看</h2><p>“查看”选择左侧；“加入比较”选择右侧。此选择只定位页面。</p><div id="material-comparison" class="material-comparison"></div></section>
+      <section id="material-decision" hidden><h2>决定所看候选</h2><p id="material-impact"></p><div class="actions"><button data-review="approveRevision">批准这个版本</button><button data-review="rejectRevision">拒用这个版本</button><button data-review="adoptRevision" class="primary">正式采用这个版本</button></div><p id="material-review-help"></p>
+        <label class="material-retain"><input id="material-retain" type="checkbox">本次明确保留旧输入基线（需填写原因）</label>
+        <label>审阅原因 / 局部返修意见<textarea id="material-note" rows="3" placeholder="意见只作为本次审阅说明或本机返修备忘，不会自动成为生成参数。"></textarea></label>
+        <p id="material-buffer" role="status"></p><div class="actions"><button id="material-download">下载准确返修备忘</button><button id="material-clear">明确清除本页意见</button></div>
+        <details id="material-repair"><summary>只返修这个需求</summary><p id="material-repair-same"></p><div id="material-repair-links"></div><p>修改台词、人物或声音身份、视听方案：先修订准确上游内容并独立审阅，再建立新冻结目标、委派和授权。旧输入与旧采用继续保留。</p><a id="material-upstream">回到此准确方案修改上游</a></details>
+      </section>
+    </div>
+  </div>
+  <section id="material-pending" hidden><h2>人审请求尚未确认</h2><p>保留原对象、版本、原因与请求标识。先核对原请求；没有落账时仍需重新看过并独立确认。</p><button id="material-reconcile">核对并继续同一次人审</button><button id="material-abandon">核对后明确结束此请求</button></section>
+  <dialog id="material-review"><h2 id="material-review-title"></h2><div id="material-review-summary"></div><details><summary>完整可信审阅快照</summary><pre id="material-review-technical"></pre></details><p>输入本次确认码，表示你确认上方准确版本与决定。</p><p id="material-challenge"></p><label>确认码<input id="material-answer" autocomplete="off"></label><p id="material-confirm-status" role="status"></p><div class="actions"><button id="material-confirm" class="primary">确认这个决定</button><button id="material-dismiss">取消本次确认</button></div></dialog>
+</main></body></html>
