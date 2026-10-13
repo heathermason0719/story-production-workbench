@@ -401,3 +401,14 @@ npm run evidence:ux01 -- <新的结果目录>
 ```
 
 `evidence:ux01`运行本包及直接工作区/草稿/会话/控制/候选/主控接口回归、五项既有核心smoke、语法、真实Chrome双形态/空作品/同名/权限/七路由/深链/异常/原操作和自然到期重新进入。全程临时合成资料与独立Chrome配置，不调用真实provider或读取真实资产；没有schema/锁/lease/备份变更，不自动重复旧P0百轮/P1f/P2i。需要已有Chrome和媒体fixture所需本机工具；不能为临时环境异常删gate或改产品。每次提供新目录，旧基线、失败、源码快照及截图不覆盖。check增加导航源码，仅语法检查。工程PASS不替代真人评价；第二位真人按本轮明确授权留P2h，不阻塞UX-01。
+
+
+UX-02a阅读投影在`src/workspace-av-browse.mjs`和`web/av-browser.js`，码点工具在`web/source-range.js`；/av保留原编辑/人审，原故事/媒体/看片入口只适配准确来源和返回。无新schema、数据库、任务/人审事实源或执行许可。
+
+```sh
+node --test tests/workspace-av-browse.test.mjs
+node docs/evidence/ux02a/browser.mjs <新截图与结果目录>
+npm run evidence:ux02a -- <新结果目录>
+```
+
+验收为本包行为、直接AV/来源/导航/修订/工作区/媒体/看片/控制/会话回归、五项既有核心smoke、语法、实际Chrome双形态/局部/历史/同名/跨镜头/重复台词/缺失过时素材/权限/来源和准确返回/未确认刷新同键重试，以及原UX-01重入与深链专项。使用临时合成资料、独立Chrome和原本机媒体工具；外层沙箱禁loopback时在允许的宿主跑相同命令，不改产品/跳gate。所有结果写新目录，旧证据与供体不覆盖；check仍仅语法。未改存储/事务/锁/lease，不机械运行P0百轮/P1f/P2i；本包不启动真实供应商或后续UX-02b/03/04。AV的sessionStorage只作绑定成员/作品/准确版本的未确认标签缓冲，不是权威草稿或跨设备/关闭标签保证。

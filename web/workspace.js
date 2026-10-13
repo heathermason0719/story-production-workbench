@@ -1,4 +1,5 @@
 import {createNavigation} from './navigation.js';
+import {markSource} from './source-range.js';
 const $=id=>document.getElementById(id);
 let navigation;
 const purposes={reference:'资料',intent:'创作意图',setting:'设定',outline:'大纲',script:'剧本',unspecified:'用途未分类'};
@@ -72,6 +73,11 @@ function renderComparison(){
     $(side+'-content').replaceChildren();if(!rev)continue;
     const lines=rev.content.text.split('\n'),otherLines=other?.content.text.split('\n')??[];
     lines.forEach((line,i)=>{const span=document.createElement('span');span.textContent=line||' ';if(line!==otherLines[i])span.className='different-'+side;$(side+'-content').append(span);});
+  }
+  const location=navigation?.context;
+  if(location?.sourceStart!==undefined&&location.objectId===snapshot.document.objectId&&location.revisionId===r?.revisionId){
+    markSource($('right-content'),r.content.text,location.sourceStart,location.sourceEnd);
+    $('right-meta').textContent+=` · 镜头来源原文第 ${location.sourceStart+1}—${location.sourceEnd} 字`;
   }
   route(snapshot.document.objectId);controls();
 }

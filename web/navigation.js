@@ -57,7 +57,9 @@ export function createNavigation({onEnter,canLeave=()=>true,hasUnconfirmed=()=>f
   function remember(){if(!active||!context.projectId||!session)return;preferences.actorId=session.actorId;preferences.last={projectId:context.projectId,episode:context.episode};preferences.routes??={};preferences.routes[routePreferenceKey(context)]={...context};delete preferences.routes[routePreferenceKey(context)].error;try{localStorage.setItem(prefKey(),JSON.stringify(preferences));}catch{/* Preferences are optional and never a save confirmation. */}}
   function href(path,target={}) {
     const base={path,projectId:context.projectId??null,episode:context.episode??null};
-    const remembered=preferences.routes?.[routePreferenceKey(base)];
+    const remembered={...(preferences.routes?.[routePreferenceKey(base)]??{})};
+    if(Object.hasOwn(target,'objectId')||Object.hasOwn(target,'revisionId'))
+      for(const key of ['shotId','cueId','sourceStart','sourceEnd','planId','planRevisionId','requirementId'])delete remembered[key];
     return locationURL({...base,...(remembered??{}),...target,path});
   }
   function updateLinks(){for(const a of navigation.querySelectorAll('a'))a.href=href(a.dataset.page);brand.href=href('/overview',{objectId:null,revisionId:null,directionId:null});back.href=brand.href;}
@@ -95,11 +97,16 @@ export function createNavigation({onEnter,canLeave=()=>true,hasUnconfirmed=()=>f
     counts.textContent=`${catalog.saved.length} 项已保存入口 · ${catalog.pending.length} 项待审 · ${catalog.attention.length} 项需核对`;
     if(legacyProject){legacyProject.replaceChildren(...projects.map(p=>option(p.project.projectId,`${p.project.name||'未命名作品'} · ${shortId(p.project.projectId)}`)));legacyProject.value=context.projectId;}
     if(!expired){noticeText.textContent=`${p?.actions.includes('edit')?'可以继续创作':'当前为只读访问'}。保存、批准与正式采用分别记录。`;notice.dataset.state='ready';retry.hidden=true;}
+    let origin=document.getElementById('workspace-origin');
+    if(!origin){origin=node('a','返回镜头与声音',{id:'workspace-origin'});main.prepend(origin);}
+    origin.hidden=!context.returnTo;if(context.returnTo)origin.href=context.returnTo;
     updateLinks();applyPermissions();
   }
   function setTarget(target,{push=false}={}){
     if(!active)return;
-    context={...context,objectId:target.objectId??null,revisionId:target.revisionId??null,directionId:target.directionId??null};
+    const same=context.objectId===target.objectId&&context.revisionId===target.revisionId;
+    if(!same)for(const key of ['shotId','cueId','sourceStart','sourceEnd'])delete context[key];
+    context={...context,...target,objectId:target.objectId??null,revisionId:target.revisionId??null,directionId:target.directionId??null};
     const url=locationURL(context);if(url!==location.pathname+location.search)history[push?'pushState':'replaceState'](null,'',url);lastURL=url;remember();updateLinks();const o=catalog?.objects.find(o=>o.objectId===context.objectId);positionText.textContent=o?`${o.name} · ${shortId(o.objectId)}${context.revisionId?'\n版本 '+shortId(context.revisionId):'\n尚未指定版本'}`:context.objectId?`对象 ${shortId(context.objectId)}${context.revisionId?' · 版本 '+shortId(context.revisionId):''}`:'当前范围 · 未指定对象';
   }
   async function start(){

@@ -65,9 +65,19 @@ export async function mountMediaPage(kind) {
       batches:next.batches.map(b=>({...b,targets:b.targets.filter(t=>navigation.has(t.objectId))})).filter(b=>b.targets.length),
       localTargets:(next.localTargets??[]).filter(t=>navigation.has(t.objectId))};
     const target=exactTarget(), associatedPlan=target?(target.basis?.planId??navigation.metadata(target.objectId)?.planId):null;
-    const wantedPlan=oldPlan||associatedPlan;
+    const origin=navigation.context;
+    if(origin.planId){
+      const exact=state.plans.find(p=>p.objectId===origin.planId),v=exact?.versions.find(v=>v.revisionId===origin.planRevisionId);
+      if(!v||!v.proposal.requirements.some(r=>r.requirementId===origin.requirementId&&r.medium===kind))throw Error('NAV_REVISION_MISMATCH');
+      if(exact.state.selection!==origin.planRevisionId)throw Error('该入口的准确方案已不再采用，请返回镜头与声音核对。');
+    }
+    const wantedPlan=oldPlan||origin.planId||associatedPlan;
     chooseOptions('plan',state.plans.filter(p=>p.state.selection).map(p=>({id:p.objectId,label:label(p.objectId,p.name)+' · 采用 '+p.state.selection.slice(0,8)})),wantedPlan);
     requirements(oldPlan===$('plan').value);
+    if(origin.requirementId&&oldPlan===''){
+      for(const box of $('requirements').querySelectorAll('input'))box.checked=box.value===origin.requirementId;
+      if(hasLocal&&[...$('localRequirement').options].some(o=>o.value===origin.requirementId))$('localRequirement').value=origin.requirementId;
+    }
     if(target)batchId=state.batches.find(b=>b.targets.some(t=>t.objectId===target.objectId))?.batchId??null;
     else if(!state.batches.some(b=>b.batchId===batchId))batchId=state.batches.at(-1)?.batchId??null;
     chooseOptions('batch',state.batches.map(b=>({id:b.batchId,label:label(b.planId,'视听方案')+' · 批次 '+b.batchId.slice(0,8)+' · '+b.targets.length+' 项'})),batchId,false);

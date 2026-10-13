@@ -2,6 +2,7 @@ import { keys,id,fail,newId,canonical } from './contracts.mjs';
 import { delegationFor } from './control.mjs';
 import { runControlledStep,controlledMockExecutor,recoverControlledObservation } from './controlled-runner.mjs';
 import { probeCodex,prepareCodex,launchCodex } from './codex-executor.mjs';
+import { browseAV } from './workspace-av-browse.mjs';
 const toolId='workspace-av';
 const mock={id:'mock-text',version:'1',model:'synthetic'};
 export function workspaceAV(core,projects,{codex={probe:probeCodex,prepare:prepareCodex,launch:launchCodex}}={}){
@@ -16,6 +17,7 @@ export function workspaceAV(core,projects,{codex={probe:probeCodex,prepare:prepa
  function materials(e,p){const r=q(e,'revision',{revisionId:p.revisionId});if(r.objectId!==p.objectId||(!q(e,'projectControl').history.some(h=>h.id===p.commandId)&&plan(e,p.objectId).state.head!==r.revisionId))fail('HEAD_CONFLICT');return [{documentId:p.objectId,revisionId:r.revisionId,descendants:false},...r.inputs.map(i=>({documentId:i.objectId,revisionId:i.revisionId,descendants:false}))];}
  async function api(path,p,e){
   const allow=a=>{if(!e.actions.includes(a))fail('ACTION_NOT_ALLOWED');};
+  if(path==='/api/av-browse')return browseAV(core,p,e);
   if(path==='/api/av-state'){keys(p,['projectId'],['projectId']);return {plans:q(e,'avPlans',{branchId:e.branchId}),materials:q(e,'avMaterials',{branchId:e.branchId}),control:q(e,'projectControl'),executor:exec(e),runs:q(e,'executionRuns').filter(r=>r.spec.binding.toolId===toolId&&r.spec.binding.branchId===e.branchId).map(r=>q(e,'executionRun',{runId:r.runId}))};}
   if(path==='/api/av-shot'){allow('edit');keys(p,['projectId','commandId','name','episodeId','source'],['projectId','commandId','name','episodeId','source']);return core.execute(cmd(e,'createShot',{name:p.name,displayNumber:null,episodeId:p.episodeId,position:1,source:p.source},p.commandId));}
   if(path==='/api/av-create'||path==='/api/av-save'||path==='/api/av-reference'){

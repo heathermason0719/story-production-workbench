@@ -1,0 +1,112 @@
+{
+  "schema": "ux02a-final-audit/v1",
+  "engineeringPassed": true,
+  "acceptanceHash": "10a6a2efffe66d2905f1fc7af9cfcc74af3ba0cd5683dd08c3002551fceacaf6",
+  "currentTargetsMatchAcceptance": true,
+  "historicalEvidenceBytesPreserved": true,
+  "updatedEvidenceIndexes": [
+    "docs/evidence/README.md",
+    "docs/evidence/ux02a/README.md"
+  ],
+  "governanceCommand": [
+    "python3",
+    "-B",
+    "docs/evidence/verify.py"
+  ],
+  "governanceExitCode": 1,
+  "governance": {
+    "source_files": 249,
+    "source_inventory_and_bytes_mode_mtime_unchanged": false,
+    "local_markdown_links_checked": 938,
+    "errors": [
+      {
+        "source_changed": ".DS_Store",
+        "field": "sha256"
+      },
+      {
+        "source_changed": ".DS_Store",
+        "field": "mtime_ns"
+      }
+    ],
+    "limitations": "Checks file targets, not Markdown fragment anchors, web availability, or architectural semantics."
+  },
+  "diffCheckExitCode": 0,
+  "sourceObjectiveSha256": "3cae9c59193d17c19c6c9620167516c892f5d658e7fa576d162b83011832cd96",
+  "designProvenance": {
+    "plan.html": "60e30469d5e23f07cdcda7868f18b862972155c43fe5488f8c7ff19d5cf2412c",
+    "prototype.html": "4f3e9f6462cca29d6513286d965fafb50671aa50c0a35e21a17768487352c91f"
+  },
+  "requirements": {
+    "workspaceAndSharedLocation": {
+      "status": "proven",
+      "evidence": [
+        "shortSourceSoundReturnReloadReopen",
+        "serialLocalSourceSoundReturnReloadReopen",
+        "keyboardAndResponsiveViews",
+        "authorityRestart"
+      ]
+    },
+    "accurateSourceReferencesAndNoGuessing": {
+      "status": "proven",
+      "evidence": [
+        "actualUnicodeSelectionAndShotCreation",
+        "staleReferenceExactLookup",
+        "sameNameIdentity",
+        "alternateSchemeNoMaterialGuess",
+        "adjacentEpisodeBoundary",
+        "tests/workspace-av-browse.test.mjs source/HTTP/projection behavior"
+      ]
+    },
+    "materialsAndExistingActions": {
+      "status": "proven",
+      "evidence": [
+        "imageCandidatePreviewExactReturn",
+        "videoPreviewExactReturn",
+        "historicalSchemePlaybackExactReturn",
+        "exactPlanPlaybackPreparation",
+        "missingMaterialExactRequirementEntry",
+        "existingIndependentReviewAndAdoption"
+      ]
+    },
+    "refreshAndUnconfirmedInput": {
+      "status": "proven",
+      "evidence": [
+        "unconfirmedReloadGuardSameRequestAndNoAdoption",
+        "four original UX-01 browser recovery modes"
+      ]
+    },
+    "permissionsAndSingleAuthority": {
+      "status": "proven",
+      "evidence": [
+        "readOnlyCanBrowseCannotEdit",
+        "browseAndLinksDoNotWrite",
+        "workspace-av-browse exact fixed queries",
+        "108 related / 5 original core smoke"
+      ]
+    },
+    "reportScreenshotsAndUX02bSeam": {
+      "status": "proven",
+      "evidence": [
+        "docs/evidence/ux02a/README.md",
+        "screenshots/ PNGs",
+        "docs/CURRENT.md"
+      ]
+    },
+    "scopeStopAndNoGitOrRealAssets": {
+      "status": "proven",
+      "evidence": [
+        "read-only git status/diff; no Git mutation commands",
+        "syntheticOnly true / realProviderCalls 0",
+        "no core/schema/execution/review/backup mutation"
+      ]
+    }
+  },
+  "limits": [
+    "Synthetic small-work Chrome evidence, not human comprehensibility or long-series capacity.",
+    "AV unconfirmed sessionStorage is a same-origin tab buffer, not authority/backup/closed-tab recovery.",
+    "Multiple Core reads are observations, not a multi-query transaction snapshot.",
+    "Full candidate/review redesign remains UX-02b; task/timeline redesign remains UX-03/04."
+  ],
+  "workingTreeStatus": " M AGENTS.md\n M README.md\n M docs/CURRENT.md\n M docs/architecture.md\n M docs/delivery.md\n M docs/domain.md\n M docs/evidence/README.md\n M package.json\n M src/workspace-av.mjs\n M src/workspace.mjs\n M web/av.html\n M web/av.js\n M web/edit.js\n M web/images.js\n M web/navigation-state.js\n M web/navigation.js\n M web/workspace.css\n M web/workspace.js\n?? docs/evidence/ux02a/\n?? src/workspace-av-browse.mjs\n?? tests/ux02a-fixture.mjs\n?? tests/workspace-av-browse.test.mjs\n?? web/av-browser.js\n?? web/source-range.js\n",
+  "finalArchiveSave": "performed separately after engineering audit"
+}

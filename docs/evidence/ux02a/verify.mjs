@@ -1,0 +1,31 @@
+import {spawn} from 'node:child_process';
+import {readdirSync,readFileSync,writeFileSync,mkdirSync,statSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+import {platform,arch,release} from 'node:os';
+const root=new URL('../../../',import.meta.url).pathname,out=process.argv[2];if(!out)throw Error('A new result directory is required');mkdirSync(out,{recursive:false});
+const digest=p=>createHash('sha256').update(readFileSync(join(root,p))).digest('hex');
+const paths=['src','web','tests'].flatMap(d=>readdirSync(join(root,d)).filter(f=>/\.(mjs|js|html|css)$/.test(f)).map(f=>d+'/'+f)).concat(['package.json','.node-version','AGENTS.md','README.md','docs/PROJECT.md','docs/domain.md','docs/architecture.md','docs/delivery.md',...readdirSync(join(root,'docs/evidence/ux02a')).filter(f=>f.endsWith('.mjs')).map(f=>'docs/evidence/ux02a/'+f)]);
+const sourceSha256=Object.fromEntries(paths.map(p=>[p,digest(p)]));
+const oldFiles=readdirSync(join(root,'docs/evidence'),{recursive:true}).map(p=>'docs/evidence/'+p).filter(p=>statSync(join(root,p)).isFile()&&!resolve(root,p).startsWith(resolve(root,out)+'/'));
+const priorSha256=Object.fromEntries(oldFiles.map(p=>[p,digest(p)])),results={};
+async function run(name,exe,args){const child=spawn(exe,args,{cwd:root,stdio:['ignore','pipe','pipe']}),start=Date.now();let stdout='',stderr='';child.stdout.on('data',b=>stdout+=b);child.stderr.on('data',b=>stderr+=b);const exitCode=await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',resolve);});writeFileSync(join(out,name+'.stdout.txt'),stdout,{flag:'wx'});writeFileSync(join(out,name+'.stderr.txt'),stderr,{flag:'wx'});const counts=Object.fromEntries(['tests','pass','fail','skipped'].map(k=>[k,Number(stdout.match(new RegExp('# '+k+' (\\d+)'))?.[1]??0)]));return {command:[exe,...args],exitCode,elapsedMs:Date.now()-start,counts,stdout:name+'.stdout.txt',stderr:name+'.stderr.txt'};}
+const related=['navigation-state','workspace-navigation','workspace','workspace-av','audiovisual','shots','workspace-images','workspace-local-images','workspace-videos','workspace-audio','workspace-local-audio','workspace-edit','edit-history','session-reentry','drafts','collaboration','candidates','control','control-boundaries','execution-control','creator-tools'].map(n=>'tests/'+n+'.test.mjs');
+const smokePattern='duplicate display numbers across projects|command replay is canonical|immutable content and decision history survive|event failure rolls back approval|candidate, preview, approval and adoption remain independent';
+try{
+  results.targeted=await run('targeted',process.execPath,['--test','--test-reporter=tap','tests/workspace-av-browse.test.mjs']);
+  results.related=await run('related',process.execPath,['--test','--test-reporter=tap',...related]);
+  results.smoke=await run('smoke',process.execPath,['--test','--test-reporter=tap','--test-name-pattern='+smokePattern,'tests/core.test.mjs','tests/revisions.test.mjs','tests/review-storage.test.mjs']);
+  results.syntax=await run('syntax','npm',['run','check']);
+  for(const p of ['tests/ux02a-fixture.mjs','tests/workspace-av-browse.test.mjs',...paths.filter(p=>p.startsWith('docs/evidence/ux02a/')&&p.endsWith('.mjs'))])results['syntax-'+p.split('/').at(-1)]=await run('syntax-'+p.split('/').at(-1),process.execPath,['--check',p]);
+  results.browser=await run('browser',process.execPath,['docs/evidence/ux02a/browser.mjs',join(out,'screenshots')]);
+  for(const mode of ['initial-expiry','pending-expiry','story-reentry','interrupted-deeplink'])results[mode]=await run(mode,process.execPath,['docs/evidence/ux01/browser.mjs','--'+mode,join(out,mode)]);
+}catch(e){results.error={message:e.message,stack:e.stack};}
+const browserGates=Object.fromEntries(['screenshots','initial-expiry','pending-expiry','story-reentry','interrupted-deeplink'].map(name=>{try{const data=JSON.parse(readFileSync(join(out,name,'results.json')));return [name,{passed:data.passed,targetUnchangedDuringRun:data.targetUnchangedDuringRun,gates:data.gates??null}];}catch{return [name,{passed:false,missingResult:true}];}}));
+const targetUnchangedDuringRun=paths.every(p=>digest(p)===sourceSha256[p]),priorEvidenceUnchangedDuringRun=oldFiles.every(p=>digest(p)===priorSha256[p]);
+const passed=!results.error&&Object.values(results).every(r=>r.exitCode===0)&&['targeted','related','smoke'].every(n=>results[n].counts.tests>0&&results[n].counts.fail===0&&results[n].counts.skipped===0)&&results.smoke.counts.tests===5&&Object.values(browserGates).every(g=>g.passed&&g.targetUnchangedDuringRun)&&targetUnchangedDuringRun&&priorEvidenceUnchangedDuringRun;
+const report={schema:'ux02a-acceptance/v1',passed,baseCommit:'588e7f9',environment:{node:process.version,executable:process.execPath,platform:platform(),arch:arch(),release:release()},sourceSha256,targetUnchangedDuringRun,priorSha256,priorEvidenceUnchangedDuringRun,results,browserGates,
+  oracle:'docs/delivery.md UX-02a-01–05; attached UX-02a objective; delivered Alpha UX planning scene C / UX-02 relationship slice',
+  verificationSelection:{smokePattern,reason:'Read-only AV/media projection and shared browser position/retained input adapters. Direct source, AV, media reception, edit, review/session/control and navigation regressions; four existing UX-01 expiry/deep-link browser modes unchanged. No schema, transaction, lock, lease, backup or provider mutation.',notRun:['Historical P0 100-round/P1f/P2i full combinations','Full unrelated npm test suite','Real provider calls, real user assets, two-human evaluation']},
+  limits:['Synthetic small-work Chrome evidence, not human comprehensibility or long-series capacity.','AV unconfirmed sessionStorage is a same-origin tab buffer, not authority/backup/closed-tab recovery.','Multiple Core reads are observations, not a multi-query transaction snapshot.','Full candidate/review redesign remains UX-02b; task/timeline redesign remains UX-03/04.']};
+writeFileSync(join(out,'results.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({passed,targetUnchangedDuringRun,priorEvidenceUnchangedDuringRun,results,browserGates,output:out},null,2));process.exitCode=passed?0:1;

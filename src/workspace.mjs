@@ -64,6 +64,8 @@ const resources={
   '/images.js':['../web/images.js','text/javascript; charset=utf-8'],
   '/av':['../web/av.html','text/html; charset=utf-8'],
   '/av.js':['../web/av.js','text/javascript; charset=utf-8'],
+  '/av-browser.js':['../web/av-browser.js','text/javascript; charset=utf-8'],
+  '/source-range.js':['../web/source-range.js','text/javascript; charset=utf-8'],
   '/workspace.js':['../web/workspace.js','text/javascript; charset=utf-8'],
   '/workspace.css':['../web/workspace.css','text/css; charset=utf-8']
 };

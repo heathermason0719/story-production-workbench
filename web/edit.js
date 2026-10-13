@@ -44,8 +44,12 @@ async function refresh(preferredEdit,preferredRevision){
  const oldPlan=$('plan').value,oldEdit=draft?.objectId??preferredEdit??navigation.context.objectId??$('edit').value,oldRev=draft?.sourceRevisionId??preferredRevision??navigation.context.revisionId??$('revision').value;
  await closePlayer();state=await request('edit-state');state.plans=state.plans.filter(p=>navigation.inScope(p.episodeId));state.edits=state.edits.filter(p=>navigation.inScope(p.episodeId));
  if(oldEdit&&!state.edits.some(p=>p.objectId===oldEdit))throw Object.assign(Error('NAV_TARGET_NOT_FOUND'),{code:'NAV_TARGET_NOT_FOUND'});
- preserveSelect($('plan'),state.plans.map(p=>option(p.objectId,navigation.label(p.objectId,p.name)+(p.episodeId?' · 分集方案':' · 作品级方案'))),oldPlan);await planChanged();
- preserveSelect($('edit'),state.edits.map(p=>option(p.objectId,navigation.label(p.objectId,p.name))),oldEdit);await renderVersions(oldRev);
+ const origin=navigation.context;
+ if(origin.planId&&!state.plans.some(p=>p.objectId===origin.planId&&p.versions.some(v=>v.revisionId===origin.planRevisionId)))throw Object.assign(Error('NAV_REVISION_MISMATCH'),{code:'NAV_REVISION_MISMATCH'});
+ preserveSelect($('plan'),state.plans.map(p=>option(p.objectId,navigation.label(p.objectId,p.name)+(p.episodeId?' · 分集方案':' · 作品级方案'))),oldPlan||origin.planId);await planChanged();
+ if(origin.planId&&oldPlan===''){$('planRevision').value=origin.planRevisionId;await choices();}
+ if(origin.planId&&!oldEdit){$('edit').replaceChildren(option('','此入口用于所选方案的新计划'));$('revision').replaceChildren();draft=null;await renderVersion();}
+ else{preserveSelect($('edit'),state.edits.map(p=>option(p.objectId,navigation.label(p.objectId,p.name))),oldEdit);await renderVersions(oldRev);}
  navigation.showEmpty(!state.edits.length?'当前范围还没有看片计划。已有视听方案与采用素材时，可在下方主动选择准确版本建立计划；缺少素材时请先进入对应内容。':'',[['/av','镜头与方案'],['/images','图片'],['/videos','视频'],['/audio','声音']]);
 }
 async function planChanged(){const p=plan();if(!p){$('choices').replaceChildren();return;}preserveSelect($('planRevision'),p.versions.map(v=>option(v.revisionId,v.revisionId+(v.revisionId===p.state.selection?' · 已采用':' · 未采用'))),p.state.selection);await choices();}
