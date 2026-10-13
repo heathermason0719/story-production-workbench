@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "projects": [
+    {
+      "projectId": "d7ede474-948d-4f24-8181-b5ca21da3af3",
+      "branchId": "57448f33-ebb7-4c5e-9cb2-2855966638c3"
+    },
+    {
+      "projectId": "f6f50df5-8d04-4bd9-8805-7ded89f63aec",
+      "branchId": "fc0cd5fd-ea66-45fd-8ba0-8f3f48a6ea61"
+    },
+    {
+      "projectId": "25616ed3-88c1-4bc4-897f-b6709a0e625e",
+      "branchId": "2b9c8a26-1cb5-4c35-a8a3-0a05cb28910e"
+    }
+  ],
+  "episodeId": "803b48e6-57e2-48f8-a134-64c4e4bc5362",
+  "neighborEpisodeId": "f181a584-fe6b-460e-a0d1-6a462cd52ba6",
+  "directCandidate": {
+    "candidateId": "f5910b43-d122-4d14-9063-4878cf91810b",
+    "revisionId": "75433166-12b6-4a20-a994-1cdb900b0440",
+    "runId": null
+  },
+  "unknown": {
+    "runId": "c7d81503-29b9-4d5d-8e73-002fa5e536b9",
+    "status": "unknown"
+  },
+  "facts": 3
+}

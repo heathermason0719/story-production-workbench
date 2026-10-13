@@ -1,0 +1,78 @@
+TAP version 13
+# (node:11318) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: navigation observes an empty zero-Episode project without creating facts or granting actions
+ok 1 - navigation observes an empty zero-Episode project without creating facts or granting actions
+  ---
+  duration_ms: 103.42483
+  type: 'test'
+  ...
+# Subtest: navigation keeps duplicate names and legacy Documents distinct and opens the exact historical version
+ok 2 - navigation keeps duplicate names and legacy Documents distinct and opens the exact historical version
+  ---
+  duration_ms: 126.572217
+  type: 'test'
+  ...
+# Subtest: navigation filters project/all/exact Episode scopes and rejects explicit invalid targets without fallback
+ok 3 - navigation filters project/all/exact Episode scopes and rejects explicit invalid targets without fallback
+  ---
+  duration_ms: 325.583004
+  type: 'test'
+  ...
+# Subtest: navigation validates a writing direction against both its document and fixed home branch without exposing drafts
+ok 4 - navigation validates a writing direction against both its document and fixed home branch without exposing drafts
+  ---
+  duration_ms: 174.147196
+  type: 'test'
+  ...
+# Subtest: navigation keeps a direct proposal pending without inventing a Run and uses ordered review decisions
+ok 5 - navigation keeps a direct proposal pending without inventing a Run and uses ordered review decisions
+  ---
+  duration_ms: 258.786553
+  type: 'test'
+  ...
+# Subtest: navigation retains unknown, cancellation requested, late and failed attempts with exact runtime diagnostics
+ok 6 - navigation retains unknown, cancellation requested, late and failed attempts with exact runtime diagnostics
+  ---
+  duration_ms: 167.280084
+  type: 'test'
+  ...
+# Subtest: registered audiovisual, media, edit and reuse objects route by identity, never request JSON or names
+not ok 7 - registered audiovisual, media, edit and reuse objects route by identity, never request JSON or names
+  ---
+  duration_ms: 6201.377127
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-navigation.test.mjs:143:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      value(...args)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    Proxy.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/support.mjs:10:48)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-navigation.test.mjs:157:66)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# P0A_ASSERTIONS=890
+# Subtest: navigation includes local receipt candidates once and keeps read-only member mutations denied
+ok 8 - navigation includes local receipt candidates once and keeps read-only member mutations denied
+  ---
+  duration_ms: 343.12428
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7867.499329

@@ -10,6 +10,7 @@ import { Core, DomainError, newId } from './core.mjs';
 import { keys, id, fail } from './contracts.mjs';
 import { token, validateReviewHost } from './review.mjs';
 import { workspaceAgent } from './workspace-agent.mjs';
+import { workspaceNavigation } from './workspace-navigation.mjs';
 
 export function readWorkspacePolicy(path) {
   const stat=lstatSync(path);
@@ -43,6 +44,10 @@ function validatePolicy(policy) {
   return actorIds;
 }
 const resources={
+  '/overview':['../web/overview.html','text/html; charset=utf-8'],
+  '/overview.js':['../web/overview.js','text/javascript; charset=utf-8'],
+  '/navigation.js':['../web/navigation.js','text/javascript; charset=utf-8'],
+  '/navigation-state.js':['../web/navigation-state.js','text/javascript; charset=utf-8'],
   '/reuse':['../web/reuse.html','text/html; charset=utf-8'],
   '/reuse.js':['../web/reuse.js','text/javascript; charset=utf-8'],
   '/edit':['../web/edit.html','text/html; charset=utf-8'],
@@ -88,6 +93,7 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sess
   const videos=workspaceVideos(core,policy.projects);
   const edit=workspaceEdit(core);
   const reuse=workspaceReuse(core,reuseSources);
+  const navigation=workspaceNavigation(core);
   let origin;
   const command=(e,type,payload,commandId=newId())=>({projectId:e.projectId,commandId,type,expectedVersion:null,payload});
   function cancel(reviewId) {
@@ -109,6 +115,7 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sess
       })};
     }
 
+    if(path==='/api/navigation')return navigation.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/reuse-'))return reuse.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/edit-'))return edit.api(path,p,entry(p.projectId));
     if(path.startsWith('/api/audio-'))return audio.api(path,p,entry(p.projectId));

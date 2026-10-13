@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作品总览</title><link rel="stylesheet" href="/workspace.css"><script type="module" src="/overview.js"></script></head>
+<body><main class="overview-page">
+  <div class="overview-intro"><div><span class="eyebrow">继续你的作品</span><h2>从已经留下的内容出发</h2><p>选择故事、镜头、素材或看片。各部分可以独立推进，无需按固定阶段开始。</p></div><button id="overview-refresh">刷新作品概览</button></div>
+  <p id="overview-status" role="status"></p>
+  <section aria-labelledby="pending-title"><div class="section-head"><div><span class="eyebrow">由你决定</span><h2 id="pending-title">待审候选</h2></div><span id="pending-count" class="badge"></span></div><p>候选已进入作品，仍需对准确版本作出决定。批准与正式采用分别进行。</p><div id="overview-pending" class="overview-cards"></div></section>
+  <section aria-labelledby="saved-title"><div class="section-head"><div><span class="eyebrow">准确继续</span><h2 id="saved-title">已保存内容</h2></div><span id="saved-count" class="badge"></span></div><label class="overview-search">查找对象名称、内容类型或标识<input id="overview-search" type="search" placeholder="例如：剧本、车站、看片"></label><div id="overview-saved" class="overview-cards"></div></section>
+  <section aria-labelledby="attention-title"><div class="section-head"><div><span class="eyebrow">先核对事实</span><h2 id="attention-title">需要关注</h2></div><span id="attention-count" class="badge"></span></div><p>这里只显示工作台已有的执行记录。直接由 Codex 保存的提案不代表后台正在执行任务。</p><div id="overview-attention" class="overview-cards"></div></section>
+  <details class="overview-technical"><summary>作品范围与入口说明</summary><p>本机工作区只打开受信配置中的已有作品。建立作品、配置成员和真实供应商仍由受信宿主完成。空作品可在 Codex 中提出创作要求，由获准的作品入口建立内容后刷新。本页只读，不授权执行、不签发人审或移动正式采用。</p><p id="overview-measure"></p></details>
+</main></body></html>

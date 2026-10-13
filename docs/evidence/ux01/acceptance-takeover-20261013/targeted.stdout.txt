@@ -1,0 +1,85 @@
+TAP version 13
+# Subtest: navigation round trips exact project, Episode and historical revision across pages
+ok 1 - navigation round trips exact project, Episode and historical revision across pages
+  ---
+  duration_ms: 2.694524
+  type: 'test'
+  ...
+# Subtest: explicit locations are never replaced by member preferences or the first project
+ok 2 - explicit locations are never replaced by member preferences or the first project
+  ---
+  duration_ms: 0.442754
+  type: 'test'
+  ...
+# Subtest: ambiguous, malformed and orphaned deep links fail closed
+ok 3 - ambiguous, malformed and orphaned deep links fail closed
+  ---
+  duration_ms: 0.503665
+  type: 'test'
+  ...
+# (node:29299) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: navigation observes an empty zero-Episode project without creating facts or granting actions
+ok 4 - navigation observes an empty zero-Episode project without creating facts or granting actions
+  ---
+  duration_ms: 95.902052
+  type: 'test'
+  ...
+# Subtest: navigation keeps duplicate names and legacy Documents distinct and opens the exact historical version
+ok 5 - navigation keeps duplicate names and legacy Documents distinct and opens the exact historical version
+  ---
+  duration_ms: 114.914883
+  type: 'test'
+  ...
+# Subtest: navigation filters project/all/exact Episode scopes and rejects explicit invalid targets without fallback
+ok 6 - navigation filters project/all/exact Episode scopes and rejects explicit invalid targets without fallback
+  ---
+  duration_ms: 307.03929
+  type: 'test'
+  ...
+# Subtest: navigation validates a writing direction against both its document and fixed home branch without exposing drafts
+ok 7 - navigation validates a writing direction against both its document and fixed home branch without exposing drafts
+  ---
+  duration_ms: 245.577225
+  type: 'test'
+  ...
+# Subtest: navigation keeps a direct proposal pending without inventing a Run and uses ordered review decisions
+ok 8 - navigation keeps a direct proposal pending without inventing a Run and uses ordered review decisions
+  ---
+  duration_ms: 233.530329
+  type: 'test'
+  ...
+# Subtest: navigation retains unknown, cancellation requested, late and failed attempts with exact runtime diagnostics
+ok 9 - navigation retains unknown, cancellation requested, late and failed attempts with exact runtime diagnostics
+  ---
+  duration_ms: 180.542233
+  type: 'test'
+  ...
+# Subtest: registered audiovisual, media, edit and reuse objects route by identity, never request JSON or names
+ok 10 - registered audiovisual, media, edit and reuse objects route by identity, never request JSON or names
+  ---
+  duration_ms: 7074.790535
+  type: 'test'
+  ...
+# Subtest: navigation includes local receipt candidates once and keeps read-only member mutations denied
+ok 11 - navigation includes local receipt candidates once and keeps read-only member mutations denied
+  ---
+  duration_ms: 304.372894
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=1852
+# Subtest: navigation never misclassifies another work line media target as an ordinary Document
+ok 12 - navigation never misclassifies another work line media target as an ordinary Document
+  ---
+  duration_ms: 260.09592
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8991.648042

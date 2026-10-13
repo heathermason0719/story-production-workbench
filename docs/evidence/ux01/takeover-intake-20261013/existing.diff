@@ -1,0 +1,1204 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 4ca55ea..3edaff9 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -385,3 +385,15 @@ node docs/evidence/p5a03/verify.mjs <新公开结果目录> <私有已完成组
+ 浏览器/恢复只复用显式指定已获准原件及采用后证据，不触发真实提供方；私有配置、素材、截图、原报告、完整源包与新备份留仓库外，公开结果仅脱敏摘要/hash。索引见 `docs/evidence/p5a03/README.md`，不得覆盖任何开发失败/恢复目录/旧结果。双作品共同工程成员是合成工程身份，实际会话/操作可核验，不冒充源用户的人审或真人体验。
+ 
+ 新事务/备份/主控权限风险须运行八接收进程重放、双写者CAS、v17四进程升级、DDL/Revision/接收/收据/事件回滚、来源闭包异常/权限与限额、共同后台完全断网及仅localhost恢复；当前全套、五项smoke及直接P5a02浏览器/恢复另跑。现场恢复排序/跨作品旧下拉值有定序和真实Chrome修复证据；原锁/lease/sidecar不改，不机械重复旧P0百轮/P1f/P2i。check增加新源码，仅语法；不将原资格旧PASS或mock代替P5a03真实组合gate。
++
++
++UX-01统一导航在 `src/workspace-navigation.mjs`、`web/navigation-state.js`、`web/navigation.js` 和 `web/overview.*`，原七个页面通过适配共享作品/成员/Episode/准确对象版本。`/api/navigation`是只读聚合，没有新schema或写入事实源；位置偏好只含按成员隔离的标识，不持正文/凭据或扩大许可。
++
++```sh
++node --test tests/navigation-state.test.mjs tests/workspace-navigation.test.mjs
++node docs/evidence/ux01/browser.mjs <新的截图与结果目录>
++node docs/evidence/ux01/browser.mjs --initial-expiry <新的结果目录>
++npm run evidence:ux01 -- <新的结果目录>
++```
++
++`evidence:ux01`运行本包及直接工作区/草稿/会话/控制/候选/主控接口回归、五项既有核心smoke、语法、真实Chrome双形态/空作品/同名/权限/七路由/深链/异常/原操作和自然到期重新进入。全程临时合成资料与独立Chrome配置，不调用真实provider或读取真实资产；没有schema/锁/lease/备份变更，不自动重复旧P0百轮/P1f/P2i。需要已有Chrome和媒体fixture所需本机工具；不能为临时环境异常删gate或改产品。每次提供新目录，旧基线、失败、源码快照及截图不覆盖。check增加导航源码，仅语法检查。工程PASS不替代真人评价；第二位真人按本轮明确授权留P2h，不阻塞UX-01。
+diff --git a/README.md b/README.md
+index 148eae5..e208afb 100644
+--- a/README.md
++++ b/README.md
+@@ -32,6 +32,8 @@ python3 -B docs/evidence/verify.py
+ 
+ 使用Node v22.23.2，在仓库根运行 `npm run workspace:demo`，将终端给出的本机会话地址打开到浏览器。它只在系统临时目录建立合成短片和连载样例，不读取真实资产；停止服务后合成数据保留，可用输出的数据根和私有配置再次启动。选择作品与文档，日常输入自动保存为工作草稿，确认需要留下阶段稿时点“保存版本”；左右选择明确修订查看差异，再分别点“审阅并批准”“审阅并采用”，核对正文及修订并输入各自确认码。草稿保存、版本留存、批准和采用互不代替。
+ 
++统一导航提供作品总览、故事、镜头与方案、图片、视频、声音、看片和素材复用。首次进入先明确选择作品；之后在同一浏览器、同一成员下可继续上次作品与范围。作品总览分别列出已保存内容、待审候选和需核对的执行事实，链接进入准确对象与版本。地址中的作品、分集、对象和版本优先于本机位置记忆；同名内容附短标识，缺失或无权读取的目标会明确提示。零分集短片直接使用作品级范围。位置记忆只保存标识，不保存正文或凭据，也不代替草稿保存。
++
+ 作品目录按资料、意图、设定、大纲、剧本展示，可按名称、用途或文档ID定位。已有分集显示正式顺序和关联剧本，可将指定集移动到空闲位置，或在文档中修改用途/归属；不自动挪动其他集。点击“连续阅读正式剧本”按明确采用修订阅读，未采用部分显示缺口，多剧本保持独立方案。每段可返回文档编辑、比较和明确采用；再次读取后更新阅读快照。零分集短片共用此入口，无需建立分集。详见[P1c合同](docs/domain.md#p1c-作品组织与连续阅读)，复验为 `npm run evidence:p1c`。
+ 
+ 从历史对照的右侧选择一个明确版本，命名后点击“从右侧版本尝试新写法”。新写法从该历史节点继续；通过“继续创作的写法”切换，原草稿和后续版本均保留。保存版本不会移动正式采用，其他写法也不会因某稿被采用而消失。正文与起点相同不重复留存；空白草稿可防丢但不能保存成版本。详情见[P1d合同](docs/domain.md#p1d-工作草稿版本留存与创作分叉)，复验为 `npm run evidence:p1d`。
+@@ -55,7 +57,7 @@ npm run workspace -- <受信数据根> <私有工作区配置.json>
+ }
+ ```
+ 
+-宿主固定当前成员和每作品的工作线，不在浏览器中接受任意作者名字。只监听127.0.0.1；启动地址含本机会话密钥，仅交给该成员，页面连接后从地址栏移除。关闭页面后可重新打开原作品地址读取数据库事实；重启服务则使用新启动地址。显示“草稿已保存”后，普通关闭或浏览器/宿主重启可恢复该方向的草稿；尚未确认保存的输入只在页面内存，异常中断可能丢失。可用“保存工作草稿”立即防丢，这不会产生版本。成员会话30分钟过期，届时页面明确拒绝保存/决定，需先复制未保存文字并重启本机宿主。此最小实现不包含会话续期、自动合并、解锁、保留过时输入审批或跨设备离线编辑。
++宿主固定当前成员和每作品的工作线，不在浏览器中接受任意作者名字。只监听127.0.0.1；启动地址含本机会话密钥，仅交给该成员，页面连接后从地址栏移除。关闭页面后可重新打开原作品地址读取数据库事实；重启服务则使用新启动地址。显示“草稿已保存”后，普通关闭或浏览器/宿主重启可恢复该方向的草稿；尚未确认保存的输入只在页面内存，异常中断可能丢失。可用“保存工作草稿”立即防丢，这不会产生版本。成员会话30分钟过期，届时页面明确拒绝保存/决定；在本机启动终端输入 `r 成员序号`，将新签发的一次性原成员链接粘贴到页面上方“会话与可信重新进入”，可以保持当前作品与未确认输入继续。导航遇到未确认输入或请求会要求先保存、重试原请求或明确放弃；这不构成安全持久化确认。自动合并、解锁和跨设备离线编辑仍未提供，保留过时输入审批仅在已有明确支持的页面使用。
+ 
+ 多人协作沿用同一启动命令。将配置顶层`actorId`改成`actorIds`数组，在每个作品的`members`中列出成员，并增加`access`，为每个可访问成员显式指定允许的动作，例如：
+ 
+diff --git a/docs/architecture.md b/docs/architecture.md
+index f3fdd75..7000c8e 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -394,3 +394,11 @@ Qwen实测WAV兼容复用`wav-lengths.mjs`的两个长度字算法，`cosy-wav.m
+ `creator-tools-cli`读取owner-only配置并提供JSONL固定工具；当前Codex直接提案，复用persistent-control授权而不调用另一个模型。continue只自动更新同一目标的获授权后代，固定其余来源；Proposal限额沿Core同一事务/候选事实计数，无新队列或额度表。工程预置之后可持续调用这些工具和工作区动作，不手改数据库。
+ 
+ 最终组合使用新隔离副本把短片/连载放入同一根和工作区，两共同工程成员独立Chrome配置；已有历史作者不改名或合并为新身份。原媒体/源库/私有备份均保留，真实截图/完整包不进入Git。共同后台的完整双作品备份在禁原共同根/P4/图片根的完全断网与仅loopback宿主恢复后继续；Chrome仍独立于宿主sandbox，页面CSP保持self/blob。专业时间线、远程认证、真人体验与新供应商调用不在这个接缝里。
++
++## UX-01 统一位置与只读总览
++
++[workspace-navigation.mjs](../src/workspace-navigation.mjs)在既有受信工作区会话内提供固定 `/api/navigation` 聚合，消费现有Core查询，返回作品/成员/工作线、Episode、对象类型与准确Revision元数据、已保存入口、待审候选和异常执行记录。不增加schema、写命令、授权或任务状态；各项是读取时观察，不宣称多个独立查询构成同一事务快照。媒体按原登记路由，其他工作线登记的媒体不混入普通剧本。
++
++[navigation-state.js](../web/navigation-state.js)负责位置解析与编码，[navigation.js](../web/navigation.js)在 `/overview` 和原七个页面显示同一作品、成员、范围与对象位置。显式URL优先；缺省位置可读取按成员隔离的本机标识偏好，首次无可靠位置则显示作品选择。跨页链接继承准确作品与范围，并按页面记住对象/版本；错误位置保留原URL并解释，不改选第一部作品或最新版本。后台刷新只更新总览元数据，不重新加载编辑正文。普通剧本与类型登记对象进入各自原能力页面。
++
++各页面适配器继续管理自己的草稿、显式保存及原请求重试。共享导航等待可确认的草稿保存，或阻断仍未确认的请求/表单；关闭标签使用浏览器离开提示。可信重新进入沿原宿主一次性链接：首次到期加载走完整初始化，已打开页面保留缓冲及原commandId。位置偏好不含正文/凭据，不是作品事实；EditPlan原标签暂存仍按原合同绑定成员/作品/准确来源。无远程认证、自动续期、新执行器或内部聊天。
+diff --git a/docs/delivery.md b/docs/delivery.md
+index 8493888..2aa14ec 100644
+--- a/docs/delivery.md
++++ b/docs/delivery.md
+@@ -597,3 +597,19 @@ P4b-03c/e Qwen实测WAV补验：45,908字节原件/22,932帧/1.04秒仅修正两
+ | P5a-03-07 | 逐项核对上文七个Alpha工程前置，记录新命令/结果/失败修复/环境/目标散列及私有输入保全。只有组合gate全部成立才改CURRENT为Ready；不关闭P2h/完整P5/P6 |
+ 
+ 本包可复用已有真实生成原件，不自动调用新供应商。原真实资格以原确切源码/配置/字节证据成立，不用修改后的mock复验替代。重型验证随schema、接收事务、控制及恢复风险升级，不机械重复P0百轮/P1f/P2i；具体复现与脱敏结果见[P5a-03证据](evidence/p5a03/README.md)。恢复/联调脚本必须使用新私有目录和suffix，保留失败副本。
++
++## UX-01 进入作品并准确继续
++
++以现有Alpha工程链为基础，授权范围仅为统一位置、最小总览与稳定导航、原页面适配及必要验证。规划原型是设计参考，保留流体玻璃方向，不是逐像素合同；Codex仍为主控，工作台仍为唯一作品事实后台。UX-02～04、完整任务中心、内部聊天、专业NLE和新供应商均不在本包。
++
++| gate | 工程验收要求 |
++|---|---|
++| UX-01a 作品与范围 | 总览及原七路由共享作品/成员/可选Episode；零Episode短片、连载局部、空作品及同名对象可区分；E02跨页误换第一作品、E03成员名冒充作品名须先复现再关闭 |
++| UX-01b 准确继续 | 显式对象/Revision/写法深链、跨页、返回、刷新、关闭重开保持准确；缺失、错配、过期、无权读取或连接失败明确提示，不回退第一作品或head |
++| UX-01c 事实概览 | 只读聚合准确已保存/待审/需核对记录，实际候选与请求/人工保存分开；无Run直接提案不显示执行进度，unknown不变失败/零任务；导航前后事实不变 |
++| UX-01d 原能力 | 普通剧本编辑/留存/历史分叉、方案、媒体接收/比较/局部返修、独立人审与采用、看片/时间调整及可信重入可继续；未确认输入和同键请求不被导航静默丢弃 |
++| UX-01e 验证与界面 | 实际Chrome与隔离合成短片/连载/空作品、不同权限成员；自然会话到期与首次已到期加载、异常网络、真实截图、针对性/直接回归和五项既有核心smoke；记录失败、修复、命令、环境和目标hash |
++
++复现为 `npm run evidence:ux01 -- <新结果目录>`。只读聚合和前端适配未修改schema、存储事务、锁、lease、备份或真实执行器；按修改面选择相关回归，不机械重跑P0百轮/P1f/P2i完整历史组合。既有历史gate仍按所属工作包保留。
++
++本包工程通过后，可由一位真实创作者先体验导航；第二位真人不阻塞UX-01工程PASS，仍在P2h补验。真人可理解性、长正文/长历史/密集素材体验，以及UX-02～04的具体接缝后续另行授权，不能把本包结果扩称这些工作完成。当前完成状态只在CURRENT维护，工程证据见[UX-01](evidence/ux01/README.md)。
+diff --git a/docs/domain.md b/docs/domain.md
+index f749297..a2976e5 100644
+--- a/docs/domain.md
++++ b/docs/domain.md
+@@ -687,3 +687,11 @@ schema v18加性登记`reused_media_targets`/`reused_media_receipts`；目标固
+ continue仅在当前授权允许derive及within-scope时，从同一目标当前head且两套材料许可均允许的准确后代创建新快照；其他资料/相邻集不跟head漂移，旧快照保留。接管、收窄、授权撤销/到期、改变材料范围会阻断旧入口；新委派需准确起点、明确当前合同及新授权。允许继续本机提案不等于允许新付费生成或材料外发。
+ 
+ EditPlan历史按持久创建事件排序，不按SQLite物理行；恢复和跨作品切换都保留准确修订选择，跨作品不沿用无效的旧修订下拉值。工程自动化成员的本机会话/确认验证身份与机制，不作为真人体验或原始供应商用户批准的替代。
++
++## UX-01 作品位置与概览合同
++
++只读工作区导航以已验证成员的Project/Branch/actions为边界。范围为全作品、作品级无Episode或明确Episode；零Episode短片不制造分集。位置包含project、可选episode/object/revision/direction；指定对象、Revision和写法均核对原归属，不能因缺失、过期、范围错配或无权限静默替换目标。对象名称与成员名称分开，同名内容仍由稳定ID区分。
++
++已保存入口只指准确head/Selection Revision并标明角色；待审只包括实际已接收且未被批准、拒用或采用的候选，普通人工保存及媒体需求初始修订不伪称待审。Codex直接提案可以没有Run，这不产生执行进度。需核对事项沿实际Run/WorkItem/Attempt及runtime观察展示，unknown/cancel_requested/late等保留原状态。导航、搜索、查看总览和准确定位不得写入Revision、预览、决定、Selection、控制、授权或执行事实。事实变化仍由原专用操作及可信人审合同成立。
++
++未确认输入或丢响应请求必须先确认保存、以原commandId重试或在原页面明确放弃才能切换；本机位置记忆、页面缓冲和标签暂存都不能显示为已安全持久保存。已有内容的查看与新写入权限分别处理；只读、到期、连接失败和空范围必须有可执行提示。真实创作者是否容易理解导航和术语，留给真人体验，不由合成工程断言代替。
+diff --git a/package.json b/package.json
+index 1b113c2..426d960 100644
+--- a/package.json
++++ b/package.json
+@@ -8,7 +8,7 @@
+   },
+   "scripts": {
+     "test": "node --test tests/*.test.mjs",
+-    "check": "node --check src/control.mjs && node --check src/execution-control.mjs && node --check src/controlled-runner.mjs && node --check src/codex-protocol.mjs && node --check src/codex-executor.mjs && node --check src/execution.mjs && node --check src/mock-executor.mjs && node --check src/candidates.mjs && node --check src/context.mjs && node --check src/collaboration.mjs && node --check src/drafts.mjs && node --check src/organization.mjs && node --check src/core.mjs && node --check src/cli.mjs && node --check src/contracts.mjs && node --check src/content-store.mjs && node --check src/revisions.mjs && node --check src/review.mjs && node --check src/review-cli.mjs && node --check src/imports.mjs && node --check src/legacy-parser.mjs && node --check src/backup.mjs && node --check src/backup-cli.mjs && node --check src/creation.mjs && node --check src/workspace.mjs && node --check src/workspace-cli.mjs && node --check web/workspace.js && node --check src/workspace-agent.mjs && node --check src/shots.mjs && node --check src/audiovisual.mjs && node --check src/workspace-av.mjs && node --check web/av.js && node --check src/local-images.mjs && node --check src/media.mjs && node --check src/image-codec.mjs && node --check src/image-runner.mjs && node --check src/fake-image-provider.mjs && node --check src/openai-image-adapter.mjs && node --check src/workspace-images.mjs && node --check web/images.js && node --check src/video.mjs && node --check src/video-codec.mjs && node --check src/video-runner.mjs && node --check src/fake-video-provider.mjs && node --check src/workspace-videos.mjs && node --check web/videos.js && node --check src/media-runner.mjs && node --check src/media-reception.mjs && node --check src/audio-basis.mjs && node --check src/audio-codec.mjs && node --check src/audio.mjs && node --check src/audio-runner.mjs && node --check src/fake-audio-provider.mjs && node --check src/local-audio.mjs && node --check src/workspace-audio.mjs && node --check web/audio.js && node --check src/cosy-wav.mjs && node --check src/bailian-contract.mjs && node --check src/bailian-transport.mjs && node --check src/bailian-wan-adapter.mjs && node --check src/bailian-cosy-adapter.mjs && node --check src/cosy-design-contract.mjs && node --check src/bailian-voice-design.mjs && node --check src/qwen-speech-contract.mjs && node --check src/bailian-qwen-speech.mjs && node --check src/wav-lengths.mjs && node --check src/qwen-wav.mjs && node --check src/edit-plan.mjs && node --check src/edit-compose.mjs && node --check src/workspace-edit.mjs && node --check web/edit.js && node --check web/edit-player.js && node --check src/edit-adjust.mjs && node --check src/media-reuse.mjs && node --check src/media-reuse-source.mjs && node --check src/workspace-reuse.mjs && node --check web/reuse.js && node --check src/creator-tools.mjs && node --check src/creator-tools-cli.mjs",
++    "check": "node --check src/control.mjs && node --check src/execution-control.mjs && node --check src/controlled-runner.mjs && node --check src/codex-protocol.mjs && node --check src/codex-executor.mjs && node --check src/execution.mjs && node --check src/mock-executor.mjs && node --check src/candidates.mjs && node --check src/context.mjs && node --check src/collaboration.mjs && node --check src/drafts.mjs && node --check src/organization.mjs && node --check src/core.mjs && node --check src/cli.mjs && node --check src/contracts.mjs && node --check src/content-store.mjs && node --check src/revisions.mjs && node --check src/review.mjs && node --check src/review-cli.mjs && node --check src/imports.mjs && node --check src/legacy-parser.mjs && node --check src/backup.mjs && node --check src/backup-cli.mjs && node --check src/creation.mjs && node --check src/workspace.mjs && node --check src/workspace-cli.mjs && node --check web/workspace.js && node --check src/workspace-agent.mjs && node --check src/shots.mjs && node --check src/audiovisual.mjs && node --check src/workspace-av.mjs && node --check web/av.js && node --check src/local-images.mjs && node --check src/media.mjs && node --check src/image-codec.mjs && node --check src/image-runner.mjs && node --check src/fake-image-provider.mjs && node --check src/openai-image-adapter.mjs && node --check src/workspace-images.mjs && node --check web/images.js && node --check src/video.mjs && node --check src/video-codec.mjs && node --check src/video-runner.mjs && node --check src/fake-video-provider.mjs && node --check src/workspace-videos.mjs && node --check web/videos.js && node --check src/media-runner.mjs && node --check src/media-reception.mjs && node --check src/audio-basis.mjs && node --check src/audio-codec.mjs && node --check src/audio.mjs && node --check src/audio-runner.mjs && node --check src/fake-audio-provider.mjs && node --check src/local-audio.mjs && node --check src/workspace-audio.mjs && node --check web/audio.js && node --check src/cosy-wav.mjs && node --check src/bailian-contract.mjs && node --check src/bailian-transport.mjs && node --check src/bailian-wan-adapter.mjs && node --check src/bailian-cosy-adapter.mjs && node --check src/cosy-design-contract.mjs && node --check src/bailian-voice-design.mjs && node --check src/qwen-speech-contract.mjs && node --check src/bailian-qwen-speech.mjs && node --check src/wav-lengths.mjs && node --check src/qwen-wav.mjs && node --check src/edit-plan.mjs && node --check src/edit-compose.mjs && node --check src/workspace-edit.mjs && node --check web/edit.js && node --check web/edit-player.js && node --check src/edit-adjust.mjs && node --check src/media-reuse.mjs && node --check src/media-reuse-source.mjs && node --check src/workspace-reuse.mjs && node --check web/reuse.js && node --check src/creator-tools.mjs && node --check src/creator-tools-cli.mjs && node --check src/workspace-navigation.mjs && node --check web/navigation-state.js && node --check web/navigation.js && node --check web/overview.js",
+     "evidence:p0a": "node docs/evidence/p0a/verify.mjs",
+     "evidence:p0b": "node docs/evidence/p0b/verify.mjs",
+     "evidence:p0c": "node docs/evidence/p0c/verify.mjs",
+@@ -38,6 +38,7 @@
+     "evidence:p4b03": "node docs/evidence/p4b03/verify.mjs",
+     "evidence:p5a01": "node docs/evidence/p5a01/verify.mjs",
+     "evidence:p5a02": "node docs/evidence/p5a02/verify.mjs",
+-    "creator:tools": "node src/creator-tools-cli.mjs"
++    "creator:tools": "node src/creator-tools-cli.mjs",
++    "evidence:ux01": "node docs/evidence/ux01/verify.mjs"
+   }
+ }
+diff --git a/src/workspace.mjs b/src/workspace.mjs
+index e1051be..b3735ea 100644
+--- a/src/workspace.mjs
++++ b/src/workspace.mjs
+@@ -10,6 +10,7 @@ import { Core, DomainError, newId } from './core.mjs';
+ import { keys, id, fail } from './contracts.mjs';
+ import { token, validateReviewHost } from './review.mjs';
+ import { workspaceAgent } from './workspace-agent.mjs';
++import { workspaceNavigation } from './workspace-navigation.mjs';
+ 
+ export function readWorkspacePolicy(path) {
+   const stat=lstatSync(path);
+@@ -43,6 +44,10 @@ function validatePolicy(policy) {
+   return actorIds;
+ }
+ const resources={
++  '/overview':['../web/overview.html','text/html; charset=utf-8'],
++  '/overview.js':['../web/overview.js','text/javascript; charset=utf-8'],
++  '/navigation.js':['../web/navigation.js','text/javascript; charset=utf-8'],
++  '/navigation-state.js':['../web/navigation-state.js','text/javascript; charset=utf-8'],
+   '/reuse':['../web/reuse.html','text/html; charset=utf-8'],
+   '/reuse.js':['../web/reuse.js','text/javascript; charset=utf-8'],
+   '/edit':['../web/edit.html','text/html; charset=utf-8'],
+@@ -88,6 +93,7 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sess
+   const videos=workspaceVideos(core,policy.projects);
+   const edit=workspaceEdit(core);
+   const reuse=workspaceReuse(core,reuseSources);
++  const navigation=workspaceNavigation(core);
+   let origin;
+   const command=(e,type,payload,commandId=newId())=>({projectId:e.projectId,commandId,type,expectedVersion:null,payload});
+   function cancel(reviewId) {
+@@ -109,6 +115,7 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sess
+       })};
+     }
+ 
++    if(path==='/api/navigation')return navigation.api(path,p,entry(p.projectId));
+     if(path.startsWith('/api/reuse-'))return reuse.api(path,p,entry(p.projectId));
+     if(path.startsWith('/api/edit-'))return edit.api(path,p,entry(p.projectId));
+     if(path.startsWith('/api/audio-'))return audio.api(path,p,entry(p.projectId));
+diff --git a/web/audio.html b/web/audio.html
+index 4f729c2..2a9c465 100644
+--- a/web/audio.html
++++ b/web/audio.html
+@@ -1,7 +1,7 @@
+-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>声音候选工作区</title><link rel="stylesheet" href="/workspace.css"><script src="/audio.js" defer></script></head><body>
++<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>声音候选工作区</title><link rel="stylesheet" href="/workspace.css"><script type="module" src="/audio.js"></script></head><body>
+ <header><h1>声音候选</h1><nav><a href="/reuse">准确媒体复用</a> · <a href="/">文字工作区</a> · <a href="/videos">视频候选</a> · <a href="/av">视听方案</a> · <a href="/edit">连续看片</a></nav></header><main>
+ <p>本机离线人声引擎产生对白 / 旁白；音乐、音效和环境声由显式本地 WAV 文件接收。接收 / 生成、预览、人审和正式采用分别记录。</p>
+-<label>作品 <select id="project"></select></label><button id="refresh">刷新事实</button><p id="status" role="status"></p>
++<label>作品 <select id="project"></select></label><button id="refresh">刷新事实</button><p id="status" role="status"></p><section id="pendingRequest" hidden><p id="pendingText"></p><button id="retryPending">重试原请求</button></section>
+ <section><h2>从已采用需求建立批次</h2><select id="plan"></select><label>相对 Cue 首镜头起点（毫秒）<input id="startMs" type="number" min="0" value="0"></label><label>预期时长（毫秒）<input id="durationMs" type="number" min="1" value="1500"></label><div id="requirements"></div><button id="create">建立所选需求批次</button></section>
+ <section><h2>接收本地声音</h2><p>选择上方已采用方案，再选择准确非人声 Cue。文件仅传到本机作品后台。支持 WAV PCM16、单/双声道、8/16/22.05/24/32/44.1/48 kHz，最长60秒、最大16 MiB；保留原字节。接收者不等于原作者。</p>
+ <label>准确需求 <select id="localRequirement"></select></label>
+diff --git a/web/audio.js b/web/audio.js
+index 646ada6..b5b7c30 100644
+--- a/web/audio.js
++++ b/web/audio.js
+@@ -1,76 +1,2 @@
+-const $=id=>document.getElementById(id);let state,projectId,batchId,grantId,review,urls=[];
+-async function api(path,p={}){const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}),v=await r.json();if(!v.ok)throw Error(v.error.code);return v.result;}
+-const request=(path,p={})=>api(path,{projectId,...p});
+-const uuid=()=>crypto.randomUUID();
+-function text(tag,value){const e=document.createElement(tag);e.textContent=value;return e;}
+-function option(id,label){const e=text('option',label);e.value=id;return e;}
+-const selected=()=>[...$('targets').querySelectorAll('input:checked')].map(e=>e.value);
+-const batch=()=>state.batches.find(b=>b.batchId===batchId);
+-function requirements(){const oldRequirement=$('localRequirement').value;const p=state.plans.find(p=>p.objectId===$('plan').value),r=p?.versions.find(r=>r.revisionId===p.state.selection);$('requirements').replaceChildren();$('localRequirement').replaceChildren(...(r?.proposal.requirements.filter(x=>x.medium==='audio'&&x.targetType==='cue'&&['music','effect','ambience'].includes(r.proposal.cues.find(c=>c.cueId===x.targetId)?.kind))??[]).map(x=>option(x.requirementId,x.description+' · '+x.targetId)));if([...$('localRequirement').options].some(o=>o.value===oldRequirement))$('localRequirement').value=oldRequirement;for(const req of r?.proposal.requirements.filter(r=>r.medium==='audio'&&r.targetType==='cue'&&['dialogue','narration'].includes(p.versions.find(v=>v.revisionId===p.state.selection).proposal.cues.find(c=>c.cueId===r.targetId)?.kind))??[]){const label=text('label',req.description+' · '+req.targetId),box=document.createElement('input');box.type='checkbox';box.value=req.requirementId;box.checked=true;label.prepend(box);$('requirements').append(label);}}
+-async function refresh(){const oldPlan=$('plan').value;const old=$('batch').value===batchId?selected():null;state=await request('audio-state');$('plan').replaceChildren(...state.plans.filter(p=>p.state.selection).map(p=>option(p.objectId,p.name)));if(state.plans.some(p=>p.objectId===oldPlan&&p.state.selection))$('plan').value=oldPlan;requirements();$('batch').replaceChildren(...state.batches.map(b=>option(b.batchId,b.batchId)));if(!state.batches.some(b=>b.batchId===batchId))batchId=state.batches.at(-1)?.batchId;$('batch').value=batchId??'';await render(old);await renderLocal();}
+-async function render(checked=null){urls.forEach(URL.revokeObjectURL);urls=[];const b=batch();$('targets').replaceChildren();$('candidates').replaceChildren();$('runs').replaceChildren();if(!b)return;
+- $('bounds').textContent=`${b.targets.length} 项冻结需求；${b.config.provider} / ${b.config.model}；${b.config.parameters.sampleRate} Hz 单声道人声 WAV/PCM16 · 最长 ${b.config.maxDurationMs/1000} 秒；每项至多 ${b.config.maxBytes} 字节。授权按所选项一次调用，共享并发 1。`;
+- const dependencies=document.createElement('details');dependencies.append(text('summary','核对准确方案、来源与生产配置'),text('pre',JSON.stringify({planId:b.planId,planRevisionId:b.revisionId,targets:b.targets.map(t=>({requirement:t.request.requirement,inputs:t.request.inputs,cue:t.request.cue,timing:t.request.timing,affected:t.affected,planBaseline:t.planBaseline,productionBlockers:t.productionBlockers,config:t.request.config}))},null,2)));$('targets').append(dependencies);
+- const grants=state.control.authorizations.filter(g=>g.payload.scope.documentIds.some(id=>b.targets.some(t=>t.objectId===id)));
+- if(!grants.length)$('runs').append(text('p','待授权：建立批次没有给予调用许可。'));
+- for(const g of grants){const uses=state.runs.flatMap(r=>r.workItems.flatMap(w=>w.attempts)).filter(a=>a.runtime?.authorizationId===g.id),valid=g.payload.expiresAt>Date.now()&&!state.control.history.some(h=>h.kind==='revokeProductionAuthorization'&&h.payload.authorizationId===g.id)&&g.payload.controlHashes.every(h=>state.controls.some(c=>c.documentId===h.documentId&&c.allowed&&c.controlHash===h.controlHash));$('runs').append(text('p',`授权${valid?'有效，启动时仍核验输入':'已失效'} · 已占调用 ${uses.length}/${g.payload.limits.maxCalls} · 未结算 ${uses.filter(a=>['reserved','submitted','unknown','cancel_requested'].includes(a.runtime.status)).length} · 并发上限 ${g.payload.limits.maxConcurrent}`));}
+- for(const t of b.targets){const label=text('label',t.request.requirement.description),box=document.createElement('input');box.type='checkbox';box.value=t.objectId;box.checked=checked!==null?checked.includes(t.objectId):true;label.prepend(box);$('targets').append(label);
+-  const section=document.createElement('section');section.append(text('h3',t.request.requirement.description));const cards=document.createElement('div');cards.className='image-comparison';
+-  for(const c of t.candidates){const m=JSON.parse(c.output.text),card=document.createElement('article'),img=document.createElement('audio'),received=await request('audio-bytes',{objectId:t.objectId,attemptId:m.requestId}),bytes=Uint8Array.from(atob(received.base64),x=>x.charCodeAt(0)),url=URL.createObjectURL(new Blob([bytes],{type:m.mimeType}));urls.push(url);img.src=url;img.controls=true;img.preload='metadata';img.setAttribute('aria-label',t.request.requirement.description);card.dataset.revisionId=c.revisionId;card.append(img,text('p',`${t.state.selection===c.revisionId?'已采用':t.state.preview===c.revisionId?'预览选中':'候选'} · ${c.revisionId}`),text('p',`${m.provider} / ${m.model} · ${m.sampleRate} Hz / ${m.channels} 声道 · ${m.durationMs/1000} 秒 · ${m.contentHash}`));
+-   const detail=document.createElement('details');detail.append(text('summary','声音身份、来源、时间与内容散列'),text('pre',JSON.stringify(m,null,2)));card.append(detail);
+-   card.append(text('p',t.reviews.filter(r=>r.revisionId===c.revisionId).map(r=>`${({rejectRevision:'拒用',approveRevision:'批准',adoptRevision:'采用'})[r.action]??r.action}：${r.reason}`).join('；')));
+-   for(const [label,action] of [['预览','preview'],['拒用','rejectRevision'],['批准','approveRevision'],['正式采用','adoptRevision']]){const button=text('button',label);button.dataset.action=action;button.onclick=()=>perform(async()=>{if(action==='preview'){await request('audio-preview',{objectId:t.objectId,revisionId:c.revisionId,commandId:uuid()});await refresh();}else{review=await request('review',{objectId:t.objectId,revisionId:c.revisionId,expectedSelection:t.state.selectionVersion,reason:'准确声音候选人审',action});$('reviewText').textContent=JSON.stringify(review.view,null,2);$('review').showModal();}});card.append(button);}cards.append(card);
+-  }section.append(cards);$('candidates').append(section);
+- }
+- for(const r of state.runs.filter(r=>b.targets.some(t=>t.objectId===r.spec.binding.documentId))){for(const w of r.workItems){const a=w.attempts.at(-1),line=text('p',`${w.binding.documentId} · ${a?.runtime?.status??w.status}`);if(a&&['unknown','cancel_requested','submitted'].includes(a.runtime?.status)){const button=text('button','查询供应商 / 接收晚到结果');button.onclick=()=>perform(async()=>{await request('audio-reconcile',{runId:r.runId,attemptId:a.attemptId});await refresh();});line.append(button);}$('runs').append(line);}}
+-}
+-async function perform(fn){try{$('status').textContent='处理中…';await fn();$('status').textContent='事实已刷新';}catch(e){$('status').textContent=e.message;}}
+-$('project').onchange=()=>perform(async()=>{projectId=$('project').value;batchId=null;grantId=null;await refresh();});$('plan').onchange=requirements;$('batch').onchange=()=>perform(async()=>{batchId=$('batch').value;grantId=null;await render();await renderLocal();});$('refresh').onclick=()=>perform(refresh);
+-$('create').onclick=()=>perform(async()=>{const p=state.plans.find(p=>p.objectId===$('plan').value),result=await request('audio-create',{commandId:uuid(),planId:p.objectId,revisionId:p.state.selection,targets:[...$('requirements').querySelectorAll('input:checked')].map(e=>{const v=p.versions.find(v=>v.revisionId===p.state.selection),r=v.proposal.requirements.find(r=>r.requirementId===e.value),c=v.proposal.cues.find(c=>c.cueId===r.targetId);return {requirementId:e.value,timing:timing(c)};})});batchId=result.batchId;await refresh();});
+-for(const action of ['delegate','authorize','takeover','cancel'])$(action).onclick=()=>perform(async()=>{const result=await request('audio-'+action,{commandId:uuid(),batchId,targetIds:selected(),expectedVersion:state.control.version});if(action==='authorize')grantId=result.id;await refresh();});
+-$('start').onclick=()=>perform(async()=>{const ids=selected();for(const objectId of ids){const grant=grantId??state.control.authorizations.filter(a=>a.payload.scope.documentIds.includes(objectId)).at(-1)?.id;if(!grant)throw Error('请先明确授权');await request('audio-start',{commandId:uuid(),objectId,authorizationId:grant});}await refresh();});
+-$('confirm').onclick=()=>perform(async()=>{await api('confirm',{reviewId:review.reviewId,answer:review.challenge});$('review').close();await refresh();});$('dismiss').onclick=()=>{$('review').close();};
+-perform(async()=>{if(location.hash){await api('connect',{key:location.hash.slice(1)});history.replaceState(null,'',location.pathname);}const projects=await api('projects');$('project').replaceChildren(...projects.map(p=>option(p.project.projectId,p.project.name)));projectId=$('project').value;await refresh();});
+-
+-
+-function timing(cue){return {anchorShotId:cue.shotIds[0],startMs:Number($('startMs').value),intendedDurationMs:Number($('durationMs').value)};}
+-let pendingLocal=null,localPreviewURL=null;
+-$('localFile').addEventListener('change',()=>{if(localPreviewURL)URL.revokeObjectURL(localPreviewURL);const file=$('localFile').files[0];$('localPreview').hidden=!file;if(file){localPreviewURL=URL.createObjectURL(file);$('localPreview').src=localPreviewURL;}});
+-for(const name of ['localFile','localDescription','localCreator','localOrigin','localPermission','localConsent','localRequirement','plan','project','startMs','durationMs'])$(name).addEventListener('change',()=>{pendingLocal=null;});
+-$('localReceive').onclick=()=>perform(async()=>{
+- $('localReceive').disabled=true;
+- try{
+-  if(!pendingLocal){
+-   const file=$('localFile').files[0],plan=state.plans.find(p=>p.objectId===$('plan').value),requirementId=$('localRequirement').value;
+-   if(!file||!plan||!requirementId||!$('localConsent').checked)throw Error('请选择声音与准确需求，并确认使用许可');
+-   if(file.size>16*1024*1024)throw Error('声音超过 16 MiB');
+-   
+-   const t=state.localTargets.find(t=>t.basis.planId===plan.objectId&&t.basis.planRevisionId===plan.state.selection&&t.basis.requirement.requirementId===requirementId);
+-   // Freeze the target before reading the explicitly selected File. No path scanning.
+-   const payload={projectId,commandId:uuid(),planId:plan.objectId,planRevisionId:plan.state.selection,requirementId,objectId:t?.objectId??null,expectedHead:t?.state.head??null,timing:t?.basis.timing??timing(plan.versions.find(v=>v.revisionId===plan.state.selection).proposal.cues.find(c=>c.cueId===plan.versions.find(v=>v.revisionId===plan.state.selection).proposal.requirements.find(r=>r.requirementId===requirementId).targetId)),source:{description:$('localDescription').value,creator:$('localCreator').value||null,origin:$('localOrigin').value||null,permission:$('localPermission').value}};
+-   const bytes=new Uint8Array(await file.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
+-   pendingLocal={...payload,base64:btoa(binary)};
+-  }
+-  await api('audio-import',pendingLocal);pendingLocal=null;$('localFile').value='';$('localPreview').hidden=true;if(localPreviewURL)URL.revokeObjectURL(localPreviewURL);localPreviewURL=null;$('localConsent').checked=false;await refresh();
+- }finally{$('localReceive').disabled=false;}
+-});
+-async function renderLocal(){
+- $('localCandidates').replaceChildren();
+- for(const t of state.localTargets){
+-  const section=document.createElement('section');section.dataset.objectId=t.objectId;section.append(text('h3',t.basis.requirement.description));const basis=document.createElement('details');basis.append(text('summary','核对准确方案、镜头需求与输入版本'),text('pre',JSON.stringify(t.basis,null,2)));section.append(basis);
+-  const cards=document.createElement('div');cards.className='audio-comparison';
+-  for(const c of t.candidates){
+-   const card=document.createElement('article');card.dataset.revisionId=c.revisionId;const m=c.manifest,received=await request('audio-local-bytes',{objectId:t.objectId,revisionId:c.revisionId}),bytes=Uint8Array.from(atob(received.base64),x=>x.charCodeAt(0)),url=URL.createObjectURL(new Blob([bytes],{type:m.mimeType}));urls.push(url);
+-   const img=document.createElement('audio');img.src=url;img.alt=t.basis.requirement.description;img.controls=true;img.preload='metadata';
+-   card.append(img,text('p',`${t.state.selection===c.revisionId?'已采用':t.state.preview===c.revisionId?'预览选中':'候选'} · ${c.revisionId}`),text('p',`${m.sampleRate} Hz / ${m.channels} 声道 WAV · ${m.durationMs/1000} 秒 · ${m.byteLength} 字节`),text('p',`来源：${m.source.description}`),text('p',`原作者 / 生成方：${m.source.creator??'未知'}；渠道：${m.source.origin??'未知'}`),text('p',`使用许可：${m.source.permission}；接收者：${m.receiver.name}`),text('p',t.reviews.filter(r=>r.revisionId===c.revisionId).map(r=>`${({rejectRevision:'拒用',approveRevision:'批准',adoptRevision:'采用'})[r.action]??r.action}：${r.reason}`).join('；')));
+-   const provenance=document.createElement('details');provenance.append(text('summary','查看内容散列与接收凭据'),text('pre',JSON.stringify(m,null,2)));card.append(provenance);
+-   for(const [label,action] of [['预览','preview'],['拒用','rejectRevision'],['批准','approveRevision'],['正式采用','adoptRevision']]){
+-    const button=text('button',label);button.dataset.action=action;button.onclick=()=>perform(async()=>{
+-     if(action==='preview'){await request('audio-local-preview',{objectId:t.objectId,revisionId:c.revisionId,commandId:uuid()});await refresh();}
+-     else{review=await request('review',{objectId:t.objectId,revisionId:c.revisionId,expectedSelection:t.state.selectionVersion,reason:action==='rejectRevision'?'此声音候选暂不用于作品':'准确本地声音候选人审',action});$('reviewText').textContent=JSON.stringify(review.view,null,2);$('review').showModal();}
+-
+-    });card.append(button);
+-   }cards.append(card);
+-  }section.append(cards);$('localCandidates').append(section);
+- }
+-}
++import { mountMediaPage } from './images.js';
++await mountMediaPage('audio');
+diff --git a/web/av.js b/web/av.js
+index ad0af7f..bd112fe 100644
+--- a/web/av.js
++++ b/web/av.js
+@@ -1,12 +1,14 @@
+-const $=x=>document.getElementById(x),uuid=()=>crypto.randomUUID();let projects=[],data,model,view,base=null,sourceRevisionId=null,pending=null,review=null,dirty=false;
++import {createNavigation} from './navigation.js';
++const $=x=>document.getElementById(x),uuid=()=>crypto.randomUUID();let projects=[],data,model,view,base=null,sourceRevisionId=null,pending=null,review=null,dirty=false,navigation;
++const formDirty=new Set();
+ const opt=(s,v,label)=>{const o=document.createElement('option');o.value=v;o.textContent=label;s.append(o);};
+ const projectId=()=>$('project').value;
+ async function api(path,p){const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});const b=await r.json();if(!b.ok)throw Object.assign(Error(b.error.code),{code:b.error.code});return b.result;}
+ function requireSaved(){if(dirty)throw Error('请先保存当前提案版本，再执行此操作。');}
+ function status(t){$('status').textContent=t;}
+-async function action(fn){try{await fn();}catch(e){status(e.message);}}
++async function action(fn){try{await fn();}catch(e){status(e.message);navigation?.reportError(e);}finally{availability();}}
+ async function send(path,p){pending={path,p};$('retry').hidden=false;let out;try{out=await api(path,p);}catch(e){if(e.code){pending=null;$('retry').hidden=true;}throw e;}pending=null;$('retry').hidden=true;return out;}
+-const write=(path,p)=>{if(pending)throw Error('请先重试未确认的同一次请求。');return send(path,{projectId:projectId(),commandId:uuid(),...p});};
++const write=async(path,p)=>{if(pending)throw Error('请先重试未确认的同一次请求。');const result=await send(path,{projectId:projectId(),commandId:uuid(),...p});await navigation.refreshSummary();return result;};
+ function selectedPlan(){return data?.plans.find(p=>p.objectId===$('plan').value);}
+ function select(s,items,value){s.replaceChildren();for(const [id,label] of items)opt(s,id,label);if(items.some(x=>x[0]===value))s.value=value;}
+ const refItems=kind=>data.materials.filter(m=>m.kind===kind).flatMap(m=>m.revisions.map(r=>[r.revisionId,`${m.name} · ${r.revisionId}`]));
+@@ -24,22 +26,45 @@ function readable(p){if(!p)return '暂无版本';const label=r=>{const m=data.ma
+  ].join('\n\n');}
+ function compare(){const a=view?.versions.find(v=>v.revisionId===$('version').value),b=data?.plans.flatMap(p=>p.versions).find(v=>v.revisionId===$('compare').value);$('left').textContent=readable(a?.proposal??model);$('right').textContent=readable(b?.proposal);}
+ 
+-function load(){view=selectedPlan();if(!view)return;const r=view.versions.find(v=>v.revisionId===$('version').value);model=r?structuredClone(r.proposal):{schema:'av-plan/v1',projectId:projectId(),episodeId:view.episodeId,shots:view.shotIds.map(shotId=>({shotId,description:'待完善镜头',references:[]})),cues:[],requirements:[]};base=view.state.head;sourceRevisionId=r?.revisionId??null;dirty=false;render();}
+-function planSelect(){view=selectedPlan();if(!view)return;select($('version'),view.versions.map((v,i)=>[v.revisionId,`版本 ${v.revisionId.slice(0,8)}`]),view.state.head);select($('compare'),data.plans.flatMap(p=>p.versions.map((v,i)=>[v.revisionId,p.name+' · 版本 '+v.revisionId.slice(0,8)])),view.state.head);$('selection').textContent='正式采用：'+(view.state.selection??'尚未采用');load();}
++function load(){view=selectedPlan();if(!view){model=null;for(const id of ['shots','cues','requirements','facts','left','right'])$(id).replaceChildren();availability();return;}const r=view.versions.find(v=>v.revisionId===$('version').value);model=r?structuredClone(r.proposal):{schema:'av-plan/v1',projectId:projectId(),episodeId:view.episodeId,shots:view.shotIds.map(shotId=>({shotId,description:'待完善镜头',references:[]})),cues:[],requirements:[]};base=view.state.head;sourceRevisionId=r?.revisionId??null;dirty=false;render();navigation?.setTarget({objectId:view.objectId,revisionId:r?.revisionId??null});availability();}
++function planSelect(revisionId=null){view=selectedPlan();if(!view){load();return;}if(revisionId&&!view.versions.some(v=>v.revisionId===revisionId))throw Object.assign(Error('NAV_REVISION_MISMATCH'),{code:'NAV_REVISION_MISMATCH'});const chosen=revisionId??view.state.head;select($('version'),view.versions.map(v=>[v.revisionId,`版本 ${v.revisionId.slice(0,8)}${v.revisionId===view.state.selection?' · 已采用':''}`]),chosen);select($('compare'),data.plans.flatMap(p=>p.versions.map(v=>[v.revisionId,navigation.label(p.objectId,p.name)+' · 版本 '+v.revisionId.slice(0,8)])),chosen);$('selection').textContent='正式采用：'+(view.state.selection??'尚未采用');load();}
+ function scriptSelect(){const m=data.materials.find(m=>m.objectId===$('script').value);select($('script-revision'),m?.revisions.map(r=>[r.revisionId,r.revisionId])??[],m?.state.head);scriptText();}
+ function scriptText(){const r=data.materials.find(m=>m.objectId===$('script').value)?.revisions.find(r=>r.revisionId===$('script-revision').value);$('script-text').textContent=r?.content.text??'';}
+-async function refresh(){const old=$('plan').value;data=await api('av-state',{projectId:projectId()});select($('script'),data.materials.filter(m=>m.kind==='Document'&&!data.plans.some(p=>p.objectId===m.objectId)).map(m=>[m.objectId,m.name]),$('script').value);scriptSelect();select($('plan'),data.plans.map(p=>[p.objectId,p.name]),old);select($('ref-parent'),[['','项目级'],...data.materials.filter(m=>['Character','Location'].includes(m.kind)).map(m=>[m.objectId,m.name])],$('ref-parent').value);select($('ref-edit'),data.materials.filter(m=>['Character','Location','Variant','VoiceProfile'].includes(m.kind)).map(m=>[m.objectId,m.name]),$('ref-edit').value);$('shot-list').replaceChildren();for(const m of data.materials.filter(m=>m.kind==='Shot'&&m.source)){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=m.objectId;c.dataset.shot='true';l.append(c,document.createTextNode(`${m.name} · ${m.source.start}–${m.source.end} · ${m.source.revisionId}`));$('shot-list').append(l);}select($('authorization'),data.control.authorizations.filter(a=>a.payload.scope.responsibility==='audiovisual').map(a=>[a.id,a.id]),$('authorization').value);$('executor').textContent=`执行器：${data.executor.id} / ${data.executor.model}。单次提交、并发1；准确材料单独授权，金额未知。`;$('runs').textContent=data.runs.map(r=>`任务 ${r.runId.slice(0,8)}：${r.status}\n`+r.workItems.map(w=>`${w.status} · ${w.candidateId?'候选已保留，尚需人审':'未形成候选'} · ${w.attempts.at(-1)?.runtime?.status??'待执行'}`).join('\n')).join('\n\n')||'尚无提案任务';planSelect();}
+-$('refresh').onclick=()=>action(async()=>{if(dirty&&!confirm('放弃尚未保存的提案编辑并重新读取？'))return;await refresh();});$('project').onchange=()=>action(async()=>{if(dirty){$('project').value=model.projectId;requireSaved();}await refresh();});$('plan').onchange=()=>{if(!dirty||confirm('放弃未保存的编辑？'))planSelect();else $('plan').value=view.objectId;};$('script').onchange=scriptSelect;$('script-revision').onchange=scriptText;$('compare').onchange=compare;$('version').onchange=compare;$('load-version').onclick=()=>{if(!dirty||confirm('放弃未保存的编辑并载入所选版本？'))load();};
+-$('create-shot').onclick=()=>action(async()=>{requireSaved();const m=data.materials.find(m=>m.objectId===$('script').value),r=m.revisions.find(r=>r.revisionId===$('script-revision').value),start=Number($('start').value),end=Number($('end').value);await write('av-shot',{name:$('shot-name').value,episodeId:m.parentId,source:{documentId:m.objectId,documentVersion:m.version,revisionId:r.revisionId,contentHash:r.contentHash,start,end,text:Array.from(r.content.text).slice(start,end).join('')}});await refresh();status('来源镜头已保存。');});
+-$('create-plan').onclick=()=>action(async()=>{requireSaved();const shotIds=[...document.querySelectorAll('[data-shot]:checked')].map(e=>e.value),source=data.materials.find(m=>m.objectId===shotIds[0]);const p=await write('av-create',{name:$('plan-name').value,episodeId:source?.source.episodeId??null,shotIds});await refresh();$('plan').value=p.objectId;planSelect();status('方案已建立，请编辑并保存版本。');});
+-$('create-reference').onclick=()=>action(async()=>{requireSaved();await write('av-reference',{kind:$('ref-kind').value,name:$('ref-name').value,parentId:$('ref-parent').value||null,text:$('ref-text').value});await refresh();status('准确身份版本已保存，尚未采用。');});
++async function refresh(preferredObject,preferredRevision){
++ const target=navigation.context,old=preferredObject??target.objectId??$('plan').value,oldRevision=preferredRevision??target.revisionId??$('version').value;
++ data=await api('av-state',{projectId:projectId()});data.plans=data.plans.filter(p=>navigation.inScope(p.episodeId));
++ select($('script'),data.materials.filter(m=>m.kind==='Document'&&navigation.metadata(m.objectId)?.type==='story').map(m=>[m.objectId,navigation.label(m.objectId,m.name)]),$('script').value);scriptSelect();
++ select($('plan'),data.plans.map(p=>[p.objectId,navigation.label(p.objectId,p.name)]),old);
++ select($('ref-parent'),[['','项目级'],...data.materials.filter(m=>['Character','Location'].includes(m.kind)).map(m=>[m.objectId,navigation.label(m.objectId,m.name)])],$('ref-parent').value);
++ select($('ref-edit'),data.materials.filter(m=>['Character','Location','Variant','VoiceProfile'].includes(m.kind)).map(m=>[m.objectId,navigation.label(m.objectId,m.name)]),$('ref-edit').value);
++ $('shot-list').replaceChildren();for(const m of data.materials.filter(m=>m.kind==='Shot'&&m.source&&navigation.has(m.objectId))){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=m.objectId;c.dataset.shot='true';l.dataset.objectId=m.objectId;l.append(c,document.createTextNode(`${navigation.label(m.objectId,m.name)} · 来源 ${m.source.start}–${m.source.end} · 版本 ${m.source.revisionId.slice(0,8)}`));$('shot-list').append(l);}
++ select($('authorization'),data.control.authorizations.filter(a=>a.payload.scope.responsibility==='audiovisual').map(a=>[a.id,a.id]),$('authorization').value);
++ $('executor').textContent=`执行器：${data.executor.id} / ${data.executor.model}。单次提交、并发1；准确材料单独授权，金额未知。`;
++ $('runs').textContent=data.runs.filter(r=>navigation.has(r.spec.binding.documentId)).map(r=>`任务 ${r.runId.slice(0,8)}：${r.status}\n`+r.workItems.map(w=>`${w.status} · ${w.candidateId?'候选已保留，尚需人审':'未形成候选'} · ${w.attempts.at(-1)?.runtime?.status??'待执行'}`).join('\n')).join('\n\n')||'当前范围没有后台提案任务；直接保存的 Codex 提案见作品总览。';
++ const meta=old?navigation.metadata(old):null;
++ if(old&&meta?.type==='av'&&!data.plans.some(p=>p.objectId===old))throw Object.assign(Error('NAV_TARGET_NOT_FOUND'),{code:'NAV_TARGET_NOT_FOUND'});
++ planSelect(data.plans.some(p=>p.objectId===old)?oldRevision||null:null);
++ if(meta&&['shot','reference'].includes(meta.type))showExactMaterial(meta,target.revisionId);
++ navigation.showEmpty(!data.plans.length?'当前范围尚无视听方案。可以从准确剧本片段保存镜头，再勾选镜头建立方案；短片无需先建立分集。':'',[['/','选择故事文稿'],['/overview','返回作品总览']]);availability();
++}
++function showExactMaterial(meta,revisionId){const m=data.materials.find(x=>x.objectId===meta.objectId);if(!m)throw Object.assign(Error('NAV_TARGET_NOT_FOUND'),{code:'NAV_TARGET_NOT_FOUND'});const r=revisionId?m.revisions.find(r=>r.revisionId===revisionId):null;if(revisionId&&!r)throw Object.assign(Error('NAV_REVISION_MISMATCH'),{code:'NAV_REVISION_MISMATCH'});let panel=$('av-exact-material');if(!panel){panel=document.createElement('section');panel.id='av-exact-material';document.querySelector('main').prepend(panel);}panel.replaceChildren();const h=document.createElement('h2'),p=document.createElement('pre');h.textContent=navigation.label(meta.objectId,meta.name);p.textContent=r?r.content.text:JSON.stringify(m.source??{kind:m.kind,objectId:m.objectId},null,2);panel.append(h,p);panel.dataset.objectId=m.objectId;panel.dataset.revisionId=revisionId??'';panel.dataset.navSelected='true';navigation.setTarget({objectId:m.objectId,revisionId});}
++function availability(){if(!data)return;const absent=!selectedPlan();for(const id of ['save','add-cue','add-requirement','load-version','delegate','authorize','takeover','narrow','agent-start'])$(id).disabled=absent||!!pending;for(const id of ['approve','adopt'])$(id).disabled=!$('compare').value||!!pending;$('create-shot').disabled=!$('script-revision').value||!!pending;$('create-plan').disabled=!$('shot-list').children.length||!!pending;$('revise-reference').disabled=!$('ref-edit').value||!!pending;navigation?.applyPermissions();}
++$('refresh').onclick=()=>action(async()=>{requireSaved();if(pending)throw Error('请先重试未确认的同一次请求。');await navigation.refreshSummary();await refresh();});
++$('plan').onchange=()=>action(async()=>{if(dirty||pending){$('plan').value=view.objectId;throw Error('请先保存提案或明确放弃未确认编辑。');}planSelect();});$('script').onchange=scriptSelect;$('script-revision').onchange=scriptText;$('compare').onchange=compare;$('version').onchange=compare;$('load-version').onclick=()=>action(async()=>{requireSaved();if(pending)throw Error('请先重试未确认请求');load();});
++$('create-shot').onclick=()=>action(async()=>{requireSaved();const m=data.materials.find(m=>m.objectId===$('script').value),r=m.revisions.find(r=>r.revisionId===$('script-revision').value),start=Number($('start').value),end=Number($('end').value);await write('av-shot',{name:$('shot-name').value,episodeId:m.parentId,source:{documentId:m.objectId,documentVersion:m.version,revisionId:r.revisionId,contentHash:r.contentHash,start,end,text:Array.from(r.content.text).slice(start,end).join('')}});formDirty.delete('shot');await refresh();status('来源镜头已保存。');});
++$('create-plan').onclick=()=>action(async()=>{requireSaved();const shotIds=[...document.querySelectorAll('[data-shot]:checked')].map(e=>e.value),source=data.materials.find(m=>m.objectId===shotIds[0]);const p=await write('av-create',{name:$('plan-name').value,episodeId:source?.source.episodeId??null,shotIds});formDirty.delete('plan');await refresh(p.objectId,null);$('plan').value=p.objectId;planSelect();status('方案已建立，请编辑并保存版本。');});
++$('create-reference').onclick=()=>action(async()=>{requireSaved();await write('av-reference',{kind:$('ref-kind').value,name:$('ref-name').value,parentId:$('ref-parent').value||null,text:$('ref-text').value});formDirty.delete('reference');await refresh();status('准确身份版本已保存，尚未采用。');});
+ $('add-cue').onclick=()=>{model.cues.push({cueId:uuid(),kind:'effect',shotIds:[],source:null,voice:null,instruction:'声音需求'});dirty=true;render();};$('add-requirement').onclick=()=>{model.requirements.push({requirementId:uuid(),targetType:'shot',targetId:model.shots[0].shotId,medium:'image',description:'素材需求',references:[]});dirty=true;render();};
+-$('save').onclick=()=>action(async()=>{await write('av-save',{objectId:view.objectId,expectedHead:base,sourceRevisionId,proposal:model});dirty=false;await refresh();status('提案版本已保存，正式采用未改变。');});
++$('save').onclick=()=>action(async()=>{const result=await write('av-save',{objectId:view.objectId,expectedHead:base,sourceRevisionId,proposal:model});dirty=false;await refresh(result.objectId,result.revisionId);status('提案版本已保存，正式采用未改变。');});
+ for(const [button,actionName] of [['approve','approveRevision'],['adopt','adoptRevision']])$(button).onclick=()=>action(async()=>{requireSaved();const target=data.plans.find(p=>p.versions.some(v=>v.revisionId===$('compare').value));review=await api('review',{projectId:projectId(),objectId:target.objectId,revisionId:$('compare').value,expectedSelection:target.state.selectionVersion,reason:'创作者核对准确视听方案',action:actionName,baseline:$('retain').checked?'retain':'current'});$('review-facts').textContent=JSON.stringify(review.view,null,2);$('challenge').textContent=review.challenge;$('answer').value='';$('review').showModal();});
+ $('confirm').onclick=()=>action(async()=>{await api('confirm',{reviewId:review.reviewId,answer:$('answer').value});$('review').close();await refresh();status('本次人审决定已保存。');});$('cancel').onclick=()=>{$('review').close();};
+-for(const b of ['delegate','authorize','takeover','narrow','agent-start'])$(b).onclick=()=>action(async()=>{requireSaved();const p={objectId:view.objectId,...(b==='agent-start'?{revisionId:view.state.head,authorizationId:$('authorization').value}:{expectedVersion:data.control.version}),...(['delegate','authorize'].includes(b)?{revisionId:view.state.head}:{}),...(b==='delegate'?{direction:$('direction').value}:{})};await write('av-'+(b==='agent-start'?'start':b),p);await refresh();status('控制 / 任务事实已保存，稍后重新读取候选。');});
+-$('retry').onclick=()=>action(async()=>{if(pending){await send(pending.path,pending.p);await refresh();}});
+-window.addEventListener('beforeunload',e=>{if(dirty||pending){e.preventDefault();e.returnValue='';}});
+-action(async()=>{if(location.hash){await api('connect',{key:location.hash.slice(1)});history.replaceState(null,'','/av');}projects=await api('projects',{});select($('project'),projects.map(p=>[p.project.projectId,p.project.name]));await refresh();status('选择准确剧本、镜头与方案开始。');});
++for(const b of ['delegate','authorize','takeover','narrow','agent-start'])$(b).onclick=()=>action(async()=>{requireSaved();const p={objectId:view.objectId,...(b==='agent-start'?{revisionId:view.state.head,authorizationId:$('authorization').value}:{expectedVersion:data.control.version}),...(['delegate','authorize'].includes(b)?{revisionId:view.state.head}:{}),...(b==='delegate'?{direction:$('direction').value}:{})};await write('av-'+(b==='agent-start'?'start':b),p);if(b==='delegate')formDirty.delete('agent');await refresh();status('控制 / 任务事实已保存，稍后重新读取候选。');});
++$('retry').onclick=()=>action(async()=>{if(pending){const current=pending,result=await send(current.path,current.p);if(current.path==='av-save')dirty=false;await navigation.refreshSummary();await refresh(current.p.objectId,result.revisionId);}});
++window.addEventListener('beforeunload',e=>{if(dirty||pending||formDirty.size){e.preventDefault();e.returnValue='';}});
+ 
+-$('revise-reference').onclick=()=>action(async()=>{requireSaved();const m=data.materials.find(m=>m.objectId===$('ref-edit').value);await write('av-reference-save',{objectId:m.objectId,expectedHead:m.state.head,text:$('ref-text').value});await refresh();status('新的身份修订已保存；旧方案引用保持。');});
++$('revise-reference').onclick=()=>action(async()=>{requireSaved();const m=data.materials.find(m=>m.objectId===$('ref-edit').value);await write('av-reference-save',{objectId:m.objectId,expectedHead:m.state.head,text:$('ref-text').value});formDirty.delete('reference');await refresh();status('新的身份修订已保存；旧方案引用保持。');});
++for(const [group,ids] of Object.entries({shot:['shot-name','start','end'],plan:['plan-name'],reference:['ref-name','ref-text'],agent:['direction']}))for(const id of ids)$(id).addEventListener('input',()=>formDirty.add(group));
++const discard=document.createElement('button');discard.id='av-discard';discard.textContent='明确放弃未确认编辑';$('retry').before(discard);discard.onclick=()=>action(async()=>{if(pending)throw Error('请求响应尚未确认，请先重试同一次请求，不能丢弃。');dirty=false;formDirty.clear();for(const id of ['shot-name','start','end','plan-name','ref-name','ref-text','direction'])$(id).value=$(id).defaultValue;load();status('已明确放弃本页未确认编辑；已保存版本保留。');});
++navigation=createNavigation({hasUnconfirmed:()=>dirty||!!pending||formDirty.size>0,canLeave:()=>{if(dirty||pending||formDirty.size){status('有未保存的提案、表单或未确认请求。请先保存、重试，或明确放弃后再切换。');return false;}return true;},onEnter:async()=>{data=null;model=null;view=null;dirty=false;await refresh();status('已读取准确作品范围；视听编辑需显式保存版本。');},onReenter:async()=>{availability();status('已以原成员重新进入；当前提案和未确认请求保持，请继续保存或重试。');},onExpire:()=>{if($('review').open)$('review').close();status('会话已到期，未保存编辑仍在此页；请用上方原成员链接重新进入。');}});
++navigation.registerActions({edit:['#create-shot','#create-plan','#create-reference','#revise-reference','#save','#add-cue','#add-requirement','#shots textarea','#shots select','#shots button','#cues textarea','#cues select','#cues button','#requirements textarea','#requirements select','#ref-text','#ref-name','#shot-name','#plan-name'],approveRevision:['#approve'],adoptRevision:['#adopt'],controlAgent:['#delegate','#authorize','#takeover','#narrow'],executeAgent:['#agent-start']});
++await navigation.start();
+diff --git a/web/edit.js b/web/edit.js
+index cac2257..e8bdd4c 100644
+--- a/web/edit.js
++++ b/web/edit.js
+@@ -1,8 +1,9 @@
+ import { composeEdit } from '/edit-compose.mjs';
+ import { adjustEdit, adjustmentFields } from '/edit-adjust.mjs';
+ import { EditPlayer } from '/edit-player.js';
++import { createNavigation } from './navigation.js';
+ const $=id=>document.getElementById(id),uuid=()=>crypto.randomUUID(),storageKey='workbench-edit-adjustment/v1';
+-let state,projectId,materials=[],editMaterials=[],review,player,pending=null,busy=false,actorId,sessionInfo,expired=false,draft=null,timer;
++let state,projectId,materials=[],editMaterials=[],review,player,pending=null,busy=false,actorId,sessionInfo,expired=false,draft=null,timer,navigation,createDirty=false;
+ const node=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
+ const option=(value,text)=>{const e=node('option',text);e.value=value;return e;};
+ const plan=()=>state?.plans.find(p=>p.objectId===$('plan').value),edit=()=>state?.edits.find(p=>p.objectId===$('edit').value),version=()=>edit()?.versions.find(v=>v.revisionId===$('revision').value);
+@@ -19,6 +20,9 @@ function lock(){
+  for(const e of document.querySelectorAll('#choices input,#choices select,#soundChoices select,#name,#plan,#planRevision'))e.disabled=blocked||dirty()||!state?.actions.includes('edit');
+  $('play').disabled=blocked||dirty()||!player?.loaded;$('reenter').disabled=busy;
+  $('rebase').hidden=!draft?.conflict;$('rebase').disabled=blocked;$('discard').disabled=busy;
++ for(const id of ['save','approve','adopt','preview','load'])$(id).disabled ||= !version();
++ $('create').disabled ||= !plan()||!$('planRevision').value;
++ navigation?.applyPermissions();
+ }
+ function expire(message){expired=true;player?.stop();$('sessionStatus').textContent=message+'；已确认保存仍在项目中，未确认调整留在此页。请取得原成员的新链接。';if($('review').open)$('review').close();review=null;if(draft||pending)remember();lock();$('sessionStatus').scrollIntoView({block:'center'});}
+ async function api(path,p={}){
+@@ -28,18 +32,21 @@ async function api(path,p={}){
+ const request=(path,p={})=>api(path,{projectId,...p});
+ async function syncSession(){
+  const s=await api('session');if(actorId&&s.actorId!==actorId)throw Error('SESSION_MEMBER_MISMATCH');actorId=s.actorId;sessionInfo=s;
+- const e=s.projects.find(p=>p.projectId===projectId)??s.projects[0];clearTimeout(timer);
++ const e=s.projects.find(p=>p.projectId===projectId);if(!e)throw Error('PROJECT_NOT_ALLOWED');clearTimeout(timer);
+  if(e.invalid||e.expired){expire(e.code??'SESSION_EXPIRED');return false;}
+  expired=false;$('sessionStatus').textContent=`成员 ${actorId}；会话到期 ${new Date(e.expiresAt).toLocaleTimeString()}；重新进入不改变权限`;
+  timer=setTimeout(()=>syncSession().catch(e=>expire(e.message)),Math.max(10,Math.min(15000,e.expiresAt-Date.now()+10)));lock();return true;
+ }
+-async function perform(f){if(busy)return;busy=true;lock();try{$('status').textContent='处理中…';await f();$('status').textContent='事实已刷新';}catch(e){$('status').textContent=e.message;$('status').scrollIntoView({block:'nearest'});}finally{busy=false;lock();}}
++async function perform(f){if(busy)return;busy=true;lock();try{$('status').textContent='处理中…';await f();$('status').textContent='事实已刷新';}catch(e){$('status').textContent=e.message;navigation?.reportError(e);$('status').scrollIntoView({block:'nearest'});}finally{busy=false;lock();}}
+ async function closePlayer(){const old=player;player=null;window.editPlayer=null;if(old)await old.close();$('play').disabled=true;$('stop').disabled=true;$('screen').replaceChildren();$('playStatus').textContent='';$('clock').textContent='';}
+ function preserveSelect(el,items,previous){el.replaceChildren(...items);if([...el.options].some(o=>o.value===previous))el.value=previous;}
+ async function refresh(preferredEdit,preferredRevision){
+- const oldPlan=$('plan').value,oldEdit=draft?.objectId??preferredEdit??$('edit').value,oldRev=draft?.sourceRevisionId??preferredRevision??$('revision').value;
+- await closePlayer();state=await request('edit-state');preserveSelect($('plan'),state.plans.map(p=>option(p.objectId,p.name+(p.episodeId?' · 连载局部':' · 短片'))),oldPlan);await planChanged();
+- preserveSelect($('edit'),state.edits.map(p=>option(p.objectId,p.name)),oldEdit);await renderVersions(oldRev);
++ const oldPlan=$('plan').value,oldEdit=draft?.objectId??preferredEdit??navigation.context.objectId??$('edit').value,oldRev=draft?.sourceRevisionId??preferredRevision??navigation.context.revisionId??$('revision').value;
++ await closePlayer();state=await request('edit-state');state.plans=state.plans.filter(p=>navigation.inScope(p.episodeId));state.edits=state.edits.filter(p=>navigation.inScope(p.episodeId));
++ if(oldEdit&&!state.edits.some(p=>p.objectId===oldEdit))throw Object.assign(Error('NAV_TARGET_NOT_FOUND'),{code:'NAV_TARGET_NOT_FOUND'});
++ preserveSelect($('plan'),state.plans.map(p=>option(p.objectId,navigation.label(p.objectId,p.name)+(p.episodeId?' · 分集方案':' · 作品级方案'))),oldPlan);await planChanged();
++ preserveSelect($('edit'),state.edits.map(p=>option(p.objectId,navigation.label(p.objectId,p.name))),oldEdit);await renderVersions(oldRev);
++ navigation.showEmpty(!state.edits.length?'当前范围还没有看片计划。已有视听方案与采用素材时，可在下方主动选择准确版本建立计划；缺少素材时请先进入对应内容。':'',[['/av','镜头与方案'],['/images','图片'],['/videos','视频'],['/audio','声音']]);
+ }
+ async function planChanged(){const p=plan();if(!p){$('choices').replaceChildren();return;}preserveSelect($('planRevision'),p.versions.map(v=>option(v.revisionId,v.revisionId+(v.revisionId===p.state.selection?' · 已采用':' · 未采用'))),p.state.selection);await choices();}
+ function materialSelect(items){const select=document.createElement('select');select.append(option('','缺失 / 暂不选择'));for(const m of items)select.append(option(m.reference.revisionId,`${m.kind==='still'?'主动静帧':m.kind==='video'?'视频':'声音'} · ${m.adopted?'已采用':'未采用'} · ${m.reference.revisionId} ${m.issues.map(i=>i.code).join(' ')}`));const adopted=items.filter(m=>m.adopted&&m.readable);if(adopted.length===1&&adopted[0].kind!=='still')select.value=adopted[0].reference.revisionId;return select;}
+@@ -47,13 +54,13 @@ async function choices(){const p=plan(),v=p?.versions.find(v=>v.revisionId===$('
+  for(const s of v.proposal.shots){const line=node('label',s.description+' · '+s.shotId),check=document.createElement('input');check.type='checkbox';check.checked=true;check.value=s.shotId;const select=materialSelect(materials.filter(m=>['video','still'].includes(m.kind)&&m.basis.requirement.targetId===s.shotId));select.dataset.shotId=s.shotId;line.prepend(check);line.append(select);$('choices').append(line);}
+  for(const c of v.proposal.cues){const line=node('label',`${c.kind} · ${c.cueId}`),select=materialSelect(materials.filter(m=>m.kind==='audio'&&m.basis.cue.cueId===c.cueId));select.dataset.cueId=c.cueId;line.append(select);$('soundChoices').append(line);}
+ }
+-async function renderVersions(previous){const e=edit();preserveSelect($('revision'),(e?.versions??[]).map(v=>option(v.revisionId,v.revisionId+(v.revisionId===e.state.selection?' · 正式采用':''))),(e?.versions??[]).some(v=>v.revisionId===previous)?previous:e?.state.head);await renderVersion();}
++async function renderVersions(previous){const e=edit();if(previous&&!e?.versions.some(v=>v.revisionId===previous))throw Object.assign(Error('NAV_REVISION_MISMATCH'),{code:'NAV_REVISION_MISMATCH'});preserveSelect($('revision'),(e?.versions??[]).map(v=>option(v.revisionId,v.revisionId+(v.revisionId===e.state.selection?' · 正式采用':''))),previous||e?.state.head);await renderVersion();}
+ async function renderVersion(){
+  const e=edit(),v=version();if(draft&&!v)throw Error('所暂存的准确历史修订未找到；调整仍保留，请核对作品或下载');
+  $('facts').textContent=e?`保存头 ${e.state.head}；正式采用 ${e.state.selection??'尚未采用'}；预览选中 ${e.state.preview??'未选中'}`:'尚无计划';$('detail').textContent=v?JSON.stringify(v,null,2):'';$('diagnostics').textContent='';
+  if(!draft&&v)draft={objectId:e.objectId,sourceRevisionId:v.revisionId,expectedHead:e.state.head,proposal:structuredClone(v.proposal),raw:adjustmentFields(v.proposal),dirty:false};
+  if(draft){editMaterials=await request('edit-materials',{planId:draft.proposal.plan.objectId,planRevisionId:draft.proposal.plan.revisionId});renderAdjustments();}else{$('clipAdjustments').replaceChildren();$('soundAdjustments').replaceChildren();}
+- renderTimeline(v?.proposal);lock();
++ renderTimeline(v?.proposal);if(e)navigation.setTarget({objectId:e.objectId,revisionId:v?.revisionId??null});lock();
+ }
+ function renderTimeline(p){$('timeline').replaceChildren(...(p?.clips??[]).map(c=>node('li',`${c.shotId} · ${c.kind==='still'?'主动静帧':'视频'} · ${c.startTick/1000000}–${(c.startTick+c.durationTicks)/1000000} 秒 · ${c.material?.revisionId??'缺素材'}`)));$('sounds').replaceChildren(...(p?.sounds??[]).map(s=>node('li',`${s.cueId} · ${s.startTick/1000000}–${(s.startTick+s.durationTicks)/1000000} 秒 · 增益 ${s.gain} · ${s.material?.revisionId??'缺声音'}`)));}
+ function draftChanged(){draft.dirty=true;draft.conflict=false;player?.stop();try{const p=adjustEdit(draft.proposal,draft.raw,editMaterials);renderTimeline(p);$('draftStatus').textContent='未确认调整 · 保存新修订后可看片；声音绝对起点保持显式值';}catch(e){$('draftStatus').textContent='未确认调整 · '+e.message;}remember();lock();}
+@@ -75,7 +82,7 @@ function requireClean(){if(dirty())throw Error('请先保存调整或明确放
+ $('create').onclick=()=>perform(async()=>{
+  if(draft?.dirty||pending&&pending.kind!=='create')throw Error('请先保存或放弃现有调整');
+  if(!pending){const p=plan(),v=p.versions.find(v=>v.revisionId===$('planRevision').value),shotIds=[...$('choices').querySelectorAll('input:checked')].map(x=>x.value);if(!shotIds.length)throw Error('请选择镜头范围');const visuals=[...$('choices').querySelectorAll('select')].map(x=>({shotId:x.dataset.shotId,kind:materials.find(m=>m.reference.revisionId===x.value)?.kind??'video',materialRevisionId:x.value})),sounds=[...$('soundChoices').querySelectorAll('select')].map(x=>({cueId:x.dataset.cueId,materialRevisionId:x.value}));pending={kind:'create',payload:{commandId:uuid(),name:$('name').value,proposal:composeEdit({projectId,episodeId:p.episodeId,plan:{objectId:p.objectId,revisionId:v.revisionId,contentHash:v.contentHash},shotIds,visuals,materials,sounds,cues:v.proposal.cues})}};remember();}
+- const r=await request('edit-create',pending.payload);pending=null;draft=null;remember();await refresh(r.objectId,r.revisionId);
++ const r=await request('edit-create',pending.payload);pending=null;draft=null;createDirty=false;remember();await navigation.refreshSummary();await refresh(r.objectId,r.revisionId);
+ });
+ $('save').onclick=()=>perform(async()=>{
+  if(pending&&pending.kind!=='save')throw Error('请重试原新计划请求');
+@@ -84,20 +91,20 @@ $('save').onclick=()=>perform(async()=>{
+  pending=null;draft=null;remember();await refresh(r.objectId,r.revisionId);
+ });
+ $('rebase').onclick=()=>perform(async()=>{if(!draft?.conflict)return;await refresh();draft.expectedHead=edit().state.head;draft.conflict=false;draft.dirty=true;remember();$('draftStatus').textContent='已明确采用当前保存头作CAS基线，历史来源保持；请保存新修订';});
+-$('discard').onclick=()=>perform(async()=>{pending=null;draft=null;remember();await closePlayer();await renderVersion();});
++$('discard').onclick=()=>perform(async()=>{if(pending)throw Error('原请求尚未确认；请先重试同一次保存，不能静默丢弃请求。');draft=null;createDirty=false;remember();await closePlayer();await renderVersion();});
+ $('preview').onclick=()=>perform(async()=>{requireClean();await request('edit-preview',{commandId:uuid(),objectId:edit().objectId,revisionId:version().revisionId});draft=null;await refresh();});
+ for(const [button,action] of [['approve','approveRevision'],['adopt','adoptRevision']])$(button).onclick=()=>perform(async()=>{requireClean();const e=edit(),v=version();review=await request('review',{objectId:e.objectId,revisionId:v.revisionId,expectedSelection:e.state.selectionVersion,baseline:$('retain').checked?'retain':'current',reason:'核对准确编辑计划及素材时间关系',action});$('reviewText').textContent=JSON.stringify(review.view,null,2);$('review').showModal();});
+ $('confirm').onclick=()=>perform(async()=>{await api('confirm',{reviewId:review.reviewId,answer:review.challenge});$('review').close();draft=null;await refresh();});$('dismiss').onclick=()=>$('review').close();
+ $('load').onclick=()=>perform(async()=>{requireClean();await closePlayer();const e=edit(),v=version(),mode=$('mode').value;if(!v)throw Error('请选择计划修订');const input={objectId:e.objectId,revisionId:v.revisionId,mode},p=await request('edit-playback',input);$('diagnostics').textContent=`${mode==='formal'?'正式看片':'候选 / 旧基线预览'} · `+(p.issues.length?p.issues.map(i=>`${i.code} ${i.shotId??i.cueId??i.objectId??''}`).join('；'):'准确采用素材齐全');$('detail').textContent=JSON.stringify(p,null,2);if(!p.ready)throw Error('计划存在阻塞，请核对素材诊断');player=new EditPlayer($('screen'),(message,t)=>{$('playStatus').textContent=message;if(t)$('clock').textContent=`时间 ${(t.tick/1000000).toFixed(3)} 秒 · 镜头 ${t.shotId} · 声音 ${t.activeCueIds.join(', ')||'当前无 Cue'} · 实际声音电平 ${t.rms.toFixed(4)}`;});window.editPlayer=player;try{await player.load(p,async materialRevisionId=>{const r=await request('edit-bytes',{...input,materialRevisionId});return Uint8Array.from(atob(r.base64),x=>x.charCodeAt(0));});$('stop').disabled=false;}catch(e){await closePlayer();throw e;}});
+ $('play').onclick=()=>perform(async()=>{await syncSession();if(expired)throw Error('SESSION_EXPIRED');await player.play();});$('stop').onclick=()=>{player?.stop();$('playStatus').textContent='播放已停止；再次播放从头开始';};
+-$('refresh').onclick=()=>perform(()=>refresh());$('project').onchange=()=>perform(async()=>{requireClean();draft=null;projectId=$('project').value;await syncSession();await refresh();});$('plan').onchange=()=>perform(planChanged);$('planRevision').onchange=()=>perform(choices);$('edit').onchange=()=>perform(async()=>{requireClean();draft=null;await closePlayer();await renderVersions();});$('revision').onchange=()=>perform(async()=>{requireClean();draft=null;await closePlayer();await renderVersion();});$('mode').onchange=()=>perform(closePlayer);
++$('refresh').onclick=()=>perform(async()=>{if(createDirty)throw Error('新计划表单尚未保存，请先保存或明确放弃。');await navigation.refreshSummary();await refresh();});$('plan').onchange=()=>perform(planChanged);$('planRevision').onchange=()=>perform(choices);$('edit').onchange=()=>perform(async()=>{requireClean();draft=null;await closePlayer();await renderVersions();});$('revision').onchange=()=>perform(async()=>{requireClean();draft=null;await closePlayer();await renderVersion();});$('mode').onchange=()=>perform(closePlayer);
+ $('reenter').onclick=()=>perform(async()=>{
+- const link=new URL($('reentryLink').value);if(link.origin!==location.origin||!link.hash)throw Error('请粘贴此启动器为原成员签发的链接；服务重启后请打开新链接并恢复下载的调整');
+- await api('connect',{key:link.hash.slice(1)});$('reentryLink').value='';await enterEditor();if(expired)throw Error('SESSION_EXPIRED');
++ await navigation.reenter($('reentryLink').value);$('reentryLink').value='';if(expired)throw Error('SESSION_EXPIRED');
+ });
+ $('exportDraft').onclick=()=>{const value={schema:'edit-adjustment/v1',actorId,projectId,draft,pending};const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='未确认视听调整.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ async function restoreBuffer(value){
+  if(value?.schema!=='edit-adjustment/v1'||value.actorId!==actorId||!sessionInfo.projects.some(p=>p.projectId===value.projectId))throw Error('暂存成员或作品不匹配；未恢复、未提交');
++ if(value.projectId!==navigation.context.projectId||navigation.context.objectId&&value.draft?.objectId!==navigation.context.objectId||navigation.context.revisionId&&value.draft?.sourceRevisionId!==navigation.context.revisionId)throw Error('标签暂存与指定作品或版本不一致；未改选其他对象，请返回原准确位置恢复，或先下载未确认调整。');
+  if(value.draft){const d=value.draft;if(!d.objectId||!d.sourceRevisionId||!d.proposal||!d.raw)throw Error('调整文件不完整');}
+  projectId=value.projectId;$('project').value=projectId;draft=value.draft;pending=value.pending;remember();await refresh();
+ }
+@@ -109,12 +116,12 @@ async function enterEditor(){
+    $('project').replaceChildren(...sessionInfo.projects.map(p=>option(p.projectId,p.projectId)));
+    if(value&&sessionInfo.projects.some(p=>p.projectId===value.projectId)){projectId=value.projectId;$('project').value=projectId;draft=value.draft;pending=value.pending;if(draft)renderAdjustments();}lock();return;
+  }
+- const projects=await api('projects');preserveSelect($('project'),projects.map(p=>option(p.project.projectId,p.project.name)),projectId);projectId=$('project').value;
++ const projects=await api('projects');preserveSelect($('project'),projects.map(p=>option(p.project.projectId,p.project.name)),projectId);$('project').value=projectId;
+  if(value)await restoreBuffer(value);else await refresh();
+ }
+-window.addEventListener('beforeunload',event=>{if(dirty()||readRemembered()?.actorId===actorId){if(draft||pending)remember();event.preventDefault();event.returnValue='';}});
++window.addEventListener('beforeunload',event=>{if(dirty()||createDirty||readRemembered()?.actorId===actorId){if(draft||pending)remember();event.preventDefault();event.returnValue='';}});
+ window.addEventListener('pagehide',()=>{player?.stop();if(draft||pending)remember();clearTimeout(timer);});
+-perform(async()=>{
+- if(location.hash){await api('connect',{key:location.hash.slice(1)});history.replaceState(null,'',location.pathname);}
+- await enterEditor();
+-});
++for(const id of ['name','choices','soundChoices'])$(id).addEventListener('input',()=>{createDirty=true;});
++navigation=createNavigation({hasUnconfirmed:()=>dirty()||createDirty,canLeave:()=>{if(dirty()||createDirty){$('draftStatus').textContent='有未确认的调整或新计划表单；请先保存，重试原请求，或明确放弃后再切页。';remember();return false;}return true;},onEnter:async nav=>{projectId=nav.context.projectId;actorId=nav.session.actorId;await enterEditor();$('status').textContent='事实已刷新';},onReenter:async()=>{await syncSession();if(!state){await enterEditor();}lock();$('status').textContent='事实已刷新';},onExpire:code=>{const value=readRemembered();actorId??=navigation.session?.actorId;projectId??=navigation.context.projectId;sessionInfo??=navigation.session;if(!state&&value?.actorId===actorId&&value.projectId===projectId&&(!navigation.context.objectId||value.draft?.objectId===navigation.context.objectId)){draft=value.draft;pending=value.pending;if(draft)renderAdjustments();}expire(code);return !!draft||!!pending;}});
++navigation.registerActions({edit:['#create','#save','#preview','#clipAdjustments input','#soundAdjustments input','#clipAdjustments button'],approveRevision:['#approve'],adoptRevision:['#adopt']});
++await navigation.start();
+diff --git a/web/images.html b/web/images.html
+index b5a7a7e..9b220c6 100644
+--- a/web/images.html
++++ b/web/images.html
+@@ -1,7 +1,7 @@
+-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>图像候选工作区</title><link rel="stylesheet" href="/workspace.css"><script src="/images.js" defer></script></head><body>
++<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>图像候选工作区</title><link rel="stylesheet" href="/workspace.css"><script type="module" src="/images.js"></script></head><body>
+ <header><h1>图像候选</h1><nav><a href="/reuse">准确媒体复用</a> · <a href="/">文字工作区</a> · <a href="/videos">视频候选</a> · <a href="/av">视听方案</a> · <a href="/audio">声音候选</a> · <a href="/edit">连续看片</a></nav></header><main>
+ <p>显式接收本地 PNG，或运行本机合成图像。接收 / 生成、预览、人审和正式采用分别记录。</p>
+-<label>作品 <select id="project"></select></label><button id="refresh">刷新事实</button><p id="status" role="status"></p>
++<label>作品 <select id="project"></select></label><button id="refresh">刷新事实</button><p id="status" role="status"></p><section id="pendingRequest" hidden><p id="pendingText"></p><button id="retryPending">重试原请求</button></section>
+ <section><h2>从已采用需求建立批次</h2><select id="plan"></select><div id="requirements"></div><button id="create">建立所选需求批次</button></section>
+ <section><h2>接收本地图片</h2><p>选择上方已采用方案，再选择准确图片需求。文件仅传到本机作品后台。支持非交错 8-bit RGB/RGBA PNG，最大 16 MiB、4096×4096；不会转换原图。接收者不等于原作者。</p>
+ <label>准确需求 <select id="localRequirement"></select></label>
+diff --git a/web/images.js b/web/images.js
+index edb10ff..7d95679 100644
+--- a/web/images.js
++++ b/web/images.js
+@@ -1,72 +1,246 @@
+-const $=id=>document.getElementById(id);let state,projectId,batchId,grantId,review,urls=[];
+-async function api(path,p={}){const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}),v=await r.json();if(!v.ok)throw Error(v.error.code);return v.result;}
+-const request=(path,p={})=>api(path,{projectId,...p});
+-const uuid=()=>crypto.randomUUID();
+-function text(tag,value){const e=document.createElement(tag);e.textContent=value;return e;}
+-function option(id,label){const e=text('option',label);e.value=id;return e;}
+-const selected=()=>[...$('targets').querySelectorAll('input:checked')].map(e=>e.value);
+-const batch=()=>state.batches.find(b=>b.batchId===batchId);
+-function requirements(){const oldRequirement=$('localRequirement').value;const p=state.plans.find(p=>p.objectId===$('plan').value),r=p?.versions.find(r=>r.revisionId===p.state.selection);$('requirements').replaceChildren();$('localRequirement').replaceChildren(...(r?.proposal.requirements.filter(r=>r.medium==='image'&&r.targetType==='shot')??[]).map(r=>option(r.requirementId,`${r.description} · Shot ${r.targetId} · ${r.requirementId}`)));if([...$('localRequirement').options].some(o=>o.value===oldRequirement))$('localRequirement').value=oldRequirement;for(const req of r?.proposal.requirements.filter(r=>r.medium==='image'&&r.targetType==='shot')??[]){const label=text('label',req.description),box=document.createElement('input');box.type='checkbox';box.value=req.requirementId;box.checked=true;label.prepend(box);$('requirements').append(label);}}
+-async function refresh(){const oldPlan=$('plan').value;const old=$('batch').value===batchId?selected():null;state=await request('image-state');$('plan').replaceChildren(...state.plans.filter(p=>p.state.selection).map(p=>option(p.objectId,p.name)));if(state.plans.some(p=>p.objectId===oldPlan&&p.state.selection))$('plan').value=oldPlan;requirements();$('batch').replaceChildren(...state.batches.map(b=>option(b.batchId,b.batchId)));if(!state.batches.some(b=>b.batchId===batchId))batchId=state.batches.at(-1)?.batchId;$('batch').value=batchId??'';await render(old);await renderLocal();}
+-async function render(checked=null){urls.forEach(URL.revokeObjectURL);urls=[];const b=batch();$('targets').replaceChildren();$('candidates').replaceChildren();$('runs').replaceChildren();if(!b)return;
+- $('bounds').textContent=`${b.targets.length} 项冻结需求；${b.config.provider} / ${b.config.model}；${b.config.parameters.width}×${b.config.parameters.height} PNG；每项至多 ${b.config.maxBytes} 字节。授权按所选项一次调用，共享并发 1。`;
+- const dependencies=document.createElement('details');dependencies.append(text('summary','核对准确方案、来源与生产配置'),text('pre',JSON.stringify({planId:b.planId,planRevisionId:b.revisionId,targets:b.targets.map(t=>({requirement:t.request.requirement,inputs:t.request.inputs,config:t.request.config}))},null,2)));$('targets').append(dependencies);
+- const grants=state.control.authorizations.filter(g=>g.payload.scope.documentIds.some(id=>b.targets.some(t=>t.objectId===id)));
+- if(!grants.length)$('runs').append(text('p','待授权：建立批次没有给予调用许可。'));
+- for(const g of grants){const uses=state.runs.flatMap(r=>r.workItems.flatMap(w=>w.attempts)).filter(a=>a.runtime?.authorizationId===g.id),valid=g.payload.expiresAt>Date.now()&&!state.control.history.some(h=>h.kind==='revokeProductionAuthorization'&&h.payload.authorizationId===g.id)&&g.payload.controlHashes.every(h=>state.controls.some(c=>c.documentId===h.documentId&&c.allowed&&c.controlHash===h.controlHash));$('runs').append(text('p',`授权${valid?'有效，启动时仍核验输入':'已失效'} · 已占调用 ${uses.length}/${g.payload.limits.maxCalls} · 未结算 ${uses.filter(a=>['reserved','submitted','unknown','cancel_requested'].includes(a.runtime.status)).length} · 并发上限 ${g.payload.limits.maxConcurrent}`));}
+- for(const t of b.targets){const label=text('label',t.request.requirement.description),box=document.createElement('input');box.type='checkbox';box.value=t.objectId;box.checked=checked!==null?checked.includes(t.objectId):true;label.prepend(box);$('targets').append(label);
+-  const section=document.createElement('section');section.append(text('h3',t.request.requirement.description));const cards=document.createElement('div');cards.className='image-comparison';
+-  for(const c of t.candidates){const m=JSON.parse(c.output.text),card=document.createElement('article'),img=document.createElement('img'),received=await request('image-bytes',{objectId:t.objectId,attemptId:m.requestId}),bytes=Uint8Array.from(atob(received.base64),x=>x.charCodeAt(0)),url=URL.createObjectURL(new Blob([bytes],{type:m.mimeType}));urls.push(url);img.src=url;img.alt=t.request.requirement.description;img.width=192;img.height=192;card.append(img,text('p',`${t.state.selection===c.revisionId?'已采用':t.state.preview===c.revisionId?'预览选中':'候选'} · ${c.revisionId}`),text('p',`${m.provider} / ${m.model} · ${m.contentHash}`));
+-   for(const [label,action] of [['预览','preview'],['批准','approveRevision'],['正式采用','adoptRevision']]){const button=text('button',label);button.onclick=()=>perform(async()=>{if(action==='preview')await request('image-preview',{objectId:t.objectId,revisionId:c.revisionId,commandId:uuid()});else{review=await request('review',{objectId:t.objectId,revisionId:c.revisionId,expectedSelection:t.state.selectionVersion,reason:'准确图像候选人审',action});$('reviewText').textContent=JSON.stringify(review.view,null,2);$('review').showModal();}await refresh();});card.append(button);}cards.append(card);
+-  }section.append(cards);$('candidates').append(section);
+- }
+- for(const r of state.runs.filter(r=>b.targets.some(t=>t.objectId===r.spec.binding.documentId))){for(const w of r.workItems){const a=w.attempts.at(-1),line=text('p',`${w.binding.documentId} · ${a?.runtime?.status??w.status}`);if(a&&['unknown','cancel_requested','submitted'].includes(a.runtime?.status)){const button=text('button','查询供应商 / 接收晚到结果');button.onclick=()=>perform(async()=>{await request('image-reconcile',{runId:r.runId,attemptId:a.attemptId});await refresh();});line.append(button);}$('runs').append(line);}}
+-}
+-async function perform(fn){try{$('status').textContent='处理中…';await fn();$('status').textContent='事实已刷新';}catch(e){$('status').textContent=e.message;}}
+-$('project').onchange=()=>perform(async()=>{projectId=$('project').value;batchId=null;grantId=null;await refresh();});$('plan').onchange=requirements;$('batch').onchange=()=>perform(async()=>{batchId=$('batch').value;grantId=null;await render();await renderLocal();});$('refresh').onclick=()=>perform(refresh);
+-$('create').onclick=()=>perform(async()=>{const p=state.plans.find(p=>p.objectId===$('plan').value),result=await request('image-create',{commandId:uuid(),planId:p.objectId,revisionId:p.state.selection,requirementIds:[...$('requirements').querySelectorAll('input:checked')].map(e=>e.value)});batchId=result.batchId;await refresh();});
+-for(const action of ['delegate','authorize','takeover','cancel'])$(action).onclick=()=>perform(async()=>{const result=await request('image-'+action,{commandId:uuid(),batchId,targetIds:selected(),expectedVersion:state.control.version});if(action==='authorize')grantId=result.id;await refresh();});
+-$('start').onclick=()=>perform(async()=>{const ids=selected();for(const objectId of ids){const grant=grantId??state.control.authorizations.filter(a=>a.payload.scope.documentIds.includes(objectId)).at(-1)?.id;if(!grant)throw Error('请先明确授权');await request('image-start',{commandId:uuid(),objectId,authorizationId:grant});}await refresh();});
+-$('confirm').onclick=()=>perform(async()=>{await api('confirm',{reviewId:review.reviewId,answer:review.challenge});$('review').close();await refresh();});$('dismiss').onclick=()=>{$('review').close();};
+-perform(async()=>{if(location.hash){await api('connect',{key:location.hash.slice(1)});history.replaceState(null,'',location.pathname);}const projects=await api('projects');$('project').replaceChildren(...projects.map(p=>option(p.project.projectId,p.project.name)));projectId=$('project').value;await refresh();});
++import { createNavigation, workspaceRequest } from './navigation.js';
+ 
+-let pendingLocal=null,localPreviewURL=null;
+-$('localFile').addEventListener('change',()=>{if(localPreviewURL)URL.revokeObjectURL(localPreviewURL);const file=$('localFile').files[0];$('localPreview').hidden=!file;if(file){localPreviewURL=URL.createObjectURL(file);$('localPreview').src=localPreviewURL;}});
+-for(const name of ['localFile','localDescription','localCreator','localOrigin','localPermission','localConsent','localRequirement','plan','project'])$(name).addEventListener('change',()=>{pendingLocal=null;});
+-$('localReceive').onclick=()=>perform(async()=>{
+- $('localReceive').disabled=true;
+- try{
+-  if(!pendingLocal){
+-   const file=$('localFile').files[0],plan=state.plans.find(p=>p.objectId===$('plan').value),requirementId=$('localRequirement').value;
+-   if(!file||!plan||!requirementId||!$('localConsent').checked)throw Error('请选择图片与准确需求，并确认使用许可');
+-   if(file.size>16*1024*1024)throw Error('图片超过 16 MiB');
+-   await $('localPreview').decode();
+-   const t=state.localTargets.find(t=>t.basis.planId===plan.objectId&&t.basis.planRevisionId===plan.state.selection&&t.basis.requirement.requirementId===requirementId);
+-   // Freeze the target before reading the explicitly selected File. No path scanning.
+-   const payload={projectId,commandId:uuid(),planId:plan.objectId,planRevisionId:plan.state.selection,requirementId,objectId:t?.objectId??null,expectedHead:t?.state.head??null,source:{description:$('localDescription').value,creator:$('localCreator').value||null,origin:$('localOrigin').value||null,permission:$('localPermission').value}};
+-   const bytes=new Uint8Array(await file.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
+-   pendingLocal={...payload,base64:btoa(binary)};
+-  }
+-  await api('image-import',pendingLocal);pendingLocal=null;$('localFile').value='';$('localPreview').hidden=true;if(localPreviewURL)URL.revokeObjectURL(localPreviewURL);localPreviewURL=null;$('localConsent').checked=false;await refresh();
+- }finally{$('localReceive').disabled=false;}
+-});
+-async function renderLocal(){
+- $('localCandidates').replaceChildren();
+- for(const t of state.localTargets){
+-  const section=document.createElement('section');section.dataset.objectId=t.objectId;section.append(text('h3',t.basis.requirement.description));const basis=document.createElement('details');basis.append(text('summary','核对准确方案、镜头需求与输入版本'),text('pre',JSON.stringify(t.basis,null,2)));section.append(basis);
+-  const cards=document.createElement('div');cards.className='image-comparison';
+-  for(const c of t.candidates){
+-   const card=document.createElement('article');card.dataset.revisionId=c.revisionId;const m=c.manifest,received=await request('image-local-bytes',{objectId:t.objectId,revisionId:c.revisionId}),bytes=Uint8Array.from(atob(received.base64),x=>x.charCodeAt(0)),url=URL.createObjectURL(new Blob([bytes],{type:m.mimeType}));urls.push(url);
+-   const img=document.createElement('img');img.src=url;img.alt=t.basis.requirement.description;img.width=192;img.height=192;
+-   card.append(img,text('p',`${t.state.selection===c.revisionId?'已采用':t.state.preview===c.revisionId?'预览选中':'候选'} · ${c.revisionId}`),text('p',`${m.width}×${m.height} PNG · ${m.byteLength} 字节`),text('p',`来源：${m.source.description}`),text('p',`原作者 / 生成方：${m.source.creator??'未知'}；渠道：${m.source.origin??'未知'}`),text('p',`使用许可：${m.source.permission}；接收者：${m.receiver.name}`),text('p',t.reviews.filter(r=>r.revisionId===c.revisionId).map(r=>`${({rejectRevision:'拒用',approveRevision:'批准',adoptRevision:'采用'})[r.action]??r.action}：${r.reason}`).join('；')));
+-   const provenance=document.createElement('details');provenance.append(text('summary','查看内容散列与接收凭据'),text('pre',JSON.stringify(m,null,2)));card.append(provenance);
+-   for(const [label,action] of [['预览','preview'],['拒用','rejectRevision'],['批准','approveRevision'],['正式采用','adoptRevision']]){
+-    const button=text('button',label);button.dataset.action=action;button.onclick=()=>perform(async()=>{
+-     if(action==='preview')await request('image-local-preview',{objectId:t.objectId,revisionId:c.revisionId,commandId:uuid()});
+-     else{review=await request('review',{objectId:t.objectId,revisionId:c.revisionId,expectedSelection:t.state.selectionVersion,reason:action==='rejectRevision'?'此图片候选暂不用于作品':'准确本地图片候选人审',action});$('reviewText').textContent=JSON.stringify(review.view,null,2);$('review').showModal();}
+-     await refresh();
+-    });card.append(button);
+-   }cards.append(card);
+-  }section.append(cards);$('localCandidates').append(section);
+- }
++// The three generated-media pages share the same location and interrupted-request
++// rules. The kind selects existing fixed endpoints; it never selects a provider.
++export async function mountMediaPage(kind) {
++  const $ = id => document.getElementById(id);
++  const title = {image:'图片',video:'视频',audio:'声音'}[kind];
++  const page = {image:'/images',video:'/videos',audio:'/audio'}[kind];
++  const hasLocal = kind !== 'video';
++  let navigation, state, projectId, batchId = null, grantId = null, review = null, nextSelection = null;
++  let busy = false, pendingLocal = null, pendingOperation = null, localPreviewURL = null, urls = [];
++  const api = workspaceRequest, uuid = () => crypto.randomUUID();
++  const request = (path, payload = {}) => api(path, {projectId, ...payload});
++  const text = (tag, value) => {const e=document.createElement(tag);e.textContent=value;return e;};
++  const option = (id, label) => {const e=text('option',label);e.value=id;return e;};
++  const selected = () => [...$('targets').querySelectorAll('input:checked')].map(e=>e.value);
++  const batch = () => state?.batches.find(b=>b.batchId===batchId);
++  const plan = () => state?.plans.find(p=>p.objectId===$('plan').value);
++  const planVersion = () => plan()?.versions.find(v=>v.revisionId===plan().state.selection);
++  const sourceFields = ['localDescription','localCreator','localOrigin','localPermission','localConsent'];
++  const sourceValue = () => hasLocal ? JSON.stringify(sourceFields.map(id=>$(id).type==='checkbox'?$(id).checked:$(id).value)) : '';
++  const timingValue = () => kind==='audio' ? JSON.stringify([$('startMs').value,$('durationMs').value]) : '';
++  let cleanSource=sourceValue(), cleanTiming=timingValue();
++  const dirty = () => Boolean(hasLocal&&$('localFile').files.length) || sourceValue()!==cleanSource || timingValue()!==cleanTiming;
++  const unconfirmed = () => busy || !!pendingLocal || !!pendingOperation || dirty();
++  const uncertain = e => e.network || ['NAV_CONNECTION','SESSION_EXPIRED','INVALID_MEMBER_SESSION','FORBIDDEN'].includes(e.code??e.message);
++  const stopPlayback = () => document.querySelectorAll('audio,video').forEach(e=>e.pause());
++  function label(objectId, fallback) {
++    const m=navigation.metadata(objectId), base=navigation.label(objectId,fallback);
++    if(navigation.context.episode!=='all')return base;
++    const episode=navigation.data.episodes.find(e=>e.objectId===m?.episodeId);
++    return base+' · '+(episode?`${episode.name} · ${episode.objectId.slice(0,8)}`:'作品级');
++  }
++  function chooseOptions(id, rows, wanted, fallback=true) {
++    $(id).replaceChildren(...rows.map(r=>option(r.id,r.label)));
++    if(rows.some(r=>r.id===wanted))$(id).value=wanted;
++    else if(wanted||!fallback) {$(id).prepend(option('',wanted?'原选择当前不可用，请核对':'请选择'));$(id).value='';}
++  }
++  function requirements(preserve=true) {
++    const old=preserve?[...$('requirements').querySelectorAll('input:checked')].map(e=>e.value):null;
++    const oldLocal=hasLocal&&preserve?$('localRequirement').value:null, v=planVersion();
++    const all=v?.proposal.requirements.filter(r=>r.medium===kind)??[];
++    const speech=r=>['dialogue','narration'].includes(v?.proposal.cues.find(c=>c.cueId===r.targetId)?.kind);
++    const generated=all.filter(r=>kind==='audio'?r.targetType==='cue'&&speech(r):r.targetType==='shot');
++    $('requirements').replaceChildren();
++    for(const r of generated){const row=text('label',`${r.description} · ${r.targetId.slice(0,8)} · ${r.requirementId.slice(0,8)}`),box=document.createElement('input');box.type='checkbox';box.value=r.requirementId;box.checked=old?.length!==undefined?old.includes(r.requirementId):true;box.onchange=updateControls;row.prepend(box);$('requirements').append(row);}
++    if(!generated.length)$('requirements').append(text('p',v?`此已采用方案没有可生成的${title}需求。`:'当前范围没有已采用方案，请先在镜头与方案页保存并独立采用。'));
++    if(hasLocal){const local=all.filter(r=>kind==='image'?r.targetType==='shot':r.targetType==='cue'&&!speech(r));chooseOptions('localRequirement',local.map(r=>({id:r.requirementId,label:`${r.description} · ${r.targetId.slice(0,8)} · ${r.requirementId.slice(0,8)}`})),oldLocal);}
++    updateControls();
++  }
++  function allTargets(){return [...(state?.batches.flatMap(b=>b.targets)??[]),...(state?.localTargets??[])];}
++  function exactTarget() {
++    const {objectId,revisionId}=navigation.context;
++    if(!objectId)return null;
++    const t=allTargets().find(t=>t.objectId===objectId);
++    if(!t)throw Error('NAV_TARGET_NOT_FOUND');
++    if(revisionId&&!t.candidates.some(c=>c.revisionId===revisionId)&&t.initialRevisionId!==revisionId)throw Error('NAV_REVISION_MISMATCH');
++    return t;
++  }
++  async function refresh() {
++    const oldPlan=$('plan').value, oldChecked=$('batch').value===batchId?selected():null;
++    await navigation.refreshSummary();
++    const next=await request(kind+'-state');
++    state={...next,plans:next.plans.filter(p=>navigation.has(p.objectId)),
++      batches:next.batches.map(b=>({...b,targets:b.targets.filter(t=>navigation.has(t.objectId))})).filter(b=>b.targets.length),
++      localTargets:(next.localTargets??[]).filter(t=>navigation.has(t.objectId))};
++    const target=exactTarget(), associatedPlan=target?(target.basis?.planId??navigation.metadata(target.objectId)?.planId):null;
++    const wantedPlan=oldPlan||associatedPlan;
++    chooseOptions('plan',state.plans.filter(p=>p.state.selection).map(p=>({id:p.objectId,label:label(p.objectId,p.name)+' · 采用 '+p.state.selection.slice(0,8)})),wantedPlan);
++    requirements(oldPlan===$('plan').value);
++    if(target)batchId=state.batches.find(b=>b.targets.some(t=>t.objectId===target.objectId))?.batchId??null;
++    else if(!state.batches.some(b=>b.batchId===batchId))batchId=state.batches.at(-1)?.batchId??null;
++    chooseOptions('batch',state.batches.map(b=>({id:b.batchId,label:label(b.planId,'视听方案')+' · 批次 '+b.batchId.slice(0,8)+' · '+b.targets.length+' 项'})),batchId,false);
++    const checked=nextSelection??oldChecked??(target?.request?[target.objectId]:null);nextSelection=null;
++    await render(checked);
++    if(hasLocal)await renderLocal();
++    const counts=allTargets().length, adopted=state.plans.some(p=>p.state.selection);
++    let empty=!counts?(adopted?`当前范围还没有${title}目标或候选。可从已采用方案建立所选需求批次${hasLocal?'，或显式接收本地文件':''}。`:`当前范围没有可用的已采用方案或${title}候选。先在镜头与方案中明确保存并采用准确方案。`):!adopted?'已有候选仍可查看；当前范围没有可用于新接收或生产的已采用方案。':'';
++    if(!navigation.actions.includes('edit'))empty+=(empty?' ':'')+'当前成员为只读访问；编辑、生产控制和人审分别按已配置许可开放。';
++    navigation.showEmpty(empty,[['/av','前往镜头与方案'],['/overview','返回作品总览']]);
++    highlight();updateControls();$('status').textContent='事实已刷新';
++  }
++  function decorate(card, objectId, revisionId) {
++    card.dataset.objectId=objectId;card.dataset.revisionId=revisionId;card.tabIndex=-1;
++    const a=text('a','打开此准确版本');a.href=navigation.href(page,{objectId,revisionId,directionId:null});card.append(a);
++  }
++  function highlight() {
++    document.querySelectorAll('[data-nav-selected]').forEach(e=>delete e.dataset.navSelected);
++    const {objectId,revisionId}=navigation.context;if(!objectId)return;
++    const match=[...document.querySelectorAll(revisionId?'article[data-revision-id]':'section[data-object-id]')].find(e=>e.dataset.objectId===objectId&&(!revisionId||e.dataset.revisionId===revisionId));
++    if(!match)throw Error(revisionId?'NAV_REVISION_MISMATCH':'NAV_TARGET_NOT_FOUND');
++    match.dataset.navSelected='true';match.tabIndex=-1;match.focus({preventScroll:true});match.scrollIntoView({block:'nearest'});
++  }
++  function setTarget(objectId,revisionId=null){navigation.setTarget({objectId,revisionId,directionId:null});highlight();}
++  function playable(m, url, description) {
++    const e=document.createElement(kind==='image'?'img':kind);e.src=url;
++    if(kind==='image'){e.alt=description;e.width=192;e.height=192;}
++    else{e.controls=true;e.preload='metadata';e.setAttribute('aria-label',description);if(kind==='video'){e.width=288;e.height=216;}}
++    return e;
++  }
++  async function mediaURL(endpoint,payload,m) {
++    const received=await request(endpoint,payload),bytes=Uint8Array.from(atob(received.base64),c=>c.charCodeAt(0));
++    const url=URL.createObjectURL(new Blob([bytes],{type:m.mimeType}));urls.push(url);return url;
++  }
++  function mediaDescription(m) {
++    if(kind==='image')return `${m.width}×${m.height} PNG · ${m.byteLength} 字节`;
++    if(kind==='video')return `${m.width}×${m.height} MP4 · ${m.durationMs/1000} 秒 · ${m.byteLength} 字节`;
++    return `${m.sampleRate} Hz / ${m.channels} 声道 WAV · ${m.durationMs/1000} 秒 · ${m.byteLength} 字节`;
++  }
++  function reviewButtons(card,t,c,local=false) {
++    const actions=kind==='image'&&!local?[['预览','preview'],['批准','approveRevision'],['正式采用','adoptRevision']]:[['预览','preview'],['拒用','rejectRevision'],['批准','approveRevision'],['正式采用','adoptRevision']];
++    for(const [caption,action] of actions){const button=text('button',caption);button.dataset.action=action;button.onclick=()=>perform(async()=>{
++      setTarget(t.objectId,c.revisionId);
++      if(action==='preview')await mutate('preview',[{path:kind+(local?'-local':'')+'-preview',payload:{projectId,objectId:t.objectId,revisionId:c.revisionId,commandId:uuid()}}]);
++      else{review=await request('review',{objectId:t.objectId,revisionId:c.revisionId,expectedSelection:t.state.selectionVersion,reason:action==='rejectRevision'?`此${title}候选暂不用于作品`:`准确${local?'本地':''}${title}候选人审`,action});$('confirm').dataset.action=action;$('reviewText').textContent=JSON.stringify(review.view,null,2);$('review').showModal();}
++    });card.append(button);}
++  }
++  async function render(checked=null) {
++    stopPlayback();urls.forEach(URL.revokeObjectURL);urls=[];
++    $('targets').replaceChildren();$('candidates').replaceChildren();$('runs').replaceChildren();$('bounds').textContent='';
++    const b=batch();if(!b){$('candidates').append(text('p',state.batches.length?'请选择一个准确批次查看生成候选；本地候选保留在接收区。':'当前范围尚无生成批次。建立批次后仍需独立委派和授权。'));return;}
++    const format=kind==='audio'?`${b.config.parameters.sampleRate} Hz 单声道人声 WAV/PCM16 · 最长 ${b.config.maxDurationMs/1000} 秒`:kind==='video'?`${b.config.parameters.width}×${b.config.parameters.height} MP4/H.264 · ${b.config.parameters.frameCount/b.config.parameters.fps} 秒`:`${b.config.parameters.width}×${b.config.parameters.height} PNG`;
++    $('bounds').textContent=`${b.targets.length} 项冻结需求；${b.config.provider} / ${b.config.model}；${format}；每项至多 ${b.config.maxBytes} 字节。授权按所选项一次调用，共享并发 1。`;
++    const details=document.createElement('details');details.append(text('summary','核对准确方案、来源与生产配置'),text('pre',JSON.stringify({planId:b.planId,planRevisionId:b.revisionId,targets:b.targets.map(t=>({requirement:t.request.requirement,inputs:t.request.inputs,cue:t.request.cue,timing:t.request.timing,affected:t.affected,planBaseline:t.planBaseline,productionBlockers:t.productionBlockers,config:t.request.config}))},null,2)));$('targets').append(details);
++    const grants=state.control.authorizations.filter(g=>g.payload.scope.documentIds.some(id=>b.targets.some(t=>t.objectId===id)));
++    if(!grants.length)$('runs').append(text('p','待授权：建立批次没有给予调用许可。'));
++    for(const g of grants){const uses=state.runs.flatMap(r=>r.workItems.flatMap(w=>w.attempts)).filter(a=>a.runtime?.authorizationId===g.id),valid=g.payload.expiresAt>Date.now()&&!state.control.history.some(h=>h.kind==='revokeProductionAuthorization'&&h.payload.authorizationId===g.id)&&g.payload.controlHashes.every(h=>state.controls.some(c=>c.documentId===h.documentId&&c.allowed&&c.controlHash===h.controlHash));$('runs').append(text('p',`授权${valid?'有效，启动时仍核验输入':'已失效'} · 已占调用 ${uses.length}/${g.payload.limits.maxCalls} · 未结算 ${uses.filter(a=>['reserved','submitted','unknown','cancel_requested'].includes(a.runtime.status)).length} · 并发上限 ${g.payload.limits.maxConcurrent}`));}
++    for(const t of b.targets){
++      const row=text('label',label(t.objectId,t.request.requirement.description)),box=document.createElement('input');box.type='checkbox';box.value=t.objectId;box.checked=checked!==null?checked.includes(t.objectId):true;box.onchange=updateControls;row.prepend(box);$('targets').append(row);
++      const section=document.createElement('section');section.dataset.objectId=t.objectId;section.append(text('h3',label(t.objectId,t.request.requirement.description)));
++      const cards=document.createElement('div');cards.className='image-comparison';
++      if(navigation.context.revisionId===t.initialRevisionId){const card=document.createElement('article');decorate(card,t.objectId,t.initialRevisionId);card.append(text('h4','准确冻结需求版本'),text('p','这是批次的需求与输入记录，尚不表示生成候选或正式采用。'),text('pre',JSON.stringify(t.request,null,2)));cards.append(card);}
++      for(const c of t.candidates){const m=JSON.parse(c.output.text),card=document.createElement('article');decorate(card,t.objectId,c.revisionId);
++        card.append(playable(m,await mediaURL(kind+'-bytes',{objectId:t.objectId,attemptId:m.requestId},m),t.request.requirement.description),text('p',`${t.state.selection===c.revisionId?'已采用':t.state.preview===c.revisionId?'预览选中':'候选'} · ${c.revisionId}`),text('p',`${m.provider} / ${m.model} · ${mediaDescription(m)}`));
++        const detail=document.createElement('details');detail.append(text('summary','内容散列、准确来源与配置'),text('pre',JSON.stringify(m,null,2)));card.append(detail);
++        card.append(text('p',(t.reviews??[]).filter(r=>r.revisionId===c.revisionId).map(r=>`${({rejectRevision:'拒用',approveRevision:'批准',adoptRevision:'采用'})[r.action]??r.action}：${r.reason}`).join('；')));reviewButtons(card,t,c);cards.append(card);
++      }
++      if(!t.candidates.length)cards.append(text('p','该目标尚无已接收候选。请核对授权及下方运行状态；unknown 不代表失败或可以重新提交。'));
++      section.append(cards);$('candidates').append(section);
++    }
++    for(const r of state.runs.filter(r=>b.targets.some(t=>t.objectId===r.spec.binding.documentId)))for(const w of r.workItems){const a=w.attempts.at(-1),line=text('p',`${label(w.binding.documentId,'媒体目标')} · ${a?.runtime?.status??w.status}${a?.runtime?.diagnostic?' · '+a.runtime.diagnostic:''}`);
++      if(a&&['unknown','cancel_requested','submitted'].includes(a.runtime?.status)){const button=text('button','查询供应商 / 接收晚到结果');button.dataset.action='reconcile';button.onclick=()=>perform(()=>mutate('reconcile',[{path:kind+'-reconcile',payload:{projectId,runId:r.runId,attemptId:a.attemptId}}]));line.append(button);}$('runs').append(line);
++    }
++  }
++  async function renderLocal() {
++    $('localCandidates').replaceChildren();
++    for(const t of state.localTargets){const section=document.createElement('section');section.dataset.objectId=t.objectId;section.append(text('h3',label(t.objectId,t.basis.requirement.description)));
++      const basis=document.createElement('details');basis.append(text('summary','核对准确方案、需求与输入版本'),text('pre',JSON.stringify(t.basis,null,2)));section.append(basis);
++      const cards=document.createElement('div');cards.className='image-comparison';
++      for(const c of t.candidates){const m=c.manifest,card=document.createElement('article');decorate(card,t.objectId,c.revisionId);
++        card.append(playable(m,await mediaURL(kind+'-local-bytes',{objectId:t.objectId,revisionId:c.revisionId},m),t.basis.requirement.description),text('p',`${t.state.selection===c.revisionId?'已采用':t.state.preview===c.revisionId?'预览选中':'候选'} · ${c.revisionId}`),text('p',mediaDescription(m)),text('p',`来源：${m.source.description}`),text('p',`原作者 / 生成方：${m.source.creator??'未知'}；渠道：${m.source.origin??'未知'}`),text('p',`使用许可：${m.source.permission}；接收者：${m.receiver.name}`),text('p',(t.reviews??[]).filter(r=>r.revisionId===c.revisionId).map(r=>`${({rejectRevision:'拒用',approveRevision:'批准',adoptRevision:'采用'})[r.action]??r.action}：${r.reason}`).join('；')));
++        const provenance=document.createElement('details');provenance.append(text('summary','查看内容散列与接收凭据'),text('pre',JSON.stringify(m,null,2)));card.append(provenance);reviewButtons(card,t,c,true);cards.append(card);
++      }section.append(cards);$('localCandidates').append(section);
++    }
++    if(!state.localTargets.length)$('localCandidates').append(text('p',`当前范围没有本地${title}候选。选择明确文件和准确需求、填写来源与使用许可后，接收才会形成新候选。`));
++  }
++  function updateControls() {
++    if(!navigation)return;
++    // Restore only this page's known controls before applying current permissions.
++    for(const e of document.querySelectorAll('main [data-workspace-action]')){if('disabled' in e)e.disabled=false;if('readOnly' in e)e.readOnly=false;}
++    const waiting=!!pendingLocal||!!pendingOperation, locked=busy||waiting;
++    for(const id of ['create','delegate','authorize','start','takeover','cancel'])$(id).disabled=!state||locked;
++    $('create').disabled||=!planVersion()||!$('requirements').querySelector('input:checked');
++    for(const id of ['delegate','authorize','start','takeover','cancel'])$(id).disabled||=!batch()||!selected().length;
++    for(const e of document.querySelectorAll('#candidates button,#localCandidates button'))e.disabled=locked;
++    for(const e of document.querySelectorAll('#runs button'))e.disabled=locked;
++    for(const e of document.querySelectorAll('#requirements input,#targets input'))e.disabled=locked;
++    $('plan').disabled=locked||!state?.plans.some(p=>p.state.selection);$('batch').disabled=locked||!state?.batches.length;
++    $('refresh').disabled=busy;
++    if(hasLocal){for(const id of [...sourceFields,'localFile','localRequirement'])$(id).disabled=locked;
++      $('localReceive').disabled=busy||!!pendingOperation||(!pendingLocal&&(!planVersion()||!$('localRequirement').value));
++      $('localReceive').textContent=pendingLocal?'重试同一次接收':'接收为新候选 / 局部替换';
++    }
++    if(kind==='audio')for(const id of ['startMs','durationMs'])$(id).disabled=locked;
++    $('confirm').disabled=busy||!review||waiting;
++    const retryAction=pendingLocal?'edit':['create','preview'].includes(pendingOperation?.action)?'edit':['start','reconcile'].includes(pendingOperation?.action)?'executeAgent':'controlAgent';
++    $('pendingRequest').hidden=!waiting;$('retryPending').disabled=busy||navigation.expired||!navigation.actions.includes(retryAction);
++    $('pendingText').textContent=waiting?'上一次请求尚未确认，输入和原请求标识已保留。请重试原请求并核对事实；不会自动发出新请求。':'';
++    navigation.applyPermissions();
++  }
++  async function perform(fn) {
++    if(busy)return;
++    busy=true;updateControls();$('status').textContent='处理中…';
++    try{await fn();$('status').textContent='事实已刷新';}
++    catch(e){$('status').textContent=e.message;navigation.reportError(e);}
++    finally{busy=false;updateControls();}
++  }
++  async function resumeOperation() {
++    const op=pendingOperation;if(!op)return;
++    try{while(op.index<op.requests.length){const r=op.requests[op.index];op.results.push(await api(r.path,r.payload));op.index++;}}
++    catch(e){if(!uncertain(e))pendingOperation=null;throw e;}
++    pendingOperation=null;
++    if(op.complete)await op.complete(op.results);
++    await refresh();
++  }
++  async function mutate(action,requests,complete) {
++    if(pendingLocal)throw Error('请先重试并核对尚未确认的本地接收。');
++    if(pendingOperation&&pendingOperation.action!==action)throw Error('请先重试并核对原请求。');
++    pendingOperation??={action,requests,index:0,results:[],complete};
++    await resumeOperation();
++  }
++  function timing(cue){return {anchorShotId:cue.shotIds[0],startMs:Number($('startMs').value),intendedDurationMs:Number($('durationMs').value)};}
++  async function receiveLocal() {
++    if(!pendingLocal){const file=$('localFile').files[0],p=plan(),v=planVersion(),requirementId=$('localRequirement').value;
++      if(!file||!p||!v||!requirementId||!$('localConsent').checked)throw Error(`请选择${title}与准确需求，并确认使用许可`);
++      if(file.size>16*1024*1024)throw Error(title+'超过 16 MiB');
++      if(kind==='image')await $('localPreview').decode();
++      const t=state.localTargets.find(t=>t.basis.planId===p.objectId&&t.basis.planRevisionId===v.revisionId&&t.basis.requirement.requirementId===requirementId);
++      const payload={projectId,commandId:uuid(),planId:p.objectId,planRevisionId:v.revisionId,requirementId,objectId:t?.objectId??null,expectedHead:t?.state.head??null,source:{description:$('localDescription').value,creator:$('localCreator').value||null,origin:$('localOrigin').value||null,permission:$('localPermission').value}};
++      if(kind==='audio')payload.timing=t?.basis.timing??timing(v.proposal.cues.find(c=>c.cueId===v.proposal.requirements.find(r=>r.requirementId===requirementId).targetId));
++      const bytes=new Uint8Array(await file.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
++      pendingLocal={...payload,base64:btoa(binary)};
++    }
++    let result;try{result=await api(kind+'-import',pendingLocal);}catch(e){if(!uncertain(e))pendingLocal=null;throw e;}
++    pendingLocal=null;$('localFile').value='';$('localPreview').hidden=true;if(localPreviewURL)URL.revokeObjectURL(localPreviewURL);localPreviewURL=null;$('localConsent').checked=false;cleanSource=sourceValue();cleanTiming=timingValue();
++    navigation.setTarget({objectId:result.objectId,revisionId:result.revisionId,directionId:null});await refresh();
++  }
++  $('plan').onchange=()=>perform(async()=>{if(dirty()||pendingLocal||pendingOperation){$('plan').value=state.plans.find(p=>p.objectId===previousPlan)?.objectId??'';throw Error('请先接收或保留当前未确认输入，再切换准确方案。');}previousPlan=$('plan').value;requirements(false);});
++  let previousPlan='';
++  $('batch').onchange=()=>perform(async()=>{if(dirty()||pendingLocal||pendingOperation){$('batch').value=batchId??'';throw Error('请先接收或保留当前未确认输入，再切换批次。');}batchId=$('batch').value;grantId=null;const b=batch();navigation.setTarget({objectId:b?.targets[0]?.objectId??null,revisionId:null,directionId:null});await render();if(hasLocal)await renderLocal();highlight();});
++  $('refresh').onclick=()=>perform(refresh);
++  $('create').onclick=()=>perform(async()=>{const p=plan(),v=planVersion();if(!p||!v)throw Error('请先明确采用一个方案');const ids=[...$('requirements').querySelectorAll('input:checked')].map(e=>e.value),payload={projectId,commandId:uuid(),planId:p.objectId,revisionId:v.revisionId};
++    if(kind==='audio')payload.targets=ids.map(id=>({requirementId:id,timing:timing(v.proposal.cues.find(c=>c.cueId===v.proposal.requirements.find(r=>r.requirementId===id).targetId))}));else payload.requirementIds=ids;
++    await mutate('create',[{path:kind+'-create',payload}],([result])=>{batchId=result.batchId;nextSelection=result.targets.map(t=>t.objectId);cleanTiming=timingValue();navigation.setTarget({objectId:result.targets[0]?.objectId??null,revisionId:null,directionId:null});});
++  });
++  for(const action of ['delegate','authorize','takeover','cancel'])$(action).onclick=()=>perform(()=>mutate(action,[{path:kind+'-'+action,payload:{projectId,commandId:uuid(),batchId,targetIds:selected(),expectedVersion:state.control.version}}],([result])=>{if(action==='authorize')grantId=result.id;}));
++  $('start').onclick=()=>perform(async()=>{const requests=selected().map(objectId=>{const authorizationId=grantId??state.control.authorizations.filter(a=>a.payload.scope.documentIds.includes(objectId)).at(-1)?.id;if(!authorizationId)throw Error('请先明确授权');return {path:kind+'-start',payload:{projectId,commandId:uuid(),objectId,authorizationId}};});await mutate('start',requests);});
++  $('confirm').onclick=()=>perform(async()=>{await api('confirm',{reviewId:review.reviewId,answer:review.challenge});$('review').close();review=null;await refresh();});
++  $('dismiss').onclick=()=>{$('review').close();review=null;updateControls();};
++  $('retryPending').onclick=()=>perform(()=>pendingLocal?receiveLocal():resumeOperation());
++  if(hasLocal){$('localFile').addEventListener('change',()=>{if(localPreviewURL)URL.revokeObjectURL(localPreviewURL);const file=$('localFile').files[0];$('localPreview').hidden=!file;if(file){localPreviewURL=URL.createObjectURL(file);$('localPreview').src=localPreviewURL;}updateControls();});
++    for(const id of [...sourceFields,'localRequirement'])$(id).addEventListener('input',updateControls);
++    $('localReceive').onclick=()=>perform(receiveLocal);
++  }
++  if(kind==='audio')for(const id of ['startMs','durationMs'])$(id).addEventListener('input',updateControls);
++  navigation=createNavigation({
++    onEnter:async nav=>{projectId=nav.context.projectId;batchId=null;grantId=null;await refresh();previousPlan=$('plan').value;},
++    hasUnconfirmed:unconfirmed,
++    onReenter:async nav=>{projectId=nav.context.projectId;review=null;$('review').close();if(!unconfirmed())await refresh();updateControls();},
++    onExpire:()=>{stopPlayback();review=null;$('review').close();updateControls();}
++  });
++  navigation.registerActions({edit:['#create','[data-action="preview"]',...(hasLocal?['#localReceive','#localFile','#localRequirement',...sourceFields.map(id=>'#'+id)]:[]),...(kind==='audio'?['#startMs','#durationMs']:[])],controlAgent:['#delegate','#authorize','#takeover','#cancel'],executeAgent:['#start','[data-action="reconcile"]'],approveRevision:['[data-action="approveRevision"]','[data-action="rejectRevision"]'],adoptRevision:['[data-action="adoptRevision"]']});
++  updateControls();await navigation.start();
+ }
++
++if(location.pathname==='/images')await mountMediaPage('image');
+diff --git a/web/reuse.html b/web/reuse.html
+index ffb45e9..7e18d2c 100644
+--- a/web/reuse.html
++++ b/web/reuse.html
+@@ -1 +1 @@
+-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>准确媒体复用</title><link rel="stylesheet" href="/workspace.css"><body><main><h1>已有真实媒体的明确复用</h1><nav><a href="/av">视听方案</a> · <a href="/images">图片</a> · <a href="/audio">声音</a> · <a href="/edit">连续看片与调整</a></nav><p>保留原调用与字节。新用途是独立修订，需分别批准和采用。</p><label>作品<select id="project"></select></label><label>准确已采用方案<select id="plan"></select></label><label>用途要求<select id="requirement"></select></label><label>已核验来源<select id="source"></select></label><label>用途说明<input id="usage" value="将获准原素材明确复用于本作品；无新调用"></label><label>声音起点（毫秒）<input id="start" type="number" value="500"></label><button id="receive">接收为新候选</button><p id="status" role="status"></p><pre id="authority"></pre><label>准确候选<select id="candidate"></select></label><button id="preview">预览原字节</button><button id="reject">拒用</button><button id="approve">批准</button><button id="adopt">采用</button><div id="screen"></div><pre id="origin"></pre><dialog id="review"><pre id="reviewText"></pre><button id="confirm">确认此独立动作</button><button id="cancel">取消</button></dialog></main><script type="module" src="/reuse.js"></script></body></html>
++<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>准确媒体复用</title><link rel="stylesheet" href="/workspace.css"><body><main><h1>已有真实媒体的明确复用</h1><nav><a href="/av">视听方案</a> · <a href="/images">图片</a> · <a href="/audio">声音</a> · <a href="/edit">连续看片与调整</a></nav><p>保留原调用与字节。新用途是独立修订，需分别批准和采用。</p><label>作品<select id="project"></select></label><label>准确已采用方案<select id="plan"></select></label><label>用途要求<select id="requirement"></select></label><label>已核验来源<select id="source"></select></label><label>用途说明<input id="usage" value="将获准原素材明确复用于本作品；无新调用"></label><label>声音起点（毫秒）<input id="start" type="number" value="500"></label><button id="receive">接收为新候选</button><p id="status" role="status"></p><section id="pendingRequest" hidden><p>上一次接收尚未确认，原用途、来源和请求标识均保留。请重试同一请求并核对事实。</p><button id="retryPending">重试原请求</button></section><pre id="authority"></pre><label>准确候选<select id="candidate"></select></label><button id="preview">预览原字节</button><button id="reject">拒用</button><button id="approve">批准</button><button id="adopt">采用</button><section id="reuseCandidates" aria-label="准确复用候选列表"></section><div id="screen"></div><pre id="origin"></pre><dialog id="review"><pre id="reviewText"></pre><button id="confirm">确认此独立动作</button><button id="cancel">取消</button></dialog></main><script type="module" src="/reuse.js"></script></body></html>
+diff --git a/web/reuse.js b/web/reuse.js
+index c86325c..e250039 100644
+--- a/web/reuse.js
++++ b/web/reuse.js
+@@ -1,13 +1,134 @@
+-const $=id=>document.getElementById(id);let state,session,pending,blobURL;
+-async function api(path,p={}){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}),d=await r.json();if(!d.ok)throw Error(d.error.code);return d.result;}
+-function options(id,rows,label){$(id).replaceChildren(...rows.map(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=label(r);return o;}));}
+-const project=()=>$('project').value,plan=()=>state.plans.find(p=>p.objectId===$('plan').value),version=()=>plan()?.versions.find(v=>v.revisionId===plan().state.selection),req=()=>version()?.proposal.requirements.find(r=>r.requirementId===$('requirement').value);
+-function requirements(){options('requirement',(version()?.proposal.requirements??[]).filter(r=>['video','audio'].includes(r.medium)).map(r=>({...r,id:r.requirementId})),r=>r.medium+' · '+r.description);}
+-async function refresh(){state=await api('/api/reuse-state',{projectId:project()});options('plan',state.plans.filter(p=>p.state.selection).map(p=>({...p,id:p.objectId})),p=>p.name+' · '+p.state.selection);requirements();options('source',state.sources.map(s=>({...s,id:s.originHash})),s=>s.kind+' · '+s.provider+' / '+s.model+' · '+s.contentHash);options('candidate',state.targets.flatMap(t=>t.candidates.map(c=>({...c,id:c.revisionId,objectId:t.objectId}))),c=>c.manifest.kind+' · '+c.revisionId);$('authority').textContent=JSON.stringify({currentControl:state.control,unknown:state.runs.flatMap(r=>r.workItems.flatMap(w=>w.attempts.filter(a=>['unknown','cancel_requested','late'].includes(a.runtime?.status)).map(a=>({runId:r.runId,attemptId:a.attemptId,status:a.runtime.status,diagnostic:a.runtime.diagnostic})))),pendingPlans:state.plans.filter(p=>p.state.head!==p.state.selection).map(p=>p.objectId),blockers:state.sources.length?[]:['NO_VERIFIED_REUSE_SOURCE'],externalCallsEnabled:state.externalCallsEnabled,pendingReview:state.targets.filter(t=>t.state.selection!==t.state.head).map(t=>t.objectId)},null,2);$('receive').disabled=!state.actions.includes('edit');$('status').textContent='事实已刷新';}
+-function run(fn){return async()=>{try{$('status').textContent='处理中…';await fn();$('status').textContent='事实已刷新';}catch(e){$('status').textContent=e.message;}};}
+-$('project').onchange=run(refresh);$('plan').onchange=requirements;
+-$('receive').onclick=run(async()=>{const v=version(),r=req(),cue=v.proposal.cues.find(c=>c.cueId===r.targetId);pending??={projectId:project(),commandId:crypto.randomUUID(),payload:{branchId:state.branchId,planId:plan().objectId,planRevisionId:v.revisionId,requirementId:r.requirementId,objectId:state.targets.find(t=>t.basis.planRevisionId===v.revisionId&&t.basis.requirement.requirementId===r.requirementId)?.objectId??null,expectedHead:state.targets.find(t=>t.basis.planRevisionId===v.revisionId&&t.basis.requirement.requirementId===r.requirementId)?.state.head??null,originHash:$('source').value,usage:$('usage').value,timing:r.medium==='audio'?{anchorShotId:cue.shotIds[0],startMs:Number($('start').value),intendedDurationMs:1040}:null}};await api('/api/reuse-receive',pending);pending=null;await refresh();});
+-function candidate(){for(const t of state.targets){const c=t.candidates.find(c=>c.revisionId===$('candidate').value);if(c)return {t,c};}throw Error('请选择候选');}
+-$('preview').onclick=run(async()=>{const {t,c}=candidate(),r=await api('/api/reuse-bytes',{projectId:project(),objectId:t.objectId,revisionId:c.revisionId});if(blobURL)URL.revokeObjectURL(blobURL);blobURL=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.base64),c=>c.charCodeAt(0))],{type:r.manifest.mimeType}));const el=document.createElement(r.manifest.kind==='video'?'video':'audio');el.controls=true;el.src=blobURL;el.style.maxWidth='640px';$('screen').replaceChildren(el);$('origin').textContent=JSON.stringify({manifest:r.manifest,origin:r.origin},null,2);});
+-for(const [id,type] of [['reject','rejectRevision'],['approve','approveRevision'],['adopt','adoptRevision']])$(id).onclick=run(async()=>{const {t,c}=candidate(),r=await api('/api/review',{projectId:project(),objectId:t.objectId,revisionId:c.revisionId,expectedSelection:t.state.selectionVersion,action:type,baseline:'current',reason:'明确新用途的独立审阅'});$('reviewText').textContent=JSON.stringify(r.view,null,2);$('review').showModal();$('confirm').onclick=run(async()=>{await api('/api/confirm',{reviewId:r.reviewId,answer:r.challenge});$('review').close();await refresh();});$('cancel').onclick=run(async()=>{await api('/api/confirm',{reviewId:r.reviewId,answer:''});$('review').close();});});
+-await run(async()=>{const key=location.hash.slice(1);if(key){await api('/api/connect',{key});history.replaceState(null,'',location.pathname);}session=await api('/api/session');options('project',session.projects.map(p=>({...p,id:p.projectId})),p=>p.name??p.projectId);await refresh();})();
++import { createNavigation, workspaceRequest } from './navigation.js';
++
++const $=id=>document.getElementById(id), api=workspaceRequest;
++let navigation,state,projectId,pending=null,blobURL=null,review=null,busy=false,formEdited=false,cleanForm='',previousPlan='',previousCandidate='';
++const text=(tag,value)=>{const e=document.createElement(tag);e.textContent=value;return e;};
++const option=(id,label)=>{const e=text('option',label);e.value=id;return e;};
++const plan=()=>state?.plans.find(p=>p.objectId===$('plan').value);
++const version=()=>plan()?.versions.find(v=>v.revisionId===plan().state.selection);
++const req=()=>version()?.proposal.requirements.find(r=>r.requirementId===$('requirement').value);
++const formValue=()=>JSON.stringify(['plan','requirement','source','usage','start'].map(id=>$(id).value));
++const dirty=()=>formEdited&&formValue()!==cleanForm;
++const unconfirmed=()=>busy||!!pending||dirty();
++const stop=()=>document.querySelectorAll('video,audio').forEach(e=>e.pause());
++const uncertain=e=>e.network||['NAV_CONNECTION','SESSION_EXPIRED','INVALID_MEMBER_SESSION','FORBIDDEN'].includes(e.code??e.message);
++function label(objectId,fallback){
++  const m=navigation.metadata(objectId),base=navigation.label(objectId,fallback);
++  if(navigation.context.episode!=='all')return base;
++  const ep=navigation.data.episodes.find(e=>e.objectId===m?.episodeId);
++  return base+' · '+(ep?`${ep.name} · ${ep.objectId.slice(0,8)}`:'作品级');
++}
++function options(id,rows,wanted,{placeholder=false}={}){
++  $(id).replaceChildren(...rows.map(r=>option(r.id,r.label)));
++  if(placeholder||wanted&&!rows.some(r=>r.id===wanted))$(id).prepend(option('',wanted?'原选择不可用，请核对':'请选择准确候选'));
++  if(rows.some(r=>r.id===wanted))$(id).value=wanted;
++  else if(placeholder||wanted)$(id).value='';
++}
++function requirements(preserve=true){
++  const old=preserve?$('requirement').value:null,v=version();
++  const rows=(v?.proposal.requirements??[]).filter(r=>r.medium==='video'||r.medium==='audio'&&['dialogue','narration'].includes(v.proposal.cues.find(c=>c.cueId===r.targetId)?.kind));
++  options('requirement',rows.map(r=>({id:r.requirementId,label:`${r.medium==='video'?'视频':'人声'} · ${r.description} · ${r.requirementId.slice(0,8)}`})),old);
++  updateControls();
++}
++function candidate(){
++  const revisionId=$('candidate').value;
++  for(const t of state?.targets??[]){const c=t.candidates.find(c=>c.revisionId===revisionId);if(c)return {t,c};}
++  throw Error('请选择准确候选');
++}
++function exactTarget(){
++  const {objectId,revisionId}=navigation.context;if(!objectId)return null;
++  const t=state.targets.find(t=>t.objectId===objectId);if(!t)throw Error('NAV_TARGET_NOT_FOUND');
++  if(revisionId&&!t.candidates.some(c=>c.revisionId===revisionId))throw Error('NAV_REVISION_MISMATCH');
++  return t;
++}
++function highlight(){
++  document.querySelectorAll('[data-nav-selected]').forEach(e=>delete e.dataset.navSelected);
++  const {objectId,revisionId}=navigation.context;if(!objectId)return;
++  const e=[...document.querySelectorAll(revisionId?'#reuseCandidates article':'#reuseCandidates section')].find(e=>e.dataset.objectId===objectId&&(!revisionId||e.dataset.revisionId===revisionId));
++  if(!e)throw Error(revisionId?'NAV_REVISION_MISMATCH':'NAV_TARGET_NOT_FOUND');
++  e.dataset.navSelected='true';e.tabIndex=-1;e.focus({preventScroll:true});e.scrollIntoView({block:'nearest'});
++}
++function renderCandidates(){
++  $('reuseCandidates').replaceChildren();
++  for(const t of state.targets){const section=document.createElement('section');section.dataset.objectId=t.objectId;section.append(text('h3',label(t.objectId,t.basis.requirement.description)));
++    for(const c of t.candidates){const card=document.createElement('article');card.dataset.objectId=t.objectId;card.dataset.revisionId=c.revisionId;card.tabIndex=-1;
++      const a=text('a','打开此准确版本');a.href=navigation.href('/reuse',{objectId:t.objectId,revisionId:c.revisionId,directionId:null});
++      card.append(a,text('p',`${t.state.selection===c.revisionId?'已采用':'独立用途候选'} · ${c.revisionId}`),text('p',`${c.manifest.kind==='video'?'视频':'声音'} · ${c.manifest.usage}`),text('p',`内容散列 ${c.manifest.contentHash}`));
++      const detail=document.createElement('details');detail.append(text('summary','准确用途、原来源与接收者'),text('pre',JSON.stringify({basis:t.basis,manifest:c.manifest,origin:c.origin},null,2)));card.append(detail);section.append(card);
++    }$('reuseCandidates').append(section);
++  }
++  if(!state.targets.length)$('reuseCandidates').append(text('p','当前范围没有复用候选。已有来源只表示可明确接收的原素材；接收、批准和采用仍是三个独立动作。'));
++}
++async function refresh(){
++  const oldPlan=$('plan').value,oldSource=$('source').value,oldCandidate=$('candidate').value;
++  await navigation.refreshSummary();
++  const next=await api('reuse-state',{projectId});
++  state={...next,plans:next.plans.filter(p=>navigation.has(p.objectId)),targets:next.targets.filter(t=>navigation.has(t.objectId)),runs:next.runs.filter(r=>navigation.has(r.spec.binding.documentId))};
++  const target=exactTarget();
++  options('plan',state.plans.filter(p=>p.state.selection).map(p=>({id:p.objectId,label:label(p.objectId,p.name)+' · 采用 '+p.state.selection.slice(0,8)})),oldPlan||target?.basis.planId);
++  requirements(oldPlan===$('plan').value);previousPlan=$('plan').value;
++  options('source',state.sources.map(s=>({id:s.originHash,label:`${s.kind==='video'?'视频':'声音'} · ${s.provider} / ${s.model} · ${s.contentHash.slice(0,12)}`})),oldSource);
++  // A list is not a selection. In particular, an explicit object without a
++  // version does not make its newest candidate the selected candidate.
++  const exact=navigation.context.revisionId;
++  options('candidate',state.targets.flatMap(t=>t.candidates.map(c=>({id:c.revisionId,label:`${label(t.objectId,t.basis.requirement.description)} · ${c.manifest.kind} · ${c.revisionId}`}))),exact??oldCandidate,{placeholder:true});
++  if(exact&&$('candidate').value!==exact)throw Error('NAV_REVISION_MISMATCH');
++  if(!exact&&navigation.context.objectId&&oldCandidate&&!target.candidates.some(c=>c.revisionId===oldCandidate))$('candidate').value='';
++  previousCandidate=$('candidate').value;
++  $('authority').textContent=JSON.stringify({currentControl:state.control,
++    unknown:state.runs.flatMap(r=>r.workItems.flatMap(w=>w.attempts.filter(a=>['unknown','cancel_requested','late'].includes(a.runtime?.status)).map(a=>({runId:r.runId,attemptId:a.attemptId,status:a.runtime.status,diagnostic:a.runtime.diagnostic})))),
++    pendingPlans:state.plans.filter(p=>p.state.head!==p.state.selection).map(p=>p.objectId),blockers:state.sources.length?[]:['NO_VERIFIED_REUSE_SOURCE'],externalCallsEnabled:state.externalCallsEnabled,
++    pendingReview:navigation.data.pending.filter(p=>state.targets.some(t=>t.objectId===p.objectId))},null,2);
++  renderCandidates();
++  let empty=!state.plans.some(p=>p.state.selection)?'当前范围没有已采用的视听方案。先在镜头与方案中保存并独立采用，已有复用候选仍可查看。':!req()?'所选已采用方案没有可复用的视频或对白／旁白需求。请核对准确方案；音乐、音效和环境声可从声音页显式接收本地文件。':!state.sources.length?'当前没有已核验、明确获准的复用来源。请由本机工作区宿主显式配置来源；此页不会扫描文件或发起新的生成。':!state.targets.length?'当前范围尚无复用候选。选择准确已采用需求和已核验来源，填写本次用途后显式接收。':'';
++  if(!navigation.actions.includes('edit'))empty+=(empty?' ':'')+'当前成员没有接收新用途的编辑许可；可阅读候选，其他动作按各自许可开放。';
++  navigation.showEmpty(empty,[['/av','前往镜头与方案'],['/overview','返回作品总览']]);
++  if(!formEdited&&!pending)cleanForm=formValue();
++  highlight();updateControls();$('status').textContent='事实已刷新';
++}
++function updateControls(){
++  if(!navigation)return;
++  for(const e of document.querySelectorAll('main [data-workspace-action]')){if('disabled' in e)e.disabled=false;if('readOnly' in e)e.readOnly=false;}
++  const locked=busy||!!pending;
++  for(const id of ['plan','requirement','source','usage','start'])$(id).disabled=locked;
++  $('plan').disabled||=!state?.plans.some(p=>p.state.selection);
++  $('requirement').disabled||=!version();$('source').disabled||=!state?.sources.length;
++  $('receive').disabled=busy||(!pending&&(!version()||!req()||!$('source').value));$('receive').textContent=pending?'重试同一次接收':'接收为新候选';
++  $('candidate').disabled=locked||!state?.targets.some(t=>t.candidates.length);
++  for(const id of ['preview','reject','approve','adopt'])$(id).disabled=locked||!$('candidate').value;
++  $('confirm').disabled=locked||!review;
++  $('pendingRequest').hidden=!pending;$('retryPending').disabled=busy||navigation.expired||!navigation.actions.includes('edit');
++  navigation.applyPermissions();
++}
++async function perform(fn){
++  if(busy)return;busy=true;updateControls();$('status').textContent='处理中…';
++  try{await fn();$('status').textContent='事实已刷新';}catch(e){$('status').textContent=e.message;navigation.reportError(e);}finally{busy=false;updateControls();}
++}
++async function receive(){
++  if(!pending){const p=plan(),v=version(),r=req();if(!p||!v||!r||!$('source').value)throw Error('请选择准确已采用需求与已核验来源');
++    const cue=v.proposal.cues.find(c=>c.cueId===r.targetId),t=state.targets.find(t=>t.basis.planId===p.objectId&&t.basis.planRevisionId===v.revisionId&&t.basis.requirement.requirementId===r.requirementId);
++    pending={projectId,commandId:crypto.randomUUID(),payload:{branchId:state.branchId,planId:p.objectId,planRevisionId:v.revisionId,requirementId:r.requirementId,objectId:t?.objectId??null,expectedHead:t?.state.head??null,originHash:$('source').value,usage:$('usage').value,timing:r.medium==='audio'?{anchorShotId:cue.shotIds[0],startMs:Number($('start').value),intendedDurationMs:1040}:null}};
++  }
++  let result;try{result=await api('reuse-receive',pending);}catch(e){if(!uncertain(e))pending=null;throw e;}
++  pending=null;formEdited=false;navigation.setTarget({objectId:result.objectId,revisionId:result.revisionId,directionId:null});await refresh();cleanForm=formValue();
++}
++$('plan').onchange=()=>perform(async()=>{if(dirty()||pending){$('plan').value=previousPlan;throw Error('请先接收或保留当前未确认用途，再切换方案。');}previousPlan=$('plan').value;requirements(false);cleanForm=formValue();});
++$('requirement').onchange=()=>{formEdited=true;updateControls();};
++$('source').onchange=()=>{formEdited=true;updateControls();};
++for(const id of ['usage','start'])$(id).addEventListener('input',()=>{formEdited=true;updateControls();});
++$('candidate').onchange=()=>perform(async()=>{if(dirty()||pending){$('candidate').value=previousCandidate;throw Error('请先接收或保留当前未确认用途，再切换准确候选。');}const value=$('candidate').value;if(!value){navigation.setTarget({objectId:null,revisionId:null,directionId:null});previousCandidate='';highlight();return;}const {t,c}=candidate();navigation.setTarget({objectId:t.objectId,revisionId:c.revisionId,directionId:null});previousCandidate=value;stop();$('screen').replaceChildren();$('origin').textContent='';highlight();});
++$('receive').onclick=()=>perform(receive);$('retryPending').onclick=()=>perform(receive);
++$('preview').onclick=()=>perform(async()=>{const {t,c}=candidate();navigation.setTarget({objectId:t.objectId,revisionId:c.revisionId,directionId:null});previousCandidate=c.revisionId;highlight();
++  const r=await api('reuse-bytes',{projectId,objectId:t.objectId,revisionId:c.revisionId});stop();if(blobURL)URL.revokeObjectURL(blobURL);blobURL=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.base64),c=>c.charCodeAt(0))],{type:r.manifest.mimeType}));
++  const el=document.createElement(r.manifest.kind==='video'?'video':'audio');el.controls=true;el.src=blobURL;el.preload='metadata';el.setAttribute('aria-label',label(t.objectId,t.basis.requirement.description));$('screen').replaceChildren(el);$('origin').textContent=JSON.stringify({manifest:r.manifest,origin:r.origin},null,2);
++});
++for(const [id,action] of [['reject','rejectRevision'],['approve','approveRevision'],['adopt','adoptRevision']])$(id).onclick=()=>perform(async()=>{const {t,c}=candidate();navigation.setTarget({objectId:t.objectId,revisionId:c.revisionId,directionId:null});previousCandidate=c.revisionId;highlight();
++  review=await api('review',{projectId,objectId:t.objectId,revisionId:c.revisionId,expectedSelection:t.state.selectionVersion,action,baseline:'current',reason:'明确新用途的独立审阅'});$('confirm').dataset.action=action;$('reviewText').textContent=JSON.stringify(review.view,null,2);$('review').showModal();
++});
++$('confirm').onclick=()=>perform(async()=>{await api('confirm',{reviewId:review.reviewId,answer:review.challenge});$('review').close();review=null;await refresh();});
++$('cancel').onclick=()=>perform(async()=>{const current=review;review=null;$('review').close();try{await api('confirm',{reviewId:current.reviewId,answer:''});}catch(e){if((e.code??e.message)!=='REVIEW_DECLINED')throw e;}});
++navigation=createNavigation({onEnter:async nav=>{projectId=nav.context.projectId;await refresh();},hasUnconfirmed:unconfirmed,
++  onReenter:async nav=>{projectId=nav.context.projectId;review=null;$('review').close();if(!unconfirmed())await refresh();updateControls();},
++  onExpire:()=>{stop();review=null;$('review').close();updateControls();}});
++navigation.registerActions({edit:['#receive','#usage','#source','#start','#requirement'],approveRevision:['#reject','#approve','[data-action="rejectRevision"]','[data-action="approveRevision"]'],adoptRevision:['#adopt','[data-action="adoptRevision"]']});
++updateControls();await navigation.start();
+diff --git a/web/videos.html b/web/videos.html
+index a758585..ea75816 100644
+--- a/web/videos.html
++++ b/web/videos.html
+@@ -1,7 +1,7 @@
+-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>视频候选工作区</title><link rel="stylesheet" href="/workspace.css"><script src="/videos.js" defer></script></head><body>
++<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>视频候选工作区</title><link rel="stylesheet" href="/workspace.css"><script type="module" src="/videos.js"></script></head><body>
+ <header><h1>视频候选</h1><nav><a href="/reuse">准确媒体复用</a> · <a href="/">文字工作区</a> · <a href="/av">视听方案</a> · <a href="/images">图像候选</a> · <a href="/audio">声音候选</a> · <a href="/edit">连续看片</a></nav></header><main>
+ <p>本页仅生成本机合成视频，展示真实 MP4 字节；生成、预览、人审和正式采用分别记录。无需先生成图片。</p>
+-<label>作品 <select id="project"></select></label><button id="refresh">刷新事实</button><p id="status" role="status"></p>
++<label>作品 <select id="project"></select></label><button id="refresh">刷新事实</button><p id="status" role="status"></p><section id="pendingRequest" hidden><p id="pendingText"></p><button id="retryPending">重试原请求</button></section>
+ <section><h2>从已采用需求建立批次</h2><select id="plan"></select><div id="requirements"></div><button id="create">建立所选需求批次</button></section>
+ <section><h2>合成批次与授权</h2><select id="batch"></select><div id="targets"></div><p id="bounds"></p>
+ <button id="delegate">委派所选需求</button><button id="authorize">授权本机生成</button><button id="start">开始 / 局部重做</button><button id="takeover">接管所选需求</button><button id="cancel">取消所选需求</button><div id="runs"></div></section>
+diff --git a/web/videos.js b/web/videos.js
+index 44ab4ef..5b81eee 100644
+--- a/web/videos.js
++++ b/web/videos.js
+@@ -1,33 +1,2 @@
+-const $=id=>document.getElementById(id);let state,projectId,batchId,grantId,review,urls=[];
+-async function api(path,p={}){const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}),v=await r.json();if(!v.ok)throw Error(v.error.code);return v.result;}
+-const request=(path,p={})=>api(path,{projectId,...p});
+-const uuid=()=>crypto.randomUUID();
+-function text(tag,value){const e=document.createElement(tag);e.textContent=value;return e;}
+-function option(id,label){const e=text('option',label);e.value=id;return e;}
+-const selected=()=>[...$('targets').querySelectorAll('input:checked')].map(e=>e.value);
+-const batch=()=>state.batches.find(b=>b.batchId===batchId);
+-function requirements(){const p=state.plans.find(p=>p.objectId===$('plan').value),r=p?.versions.find(r=>r.revisionId===p.state.selection);$('requirements').replaceChildren();for(const req of r?.proposal.requirements.filter(r=>r.medium==='video'&&r.targetType==='shot')??[]){const label=text('label',req.description+' · '+req.targetId),box=document.createElement('input');box.type='checkbox';box.value=req.requirementId;box.checked=true;label.prepend(box);$('requirements').append(label);}}
+-async function refresh(){const oldPlan=$('plan').value;const old=$('batch').value===batchId?selected():null;state=await request('video-state');$('plan').replaceChildren(...state.plans.filter(p=>p.state.selection).map(p=>option(p.objectId,p.name)));if(state.plans.some(p=>p.objectId===oldPlan&&p.state.selection))$('plan').value=oldPlan;requirements();$('batch').replaceChildren(...state.batches.map(b=>option(b.batchId,b.batchId)));if(!state.batches.some(b=>b.batchId===batchId))batchId=state.batches.at(-1)?.batchId;$('batch').value=batchId??'';await render(old);}
+-async function render(checked=null){urls.forEach(URL.revokeObjectURL);urls=[];const b=batch();$('targets').replaceChildren();$('candidates').replaceChildren();$('runs').replaceChildren();if(!b)return;
+- $('bounds').textContent=`${b.targets.length} 项冻结需求；${b.config.provider} / ${b.config.model}；${b.config.parameters.width}×${b.config.parameters.height} MP4/H.264 · ${b.config.parameters.frameCount/b.config.parameters.fps} 秒；每项至多 ${b.config.maxBytes} 字节。授权按所选项一次调用，共享并发 1。`;
+- const dependencies=document.createElement('details');dependencies.append(text('summary','核对准确方案、来源与生产配置'),text('pre',JSON.stringify({planId:b.planId,planRevisionId:b.revisionId,targets:b.targets.map(t=>({requirement:t.request.requirement,inputs:t.request.inputs,config:t.request.config}))},null,2)));$('targets').append(dependencies);
+- const grants=state.control.authorizations.filter(g=>g.payload.scope.documentIds.some(id=>b.targets.some(t=>t.objectId===id)));
+- if(!grants.length)$('runs').append(text('p','待授权：建立批次没有给予调用许可。'));
+- for(const g of grants){const uses=state.runs.flatMap(r=>r.workItems.flatMap(w=>w.attempts)).filter(a=>a.runtime?.authorizationId===g.id),valid=g.payload.expiresAt>Date.now()&&!state.control.history.some(h=>h.kind==='revokeProductionAuthorization'&&h.payload.authorizationId===g.id)&&g.payload.controlHashes.every(h=>state.controls.some(c=>c.documentId===h.documentId&&c.allowed&&c.controlHash===h.controlHash));$('runs').append(text('p',`授权${valid?'有效，启动时仍核验输入':'已失效'} · 已占调用 ${uses.length}/${g.payload.limits.maxCalls} · 未结算 ${uses.filter(a=>['reserved','submitted','unknown','cancel_requested'].includes(a.runtime.status)).length} · 并发上限 ${g.payload.limits.maxConcurrent}`));}
+- for(const t of b.targets){const label=text('label',t.request.requirement.description),box=document.createElement('input');box.type='checkbox';box.value=t.objectId;box.checked=checked!==null?checked.includes(t.objectId):true;label.prepend(box);$('targets').append(label);
+-  const section=document.createElement('section');section.append(text('h3',t.request.requirement.description));const cards=document.createElement('div');cards.className='image-comparison';
+-  for(const c of t.candidates){const m=JSON.parse(c.output.text),card=document.createElement('article'),img=document.createElement('video'),received=await request('video-bytes',{objectId:t.objectId,attemptId:m.requestId}),bytes=Uint8Array.from(atob(received.base64),x=>x.charCodeAt(0)),url=URL.createObjectURL(new Blob([bytes],{type:m.mimeType}));urls.push(url);img.src=url;img.controls=true;img.preload='metadata';img.setAttribute('aria-label',t.request.requirement.description);img.width=288;img.height=216;card.dataset.revisionId=c.revisionId;card.append(img,text('p',`${t.state.selection===c.revisionId?'已采用':t.state.preview===c.revisionId?'预览选中':'候选'} · ${c.revisionId}`),text('p',`${m.provider} / ${m.model} · ${m.width}×${m.height} · ${m.durationMs/1000} 秒 · ${m.contentHash}`));
+-   card.append(text('p',t.reviews.filter(r=>r.revisionId===c.revisionId).map(r=>`${({rejectRevision:'拒用',approveRevision:'批准',adoptRevision:'采用'})[r.action]??r.action}：${r.reason}`).join('；')));
+-   for(const [label,action] of [['预览','preview'],['拒用','rejectRevision'],['批准','approveRevision'],['正式采用','adoptRevision']]){const button=text('button',label);button.dataset.action=action;button.onclick=()=>perform(async()=>{if(action==='preview'){await request('video-preview',{objectId:t.objectId,revisionId:c.revisionId,commandId:uuid()});await refresh();}else{review=await request('review',{objectId:t.objectId,revisionId:c.revisionId,expectedSelection:t.state.selectionVersion,reason:'准确视频候选人审',action});$('reviewText').textContent=JSON.stringify(review.view,null,2);$('review').showModal();}});card.append(button);}cards.append(card);
+-  }section.append(cards);$('candidates').append(section);
+- }
+- for(const r of state.runs.filter(r=>b.targets.some(t=>t.objectId===r.spec.binding.documentId))){for(const w of r.workItems){const a=w.attempts.at(-1),line=text('p',`${w.binding.documentId} · ${a?.runtime?.status??w.status}`);if(a&&['unknown','cancel_requested','submitted'].includes(a.runtime?.status)){const button=text('button','查询供应商 / 接收晚到结果');button.onclick=()=>perform(async()=>{await request('video-reconcile',{runId:r.runId,attemptId:a.attemptId});await refresh();});line.append(button);}$('runs').append(line);}}
+-}
+-async function perform(fn){try{$('status').textContent='处理中…';await fn();$('status').textContent='事实已刷新';}catch(e){$('status').textContent=e.message;}}
+-$('project').onchange=()=>perform(async()=>{projectId=$('project').value;batchId=null;grantId=null;await refresh();});$('plan').onchange=requirements;$('batch').onchange=()=>perform(async()=>{batchId=$('batch').value;grantId=null;await render();});$('refresh').onclick=()=>perform(refresh);
+-$('create').onclick=()=>perform(async()=>{const p=state.plans.find(p=>p.objectId===$('plan').value),result=await request('video-create',{commandId:uuid(),planId:p.objectId,revisionId:p.state.selection,requirementIds:[...$('requirements').querySelectorAll('input:checked')].map(e=>e.value)});batchId=result.batchId;await refresh();});
+-for(const action of ['delegate','authorize','takeover','cancel'])$(action).onclick=()=>perform(async()=>{const result=await request('video-'+action,{commandId:uuid(),batchId,targetIds:selected(),expectedVersion:state.control.version});if(action==='authorize')grantId=result.id;await refresh();});
+-$('start').onclick=()=>perform(async()=>{const ids=selected();for(const objectId of ids){const grant=grantId??state.control.authorizations.filter(a=>a.payload.scope.documentIds.includes(objectId)).at(-1)?.id;if(!grant)throw Error('请先明确授权');await request('video-start',{commandId:uuid(),objectId,authorizationId:grant});}await refresh();});
+-$('confirm').onclick=()=>perform(async()=>{await api('confirm',{reviewId:review.reviewId,answer:review.challenge});$('review').close();await refresh();});$('dismiss').onclick=()=>{$('review').close();};
+-perform(async()=>{if(location.hash){await api('connect',{key:location.hash.slice(1)});history.replaceState(null,'',location.pathname);}const projects=await api('projects');$('project').replaceChildren(...projects.map(p=>option(p.project.projectId,p.project.name)));projectId=$('project').value;await refresh();});
+-
++import { mountMediaPage } from './images.js';
++await mountMediaPage('video');
+diff --git a/web/workspace.css b/web/workspace.css
+index 0426d6d..040afc3 100644
+--- a/web/workspace.css
++++ b/web/workspace.css
+@@ -20,3 +20,25 @@
+ .edit-workspace #screen { background: #152323; border-radius: .6rem; overflow: hidden; }
+ .edit-workspace #screen video, .edit-workspace #screen img { width: 100%; height: 360px; object-fit: contain; }
+ .edit-workspace #screen [hidden] { display: none; }
++
++/* UX-01: one translucent frame for work, identity, scope and exact location. */
++:root{color-scheme:light;--ink:#203443;--muted:#526775;--accent:#126a77;--line:#b6ced580;--glass:#ffffffb8}
++body.workspace-app{margin:0;background:radial-gradient(ellipse at 13% 0%,#d4eae7 0,transparent 42%),radial-gradient(ellipse at 90% 26%,#dce8fb 0,transparent 45%),#eff3f5;color:var(--ink);min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif}
++.workspace-app>header,.workspace-content>nav,.workspace-content>h1{display:none}.workspace-app [hidden]{display:none!important}
++.workbench-header{position:relative;z-index:3;display:grid;grid-template-columns:190px minmax(180px,1fr) minmax(310px,1.45fr) minmax(150px,.65fr);gap:24px;align-items:center;padding:24px 30px;background:#f7fcfcbb;border-bottom:1px solid #ffffff;backdrop-filter:blur(24px);box-shadow:0 5px 25px #22445908;max-width:none;margin:0}
++.workbench-brand{font-size:12px;letter-spacing:.14em;text-decoration:none;color:var(--accent);font-weight:700;line-height:1.8}
++.workbench-heading h1{font-size:24px;line-height:1.3;margin:0;overflow-wrap:anywhere}.workbench-heading p{font-size:13px;margin:7px 0 0;color:var(--muted)}
++.workbench-selectors{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;min-width:0}.workbench-selectors label{font-size:12px;color:var(--muted);margin:0}.workbench-selectors select{margin-top:5px;min-width:0;font-size:13px;background:#ffffffa8;border:1px solid #b8ced8}
++.workbench-identity{font-size:12px;white-space:pre-line;overflow-wrap:anywhere;margin:0;line-height:1.8;color:var(--muted)}
++.workbench-sidebar{position:absolute;width:212px;left:22px;top:155px;padding:14px 6px;display:flex;flex-direction:column;gap:22px}
++#workspace-navigation{display:flex;flex-direction:column;gap:7px}#workspace-navigation a{display:block;text-decoration:none;border:1px solid transparent;border-radius:12px;padding:12px 16px;color:var(--muted);font-size:14px;font-weight:600}#workspace-navigation a:hover{background:#ffffff91;border-color:#fff}#workspace-navigation a[aria-current=page]{background:linear-gradient(120deg,#faffffed,#e6f4f1b3);box-shadow:0 6px 20px #2852640d;border:1px solid #fff;color:#12626b}
++.workbench-position{border-top:1px solid var(--line);padding:20px 12px 0;font-size:12px}.workbench-position strong{font-size:12px;color:var(--ink)}.workbench-position p{font-size:12px;white-space:pre-line;overflow-wrap:anywhere;line-height:1.8;color:var(--muted)}#workspace-return{font-size:13px;margin:0 12px;color:var(--accent)}.workbench-footnote{font-size:12px;line-height:1.8;margin:0 12px;color:#677d88}
++.workspace-app .workspace-content{margin:0 30px 60px 258px;padding:0;max-width:1320px;min-width:0}.workspace-content>p:first-child:has(a){display:none}.workbench-legacy-project{display:none}
++.workbench-notice{margin:24px 30px 24px 258px;max-width:1320px;padding:12px 18px;border:1px solid #fff;background:#ffffff70;box-shadow:0 4px 18px #294e5e05;border-radius:14px;font-size:13px}.workbench-notice p{margin:3px 0;color:var(--muted)}.workbench-notice[data-state=error],.workbench-notice[data-state=warning]{background:#fff7e9e8;border-color:#dcc3a0}.workbench-notice[data-state=error] #workspace-notice-text{color:#7a362f}.workbench-notice button{font-size:13px;margin:8px 0}.workbench-notice details{margin-top:7px}.workbench-notice details p{max-width:900px;line-height:1.7}.workbench-notice details label{margin-top:10px;max-width:760px;font-size:13px}
++.workbench-chooser{margin:24px 30px 50px 258px;padding:26px;background:var(--glass);border:1px solid #fff;border-radius:20px}.workbench-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.workbench-project-card{display:flex;flex-direction:column;gap:12px;padding:24px;color:var(--ink);background:#f8fcfcab;border:1px solid #c0d4dc;border-radius:16px;text-decoration:none}.workbench-project-card:hover{border-color:var(--accent)}.workbench-project-card span{font-size:13px;color:var(--muted)}
++.workspace-content section{background:var(--glass);border-color:#fff;box-shadow:0 8px 30px #183c4b06;border-radius:18px;padding:24px}.workspace-content h2{font-size:21px}.workspace-content h3{font-size:17px}.workspace-app p{line-height:1.65}.workspace-app .eyebrow{color:#517c83;font-size:11px;letter-spacing:.13em}.workspace-app button{color:var(--ink);border-color:#afc6ce;background:#fcffffb8;border-radius:9px}.workspace-app button:hover{background:#e5f2f3}.workspace-app button.primary{background:#226777;color:#fff;border-color:#226777}.workspace-app input,.workspace-app textarea,.workspace-app select{color:var(--ink);border-color:#b3c8d1;background:#fcffffdc}.workspace-app a{color:var(--accent)}.workspace-app :focus-visible{outline:3px solid #238b9a;outline-offset:3px}.workspace-app pre{background:#f1f6f8bf;border-color:#cbdbe1;overflow-wrap:anywhere}.workspace-app input,.workspace-app select,.workspace-app textarea,.workspace-app button{max-width:100%;box-sizing:border-box}
++.overview-intro{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:10px 4px 12px}.overview-intro h2{font-size:28px;letter-spacing:-.03em;margin:9px 0}.overview-intro p{font-size:14px;margin:8px 0;color:var(--muted)}.overview-intro>button{white-space:nowrap}.overview-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}.overview-card{border:1px solid #c4d7ded9;border-radius:14px;padding:20px;background:#ffffff72;min-width:0}.overview-card h3{margin:9px 0;font-size:17px;overflow-wrap:anywhere}.overview-card p{margin:6px 0;font-size:12px;overflow-wrap:anywhere}.overview-card .overview-id{font-family:ui-monospace,monospace;color:#617784}.overview-type{display:inline-block;font-size:11px;padding:3px 8px;border-radius:14px;background:#e1edf1;color:#306372}.overview-open{display:inline-block;margin-top:12px;font-size:13px;font-weight:650;text-underline-offset:4px}.overview-search{font-size:13px;max-width:480px;margin:16px 0 22px}.overview-search input{margin-top:6px}.overview-technical{padding:14px 4px;color:var(--muted);font-size:13px}.workbench-empty a{display:inline-block;margin:6px 20px 4px 0}.workspace-app [data-nav-selected=true]{outline:3px solid #238b9a;outline-offset:3px;scroll-margin-top:25px}
++.workspace-app .compare,.workspace-app .facts{min-width:0}.workspace-app .actions{flex-wrap:wrap}.workspace-content>section>select{margin-bottom:10px}.workspace-content>section>button{margin:4px 5px 4px 0}.workspace-content fieldset{min-width:0}.image-comparison article{box-sizing:border-box;max-width:100%}.image-comparison img,.image-comparison video{max-width:100%;height:auto}
++@media(min-width:1700px){.workbench-header{grid-template-columns:190px 1fr 620px 240px}}
++@media(max-width:1100px){.workbench-header{grid-template-columns:150px 1fr 1.5fr;gap:16px;padding:20px}.workbench-identity{grid-column:2/4}.workbench-sidebar{top:180px;left:12px;width:174px}.workspace-app .workspace-content{margin-left:206px;margin-right:20px}.workbench-notice,.workbench-chooser{margin-left:206px;margin-right:20px}.overview-intro h2{font-size:24px}}
++@media(max-width:760px){.workbench-header{grid-template-columns:1fr;gap:14px;padding:20px}.workbench-heading h1{font-size:24px}.workbench-identity{grid-column:auto}.workbench-selectors{grid-template-columns:1fr 1fr}.workbench-sidebar{position:static;width:auto;padding:12px 16px;gap:12px}#workspace-navigation{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px}#workspace-navigation a{font-size:13px;padding:8px 11px;background:#ffffff66}.workbench-position{border:0;padding:3px 4px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.workbench-position p{margin:0}.workbench-footnote{display:none}#workspace-return{margin:0 4px}.workspace-app .workspace-content,.workbench-notice,.workbench-chooser{margin:12px 16px 26px}.workspace-content section{padding:18px}.overview-intro{display:block}.overview-intro>button{margin-top:8px}.overview-cards{grid-template-columns:1fr}.workspace-app .compare,.workspace-app .facts,.av-page fieldset,.av-page .comparison{grid-template-columns:1fr}.workbench-selectors select{font-size:12px;padding:9px 6px}.workspace-app .agent-fields,.workspace-app .agent-material{grid-template-columns:1fr}}
+diff --git a/web/workspace.js b/web/workspace.js
+index db84f5d..2f5fa89 100644
+--- a/web/workspace.js
++++ b/web/workspace.js
+@@ -1,7 +1,9 @@
++import {createNavigation} from './navigation.js';
+ const $=id=>document.getElementById(id);
++let navigation;
+ const purposes={reference:'资料',intent:'创作意图',setting:'设定',outline:'大纲',script:'剧本',unspecified:'用途未分类'};
+ const actions={approveRevision:'批准',adoptRevision:'采用',setLock:'锁定变更'};
+-const errors={ACTION_NOT_ALLOWED:'当前成员未获此动作的许可。',SESSION_MEMBER_MISMATCH:'此浏览器已经连接另一成员。请在独立浏览器配置中打开自己的地址。',DRAFT_CONFLICT:'草稿已变化，本次未覆盖。请复制本页内容，重新读取后核对。',DRAFT_UNCHANGED:'正文与起点版本相同，无需重复留存。',INVALID_DRAFT:'草稿不能超过 512 KiB。',DRAFT_BASE_CONFLICT:'编辑起点已变化，请保留本页内容并重新核对。',VERSION_CONFLICT:'组织事实已变化，本次未修改。请重新读取后核对。',EPISODE_POSITION_CONFLICT:'该位置已被其他分集占用，本次未修改任何分集。请指定空闲位置。',FORBIDDEN:'会话不可用，请从本机启动器给出的地址重新进入。',SESSION_EXPIRED:'成员会话已过期。请先复制未保存内容，再重启本机工作区。',HEAD_CONFLICT:'候选已变化，本次没有保存。请复制编辑内容后重新读取，再核对。',REVIEW_CHANGED:'审阅期间事实发生变化，没有记录决定。请重新读取并审阅。',SELECTION_CONFLICT:'正式采用状态已变化，请重新读取并审阅。',SELECTION_LOCKED:'当前采用已锁定，本工作区不能解锁。',REVISION_NOT_APPROVED:'请先审阅并批准这份准确修订，再采用。',STALE_INPUTS:'这份修订的输入已过时；本工作区不提供保留旧基线审批。',REVIEW_DECLINED:'已取消；未记录批准或采用。',INVALID_CONTENT:'正文不能为空，且不能超过 512 KiB。',REVIEW_NOT_PENDING:'确认已过期或已处理，请重新审阅。'};
++const errors={ACTION_NOT_ALLOWED:'当前成员未获此动作的许可。',SESSION_MEMBER_MISMATCH:'此浏览器已经连接另一成员。请在独立浏览器配置中打开自己的地址。',DRAFT_CONFLICT:'草稿已变化，本次未覆盖。请复制本页内容，重新读取后核对。',DRAFT_UNCHANGED:'正文与起点版本相同，无需重复留存。',INVALID_DRAFT:'草稿不能超过 512 KiB。',DRAFT_BASE_CONFLICT:'编辑起点已变化，请保留本页内容并重新核对。',VERSION_CONFLICT:'组织事实已变化，本次未修改。请重新读取后核对。',EPISODE_POSITION_CONFLICT:'该位置已被其他分集占用，本次未修改任何分集。请指定空闲位置。',FORBIDDEN:'会话不可用，请从本机启动器给出的地址重新进入。',SESSION_EXPIRED:'成员会话已过期。未确认内容与原请求保留；请使用上方原成员链接重新进入后重试。',HEAD_CONFLICT:'候选已变化，本次没有保存。请复制编辑内容后重新读取，再核对。',REVIEW_CHANGED:'审阅期间事实发生变化，没有记录决定。请重新读取并审阅。',SELECTION_CONFLICT:'正式采用状态已变化，请重新读取并审阅。',SELECTION_LOCKED:'当前采用已锁定，本工作区不能解锁。',REVISION_NOT_APPROVED:'请先审阅并批准这份准确修订，再采用。',STALE_INPUTS:'这份修订的输入已过时；本工作区不提供保留旧基线审批。',REVIEW_DECLINED:'已取消；未记录批准或采用。',INVALID_CONTENT:'正文不能为空，且不能超过 512 KiB。',REVIEW_NOT_PENDING:'确认已过期或已处理，请重新审阅。'};
+ let overview=null,pendingOrganization=null,directionId=null,draftFlight=null,draftTimer=null,pendingDraft=null,pendingDirection=null;
+ const direction=()=>snapshot?.directions.find(d=>d.branchId===directionId);
+ const versionDirty=()=>snapshot&&$('editor').value!==(snapshot.revisions.find(r=>r.revisionId===direction()?.head)?.content.text??'');
+@@ -10,7 +12,7 @@ let agentState=null,agentPending=null,agentGeneration=0,agentPolling=false,agent
+ const dirty=()=>snapshot&&$('editor').value!==baseText;
+ function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error);}
+ function controls(){
+-  for(const el of document.querySelectorAll('button,select')) el.disabled=busy||!!pendingSave||!!pendingOrganization||!!draftFlight||!!pendingDraft||!!pendingDirection;
++  for(const el of document.querySelectorAll('main button,main select,#review-dialog button,#review-dialog select')) el.disabled=busy||!!pendingSave||!!pendingOrganization||!!draftFlight||!!pendingDraft||!!pendingDirection;
+   $('retry-organization').hidden=!pendingOrganization;$('retry-organization').disabled=busy;
+   for(const el of document.querySelectorAll('#organization select,[data-position]'))el.disabled=busy||!!pendingSave||!!pendingOrganization||!!draftFlight||!!pendingDraft||!!pendingDirection;
+   $('save').disabled=busy||!!draftFlight||!!pendingOrganization||!!pendingDirection||!snapshot||(!versionDirty()&&!pendingSave);
+@@ -31,10 +33,11 @@ function controls(){
+     $('agent-refresh').disabled ||= !snapshot;
+     for(const b of document.querySelectorAll('[data-agent-recover]'))b.disabled ||= !allowed.includes('executeAgent');
+   }
+-  if(agentPending)for(const b of document.querySelectorAll('button,select'))b.disabled=true;
++  if(agentPending)for(const b of document.querySelectorAll('main button,main select,#review-dialog button,#review-dialog select'))b.disabled=true;
+   $('agent-retry').hidden=!agentPending;$('agent-retry').disabled=busy;
+   for(const b of document.querySelectorAll('[data-agent-revision]'))b.disabled ||= !b.dataset.agentRevision;
+   $('dirty').textContent=draftFlight?'正在保存草稿…':dirty()?'草稿尚未保存':versionDirty()?'草稿已保存 · 尚未留存版本':'草稿已保存 · 与留存版本一致';
++  navigation?.applyPermissions();
+ }
+ async function api(path,payload){
+   let response;
+@@ -46,18 +49,18 @@ async function api(path,payload){
+     throw Object.assign(new Error(body.error.recoveryId?'发生并发冲突，本次未覆盖。待处理正文已保留，可在“我的冲突保留内容”中取回；重新读取也不会删除它。':errors[body.error.code]??body.error.code),{code:body.error.code,recoveryId:body.error.recoveryId});
+   }return body.result;
+ }
+-async function run(fn){if(busy)return;busy=true;controls();try{await fn();}catch(e){message(e.message,true);}finally{busy=false;controls();}}
++async function run(fn){if(busy)return;busy=true;controls();try{await fn();}catch(e){message(e.message,true);navigation?.reportError(e);}finally{busy=false;controls();}}
+ function canLeave(){if(agentPending){message('Agent 请求响应未确认；请先重试同一按钮。',true);return false;}return !pendingDraft&&!pendingSave&&!pendingDirection&&(!dirty()||window.confirm('草稿尚未保存到本机。离开会丢弃未确认保存的输入，是否继续？'));}
+ function card(text,detail,handler,active=false){const b=document.createElement('button');b.className='card';b.setAttribute('aria-pressed',String(active));const strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=text;small.textContent=detail;b.append(strong,small);b.onclick=()=>run(handler);return b;}
+-function route(objectId){const q=new URLSearchParams({project:activeProject.project.projectId});if(objectId){q.set('document',objectId);if(directionId)q.set('direction',directionId);}history.replaceState(null,'','/?'+q);}
+-async function openProject(projectId){
++function route(objectId){navigation?.setTarget({objectId:objectId??null,revisionId:objectId?$('right-revision').value||null:null,directionId:objectId?directionId:null});}
++async function openProject(projectId,{preserveLocation=false}={}){
+   const p=projects.find(x=>x.project.projectId===projectId);if(!p)throw Error('当前成员没有此作品的工作区权限。');
+   const data=await api('overview',{projectId});overview=data;activeProject=p;snapshot=null;pendingSave=null;pendingOrganization=null;agentState=null;agentGeneration++;
+   $('editor-panel').hidden=true;$('documents-panel').hidden=false;$('project-title').textContent=p.project.name;
+   $('member').textContent=`当前成员：${p.member.name} · ${p.member.actorId}`;
+   $('project-context').textContent=`工作线：${p.branch.name} · ${data.episodes.length?data.episodes.length+' 个分集':'作品级创作，无分集'} · ${p.project.projectId}`;
+   $('reading-panel').hidden=true;$('find-document').value='';renderDirectory();renderEpisodes();
+-  route();message('选择创作文档开始。');
++  if(!preserveLocation)route();message('选择创作文档开始。');
+ }
+ const author=r=>r.author.kind==='human'?`${r.author.name}（${r.author.actorId}）`:r.author.kind;
+ function renderComparison(){
+@@ -69,7 +72,7 @@ function renderComparison(){
+     const lines=rev.content.text.split('\n'),otherLines=other?.content.text.split('\n')??[];
+     lines.forEach((line,i)=>{const span=document.createElement('span');span.textContent=line||' ';if(line!==otherLines[i])span.className='different-'+side;$(side+'-content').append(span);});
+   }
+-  controls();
++  route(snapshot.document.objectId);controls();
+ }
+ function renderConflicts(conflicts=[]){
+   $('conflict-panel').hidden=!conflicts.length;$('conflicts').replaceChildren();
+@@ -81,9 +84,10 @@ function renderConflicts(conflicts=[]){
+     item.append(title,meta,text);$('conflicts').append(item);
+   }
+ }
+-function renderDocument(data){
++function renderDocument(data,requestedRevision=null){
+   snapshot=data;renderConflicts(data.conflicts);const {document:d,state}=data;
+-  if(!data.directions.some(d=>d.branchId===directionId))directionId=data.branch.branchId;
++  if(directionId&&!data.directions.some(d=>d.branchId===directionId))throw Object.assign(Error('NAV_DIRECTION_MISMATCH'),{code:'NAV_DIRECTION_MISMATCH'});
++  directionId??=data.branch.branchId;
+   const path=direction();$('direction').replaceChildren();
+   for(const d of data.directions)option($('direction'),d.branchId,`${d.name} · ${d.branchId}`);
+   $('direction').value=directionId;$('direction-source').textContent=path.sourceRevisionId?`从版本 ${path.sourceRevisionId} 开始 · 创建者 ${author({author:path.author})}`:'原写法；正式采用独立于当前继续的写法。';
+@@ -97,26 +101,32 @@ function renderDocument(data){
+     $(side+'-revision').replaceChildren();for(const r of data.revisions){const opt=document.createElement('option');opt.value=r.revisionId;opt.textContent=`${r.revisionId}${r.revisionId===state.selection?' · 正式采用':''}${r.revisionId===path.head?' · 当前写法版本':''}`;$(side+'-revision').append(opt);}
+   }
+   $('left-revision').value=state.selection??data.revisions.find(r=>r.revisionId!==state.head)?.revisionId??state.head??'';
+-  $('right-revision').value=path.head??'';renderComparison();
++  if(requestedRevision&&!data.revisions.some(r=>r.revisionId===requestedRevision))throw Object.assign(Error('NAV_REVISION_MISMATCH'),{code:'NAV_REVISION_MISMATCH'});
++  $('right-revision').value=requestedRevision??path.head??'';renderComparison();
+   $('reviews').replaceChildren();for(const d of data.reviews){const li=document.createElement('li');li.textContent=`${actions[d.action]} · 修订 ${d.revisionId} · 决定人 ${d.actorId} · ${d.reason} · 决定 ${d.decisionId}`;li.dataset.decision=d.decisionId;$('reviews').append(li);}
+   if(!data.reviews.length)$('reviews').textContent='尚无人审决定。';route(d.objectId);
+   renderAgentDocument();
+ }
+-async function openDocument(objectId,requestedDirection=null){
++async function openDocument(objectId,requestedDirection=null,requestedRevision=null){
++  const metadata=navigation?.metadata(objectId);
++  if(metadata&&metadata.path!=='/'){await navigation.go(navigation.href(metadata.path,{objectId,revisionId:requestedRevision,directionId:null}));return;}
++  if(navigation&&!navigation.has(objectId))throw Object.assign(Error('NAV_SCOPE_MISMATCH'),{code:'NAV_SCOPE_MISMATCH'});
+   clearTimeout(draftTimer);pendingDraft=null;directionId=requestedDirection??(snapshot?.document.objectId===objectId?directionId:null);
+-  const data=await api('document',{projectId:activeProject.project.projectId,objectId});pendingSave=null;agentState=null;agentGeneration++;renderDocument(data);$('editor-panel').scrollIntoView({block:'start'});message('已读取持久化事实。保存与正式采用是不同操作。');await refreshAgentState();
++  const data=await api('document',{projectId:activeProject.project.projectId,objectId});pendingSave=null;agentState=null;agentGeneration++;renderDocument(data,requestedRevision);$('editor-panel').scrollIntoView({block:'start'});message('已读取持久化事实。编辑区是所选写法的工作草稿；右侧比较定位准确版本，保存与正式采用分开。');await refreshAgentState();
+ }
+ 
+ function renderDirectory(){
+   const query=$('find-document').value.trim().toLowerCase();$('documents').replaceChildren();
+   for(const purpose of Object.keys(purposes)){
+-    const docs=overview.documents.filter(d=>d.purpose===purpose&&`${d.name} ${d.objectId} ${purposes[d.purpose]}`.toLowerCase().includes(query));
++    const docs=overview.documents.filter(d=>navigation.has(d.objectId)&&navigation.metadata(d.objectId)?.type==='story'&&d.purpose===purpose&&`${d.name} ${d.objectId} ${purposes[d.purpose]}`.toLowerCase().includes(query));
+     if(!docs.length)continue;
+     const group=document.createElement('div');group.className='purpose-group';
+     const heading=document.createElement('h4');heading.textContent=`${purposes[purpose]} · ${docs.length}`;group.append(heading);
+     for(const d of docs){const ep=overview.episodes.find(e=>e.objectId===d.episodeId);const b=card(d.name,`${purposes[d.purpose]} · ${ep?ep.name:'作品级文档'} · ${d.objectId}`,async()=>{if(canLeave())await openDocument(d.objectId);});b.dataset.document=d.objectId;group.append(b);}
+     $('documents').append(group);
+   }
++  const typed=overview.documents.filter(d=>navigation.has(d.objectId)&&navigation.metadata(d.objectId)?.type!=='story'&&`${d.name} ${d.objectId}`.toLowerCase().includes(query));
++  if(typed.length){const group=document.createElement('div');group.className='purpose-group';const heading=document.createElement('h4');heading.textContent='镜头、素材与看片 · 专用入口';group.append(heading);for(const d of typed){const m=navigation.metadata(d.objectId),b=card(navigation.label(d.objectId,d.name),`${({av:'视听方案',image:'图片',video:'视频',audio:'声音',edit:'看片计划',reuse:'复用素材'})[m.type]??'作品内容'} · 在专用页面继续`,()=>navigation.go(navigation.href(m.path,{objectId:d.objectId,revisionId:null,directionId:null})));b.dataset.document=d.objectId;b.dataset.contentType=m.type;group.append(b);}$('documents').append(group);}
+   if(!$('documents').children.length)$('documents').textContent='没有匹配的创作文档。';
+ }
+ function option(select,value,text){const o=document.createElement('option');o.value=value;o.textContent=text;select.append(o);}
+@@ -139,7 +149,7 @@ async function organize(path,payload,description,documentId){
+ }
+ function renderEpisodes(){
+   $('episodes-panel').hidden=!overview.episodes.length;$('episodes').replaceChildren();
+-  for(const e of overview.episodes){
++  for(const e of overview.episodes.filter(e=>navigation.context.episode==='all'||navigation.context.episode===e.objectId)){
+     const box=document.createElement('article');box.dataset.episode=e.objectId;
+     const title=document.createElement('h4');title.textContent=`位置 ${e.position??'未指定'} · ${e.name}`;
+     const identity=document.createElement('p');identity.textContent=`Episode ${e.objectId} · 显示编号 ${e.displayNumber??'未指定'}`;
+@@ -156,7 +166,7 @@ function renderEpisodes(){
+ async function readWork(){
+   const data=await api('reading',{projectId:activeProject.project.projectId});overview=data;snapshot=null;pendingSave=null;
+   $('editor-panel').hidden=true;$('reading-panel').hidden=false;renderDirectory();renderEpisodes();$('reading').replaceChildren();
+-  for(const g of data.groups){
++  for(const g of data.groups.filter(g=>navigation.inScope(g.episode?.objectId??null))){
+     if(!g.episode&&!g.segments.length)continue;
+     const group=document.createElement('article');const heading=document.createElement('h3');heading.textContent=g.episode?`位置 ${g.episode.position??'未指定（不推定阅读顺序）'} · ${g.episode.name} · ${g.episode.objectId}`:'作品级剧本';group.append(heading);
+     if(!g.segments.length){const gap=document.createElement('p');gap.textContent='未关联剧本，暂无可读内容';group.append(gap);}
+@@ -205,7 +215,7 @@ $('fork').onclick=()=>run(async()=>{
+   let result;try{result=await api('direction',pendingDirection);}catch(e){if(!e.network)pendingDirection=null;throw e;}
+   pendingDirection=null;await openDocument(result.objectId,result.branchId);message('已从指定历史版本开始新写法；原写法和正式采用保持不变。');
+ });
+-$('refresh').onclick=()=>run(async()=>{if(!canLeave())return;const id=snapshot?.document.objectId,path=directionId;await openProject(activeProject.project.projectId);if(id)await openDocument(id,path);});
++$('refresh').onclick=()=>run(async()=>{if(!canLeave())return;const id=snapshot?.document.objectId,path=directionId,revision=$('right-revision').value;await navigation.refreshSummary();await openProject(activeProject.project.projectId,{preserveLocation:true});if(id)await openDocument(id,path,revision);});
+ $('save').onclick=()=>run(async()=>{
+   if(!pendingSave){await flushDraft();pendingSave={projectId:snapshot.project.projectId,objectId:snapshot.document.objectId,commandId:crypto.randomUUID(),branchId:directionId,expectedDraftVersion:direction().draft.version};}
+   let result;try{result=await api('save-version',pendingSave);}catch(e){if(!e.network)pendingSave=null;throw e;}
+@@ -338,12 +348,14 @@ async function finishReview(answer){
+ }
+ $('confirm').onclick=()=>run(()=>finishReview($('answer').value));$('cancel').onclick=()=>run(()=>finishReview(''));
+ $('review-dialog').addEventListener('cancel',event=>{event.preventDefault();if(review)run(()=>finishReview(''));});
+-addEventListener('beforeunload',event=>{if(dirty()||agentPending){event.preventDefault();event.returnValue='';}});
++addEventListener('beforeunload',event=>{if(dirty()||agentPending||pendingSave||pendingDraft||draftFlight||pendingDirection||pendingOrganization){event.preventDefault();event.returnValue='';}});
+ addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
+-await run(async()=>{
+-  const key=location.hash.slice(1),params=new URLSearchParams(location.search);if(key){history.replaceState(null,'',location.pathname+location.search);await api('connect',{key});}
+-  projects=await api('projects',{});$('projects').replaceChildren();
+-  for(const p of projects){const b=card(p.project.name,`成员 ${p.member.name} · 工作线 ${p.branch.name}`,async()=>{if(canLeave())await openProject(p.project.projectId);});b.dataset.project=p.project.projectId;$('projects').append(b);}
+-  $('member').textContent=`已识别成员：${projects[0].member.name}`;message('选择作品，进入创作内容。');
+-  if(params.has('project')){await openProject(params.get('project'));if(params.has('document'))await openDocument(params.get('document'),params.get('direction'));else if(params.get('view')==='reading')await readWork();}
++navigation=createNavigation({
++  hasUnconfirmed:()=>!!(dirty()||pendingDraft||pendingSave||pendingDirection||pendingOrganization||agentPending||draftFlight),
++  canLeave:async()=>{try{if(draftFlight)await draftFlight;if(dirty()||pendingDraft)await flushDraft();if(pendingSave||pendingDirection||pendingOrganization||agentPending){message('仍有请求未确认。请先重试同一次请求，再切换页面。',true);return false;}return true;}catch(e){message(e.message,true);navigation.reportError(e);return false;}},
++  onEnter:async nav=>{projects=nav.projects;$('projects').closest('section').hidden=true;const wanted=nav.context;await openProject(wanted.projectId,{preserveLocation:true});if(wanted.objectId)await openDocument(wanted.objectId,wanted.directionId,wanted.revisionId);else if(new URLSearchParams(location.search).get('view')==='reading')await readWork();else if(!nav.data.objects.length)nav.showEmpty('这部作品或当前范围还没有文档。请在 Codex 中明确创作要求，由受信作品入口保存后重新读取。',[['/overview','返回作品总览'],['/av','查看镜头与方案入口']]);controls();},
++  onReenter:async()=>{projects=navigation.projects;activeProject=projects.find(p=>p.project.projectId===navigation.context.projectId);controls();message('已以原成员重新进入；未确认输入与请求保持，请继续保存或重试。');},
++  onExpire:()=>{if($('review-dialog').open)$('review-dialog').close();message('成员会话已到期。请保留未确认正文，并使用上方原成员链接重新进入。',true);}
+ });
++navigation.registerActions({edit:['#editor','#save','#save-draft','#fork'],organize:['#organize-document','[data-order]'],approveRevision:['#approve'],adoptRevision:['#adopt'],controlAgent:['#agent-default','#agent-authorize','#agent-takeover','#agent-pause','#agent-cancel','#agent-narrow','#agent-delegate'],executeAgent:['#agent-start','[data-agent-recover]']});
++await navigation.start();

@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "gates": {
+    "chooserAndNames": true,
+    "sevenRouteCycle": true,
+    "e02Green": true,
+    "e03Green": true,
+    "readOnlyNavigationAndRuntimeFacts": true,
+    "directProposalDeepLink": true,
+    "backgroundRefreshKeepsHistoricalView": true,
+    "historicalVersionReloadReopenReturn": true,
+    "invalidTargetsNoFallback": true,
+    "keyboardAndViewports": true,
+    "shortAndEmpty": true,
+    "exactFakeVideoAudioCandidatesPreview": true,
+    "storyLostResponseSameKeyGuard": true,
+    "storySaveForkReview": true,
+    "avNavigationGuard": true,
+    "avExplicitSave": true,
+    "actualVideoAudioPlayback": true,
+    "editNavigationGuard": true,
+    "editTimingSave": true,
+    "/imagesLocalFileGuard": true,
+    "localImageReceivePreviewRejectApproveAdoptRepair": true,
+    "/audioLocalFileGuard": true,
+    "readonlyMemberFactsUnchanged": true,
+    "offlineNotEmpty": true,
+    "naturalExpiryReentryBuffer": true
+  },
+  "gaps": [
+    "Human creator trial excluded by explicit task scope; synthetic small works only."
+  ]
+}

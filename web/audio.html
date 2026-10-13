@@ -1,7 +1,7 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>声音候选工作区</title><link rel="stylesheet" href="/workspace.css"><script src="/audio.js" defer></script></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>声音候选工作区</title><link rel="stylesheet" href="/workspace.css"><script type="module" src="/audio.js"></script></head><body>
 <header><h1>声音候选</h1><nav><a href="/reuse">准确媒体复用</a> · <a href="/">文字工作区</a> · <a href="/videos">视频候选</a> · <a href="/av">视听方案</a> · <a href="/edit">连续看片</a></nav></header><main>
 <p>本机离线人声引擎产生对白 / 旁白；音乐、音效和环境声由显式本地 WAV 文件接收。接收 / 生成、预览、人审和正式采用分别记录。</p>
-<label>作品 <select id="project"></select></label><button id="refresh">刷新事实</button><p id="status" role="status"></p>
+<label>作品 <select id="project"></select></label><button id="refresh">刷新事实</button><p id="status" role="status"></p><section id="pendingRequest" hidden><p id="pendingText"></p><button id="retryPending">重试原请求</button></section>
 <section><h2>从已采用需求建立批次</h2><select id="plan"></select><label>相对 Cue 首镜头起点（毫秒）<input id="startMs" type="number" min="0" value="0"></label><label>预期时长（毫秒）<input id="durationMs" type="number" min="1" value="1500"></label><div id="requirements"></div><button id="create">建立所选需求批次</button></section>
 <section><h2>接收本地声音</h2><p>选择上方已采用方案，再选择准确非人声 Cue。文件仅传到本机作品后台。支持 WAV PCM16、单/双声道、8/16/22.05/24/32/44.1/48 kHz，最长60秒、最大16 MiB；保留原字节。接收者不等于原作者。</p>
 <label>准确需求 <select id="localRequirement"></select></label>

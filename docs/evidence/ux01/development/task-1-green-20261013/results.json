@@ -1,0 +1,72 @@
+{
+  "task": "UX-01 task 1 read-only navigation aggregate",
+  "runtime": "v22.23.2",
+  "capturedAt": "2026-10-13T01:56:40.844752+00:00",
+  "targets": [
+    {
+      "path": "src/workspace-navigation.mjs",
+      "sha256": "d8dbd7cc75384cf993dc611d4aea351a9548c4c95bc00ea7cb0b6902c40947ae"
+    },
+    {
+      "path": "tests/workspace-navigation.test.mjs",
+      "sha256": "d4b8ee17c9c695f343c3b3e4f9662a55b941c0b5874aa4f8146ffcd8f80211d7"
+    },
+    {
+      "path": "src/workspace.mjs",
+      "sha256": "0449bd94f035c34863bee7646c7e3cb686e9caf94c383f62be9b9f76cef16966"
+    }
+  ],
+  "checks": [
+    {
+      "command": "node --test tests/workspace-navigation.test.mjs",
+      "exitCode": 0,
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "assertions": 1852,
+      "output": "tests.txt"
+    },
+    {
+      "command": "node --test tests/workspace.test.mjs tests/session-reentry.test.mjs",
+      "exitCode": 0,
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "assertions": 87,
+      "output": "workspace-session-regressions.txt"
+    },
+    {
+      "command": "node --check src/workspace-navigation.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check tests/workspace-navigation.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check src/workspace.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "limits": [
+    "Read-time aggregation across existing queries, not an atomic saved overview.",
+    "No browser acceptance or full project gate claimed by this bounded task.",
+    "Shared workspace.mjs hash includes controller-owned resource additions; only navigation import, construction and dispatch are this task's edits."
+  ],
+  "outputs": [
+    {
+      "path": "tests.txt",
+      "sha256": "fd21d33cfcad067744abfea6724846505113f2967156ab1c2494ed0fe02cf2d0"
+    },
+    {
+      "path": "workspace-session-regressions.txt",
+      "sha256": "5af882a95125778183acbf7d31858c643f7125753bab8e07b2c088d0c53827ed"
+    }
+  ]
+}

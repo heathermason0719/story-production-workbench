@@ -1,0 +1,32 @@
+{
+  "scope": "Only recheck editFixture controlled reception identity in navigation type-routing test",
+  "capturedAt": "2026-10-13T02:10:26.680697+00:00",
+  "runtime": "v22.23.2",
+  "finding": "No current defect. The earlier fixture assumption had already been corrected before final GREEN. Video and speech object IDs are resolved by exact revision queries at tests/workspace-navigation.test.mjs:156-157.",
+  "changedProductionOrTestFiles": [],
+  "command": "node --test --test-name-pattern='registered audiovisual' tests/workspace-navigation.test.mjs",
+  "exitCode": 0,
+  "tests": 1,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "assertions": 978,
+  "targets": [
+    {
+      "path": "src/workspace-navigation.mjs",
+      "sha256": "d8dbd7cc75384cf993dc611d4aea351a9548c4c95bc00ea7cb0b6902c40947ae"
+    },
+    {
+      "path": "tests/workspace-navigation.test.mjs",
+      "sha256": "d4b8ee17c9c695f343c3b3e4f9662a55b941c0b5874aa4f8146ffcd8f80211d7"
+    },
+    {
+      "path": "src/workspace.mjs",
+      "sha256": "0449bd94f035c34863bee7646c7e3cb686e9caf94c383f62be9b9f76cef16966"
+    }
+  ],
+  "output": {
+    "path": "tests.txt",
+    "sha256": "99ec78d0197e5d97376edcd3b92783df998c593c071e5fda4aeba41ffe98a481"
+  }
+}

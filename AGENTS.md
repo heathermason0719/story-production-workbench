@@ -385,3 +385,19 @@ node docs/evidence/p5a03/verify.mjs <新公开结果目录> <私有已完成组�
 浏览器/恢复只复用显式指定已获准原件及采用后证据，不触发真实提供方；私有配置、素材、截图、原报告、完整源包与新备份留仓库外，公开结果仅脱敏摘要/hash。索引见 `docs/evidence/p5a03/README.md`，不得覆盖任何开发失败/恢复目录/旧结果。双作品共同工程成员是合成工程身份，实际会话/操作可核验，不冒充源用户的人审或真人体验。
 
 新事务/备份/主控权限风险须运行八接收进程重放、双写者CAS、v17四进程升级、DDL/Revision/接收/收据/事件回滚、来源闭包异常/权限与限额、共同后台完全断网及仅localhost恢复；当前全套、五项smoke及直接P5a02浏览器/恢复另跑。现场恢复排序/跨作品旧下拉值有定序和真实Chrome修复证据；原锁/lease/sidecar不改，不机械重复旧P0百轮/P1f/P2i。check增加新源码，仅语法；不将原资格旧PASS或mock代替P5a03真实组合gate。
+
+
+UX-01统一导航在 `src/workspace-navigation.mjs`、`web/navigation-state.js`、`web/navigation.js` 和 `web/overview.*`，原七个页面通过适配共享作品/成员/Episode/准确对象版本。`/api/navigation`是只读聚合，没有新schema或写入事实源；位置偏好只含按成员隔离的标识，不持正文/凭据或扩大许可。
+
+```sh
+node --test tests/navigation-state.test.mjs tests/workspace-navigation.test.mjs
+node docs/evidence/ux01/browser.mjs <新的截图与结果目录>
+node docs/evidence/ux01/browser.mjs --initial-expiry <新的结果目录>
+node docs/evidence/ux01/browser.mjs --pending-expiry <新的结果目录>
+node docs/evidence/ux01/browser.mjs --story-reentry <新的结果目录>
+node docs/evidence/ux01/browser.mjs --interrupted-deeplink <新的结果目录>
+node docs/evidence/ux01/media.mjs <新的结果目录>
+npm run evidence:ux01 -- <新的结果目录>
+```
+
+`evidence:ux01`运行本包及直接工作区/草稿/会话/控制/候选/主控接口回归、五项既有核心smoke、语法、真实Chrome双形态/空作品/同名/权限/七路由/深链/异常/原操作和自然到期重新进入。全程临时合成资料与独立Chrome配置，不调用真实provider或读取真实资产；没有schema/锁/lease/备份变更，不自动重复旧P0百轮/P1f/P2i。需要已有Chrome和媒体fixture所需本机工具；不能为临时环境异常删gate或改产品。每次提供新目录，旧基线、失败、源码快照及截图不覆盖。check增加导航源码，仅语法检查。工程PASS不替代真人评价；第二位真人按本轮明确授权留P2h，不阻塞UX-01。

@@ -1,0 +1,74 @@
+{
+  "schema": "ux01-final-audit/v1",
+  "engineeringPassed": true,
+  "acceptanceTargetFiles": 210,
+  "acceptanceTargetsStillMatch": true,
+  "changedTargets": [],
+  "priorEvidenceFiles": 2292,
+  "priorEvidenceStillMatches": true,
+  "changedPriorEvidence": [],
+  "changedFromIntake": [
+    "AGENTS.md",
+    "docs/CURRENT.md",
+    "docs/evidence/ux01/browser.mjs",
+    "docs/evidence/ux01/verify.mjs",
+    "web/workspace.js"
+  ],
+  "unexpectedIntakeChanges": [],
+  "retainedOtherExistingChanges": true,
+  "documentationCommand": [
+    "python3",
+    "-B",
+    "docs/evidence/verify.py"
+  ],
+  "documentationExitCode": 1,
+  "documentationVerification": {
+    "source_files": 249,
+    "source_inventory_and_bytes_mode_mtime_unchanged": false,
+    "local_markdown_links_checked": 908,
+    "errors": [
+      {
+        "source_changed": ".DS_Store",
+        "field": "sha256"
+      },
+      {
+        "source_changed": ".DS_Store",
+        "field": "mtime_ns"
+      }
+    ],
+    "limitations": "Checks file targets, not Markdown fragment anchors, web availability, or architectural semantics."
+  },
+  "governanceInterpretation": "All local Markdown file targets pass. Donor root .DS_Store sha256/mtime mismatch predates this task (2026-10-05 mtime and prior P5a02/P5a03 evidence). Complete donor preservation PASS is not claimed; donor files are untouched.",
+  "diffCheck": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "gitStatus": " M AGENTS.md\n M README.md\n M docs/CURRENT.md\n M docs/architecture.md\n M docs/delivery.md\n M docs/domain.md\n M package.json\n M src/workspace.mjs\n M web/audio.html\n M web/audio.js\n M web/av.js\n M web/edit.js\n M web/images.html\n M web/images.js\n M web/reuse.html\n M web/reuse.js\n M web/videos.html\n M web/videos.js\n M web/workspace.css\n M web/workspace.js\n?? docs/evidence/ux01/\n?? src/workspace-navigation.mjs\n?? tests/navigation-state.test.mjs\n?? tests/ux01-fixture.mjs\n?? tests/workspace-navigation.test.mjs\n?? web/navigation-state.js\n?? web/navigation.js\n?? web/overview.html\n?? web/overview.js\n",
+  "finalStateSha256": {
+    "docs/CURRENT.md": "9b817d30bb5e1f7bc72ca279f94b9cef47ee9021107530e0c9c29ba306d8c9f2",
+    "docs/evidence/ux01/README.md": "3721c1e7d5d29af72c7dff96b0549922ea95fb4df258a2d485858e3d83913df1"
+  },
+  "gateEvidence": {
+    "UX-01a": "screenshots + targeted",
+    "UX-01b": "screenshots + interrupted-deeplink + targeted",
+    "UX-01c": "targeted + screenshots",
+    "UX-01d": "screenshots + media + story-reentry + pending-expiry",
+    "UX-01e": "all commands + initial-expiry + source/evidence bindings"
+  },
+  "actualVerificationSelection": "Package and 17 related suites, five bounded existing core behaviors, syntax, six Chrome acceptance modes. New deterministic expiry/navigation fault gets actual Chrome loss/reentry/replay coverage; no storage/schema/lock/lease/backup mutation.",
+  "notRun": [
+    "Unrelated full suite",
+    "Historical P0 100-round/P1f/P2i combinations",
+    "Real providers/user assets",
+    "Human usability/UX-02"
+  ],
+  "limits": [
+    "Human comprehensibility and long-form/dense-media use remain pending; UX-02–04 and P2h are separate."
+  ]
+}
