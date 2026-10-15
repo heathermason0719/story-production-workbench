@@ -6,6 +6,14 @@
 
 P4a-09实现阶段仅施工显式本地PNG接收及必要人审/恢复增量；2026-10-08另以获准本地真实图片补齐材料gate，没有新生成API调用或材料外发。工程原验收结果保留为当时的engineeringPassed=true / gatePassed=false，补验独立记录真实材料PASS；历史测试数、源码散列和provider资格不追溯改写。
 
+## AR-01动态账号与模型配置本轮
+
+当前实现支持主/副账号界面选择、各自7个可展示文字模型及实际档位，目录来自账号绑定的Codex app-server/model/list并与模型缓存交叉核验。新任务按原授权/Run持久绑定账号hash、CLI/tool-host hash、模型和推理档位；原binding及旧任务/产物保留，后续偏好不改绑原任务。已完成独立审查修复（配置拒绝后明确另建出口、探测兼容CLI），[真实图形入口](evidence/ar01/configuration/native-04/results.json)、[配置故障/改选Chrome](evidence/ar01/configuration/browser-02/results.json)及[51项针对性回归](evidence/ar01/configuration/behavior-02/stdout.txt)通过。
+
+本轮另获纯合成材料/主Luna High与副6.1-Sol Medium/总4次/并发1许可，已完成[主账号](evidence/ar01/configuration/real-main-03/results.json)和[副账号](evidence/ar01/configuration/real-alt-01/results.json)两次真实成功启动：实际CLI均0.162.1，客户端banner、真实MCP read/submit/result、原授权/来源与独立Core读取一致，两账号原认证/配置/缓存内容未变。其余可展示模型没有逐一真实调用。两份真实合成成果的[四组OS隔离恢复](evidence/ar01/configuration/recovery-01/results.json)通过：各55表/2blob全等，禁原库/私有配置/两个账号目录，完全断网及仅localhost后继续人工保存/独立人审，恢复不自动调用。
+
+最终[当前全套719项](evidence/ar01/configuration/full-02/results.json)零失败/取消/跳过，51项针对性、五项smoke、三项原守卫和两项新身份屏障变异、[原AR-01完整本地整包](evidence/ar01/configuration/local-02/results.json)全绿；实现/测试逐文件绑定当前目标。[独立复核](evidence/ar01/configuration/review-01.json)两项发现均修复关闭，CFG-01～05工程PASS，experienceReady=true。详细失败保全与目录/CLI资格见[本轮证据](evidence/README.md#e47-ar-01动态账号模型与推理档位)。旧S0～S4封箱、历史真实调用与humanDay=not_started保持原事实。本轮不自动推进真人体验后的UX或其他AR施工。
+
 ## 已可靠成立
 
 - **AR-01与真实Codex写作合并Goal工程PASS**：[最终封箱](evidence/ar01/s4/seal-04.json)逐项核验原AR-01六项与W-01～W-08。application、creatorBridge、realWriting、recovery均PASS，experienceReady=true，humanDay=not_started。实际CLI 0.160.1 / gpt-6-astra / max在当前获准账户和合成材料内完成空head首稿、短片五类文字、两轮真实返修及连载局部准确相邻来源；S3共9次有效调用，连同S0共11/16次受管启动，并发1，金额未知。当前全套714项、五项smoke、三项漏守卫变异、原UX-01四专项、UX-02b完整Chrome及新前端/生命周期全部通过。双作品各55表、短片9/连载3个blob在禁原根完全断网和仅localhost共四组恢复中全等，恢复后新旧界面编辑、人审、结果核对成立，旧成员/桥凭据拒绝且不自动续发模型。普通双击启动/停止、宿主SIGKILL及准确重开实测通过；[使用入口](../README.md#使用入口)已交付。独立评审发现和最终导航竞态已修复复核，原失败记录及真实源码绑定保留，三处导航busy修复的证据沿用边界见封箱sourceEvolution。[分阶段证据与限制](evidence/README.md#e46-ar-01与真实codex写作工程交付)。

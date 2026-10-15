@@ -1,0 +1,11 @@
+{
+  "schema": "writing-catalog/v1",
+  "modelCalls": 0,
+  "network": false,
+  "ok": false,
+  "error": {
+    "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'gpt-5.5',\n    'gpt-5.6-luna',\n    'gpt-5.6-sol',\n    'gpt-5.6-terra',\n    'gpt-6-astra',\n    'gpt-6-luna',\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'gpt-5.5',\n    'gpt-5.6-luna',\n    'gpt-5.6-sol',\n    'gpt-5.6-terra',\n    'gpt-6-astra',\n    'gpt-6-luna',\n\n    at file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/ar01/configuration/catalog.mjs:17:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+  },
+  "globalFilesUnchanged": true
+}

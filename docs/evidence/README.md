@@ -825,3 +825,30 @@ python3 -B docs/evidence/verify.py
 验证范围依据AR-01合并合同：schema/事务/锁/sidecar/lease/备份机制未改；当前全套覆盖原P1草稿/协作和媒体Review消费者，另补八进程同键、两会话CAS、重连/切目标、撤销/晚到、收据/事件失败与初始化故障。没有重复P0百轮、完整P1f/P2i，也不将其历史PASS冒充本轮已运行。工程人审是自动化成员操作，不代替真人决定；历史分叉当前只供人工编辑，Codex入口明确绑定原写法。未确认浏览器缓冲不算权威备份，远程身份/60集质量/真人长期体验保持原边界。
 
 [本轮治理校验](ar01/s4/governance-02.json)核对本地文件链接与供体快照。既有供体根`.DS_Store`的hash/mtime及两份ZIP未列于旧清单的差异继续保留，不宣称完整供体保全通过；未修改供体或历史基线。旧E13～E45结果不改写。
+
+## E47 AR-01动态账号模型与推理档位
+
+本轮在main基线39cffd9直接施工，没有Git历史或发布操作。改动集中于writer-host运行时装配、writing-configuration目录/兼容性发现、writing-service按任务选择、writing-codex独立CODEX_HOME及writing-runner来源核验；executor-identity与原control/execution-control/controlled-creator增加可选完整配置校验，原schema v18、事务、锁、lease和作品/人审语义保留。前端新增三个选择器及明确另建未启动任务出口；无新npm依赖、通用provider路由或后续AR/UX施工。原因与合同分别见[A25](../DECISIONS.md#a25-写作配置按任务绑定账号与cli安装分离)、[领域增量](../domain.md#ar-01动态写作执行来源合同)、[CFG验收](../delivery.md#ar-01写作间动态账号与模型配置增量)。
+
+[最终目录](ar01/configuration/catalog-03/results.json)来自两个账号绑定的实际Codex app-server/model/list，并逐模型/档位/default与运行目录缓存核对。主账号引用~/.codex、副账号引用~/.codex-alt；新目录跨本机已有安装探测首个兼容CLI，已存任务继续严格按原hash解析。本轮两账号均经0.162.1支持7模型：GPT-6.1-Sol、GPT-6-Astra、GPT-6-Sol、GPT-6-Luna、GPT-5.6-Sol、GPT-5.6-Terra、GPT-5.6-Luna。两款Luna为low/medium/high/xhigh/max，其他五款再含ultra；默认值取各账号目录（如Astra主medium/副low），不做手写模型名单。隐藏的gpt-reserve/codex-auto-review、内置fallback的gpt-5.5不误列。官方[协议参考](https://learn.chatgpt.com/docs/app-server#models)用于字段解释，当前实际能力以本轮运行结果为准。
+
+[真实图形入口与截图](ar01/configuration/native-04/results.json)、[副账号选择](ar01/configuration/native-04/short-alt-seven-models.png)、[主账号选择](ar01/configuration/native-04/native-main-luna-high.png)、[窄屏](ar01/configuration/native-04/narrow-configuration.png)证明实际开始写作.command可用、重开保留选择，原作品事实及blob未变；保留旧codex-binding.json，不覆盖认证/配置/旧任务。真实入口新增的明确合成验收作品保留，不删除既有资产。
+
+| 当前真实写作证据 | 实际启动身份与链路 |
+|---|---|
+| [主账号](ar01/configuration/real-main-03/results.json)、[实际交稿截图](ar01/configuration/real-main-03/delivered.png) | CLI 0.162.1 / gpt-6-luna / high；非秘密账号hash cd17ee712e… |
+| [副账号](ar01/configuration/real-alt-01/results.json)、[实际交稿截图](ar01/configuration/real-alt-01/delivered.png) | CLI 0.162.1 / gpt-6.1-sol / medium；非秘密账号hash 1dc019e92f… |
+
+两次均由真实Chrome选择进入原ProductionAuthorization、ContextSnapshot、Run/Attempt；客户端启动banner核验CLI/模型/档位，所选认证与CLI/tool-host hash按任务固定。真实模型调用MCP的read_context、submit_candidate、candidate_result，独立Core读取原候选/Revision及准确来源，均未自动批准/采用。全局两账号认证/配置/缓存内容hash不变。当前授权为仅新合成故事、最多4次启动/并发1、每次256KiB输入和64KiB正文、本Goal内有效；实际2次，内部请求次数与金额不硬封顶，usage/amount为未知。原AR-01的11/16历史额度不复用；未逐一真实调用其余五个展示模型。
+
+[当前完整719项](ar01/configuration/full-02/results.json)、[原始TAP](ar01/configuration/full-02/stdout.txt)、[51项针对性](ar01/configuration/behavior-02/stdout.txt)零失败/取消/跳过。[原AR-01完整本地验收](ar01/configuration/local-02/results.json)覆盖五项smoke、语法、原三项守卫变异、UX-01四专项、UX-02b完整Chrome、新写作间双形态及生命周期，不跳gate。[新身份屏障](ar01/configuration/identity-gates-01/results.json)验证直接受控接收拒绝错账号/档位/二进制/CLI版本及缺配置，并检出移除接收指纹守卫与配置结构守卫的两项临时副本变异。
+
+[双形态配置Chrome](ar01/configuration/browser-02/results.json)验证七模型实际档位、轮询/重开不清选择、运行中改选不改绑、原任务仍按原账号/档位交稿、无自动采用；配置拒绝后明确保留未启动原准备，再用新命令/选择继续。单元另验证同键原输入、错指纹、账号/CLI/tool-host变动拒绝、原准备服务重启及来源备份。旧缺完整配置的准备不自动绑定新选择，未知或已有Attempt不能借另建出口丢弃原请求。[独立审查与修复复核](ar01/configuration/review-01.json)关闭两项实际发现：旧pending锁死及不兼容新CLI连带禁用兼容安装。
+
+[四组真实成果隔离恢复](ar01/configuration/recovery-01/results.json)覆盖主短片/副连载，每份55表、2blob逐表逐byte相等；OS禁原库、私有配置与两个账号目录，分别完全断网及仅localhost。旧成员凭据失效，localhost中旧桥凭据拒绝；离线Core准确人工续写/同键重放，新旧UI可继续保存、独立批准/采用及准确读取。原授权、Run/Attempt、候选、交稿完整configuration保留；无私有连接配置随包，无模型自动续发。
+
+失败原样保留：[catalog-01](ar01/configuration/catalog-01/results.json)发现旧CLI内置名单与账号目录不一致；[behavior-01](ar01/configuration/behavior-01/stdout.txt)为外层loopback禁用，宿主同命令相关51项通过；[local-01](ar01/configuration/local-01/results.json)中UX02b各功能gate均成立，但当时修改源码使hash稳定门槛失败，冻结后local-02全绿。[native-01](ar01/configuration/native-01/results.json)发现旧常驻宿主未重载，停止再启动后载入新代码；[native-02](ar01/configuration/native-02/results.json)为验收reload误观察旧DOM，置reloading后[native-03](ar01/configuration/native-03/results.json)通过，审查修复后的最终目标以native-04为准。
+
+[real-main-01](ar01/configuration/real-main-01/results.json)因合成路径128字节超过macOS Unix socket长度在宿主启动前失败，缩短至99；[real-main-02](ar01/configuration/real-main-02/results.json)prepare成功但start前报WORKSPACE_ERROR，无Attempt/实际启动。补齐目录错误码与兼容元数据核对后real-main-03成功；未把失败重写为成功，也未重新生成已成功任务。旧full-01为修复前718项历史绿，不冒充最终719项。
+
+[治理结果](ar01/configuration/governance-02.json)验证本地文件链接；供体根.DS_Store hash/mtime与两个既有ZIP清单差异仍保留，完整供体保全不宣称PASS。本轮不改供体或旧AR-01结果，不重跑无关旧P0百轮/P1f/P2i；范围依据是共享执行来源JSON的全套回归、控制竞态/故障及新来源OS恢复，没有改DDL/锁算法。未来CLI仅在通过必要能力/目录及客户端身份检查后可用，本轮实际真实资格为0.162.1；7模型展示资格不代表七次供应商写作资格，真人一天/P2h仍not_started。工程交付后停止自动施工。

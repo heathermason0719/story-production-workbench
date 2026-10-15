@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "failedInitialRead": {
+    "search": "?project=a571ca9e-9078-4484-a200-834ecb1d7904&episode=project&object=3187b189-5ffe-47f3-91d1-b11fe95b0541&revision=e0b260c8-ec09-4257-916c-a73e7548c7ac&direction=f01534de-b481-4de2-9726-c7e8f4b6d14d",
+    "notice": "无法确认与本机作品后台的连接。当前状态未读取，不表示没有内容或任务。请确认服务仍在运行并重试；保留未确认输入和原请求。（NAV_CONNECTION）"
+  }
+}

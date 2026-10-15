@@ -1,0 +1,91 @@
+{
+  "schema": "writing-configuration-recovery/v1",
+  "newModelCalls": 0,
+  "scenarios": [
+    {
+      "accountId": "main",
+      "source": {
+        "file": "docs/evidence/ar01/configuration/real-main-03/results.json",
+        "hash": "e8e8b39ce73e53e6fd37abfd60272dc2afe82980ef04b50cfff26fa3807bb7eb"
+      },
+      "ok": true,
+      "mode": "offline",
+      "format": "short",
+      "originalReadDenied": true,
+      "network": "fully-denied",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 55,
+      "blobs": 2,
+      "queries": 3,
+      "oldSessionRejected": true,
+      "oldBridgeCredentialRejected": false,
+      "privateConfigurationExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": "offline original Core member edit and same-key replay"
+    },
+    {
+      "accountId": "main",
+      "source": {
+        "file": "docs/evidence/ar01/configuration/real-main-03/results.json",
+        "hash": "e8e8b39ce73e53e6fd37abfd60272dc2afe82980ef04b50cfff26fa3807bb7eb"
+      },
+      "ok": true,
+      "mode": "workspace",
+      "format": "short",
+      "originalReadDenied": true,
+      "network": "localhost-only",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 55,
+      "blobs": 2,
+      "queries": 3,
+      "oldSessionRejected": true,
+      "oldBridgeCredentialRejected": true,
+      "privateConfigurationExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": "localhost new UI edit, compare, approve and adopt; old UI reads and saves same document; new UI observes same revision"
+    },
+    {
+      "accountId": "alt",
+      "source": {
+        "file": "docs/evidence/ar01/configuration/real-alt-01/results.json",
+        "hash": "2f6423e45d22e45401635a772026fc96bbc8c9edb9877346a9c4cf90d078c2b8"
+      },
+      "ok": true,
+      "mode": "offline",
+      "format": "serial",
+      "originalReadDenied": true,
+      "network": "fully-denied",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 55,
+      "blobs": 2,
+      "queries": 3,
+      "oldSessionRejected": true,
+      "oldBridgeCredentialRejected": false,
+      "privateConfigurationExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": "offline original Core member edit and same-key replay"
+    },
+    {
+      "accountId": "alt",
+      "source": {
+        "file": "docs/evidence/ar01/configuration/real-alt-01/results.json",
+        "hash": "2f6423e45d22e45401635a772026fc96bbc8c9edb9877346a9c4cf90d078c2b8"
+      },
+      "ok": true,
+      "mode": "workspace",
+      "format": "serial",
+      "originalReadDenied": true,
+      "network": "localhost-only",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 55,
+      "blobs": 2,
+      "queries": 3,
+      "oldSessionRejected": true,
+      "oldBridgeCredentialRejected": true,
+      "privateConfigurationExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": "localhost new UI edit, compare, approve and adopt; old UI reads and saves same document; new UI observes same revision"
+    }
+  ],
+  "ok": true
+}

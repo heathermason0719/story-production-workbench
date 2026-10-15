@@ -2,12 +2,10 @@ import { createServer } from 'node:net';
 import { join,resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { existsSync,chmodSync,unlinkSync } from 'node:fs';
-import { homedir } from 'node:os';
 import { Core,newId } from './core.mjs';
 import { privateDirectory,readPrivate,immutableRecord,createProjectProvisioner } from './project-provisioning.mjs';
 import { startWorkspace } from './workspace.mjs';
-import { currentWritingAccount } from './writing-codex.mjs';
-import { probeCodex } from './codex-executor.mjs';
+import { createWritingConfiguration } from './writing-configuration.mjs';
 import { fail } from './contracts.mjs';
 
 export async function startWriterHost({directory,writingRuntime,writingStart,sessionLifetimeMs}={}){
@@ -41,15 +39,10 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   if(process.version!=='v22.23.2')fail('NODE_VERSION_REQUIRED');
   const directory=process.argv[2];if(!directory)fail('WRITING_DIRECTORY_REQUIRED');
   privateDirectory(resolve(directory));const privateRoot=join(resolve(directory),'private');privateDirectory(privateRoot);
-  const probe=probeCodex(join(homedir(),'.codex/packages/app-server-daemon/releases/0.160.1-x86_64-apple-darwin/bin/codex'));
-  if(probe.version!=='0.160.1')fail('WRITING_CLI_VERSION_CHANGED');
-  const account=currentWritingAccount();
-  const bindingFile=join(privateRoot,'codex-binding.json');
-  if(!existsSync(bindingFile))immutableRecord(privateRoot,'codex-binding.json',{accountHash:account.accountHash,version:probe.version,model:'gpt-6-astra',reasoningEffort:'max'});
-  const binding=readPrivate(bindingFile);
-  if(binding.accountHash!==account.accountHash||binding.version!==probe.version||binding.model!=='gpt-6-astra'||binding.reasoningEffort!=='max')fail('WRITING_IDENTITY_CHANGED');
+  // Keep the former codex-binding.json byte-for-byte as historical local state.
+  // New task authorizations carry their own immutable configuration.
   const stagingRoot=join(resolve(directory),'private','clients');privateDirectory(stagingRoot);
-  const writingRuntime={probe,model:'gpt-6-astra',reasoningEffort:'max',accountHash:account.accountHash,stagingRoot,executor:{id:'codex-cli',version:probe.version,model:'gpt-6-astra'},accountLabel:'当前本机 ChatGPT 账户',mode:'real'};
+  const writingRuntime=createWritingConfiguration({stagingRoot});
   const server=await startWriterHost({directory,writingRuntime});
   for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>server.close().catch(()=>{}));
   await server.closed;

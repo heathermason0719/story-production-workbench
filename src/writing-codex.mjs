@@ -4,25 +4,23 @@ import { homedir } from 'node:os';
 import { join,dirname } from 'node:path';
 import { StringDecoder } from 'node:string_decoder';
 import { fail, hash } from './contracts.mjs';
+import {writingAccount,isolatedCodexHome} from './writing-configuration.mjs';
 import { codexSandboxProfile } from './codex-executor.mjs';
 
 export const WRITING_CODEX_VERSION='mcp-1';
-export function currentWritingAccount() {
-  const auth=JSON.parse(readFileSync(join(homedir(),'.codex','auth.json'),'utf8'));
-  if(auth.auth_mode!=='chatgpt'||!auth.tokens?.account_id)fail('WRITING_CHATGPT_ACCOUNT_REQUIRED');
-  return {method:'chatgpt',accountHash:hash(auth.tokens.account_id)};
-}
+export const currentWritingAccount=writingAccount;
 
-export function prepareWritingCodex({probe,model,reasoningEffort,accountHash,stagingRoot,bridge}) {
-  if(!probe?.version||!model||!['low','medium','high','xhigh','max','ultra'].includes(reasoningEffort))fail('WRITING_CONFIGURATION_REQUIRED');
-  if(currentWritingAccount().accountHash!==accountHash)fail('WRITING_ACCOUNT_CHANGED');
+export function prepareWritingCodex({probe,model,reasoningEffort,accountHash,stagingRoot,bridge,codexHome=join(homedir(),'.codex')}) {
+  if(!probe?.version||!model||typeof reasoningEffort!=='string'||!reasoningEffort)fail('WRITING_CONFIGURATION_REQUIRED');
+  if(currentWritingAccount(codexHome).accountHash!==accountHash)fail('WRITING_ACCOUNT_CHANGED');
   const workdir=realpathSync(mkdtempSync(join(stagingRoot,'client-')));mkdirSync(join(workdir,'tmp'));
-  const installationFile=join(homedir(),'.codex','installation_id');
+  const installationFile=realpathSync(join(codexHome,'installation_id'));
+  const clientHome=isolatedCodexHome(workdir,codexHome);
   if(!/^[0-9a-f-]{36}$/.test(readFileSync(installationFile,'utf8').trim())||(statSync(installationFile).mode&0o777)!==0o644)fail('CODEX_INSTALLATION_ID_NOT_READY');
   const profilePath=join(workdir,'isolation.sb');
   const codeModeHost=realpathSync(join(dirname(probe.executable),'codex-code-mode-host'));
   const codeModeHostHash=hash(readFileSync(codeModeHost));
-  const profile=codexSandboxProfile({executable:probe.executable,workdir,authFile:join(homedir(),'.codex','auth.json'),installationFile})+
+  const profile=codexSandboxProfile({executable:probe.executable,workdir,authFile:realpathSync(join(codexHome,'auth.json')),installationFile})+
     `\n(allow process-exec file-read* file-map-executable (literal ${JSON.stringify(codeModeHost)}))\n`;
   writeFileSync(profilePath,profile,{mode:0o600});
   const args=['--no-daemon','-a','never','exec','--ignore-user-config','--ignore-rules','--ephemeral','--skip-git-repo-check','--sandbox','read-only','--color','never','--model',model,'--cd',workdir];
@@ -30,10 +28,10 @@ export function prepareWritingCodex({probe,model,reasoningEffort,accountHash,sta
   for(const [key,value]of Object.entries(config))args.push('-c',`${key}=${JSON.stringify(value)}`);
   args.push('--enable','skip_host_skill_discovery');
   args.push('--enable','code_mode_host');
-  for(const feature of ['shell_tool','unified_exec','apps','plugins','multi_agent','browser_use','computer_use','in_app_browser','hooks','shell_snapshot','memories','unbounded_connection_retries'])args.push('--disable',feature);
+  for(const feature of ['shell_tool','unified_exec','apps','plugins','multi_agent','browser_use','computer_use','in_app_browser','hooks','shell_snapshot','memories','unbounded_connection_retries'].filter(f=>!probe.features||probe.features.includes(f)))args.push('--disable',feature);
   args.push('-');
-  return {executable:probe.executable,executableHash:hash(readFileSync(probe.executable)),codeModeHost,codeModeHostHash,version:probe.version,model,reasoningEffort,accountHash,workdir,profilePath,args,config,
-    env:{PATH:'/usr/bin:/bin:/usr/sbin:/sbin',HOME:homedir(),TMPDIR:join(workdir,'tmp'),LANG:'en_US.UTF-8',TERM:'dumb',WORKBENCH_CREATOR_TOKEN:bridge.secret}};
+  return {codexHome,executable:probe.executable,executableHash:hash(readFileSync(probe.executable)),codeModeHost,codeModeHostHash,version:probe.version,model,reasoningEffort,accountHash,workdir,profilePath,args,config,
+    env:{PATH:'/usr/bin:/bin:/usr/sbin:/sbin',HOME:homedir(),CODEX_HOME:clientHome,TMPDIR:join(workdir,'tmp'),LANG:'en_US.UTF-8',TERM:'dumb',WORKBENCH_CREATOR_TOKEN:bridge.secret}};
 }
 
 // Parse only the client's pre-input banner, never arbitrary model prose. S0
@@ -48,7 +46,7 @@ export function writingClientIdentity(stderr,prepared) {
 }
 
 export function launchWritingCodex(prepared,{timeoutMs=300000,onProgress=()=>{}}={}) {
-  if(currentWritingAccount().accountHash!==prepared.accountHash||hash(readFileSync(prepared.executable))!==prepared.executableHash||hash(readFileSync(prepared.codeModeHost))!==prepared.codeModeHostHash)fail('WRITING_IDENTITY_CHANGED');
+  if(currentWritingAccount(prepared.codexHome).accountHash!==prepared.accountHash||hash(readFileSync(prepared.executable))!==prepared.executableHash||hash(readFileSync(prepared.codeModeHost))!==prepared.codeModeHostHash)fail('WRITING_IDENTITY_CHANGED');
   let stdout='',stderr='',stopped=false,timedOut=false,spawnError=null,killTimer;
   const outDecoder=new StringDecoder('utf8'),errDecoder=new StringDecoder('utf8');
   const child=spawn('/usr/bin/sandbox-exec',['-f',prepared.profilePath,prepared.executable,...prepared.args],{cwd:prepared.workdir,env:prepared.env,stdio:['pipe','pipe','pipe'],detached:true});

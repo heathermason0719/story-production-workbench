@@ -2,9 +2,17 @@
 
 ## AR-01 写作入口与验证
 
-日常入口为根目录 `开始写作.command` / `停止写作.command`，启动既有 Node v22.23.2 与固定 Codex CLI 0.160.1，Chrome 打开 `/write`。持久作品库在忽略的 `workspace-data/library/`；本机成员、启动 socket、账户绑定与客户端状态在 `workspace-data/private/`，备份在 `workspace-data/backups/`。不把这些私有配置或内容提交到 Git。合成验收运行物统一在 `tmp/ar01/`，可共享的脚本、结果及截图在 `docs/evidence/ar01/s0/`～`s4/`，失败记录不覆盖。
+日常入口为根目录 `开始写作.command` / `停止写作.command`，启动既有 Node v22.23.2，动态发现已安装兼容 Codex CLI，Chrome 打开 `/write`；创作者在界面选择主/副账号、实际模型目录及推理档位。持久作品库在忽略的 `workspace-data/library/`；本机成员、启动 socket、账户绑定与客户端状态在 `workspace-data/private/`，备份在 `workspace-data/backups/`。不把这些私有配置或内容提交到 Git。合成验收运行物统一在 `tmp/ar01/`，可共享的脚本、结果及截图在 `docs/evidence/ar01/s0/`～`s4/`，失败记录不覆盖。
 
 ```sh
+node docs/evidence/ar01/configuration/seal.mjs <新的封箱.json>
+node docs/evidence/ar01/configuration/identity-gates.mjs <新的结果目录>
+node docs/evidence/ar01/configuration/regression.mjs <新的结果目录>
+node docs/evidence/ar01/configuration/recovery.mjs <本轮主账号真实结果.json> <本轮副账号真实结果.json> <新的结果目录>
+node docs/evidence/ar01/configuration/real.mjs --real --account=<main或alt> --out=<新的结果目录>
+node docs/evidence/ar01/configuration/browser.mjs <新的结果目录> [--native]
+node --test tests/writing-configuration.test.mjs
+node docs/evidence/ar01/configuration/catalog.mjs <新的结果目录> [--offline]
 npm run writing:start
 npm run writing:stop
 node --test tests/workspace-application.test.mjs tests/project-provisioning.test.mjs tests/workspace-provisioning.test.mjs tests/writer-host.test.mjs tests/creator-bridge.test.mjs tests/controlled-creator.test.mjs tests/writing-service.test.mjs tests/writing-reliability.test.mjs
@@ -21,6 +29,8 @@ node docs/evidence/ar01/s4/recovery.mjs <有效真实结果.json> <新的结果�
 node docs/evidence/ar01/s4/entry.mjs <有效真实结果.json> <新的结果目录>
 node docs/evidence/ar01/s4/seal.mjs <真实结果.json> <本地验收.json> <恢复结果.json> <启动结果.json> <新封箱.json>
 ```
+
+本轮动态配置证据在 `docs/evidence/ar01/configuration/`。catalog 只读现有认证并在独立运行目录执行 initialize/model/list，可联网刷新模型元数据，不启动推理；browser 默认用临时合成作品及合成执行器，`--native` 通过真实图形入口新增明确合成作品并核对原作品未变，不点击真实写作。real 必须当前明确授权且显式 `--real`，本轮仅主账号 Luna/High 与副账号 6.1-Sol/Medium、总计最多4次/并发1，账本在忽略的 `tmp/ar01/cfg/starts/`，不沿用旧16次许可。新任务授权/policy与交稿 provenance 保存非秘密账号hash、CLI/tool-host hash及档位；旧 `codex-binding.json` 原样保全，不把缺少完整配置的旧准备任务改绑到新选择。普通测试不会自动调用模型，恢复也不续发。
 
 常规测试和 `evidence:ar01` 不启动真实模型，含完整原 UX-01 四专项、UX-02b Chrome 和新界面双形态/生命周期；需已有 Chrome 与宿主隔离器权限。`check` 增加新适配器和界面语法检查，仍不是 lint/build。全套可按并发2运行全部用例，避免合成 ffmpeg 同时竞争触发时限，不跳过用例。
 

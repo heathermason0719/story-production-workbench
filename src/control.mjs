@@ -1,4 +1,5 @@
 import { fail, keys, id, name, canonical, hash } from './contracts.mjs';
+import { validateExecutor } from './executor-identity.mjs';
 import { memberAuthor } from './review.mjs';
 
 export const controlSchema=`
@@ -49,7 +50,7 @@ export function validateControlCommand(c) {
     if(p.startRevisionId!==null)id(p.startRevisionId);
   } else if(c.type==='authorizeProduction') {
     exact(p,['text','scope','controlHashes','executor','materials','expiresAt','limits','derivation']);text(p.text);scope(p.scope);
-    exact(p.executor,['id','version','model']);Object.values(p.executor).forEach(x=>name(x));
+    validateExecutor(p.executor);
     if(!['none','within-scope'].includes(p.derivation))fail('INVALID_CONTROL_COMMAND');
     integer(p.expiresAt,1,Number.MAX_SAFE_INTEGER);
     exact(p.limits,['maxCalls','maxConcurrent','maxInputBytes','maxOutputBytes','maxAmount']);
@@ -240,7 +241,7 @@ export function validateCurrentDelegation(db,d) {
 }
 export function validateExecutionPolicy(p) {
   exact(p,['authorizationId','responsibility','executor']);id(p.authorizationId);name(p.responsibility);
-  exact(p.executor,['id','version','model']);Object.values(p.executor).forEach(x=>name(x));
+  validateExecutor(p.executor);
 }
 function descendant(db,revisionId,rootId,documentId,seen=new Set()) {
   if(revisionId===rootId)return true;if(seen.has(revisionId))return false;seen.add(revisionId);

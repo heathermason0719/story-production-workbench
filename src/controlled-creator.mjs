@@ -1,4 +1,5 @@
 import { canonical, fail, hash, keys } from './contracts.mjs';
+import { matchWritingProvenance } from './executor-identity.mjs';
 import { contextSources } from './candidates.mjs';
 
 // Stable command IDs derive from the durable Attempt, not a connection lifetime.
@@ -19,6 +20,7 @@ export function controlledCreator({core,projectId,policy,runId,attemptId,leaseKe
   };
   const first=inspect(),binding=first.runtime.request.binding;
   if(provenance.executorId!==policy.executor.id||provenance.model!==policy.executor.model||provenance.cliVersion!==policy.executor.version)fail('EXECUTOR_PROVENANCE_MISMATCH');
+  matchWritingProvenance(provenance,policy.executor);
   const tools=core.agentTools(binding,policy),requestId=creatorCommandId(attemptId,'receive');
   const command=(type,payload,key)=>({projectId,commandId:key,type,expectedVersion:null,payload});
   const result=()=>{

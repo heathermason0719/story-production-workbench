@@ -7,7 +7,7 @@ export const writingCapabilities=Object.freeze({
   orderEpisode:'organize',organizeDocument:'organize',prepareReview:'requested-review-action',
   answerReview:'original-context',reviewOutcome:'read-own-decision',inspectSession:'read',
   createProject:'local-operator',createDocument:'createWriting',createEpisode:'createWriting',
-  readWritingState:'read',readWritingOutcome:'read',prepareWriting:'controlAgent+executeAgent',startWriting:'executeAgent',takeoverWriting:'controlAgent',recoverWriting:'executeAgent'
+  refreshWritingConfiguration:'controlAgent+executeAgent',readWritingState:'read',readWritingOutcome:'read',prepareWriting:'controlAgent+executeAgent',startWriting:'executeAgent',takeoverWriting:'controlAgent',recoverWriting:'executeAgent'
 });
 
 // The assembly supplies one Core and a trusted human-confirmation factory.
@@ -61,7 +61,7 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
       const {projectId,commandId,...payload}=p;
       return core.executeHumanOrganization(command(e,method,payload,commandId),e.session);
     }
-    if(['readWritingState','readWritingOutcome','prepareWriting','startWriting','takeoverWriting','recoverWriting'].includes(method)){
+    if(['refreshWritingConfiguration','readWritingState','readWritingOutcome','prepareWriting','startWriting','takeoverWriting','recoverWriting'].includes(method)){
       if(!writingService)fail('WRITING_RUNTIME_NOT_CONFIGURED');
       return writingService.invoke(method,p,scope(context,p));
     }

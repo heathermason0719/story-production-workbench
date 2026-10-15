@@ -18,12 +18,12 @@ export async function startControlledWriting({core,projectId,policy,binding,comm
   let handle,port,prepared,closed=false;
   const bridge=await startCreatorBridge({onProtocol,call:async raw=>{
     const identity=handle?.identity();if(!identity)fail('WRITING_CLIENT_IDENTITY_UNOBSERVED');
-    if(!port)port=controlledCreator({core,projectId,policy,runId:run.runId,...own,leaseKey:attempt.leaseKey,provenance:{executorId:policy.executor.id,adapterVersion:WRITING_CODEX_VERSION,cliVersion:identity.cliVersion,model:identity.model,sessionId:identity.sessionId}});
+    if(!port)port=controlledCreator({core,projectId,policy,runId:run.runId,...own,leaseKey:attempt.leaseKey,provenance:{executorId:policy.executor.id,adapterVersion:WRITING_CODEX_VERSION,cliVersion:identity.cliVersion,model:identity.model,sessionId:identity.sessionId,...(policy.executor.configuration?{configuration:structuredClone(policy.executor.configuration)}:{})}});
     const response=await port.call(raw);onProgress();return response;
   }});
   try {
     prepared=prepareWritingCodex({...runtime,bridge});
-    if(prepared.model!==policy.executor.model||prepared.version!==policy.executor.version)fail('EXECUTOR_CONFIGURATION_MISMATCH');
+    if(prepared.model!==policy.executor.model||prepared.version!==policy.executor.version||(policy.executor.configuration&&(prepared.accountHash!==policy.executor.configuration.accountHash||prepared.reasoningEffort!==policy.executor.configuration.reasoningEffort||prepared.executableHash!==policy.executor.configuration.executableHash||prepared.codeModeHostHash!==policy.executor.configuration.codeModeHostHash)))fail('EXECUTOR_CONFIGURATION_MISMATCH');
   }catch(e){call('recordControlledOutcome',{...own,status:'failed',diagnostic:e.code??'WRITING_PREPARATION_FAILED',usage:null});await bridge.close();throw e;}
   try {host.submit(cmd('admitControlledSubmission',own,creatorCommandId(attempt.attemptId,'admit')),attempt.leaseKey,()=>{
     runtime.beforeLaunch?.();

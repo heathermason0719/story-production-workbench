@@ -1,0 +1,15 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Missing expected exception.
+    at file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/ar01/configuration/identity-gates.mjs:19:11 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: /EXECUTOR_PROVENANCE_MISMATCH/,
+  operator: 'throws',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

@@ -1,0 +1,17 @@
+{
+  "schema": "writing-identity-gates/v1",
+  "realModelCalls": 0,
+  "mutations": [
+    {
+      "name": "receiver-configuration",
+      "detected": true,
+      "exitCode": 1
+    },
+    {
+      "name": "configuration-shape",
+      "detected": true,
+      "exitCode": 1
+    }
+  ],
+  "ok": true
+}

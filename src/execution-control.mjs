@@ -1,3 +1,4 @@
+import { validateWritingIdentity,matchWritingProvenance } from './executor-identity.mjs';
 import { receiveMedia,mediaSubmission } from './media.mjs';
 import { fail, keys, id, name, canonical, hash, newId } from './contracts.mjs';
 import { authorizeExecution, fresh } from './execution.mjs';
@@ -18,7 +19,7 @@ export function validateControlledCommand(c) {
   if(!fs)fail('INVALID_CONTROLLED_COMMAND');exact(c.payload,fs);id(c.payload.attemptId);if(c.payload.workerId!==undefined)name(c.payload.workerId);
   if(['observeControlledResult','observeControlledPartial','receiveControlledResult'].includes(c.type)) {
     validateAgentCall({tool:'submitCandidate',arguments:{requestId:c.commandId,output:c.payload.output,sources:c.payload.sources}},{allowedTools:['submitCandidate']});
-    const p=c.payload.provenance;exact(p,['executorId','adapterVersion','cliVersion','model','sessionId']);for(const k of ['executorId','adapterVersion','cliVersion','model'])name(p[k]);if(p.sessionId!==null)name(p.sessionId);
+    const p=c.payload.provenance;keys(p,['executorId','adapterVersion','cliVersion','model','sessionId','configuration'],['executorId','adapterVersion','cliVersion','model','sessionId'],'INVALID_CONTROLLED_COMMAND');if(p.configuration!==undefined)validateWritingIdentity(p.configuration);for(const k of ['executorId','adapterVersion','cliVersion','model'])name(p[k]);if(p.sessionId!==null)name(p.sessionId);
   }
   if(['reconcileImageSubmission','reconcileVideoSubmission','reconcileAudioSubmission'].includes(c.type)){id(c.payload.requestId);if(c.payload.requestId!==c.payload.attemptId||typeof c.payload.remoteId!=='string'||!/^[a-zA-Z0-9._-]{1,160}$/.test(c.payload.remoteId))fail('INVALID_MEDIA_REQUEST');}
   if(c.payload.usage!==undefined&&c.payload.usage!==null) {
@@ -87,6 +88,7 @@ export function executeControlled(db,c,host,dispatch) {
     if(canonical(p.sources.map(canonical).sort())!==canonical(contextSources(snapshot).map(canonical).sort()))fail('CANDIDATE_SOURCE_MISMATCH');
     const permit=JSON.parse(db.prepare('SELECT payload FROM production_authorizations WHERE id=?').get(d.authorization_id).payload);
     if(Buffer.byteLength(p.output.text)>permit.limits.maxOutputBytes)fail('AUTHORIZATION_OUTPUT_LIMIT');
+    matchWritingProvenance(p.provenance,request.policy.executor);
     if(p.provenance.executorId!==request.policy.executor.id||p.provenance.model!==request.policy.executor.model)fail('EXECUTOR_PROVENANCE_MISMATCH');
     if(c.type==='observeControlledPartial') {
       event(db,c,status,{partialObservation:p,observationHash:hash(canonical(p))},now);
@@ -191,6 +193,7 @@ export function validateControlledFacts(rows,projectId) {
         const observed=JSON.parse(e.payload),p=e.kind==='observeControlledResult'?observed.observation:observed.partialObservation;
         validateControlledCommand({projectId,commandId:e.command_id,type:e.kind,expectedVersion:null,payload:p});
         const snapshot=JSON.parse(rows.context_snapshots.find(s=>s.id===w.snapshot_id).payload);
+        matchWritingProvenance(p.provenance,request.policy.executor);
         if(p.attemptId!==a.id||p.workerId!==a.worker_id||observed.observationHash!==hash(canonical(p))||receipts.get(e.command_id).observationHash!==observed.observationHash||canonical(p.sources.map(canonical).sort())!==canonical(contextSources(snapshot).map(canonical).sort())||Buffer.byteLength(p.output.text)>grant.limits.maxOutputBytes||p.provenance.executorId!==request.policy.executor.id||p.provenance.model!==request.policy.executor.model)bad();
       }
     }
@@ -198,6 +201,7 @@ export function validateControlledFacts(rows,projectId) {
     if(['succeeded','conflict','late'].includes(d.status)&&!delivery)bad();
     if(delivery) {
       const snapshot=JSON.parse(rows.context_snapshots.find(s=>s.id===w.snapshot_id).payload),provenance=JSON.parse(delivery.provenance);
+      matchWritingProvenance(provenance,request.policy.executor);
       if(canonical(JSON.parse(delivery.sources).map(canonical).sort())!==canonical(contextSources(snapshot).map(canonical).sort())||provenance.executorId!==request.policy.executor.id||provenance.model!==request.policy.executor.model)bad();
       const receipt=receipts.get(delivery.command_id);
       if(receipt?.contentHash!==delivery.content_hash||receipt.late!==(delivery.late===1)||receipt.attemptId!==a.id||(delivery.late===1?!['late','failed','cancelled'].includes(d.status):!['succeeded','conflict'].includes(d.status)))bad();

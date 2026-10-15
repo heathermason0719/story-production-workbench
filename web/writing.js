@@ -3,8 +3,9 @@ import {createWritingAdapter} from './writing-api.js';
 const api=createWritingAdapter(),$=id=>document.getElementById(id),uid=()=>crypto.randomUUID();
 const purposes={intent:'创作意图',outline:'大纲',setting:'人物 / 设定',script:'剧本 / 台词 / 文字分镜',reference:'文字资料',unspecified:'文稿'};
 const reviewLabels={approveRevision:'批准这稿',adoptRevision:'正式采用',rejectRevision:'暂不使用'};
-const errors={SESSION_EXPIRED:'成员身份已到期。请双击「开始写作」重新进入，本页未确认文字仍保留。',INVALID_MEMBER_SESSION:'请从「开始写作」重新进入。',FORBIDDEN:'连接已失效，请从「开始写作」重新进入。',HEAD_CONFLICT:'共同版本已经变化；你的正文已保留。可从准确版本另写，或重新读取后核对。',DRAFT_CONFLICT:'另一页面更新了这份草稿。冲突全文已保留，请重新读取并核对。',DRAFT_BASE_CONFLICT:'草稿基线已经变化，正文已保留，请重新读取并核对。',CONTROL_NOT_CURRENT:'委派已变化，原入口不能继续。请读取当前版本后重新委派。',CONTROL_CONFLICT:'创作控制已变化，请重新读取后再决定。',REDELEGATION_START_REQUIRED:'重新委派需要准确的已保存起点；请先保存自己的版本，再交给 Codex。',STALE_EXECUTION_INPUT:'文稿已经有了新版本，请重新读取再委派。',STALE_INPUTS:'这稿的来源已变化。请核对来源，或明确保留当时的输入版本。',REVISION_NOT_APPROVED:'请先批准所选的准确版本，再正式采用。',APPROVAL_REQUIRED:'请先批准所选的准确版本。',DRAFT_UNCHANGED:'草稿与已保存版本相同，无需重复留存。',ACTION_NOT_ALLOWED:'当前成员没有这个操作的权限。',WRITING_RUNTIME_NOT_CONFIGURED:'此入口尚未配置真实 Codex。',REVIEW_NOT_PENDING:'原确认已失效。请先核对决定记录；未落账的决定需要重新确认。',REVIEW_ALREADY_APPLIED:'这次人审已落账，请核对原决定。',WRITING_START_LIMIT:'本轮获准的启动次数已用完。'};
+const errors={WRITING_CATALOG_UNVERIFIED:'CLI 返回的目录无法与账号目录核对，请刷新后重试。',WRITING_CATALOG_UNAVAILABLE:'暂时无法读取该账号的模型目录，请刷新后重试。',WRITING_CATALOG_TIMEOUT:'读取模型目录超时，请刷新后重试。',WRITING_RESULT_MUST_BE_RECONCILED:'原任务已有执行记录，请先核对结果，不另发同一次创作。',WRITING_CONFIGURATION_REQUIRED:'请先选择 Codex 账号、模型和推理档位。',WRITING_ACCOUNT_CHANGED:'该账号身份已经变化。请刷新目录并明确选择有效账号；原任务不会改绑。',WRITING_CLI_CHANGED:'原任务的 CLI 或工具宿主已变化，无法按原配置启动。请刷新目录后明确发起新任务。',WRITING_MODEL_CONFIGURATION_UNAVAILABLE:'所选模型或档位当前不可用，请刷新目录并重新选择。',WRITING_LEGACY_TASK_REQUIRES_NEW_AUTHORIZATION:'这是旧版固定配置的未启动任务。请核对历史，并以新选择明确发起新的创作。',WRITING_CLIENT_IDENTITY_MISMATCH:'CLI 启动身份与任务授权不一致，已拒绝工具访问。',SESSION_EXPIRED:'成员身份已到期。请双击「开始写作」重新进入，本页未确认文字仍保留。',INVALID_MEMBER_SESSION:'请从「开始写作」重新进入。',FORBIDDEN:'连接已失效，请从「开始写作」重新进入。',HEAD_CONFLICT:'共同版本已经变化；你的正文已保留。可从准确版本另写，或重新读取后核对。',DRAFT_CONFLICT:'另一页面更新了这份草稿。冲突全文已保留，请重新读取并核对。',DRAFT_BASE_CONFLICT:'草稿基线已经变化，正文已保留，请重新读取并核对。',CONTROL_NOT_CURRENT:'委派已变化，原入口不能继续。请读取当前版本后重新委派。',CONTROL_CONFLICT:'创作控制已变化，请重新读取后再决定。',REDELEGATION_START_REQUIRED:'重新委派需要准确的已保存起点；请先保存自己的版本，再交给 Codex。',STALE_EXECUTION_INPUT:'文稿已经有了新版本，请重新读取再委派。',STALE_INPUTS:'这稿的来源已变化。请核对来源，或明确保留当时的输入版本。',REVISION_NOT_APPROVED:'请先批准所选的准确版本，再正式采用。',APPROVAL_REQUIRED:'请先批准所选的准确版本。',DRAFT_UNCHANGED:'草稿与已保存版本相同，无需重复留存。',ACTION_NOT_ALLOWED:'当前成员没有这个操作的权限。',WRITING_RUNTIME_NOT_CONFIGURED:'此入口尚未配置真实 Codex。',REVIEW_NOT_PENDING:'原确认已失效。请先核对决定记录；未落账的决定需要重新确认。',REVIEW_ALREADY_APPLIED:'这次人审已落账，请核对原决定。',WRITING_START_LIMIT:'本轮获准的启动次数已用完。'};
 let session,projects=[],project,directory={documents:[],episodes:[]},documentData,directionId,baseText='',draftBase=null,draftVersion=0;
+let renderedConfiguration=null;
 let writingState,review,activeRunId,dirty=false,busy=false,saving=null,timer,needsReload=false,materialData=[];
 const invoke=(method,input={})=>api.invoke(method,input),scope=()=>({projectId:project.project.projectId,objectId:documentData.document.objectId});
 const uncertain=e=>e.network||['SESSION_EXPIRED','FORBIDDEN','INVALID_MEMBER_SESSION'].includes(e.code);
@@ -25,8 +26,10 @@ function controls(){
   for(const id of ['save-draft','retain-version','fork-version'])$(id).disabled=busy||!has||!actions.includes('edit');
   $('editor').readOnly=!actions.includes('edit');
   for(const [id,action]of [['approve-version','approveRevision'],['adopt-version','adoptRevision'],['reject-version','approveRevision']])$(id).disabled=busy||!$('right-revision').value||!actions.includes(action);
+  $('discard-writing-request').disabled=busy;
+  for(const id of ['codex-account','codex-model','codex-effort','refresh-codex'])$(id).disabled=busy||!has||!actions.includes('controlAgent')||!actions.includes('executeAgent');
   const home=has&&directionId===documentData.branch.branchId;
-  $('start-writing').disabled=busy||!home||!writingState?.enabled||!actions.includes('controlAgent')||!actions.includes('executeAgent')||!!writingState?.activeRunIds?.length;
+  $('start-writing').disabled=busy||!home||!writingState?.enabled||!actions.includes('controlAgent')||!actions.includes('executeAgent')||!!writingState?.activeRunIds?.length||!!writingState?.accounts&&!configurationChoice();
   $('takeover-writing').disabled=busy||!home||!actions.includes('controlAgent');
 }
 async function run(fn){if(busy)return;busy=true;controls();try{await fn();}catch(e){error(e);}finally{busy=false;controls();}}
@@ -130,15 +133,44 @@ async function loadMaterials(){
     select.value=d.state.head??d.state.selection;label.append(check,node('span',d.document.name),select);$('writing-materials').append(label);
   }
 }
+function configurationChoice(){
+  const account=writingState?.accounts?.find(a=>a.id===$('codex-account').value&&a.available),model=account?.models.find(m=>m.model===$('codex-model').value),reasoningEffort=$('codex-effort').value;
+  if(!model?.efforts.some(e=>e.value===reasoningEffort))return null;
+  return {accountId:account.id,accountHash:account.accountHash,cliVersion:account.cliVersion,executableHash:account.executableHash,codeModeHostHash:account.codeModeHostHash,model:model.model,reasoningEffort};
+}
+function renderConfiguration(){
+  const accounts=writingState?.accounts;$('codex-configuration').hidden=!accounts;if(!accounts)return;
+  const signature=JSON.stringify(accounts);if(renderedConfiguration===signature)return;renderedConfiguration=signature;
+  const saved=get('codex-selection');$('codex-account').replaceChildren();option($('codex-account'),'','请选择账号');
+  for(const a of accounts){option($('codex-account'),a.id,a.label+(a.available?' · '+a.accountHash.slice(0,10)+' · CLI '+a.cliVersion:' · 不可用（'+a.error+'）'));$('codex-account').lastElementChild.disabled=!a.available;}
+  const a=accounts.find(a=>a.available&&a.id===saved?.accountId&&a.accountHash===saved.accountHash&&a.cliVersion===saved.cliVersion&&a.executableHash===saved.executableHash&&a.codeModeHostHash===saved.codeModeHostHash);
+  $('codex-account').value=a?.id??'';renderModels(saved);
+  if(saved&&!configurationChoice())$('configuration-note').textContent='上次选择的配置已变化，请明确重新选择。已有任务保留原配置。';
+}
+function renderModels(saved){
+  const a=writingState?.accounts?.find(a=>a.id===$('codex-account').value&&a.available);$('codex-model').replaceChildren();option($('codex-model'),'','请选择模型');
+  for(const m of a?.models??[])option($('codex-model'),m.model,m.label);
+  $('codex-model').value=saved?.model??'';renderEfforts(saved?.reasoningEffort);
+}
+function renderEfforts(selected){
+  const a=writingState?.accounts?.find(a=>a.id===$('codex-account').value),m=a?.models?.find(m=>m.model===$('codex-model').value);$('codex-effort').replaceChildren();
+  for(const e of m?.efforts??[])option($('codex-effort'),e.value,e.value);
+  $('codex-effort').value=selected??m?.defaultEffort??'';
+}
+function rememberConfiguration(){
+  const choice=configurationChoice();put('codex-selection',choice);$('configuration-note').textContent=choice?'下次创作：'+choice.model+' / '+choice.reasoningEffort+'。已有任务保留原账号与配置。':'请完成账号、模型和档位选择。';controls();
+}
 async function refreshWriting(){
   if(!documentData)return;const current=scope(),state=await invoke('readWritingState',current);if(current.objectId!==documentData?.document.objectId||current.projectId!==project?.project.projectId)return;
-  writingState=state;$('codex-identity').textContent=state.enabled?`${state.mode==='real'?'真实 Codex':'合成验收环境'} · ${state.executor.model} · ${state.accountLabel}`:'此入口未配置 Codex';
+  writingState=state;renderConfiguration();$('codex-identity').textContent=state.accounts?(state.mode==='real'?'真实 Codex':'合成验收环境')+' · 选择下次创作的账号与配置':state.enabled?`${state.mode==='real'?'真实 Codex':'合成验收环境'} · ${state.executor.model} · ${state.accountLabel}`:'此入口未配置 Codex';
   const last=state.runs.find(r=>r.runId===activeRunId)??state.runs.at(-1);activeRunId=last?.runId;
   const work=last?.workItems.at(-1),attempt=work?.attempts.at(-1),status=attempt?.runtime?.status??work?.status;
   $('writing-status').textContent=!last?'创作要求和勾选材料会一起交给 Codex。':state.activeRunIds.includes(last.runId)?'Codex 正在创作，交稿会直接保留到作品中。':work?.candidateId?'交稿已进入作品，等待你阅读与决定。':status==='ready'?'任务已准备，尚未启动；可重试原创作按钮。':`本次状态：${status??last.status}。未确认结果请核对，系统不会自动重发模型。`;
   if(directionId!==documentData.branch.branchId)$('writing-status').textContent='当前是历史分叉的写法，可以人工编辑和留存。Codex 入口绑定原写法；切回「原写法」后可明确委派，不会自动改写共同主线。';
   $('show-result').hidden=!work?.candidateId&&!attempt?.runtime?.delivery;$('recover-writing').hidden=!attempt||!!work?.candidateId||state.activeRunIds.includes(last?.runId);
-  $('writing-results').replaceChildren();for(const r of state.runs){const item=node('button','查看一次创作 · '+r.workItems.at(-1).status,'text-button');item.dataset.run=r.runId;item.onclick=()=>run(()=>showResult(r.runId));$('writing-results').append(item);}
+  $('writing-results').replaceChildren();for(const r of state.runs){const ex=r.events.find(e=>e.kind==='createExecutionRun')?.payload.basis.candidateBasis.policy.executor,c=ex?.configuration;const item=node('button','查看一次创作 · '+r.workItems.at(-1).status+(ex?' · '+(c?c.accountId+' / '+c.accountHash.slice(0,10)+' · ':'')+ex.model+' / '+(c?.reasoningEffort??'历史档位')+' · CLI '+ex.version:''),'text-button');item.dataset.run=r.runId;item.onclick=()=>run(()=>showResult(r.runId));$('writing-results').append(item);}
+  const pending=get('writing/'+current.projectId+'/'+current.objectId),prepared=state.runs.find(r=>r.runId===pending?.commandId);
+  $('discard-writing-request').hidden=!prepared||prepared.workItems.some(w=>w.status!=='ready'||w.attempts.length);
   controls();
 }
 async function showResult(runId=activeRunId){const outcome=await invoke('readWritingOutcome',{...scope(),runId}),candidate=outcome.candidates.at(-1);
@@ -153,11 +185,17 @@ async function startWriting(){
   if(!pending){
     const materials=[...$('writing-materials').querySelectorAll('input:checked')].map(e=>({documentId:e.value,revisionId:$('writing-materials').querySelector(`select[data-material="${e.value}"]`).value,descendants:false}));
     const instruction=$('writing-instruction').value.trim();if(!instruction)throw Error('请先写下本次创作要求');
-    pending={...scope(),commandId:uid(),expectedHead:documentData.state.head,expectedControlVersion:writingState.control.version,instruction,materials,maxCalls:1,expiresAt:Date.now()+3600000};put(requestKey,pending);
+    pending={...scope(),commandId:uid(),expectedHead:documentData.state.head,expectedControlVersion:writingState.control.version,instruction,materials,...(writingState.accounts?{selection:configurationChoice()}:{}),maxCalls:1,expiresAt:Date.now()+3600000};put(requestKey,pending);
   }
   let prepared;try{prepared=await invoke('prepareWriting',pending);}catch(e){if(!uncertain(e))put(requestKey,null);throw e;}
   activeRunId=prepared.runId;
-  await invoke('startWriting',{projectId:pending.projectId,objectId:pending.objectId,runId:prepared.runId});put(requestKey,null);await refreshWriting();
+  try{await invoke('startWriting',{projectId:pending.projectId,objectId:pending.objectId,runId:prepared.runId});put(requestKey,null);}finally{await refreshWriting();}
+}
+async function discardWritingRequest(){
+  const requestKey='writing/'+project.project.projectId+'/'+documentData.document.objectId,pending=get(requestKey);if(!pending)return;
+  const outcome=await invoke('readWritingOutcome',{projectId:pending.projectId,objectId:pending.objectId,runId:pending.commandId});
+  if(outcome.run.workItems.some(w=>w.status!=='ready'||w.attempts.length))throw Object.assign(Error('WRITING_RESULT_MUST_BE_RECONCILED'),{code:'WRITING_RESULT_MUST_BE_RECONCILED'});
+  put(requestKey,null);await refreshWriting();message('原准备任务与授权仍保留，尚未启动。下次点击将按你当前的选择新建一次创作。');
 }
 async function checkReviewOutcome(){
   const pending=get('review');if(!pending||pending.projectId!==project.project.projectId||pending.objectId!==documentData.document.objectId)return;
@@ -217,3 +255,10 @@ initialize().catch(error);
 $('export-expired').onclick=()=>$('download-buffer').click();
 $('retry-session').onclick=()=>run(async()=>{session=await invoke('inspectSession');await invoke('listProjects');$('expired').hidden=true;if(dirty)await saveDraft();if(documentData)await refreshWriting();message('已重新连接，原未确认输入与请求可继续核对。');});
 setInterval(async()=>{if(busy||document.hidden)return;try{session=await invoke('inspectSession');const expired=session.projects.some(p=>p.expired||p.invalid)||(session.authorityExpiresAt!==null&&session.authorityExpiresAt<=Date.now());$('expired').hidden=!expired;if(!expired&&documentData)await refreshWriting();}catch(e){if(['FORBIDDEN','SESSION_EXPIRED','INVALID_MEMBER_SESSION'].includes(e.code))$('expired').hidden=false;}},1800);
+
+$('codex-account').onchange=()=>{renderModels();rememberConfiguration();};
+$('codex-model').onchange=()=>{renderEfforts();rememberConfiguration();};
+$('codex-effort').onchange=rememberConfiguration;
+$('refresh-codex').onclick=()=>run(async()=>{await invoke('refreshWritingConfiguration',scope());await refreshWriting();});
+
+$('discard-writing-request').onclick=()=>run(discardWritingRequest);

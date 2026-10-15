@@ -1,0 +1,121 @@
+TAP version 13
+# (node:95914) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: catalog preserves account-specific capabilities, filters hidden/non-text, and rejects invalid defaults and duplicate models
+ok 1 - catalog preserves account-specific capabilities, filters hidden/non-text, and rejects invalid defaults and duplicate models
+  ---
+  duration_ms: 16.171724
+  type: 'test'
+  ...
+# Subtest: resolution fences account replacement, CLI replacement and tool-host replacement; no fallback
+ok 2 - resolution fences account replacement, CLI replacement and tool-host replacement; no fallback
+  ---
+  duration_ms: 5.488839
+  type: 'test'
+  ...
+# Subtest: prepared client references only chosen auth, fixes CODEX_HOME and launch configuration, and checks client banner
+ok 3 - prepared client references only chosen auth, fixes CODEX_HOME and launch configuration, and checks client banner
+  ---
+  duration_ms: 6.703407
+  type: 'test'
+  ...
+# Subtest: prepared task, in-flight selection change, same-key retry, restart, durable provenance and restored authorization preserve original configuration
+ok 4 - prepared task, in-flight selection change, same-key retry, restart, durable provenance and restored authorization preserve original configuration
+  ---
+  duration_ms: 219.455939
+  type: 'test'
+  ...
+# (node:95915) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: managed first result survives lost process response and eight independent reconnects without new IDs or revisions
+ok 5 - managed first result survives lost process response and eight independent reconnects without new IDs or revisions
+  ---
+  duration_ms: 655.394153
+  type: 'test'
+  ...
+# Subtest: two managed sessions at an empty head preserve the losing original output as a candidate conflict
+ok 6 - two managed sessions at an empty head preserve the losing original output as a candidate conflict
+  ---
+  duration_ms: 226.9927
+  type: 'test'
+  ...
+# Subtest: managed receiver recovers exact observed output after revisions failure
+ok 7 - managed receiver recovers exact observed output after revisions failure
+  ---
+  duration_ms: 74.637183
+  type: 'test'
+  ...
+# Subtest: managed receiver recovers exact observed output after agent_candidates failure
+ok 8 - managed receiver recovers exact observed output after agent_candidates failure
+  ---
+  duration_ms: 69.309602
+  type: 'test'
+  ...
+# Subtest: managed receiver recovers exact observed output after execution_deliveries failure
+ok 9 - managed receiver recovers exact observed output after execution_deliveries failure
+  ---
+  duration_ms: 64.910925
+  type: 'test'
+  ...
+# Subtest: managed receiver recovers exact observed output after receipts failure
+ok 10 - managed receiver recovers exact observed output after receipts failure
+  ---
+  duration_ms: 62.680492
+  type: 'test'
+  ...
+# Subtest: managed receiver recovers exact observed output after events failure
+ok 11 - managed receiver recovers exact observed output after events failure
+  ---
+  duration_ms: 64.769547
+  type: 'test'
+  ...
+# Subtest: two MCP connections cannot rebind each other and old revoked capability rejects read and lookup
+not ok 12 - two MCP connections cannot rebind each other and old revoked capability rejects read and lookup
+  ---
+  duration_ms: 83.614206
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/writing-reliability.test.mjs:51:1'
+  failureType: 'testCodeFailure'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1919:21)
+    listenInCluster (node:net:1998:12)
+    node:net:2207:7
+    process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+  ...
+# (node:95916) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: writing application prepares first empty target through persistent contract; launch remains separate and replay binds exact input
+ok 13 - writing application prepares first empty target through persistent contract; launch remains separate and replay binds exact input
+  ---
+  duration_ms: 65.840285
+  type: 'test'
+  ...
+# Subtest: writing application rejects old edit authority, arbitrary executor, source changes and empty redelegation bypass
+ok 14 - writing application rejects old edit authority, arbitrary executor, source changes and empty redelegation bypass
+  ---
+  duration_ms: 58.110524
+  type: 'test'
+  ...
+# Subtest: another first target preserves prior default rules and partial preparation replays original control records
+ok 15 - another first target preserves prior default rules and partial preparation replays original control records
+  ---
+  duration_ms: 57.649065
+  type: 'test'
+  ...
+# Subtest: human first draft can receive its first persistent delegation without an earlier AI contract
+ok 16 - human first draft can receive its first persistent delegation without an earlier AI contract
+  ---
+  duration_ms: 52.65477
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 15
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1480.385173

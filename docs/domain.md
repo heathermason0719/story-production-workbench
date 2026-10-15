@@ -737,8 +737,9 @@ EditPlan历史按持久创建事件排序，不按SQLite物理行；恢复和跨
 | reviewOutcome | P/O、revisionId、原commandId→applied/action/decisionId或applied:false | 原决定的成员、工作线、对象和修订；不发新批准 |
 | createProject | commandId、name、format、episodeName、idea、targetName、purpose→稳定项目/工作线/意图/首目标身份 | 本机operator；不能由旧edit许可推导 |
 | createDocument / createEpisode | P、commandId、name与purpose/episodeId或position→原创建收据 | 显式createWriting |
+| refreshWritingConfiguration | P/O→已核验账号目录；无模型推理或授权副作用 | controlAgent及executeAgent |
 | readWritingState / readWritingOutcome | P/O及outcome所需runId→原控制、Run/Attempt、候选/late事实 | 当前可读成员；不恢复工具权限 |
-| prepareWriting | P/O、commandId、expectedHead、expectedControlVersion、instruction、准确materials、maxCalls、expiresAt→runId | controlAgent及executeAgent；宿主固定执行器 |
+| prepareWriting | P/O、commandId、expectedHead、expectedControlVersion、instruction、准确materials、maxCalls、expiresAt→runId | controlAgent及executeAgent；宿主核验明确选择并按任务固定执行器 |
 | startWriting / recoverWriting | P/O/runId→原启动重放标记或原对账结果 | executeAgent；当前授权，恢复不自动调用模型 |
 | takeoverWriting | P/O、commandId、expectedControlVersion、text→原覆盖收据 | controlAgent |
 
@@ -771,3 +772,11 @@ EditPlan历史按持久创建事件排序，不按SQLite物理行；恢复和跨
 **接管与重新进入。** 当前控制改变即阻断旧工具的相应操作；已提交事实保留。direct工具未获确认的正文不是持久候选，不能假称已纳入恢复；托管执行的晚到产物才走原观察/late链。新凭据/模型会话不能复活旧委派；重新进入由可信本机启动器交付原成员能力，保留未确认输入并重新呈现人审，浏览器/模型不提供任意会话签发入口。已确认草稿、版本、候选、冲突、来源、控制和决定均从同一库恢复；私有桥凭据不入备份，旧凭据失效；恢复不自动启动模型或媒体。对话不可恢复不影响作品事实。
 
 **真人结论。** 合并Goal的工程通过只证明真实链路及一天体验的进入条件。创作者是否理解、成果是否可用、返修负担和自主程度是否合适，仍由实际一天体验及原P2h后续评价决定；不由合成文本、工程自动确认或工程师点击代签。
+
+### AR-01动态写作执行来源合同
+
+新写作prepare可携`selection:{accountId,accountHash,cliVersion,executableHash,codeModeHostHash,model,reasoningEffort}`；动态真实宿主要求完整选择，普通旧fixture/宿主仍沿原请求。选择由账号model/list及CLI能力核验，不允许浏览器自报路径、认证内容或provider。准确请求全文仍进入ContextSnapshot的tools文本指纹，同键改账号、模型或档位为IDEMPOTENCY_CONFLICT。
+
+ProductionAuthorization和执行policy的`executor`保留`id/version/model`并可加`configuration:{accountId,accountHash,reasoningEffort,executableHash,codeModeHostHash}`；带此字段只能是codex-cli。新交稿provenance携同一configuration，观察、接收和恢复要求与原policy完全相等并核CLI版本；无此字段的旧授权/来源继续按旧合同查询及恢复。schema未变，正文、候选、人审和采用语义未变。
+
+后续偏好变化不修改已准备Run、授权、快照或来源；start重新核验原账号/hash/版本及模型档位，失配明确拒绝且不得fallback。原任务存在Attempt或未知结果时仍走原核对/恢复，不能因为改选而自动提交。旧缺完整来源的ready任务不自动补绑；成员可核对无Attempt后明确放下本地准备请求，再以新命令和当前控制版本另行授权，原任务事实保留。恢复不需要认证目录、CLI历史或浏览器偏好，也不自动启动模型。

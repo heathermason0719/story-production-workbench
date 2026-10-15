@@ -29,8 +29,11 @@ export function createWritingService({core,runtime,start=startControlledWriting}
     core.queryForMember({projectId:e.projectId,type:'document',objectId:p.objectId},e.session);
     const allow=action=>{if(!e.actions.includes(action))fail('ACTION_NOT_ALLOWED');};
     const base=['projectId','objectId'];
+    if(method==='refreshWritingConfiguration'){
+      allow('controlAgent');allow('executeAgent');keys(p,base,base);if(!runtime?.catalog)fail('WRITING_RUNTIME_NOT_CONFIGURED');return {accounts:await runtime.catalog({refresh:true})};
+    }
     if(method==='readWritingState'){
-      keys(p,base,base);return {executor:runtime?.executor??null,accountLabel:runtime?.accountLabel??null,mode:runtime?.mode??'unconfigured',enabled:!!runtime,control:query(e.projectId,'projectControl'),effective:effective(e,p.objectId),runs:allRuns(e).filter(r=>r.spec.binding.documentId===p.objectId),activeRunIds:[...active.keys()]};
+      keys(p,base,base);const accounts=runtime?.catalog?await runtime.catalog():null;return {accounts,executor:runtime?.executor??null,accountLabel:runtime?.accountLabel??null,mode:runtime?.mode??'unconfigured',enabled:!!runtime,control:query(e.projectId,'projectControl'),effective:effective(e,p.objectId),runs:allRuns(e).filter(r=>r.spec.binding.documentId===p.objectId),activeRunIds:[...active.keys()]};
     }
     if(method==='readWritingOutcome'){
       keys(p,[...base,'runId'],[...base,'runId']);const run=boundRun(e,p);
@@ -38,13 +41,14 @@ export function createWritingService({core,runtime,start=startControlledWriting}
     }
     if(method==='prepareWriting'){
       allow('controlAgent');allow('executeAgent');if(!runtime)fail('WRITING_RUNTIME_NOT_CONFIGURED');
-      const fields=[...base,'commandId','expectedHead','expectedControlVersion','instruction','materials','maxCalls','expiresAt'];keys(p,fields,fields,'INVALID_WRITING_REQUEST');id(p.commandId);if(p.expectedHead!==null)id(p.expectedHead);
+      const fields=[...base,'commandId','expectedHead','expectedControlVersion','instruction','materials','maxCalls','expiresAt'];keys(p,[...fields,...(runtime.resolve?['selection']:[])],fields,'INVALID_WRITING_REQUEST');id(p.commandId);if(p.expectedHead!==null)id(p.expectedHead);
       if(typeof p.instruction!=='string'||!p.instruction.trim()||Buffer.byteLength(p.instruction)>8192)fail('INVALID_WRITING_REQUEST');
       if(!Number.isSafeInteger(p.maxCalls)||p.maxCalls<1||p.maxCalls>10||!Number.isSafeInteger(p.expiresAt)||p.expiresAt>Date.now()+7*86400000||!Number.isSafeInteger(p.expectedControlVersion)||p.expectedControlVersion<0)fail('INVALID_WRITING_REQUEST');
       if(!Array.isArray(p.materials)||!p.materials.length||p.materials.length>100)fail('INVALID_WRITING_REQUEST');
       for(const m of p.materials){keys(m,['documentId','revisionId','descendants'],['documentId','revisionId','descendants'],'INVALID_WRITING_REQUEST');id(m.documentId);id(m.revisionId);if(typeof m.descendants!=='boolean')fail('INVALID_WRITING_REQUEST');}
       const run=allRuns(e).find(r=>r.runId===p.commandId);
       if(run){const snapshot=query(e.projectId,'contextSnapshot',{snapshotId:run.spec.binding.snapshotId});if(snapshot.request.tools.text!==canonical(p))fail('IDEMPOTENCY_CONFLICT');return {runId:run.runId,replayed:true};}
+      const selectedRuntime=runtime.resolve?await runtime.resolve(p.selection):runtime;
       if(p.expiresAt<=Date.now())fail('AUTHORIZATION_EXPIRED');
       const state=query(e.projectId,'branchObject',{branchId:e.branchId,objectId:p.objectId});if(state.head!==p.expectedHead)fail('STALE_EXECUTION_INPUT');
       const current=query(e.projectId,'projectControl'),scope={branchId:e.branchId,documentIds:[p.objectId],responsibility};
@@ -70,7 +74,7 @@ export function createWritingService({core,runtime,start=startControlledWriting}
       }
       const after=query(e.projectId,'projectControl'),existingAuthorization=after.authorizations.find(a=>a.id===authorizationId);
       const controlHash=existingAuthorization?.payload.controlHashes[0].controlHash??effective(e,p.objectId).controlHash;
-      control(e,'authorizeProduction',{text:'创作者在工作台明确启动：'+p.instruction,scope,controlHashes:[{documentId:p.objectId,controlHash}],executor:runtime.executor,materials:p.materials,expiresAt:p.expiresAt,limits:{maxCalls:p.maxCalls,maxConcurrent:1,maxInputBytes:262144,maxOutputBytes:65536,maxAmount:null},derivation:'within-scope'},authorizationId,nextVersion);
+      control(e,'authorizeProduction',{text:'创作者在工作台明确启动：'+p.instruction,scope,controlHashes:[{documentId:p.objectId,controlHash}],executor:selectedRuntime.executor,materials:p.materials,expiresAt:p.expiresAt,limits:{maxCalls:p.maxCalls,maxConcurrent:1,maxInputBytes:262144,maxOutputBytes:65536,maxAmount:null},derivation:'within-scope'},authorizationId,nextVersion);
       const snapshotId=eventFor(core,e.projectId,creatorCommandId(p.commandId,'context'))?.result.snapshotId;
       let snapshot;
       if(snapshotId){snapshot=query(e.projectId,'contextSnapshot',{snapshotId});if(snapshot.request.tools.text!==canonical(p))fail('IDEMPOTENCY_CONFLICT');}
@@ -80,18 +84,24 @@ export function createWritingService({core,runtime,start=startControlledWriting}
         snapshot=core.execute(command(e.projectId,'createContextSnapshot',request,creatorCommandId(p.commandId,'context')));
       }
       const binding={projectId:e.projectId,branchId:e.branchId,documentId:p.objectId,snapshotId:snapshot.snapshotId,inputHash:snapshot.inputHash,expectedHead:p.expectedHead,toolId,allowedTools:['readContext','candidateResult','submitCandidate']};
-      const policy={authorizationId,responsibility,executor:runtime.executor};
+      const policy={authorizationId,responsibility,executor:selectedRuntime.executor};
       const created=core.controlledExecutionHost(policy).execute(command(e.projectId,'createExecutionRun',{responsibility,binding,maxIterations:1,maxAttempts:1},p.commandId));
       return {runId:created.runId,replayed:false};
     }
     if(method==='startWriting'){
       allow('executeAgent');keys(p,[...base,'runId'],[...base,'runId']);if(!runtime)fail('WRITING_RUNTIME_NOT_CONFIGURED');
       const run=boundRun(e,p),policy=policyFor(run);
-      if(canonical(policy.executor)!==canonical(runtime.executor))fail('EXECUTOR_CONFIGURATION_MISMATCH');
       core.authorizeAgentTool(run.spec.binding,policy,'readContext');
       if(active.has(run.runId)||run.workItems[0].status!=='ready')return {runId:run.runId,replayed:true};
       if(active.size)fail('WRITING_RUNTIME_BUSY');
-      const pending=start({core,projectId:e.projectId,policy,binding:run.spec.binding,commandId:run.runId,runtime});
+      let selectedRuntime=runtime;
+      if(runtime.resolve){
+        if(!policy.executor.configuration)fail('WRITING_LEGACY_TASK_REQUIRES_NEW_AUTHORIZATION');
+        selectedRuntime=await runtime.resolve({...policy.executor.configuration,cliVersion:policy.executor.version,model:policy.executor.model});
+      }
+      if(canonical(policy.executor)!==canonical(selectedRuntime.executor))fail('EXECUTOR_CONFIGURATION_MISMATCH');
+      if(active.size)fail('WRITING_RUNTIME_BUSY');
+      const pending=start({core,projectId:e.projectId,policy,binding:run.spec.binding,commandId:run.runId,runtime:selectedRuntime});
       active.set(run.runId,{pending});
       try{const handle=await pending;active.set(run.runId,handle);handle.completion.catch(()=>{}).finally(()=>active.delete(run.runId));return {runId:run.runId,replayed:handle.replayed??false};}
       catch(error){active.delete(run.runId);throw error;}

@@ -1,0 +1,13 @@
+import {spawn} from 'node:child_process';
+import {mkdirSync,readFileSync,writeFileSync,readdirSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {hash} from '../../../../src/contracts.mjs';
+const out=resolve(process.argv[2]??'');if(!process.argv[2])throw Error('fresh output directory required');mkdirSync(out);
+const files=['src','web','tests'].flatMap(d=>readdirSync(d).filter(f=>/\.(mjs|js|html|css)$/.test(f)).map(f=>d+'/'+f)).concat(['package.json']);
+const sourceSha256=Object.fromEntries(files.map(f=>[f,hash(readFileSync(f))])),args=['--test','--test-concurrency=2',...readdirSync('tests').filter(f=>f.endsWith('.test.mjs')).sort().map(f=>'tests/'+f)],started=Date.now();
+const child=spawn(process.execPath,args,{stdio:['ignore','pipe','pipe']});let stdout='',stderr='';child.stdout.on('data',b=>stdout+=b);child.stderr.on('data',b=>stderr+=b);
+const exitCode=await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',resolve);});
+writeFileSync(join(out,'stdout.txt'),stdout,{flag:'wx'});writeFileSync(join(out,'stderr.txt'),stderr,{flag:'wx'});
+const counts=Object.fromEntries(['tests','pass','fail','cancelled','skipped','todo'].map(k=>[k,Number(stdout.match(new RegExp('^# '+k+' (\\d+)$','m'))?.[1]??-1)]));
+const targetUnchanged=files.every(f=>hash(readFileSync(f))===sourceSha256[f]),ok=exitCode===0&&targetUnchanged&&counts.tests===counts.pass&&counts.tests>714&&['fail','cancelled','skipped','todo'].every(k=>counts[k]===0);
+const report={schema:'writing-configuration-regression/v1',ok,command:[process.execPath,...args],node:process.version,elapsedMs:Date.now()-started,exitCode,counts,sourceSha256,targetUnchanged,newModelCalls:0};writeFileSync(join(out,'results.json'),JSON.stringify(report,null,2),{flag:'wx'});console.log(JSON.stringify({ok,counts,elapsedMs:report.elapsedMs}));if(!ok)process.exitCode=1;

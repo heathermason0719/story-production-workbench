@@ -622,7 +622,7 @@ F1实际在两种作品上验证了上述保存、幂等/错指纹、冲突全�
 - `project-provisioning`仅给本机操作员。创建意图先以稳定请求指纹保留，再幂等执行原项目/工作线/可选Episode/真实想法Revision/空目标命令，最后登记私有接入配置。文件原子发布、fsync和逐步重放处理跨库中断；不删除半完成事实，也不把作品状态藏在配置里。
 - `writer-launcher`通过仅当前OS用户可访问的Unix socket启动、重新进入或停止`writer-host`。宿主监听loopback并保持同一端口，重新进入只在原成员上换可信会话；浏览器没有签发接口。`workspace-data`保存长期作品和私有配置，`tmp/ar01`保存工程运行物。
 - 独立前端`writing.html`/`writing.js`只依赖`writing-api.js`的版本化接口，不导入旧控制器或Astra框架。浏览器本地只保留未确认输入、原请求和显示位置；所有已保存正文/版本/候选/人审从原Core读取。旧页面和媒体入口保留。
-- `writing-service`把一次自然语言反馈、准确材料、head和稳定命令键落为原控制/授权/ContextSnapshot/Run。它不运行模型规划循环。`writing-runner`领取原P2 Attempt，在原提交屏障中启动真实CLI；`writing-codex`固定已安装0.160.1及已绑定账户、模型和推理档，忽略用户配置并在原OS隔离上仅允许窄MCP连接及CLI必需code-mode-host。
+- `writing-service`把一次自然语言反馈、准确材料、head和稳定命令键落为原控制/授权/ContextSnapshot/Run。它不运行模型规划循环。`writing-runner`领取原P2 Attempt，在原提交屏障中启动真实CLI；`writing-configuration`从主/副账号的真实model/list发现选项并校验CLI能力；`writing-codex`按单次任务固定账号、二进制hash、模型和档位，忽略用户配置并在原OS隔离上仅允许窄MCP连接及CLI必需code-mode-host。
 - 实际CLI执行MCP工具循环。`creator-bridge`为无状态Streamable HTTP传输，注入`controlledCreator.call`，无Core/路径/会话/人审参数。`controlledCreator`是同一宿主的Creator应用能力，先观察输出再调用原P2唯一接收器；稳定提交键由持久Attempt导出。四个工具是read_context、submit_candidate、candidate_result、status，换目标和下一轮绑定由成员端明确创建。MCP直候选与Attempt不会对同一正文双写。
 - 空文档首稿沿明确项目默认合同及单次ProductionAuthorization，不造假起点；无head执行只允许单工作项。已有人工首稿但无合同则先建空规则基础合同，再以原delegate守卫从准确版本开始。历史人工分叉可编辑/留存，当前Codex入口只写配置主线，并在界面明确守卫。
 
@@ -698,3 +698,11 @@ flowchart LR
 6. **进入与恢复**：新建作品跨项目库和宿主私有接入配置不是一笔SQLite事务。先保留稳定操作标识，逐步重放原命令/收据，接入失败显示“已创建，待接入”；不删除半完成作品冒充回滚。目录仅定位，连接配置只授宿主访问，不保存正文/采用。恢复到新根后旧凭据失效、用户可重新进入，不能要求搬回原Codex状态目录。
 
 源码没有显示必须重写领域核心才能实现真实文字创作；实际阻塞面集中在工具传输、可信启动/身份、连续绑定和创作者入口。是否完成只能由新Goal的真实工具调用、前端操作及恢复证据判断，不能从本轮设计推导“已经可体验”。
+
+### AR-01动态账号与模型装配
+
+[A25](DECISIONS.md#a25-写作配置按任务绑定账号与cli安装分离)解释改造原因。`writer-host`安装动态registry；`writing-service`向已授权成员返回两个账号的非秘密身份、实际CLI、可展示文字模型和每个模型的档位。浏览器不能传认证路径、任意二进制、provider、环境变量或Core；prepare携完整选择指纹，服务端重新解析并落原快照/授权/Run。
+
+registry跨两个已知账号目录发现现有安装，按版本检查必要exec选项和feature能力；新目录选择首个兼容CLI，已存任务按原hash查找，绝不自动换版本。目录调用只发initialize/model/list，支持分页；无thread/turn/login/config-write。独立CODEX_HOME引用所选认证，复制非秘密模型缓存；原OS profile禁认证写入与其他账号读取，目录/CLI日志及状态均在本机私有stage。目录响应与该stage缓存的模型/档位/default一致才可用，拒绝无法证实的内置fallback。刷新只更新目录，不启动创作。
+
+执行器JSON加性configuration经`executor-identity`校验，原授权匹配、提交屏障、接收/观察、备份恢复都验证完整指纹。`writing-runner`在真实banner核对后交付同一来源配置；再次prepare同键按原快照重放，start从原policy重建准确运行对象。已执行/unknown不会按新选择重发；未启动且配置失效时可明确保留原准备并新建。旧binding不再作为全部未来任务的全局锁，也不被修改或删除；旧来源不补填猜测的身份。

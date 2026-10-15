@@ -1,0 +1,332 @@
+TAP version 13
+# (node:13737) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: narrowing cannot add tools iterations or descendants and only changes selected responsibility
+ok 1 - narrowing cannot add tools iterations or descendants and only changes selected responsibility
+  ---
+  duration_ms: 64.979677
+  type: 'test'
+  ...
+# Subtest: override expiration never resurrects an old control hash or a superseded instruction
+ok 2 - override expiration never resurrects an old control hash or a superseded instruction
+  ---
+  duration_ms: 49.193446
+  type: 'test'
+  ...
+# Subtest: default delegation alone grants neither calls nor adoption and hard unknown amount caps are rejected
+ok 3 - default delegation alone grants neither calls nor adoption and hard unknown amount caps are rejected
+  ---
+  duration_ms: 46.038814
+  type: 'test'
+  ...
+# Subtest: expired grants changed models and stale input are blocked before process launch
+ok 4 - expired grants changed models and stale input are blocked before process launch
+  ---
+  duration_ms: 89.052057
+  type: 'test'
+  ...
+# Subtest: call and concurrent caps are shared by split runs and retries while unknown retains its slot
+ok 5 - call and concurrent caps are shared by split runs and retries while unknown retains its slot
+  ---
+  duration_ms: 140.914315
+  type: 'test'
+  ...
+# Subtest: takeover manual continuation and exact redelegation preserve old queue and require fresh authorization
+ok 6 - takeover manual continuation and exact redelegation preserve old queue and require fresh authorization
+  ---
+  duration_ms: 97.653478
+  type: 'test'
+  ...
+# Subtest: forged input hashes unauthorized material and output bounds fail at trusted boundaries
+ok 7 - forged input hashes unauthorized material and output bounds fail at trusted boundaries
+  ---
+  duration_ms: 74.15032
+  type: 'test'
+  ...
+# Subtest: authorization input byte cap and revocation apply independently of default delegation
+ok 8 - authorization input byte cap and revocation apply independently of default delegation
+  ---
+  duration_ms: 107.463294
+  type: 'test'
+  ...
+# (node:13738) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: controlled candidate rollback at revisions
+ok 9 - controlled candidate rollback at revisions
+  ---
+  duration_ms: 121.397623
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at agent_candidates
+ok 10 - controlled candidate rollback at agent_candidates
+  ---
+  duration_ms: 106.808783
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at execution_deliveries
+ok 11 - controlled candidate rollback at execution_deliveries
+  ---
+  duration_ms: 103.791012
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at receipts
+ok 12 - controlled candidate rollback at receipts
+  ---
+  duration_ms: 94.740818
+  type: 'test'
+  ...
+# Subtest: controlled candidate rollback at events
+ok 13 - controlled candidate rollback at events
+  ---
+  duration_ms: 84.660512
+  type: 'test'
+  ...
+# Subtest: control command and cancellation intents roll back together on event failure
+ok 14 - control command and cancellation intents roll back together on event failure
+  ---
+  duration_ms: 59.489094
+  type: 'test'
+  ...
+# Subtest: backup rejects drifted controlled status rather than interpreting unknown as retryable failure
+ok 15 - backup rejects drifted controlled status rather than interpreting unknown as retryable failure
+  ---
+  duration_ms: 67.643962
+  type: 'test'
+  ...
+# Subtest: legacy synthetic failure reason beginning controlled remains valid backup history
+ok 16 - legacy synthetic failure reason beginning controlled remains valid backup history
+  ---
+  duration_ms: 119.424036
+  type: 'test'
+  ...
+# (node:13739) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: two processes atomically compete for a shared one-call quota across split work
+ok 17 - two processes atomically compete for a shared one-call quota across split work
+  ---
+  duration_ms: 250.74786
+  type: 'test'
+  ...
+# Subtest: two trusted members in different processes preserve a conflict at the same control baseline
+ok 18 - two trusted members in different processes preserve a conflict at the same control baseline
+  ---
+  duration_ms: 241.613283
+  type: 'test'
+  ...
+# Subtest: ordered control-before-submit in separate processes never crosses launch boundary
+ok 19 - ordered control-before-submit in separate processes never crosses launch boundary
+  ---
+  duration_ms: 354.023841
+  type: 'test'
+  ...
+# Subtest: ordered submit-before-control records real local launch admission and subsequent cancel request
+ok 20 - ordered submit-before-control records real local launch admission and subsequent cancel request
+  ---
+  duration_ms: 321.760536
+  type: 'test'
+  ...
+# Subtest: process killed after launch leaves unknown and cannot cause automatic resubmission
+ok 21 - process killed after launch leaves unknown and cannot cause automatic resubmission
+  ---
+  duration_ms: 333.275811
+  type: 'test'
+  ...
+# Subtest: eight processes replay one result transaction and notification loss does not duplicate revisions
+ok 22 - eight processes replay one result transaction and notification loss does not duplicate revisions
+  ---
+  duration_ms: 367.13226
+  type: 'test'
+  ...
+# (node:13740) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: managed result query requires its own action even before a candidate exists
+ok 23 - managed result query requires its own action even before a candidate exists
+  ---
+  duration_ms: 80.507295
+  type: 'test'
+  ...
+# Subtest: empty first draft cannot silently expand into a continuous plan or replace a new head
+ok 24 - empty first draft cannot silently expand into a continuous plan or replace a new head
+  ---
+  duration_ms: 49.387898
+  type: 'test'
+  ...
+# Subtest: managed MCP submission persists through P2 once and recovers the same outcome after bridge recreation
+ok 25 - managed MCP submission persists through P2 once and recovers the same outcome after bridge recreation
+  ---
+  duration_ms: 103.774806
+  type: 'test'
+  ...
+# Subtest: managed output arriving after takeover is durable late output, never a candidate or selection
+ok 26 - managed output arriving after takeover is durable late output, never a candidate or selection
+  ---
+  duration_ms: 87.253485
+  type: 'test'
+  ...
+# (node:13741) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: controlled execution multi-step proposals share one grant and never adopt
+ok 27 - controlled execution multi-step proposals share one grant and never adopt
+  ---
+  duration_ms: 137.417413
+  type: 'test'
+  ...
+# Subtest: controlled submission fences takeover before launch and preserves unrelated responsibility
+ok 28 - controlled submission fences takeover before launch and preserves unrelated responsibility
+  ---
+  duration_ms: 109.942855
+  type: 'test'
+  ...
+# Subtest: controlled submitted work retains cancel intent and idempotent late output without moving head
+ok 29 - controlled submitted work retains cancel intent and idempotent late output without moving head
+  ---
+  duration_ms: 109.182872
+  type: 'test'
+  ...
+# Subtest: controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback
+ok 30 - controlled unknown occupies shared caps and cannot resubmit after launch transaction rollback
+  ---
+  duration_ms: 85.52779
+  type: 'test'
+  ...
+# Subtest: controlled result and control history survive backup with no old execution capability
+ok 31 - controlled result and control history survive backup with no old execution capability
+  ---
+  duration_ms: 183.356314
+  type: 'test'
+  ...
+# Subtest: controlled output is durably observed before candidate commit and can be recovered without model session
+ok 32 - controlled output is durably observed before candidate commit and can be recovered without model session
+  ---
+  duration_ms: 74.758638
+  type: 'test'
+  ...
+# Subtest: controlled host rejects artifact bypass and policy-mismatched receipt replay
+ok 33 - controlled host rejects artifact bypass and policy-mismatched receipt replay
+  ---
+  duration_ms: 53.330196
+  type: 'test'
+  ...
+# Subtest: settled controlled late and failed outcomes close old work while retaining prior terminal outcomes
+ok 34 - settled controlled late and failed outcomes close old work while retaining prior terminal outcomes
+  ---
+  duration_ms: 159.616275
+  type: 'test'
+  ...
+# (node:13742) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: catalog preserves account-specific capabilities, filters hidden/non-text, and rejects invalid defaults and duplicate models
+ok 35 - catalog preserves account-specific capabilities, filters hidden/non-text, and rejects invalid defaults and duplicate models
+  ---
+  duration_ms: 16.370149
+  type: 'test'
+  ...
+# Subtest: a newer incompatible installation does not hide the compatible CLI for either account
+ok 36 - a newer incompatible installation does not hide the compatible CLI for either account
+  ---
+  duration_ms: 7.040808
+  type: 'test'
+  ...
+# Subtest: resolution fences account replacement, CLI replacement and tool-host replacement; no fallback
+ok 37 - resolution fences account replacement, CLI replacement and tool-host replacement; no fallback
+  ---
+  duration_ms: 11.969506
+  type: 'test'
+  ...
+# Subtest: prepared client references only chosen auth, fixes CODEX_HOME and launch configuration, and checks client banner
+ok 38 - prepared client references only chosen auth, fixes CODEX_HOME and launch configuration, and checks client banner
+  ---
+  duration_ms: 7.890707
+  type: 'test'
+  ...
+# Subtest: prepared task, in-flight selection change, same-key retry, restart, durable provenance and restored authorization preserve original configuration
+ok 39 - prepared task, in-flight selection change, same-key retry, restart, durable provenance and restored authorization preserve original configuration
+  ---
+  duration_ms: 281.652135
+  type: 'test'
+  ...
+# (node:13743) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: managed first result survives lost process response and eight independent reconnects without new IDs or revisions
+ok 40 - managed first result survives lost process response and eight independent reconnects without new IDs or revisions
+  ---
+  duration_ms: 750.473357
+  type: 'test'
+  ...
+# Subtest: two managed sessions at an empty head preserve the losing original output as a candidate conflict
+ok 41 - two managed sessions at an empty head preserve the losing original output as a candidate conflict
+  ---
+  duration_ms: 244.455042
+  type: 'test'
+  ...
+# Subtest: managed receiver recovers exact observed output after revisions failure
+ok 42 - managed receiver recovers exact observed output after revisions failure
+  ---
+  duration_ms: 76.653023
+  type: 'test'
+  ...
+# Subtest: managed receiver recovers exact observed output after agent_candidates failure
+ok 43 - managed receiver recovers exact observed output after agent_candidates failure
+  ---
+  duration_ms: 74.680098
+  type: 'test'
+  ...
+# Subtest: managed receiver recovers exact observed output after execution_deliveries failure
+ok 44 - managed receiver recovers exact observed output after execution_deliveries failure
+  ---
+  duration_ms: 66.088346
+  type: 'test'
+  ...
+# Subtest: managed receiver recovers exact observed output after receipts failure
+ok 45 - managed receiver recovers exact observed output after receipts failure
+  ---
+  duration_ms: 64.135028
+  type: 'test'
+  ...
+# Subtest: managed receiver recovers exact observed output after events failure
+ok 46 - managed receiver recovers exact observed output after events failure
+  ---
+  duration_ms: 69.169509
+  type: 'test'
+  ...
+# Subtest: two MCP connections cannot rebind each other and old revoked capability rejects read and lookup
+ok 47 - two MCP connections cannot rebind each other and old revoked capability rejects read and lookup
+  ---
+  duration_ms: 136.558625
+  type: 'test'
+  ...
+# (node:13744) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: writing application prepares first empty target through persistent contract; launch remains separate and replay binds exact input
+ok 48 - writing application prepares first empty target through persistent contract; launch remains separate and replay binds exact input
+  ---
+  duration_ms: 86.397526
+  type: 'test'
+  ...
+# Subtest: writing application rejects old edit authority, arbitrary executor, source changes and empty redelegation bypass
+ok 49 - writing application rejects old edit authority, arbitrary executor, source changes and empty redelegation bypass
+  ---
+  duration_ms: 87.007474
+  type: 'test'
+  ...
+# Subtest: another first target preserves prior default rules and partial preparation replays original control records
+ok 50 - another first target preserves prior default rules and partial preparation replays original control records
+  ---
+  duration_ms: 94.680777
+  type: 'test'
+  ...
+# Subtest: human first draft can receive its first persistent delegation without an earlier AI contract
+ok 51 - human first draft can receive its first persistent delegation without an earlier AI contract
+  ---
+  duration_ms: 73.459422
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2015.708216
