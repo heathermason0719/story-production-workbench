@@ -1,0 +1,15 @@
+(node:75710) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+file:///Users/xiaobaimac/Developer/story-production-workbench/tests/browser-driver.mjs:16
+    child.once('exit',()=>{clearTimeout(timer);reject(Error('Chrome exited before debugger: '+stderr.slice(-500)));});
+                                                      ^
+
+Error: Chrome exited before debugger: wser/process_singleton_posix.cc:1080] Failed to bind() /var/folders/kv/rf50l5c15l16l66ytt6k7slh0000gn/T/com.google.Chrome.71WxHS/SingletonSocket: Operation not permitted (1)
+[75796:3804252:1015/144645.018676:ERROR:chrome/app/chrome_main_delegate.cc:569] Failed to create a ProcessSingleton for your profile directory. This means that running multiple instances would start multiple browser processes rather than opening a new window in the existing process. Aborting now to avoid profile corruption.
+
+    at ChildProcess.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/browser-driver.mjs:16:55)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:531:35)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+
+Node.js v22.23.2

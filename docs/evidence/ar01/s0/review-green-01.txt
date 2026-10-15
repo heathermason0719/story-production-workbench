@@ -1,0 +1,152 @@
+TAP version 13
+# (node:44385) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption
+ok 1 - candidate exact context becomes tool revision, P1 comparison and separate trusted approval/adoption
+  ---
+  duration_ms: 159.7496
+  type: 'test'
+  ...
+# Subtest: candidate strict tool boundary rejects malformed outputs, identity, sources, paths, SQL and authority
+not ok 2 - candidate strict tool boundary rejects malformed outputs, identity, sources, paths, SQL and authority
+  ---
+  duration_ms: 97.572464
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/candidates.test.mjs:55:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'authorize',
+        'call'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'call'
+  actual:
+    0: 'authorize'
+    1: 'call'
+  operator: 'deepStrictEqual'
+  stack: |-
+    Proxy.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/support.mjs:10:48)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/candidates.test.mjs:77:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: candidate control checked on every call including replay and cannot be inferred from snapshot or text
+ok 3 - candidate control checked on every call including replay and cannot be inferred from snapshot or text
+  ---
+  duration_ms: 115.421238
+  type: 'test'
+  ...
+# Subtest: candidate source binding rejects blocked, cross-project, missing, hash and baseline mismatches
+ok 4 - candidate source binding rejects blocked, cross-project, missing, hash and baseline mismatches
+  ---
+  duration_ms: 102.809356
+  type: 'test'
+  ...
+# Subtest: candidate reference prose and imported pseudo commands stay data and cannot expand the host allowlist
+ok 5 - candidate reference prose and imported pseudo commands stay data and cannot expand the host allowlist
+  ---
+  duration_ms: 111.689657
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=200
+# Subtest: candidate multiprocess same-key replay and stale-head competition preserve output without forged parents
+ok 6 - candidate multiprocess same-key replay and stale-head competition preserve output without forged parents
+  ---
+  duration_ms: 493.525734
+  type: 'test'
+  ...
+# Subtest: candidate receipt and event failures roll back revision, head and candidate atomically
+ok 7 - candidate receipt and event failures roll back revision, head and candidate atomically
+  ---
+  duration_ms: 93.592404
+  type: 'test'
+  ...
+# Subtest: candidate populated v7 upgrade and v8 backup restore preserve all old facts, context and conflict output
+ok 8 - candidate populated v7 upgrade and v8 backup restore preserve all old facts, context and conflict output
+  ---
+  duration_ms: 274.564395
+  type: 'test'
+  ...
+# Subtest: candidate backup rejects corrupt provenance, parent, author, output and conflict relationships
+ok 9 - candidate backup rejects corrupt provenance, parent, author, output and conflict relationships
+  ---
+  duration_ms: 122.752506
+  type: 'test'
+  ...
+# Subtest: candidate summary, excerpt, repeated sources and empty target preserve exact lineage; ambiguous dependencies refuse
+ok 10 - candidate summary, excerpt, repeated sources and empty target preserve exact lineage; ambiguous dependencies refuse
+  ---
+  duration_ms: 89.496542
+  type: 'test'
+  ...
+# (node:44386) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: managed result query requires its own action even before a candidate exists
+ok 11 - managed result query requires its own action even before a candidate exists
+  ---
+  duration_ms: 79.474983
+  type: 'test'
+  ...
+# Subtest: empty first draft cannot silently expand into a continuous plan or replace a new head
+ok 12 - empty first draft cannot silently expand into a continuous plan or replace a new head
+  ---
+  duration_ms: 57.712056
+  type: 'test'
+  ...
+# Subtest: managed MCP submission persists through P2 once and recovers the same outcome after bridge recreation
+ok 13 - managed MCP submission persists through P2 once and recovers the same outcome after bridge recreation
+  ---
+  duration_ms: 104.85188
+  type: 'test'
+  ...
+# Subtest: managed output arriving after takeover is durable late output, never a candidate or selection
+ok 14 - managed output arriving after takeover is durable late output, never a candidate or selection
+  ---
+  duration_ms: 64.978883
+  type: 'test'
+  ...
+# (node:44387) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: empty target first delegation uses a persistent contract and human idea, never a fake baseline or relaxed redelegation
+ok 15 - empty target first delegation uses a persistent contract and human idea, never a fake baseline or relaxed redelegation
+  ---
+  duration_ms: 68.570309
+  type: 'test'
+  ...
+# Subtest: MCP transport exposes only bound writing capabilities and rejects forged authority
+ok 16 - MCP transport exposes only bound writing capabilities and rejects forged authority
+  ---
+  duration_ms: 147.289679
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=23
+# (node:44388) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: current creator persistent tools obey current delegation and never gain member or execution powers
+ok 17 - current creator persistent tools obey current delegation and never gain member or execution powers
+  ---
+  duration_ms: 141.973161
+  type: 'test'
+  ...
+# Subtest: bounded current creator continues from exact latest candidate under descendant permission
+ok 18 - bounded current creator continues from exact latest candidate under descendant permission
+  ---
+  duration_ms: 109.202772
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 17
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1855.530995

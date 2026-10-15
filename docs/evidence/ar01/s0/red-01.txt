@@ -1,0 +1,39 @@
+TAP version 13
+# (node:39878) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: empty target first delegation uses a persistent contract and human idea, never a fake baseline or relaxed redelegation
+ok 1 - empty target first delegation uses a persistent contract and human idea, never a fake baseline or relaxed redelegation
+  ---
+  duration_ms: 58.963825
+  type: 'test'
+  ...
+# Subtest: MCP transport exposes only bound writing capabilities and rejects forged authority
+not ok 2 - MCP transport exposes only bound writing capabilities and rejects forged authority
+  ---
+  duration_ms: 1.003772
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/creator-bridge.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/Users/xiaobaimac/Developer/story-production-workbench/src/creator-bridge.mjs' imported from /Users/xiaobaimac/Developer/story-production-workbench/tests/creator-bridge.test.mjs"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    moduleResolve (node:internal/modules/esm/resolve:861:10)
+    defaultResolve (node:internal/modules/esm/resolve:985:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+    TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 262.214831

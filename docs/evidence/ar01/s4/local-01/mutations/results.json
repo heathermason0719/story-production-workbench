@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "baselineExitCode": 0,
+  "results": [
+    {
+      "name": "member-action",
+      "file": "src/workspace-application.mjs",
+      "sourceHash": "543008cba8518cc138995d1169df3b43fde2203208a6a41bc26ec586d7774c67",
+      "test": "tests/workspace-provisioning.test.mjs",
+      "expectedFailure": "operator empty-library path",
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "name": "human-context",
+      "file": "src/workspace-application.mjs",
+      "sourceHash": "543008cba8518cc138995d1169df3b43fde2203208a6a41bc26ec586d7774c67",
+      "test": "tests/workspace-application.test.mjs",
+      "expectedFailure": "v1 contract: drafts, immutable versions",
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "name": "candidate-result-action",
+      "file": "src/controlled-creator.mjs",
+      "sourceHash": "a6189320f05c05eaa4c166fcdad938c5f4511c3d543e3b00f057c1e5f50bc433",
+      "test": "tests/controlled-creator.test.mjs",
+      "expectedFailure": "managed result query requires its own action",
+      "exitCode": 1,
+      "detected": true
+    }
+  ],
+  "productionSourceUnchanged": true
+}

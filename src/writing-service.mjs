@@ -1,0 +1,112 @@
+import { canonical,fail,id,keys,newId } from './contracts.mjs';
+import { delegationFor } from './control.mjs';
+import { creatorCommandId } from './controlled-creator.mjs';
+import { startControlledWriting } from './writing-runner.mjs';
+import { recoverControlledObservation } from './controlled-runner.mjs';
+
+const responsibility='writing',toolId='codex-writer';
+const command=(projectId,type,payload,commandId=newId(),expectedVersion=null)=>({projectId,type,payload,commandId,expectedVersion});
+function eventFor(core,projectId,commandId){
+  let after=0;for(;;){const rows=core.query({projectId,type:'events',after,limit:200});const found=rows.find(e=>e.commandId===commandId);if(found)return found;if(rows.length<200)return null;after=rows.at(-1).sequence;}
+}
+function policyFor(run){return run.events.find(e=>e.kind==='createExecutionRun')?.payload.basis.candidateBasis.policy;}
+
+// Member application service. Transport supplies a trusted member entry;
+// only the composition root can install a runtime. No worker starts on construct.
+export function createWritingService({core,runtime,start=startControlledWriting}){
+  const active=new Map();let closed=false;
+  const query=(projectId,type,p={})=>core.query({projectId,type,...p});
+  const control=(e,type,payload,key,version)=>{
+    const r=core.controlHost([{actorId:e.actorId,actions:['contract','override','authorize','revoke']}]).execute(command(e.projectId,type,payload,key,version),e.session);
+    if(r.status==='conflict')fail('CONTROL_CONFLICT',r);return r;
+  };
+  const effective=(e,objectId)=>query(e.projectId,'effectiveControl',{branchId:e.branchId,documentId:objectId,responsibility});
+  const allRuns=e=>query(e.projectId,'executionRuns').filter(r=>r.spec.binding.branchId===e.branchId&&r.spec.binding.toolId===toolId).map(r=>query(e.projectId,'executionRun',{runId:r.runId}));
+  const boundRun=(e,p)=>{id(p.runId);const r=query(e.projectId,'executionRun',{runId:p.runId});if(r.spec.binding.branchId!==e.branchId||r.spec.binding.documentId!==p.objectId||r.spec.binding.toolId!==toolId)fail('CONTROL_SCOPE_MISMATCH');return r;};
+  async function invoke(method,p,e){
+    if(closed)fail('WRITING_HOST_STOPPED');
+    if(p?.projectId!==e.projectId)fail('PROJECT_NOT_ALLOWED');id(p.objectId);
+    core.queryForMember({projectId:e.projectId,type:'document',objectId:p.objectId},e.session);
+    const allow=action=>{if(!e.actions.includes(action))fail('ACTION_NOT_ALLOWED');};
+    const base=['projectId','objectId'];
+    if(method==='readWritingState'){
+      keys(p,base,base);return {executor:runtime?.executor??null,accountLabel:runtime?.accountLabel??null,mode:runtime?.mode??'unconfigured',enabled:!!runtime,control:query(e.projectId,'projectControl'),effective:effective(e,p.objectId),runs:allRuns(e).filter(r=>r.spec.binding.documentId===p.objectId),activeRunIds:[...active.keys()]};
+    }
+    if(method==='readWritingOutcome'){
+      keys(p,[...base,'runId'],[...base,'runId']);const run=boundRun(e,p);
+      return {run,candidates:run.workItems.filter(w=>w.candidateId).map(w=>query(e.projectId,'agentCandidate',{candidateId:w.candidateId}))};
+    }
+    if(method==='prepareWriting'){
+      allow('controlAgent');allow('executeAgent');if(!runtime)fail('WRITING_RUNTIME_NOT_CONFIGURED');
+      const fields=[...base,'commandId','expectedHead','expectedControlVersion','instruction','materials','maxCalls','expiresAt'];keys(p,fields,fields,'INVALID_WRITING_REQUEST');id(p.commandId);if(p.expectedHead!==null)id(p.expectedHead);
+      if(typeof p.instruction!=='string'||!p.instruction.trim()||Buffer.byteLength(p.instruction)>8192)fail('INVALID_WRITING_REQUEST');
+      if(!Number.isSafeInteger(p.maxCalls)||p.maxCalls<1||p.maxCalls>10||!Number.isSafeInteger(p.expiresAt)||p.expiresAt>Date.now()+7*86400000||!Number.isSafeInteger(p.expectedControlVersion)||p.expectedControlVersion<0)fail('INVALID_WRITING_REQUEST');
+      if(!Array.isArray(p.materials)||!p.materials.length||p.materials.length>100)fail('INVALID_WRITING_REQUEST');
+      for(const m of p.materials){keys(m,['documentId','revisionId','descendants'],['documentId','revisionId','descendants'],'INVALID_WRITING_REQUEST');id(m.documentId);id(m.revisionId);if(typeof m.descendants!=='boolean')fail('INVALID_WRITING_REQUEST');}
+      const run=allRuns(e).find(r=>r.runId===p.commandId);
+      if(run){const snapshot=query(e.projectId,'contextSnapshot',{snapshotId:run.spec.binding.snapshotId});if(snapshot.request.tools.text!==canonical(p))fail('IDEMPOTENCY_CONFLICT');return {runId:run.runId,replayed:true};}
+      if(p.expiresAt<=Date.now())fail('AUTHORIZATION_EXPIRED');
+      const state=query(e.projectId,'branchObject',{branchId:e.branchId,objectId:p.objectId});if(state.head!==p.expectedHead)fail('STALE_EXECUTION_INPUT');
+      const current=query(e.projectId,'projectControl'),scope={branchId:e.branchId,documentIds:[p.objectId],responsibility};
+      const rule={...scope,materials:structuredClone(p.materials),actions:['readContext','candidateResult','submitCandidate','execute','derive'],maxIterations:p.maxCalls};
+      const controlId=creatorCommandId(p.commandId,'control'),authorizationId=creatorCommandId(p.commandId,'authorization');
+      const old=current.history.filter(r=>r.version<=p.expectedControlVersion),prior=old.filter(r=>r.kind==='setCreationContract').at(-1);
+      let nextVersion=p.expectedControlVersion;
+      if(p.expectedHead!==null&&!p.materials.some(m=>m.documentId===p.objectId&&m.revisionId===p.expectedHead))fail('REDELEGATION_START_REQUIRED');
+      if(p.expectedHead!==null&&!prior){
+        // A human may write before ever delegating. Establish the persistent
+        // project foundation, then delegate from that exact saved revision.
+        control(e,'setCreationContract',{text:'创作者的文字创作合同；只有明确委派的目标可以执行。',rules:[],restoredFrom:null},creatorCommandId(p.commandId,'foundation'),nextVersion++);
+      }
+      if(p.expectedHead===null){
+        // First delegation is the project contract. An existing takeover is not
+        // superseded by fabricating a start revision or relaxing delegate guards.
+        if(current.overrides.some(r=>r.payload.scope.branchId===e.branchId&&r.payload.scope.documentIds.includes(p.objectId)))fail('REDELEGATION_START_REQUIRED');
+        const rules=(prior?.payload.rules??[]).flatMap(r=>r.branchId===e.branchId&&r.responsibility===responsibility?((r.documentIds.filter(d=>d!==p.objectId)).length?[{...r,documentIds:r.documentIds.filter(d=>d!==p.objectId)}]:[]):[r]);
+        rules.push(rule);
+        control(e,'setCreationContract',{text:prior?.payload.text??'创作者明确委派所选文字目标；只使用准确获准材料，不批准或采用。',rules,restoredFrom:null},controlId,nextVersion++);
+      }else{
+        control(e,'setUserOverride',{text:p.instruction,scope,mode:'delegate',rule,expiresAt:null,supersedes:[],startRevisionId:p.expectedHead},controlId,nextVersion++);
+      }
+      const after=query(e.projectId,'projectControl'),existingAuthorization=after.authorizations.find(a=>a.id===authorizationId);
+      const controlHash=existingAuthorization?.payload.controlHashes[0].controlHash??effective(e,p.objectId).controlHash;
+      control(e,'authorizeProduction',{text:'创作者在工作台明确启动：'+p.instruction,scope,controlHashes:[{documentId:p.objectId,controlHash}],executor:runtime.executor,materials:p.materials,expiresAt:p.expiresAt,limits:{maxCalls:p.maxCalls,maxConcurrent:1,maxInputBytes:262144,maxOutputBytes:65536,maxAmount:null},derivation:'within-scope'},authorizationId,nextVersion);
+      const snapshotId=eventFor(core,e.projectId,creatorCommandId(p.commandId,'context'))?.result.snapshotId;
+      let snapshot;
+      if(snapshotId){snapshot=query(e.projectId,'contextSnapshot',{snapshotId});if(snapshot.request.tools.text!==canonical(p))fail('IDEMPOTENCY_CONFLICT');}
+      else{
+        const now=effective(e,p.objectId);if(now.controlHash!==controlHash)fail('CONTROL_NOT_CURRENT');
+        const request={schema:'context-request/v1',branchId:e.branchId,episodeIds:null,materials:p.materials.map(m=>({reference:{projectId:e.projectId,documentId:m.documentId,revisionId:m.revisionId},baseline:'exploration',representation:{type:'full'}})),prompt:{id:'creator-writing',version:'1',text:p.instruction},tools:{id:'workbench-creator',version:'1',text:canonical(p)},outputSchema:'text/v1',delegation:delegationFor(now),maxInputBytes:262144};
+        snapshot=core.execute(command(e.projectId,'createContextSnapshot',request,creatorCommandId(p.commandId,'context')));
+      }
+      const binding={projectId:e.projectId,branchId:e.branchId,documentId:p.objectId,snapshotId:snapshot.snapshotId,inputHash:snapshot.inputHash,expectedHead:p.expectedHead,toolId,allowedTools:['readContext','candidateResult','submitCandidate']};
+      const policy={authorizationId,responsibility,executor:runtime.executor};
+      const created=core.controlledExecutionHost(policy).execute(command(e.projectId,'createExecutionRun',{responsibility,binding,maxIterations:1,maxAttempts:1},p.commandId));
+      return {runId:created.runId,replayed:false};
+    }
+    if(method==='startWriting'){
+      allow('executeAgent');keys(p,[...base,'runId'],[...base,'runId']);if(!runtime)fail('WRITING_RUNTIME_NOT_CONFIGURED');
+      const run=boundRun(e,p),policy=policyFor(run);
+      if(canonical(policy.executor)!==canonical(runtime.executor))fail('EXECUTOR_CONFIGURATION_MISMATCH');
+      core.authorizeAgentTool(run.spec.binding,policy,'readContext');
+      if(active.has(run.runId)||run.workItems[0].status!=='ready')return {runId:run.runId,replayed:true};
+      if(active.size)fail('WRITING_RUNTIME_BUSY');
+      const pending=start({core,projectId:e.projectId,policy,binding:run.spec.binding,commandId:run.runId,runtime});
+      active.set(run.runId,{pending});
+      try{const handle=await pending;active.set(run.runId,handle);handle.completion.catch(()=>{}).finally(()=>active.delete(run.runId));return {runId:run.runId,replayed:handle.replayed??false};}
+      catch(error){active.delete(run.runId);throw error;}
+    }
+    if(method==='takeoverWriting'){
+      allow('controlAgent');const fields=[...base,'commandId','expectedControlVersion','text'];keys(p,fields,fields);
+      return control(e,'setUserOverride',{text:p.text,scope:{branchId:e.branchId,documentIds:[p.objectId],responsibility},mode:'takeover',rule:null,expiresAt:null,supersedes:[],startRevisionId:null},p.commandId,p.expectedControlVersion);
+    }
+    if(method==='recoverWriting'){
+      allow('executeAgent');keys(p,[...base,'runId'],[...base,'runId']);const run=boundRun(e,p),policy=policyFor(run),attempt=run.workItems.at(-1).attempts.at(-1);
+      if(!attempt)return {status:'not_started'};if(active.has(run.runId)||attempt.leaseUntil>Date.now())fail('EXECUTION_BUSY');
+      if(attempt.runtime?.observation&&!attempt.runtime.delivery)return recoverControlledObservation({core,projectId:e.projectId,policy,runId:run.runId,attemptId:attempt.attemptId});
+      return core.controlledExecutionHost(policy).execute(command(e.projectId,'reconcileControlledAttempt',{attemptId:attempt.attemptId}));
+    }
+    fail('NOT_FOUND');
+  }
+  return Object.freeze({invoke,close:async()=>{closed=true;const handles=await Promise.all([...active.values()].map(h=>h.pending??h));handles.forEach(h=>h.cancel?.());await Promise.allSettled(handles.map(h=>h.completion));}});
+}

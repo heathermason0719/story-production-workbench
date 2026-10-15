@@ -1,0 +1,54 @@
+TAP version 13
+# (node:40006) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: managed MCP submission persists through P2 once and recovers the same outcome after bridge recreation
+not ok 1 - managed MCP submission persists through P2 once and recovers the same outcome after bridge recreation
+  ---
+  duration_ms: 1.63044
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/controlled-creator.test.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/Users/xiaobaimac/Developer/story-production-workbench/src/controlled-creator.mjs' imported from /Users/xiaobaimac/Developer/story-production-workbench/tests/controlled-creator.test.mjs"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    moduleResolve (node:internal/modules/esm/resolve:861:10)
+    defaultResolve (node:internal/modules/esm/resolve:985:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+    TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31)
+  ...
+# Subtest: managed output arriving after takeover is durable late output, never a candidate or selection
+not ok 2 - managed output arriving after takeover is durable late output, never a candidate or selection
+  ---
+  duration_ms: 0.284583
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/controlled-creator.test.mjs:31:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '/Users/xiaobaimac/Developer/story-production-workbench/src/controlled-creator.mjs' imported from /Users/xiaobaimac/Developer/story-production-workbench/tests/controlled-creator.test.mjs"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    moduleResolve (node:internal/modules/esm/resolve:861:10)
+    defaultResolve (node:internal/modules/esm/resolve:985:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+    TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 137.84294

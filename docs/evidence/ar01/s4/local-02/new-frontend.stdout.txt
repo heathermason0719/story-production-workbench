@@ -1,0 +1,1 @@
+{"ok":true,"gates":{"shortEmptyCreateMockDraftForkReviewReload":true,"serialEmptyCreateMockDraftForkReviewReload":true,"sameNameIsolation":true,"narrowWidth":true,"nativeReentryStableOrigin":true},"error":null,"out":"/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/ar01/s4/local-02/new-frontend"}

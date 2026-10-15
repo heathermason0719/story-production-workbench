@@ -1,0 +1,152 @@
+TAP version 13
+# (node:46407) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: empty library provisioning preserves human idea and an empty first target; same name is not identity
+ok 1 - empty library provisioning preserves human idea and an empty first target; same name is not identity
+  ---
+  duration_ms: 91.759363
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at intent-recorded resumes original commands without duplicates
+ok 2 - provisioning interruption at intent-recorded resumes original commands without duplicates
+  ---
+  duration_ms: 41.736693
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at project-created resumes original commands without duplicates
+ok 3 - provisioning interruption at project-created resumes original commands without duplicates
+  ---
+  duration_ms: 45.805076
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at branch-created resumes original commands without duplicates
+ok 4 - provisioning interruption at branch-created resumes original commands without duplicates
+  ---
+  duration_ms: 47.086001
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at intent-created resumes original commands without duplicates
+ok 5 - provisioning interruption at intent-created resumes original commands without duplicates
+  ---
+  duration_ms: 48.847459
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at idea-saved resumes original commands without duplicates
+ok 6 - provisioning interruption at idea-saved resumes original commands without duplicates
+  ---
+  duration_ms: 51.905716
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at target-created resumes original commands without duplicates
+ok 7 - provisioning interruption at target-created resumes original commands without duplicates
+  ---
+  duration_ms: 53.239937
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at before-connect resumes original commands without duplicates
+ok 8 - provisioning interruption at before-connect resumes original commands without duplicates
+  ---
+  duration_ms: 50.331688
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at connected resumes original commands without duplicates
+ok 9 - provisioning interruption at connected resumes original commands without duplicates
+  ---
+  duration_ms: 52.679922
+  type: 'test'
+  ...
+# (node:46408) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Actual bounded session expiry, trusted re-entry, revoked membership and insertion failure
+ok 10 - Actual bounded session expiry, trusted re-entry, revoked membership and insertion failure
+  ---
+  duration_ms: 1050.507168
+  type: 'test'
+  ...
+# Subtest: Workspace re-entry is single-use, expiring, bound to member and configured actions
+ok 11 - Workspace re-entry is single-use, expiring, bound to member and configured actions
+  ---
+  duration_ms: 1771.722228
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=32
+# Subtest: Expiry across a human confirmation rejects approval and re-entry never carries a pending grant
+ok 12 - Expiry across a human confirmation rejects approval and re-entry never carries a pending grant
+  ---
+  duration_ms: 2092.243495
+  type: 'test'
+  ...
+# (node:46409) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: direct v1 contract: drafts, immutable versions, exact forks and independent review share authority
+ok 13 - direct v1 contract: drafts, immutable versions, exact forks and independent review share authority
+  ---
+  duration_ms: 146.803651
+  type: 'test'
+  ...
+# Subtest: direct v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+ok 14 - direct v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+  ---
+  duration_ms: 45.575884
+  type: 'test'
+  ...
+# Subtest: http v1 contract: drafts, immutable versions, exact forks and independent review share authority
+ok 15 - http v1 contract: drafts, immutable versions, exact forks and independent review share authority
+  ---
+  duration_ms: 225.972995
+  type: 'test'
+  ...
+# Subtest: http v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+ok 16 - http v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+  ---
+  duration_ms: 64.966805
+  type: 'test'
+  ...
+# (node:46410) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: workspace saves authenticated immutable candidates and requires two explicit review decisions
+ok 17 - workspace saves authenticated immutable candidates and requires two explicit review decisions
+  ---
+  duration_ms: 167.944138
+  type: 'test'
+  ...
+# Subtest: workspace rejects unauthenticated/cross-origin clients, author spoofing and wrong project scope
+ok 18 - workspace rejects unauthenticated/cross-origin clients, author spoofing and wrong project scope
+  ---
+  duration_ms: 61.497257
+  type: 'test'
+  ...
+# Subtest: workspace review cancellation and changes while reading cannot authorize adoption
+ok 19 - workspace review cancellation and changes while reading cannot authorize adoption
+  ---
+  duration_ms: 75.461311
+  type: 'test'
+  ...
+# Subtest: workspace preserves pinned inputs and rejects stale saves, expiry and event failures without partial writes
+ok 20 - workspace preserves pinned inputs and rejects stale saves, expiry and event failures without partial writes
+  ---
+  duration_ms: 91.913166
+  type: 'test'
+  ...
+# Subtest: private workspace policy and browser surface enforce the operator boundary
+ok 21 - private workspace policy and browser surface enforce the operator boundary
+  ---
+  duration_ms: 54.474615
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=55
+# Subtest: workspace draft routes retain trusted author and reject arbitrary direction scopes
+ok 22 - workspace draft routes retain trusted author and reject arbitrary direction scopes
+  ---
+  duration_ms: 112.839423
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5114.195847

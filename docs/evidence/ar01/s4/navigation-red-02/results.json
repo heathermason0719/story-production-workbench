@@ -1,0 +1,14 @@
+{
+  "sourceSha256": {
+    "web/writing.js": "12fc3197b548de3a9d4be143f8e448a347616e30c1a705ac1009a1b77475b852",
+    "docs/evidence/ar01/s2/navigation-busy.mjs": "37903c3fa463a592f2964a8d5645f02af36abdf74a4d0ffa9400231ccc349719"
+  },
+  "newModelCalls": 0,
+  "gates": {},
+  "ok": false,
+  "error": {
+    "message": "Project navigation must not accept an ignored change while a document is loading\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Project navigation must not accept an ignored change while a document is loading\n\nfalse !== true\n\n    at file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/ar01/s2/navigation-busy.mjs:14:9"
+  },
+  "targetUnchanged": true
+}

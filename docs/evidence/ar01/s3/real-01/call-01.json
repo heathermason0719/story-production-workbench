@@ -1,0 +1,47 @@
+{
+  "label": "工程样例 · 未寄出的天气 / 短片大纲 / 根据这个新想法原创约450字的短片大",
+  "projectId": "65854939-2258-4984-80ec-8c05cacceffe",
+  "runId": "b64fc98a-fb0f-4fe3-a303-0e297b6c9907",
+  "documentId": "5077f3d5-ac6e-4f77-bad0-b4d9648bf6a5",
+  "expectedHead": null,
+  "inputHash": "746a36323c2a2da2f4b0231dcd94d4b58d7b62e63ca0e51a1da9265c9da504a9",
+  "toolDefinition": "workbench-creator/v1",
+  "managedStart": 3,
+  "identity": {
+    "cliVersion": "0.160.1",
+    "model": "gpt-6-astra",
+    "reasoningEffort": "max",
+    "provider": "openai",
+    "sessionId": "01a13e36-0dda-7cc3-a43e-1a0be55c6e5d",
+    "accountHash": "cd17ee712e8605998dfabb97792cf627b2b0d5854738b6dad626705be1b1d21c",
+    "source": "client-startup-banner-and-fixed-launch"
+  },
+  "elapsedMs": 117722,
+  "cli": {
+    "version": "0.160.1",
+    "executableHash": "8757e2a2869f0d9aafe576757a23ecf5774c1b7054a2580833dbde930197eafc",
+    "codeModeHostHash": "345b92c2a331fbd2dbc8be3ed7ac5e122c778ce2384ad7fa378932094d00d2b2",
+    "config": {
+      "project_doc_max_bytes": 0,
+      "web_search": "disabled",
+      "model_reasoning_effort": "max",
+      "model_provider": "openai",
+      "forced_login_method": "chatgpt",
+      "log_dir": "/Users/xiaobaimac/Developer/story-production-workbench/tmp/ar01/private/s3-gbFekT/client-gW9kcx/logs",
+      "sqlite_home": "/Users/xiaobaimac/Developer/story-production-workbench/tmp/ar01/private/s3-gbFekT/client-gW9kcx/state",
+      "history.persistence": "none",
+      "mcp_servers.workbench.url": "http://127.0.0.1:49560/mcp",
+      "mcp_servers.workbench.bearer_token_env_var": "WORKBENCH_CREATOR_TOKEN",
+      "mcp_servers.workbench.required": true,
+      "mcp_servers.workbench.default_tools_approval_mode": "approve",
+      "mcp_servers.workbench.tool_timeout_sec": 60
+    }
+  },
+  "attemptId": "ddab97c1-cdf1-4cbd-b21a-0002e689275b",
+  "runtimeStatus": "succeeded",
+  "ok": false,
+  "error": {
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(record.receipt)\n\n    at file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/ar01/s3/real.mjs:52:14\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+  }
+}

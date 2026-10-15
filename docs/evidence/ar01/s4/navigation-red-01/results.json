@@ -1,0 +1,14 @@
+{
+  "sourceSha256": {
+    "web/writing.js": "12fc3197b548de3a9d4be143f8e448a347616e30c1a705ac1009a1b77475b852",
+    "docs/evidence/ar01/s2/navigation-busy.mjs": "a79f308764f37ea753d54fd02ae102f97ba83c80ef198e36e485f45267637d6b"
+  },
+  "newModelCalls": 0,
+  "gates": {},
+  "ok": false,
+  "error": {
+    "message": "The \"paths[0]\" argument must be of type string. Received undefined",
+    "stack": "TypeError [ERR_INVALID_ARG_TYPE]: The \"paths[0]\" argument must be of type string. Received undefined\n    at resolve (node:path:1272:7)\n    at launchWriter (file:///Users/xiaobaimac/Developer/story-production-workbench/src/writer-launcher.mjs:31:13)\n    at file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/ar01/s2/navigation-busy.mjs:10:20"
+  },
+  "targetUnchanged": true
+}

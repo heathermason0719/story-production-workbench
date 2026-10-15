@@ -614,9 +614,21 @@ F1实际在两种作品上验证了上述保存、幂等/错指纹、冲突全�
 
 ## AR-01真实写作接入增量设计
 
-本节承接A23，不重新审计全仓。用户将首轮施工调整为AR-01与真实Codex写作同一Goal；这里仅设计必要接缝，[delivery](delivery.md#ar-01与真实codex写作的合并goal)保存唯一分段与验收合同。基线`0fa6ba0`源码和本机只读帮助绑定在[研究记录](evidence/architecture-decoupling/writing-design-01/research.json)。本次没有调用模型、启动新MCP/app-server、读取账户凭据或修改产品；下面“应”表示待施工要求。
+本节承接A23；[delivery](delivery.md#ar-01与真实codex写作的合并goal)保存唯一分段与验收合同。设计基线`0fa6ba0`及只读调查保留在[研究记录](evidence/architecture-decoupling/writing-design-01/research.json)。当前实施取舍如下，后面的设计基线表仍是施工前事实；是否完成只看CURRENT与各阶段有效证据。
 
-### 现有接缝与必须补齐的部分
+### 当前写作装配
+
+- `workspace-policy`负责私有配置校验，脱离HTTP装配；`workspace-application`提供版本化Writing/Review/WorkspaceRead及可信Context。原HTTP URL和新`/api/v1`都转到该服务，材料审阅的outcome也使用同一决定核对。构造服务不启动worker，不开第二数据库。
+- `project-provisioning`仅给本机操作员。创建意图先以稳定请求指纹保留，再幂等执行原项目/工作线/可选Episode/真实想法Revision/空目标命令，最后登记私有接入配置。文件原子发布、fsync和逐步重放处理跨库中断；不删除半完成事实，也不把作品状态藏在配置里。
+- `writer-launcher`通过仅当前OS用户可访问的Unix socket启动、重新进入或停止`writer-host`。宿主监听loopback并保持同一端口，重新进入只在原成员上换可信会话；浏览器没有签发接口。`workspace-data`保存长期作品和私有配置，`tmp/ar01`保存工程运行物。
+- 独立前端`writing.html`/`writing.js`只依赖`writing-api.js`的版本化接口，不导入旧控制器或Astra框架。浏览器本地只保留未确认输入、原请求和显示位置；所有已保存正文/版本/候选/人审从原Core读取。旧页面和媒体入口保留。
+- `writing-service`把一次自然语言反馈、准确材料、head和稳定命令键落为原控制/授权/ContextSnapshot/Run。它不运行模型规划循环。`writing-runner`领取原P2 Attempt，在原提交屏障中启动真实CLI；`writing-codex`固定已安装0.160.1及已绑定账户、模型和推理档，忽略用户配置并在原OS隔离上仅允许窄MCP连接及CLI必需code-mode-host。
+- 实际CLI执行MCP工具循环。`creator-bridge`为无状态Streamable HTTP传输，注入`controlledCreator.call`，无Core/路径/会话/人审参数。`controlledCreator`是同一宿主的Creator应用能力，先观察输出再调用原P2唯一接收器；稳定提交键由持久Attempt导出。四个工具是read_context、submit_candidate、candidate_result、status，换目标和下一轮绑定由成员端明确创建。MCP直候选与Attempt不会对同一正文双写。
+- 空文档首稿沿明确项目默认合同及单次ProductionAuthorization，不造假起点；无head执行只允许单工作项。已有人工首稿但无合同则先建空规则基础合同，再以原delegate守卫从准确版本开始。历史人工分叉可编辑/留存，当前Codex入口只写配置主线，并在界面明确守卫。
+
+实际采用受管exec是因为它能固定配置、观察CLI启动身份和保持隔离，同时由Codex原生工具循环产出；首轮无需新聊天内核或Desktop专用自动绑定。S0证实该CLI的MCP调用需要code-mode-host，故只为准确二进制开放执行/读取，未开放通用shell、其他插件或作品根读取。旧`codex-executor`和工程JSON creator入口保持兼容；它们不自动取得新写作权限。选择理由见[A24](DECISIONS.md#a24-真实写作采用原生工具循环与唯一受控接收)。
+
+### 设计基线接缝与施工要求（历史）
 
 | 实际代码/证据 | 可以直接复用 | 这次必须解决的缺口 |
 |---|---|---|

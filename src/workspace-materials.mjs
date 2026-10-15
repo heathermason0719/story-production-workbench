@@ -43,18 +43,14 @@ export function workspaceMaterials(core) {
     return {schema:'workspace-materials/v1',plan:{objectId:plan.objectId,name:plan.name,revisionId:p.planRevisionId,episodeId:plan.episodeId,state:plan.state},
       requirement,target,candidates,actions:[...e.actions],targets:matches.filter(x=>x.basis.planRevisionId===p.planRevisionId).map(({t,path,source})=>({objectId:t.objectId,path,source,initialRevisionId:t.initialRevisionId??null}))};
   }
-  return {api(path,p,e){
+  return {api(path,p,e,reviewOutcome){
     if(path==='/api/material-state')return state(p,e);
     if(path==='/api/material-review-result'){
       keys(p,['projectId','commandId','objectId','revisionId'],['projectId','commandId','objectId','revisionId']);for(const k of ['commandId','objectId','revisionId'])id(p[k]);
       if(p.projectId!==e.projectId)fail('PROJECT_NOT_ALLOWED');
       if(!registrations(e).some(x=>x.t.objectId===p.objectId&&x.t.candidates.some(c=>c.revisionId===p.revisionId)))fail('MEDIA_REQUIREMENT_SCOPE');
-      let after=0;
-      for(;;){const events=core.query({projectId:e.projectId,type:'events',after,limit:200}),event=events.find(x=>x.commandId===p.commandId);
-        if(event){const decision=core.query({projectId:e.projectId,type:'reviewHistory',branchId:e.branchId,objectId:p.objectId}).find(d=>d.decisionId===event.result.decisionId&&d.revisionId===p.revisionId&&d.actorId===e.actorId);
-          if(!decision)fail('ACTION_NOT_ALLOWED');return {applied:true,action:decision.action,decisionId:decision.decisionId};}
-        if(events.length<200)return {applied:false};after=events.at(-1).sequence;
-      }
+      if(typeof reviewOutcome!=='function')fail('REVIEW_APPLICATION_REQUIRED');
+      return reviewOutcome(p);
     }
     if(path!=='/api/material-bytes')fail('NOT_FOUND');
     keys(p,['projectId','planId','planRevisionId','requirementId','objectId','revisionId'],['projectId','planId','planRevisionId','requirementId','objectId','revisionId']);id(p.objectId);id(p.revisionId);

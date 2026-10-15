@@ -2,8 +2,8 @@ import { Core, newId } from '../src/core.mjs';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-export function setup(t) {
-  const root = mkdtempSync(join(tmpdir(), 'p0b-'));
+export function setup(t, parent=tmpdir()) {
+  const root = mkdtempSync(join(parent, 'p0b-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const members = ['甲', '乙'].map(name => ({ actorId: newId(), name, uid: process.getuid() }));
   const core = new Core(root, { members, confirm: async (_view, challenge) => challenge });

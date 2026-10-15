@@ -1,0 +1,47 @@
+TAP version 13
+# (node:70309) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: managed result query requires its own action even before a candidate exists
+not ok 1 - managed result query requires its own action even before a candidate exists
+  ---
+  duration_ms: 59.675728
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tmp/ar01/mutant-M3Dyu0/tests/controlled-creator.test.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tmp/ar01/mutant-M3Dyu0/tests/controlled-creator.test.mjs:19:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: empty first draft cannot silently expand into a continuous plan or replace a new head
+ok 2 - empty first draft cannot silently expand into a continuous plan or replace a new head
+  ---
+  duration_ms: 39.559733
+  type: 'test'
+  ...
+# Subtest: managed MCP submission persists through P2 once and recovers the same outcome after bridge recreation
+ok 3 - managed MCP submission persists through P2 once and recovers the same outcome after bridge recreation
+  ---
+  duration_ms: 78.864349
+  type: 'test'
+  ...
+# Subtest: managed output arriving after takeover is durable late output, never a candidate or selection
+ok 4 - managed output arriving after takeover is durable late output, never a candidate or selection
+  ---
+  duration_ms: 59.928877
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 383.786094

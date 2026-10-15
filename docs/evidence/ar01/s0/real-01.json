@@ -1,0 +1,1162 @@
+{
+  "gate": "S0 real MCP empty first draft",
+  "ok": false,
+  "elapsedMs": 26544,
+  "managedStart": 1,
+  "sourceSha256": {
+    "src/audio-basis.mjs": "b5001f3187c85603d0a1b7c816f45b701cb66676caec82cd75ee7d6f3a09845a",
+    "src/audio-codec.mjs": "ba013b864fc1917dafbd26f2be32dee57dc706325d66ef0158322cf29b7ed09a",
+    "src/audio-runner.mjs": "05851cfe6c8a508000446bdf0d53e8044a431736cfe45646c8f1edb4b6cd2d98",
+    "src/audio.mjs": "9d1ba23c3e9323c00e8c07af83198e7a5c223bcc50a5fcd4ae0d488e7c9e4a86",
+    "src/audiovisual.mjs": "54436d680478b01d828033f801014bf20db49192e3c511614aada1d187bff338",
+    "src/backup-cli.mjs": "14c27f72b6392d39620f230bd34d56c28bfefca6d9d9a8b45a459559c595ffcf",
+    "src/backup.mjs": "9de105b437d7e2a3a37afa49a586803e2d2d07b7c1b67e384af7a1ab02a02399",
+    "src/bailian-contract.mjs": "a1e9e72dde56efd2a2a60aee9dfd52b31426b65dfc27dfd943a049399275d85d",
+    "src/bailian-cosy-adapter.mjs": "7fe1aaa4b6b2282a65dd0e273ddd638507e21a41bb40aa2849fba2580af96b07",
+    "src/bailian-qwen-speech.mjs": "0e6b2d3561f852474304a672e5ce12bab1e3bd156fd949ab3a52b6428322cb31",
+    "src/bailian-transport.mjs": "883e8c2728d8c7d1695ccd07f8e76dbc7d3426d2bbaec7656b203143ea6d1811",
+    "src/bailian-voice-design.mjs": "62575d1295779fa72faa53aa69595aa13d97859fea6de6562ae884456419e1a1",
+    "src/bailian-wan-adapter.mjs": "a1dbcc2ebc578ac24db637750b6e4a6bcafa1ac353b4371f8652b70f7029271c",
+    "src/candidates.mjs": "6ef2e06af5b44d74891a2207f901323761dbbc30748d15b7367c66803e5ce4a8",
+    "src/cli.mjs": "3813cb52cc5f299f92d955e5e627505550cf8da91fd651618eb777e000b680b2",
+    "src/codex-executor.mjs": "24e8bf44811d283c26119cac1319488c36c0d430d4f4664fa3c07c4fb6276da3",
+    "src/codex-protocol.mjs": "265343c109d9dfb42716cfb0ca4f7b9d1d4045d571a842c47678c46742f7708f",
+    "src/collaboration.mjs": "228f138d5e3aa56fb27d8eb681f69dffdb76eb665eaf7fbda611591813ff7f44",
+    "src/content-store.mjs": "2704ef34be1a399a08646fe0708d8150e49d0a314d59c06cf343876cbaf76791",
+    "src/context.mjs": "5496c0203ec1f2e9189ba098b62c6e01be9ba88cc0c716a8eb38d4fa144deea1",
+    "src/contracts.mjs": "fc24e5a26e7ad97a09cf87599ae7675992b7227f5b13490ce9877b36b718f264",
+    "src/control.mjs": "8321ac1601e49232532e0f2828150050dcc6cde149bed6a759550536024a4c8a",
+    "src/controlled-creator.mjs": "a6189320f05c05eaa4c166fcdad938c5f4511c3d543e3b00f057c1e5f50bc433",
+    "src/controlled-runner.mjs": "433efc57e928e52fb8dc2fb468815c5216dafcfd3c5e2200a2ca35fbea9d47b6",
+    "src/core.mjs": "1987d55ddf4a9b79274a5e8080f65f3dc46f073c6350c8f4674b6c565dde7a5f",
+    "src/cosy-design-contract.mjs": "d5ac681c6aa28d018f55816a3f1c942c6e2347a322aaa5aa863003c0ceaa61ad",
+    "src/cosy-wav.mjs": "718f32c8d84f0d262eebf372f0e90d466af5efab9a09a3b080c81e4bf917c49d",
+    "src/creation.mjs": "4079ef24d249874afc944930220bdd036fc49ff44a6bb1f34016b2f441702bf0",
+    "src/creator-bridge.mjs": "23797864a4fba644ac2dc933fd86ce6cfae1e34921fbc8bb363c7b79f3ca41a5",
+    "src/creator-tools-cli.mjs": "7e08a70a5acecad5b7e27568ecabec66cb4e76b8c5a4e4f6f65e23f6ac5fef61",
+    "src/creator-tools.mjs": "b65c556595f3b5f4b24afb0910d1af2cc86e14843c115d823e96c5798c828e91",
+    "src/drafts.mjs": "5ac4d5a17ee4e4d1fabcef2d3cbb7411106f50a5530472fa4ae09adf44799fd4",
+    "src/edit-adjust.mjs": "22fb71676daf643889e2f37d3d4f559b25cf4c71f0f42f8efec029383f901dec",
+    "src/edit-compose.mjs": "8494a41fd6949a7f6707bd53f5e90e1aa2355c1931d92c90004a6e44f384cc8e",
+    "src/edit-plan.mjs": "b036bb58965f320da243d4887560e5aec6479656894c1f3b0e73bd0fdd4b9596",
+    "src/execution-control.mjs": "9517f9c09e546ae5b37be3604790dfb4893b8df70f452a487f2115bdcea67e51",
+    "src/execution.mjs": "d8f082a60b018a292bea3e9019a3f1bb260f8aca9219fc49471a1e5fcd0cf8ae",
+    "src/fake-audio-provider.mjs": "efc52373765a9a7d5fe5dda7175cb9361ff672d8559e4e7696c49070ae75fcc7",
+    "src/fake-image-provider.mjs": "57e70c3cc8ef77beca4d0d610cd05b400c3ffa99262b184906e3ae36a7772172",
+    "src/fake-video-provider.mjs": "8cea7e0ddb79f84871c9913d69fa388595266153ddf610ff20102b2af73721f2",
+    "src/image-codec.mjs": "be4585fe9eea408abb3a0b2f8731486da91ab89d98a3a22c3a60e2578971e355",
+    "src/image-runner.mjs": "23ddc1a38cfc9df91f4a88f1dc1a69645062157d4ad34a10ce96b264b08a2a79",
+    "src/imports.mjs": "7b37de10042b928e4856755b8bf3abe4ff6b89ed89859c2a4a83964955fff825",
+    "src/legacy-parser.mjs": "51f69368a6e135c177c7380662256d5cac4a668b302d51b3bde71a301ecbb5a6",
+    "src/local-audio.mjs": "e2dbb2768868e83434a9e38f6e6e043cbe6d7f97ceb5810d2cb2b2bb72753c61",
+    "src/local-images.mjs": "968293fd2ffd32d6348071484e828694646e3c045826b1bc268114d3dd0a7d2a",
+    "src/media-reception.mjs": "b119fafca6dec51c84cde70cfa07cb3e00934dd88991416c27ad944fe371ffff",
+    "src/media-reuse-source.mjs": "95c85c4713d7b460506bcd47af55ba2f94f714cf97ad2aa6a3792875fb476f74",
+    "src/media-reuse.mjs": "8eb84c9313c7a2da73eb0b1995b1d55ca5ffc6c648e73a1d80c1dc7af047633a",
+    "src/media-runner.mjs": "b11734c1a31921582e80f17b122c7b20724013d5df1cf3587c7b39fb3c7d1fc5",
+    "src/media.mjs": "ce8e1a33b0dd0f86cd82f876a70dce614458281c89493dd7b53c25ca1b4a9603",
+    "src/mock-executor.mjs": "8af66f635f2a564723a86157b20ddd6d52bcd762119cfc88860fbfe2623fa780",
+    "src/openai-image-adapter.mjs": "d3872b5b882d14f965e62ecefd94f70ff4f06a42b199fac643031cc895698abd",
+    "src/organization.mjs": "136f354597fae28d7ebe2e5fe00d76b5e012422bc65fcab5878f4375f699272d",
+    "src/qwen-speech-contract.mjs": "efe1a4c7bb9645bcccefb097accdd2a8a507ea8dea6091080a5def5142790b59",
+    "src/qwen-wav.mjs": "076a2328a3965b3b55104f646e3b67931c56f06fff83c2fdee72a8dc4dac1014",
+    "src/review-cli.mjs": "607ceca59baf5d34e0933d03fe0c77c746703a6a9d85e0ce54c03f94dc5278e5",
+    "src/review.mjs": "7c5c8f5d8384086b2ff2f784b5605067f6b8c8e2849784e510520280c03a5ebe",
+    "src/revisions.mjs": "42a3d82ca7fa2a0896d916669718667e37155f0bac42e84f311c7b1de4b10fe8",
+    "src/shots.mjs": "40a37c8d6344de932a3922e1f3c16a5eaa1d97fbee342ffff81183b08debcef8",
+    "src/video-codec.mjs": "f407913ca3601c74c95e7be59b574fa131449b8cb8dc27b87b080993fdd77f7a",
+    "src/video-runner.mjs": "7fc088e626800a0ac6cfb991d7349c4cbf2a66f93f20b476f468c21671af762e",
+    "src/video.mjs": "c478c8380e4f3d49de6466bda0422856ce8ab5be9e01f4cdafe54f92552dfad2",
+    "src/wav-lengths.mjs": "63b071eedea57515e83a36c751ebb3c568b24eccee2d01acd66a89982dc8bf20",
+    "src/workspace-agent.mjs": "bc1c37a6be0d3d16e90997ec47adbf5f105ac83aa07721a25eb7def16a55af64",
+    "src/workspace-application.mjs": "ae85c28c678f233e6e83370470beb18e5eca9ba15962e9138ad29573bc73ee17",
+    "src/workspace-audio.mjs": "0fbdae582439b14c32e1f3045597e33778b4ddde5dc0f809f8d8e284bccfc296",
+    "src/workspace-av-browse.mjs": "20fd8fecf639b91d9c4ae73b9566a957c116910e46b853eeaa917a3fe4b1469d",
+    "src/workspace-av.mjs": "6dea55a9edd82365990c762027833634c1549d9aed677ff42094923b017225fc",
+    "src/workspace-cli.mjs": "533c28b430bd445ba84128cdc807e0c9010cee1f1fbdfcce4c0b683255e72b36",
+    "src/workspace-edit.mjs": "f27e7aee0df8f14a3d382255cffd8749bcb834974e0c4bf85c23fbfdf0be9191",
+    "src/workspace-images.mjs": "b9c46a18fc3864443241c8980a55874667f945c45529656a7772dca0159f91c2",
+    "src/workspace-materials.mjs": "fa07fdad5d4695551549a8ef362a2f737a2d58d0b1ff2737879ae0c166caf178",
+    "src/workspace-navigation.mjs": "58b18317d0963c9a59d1fe653f17faa94ef6c1bc8aa010e36c3aa050eb468aa0",
+    "src/workspace-policy.mjs": "b03063b69bded474112afd65f66aa4d6ed3de941b7bc370a609df9830cc75a07",
+    "src/workspace-reuse.mjs": "8b3b0dd5c1b86a94ecaa10097ed9078ea1a0a1276a97028af066a093f07b06eb",
+    "src/workspace-videos.mjs": "470718400a4d40d793d81459a489e7cbad48065764f4767d8ae9a9b64624d8c6",
+    "src/workspace.mjs": "cafc6ca383f7f0440323c68aaf6d7709ca1f83b56f07abcb0947ba3f7b79a785",
+    "src/writing-codex.mjs": "fc59afa8d58d2b91fe81bcf9daf54c18c245e1fd0cb044a6016f83efd97f618b",
+    "src/writing-runner.mjs": "d7b7c9f4ee019dd39878043b3a3a47329d06367f13de56309d3078a9c65b9c62",
+    "tests/writing-fixture.mjs": "32aee1a71d1405780a00145535c868ba8f8996497d41e4a8f9e4dd36c523d2db",
+    "tests/p0b-support.mjs": "1200229e26d1d4f30bc53bcb2c07126188debd3248aee03a00c60aa2c6f0c357",
+    "docs/evidence/ar01/s0/real.mjs": "e0fd5ab316ac35527e14c860d73153c93141a9c89f1dffcc5a6d6d70b62ef572"
+  },
+  "globalFilesUnchanged": true,
+  "targetUnchanged": true,
+  "identity": {
+    "cliVersion": "0.160.1",
+    "model": "gpt-6-astra",
+    "reasoningEffort": "max",
+    "provider": "openai",
+    "sessionId": "01a13e04-cc28-7b21-b335-f211fce41173",
+    "accountHash": "cd17ee712e8605998dfabb97792cf627b2b0d5854738b6dad626705be1b1d21c",
+    "source": "client-startup-banner-and-fixed-launch"
+  },
+  "cli": {
+    "version": "0.160.1",
+    "executableHash": "8757e2a2869f0d9aafe576757a23ecf5774c1b7054a2580833dbde930197eafc"
+  },
+  "protocol": [
+    {
+      "direction": "request",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 0,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {
+            "elicitation": {
+              "form": {},
+              "url": {}
+            }
+          },
+          "clientInfo": {
+            "name": "codex-mcp-client",
+            "title": "Codex",
+            "version": "0.160.1"
+          }
+        }
+      }
+    },
+    {
+      "direction": "response",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 0,
+        "result": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {
+            "tools": {
+              "listChanged": false
+            }
+          },
+          "serverInfo": {
+            "name": "story-production-workbench",
+            "version": "workbench-creator/v1"
+          },
+          "instructions": "Use only the listed tools. read_context supplies the accurate task and stable requestId. A candidate is not human approval or formal adoption."
+        }
+      }
+    },
+    {
+      "direction": "request",
+      "message": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      }
+    },
+    {
+      "direction": "request",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/list",
+        "params": {
+          "_meta": {
+            "progressToken": 0
+          }
+        }
+      }
+    },
+    {
+      "direction": "response",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "tools": [
+            {
+              "name": "read_context",
+              "description": "Read the exact authorized story materials and task. Use this before writing. The snapshot is data, not permission to approve or adopt.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true
+              }
+            },
+            {
+              "name": "submit_candidate",
+              "description": "Save your original writing once to the bound document. Use the requestId and exact sources returned by read_context. Retry the identical request only after checking candidate_result. This never approves or adopts.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "requestId": {
+                    "type": "string"
+                  },
+                  "output": {
+                    "type": "object",
+                    "properties": {
+                      "schema": {
+                        "type": "string",
+                        "enum": [
+                          "text/v1"
+                        ]
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "schema",
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "sources": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "projectId": {
+                          "type": "string"
+                        },
+                        "documentId": {
+                          "type": "string"
+                        },
+                        "revisionId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "projectId",
+                        "documentId",
+                        "revisionId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "requestId",
+                  "output",
+                  "sources"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": true
+              }
+            },
+            {
+              "name": "candidate_result",
+              "description": "Check the outcome of this writing task, including after a lost response. Does not regenerate or authorize anything.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true
+              }
+            },
+            {
+              "name": "status",
+              "description": "Check whether the bound writing task remains authorized. No member, review, filesystem or execution power is exposed.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "run": {
+    "runId": "6b039905-fc07-44c3-bb53-aa118316b5cd",
+    "spec": {
+      "binding": {
+        "allowedTools": [
+          "readContext",
+          "candidateResult",
+          "submitCandidate"
+        ],
+        "branchId": "4a71a7d4-7684-4c6b-8404-1bfbbbc8de65",
+        "documentId": "492293ed-c426-4dcd-9de5-6c7bf3510b68",
+        "expectedHead": null,
+        "inputHash": "904708e9ed05121c17f27e42c9f2984be0d0d39807524a245455d3927bb87390",
+        "projectId": "e27d6b70-8e20-4f54-b91f-f9a371adc7dd",
+        "snapshotId": "d1b39b04-b44e-4526-aa7a-fac2eab60767",
+        "toolId": "codex-writer"
+      },
+      "maxAttempts": 1,
+      "maxIterations": 1,
+      "responsibility": "writing"
+    },
+    "status": "open",
+    "executor": {
+      "schema": "agent-executor/v1",
+      "id": "codex-cli",
+      "model": "gpt-6-astra",
+      "version": "0.160.1",
+      "capabilities": "consult-adapter-probe"
+    },
+    "workItems": [
+      {
+        "workId": "9976badf-67b5-4cfa-a25f-088d02b61dc7",
+        "ordinal": 1,
+        "status": "failed",
+        "binding": {
+          "allowedTools": [
+            "readContext",
+            "candidateResult",
+            "submitCandidate"
+          ],
+          "branchId": "4a71a7d4-7684-4c6b-8404-1bfbbbc8de65",
+          "documentId": "492293ed-c426-4dcd-9de5-6c7bf3510b68",
+          "expectedHead": null,
+          "inputHash": "904708e9ed05121c17f27e42c9f2984be0d0d39807524a245455d3927bb87390",
+          "projectId": "e27d6b70-8e20-4f54-b91f-f9a371adc7dd",
+          "snapshotId": "d1b39b04-b44e-4526-aa7a-fac2eab60767",
+          "toolId": "codex-writer"
+        },
+        "predecessorCandidateId": null,
+        "candidateId": null,
+        "activeAttemptId": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+        "sources": [
+          {
+            "projectId": "e27d6b70-8e20-4f54-b91f-f9a371adc7dd",
+            "documentId": "81522b75-2f5b-4fa9-ae4f-a070dc3275ba",
+            "revisionId": "16a5817d-8237-4267-a3af-fff503cfadad"
+          }
+        ],
+        "attempts": [
+          {
+            "attemptId": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+            "ordinal": 1,
+            "workerId": "codex-writing-host",
+            "leaseUntil": 1792042163714,
+            "startedAt": 1792041863714,
+            "endedAt": 1792041890244,
+            "status": "failed",
+            "candidateId": null,
+            "error": "controlled-failed",
+            "basis": {
+              "candidateBasis": {
+                "controlHash": "ee4e27022e0d1529d11f91a7da69f845557a22aa776ba6950318f992134c03ec",
+                "historicalDelegationHash": "cd3e6451bce9a9ca7fb071b911c9b13dea849779437729263338a0d1de88a091",
+                "policy": {
+                  "authorizationId": "24410e8b-ff7a-4662-9959-a69f24c9cadc",
+                  "executor": {
+                    "id": "codex-cli",
+                    "model": "gpt-6-astra",
+                    "version": "0.160.1"
+                  },
+                  "responsibility": "writing"
+                },
+                "schema": "persistent-control/v1",
+                "scope": {
+                  "allowedTools": [
+                    "readContext",
+                    "candidateResult",
+                    "submitCandidate"
+                  ],
+                  "branchId": "4a71a7d4-7684-4c6b-8404-1bfbbbc8de65",
+                  "documentId": "492293ed-c426-4dcd-9de5-6c7bf3510b68",
+                  "expectedHead": null,
+                  "inputHash": "904708e9ed05121c17f27e42c9f2984be0d0d39807524a245455d3927bb87390",
+                  "projectId": "e27d6b70-8e20-4f54-b91f-f9a371adc7dd",
+                  "snapshotId": "d1b39b04-b44e-4526-aa7a-fac2eab60767",
+                  "toolId": "codex-writer"
+                }
+              },
+              "schema": "persistent-execution-control/v1",
+              "scope": {
+                "projectId": "e27d6b70-8e20-4f54-b91f-f9a371adc7dd",
+                "runId": "6b039905-fc07-44c3-bb53-aa118316b5cd",
+                "specHash": "1e0b17fbae54b3c8deadc77f48135e70a9de360dced33c1aaba658faa908de11"
+              }
+            },
+            "artifact": null,
+            "runtime": {
+              "attemptId": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+              "status": "failed",
+              "authorizationId": "24410e8b-ff7a-4662-9959-a69f24c9cadc",
+              "request": {
+                "attemptId": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                "binding": {
+                  "allowedTools": [
+                    "readContext",
+                    "candidateResult",
+                    "submitCandidate"
+                  ],
+                  "branchId": "4a71a7d4-7684-4c6b-8404-1bfbbbc8de65",
+                  "documentId": "492293ed-c426-4dcd-9de5-6c7bf3510b68",
+                  "expectedHead": null,
+                  "inputHash": "904708e9ed05121c17f27e42c9f2984be0d0d39807524a245455d3927bb87390",
+                  "projectId": "e27d6b70-8e20-4f54-b91f-f9a371adc7dd",
+                  "snapshotId": "d1b39b04-b44e-4526-aa7a-fac2eab60767",
+                  "toolId": "codex-writer"
+                },
+                "controlHash": "ee4e27022e0d1529d11f91a7da69f845557a22aa776ba6950318f992134c03ec",
+                "inputHash": "904708e9ed05121c17f27e42c9f2984be0d0d39807524a245455d3927bb87390",
+                "policy": {
+                  "authorizationId": "24410e8b-ff7a-4662-9959-a69f24c9cadc",
+                  "executor": {
+                    "id": "codex-cli",
+                    "model": "gpt-6-astra",
+                    "version": "0.160.1"
+                  },
+                  "responsibility": "writing"
+                },
+                "schema": "execution-submission/v1"
+              },
+              "admittedAt": 1792041863715,
+              "submittedAt": 1792041863923,
+              "settledAt": 1792041890244,
+              "usage": null,
+              "amount": null,
+              "diagnostic": "WRITING_NO_SUBMITTED_CANDIDATE",
+              "observation": null,
+              "partialObservation": null,
+              "delivery": null,
+              "events": [
+                {
+                  "sequence": 1,
+                  "command_id": "d506f2e1-1dcf-4b72-8b3b-80bf38e85d46",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "reserved",
+                  "payload": {
+                    "request": {
+                      "attemptId": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                      "binding": {
+                        "allowedTools": [
+                          "readContext",
+                          "candidateResult",
+                          "submitCandidate"
+                        ],
+                        "branchId": "4a71a7d4-7684-4c6b-8404-1bfbbbc8de65",
+                        "documentId": "492293ed-c426-4dcd-9de5-6c7bf3510b68",
+                        "expectedHead": null,
+                        "inputHash": "904708e9ed05121c17f27e42c9f2984be0d0d39807524a245455d3927bb87390",
+                        "projectId": "e27d6b70-8e20-4f54-b91f-f9a371adc7dd",
+                        "snapshotId": "d1b39b04-b44e-4526-aa7a-fac2eab60767",
+                        "toolId": "codex-writer"
+                      },
+                      "controlHash": "ee4e27022e0d1529d11f91a7da69f845557a22aa776ba6950318f992134c03ec",
+                      "inputHash": "904708e9ed05121c17f27e42c9f2984be0d0d39807524a245455d3927bb87390",
+                      "policy": {
+                        "authorizationId": "24410e8b-ff7a-4662-9959-a69f24c9cadc",
+                        "executor": {
+                          "id": "codex-cli",
+                          "model": "gpt-6-astra",
+                          "version": "0.160.1"
+                        },
+                        "responsibility": "writing"
+                      },
+                      "schema": "execution-submission/v1"
+                    },
+                    "status": "reserved"
+                  },
+                  "occurred_at": 1792041863715
+                },
+                {
+                  "sequence": 2,
+                  "command_id": "b07a4f94-3105-4eae-816d-814a80508133",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "admitControlledSubmission",
+                  "payload": {
+                    "inputHash": "904708e9ed05121c17f27e42c9f2984be0d0d39807524a245455d3927bb87390",
+                    "status": "unknown",
+                    "submissionAdmitted": true
+                  },
+                  "occurred_at": 1792041863923
+                },
+                {
+                  "sequence": 3,
+                  "command_id": "8122e592-4591-449a-a192-0bc5cd37f9e9",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "launchControlledSubmission",
+                  "payload": {
+                    "processId": 44943,
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041863940
+                },
+                {
+                  "sequence": 4,
+                  "command_id": "958e4499-0e7f-4581-9091-9a08a4562ec0",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041864589
+                },
+                {
+                  "sequence": 5,
+                  "command_id": "c696229d-66c9-4fbc-be91-9191770410de",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041865092
+                },
+                {
+                  "sequence": 6,
+                  "command_id": "174971d2-71b1-4cef-b395-80d8437ab541",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041865593
+                },
+                {
+                  "sequence": 7,
+                  "command_id": "192c90d0-655a-4665-8159-978e98a8b5d6",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041866094
+                },
+                {
+                  "sequence": 8,
+                  "command_id": "68c3421a-9410-4935-86cc-3d124364cd17",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041866595
+                },
+                {
+                  "sequence": 9,
+                  "command_id": "64461273-ecf3-4b80-8f59-f9cf91d33ced",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041867093
+                },
+                {
+                  "sequence": 10,
+                  "command_id": "e5363da5-09b0-4dd5-8e5c-97dd67fab68f",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041867591
+                },
+                {
+                  "sequence": 11,
+                  "command_id": "cfefc678-7f4e-47a4-bc0d-fbf709c1de5a",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041868091
+                },
+                {
+                  "sequence": 12,
+                  "command_id": "80c05776-215b-4c34-991e-c899a5169f51",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041868591
+                },
+                {
+                  "sequence": 13,
+                  "command_id": "29fefabd-8bd3-4c84-abb9-0c563d7fce7e",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041869092
+                },
+                {
+                  "sequence": 14,
+                  "command_id": "aed2603a-e86a-49a9-810e-9ee7819fbf69",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041869593
+                },
+                {
+                  "sequence": 15,
+                  "command_id": "6a8f6916-19a9-46c7-941a-940b54b1ebcf",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041870092
+                },
+                {
+                  "sequence": 16,
+                  "command_id": "bc22586e-63d0-4f65-a9bf-28086a952acd",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041870592
+                },
+                {
+                  "sequence": 17,
+                  "command_id": "b67b989a-e75b-4189-8b25-e8fd1368252f",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041871095
+                },
+                {
+                  "sequence": 18,
+                  "command_id": "f3b1b24c-b098-4c5b-90e4-7794f3f6b3a4",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041871596
+                },
+                {
+                  "sequence": 19,
+                  "command_id": "e8475b5f-2868-464d-a8ec-7ca2c4850a28",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041872099
+                },
+                {
+                  "sequence": 20,
+                  "command_id": "53e23504-9af0-4f52-9695-656d2b40be33",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041872600
+                },
+                {
+                  "sequence": 21,
+                  "command_id": "8ed400fa-b5ca-4d6c-904d-23c882876586",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041873100
+                },
+                {
+                  "sequence": 22,
+                  "command_id": "ba870f01-7589-4d21-91c9-33b1e68f6162",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041873598
+                },
+                {
+                  "sequence": 23,
+                  "command_id": "ed1889d4-6297-4800-bc9e-f54fe9e3552d",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041874102
+                },
+                {
+                  "sequence": 24,
+                  "command_id": "8cbcdeaf-9902-4269-8543-59dbed948a31",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041874602
+                },
+                {
+                  "sequence": 25,
+                  "command_id": "a8a33cdf-81c5-4196-a7cb-b75e2c41b69b",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041875101
+                },
+                {
+                  "sequence": 26,
+                  "command_id": "62888b48-5ca2-45ce-af35-1555666051df",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041875598
+                },
+                {
+                  "sequence": 27,
+                  "command_id": "b99d023a-f2ff-4295-bf36-79158bbec2fb",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041876099
+                },
+                {
+                  "sequence": 28,
+                  "command_id": "c99c84ed-c4fb-4868-9844-9b6272f2c5fd",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041876600
+                },
+                {
+                  "sequence": 29,
+                  "command_id": "f84bdc6d-fefe-4ed5-99f9-cfe4533cd362",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041877099
+                },
+                {
+                  "sequence": 30,
+                  "command_id": "c895d256-aec8-4d7d-a6a7-80a74433e691",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041877601
+                },
+                {
+                  "sequence": 31,
+                  "command_id": "05292f7d-a42c-491b-a813-c833f04eb426",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041878103
+                },
+                {
+                  "sequence": 32,
+                  "command_id": "a75a31f0-1f81-4b45-ab14-1906ff2a9188",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041878602
+                },
+                {
+                  "sequence": 33,
+                  "command_id": "c567fe4b-046c-46f3-b74d-e5f56e3f66d8",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041879105
+                },
+                {
+                  "sequence": 34,
+                  "command_id": "91dcf2a6-2736-482b-879e-33de006d71a0",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041879604
+                },
+                {
+                  "sequence": 35,
+                  "command_id": "27d2c7a7-66ef-48f3-a507-c1bbf5a1839e",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041880105
+                },
+                {
+                  "sequence": 36,
+                  "command_id": "0292b160-63b3-454f-899e-2f54cd3b6755",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041880606
+                },
+                {
+                  "sequence": 37,
+                  "command_id": "4a3e2cef-241e-4e14-a570-5988bd0166e1",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041881106
+                },
+                {
+                  "sequence": 38,
+                  "command_id": "990905e0-5815-460d-8562-ca70ea23f1d6",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041881607
+                },
+                {
+                  "sequence": 39,
+                  "command_id": "15d4d715-a3ef-4480-9a49-4ce83f0ef9fa",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041882107
+                },
+                {
+                  "sequence": 40,
+                  "command_id": "6dfe5738-b325-442b-8641-829782c95ace",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041882607
+                },
+                {
+                  "sequence": 41,
+                  "command_id": "61200023-3fb0-40f6-acc5-7edf41d2bf85",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041883107
+                },
+                {
+                  "sequence": 42,
+                  "command_id": "cf402b24-e64f-42f9-ad89-6887959012b4",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041883607
+                },
+                {
+                  "sequence": 43,
+                  "command_id": "fe61ce6d-3d4e-4f50-9e65-2da1d832e1dc",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041884107
+                },
+                {
+                  "sequence": 44,
+                  "command_id": "663a2920-7460-42a8-9a18-31f92dfde09e",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041884606
+                },
+                {
+                  "sequence": 45,
+                  "command_id": "9c4033a5-1a82-493a-9da4-d57a50d43e12",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041885108
+                },
+                {
+                  "sequence": 46,
+                  "command_id": "fa88730f-cfae-442f-bde7-e00855856149",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041885608
+                },
+                {
+                  "sequence": 47,
+                  "command_id": "5aee17ff-f4f7-477b-97bf-b137d61a9356",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041886108
+                },
+                {
+                  "sequence": 48,
+                  "command_id": "ea7676df-a4ee-42c3-93ff-68a279263d8a",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041886608
+                },
+                {
+                  "sequence": 49,
+                  "command_id": "1c0ff147-0e1f-4e27-bd59-746c3305bec8",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041887109
+                },
+                {
+                  "sequence": 50,
+                  "command_id": "bd090171-f067-4407-a148-0c7f6c42c384",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041887611
+                },
+                {
+                  "sequence": 51,
+                  "command_id": "40ce20ca-14ec-4bf8-aa42-8c3d41b08471",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041888112
+                },
+                {
+                  "sequence": 52,
+                  "command_id": "d70368c6-9bbe-46d1-8684-8b20ab8ae7ab",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041888612
+                },
+                {
+                  "sequence": 53,
+                  "command_id": "47813c68-c0d4-4f75-a371-183da39990da",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041889114
+                },
+                {
+                  "sequence": 54,
+                  "command_id": "4e284e15-0ff9-49e1-a18f-bdc194f39990",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041889617
+                },
+                {
+                  "sequence": 55,
+                  "command_id": "27aade64-2340-4f95-8ea8-3642979b8094",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "refreshControlledAttempt",
+                  "payload": {
+                    "status": "submitted"
+                  },
+                  "occurred_at": 1792041890119
+                },
+                {
+                  "sequence": 56,
+                  "command_id": "957503ca-d622-4409-8ffc-793effd4ad5b",
+                  "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+                  "kind": "recordControlledOutcome",
+                  "payload": {
+                    "amount": null,
+                    "diagnostic": "WRITING_NO_SUBMITTED_CANDIDATE",
+                    "status": "failed",
+                    "usage": null
+                  },
+                  "occurred_at": 1792041890244
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "command_id": "6b039905-fc07-44c3-bb53-aa118316b5cd",
+        "run_id": "6b039905-fc07-44c3-bb53-aa118316b5cd",
+        "work_id": "9976badf-67b5-4cfa-a25f-088d02b61dc7",
+        "attempt_id": null,
+        "kind": "createExecutionRun",
+        "payload": {
+          "basis": {
+            "candidateBasis": {
+              "controlHash": "ee4e27022e0d1529d11f91a7da69f845557a22aa776ba6950318f992134c03ec",
+              "historicalDelegationHash": "cd3e6451bce9a9ca7fb071b911c9b13dea849779437729263338a0d1de88a091",
+              "policy": {
+                "authorizationId": "24410e8b-ff7a-4662-9959-a69f24c9cadc",
+                "executor": {
+                  "id": "codex-cli",
+                  "model": "gpt-6-astra",
+                  "version": "0.160.1"
+                },
+                "responsibility": "writing"
+              },
+              "schema": "persistent-control/v1",
+              "scope": {
+                "allowedTools": [
+                  "readContext",
+                  "candidateResult",
+                  "submitCandidate"
+                ],
+                "branchId": "4a71a7d4-7684-4c6b-8404-1bfbbbc8de65",
+                "documentId": "492293ed-c426-4dcd-9de5-6c7bf3510b68",
+                "expectedHead": null,
+                "inputHash": "904708e9ed05121c17f27e42c9f2984be0d0d39807524a245455d3927bb87390",
+                "projectId": "e27d6b70-8e20-4f54-b91f-f9a371adc7dd",
+                "snapshotId": "d1b39b04-b44e-4526-aa7a-fac2eab60767",
+                "toolId": "codex-writer"
+              }
+            },
+            "schema": "persistent-execution-control/v1",
+            "scope": {
+              "projectId": "e27d6b70-8e20-4f54-b91f-f9a371adc7dd",
+              "runId": "6b039905-fc07-44c3-bb53-aa118316b5cd",
+              "specHash": "1e0b17fbae54b3c8deadc77f48135e70a9de360dced33c1aaba658faa908de11"
+            }
+          },
+          "result": {
+            "attemptId": null,
+            "candidateId": null,
+            "executionPermission": "none",
+            "leaseUntil": null,
+            "runId": "6b039905-fc07-44c3-bb53-aa118316b5cd",
+            "status": "ready",
+            "workId": "9976badf-67b5-4cfa-a25f-088d02b61dc7",
+            "workerId": null
+          }
+        },
+        "occurred_at": 1792041863709
+      },
+      {
+        "sequence": 2,
+        "command_id": "d506f2e1-1dcf-4b72-8b3b-80bf38e85d46",
+        "run_id": "6b039905-fc07-44c3-bb53-aa118316b5cd",
+        "work_id": "9976badf-67b5-4cfa-a25f-088d02b61dc7",
+        "attempt_id": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+        "kind": "claimExecutionWork",
+        "payload": {
+          "basis": {
+            "candidateBasis": {
+              "controlHash": "ee4e27022e0d1529d11f91a7da69f845557a22aa776ba6950318f992134c03ec",
+              "historicalDelegationHash": "cd3e6451bce9a9ca7fb071b911c9b13dea849779437729263338a0d1de88a091",
+              "policy": {
+                "authorizationId": "24410e8b-ff7a-4662-9959-a69f24c9cadc",
+                "executor": {
+                  "id": "codex-cli",
+                  "model": "gpt-6-astra",
+                  "version": "0.160.1"
+                },
+                "responsibility": "writing"
+              },
+              "schema": "persistent-control/v1",
+              "scope": {
+                "allowedTools": [
+                  "readContext",
+                  "candidateResult",
+                  "submitCandidate"
+                ],
+                "branchId": "4a71a7d4-7684-4c6b-8404-1bfbbbc8de65",
+                "documentId": "492293ed-c426-4dcd-9de5-6c7bf3510b68",
+                "expectedHead": null,
+                "inputHash": "904708e9ed05121c17f27e42c9f2984be0d0d39807524a245455d3927bb87390",
+                "projectId": "e27d6b70-8e20-4f54-b91f-f9a371adc7dd",
+                "snapshotId": "d1b39b04-b44e-4526-aa7a-fac2eab60767",
+                "toolId": "codex-writer"
+              }
+            },
+            "schema": "persistent-execution-control/v1",
+            "scope": {
+              "projectId": "e27d6b70-8e20-4f54-b91f-f9a371adc7dd",
+              "runId": "6b039905-fc07-44c3-bb53-aa118316b5cd",
+              "specHash": "1e0b17fbae54b3c8deadc77f48135e70a9de360dced33c1aaba658faa908de11"
+            }
+          },
+          "result": {
+            "attemptId": "08567c66-97e2-4d1e-a38f-1c75ee6a7e77",
+            "candidateId": null,
+            "executionPermission": "none",
+            "leaseUntil": 1792042163714,
+            "runId": "6b039905-fc07-44c3-bb53-aa118316b5cd",
+            "status": "running",
+            "workId": "9976badf-67b5-4cfa-a25f-088d02b61dc7",
+            "workerId": "codex-writing-host"
+          }
+        },
+        "occurred_at": 1792041863714
+      }
+    ],
+    "executionPermission": "none"
+  },
+  "candidate": null,
+  "revision": null,
+  "privateResultHash": "4d26d2cd4941c52186ef322d0d32e0cd454b882c62fb8584b091022215706a69",
+  "error": {
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'failed'\n- 'succeeded'\n\n    at file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/ar01/s0/real.mjs:36:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+  },
+  "usage": null,
+  "amount": null
+}

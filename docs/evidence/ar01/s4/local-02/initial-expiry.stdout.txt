@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "afterReentry": {
+    "mainHidden": false,
+    "projectId": "942bc23a-142d-4009-9613-16d8176f1d4f",
+    "objectId": "b73f04ad-4a68-4117-9ca4-aa390058f681",
+    "revisionId": "ea0594d6-4a10-40bb-8e8a-851510cf5d55",
+    "saveDisabled": true,
+    "editorReadOnly": false,
+    "editorText": "首次载入到期后仍须进入这份准确文稿",
+    "ready": "true"
+  }
+}

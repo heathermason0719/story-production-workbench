@@ -1,4 +1,4 @@
-import { readWorkspacePolicy } from './workspace.mjs';
+import { readWorkspacePolicy } from './workspace-policy.mjs';
 import { openCreatorTools } from './creator-tools.mjs';
 import { createInterface } from 'node:readline';
 // A private, owner-only launcher configuration fixes the project/target/snapshot.

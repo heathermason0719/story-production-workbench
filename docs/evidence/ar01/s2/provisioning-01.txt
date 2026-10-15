@@ -1,0 +1,66 @@
+TAP version 13
+# (node:45916) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: empty library provisioning preserves human idea and an empty first target; same name is not identity
+ok 1 - empty library provisioning preserves human idea and an empty first target; same name is not identity
+  ---
+  duration_ms: 78.917343
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at intent-recorded resumes original commands without duplicates
+ok 2 - provisioning interruption at intent-recorded resumes original commands without duplicates
+  ---
+  duration_ms: 37.244069
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at project-created resumes original commands without duplicates
+ok 3 - provisioning interruption at project-created resumes original commands without duplicates
+  ---
+  duration_ms: 38.768849
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at branch-created resumes original commands without duplicates
+ok 4 - provisioning interruption at branch-created resumes original commands without duplicates
+  ---
+  duration_ms: 40.227815
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at intent-created resumes original commands without duplicates
+ok 5 - provisioning interruption at intent-created resumes original commands without duplicates
+  ---
+  duration_ms: 44.594649
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at idea-saved resumes original commands without duplicates
+ok 6 - provisioning interruption at idea-saved resumes original commands without duplicates
+  ---
+  duration_ms: 45.698584
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at target-created resumes original commands without duplicates
+ok 7 - provisioning interruption at target-created resumes original commands without duplicates
+  ---
+  duration_ms: 46.938065
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at before-connect resumes original commands without duplicates
+ok 8 - provisioning interruption at before-connect resumes original commands without duplicates
+  ---
+  duration_ms: 47.279242
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at connected resumes original commands without duplicates
+ok 9 - provisioning interruption at connected resumes original commands without duplicates
+  ---
+  duration_ms: 45.879824
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 571.227063

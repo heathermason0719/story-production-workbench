@@ -1,0 +1,73 @@
+TAP version 13
+# (node:41006) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: direct v1 contract: drafts, immutable versions, exact forks and independent review share authority
+not ok 1 - direct v1 contract: drafts, immutable versions, exact forks and independent review share authority
+  ---
+  duration_ms: 22.554536
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-application.test.mjs:30:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'b0d18318-bec0-4075-be0f-f72f527f0d55'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'b0d18318-bec0-4075-be0f-f72f527f0d55'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-application.test.mjs:32:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: direct v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+ok 2 - direct v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+  ---
+  duration_ms: 41.181823
+  type: 'test'
+  ...
+# Subtest: http v1 contract: drafts, immutable versions, exact forks and independent review share authority
+not ok 3 - http v1 contract: drafts, immutable versions, exact forks and independent review share authority
+  ---
+  duration_ms: 45.301974
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-application.test.mjs:30:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT_FOUND'
+  code: 'NOT_FOUND'
+  stack: |-
+    file:///Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-application.test.mjs:23:284
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-application.test.mjs:32:19)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: http v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+not ok 4 - http v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+  ---
+  duration_ms: 26.325234
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-application.test.mjs:55:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT_FOUND'
+  code: 'NOT_FOUND'
+  stack: |-
+    file:///Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-application.test.mjs:23:284
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-application.test.mjs:57:17)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 312.023603

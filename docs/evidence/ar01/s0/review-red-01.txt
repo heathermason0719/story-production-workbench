@@ -1,0 +1,69 @@
+TAP version 13
+# (node:44358) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: managed result query requires its own action even before a candidate exists
+not ok 1 - managed result query requires its own action even before a candidate exists
+  ---
+  duration_ms: 65.713647
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/controlled-creator.test.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/controlled-creator.test.mjs:19:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: empty first draft cannot silently expand into a continuous plan or replace a new head
+ok 2 - empty first draft cannot silently expand into a continuous plan or replace a new head
+  ---
+  duration_ms: 41.586802
+  type: 'test'
+  ...
+# Subtest: managed MCP submission persists through P2 once and recovers the same outcome after bridge recreation
+ok 3 - managed MCP submission persists through P2 once and recovers the same outcome after bridge recreation
+  ---
+  duration_ms: 79.722077
+  type: 'test'
+  ...
+# Subtest: managed output arriving after takeover is durable late output, never a candidate or selection
+ok 4 - managed output arriving after takeover is durable late output, never a candidate or selection
+  ---
+  duration_ms: 59.573267
+  type: 'test'
+  ...
+# (node:44359) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: empty target first delegation uses a persistent contract and human idea, never a fake baseline or relaxed redelegation
+ok 5 - empty target first delegation uses a persistent contract and human idea, never a fake baseline or relaxed redelegation
+  ---
+  duration_ms: 58.945122
+  type: 'test'
+  ...
+# Subtest: MCP transport exposes only bound writing capabilities and rejects forged authority
+not ok 6 - MCP transport exposes only bound writing capabilities and rejects forged authority
+  ---
+  duration_ms: 93.010191
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/creator-bridge.test.mjs:23:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot read properties of null (reading 'protocolVersion')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Server.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/src/creator-bridge.mjs:43:111)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 4
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 404.369344

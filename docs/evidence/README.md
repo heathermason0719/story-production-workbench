@@ -799,6 +799,29 @@ python3 -B docs/evidence/verify.py
 
 新证据定位到固定单目标JSONL直开Core、continue无请求键/内存后继绑定、落账响应丢失查询缺口、writing mock边界和作品初始化/便捷重入缺口。官方MCP、非交互和app-server文档的已核对URL及限制写入记录；没有读取凭据、启动MCP/app-server、验证Desktop或调用真实模型。20份基线hash用于定位设计依据，后续设计文档更新不改这份研究快照。
 
-方案唯一入口为[delivery合并Goal](../delivery.md#ar-01与真实codex写作的合并goal)，[architecture](../architecture.md#ar-01真实写作接入增量设计)负责接缝选择，[domain](../domain.md#ar-01合并写作增量合同待评审)只保存拟议合同，A23增量说明范围理由。当前完成的是设计，S0～S4、原AR-01 gate、新增W gate及一天真人体验均未执行；E44的47项测试/13组观察保持历史，不算本轮复验。验证仅按文档任务运行差异与本地链接/供体检查，原历史结果不覆盖。
+方案唯一入口为[delivery合并Goal](../delivery.md#ar-01与真实codex写作的合并goal)，[architecture](../architecture.md#ar-01真实写作接入增量设计)负责接缝选择，[domain](../domain.md#ar-01合并写作增量合同)保存合同，A23增量说明范围理由。E45当时完成的是设计，S0～S4、原AR-01 gate、新增W gate及一天真人体验均未执行；E44的47项测试/13组观察保持历史，不算本轮复验。验证仅按文档任务运行差异与本地链接/供体检查，原历史结果不覆盖。
 
 [最终治理输出](architecture-decoupling/writing-design-01/governance-final.json)检查1106处本地文件链接，无坏链接；整体exit 1仍为供体`.DS_Store`的hash/mtime及两份ZIP未列于旧清单的差异。此次未改供体或重写历史基线，不宣称完整供体保全PASS。
+
+
+## E46 AR-01与真实Codex写作工程交付
+
+[最终封箱](ar01/s4/seal-04.json)绑定当前实现、合同、测试、验收脚本与逐项gate证据，原AR-01-01～06及W-01～08共14项工程PASS。application/creatorBridge/realWriting/recovery为PASS，experienceReady=true，humanDay=not_started；本轮停止于S4，不启动AR-02其余、AR-03/04、UX-03/04、媒体或真人质量验收。日常使用见[README](../../README.md#使用入口)，机制取舍见[A24](../DECISIONS.md#a24-真实写作采用原生工具循环与唯一受控接收)。
+
+| 阶段 | 当前证据与覆盖 |
+|---|---|
+| S0 实际工具接缝 | [空head真实首稿](ar01/s0/real-02.json)、[身份及OS隔离九项负例](ar01/s0/qualification-01.json)、[首稿/接收回归](ar01/s0/review-green-02.txt)。实际CLI发起initialize/tools/list/read_context/submit_candidate/candidate_result，独立Core核同一正文/候选/来源；首稿使用持久项目合同和准确人写想法，没有伪造startRevision或放宽delegate。 |
+| S1 独立应用合同 | [直接/HTTP契约测试](../../tests/workspace-application.test.mjs)、[全套714项](ar01/s4/full-02.txt)、[三项漏守卫变异](ar01/s4/local-02/mutations/results.json)。显式Context、版本化Writing/Review/WorkspaceRead、原URL兼容与同一人审；构造不启动worker，无第二库。 |
+| S2 初始化与独立前端 | [八处初始化中断/重放](ar01/s2/provisioning-01.txt)、[新Chrome双形态](ar01/s4/local-02/new-frontend/results.json)、[会话/丢响应/重入](ar01/s4/local-02/lifecycle/results.json)、[最终导航定序回归](ar01/s4/navigation-green-01/results.json)。旧权限不升级，mock根隔离；正式页面仅加载新控制器/API adapter，普通动作无UUID/配置搬运。 |
+| S3 真正写作 | [9次实际调用与双作品](ar01/s3/real-02/results.json)，逐次call-01～09关联CLI可执行文件/有效配置、可观测模型身份、准确快照、协议、提交requestId、原收据和独立Revision。短片大纲/人物/剧本/台词/文字分镜、接管后两轮真实返修、连载第十二集局部及准确相邻材料成立；保存/批准/采用分离，旧版另写保留，未产生Shot/AV/媒体事实。 |
+| S4 工程封箱 | [全套行为](ar01/s4/full-02.txt)、[五项smoke/原UX-01四专项/UX-02b完整Chrome/新界面](ar01/s4/local-02/results.json)、[四组实际成果恢复](ar01/s4/recovery-05/results.json)、[双击入口/强退重开/停止](ar01/s4/entry-02/results.json)。双作品各55表、短片9与连载3个blob及20/9项查询恢复前全等；禁原根/禁外网的恢复服务由隔离外Chrome仅经localhost访问，后续编辑、独立人审、旧新界面交替保存通过。旧成员/桥凭据失效、私有配置不入备份，无自动模型调用。 |
+
+实际授权为当前ChatGPT账户的本机绑定（公开只留账户hash）、Codex CLI 0.160.1、gpt-6-astra/max、仅本轮合成想法/生成文字/返修反馈；16次受管启动/并发1/每次256 KiB输入与64 KiB正文/工程交付或七天先到。实际共11次启动：S0两次（首次协议执行不完整、第二次首稿成功），S3九次有效写作。封箱逐次补录CLI实际可得totalTokens；输入/缓存/输出拆分及金额未知时为null，不将CLI内部请求数或金额称为硬封顶。私有原始协议/CLI记录与本机库保留在忽略目录；公开只含获准合成材料、必要身份/事实hash与工程截图。
+
+原S3绑定保持原样。S4现场重开暴露busy操作期间切换作品被忽略的导航竞态，[红例](ar01/s4/navigation-red-02/results.json)与绿例验证修复。产品差分严格仅三处导航禁用状态，所有src、tests、API、真实执行、协议、控制与接收文件仍与S3相同；独立评审确认不影响已完成的九次真实生成。当前新目标已重跑完整规定Chrome合同、普通入口和四组恢复；封箱`sourceEvolution`同时保存旧/新hash及沿用理由，不声称旧S3全文件散列等于新目标，也不重发成功调用。
+
+失败与修复均保全：S0 [real-01](ar01/s0/real-01.json)握手后缺必要code-mode-host，沿默认拒绝沙箱只放行该固定CLI同包宿主后实际工具调用成立；null协议参数和候选查询权限的评审缺陷有红/绿例。S2修复历史写法误走主写法、到期清掉未确认请求键、已有人工首稿却缺基础合同三项评审发现并独立复核。S3 [real-01](ar01/s3/real-01/results.json)首份正文已入库，但证据只取前200事件漏收据；分页核验原协议和Core后复用该成功任务，未重复生成。全套首次[full-01](ar01/s4/full-01.txt)高并行ffmpeg合成超时，独立相关回归及并发2的完整714项重跑通过，没有修改产品或跳用例。恢复[01](ar01/s4/recovery-01/results.json)/[02](ar01/s4/recovery-02/results.json)为Chrome在隔离内的Unix IPC/CDP限制；改用原有的隔离服务加外部Chrome方式，未放宽原根和IP限制。[03](ar01/s4/recovery-03/results.json)为脚本误要求未修改正文的保存按钮可用；[04](ar01/s4/recovery-04/results.json)通过后，最终UI修复再以05复验。原生[entry-01](ar01/s4/entry-01/results.json)保留导航竞态发现，entry-02通过。其余开发和首次断言失败仍留原目录，不覆盖为成功。
+
+验证范围依据AR-01合并合同：schema/事务/锁/sidecar/lease/备份机制未改；当前全套覆盖原P1草稿/协作和媒体Review消费者，另补八进程同键、两会话CAS、重连/切目标、撤销/晚到、收据/事件失败与初始化故障。没有重复P0百轮、完整P1f/P2i，也不将其历史PASS冒充本轮已运行。工程人审是自动化成员操作，不代替真人决定；历史分叉当前只供人工编辑，Codex入口明确绑定原写法。未确认浏览器缓冲不算权威备份，远程身份/60集质量/真人长期体验保持原边界。
+
+[本轮治理校验](ar01/s4/governance-02.json)核对本地文件链接与供体快照。既有供体根`.DS_Store`的hash/mtime及两份ZIP未列于旧清单的差异继续保留，不宣称完整供体保全通过；未修改供体或历史基线。旧E13～E45结果不改写。

@@ -1,0 +1,64 @@
+TAP version 13
+# (node:51196) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: direct v1 contract: drafts, immutable versions, exact forks and independent review share authority
+ok 1 - direct v1 contract: drafts, immutable versions, exact forks and independent review share authority
+  ---
+  duration_ms: 175.501574
+  type: 'test'
+  ...
+# Subtest: direct v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+ok 2 - direct v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+  ---
+  duration_ms: 50.40629
+  type: 'test'
+  ...
+# Subtest: http v1 contract: drafts, immutable versions, exact forks and independent review share authority
+ok 3 - http v1 contract: drafts, immutable versions, exact forks and independent review share authority
+  ---
+  duration_ms: 277.705803
+  type: 'test'
+  ...
+# Subtest: http v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+ok 4 - http v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+  ---
+  duration_ms: 67.135701
+  type: 'test'
+  ...
+# (node:51197) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: operator empty-library path, explicit creation permission and fresh launcher reentry share the original facts
+ok 5 - operator empty-library path, explicit creation permission and fresh launcher reentry share the original facts
+  ---
+  duration_ms: 656.934641
+  type: 'test'
+  ...
+# (node:51198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: writing application prepares first empty target through persistent contract; launch remains separate and replay binds exact input
+ok 6 - writing application prepares first empty target through persistent contract; launch remains separate and replay binds exact input
+  ---
+  duration_ms: 101.295818
+  type: 'test'
+  ...
+# Subtest: writing application rejects old edit authority, arbitrary executor, source changes and empty redelegation bypass
+ok 7 - writing application rejects old edit authority, arbitrary executor, source changes and empty redelegation bypass
+  ---
+  duration_ms: 86.691924
+  type: 'test'
+  ...
+# Subtest: another first target preserves prior default rules and partial preparation replays original control records
+ok 8 - another first target preserves prior default rules and partial preparation replays original control records
+  ---
+  duration_ms: 88.584118
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 870.503508

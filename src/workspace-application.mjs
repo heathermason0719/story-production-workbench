@@ -1,0 +1,135 @@
+import { keys, id, fail, newId } from './contracts.mjs';
+
+export const WRITING_API_VERSION='workbench/writing/v1';
+export const writingCapabilities=Object.freeze({
+  listProjects:'read',listDocuments:'read',readDocument:'read',readOverview:'read',readReading:'read',
+  saveDraft:'edit',retainVersion:'edit',saveRevision:'edit',forkFromRevision:'edit',
+  orderEpisode:'organize',organizeDocument:'organize',prepareReview:'requested-review-action',
+  answerReview:'original-context',reviewOutcome:'read-own-decision',inspectSession:'read',
+  createProject:'local-operator',createDocument:'createWriting',createEpisode:'createWriting',
+  readWritingState:'read',readWritingOutcome:'read',prepareWriting:'controlAgent+executeAgent',startWriting:'executeAgent',takeoverWriting:'controlAgent',recoverWriting:'executeAgent'
+});
+
+// The assembly supplies one Core and a trusted human-confirmation factory.
+// Constructing this application neither opens a DB nor starts any worker.
+// Contexts are unforgeable object capabilities, not client-supplied actor DTOs.
+export function createWorkspaceApplication({core,reviewHost,provisionProject,writingService}) {
+  const contexts=new Map(),pending=new Map();
+  function requireContext(context){const identity=contexts.get(context);if(!identity)fail('TRUSTED_CONTEXT_REQUIRED');return identity;}
+  function entry(context,projectId){id(projectId);const e=requireContext(context).entries.get(projectId);if(!e)fail('PROJECT_NOT_ALLOWED');core.queryForMember({projectId,type:'project'},e.session);return e;}
+  function scope(context,p){const e=entry(context,p.projectId);id(p.objectId);core.query({projectId:p.projectId,type:'document',objectId:p.objectId});return e;}
+  const allow=(e,action)=>{if(!e.actions.includes(action))fail('ACTION_NOT_ALLOWED');};
+  const command=(e,type,payload,commandId=newId())=>({projectId:e.projectId,commandId,type,expectedVersion:null,payload});
+  function cancel(reviewId){const r=pending.get(reviewId);if(!r)return;clearTimeout(r.timer);pending.delete(reviewId);r.release('');}
+  function reviewOutcome(context,p){
+    keys(p,['projectId','commandId','objectId','revisionId'],['projectId','commandId','objectId','revisionId']);
+    for(const k of ['commandId','objectId','revisionId'])id(p[k]);const e=scope(context,p);
+    let after=0;
+    for(;;){
+      const events=core.query({projectId:e.projectId,type:'events',after,limit:200}),event=events.find(x=>x.commandId===p.commandId);
+      if(event){
+        const decision=core.query({projectId:e.projectId,type:'reviewHistory',branchId:e.branchId,objectId:p.objectId}).find(d=>d.decisionId===event.result.decisionId&&d.revisionId===p.revisionId&&d.actorId===e.actorId);
+        if(!decision)fail('ACTION_NOT_ALLOWED');return {applied:true,action:decision.action,decisionId:decision.decisionId};
+      }
+      if(events.length<200)return {applied:false};after=events.at(-1).sequence;
+    }
+  }
+  async function invoke(context,request){
+    requireContext(context);keys(request,['version','method','input'],['version','method','input'],'INVALID_APPLICATION_REQUEST');
+    if(request.version!==WRITING_API_VERSION)fail('UNSUPPORTED_APPLICATION_VERSION');
+    const {method,input:p}=request,{actorId,entries}=requireContext(context);
+    if(method==='inspectSession'){
+      const identity=requireContext(context);
+      keys(p,[],[]);return {actorId,canCreateProject:identity.operator===true,authorityExpiresAt:identity.authorityExpiresAt??null,projects:[...entries.values()].map(e=>{
+        try{return {projectId:e.projectId,actions:e.actions,...reviewHost(e,()=>{}).inspectReviewSession(e.projectId,e.session)};}
+        catch(error){return {projectId:e.projectId,actions:e.actions,invalid:true,code:error.code??'INVALID_MEMBER_SESSION'};}
+      })};
+    }
+    if(method==='listProjects'){
+      if(requireContext(context).authorityExpiresAt<=Date.now())fail('SESSION_EXPIRED');
+      keys(p,[],[]);return [...entries.values()].map(e=>({project:core.queryForMember({projectId:e.projectId,type:'project'},e.session),branch:core.query({projectId:e.projectId,type:'branch',branchId:e.branchId}),member:e.members.find(m=>m.actorId===actorId),actions:e.actions}));
+    }
+    if(method==='createProject'){
+      const identity=requireContext(context);
+      if(!identity.operator||typeof provisionProject!=='function')fail('PROJECT_PROVISIONING_DENIED');
+      if(identity.authorityExpiresAt<=Date.now())fail('SESSION_EXPIRED');
+      return provisionProject(p,actorId);
+    }
+    if(['createDocument','createEpisode'].includes(method)){
+      const fields=['projectId','commandId','name',...(method==='createDocument'?['purpose','episodeId']:['position'])];
+      keys(p,fields,fields);const e=entry(context,p.projectId);allow(e,'createWriting');
+      const {projectId,commandId,...payload}=p;
+      return core.executeHumanOrganization(command(e,method,payload,commandId),e.session);
+    }
+    if(['readWritingState','readWritingOutcome','prepareWriting','startWriting','takeoverWriting','recoverWriting'].includes(method)){
+      if(!writingService)fail('WRITING_RUNTIME_NOT_CONFIGURED');
+      return writingService.invoke(method,p,scope(context,p));
+    }
+    if(method==='listDocuments'){
+      keys(p,['projectId'],['projectId']);entry(context,p.projectId);return {documents:core.query({...p,type:'documents'}),episodes:core.query({...p,type:'episodes'})};
+    }
+    if(['readOverview','readReading'].includes(method)){
+      keys(p,['projectId'],['projectId']);const e=entry(context,p.projectId);
+      return core.query({...p,type:method==='readOverview'?'workspaceOverview':'workspaceReading',branchId:e.branchId});
+    }
+    if(['orderEpisode','organizeDocument'].includes(method)){
+      const ordering=method==='orderEpisode',fields=['projectId','objectId','commandId','expectedVersion',...(ordering?['position']:['purpose','episodeId'])];
+      keys(p,fields,fields);const e=entry(context,p.projectId);allow(e,'organize');
+      const {projectId,commandId,expectedVersion,...payload}=p;
+      return core.executeHumanOrganization({projectId:e.projectId,commandId,expectedVersion,type:method,payload},e.session);
+    }
+    if(method==='readDocument'){
+      keys(p,['projectId','objectId'],['projectId','objectId']);const e=scope(context,p);
+      return core.queryForMember({...p,type:'workspaceDocument',branchId:e.branchId},e.session);
+    }
+    if(['saveDraft','retainVersion','forkFromRevision'].includes(method)){
+      const type={saveDraft:'saveDraft',retainVersion:'saveDraftVersion',forkFromRevision:'createDirection'}[method];
+      const fields=['projectId','objectId','commandId',...(type==='createDirection'?['sourceRevisionId','name']:['branchId','expectedDraftVersion',...(type==='saveDraft'?['baseRevisionId','text']:[])])];
+      keys(p,fields,fields);const e=scope(context,p);allow(e,'edit');const {projectId,commandId,...payload}=p;
+      return core.executeHumanRevision(command(e,type,{...payload,homeBranchId:e.branchId},commandId),e.session);
+    }
+    if(method==='saveRevision'){
+      keys(p,['projectId','objectId','commandId','expectedHead','text'],['projectId','objectId','commandId','expectedHead','text']);const e=scope(context,p);allow(e,'edit');id(p.commandId);
+      if(p.expectedHead!==null)id(p.expectedHead);
+      const base=p.expectedHead?core.query({projectId:e.projectId,type:'revision',revisionId:p.expectedHead}):null;
+      if(base&&base.objectId!==p.objectId)fail('REVISION_OBJECT_MISMATCH');
+      const inputs=base?.inputs.map(({objectId,revisionId,role})=>({objectId,revisionId,role}))??[];
+      return core.executeHumanRevision(command(e,'createRevision',{objectId:p.objectId,branchId:e.branchId,expectedHead:p.expectedHead,parentRevisionIds:p.expectedHead?[p.expectedHead]:[],content:{schema:'text/v1',text:p.text},inputs},p.commandId),e.session);
+    }
+    if(method==='reviewOutcome')return reviewOutcome(context,p);
+    if(method==='prepareReview'){
+      keys(p,['projectId','objectId','revisionId','expectedSelection','reason','action','baseline','commandId'],['projectId','objectId','revisionId','expectedSelection','reason','action']);const e=scope(context,p);
+      if(p.commandId!==undefined){
+        id(p.commandId);let after=0;
+        for(;;){const rows=core.query({projectId:e.projectId,type:'events',after,limit:200}),event=rows.find(x=>x.commandId===p.commandId);
+          if(event){if(event.result.actorId!==e.actorId)fail('ACTION_NOT_ALLOWED');fail('REVIEW_ALREADY_APPLIED');}
+          if(rows.length<200)break;after=rows.at(-1).sequence;
+        }
+      }
+      if(!['approveRevision','adoptRevision','rejectRevision'].includes(p.action))fail('INVALID_REVIEW_ACTION');
+      allow(e,p.action==='rejectRevision'?'approveRevision':p.action);
+      if(pending.size>=32)fail('TOO_MANY_PENDING_REVIEWS');
+      const c=command(e,p.action,{branchId:e.branchId,objectId:p.objectId,revisionId:p.revisionId,expectedSelection:p.expectedSelection,baseline:p.baseline??'current',reason:p.reason},p.commandId);
+      const reviewId=newId();let view,challenge,release;
+      const host=reviewHost(e,(v,c)=>{view=v;challenge=c;return new Promise(resolve=>{release=resolve;});});
+      const completion=host.confirmReview(c,e.session).then(approvalToken=>host.execute({...c,approvalToken}));completion.catch(()=>{});
+      if(!view)return await completion;
+      const timer=setTimeout(()=>cancel(reviewId),5*60*1000);timer.unref();
+      pending.set(reviewId,{release,completion,timer,context});return {reviewId,view,challenge};
+    }
+    if(method==='answerReview'){
+      keys(p,['reviewId','answer'],['reviewId','answer']);id(p.reviewId);
+      if(typeof p.answer!=='string'||p.answer.length>100)fail('INVALID_COMMAND');
+      const review=pending.get(p.reviewId);if(!review||review.context!==context)fail('REVIEW_NOT_PENDING');
+      pending.delete(p.reviewId);clearTimeout(review.timer);review.release(p.answer);return await review.completion;
+    }
+    fail('NOT_FOUND');
+  }
+  return Object.freeze({version:WRITING_API_VERSION,capabilities:writingCapabilities,
+    createContext:identity=>{const context=Object.freeze({});contexts.set(context,{actorId:identity.actorId,operator:identity.operator===true,authorityExpiresAt:identity.authorityExpiresAt,entries:new Map([...identity.entries].map(([id,e])=>[id,structuredClone(e)]))});return context;},
+    attachProject:(actorId,e)=>{for(const value of contexts.values())if(value.actorId===actorId)value.entries.set(e.projectId,structuredClone(e));},
+    authorizedEntry:entry,invoke,
+    releaseContext:context=>{for(const [id,r]of pending)if(r.context===context)cancel(id);contexts.delete(context);},
+    close:()=>{for(const id of pending.keys())cancel(id);contexts.clear();}
+  });
+}

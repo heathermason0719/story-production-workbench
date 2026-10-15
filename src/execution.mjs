@@ -129,9 +129,13 @@ export function fresh(db,b,allowTargetConflict=false) {
   }
   if(!allowTargetConflict&&state(db,b.branchId,b.documentId).head!==b.expectedHead)fail('STALE_EXECUTION_INPUT',{documentId:b.documentId});
 }
-function planSupported(s,b) {
+function planSupported(s,b,spec) {
   if(s.materials.some(m=>m.status!=='included'||m.representation.type!=='full')||new Set(s.materials.map(m=>m.reference.documentId)).size!==s.materials.length)fail('UNSUPPORTED_EXECUTION_CONTEXT');
   const target=s.materials.find(m=>m.reference.documentId===b.documentId);
+  // A first draft has no target Revision to include. It is a bounded single
+  // work item under the same persistent control/material checks. Its output
+  // cannot silently enter a continuous plan's previously authorized sources.
+  if(b.expectedHead===null&&!target&&spec.maxIterations===1)return;
   if(!target||target.baseline!=='exploration'||target.reference.revisionId!==b.expectedHead)fail('UNSUPPORTED_EXECUTION_CONTEXT');
 }
 function workReceipt(w,a) {return {runId:w.run_id,workId:w.id,attemptId:a?.id??null,workerId:a?.worker_id??null,
@@ -158,7 +162,7 @@ function event(db,c,auth,result,now) {
 export function executeExecution(db,c,host,auth,dispatch) {
   const p=c.payload,now=Date.now(),run=auth.run;let w=auth.work,a=auth.attempt,result;
   if(c.type==='createExecutionRun') {
-    const b=run.spec.binding;planSupported(auth.authorization.snapshot,b);fresh(db,b);
+    const b=run.spec.binding;planSupported(auth.authorization.snapshot,b,run.spec);fresh(db,b);
     db.prepare('INSERT INTO execution_runs VALUES (?,?,?,?,?)').run(run.runId,c.commandId,canonical(run.spec),hash(canonical(run.spec)),'open');
     w=insertWork(db,run,b,1);result=workReceipt(w);
   } else if(c.type==='advanceExecutionRun') {
@@ -178,7 +182,7 @@ export function executeExecution(db,c,host,auth,dispatch) {
       const snapshot=dispatch(command(c.projectId,'createContextSnapshot',request));
       const next={...b,snapshotId:snapshot.snapshotId,inputHash:snapshot.inputHash,expectedHead:previous.revisionId};
       const newAuth=authorizeBinding(db,host.control,run,next,c.type);auth.basis=newAuth.basis;
-      planSupported(newAuth.authorization.snapshot,next);fresh(db,next);
+      planSupported(newAuth.authorization.snapshot,next,run.spec);fresh(db,next);
       w=insertWork(db,run,next,w.ordinal+1,previous.candidateId);result=workReceipt(w);
     }
   } else if(c.type==='reconcileExecutionWork') {
@@ -276,7 +280,7 @@ export function validateExecutionFacts(rows,projectId) {
     for(const [i,w] of works.entries()) {
       const b=JSON.parse(w.binding);validateAgentBinding(b);
       const sr=rows.context_snapshots.find(s=>s.id===w.snapshot_id);if(!sr)bad();
-      const s=decodeContext(sr,projectId);planSupported(s,b);
+      const s=decodeContext(sr,projectId);planSupported(s,b,run.spec);
       if(w.ordinal!==i+1||b.snapshotId!==sr.id||b.inputHash!==s.inputHash||b.branchId!==run.spec.binding.branchId||b.documentId!==run.spec.binding.documentId||b.toolId!==run.spec.binding.toolId||canonical(b.allowedTools)!==canonical(run.spec.binding.allowedTools))bad();
       if(i===0) {if(canonical(b)!==canonical(run.spec.binding)||w.predecessor_candidate_id!==null)bad();}
       else {

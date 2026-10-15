@@ -398,12 +398,19 @@ export class Core {
       return this.#query(q,undefined,agent,c.tool);
     }});
   }
+  // Trusted host-only access check for an in-flight result with no candidate ID.
+  // The tool surface remains the original call-only capability.
+  authorizeAgentTool(binding,policy,tool) {
+    validateAgentBinding(binding);validateExecutionPolicy(policy);
+    const db=this.#open(binding.projectId,false);
+    try{db.exec('BEGIN');this.#project(db,binding.projectId);authorizeAgent(db,{binding,policy},tool);return true;}finally{db.close();}
+  }
   creatorBudget(binding,policy) {
     validateAgentBinding(binding);validateExecutionPolicy(policy);const db=this.#open(binding.projectId,false);
     try{this.#project(db,binding.projectId);const agent={binding,policy},authorization=authorizeAgent(db,agent,'readContext'),checked=authorizePersistentAgent(db,policy,binding,authorization.snapshot,'readContext'),used=db.prepare('SELECT payload FROM agent_candidates WHERE object_id=?').all(binding.documentId).filter(r=>{const p=JSON.parse(r.payload);return p.binding.toolId===binding.toolId&&p.basis.policy?.authorizationId===policy.authorizationId;}).length;return {used,limit:checked.current.rule.maxIterations,remaining:Math.max(0,checked.current.rule.maxIterations-used),writeBlocked:used>=checked.current.rule.maxIterations?'CONTROL_ITERATION_LIMIT':null};}finally{db.close();}
   }
   executeHumanOrganization(command, sessionToken) {
-    if(!plain(command)||!['orderEpisode','organizeDocument'].includes(command.type))fail('INVALID_HUMAN_EDIT');
+    if(!plain(command)||!['orderEpisode','organizeDocument','createDocument','createEpisode'].includes(command.type))fail('INVALID_HUMAN_EDIT');
     if(typeof sessionToken!=='string'||!/^[a-f0-9]{64}$/.test(sessionToken))fail('INVALID_MEMBER_SESSION');
     return this.#execute(command,sessionToken);
   }

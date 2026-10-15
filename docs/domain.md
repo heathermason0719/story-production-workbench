@@ -717,9 +717,32 @@ EditPlan历史按持久创建事件排序，不按SQLite物理行；恢复和跨
 
 意见及原请求暂存只在同一origin标签sessionStorage中按成员/作品/准确需求和候选绑定，不保存确认码、会话或批准凭据；不构成权威草稿、生成参数、跨设备或关闭标签恢复保证。导航阻止未确认输入，下载备忘与明确清除为显式动作；过期停播并阻断人审，原成员重入保留意见/请求但不继承旧挑战。局部生成只到原固定mock接缝，新尝试仍核现行委派与新授权；台词/身份/方案变化先修订上游。未关联任何镜头的Cue可浏览需求，原媒体接收/生产仍要求准确镜头时间锚点，不扩P4时间合同。
 
-## AR-01合并写作增量合同（待评审）
+## AR-01合并写作增量合同
 
-用户已明确将AR-01与真实Codex写作放入首个施工Goal。本节仅登记该Goal必要的拟议应用/权限合同，**当前尚未实现或授权施工**；不修改以上已成立的数据、人审、控制、媒体及恢复语义。验收映射在[合并Goal](delivery.md#ar-01与真实codex写作的合并goal)，技术装配在[增量设计](architecture.md#ar-01真实写作接入增量设计)。不新增作品、候选、人审或任务的第二事实源，默认无需schema变更；实施若有无法用现存事实表达的必要增量，须同步其精确合同、升级和恢复gate，不能藏入浏览器或私有配置。
+本节登记首个合并Goal的应用/权限合同；实现及验证状态以CURRENT和对应证据为准。保留以上数据、人审、控制、媒体及恢复语义，schema仍为v18。验收映射在[合并Goal](delivery.md#ar-01与真实codex写作的合并goal)，技术装配在[增量设计](architecture.md#ar-01真实写作接入增量设计)。不新增作品、候选、人审或任务的第二事实源。
+
+成员接口版本为 `workbench/writing/v1`，HTTP请求为 `{version,method,input}`，响应为 `{ok:true,result}` 或 `{ok:false,error:{code,...details}}`；应用直调返回同一result或抛同一DomainError。输入未知字段拒绝，所有修改沿原commandId/指纹；过时请求不自动换head/材料重试。下表的P/O分别表示projectId/objectId，B为branchId。可信Context由宿主创建的对象能力确定成员、获准项目/工作线、动作及会话，传入actorId不能构造它。
+
+| 方法 | 输入与结果 | 所需能力 |
+|---|---|---|
+| listProjects / listDocuments | 空输入→获准项目、工作线、成员和actions；P→documents/episodes | 当前可读成员 |
+| readDocument | P/O→原workspaceDocument，包括准确正文、directions、草稿、来源、冲突、reviews和selections | 当前可读成员，固定宿主工作线 |
+| readOverview / readReading | P→原组织概览/明确正式稿连续阅读 | 当前可读成员 |
+| saveDraft | P/O/B、commandId、baseRevisionId、expectedDraftVersion、text→原草稿收据 | edit；原成员/方向CAS |
+| retainVersion | P/O/B、commandId、expectedDraftVersion→原Revision收据 | edit；草稿与共同head检查 |
+| saveRevision | P/O、commandId、expectedHead、text→原Revision收据；继承准确父稿inputs | edit；原head CAS |
+| forkFromRevision | P/O、commandId、sourceRevisionId、name→原方向/Branch收据 | edit；明确历史来源 |
+| prepareReview | P/O、revisionId、expectedSelection、reason、action、可选baseline/commandId→reviewId、准确view、challenge | approveRevision / adoptRevision；reject使用approve许可 |
+| answerReview | reviewId、answer→原决定收据；空回答拒绝 | 原prepare的同一可信Context |
+| reviewOutcome | P/O、revisionId、原commandId→applied/action/decisionId或applied:false | 原决定的成员、工作线、对象和修订；不发新批准 |
+| createProject | commandId、name、format、episodeName、idea、targetName、purpose→稳定项目/工作线/意图/首目标身份 | 本机operator；不能由旧edit许可推导 |
+| createDocument / createEpisode | P、commandId、name与purpose/episodeId或position→原创建收据 | 显式createWriting |
+| readWritingState / readWritingOutcome | P/O及outcome所需runId→原控制、Run/Attempt、候选/late事实 | 当前可读成员；不恢复工具权限 |
+| prepareWriting | P/O、commandId、expectedHead、expectedControlVersion、instruction、准确materials、maxCalls、expiresAt→runId | controlAgent及executeAgent；宿主固定执行器 |
+| startWriting / recoverWriting | P/O/runId→原启动重放标记或原对账结果 | executeAgent；当前授权，恢复不自动调用模型 |
+| takeoverWriting | P/O、commandId、expectedControlVersion、text→原覆盖收据 | controlAgent |
+
+典型错误沿原语义：无可信对象 `TRUSTED_CONTEXT_REQUIRED`、越项目 `PROJECT_NOT_ALLOWED`、缺动作 `ACTION_NOT_ALLOWED`、过期 `SESSION_EXPIRED`、失效成员 `INVALID_MEMBER_SESSION`、错指纹 `IDEMPOTENCY_CONFLICT`、草稿/head冲突、旧审阅 `REVIEW_CHANGED`、旧挑战 `REVIEW_NOT_PENDING`、已落账决定 `REVIEW_ALREADY_APPLIED`。版本错配为 `UNSUPPORTED_APPLICATION_VERSION`，写作起点/控制过时分别为 `STALE_EXECUTION_INPUT` / `CONTROL_NOT_CURRENT`，缺准确返修起点为 `REDELEGATION_START_REQUIRED`。应用构造不启动worker；HTTP和MCP仅适配可信能力。
 
 **作品与写作目标。** 本机受信操作员可初始化/接入新试用作品，成员仅在明确的新建写作文档/集许可内操作；旧edit/organize或旧配置不自动升级为建项目、发成员或赋权能力。宿主生成Project/Branch/Episode/Document和请求标识，用户只管理名字、内容与明确用途。同名不等于同一对象。初始化每步沿原命令/收据幂等，可解释和继续部分成功；私有目录只定位和授予宿主访问，不保存作品正文/进度/Selection，不删除已建事实模拟跨库回滚。Agent工具不获得这些操作员能力。
 
@@ -735,9 +758,13 @@ EditPlan历史按持久创建事件排序，不按SQLite物理行；恢复和跨
 
 **来源与首次生成。** 初始想法由真实成员保存，首个无head目标绑定`expectedHead:null`，读取明确获准的意图/参考Revision即可；不预填模拟正文或伪造首稿。首稿成功后沿原tool作者、父链、inputs、ContextSnapshot和candidateReceipt保存。新产出要成为本轮后续材料，必须被准确选择并落入当前材料/后代许可；不能因同属作品就自动读取未授权正文。首次候选不在旧许可根内时，显式补准确委派/授权后再继续，不能用“继续”放宽原合同。上游未采用材料仍标exploration，人审可按原合同明确retain；不强迫为探索而虚假采用。
 
+首个空目标的委派由 `setCreationContract` 明确登记该目标/材料规则，另立准确ProductionAuthorization后才建快照/Run。已有接管覆盖的空目标不得借更新默认合同绕过；必须先有真实保存的起点。Execution只为无head且未把目标当材料的情况接受单工作项（maxIterations=1），不开放空目标连续计划。人工已经先写首稿而尚无项目合同的情况，先建空规则基础合同，再以原 `delegate/startRevisionId` 从准确稿委派；不放宽该守卫。
+
 **应用与工具合同。** 成员Writing/Review/Creation/Control与受限Creator共享原Core/领域实现，权限上下文由受信连接派生。工具可选择宿主列出的获准目标并获得绑定，不能自报作者、成员会话、root、SQL、执行器/批准或任意目标来扩大能力。保存/批准/采用分开，Codex/MCP工具许可和聊天“同意”都不是作品人审；旧UI与新UI须使用同一prepare/answer/outcome服务。新旧调用错误、指纹和收据含义保持兼容。
 
 **连续与丢响应。** 新工具桥的继续/重绑定必须带稳定操作键和准确旧绑定，返回固定后继快照；同键不同材料/目标拒绝，不能每次重连都产生新快照或自动取最新head。提交键与原payload/快照保留至明确落账；响应丢失先核原结果，再决定是否按原键重试，不重生成正文。成员只读outcome可在工具权限撤销后核对本项目/Branch/目标/原请求的候选或冲突，但不重新赋予Agent权限；pending、not-found、accepted、conflict和调用失联不能混为成功。旧creator JSON接口的兼容适配不产生另一份接收规则。
+
+当前实现由成员的 `prepareWriting(commandId)` 形成下一次准确绑定，再启动独立Codex工具会话；桥固定一个Attempt，只有read_context、submit_candidate、candidate_result、status四个工具。它不暴露模型自行切换目标或另开任务的continue工具。桥重连的提交键由持久Attempt推导，保持原来源和正文；换文档由成员端创建另一个明确请求。正文提交先观察、再调用原P2唯一接收器，candidate_result要求其自身当前动作许可，不能借readContext权限查看。接管后的到达正文进入原late事实，不移动head或采用。
 
 **外部推理与作品权限分离。** direct creator仍按原授权/目标/tool计提案次数及输出字节，不把它包装成Codex推理次数、跨目标共享总额或金额硬封顶。宿主保存可核验的配置来源，观察到的CLI/模型/会话与未观测字段明确区分；MCP clientInfo和模型自述不作为授权身份。使用已有Codex会话时，桥只承诺领域工具边界；工作台若主动发起推理，则复用原P2提交、占额、Attempt、unknown、取消及late规则，同一输出只接收一次。模型不能获得任意shell/数据库/人审宿主来绕过入口；不能因相同OS账户而声称能防御恶意用户任意直接改库。
 

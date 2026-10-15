@@ -1,0 +1,12 @@
+(node:76119) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+file:///Users/xiaobaimac/Developer/story-production-workbench/tests/browser-driver.mjs:21
+  function send(method,params={},sessionId) {return new Promise((resolve,reject)=>{const id=next++,timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout '+method));},10000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})}));});}
+                                                                                                                                                   ^
+
+Error: CDP timeout Runtime.enable
+    at Timeout._onTimeout (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/browser-driver.mjs:21:148)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+
+Node.js v22.23.2

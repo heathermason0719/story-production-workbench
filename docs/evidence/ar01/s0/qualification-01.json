@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "sourceSha256": {
+    "src/writing-codex.mjs": "2da20efc00b08fdab44ad78d0bf984966c12c86485741e3cd554e41697297630",
+    "src/codex-executor.mjs": "24e8bf44811d283c26119cac1319488c36c0d430d4f4664fa3c07c4fb6276da3",
+    "docs/evidence/ar01/s0/qualification.mjs": "361fffaf45cd79bb643d418618c9e6fabb778d2442fd8a1f498cc1b779d38a44"
+  },
+  "privateClientHash": "e29e2fa002a1b9cb34c937f78b88ffe7602c604c09b76b732ae32a841418825d",
+  "actualProfileHash": "8cf94479617f91ff2a282b8af96bfb01b2485c1e971ae3f21f5805a282737d65",
+  "gates": {
+    "modelMismatchRejected": true,
+    "providerMismatchRejected": true,
+    "reasoning effortMismatchRejected": true,
+    "cliVersionMismatchRejected": true,
+    "absentIdentityRemainsUnavailable": true,
+    "accountHashChangedBeforeLaunchRejected": true,
+    "executableHashChangedBeforeLaunchRejected": true,
+    "codeModeHostHashChangedBeforeLaunchRejected": true,
+    "actualWritingSandboxDeniesAuthorityRead": true
+  },
+  "newModelCalls": 0
+}

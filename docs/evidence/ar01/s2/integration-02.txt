@@ -1,0 +1,174 @@
+TAP version 13
+# (node:47813) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: managed result query requires its own action even before a candidate exists
+ok 1 - managed result query requires its own action even before a candidate exists
+  ---
+  duration_ms: 65.337687
+  type: 'test'
+  ...
+# Subtest: empty first draft cannot silently expand into a continuous plan or replace a new head
+ok 2 - empty first draft cannot silently expand into a continuous plan or replace a new head
+  ---
+  duration_ms: 52.034593
+  type: 'test'
+  ...
+# Subtest: managed MCP submission persists through P2 once and recovers the same outcome after bridge recreation
+ok 3 - managed MCP submission persists through P2 once and recovers the same outcome after bridge recreation
+  ---
+  duration_ms: 96.366273
+  type: 'test'
+  ...
+# Subtest: managed output arriving after takeover is durable late output, never a candidate or selection
+ok 4 - managed output arriving after takeover is durable late output, never a candidate or selection
+  ---
+  duration_ms: 70.591812
+  type: 'test'
+  ...
+# (node:47814) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: empty target first delegation uses a persistent contract and human idea, never a fake baseline or relaxed redelegation
+ok 5 - empty target first delegation uses a persistent contract and human idea, never a fake baseline or relaxed redelegation
+  ---
+  duration_ms: 61.947869
+  type: 'test'
+  ...
+# Subtest: MCP transport exposes only bound writing capabilities and rejects forged authority
+ok 6 - MCP transport exposes only bound writing capabilities and rejects forged authority
+  ---
+  duration_ms: 122.863827
+  type: 'test'
+  ...
+# (node:47815) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: empty library provisioning preserves human idea and an empty first target; same name is not identity
+ok 7 - empty library provisioning preserves human idea and an empty first target; same name is not identity
+  ---
+  duration_ms: 88.809901
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at intent-recorded resumes original commands without duplicates
+ok 8 - provisioning interruption at intent-recorded resumes original commands without duplicates
+  ---
+  duration_ms: 46.23454
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at project-created resumes original commands without duplicates
+ok 9 - provisioning interruption at project-created resumes original commands without duplicates
+  ---
+  duration_ms: 49.363149
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at branch-created resumes original commands without duplicates
+ok 10 - provisioning interruption at branch-created resumes original commands without duplicates
+  ---
+  duration_ms: 48.337672
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at intent-created resumes original commands without duplicates
+ok 11 - provisioning interruption at intent-created resumes original commands without duplicates
+  ---
+  duration_ms: 48.449813
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at idea-saved resumes original commands without duplicates
+ok 12 - provisioning interruption at idea-saved resumes original commands without duplicates
+  ---
+  duration_ms: 49.295774
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at target-created resumes original commands without duplicates
+ok 13 - provisioning interruption at target-created resumes original commands without duplicates
+  ---
+  duration_ms: 48.346195
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at before-connect resumes original commands without duplicates
+ok 14 - provisioning interruption at before-connect resumes original commands without duplicates
+  ---
+  duration_ms: 46.024606
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at connected resumes original commands without duplicates
+ok 15 - provisioning interruption at connected resumes original commands without duplicates
+  ---
+  duration_ms: 50.981805
+  type: 'test'
+  ...
+# (node:47816) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: direct v1 contract: drafts, immutable versions, exact forks and independent review share authority
+ok 16 - direct v1 contract: drafts, immutable versions, exact forks and independent review share authority
+  ---
+  duration_ms: 165.209387
+  type: 'test'
+  ...
+# Subtest: direct v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+ok 17 - direct v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+  ---
+  duration_ms: 41.099835
+  type: 'test'
+  ...
+# Subtest: http v1 contract: drafts, immutable versions, exact forks and independent review share authority
+ok 18 - http v1 contract: drafts, immutable versions, exact forks and independent review share authority
+  ---
+  duration_ms: 218.855533
+  type: 'test'
+  ...
+# Subtest: http v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+ok 19 - http v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+  ---
+  duration_ms: 55.022716
+  type: 'test'
+  ...
+# (node:47817) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: operator empty-library path, explicit creation permission and fresh launcher reentry share the original facts
+not ok 20 - operator empty-library path, explicit creation permission and fresh launcher reentry share the original facts
+  ---
+  duration_ms: 4.299935
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-provisioning.test.mjs:10:1'
+  failureType: 'testCodeFailure'
+  error: 'unable to open database file'
+  code: 'ERR_SQLITE_ERROR'
+  stack: |-
+    open (file:///Users/xiaobaimac/Developer/story-production-workbench/src/fake-image-provider.mjs:12:228)
+    fakeImageProvider (file:///Users/xiaobaimac/Developer/story-production-workbench/src/fake-image-provider.mjs:13:3)
+    workspaceImages (file:///Users/xiaobaimac/Developer/story-production-workbench/src/workspace-images.mjs:8:17)
+    startWorkspace (file:///Users/xiaobaimac/Developer/story-production-workbench/src/workspace.mjs:71:16)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/workspace-provisioning.test.mjs:13:20)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# (node:47818) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: writing application prepares first empty target through persistent contract; launch remains separate and replay binds exact input
+ok 21 - writing application prepares first empty target through persistent contract; launch remains separate and replay binds exact input
+  ---
+  duration_ms: 85.242456
+  type: 'test'
+  ...
+# Subtest: writing application rejects old edit authority, arbitrary executor, source changes and empty redelegation bypass
+ok 22 - writing application rejects old edit authority, arbitrary executor, source changes and empty redelegation bypass
+  ---
+  duration_ms: 77.596075
+  type: 'test'
+  ...
+# Subtest: another first target preserves prior default rules and partial preparation replays original control records
+ok 23 - another first target preserves prior default rules and partial preparation replays original control records
+  ---
+  duration_ms: 75.865187
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 22
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 700.6625

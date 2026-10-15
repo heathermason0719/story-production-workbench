@@ -1,0 +1,126 @@
+{
+  "label": "工程样例 · 潮汐簿 / 第十二集局部剧本 / 只创作第十二集的两场局部剧本，约65",
+  "projectId": "2f309e09-4d53-4021-8481-e5f266a39c38",
+  "runId": "ef3de83a-dc9d-4c9e-af2d-14fd7497418b",
+  "documentId": "24b6489e-9f6f-498a-964d-f26aac868ab6",
+  "expectedHead": null,
+  "inputHash": "68021c086f803304bf11b17eeb16e4b806281715cb3093a47eb499cb6d8b9801",
+  "toolDefinition": "workbench-creator/v1",
+  "managedStart": 11,
+  "identity": {
+    "cliVersion": "0.160.1",
+    "model": "gpt-6-astra",
+    "reasoningEffort": "max",
+    "provider": "openai",
+    "sessionId": "01a13e4b-50af-75e2-9ca8-1328e9657b11",
+    "accountHash": "cd17ee712e8605998dfabb97792cf627b2b0d5854738b6dad626705be1b1d21c",
+    "source": "client-startup-banner-and-fixed-launch"
+  },
+  "elapsedMs": 280427,
+  "cli": {
+    "version": "0.160.1",
+    "executableHash": "8757e2a2869f0d9aafe576757a23ecf5774c1b7054a2580833dbde930197eafc",
+    "codeModeHostHash": "345b92c2a331fbd2dbc8be3ed7ac5e122c778ce2384ad7fa378932094d00d2b2",
+    "config": {
+      "project_doc_max_bytes": 0,
+      "web_search": "disabled",
+      "model_reasoning_effort": "max",
+      "model_provider": "openai",
+      "forced_login_method": "chatgpt",
+      "log_dir": "/Users/xiaobaimac/Developer/story-production-workbench/tmp/ar01/private/s3-HL0cKG/client-mpgfTT/logs",
+      "sqlite_home": "/Users/xiaobaimac/Developer/story-production-workbench/tmp/ar01/private/s3-HL0cKG/client-mpgfTT/state",
+      "history.persistence": "none",
+      "mcp_servers.workbench.url": "http://127.0.0.1:55050/mcp",
+      "mcp_servers.workbench.bearer_token_env_var": "WORKBENCH_CREATOR_TOKEN",
+      "mcp_servers.workbench.required": true,
+      "mcp_servers.workbench.default_tools_approval_mode": "approve",
+      "mcp_servers.workbench.tool_timeout_sec": 60
+    }
+  },
+  "attemptId": "86bd0cb4-9544-4d35-b8f6-5bcf6e60e137",
+  "runtimeStatus": "succeeded",
+  "receipt": {
+    "sequence": 798,
+    "commandId": "696ab723-9d96-4ce4-86ba-a079b3635f7b",
+    "type": "receiveControlledResult",
+    "subjectId": "2f309e09-4d53-4021-8481-e5f266a39c38",
+    "result": {
+      "attemptId": "86bd0cb4-9544-4d35-b8f6-5bcf6e60e137",
+      "status": "succeeded",
+      "candidateId": "f15bd245-282e-4cd6-954c-acd57823172e",
+      "revisionId": "015a9038-8bbb-4588-86f0-ad6fba058d4b",
+      "contentHash": "cabadb17d47a615d35a16a208351660b47efa3398ec967c149acf054a40c517a",
+      "late": false,
+      "reason": "current",
+      "provenance": {
+        "executorId": "codex-cli",
+        "adapterVersion": "mcp-1",
+        "cliVersion": "0.160.1",
+        "model": "gpt-6-astra",
+        "sessionId": "01a13e4b-50af-75e2-9ca8-1328e9657b11"
+      },
+      "usage": null,
+      "amount": null,
+      "executionPermission": "none"
+    },
+    "projectId": "2f309e09-4d53-4021-8481-e5f266a39c38"
+  },
+  "requestId": "696ab723-9d96-4ce4-86ba-a079b3635f7b",
+  "candidateId": "f15bd245-282e-4cd6-954c-acd57823172e",
+  "revisionId": "015a9038-8bbb-4588-86f0-ad6fba058d4b",
+  "contentHash": "cabadb17d47a615d35a16a208351660b47efa3398ec967c149acf054a40c517a",
+  "textSha256": "35f79a8786545e5643768741b3adf593681e4886459803f537723eadaf676864",
+  "textBytes": 1833,
+  "parentRevisionIds": [],
+  "sources": [
+    {
+      "objectId": "118b8873-9961-408e-aafa-f083152431e0",
+      "revisionId": "fc1f1b77-9874-40ef-889b-ee89b5f33dca",
+      "role": "context-source",
+      "contentHash": "5301d405243db5693d8bed479e7ce68314f9a10c54a1cb46511079252439a22f"
+    },
+    {
+      "objectId": "2bc0bcfe-a489-4fd7-a0ef-26b84fe70474",
+      "revisionId": "30fc1372-c8ed-4d46-86f2-cbd12cee73e7",
+      "role": "context-source",
+      "contentHash": "97580498a36c689d32f3e6f44a27378811b107d9d48044282e1f4c6dbc57b34b"
+    }
+  ],
+  "protocolHash": "b6dd217ebe7b7227de9b28692c8ea8b6328d527493795f90776f292afa157423",
+  "protocol": [
+    {
+      "method": "initialize",
+      "tool": null,
+      "paramsHash": "5ac9158302314e3cd2a53c9db4cd5f971726227bc556a12404f1ba41a2b746b4"
+    },
+    {
+      "method": "notifications/initialized",
+      "tool": null,
+      "paramsHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "method": "tools/list",
+      "tool": null,
+      "paramsHash": "f79087dc9d2a2104017d0baa143e752ae5ed70b94c68aa403bf380c843ead419"
+    },
+    {
+      "method": "tools/call",
+      "tool": "read_context",
+      "paramsHash": "e2d286a9b47c8ac308d30c4bbef44a5cdcc0f88f4996dcccb320a43cc0527409"
+    },
+    {
+      "method": "tools/call",
+      "tool": "submit_candidate",
+      "paramsHash": "20fb8d9e20d6cf0dc80545c8e298c4c969abb992f7635fa863a18a2d4efe61c3"
+    },
+    {
+      "method": "tools/call",
+      "tool": "candidate_result",
+      "paramsHash": "a14498101642075f44aebbc7aa189267620715c7f676c88fe4552dae96e32fd9"
+    }
+  ],
+  "privateClientHash": "42ad009d6e6fc964032cf36d56e92fe2e2cdd90d6abed279d094df49e4cb997d",
+  "usage": null,
+  "amount": null,
+  "ok": true
+}

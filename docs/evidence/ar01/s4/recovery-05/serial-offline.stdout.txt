@@ -1,0 +1,1 @@
+{"ok":true,"mode":"offline","format":"serial","originalReadDenied":true,"network":"fully-denied","initialAllFactsAndBytesEqual":true,"tables":55,"blobs":3,"queries":9,"oldSessionRejected":true,"oldBridgeCredentialRejected":false,"privateConfigurationExcluded":true,"automaticModelStarts":0,"continued":"offline original Core member edit and same-key replay"}

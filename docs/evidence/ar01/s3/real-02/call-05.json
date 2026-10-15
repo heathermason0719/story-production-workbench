@@ -1,0 +1,126 @@
+{
+  "label": "工程样例 · 未寄出的天气 / 文字分镜 / 按已选准确剧本和关键台词写一份文字分",
+  "projectId": "65854939-2258-4984-80ec-8c05cacceffe",
+  "runId": "33e767a5-5001-4125-ba3a-8752dab0ea4a",
+  "documentId": "c63b810c-9d1d-4024-93cc-725566b3e71c",
+  "expectedHead": null,
+  "inputHash": "33657f0ba6e0ae04897d86f2961558a26dc1f91d05eee8224bfe98ea93181633",
+  "toolDefinition": "workbench-creator/v1",
+  "managedStart": 7,
+  "identity": {
+    "cliVersion": "0.160.1",
+    "model": "gpt-6-astra",
+    "reasoningEffort": "max",
+    "provider": "openai",
+    "sessionId": "01a13e40-cc8c-74d2-8806-d79e269b113a",
+    "accountHash": "cd17ee712e8605998dfabb97792cf627b2b0d5854738b6dad626705be1b1d21c",
+    "source": "client-startup-banner-and-fixed-launch"
+  },
+  "elapsedMs": 140505,
+  "cli": {
+    "version": "0.160.1",
+    "executableHash": "8757e2a2869f0d9aafe576757a23ecf5774c1b7054a2580833dbde930197eafc",
+    "codeModeHostHash": "345b92c2a331fbd2dbc8be3ed7ac5e122c778ce2384ad7fa378932094d00d2b2",
+    "config": {
+      "project_doc_max_bytes": 0,
+      "web_search": "disabled",
+      "model_reasoning_effort": "max",
+      "model_provider": "openai",
+      "forced_login_method": "chatgpt",
+      "log_dir": "/Users/xiaobaimac/Developer/story-production-workbench/tmp/ar01/private/s3-HL0cKG/client-eDOqMJ/logs",
+      "sqlite_home": "/Users/xiaobaimac/Developer/story-production-workbench/tmp/ar01/private/s3-HL0cKG/client-eDOqMJ/state",
+      "history.persistence": "none",
+      "mcp_servers.workbench.url": "http://127.0.0.1:52853/mcp",
+      "mcp_servers.workbench.bearer_token_env_var": "WORKBENCH_CREATOR_TOKEN",
+      "mcp_servers.workbench.required": true,
+      "mcp_servers.workbench.default_tools_approval_mode": "approve",
+      "mcp_servers.workbench.tool_timeout_sec": 60
+    }
+  },
+  "attemptId": "65ad3d52-af5f-4c3f-b146-20edec127ae0",
+  "runtimeStatus": "succeeded",
+  "receipt": {
+    "sequence": 1367,
+    "commandId": "37ef7a50-9a30-4066-8ad2-3bdaba06aff7",
+    "type": "receiveControlledResult",
+    "subjectId": "65854939-2258-4984-80ec-8c05cacceffe",
+    "result": {
+      "attemptId": "65ad3d52-af5f-4c3f-b146-20edec127ae0",
+      "status": "succeeded",
+      "candidateId": "e546a32b-7e24-49df-a3a3-63f0749f0178",
+      "revisionId": "8880acfb-5ed0-4021-b95b-b0216df190f6",
+      "contentHash": "de7123401826a6f67c710a326d883a50ede1f0126c631de40d4784ed4c88a8fa",
+      "late": false,
+      "reason": "current",
+      "provenance": {
+        "executorId": "codex-cli",
+        "adapterVersion": "mcp-1",
+        "cliVersion": "0.160.1",
+        "model": "gpt-6-astra",
+        "sessionId": "01a13e40-cc8c-74d2-8806-d79e269b113a"
+      },
+      "usage": null,
+      "amount": null,
+      "executionPermission": "none"
+    },
+    "projectId": "65854939-2258-4984-80ec-8c05cacceffe"
+  },
+  "requestId": "37ef7a50-9a30-4066-8ad2-3bdaba06aff7",
+  "candidateId": "e546a32b-7e24-49df-a3a3-63f0749f0178",
+  "revisionId": "8880acfb-5ed0-4021-b95b-b0216df190f6",
+  "contentHash": "de7123401826a6f67c710a326d883a50ede1f0126c631de40d4784ed4c88a8fa",
+  "textSha256": "e9768cb604734bbe548ff519824d77a67a70d004ae6be665be27b73534865319",
+  "textBytes": 1382,
+  "parentRevisionIds": [],
+  "sources": [
+    {
+      "objectId": "803ac7c6-1b97-4514-94bf-a8e5ce40272b",
+      "revisionId": "3accbd98-6935-47a6-bf8f-892a849ec74e",
+      "role": "context-source",
+      "contentHash": "ad3e22ac9fad2d38aaa144097f0b05a39d53c78dbd066519d49d07d653c88c66"
+    },
+    {
+      "objectId": "fd1b4419-a072-4c97-b2aa-d51e46832598",
+      "revisionId": "f8f4c7fe-3fbb-491d-b77f-26eefd15aaa7",
+      "role": "context-source",
+      "contentHash": "7dfc6f144d69c0d05cdba996bc60ba9c83293dc5604e2ca6514dd65af8117bb1"
+    }
+  ],
+  "protocolHash": "17fe5f78d82274c60dc1db8c7fe1de30556773f8d36d04058ccbb8ce3774e70c",
+  "protocol": [
+    {
+      "method": "initialize",
+      "tool": null,
+      "paramsHash": "5ac9158302314e3cd2a53c9db4cd5f971726227bc556a12404f1ba41a2b746b4"
+    },
+    {
+      "method": "notifications/initialized",
+      "tool": null,
+      "paramsHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "method": "tools/list",
+      "tool": null,
+      "paramsHash": "f79087dc9d2a2104017d0baa143e752ae5ed70b94c68aa403bf380c843ead419"
+    },
+    {
+      "method": "tools/call",
+      "tool": "read_context",
+      "paramsHash": "8a93e6a417750f112c7d99f3561ea995e71ce54c974e4f86fdf1c1d343831ee7"
+    },
+    {
+      "method": "tools/call",
+      "tool": "submit_candidate",
+      "paramsHash": "ada6fa019ee2a65248f8855008fa1748a267a3ec1f923d06838ed9fc2f8e455d"
+    },
+    {
+      "method": "tools/call",
+      "tool": "candidate_result",
+      "paramsHash": "369fbc05204c760ae014be9560eb3e9d20abe3e9541023c32e33a2800afa4b57"
+    }
+  ],
+  "privateClientHash": "67fab520795387800984e33436160cdafa6f3ff7a6eaa444cff573bc6d430670",
+  "usage": null,
+  "amount": null,
+  "ok": true
+}
