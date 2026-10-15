@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "command": [
+    "/usr/local/Cellar/node@22/22.23.2_1/bin/node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/core.test.mjs",
+    "tests/revisions.test.mjs",
+    "tests/review-storage.test.mjs",
+    "tests/candidates.test.mjs",
+    "tests/creator-tools.test.mjs",
+    "tests/workspace.test.mjs",
+    "tests/workspace-av-browse.test.mjs",
+    "tests/workspace-materials.test.mjs",
+    "tests/workspace-edit.test.mjs"
+  ],
+  "node": "v22.23.2",
+  "exitCode": 0,
+  "counts": {
+    "tests": 47,
+    "pass": 47,
+    "fail": 0,
+    "skipped": 0
+  },
+  "protectedFiles": 2819,
+  "protectedFilesUnchanged": true,
+  "purpose": "Audit evidence for existing authority, transaction/replay, immutable revisions, member review, limited creator tools and HTTP projections. No implementation was refactored.",
+  "notRun": [
+    "full npm test",
+    "historical P0/P1/P2 combinations or stress",
+    "new OS-isolated backup recovery",
+    "real AI/media",
+    "future-architecture gates"
+  ]
+}

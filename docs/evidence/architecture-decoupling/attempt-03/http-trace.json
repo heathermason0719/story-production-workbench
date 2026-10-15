@@ -1,0 +1,686 @@
+[
+  {
+    "path": "connect",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "projects",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "create-project",
+    "status": 404,
+    "ok": false,
+    "code": "NOT_FOUND"
+  },
+  {
+    "path": "document",
+    "status": 409,
+    "ok": false,
+    "code": "PROJECT_NOT_ALLOWED"
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "save",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "save",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "save",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "save",
+    "status": 409,
+    "ok": false,
+    "code": "IDEMPOTENCY_CONFLICT"
+  },
+  {
+    "path": "save",
+    "status": 409,
+    "ok": false,
+    "code": "INVALID_COMMAND"
+  },
+  {
+    "path": "save",
+    "status": 409,
+    "ok": false,
+    "code": "HEAD_CONFLICT"
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "review",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "confirm",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "review",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "confirm",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "draft",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "save-version",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "direction",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "av-shot",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "av-browse",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "material-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "material-bytes",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "material-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "material-bytes",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "material-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "material-bytes",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "image-import",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "material-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "edit-playback",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "edit-bytes",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "edit-bytes",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "edit-bytes",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "edit-bytes",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "save",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "save",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "save",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "save",
+    "status": 409,
+    "ok": false,
+    "code": "IDEMPOTENCY_CONFLICT"
+  },
+  {
+    "path": "save",
+    "status": 409,
+    "ok": false,
+    "code": "INVALID_COMMAND"
+  },
+  {
+    "path": "save",
+    "status": 409,
+    "ok": false,
+    "code": "HEAD_CONFLICT"
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "review",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "confirm",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "review",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "confirm",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "draft",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "save-version",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "direction",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "av-shot",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "av-browse",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "material-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "material-bytes",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "material-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "material-bytes",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "material-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "material-bytes",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "image-import",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "material-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "edit-playback",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "edit-bytes",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "edit-bytes",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "edit-bytes",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "edit-bytes",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-control",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-control",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-start",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "document",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-state",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-control",
+    "status": 200,
+    "ok": true,
+    "code": null
+  },
+  {
+    "path": "agent-start",
+    "status": 409,
+    "ok": false,
+    "code": "CONTROL_NOT_CURRENT"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "source_files": 249,
+  "source_inventory_and_bytes_mode_mtime_unchanged": false,
+  "local_markdown_links_checked": 1075,
+  "errors": [
+    {
+      "source_changed": ".DS_Store",
+      "field": "sha256"
+    },
+    {
+      "source_changed": ".DS_Store",
+      "field": "mtime_ns"
+    },
+    {
+      "source_inventory_mismatch": "duanjugenenterprisev2.3.5.4.zip"
+    },
+    {
+      "source_inventory_mismatch": "编剧工作台v1.8.8.zip"
+    }
+  ],
+  "limitations": "Checks file targets, not Markdown fragment anchors, web availability, or architectural semantics."
+}

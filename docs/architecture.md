@@ -419,3 +419,195 @@ AV标签缓冲沿原明确Revision及CAS基线保留正文/表单/原请求；�
 [materials.js](../web/materials.js)与[/materials](../web/materials.html)复用UX-01壳和来源返回，按准确位置保留两个比较槽；同源Blob预览与原review/confirm消费原成员动作许可。review仅加可选commandId，原可信快照、批准签发和采用事务不变；review-result只在原事件的decisionId及当前成员/Branch/对象/Revision均匹配时返回是否落账，不发凭据或新命令。失联暂存原意图，核对后未落账必须重新看过与确认，不盲目重放旧批准。
 
 意见/请求仅在本标签按成员/作品/准确位置暂存，确认码和凭据不保存；前端导航守卫保留未确认输入，原会话到期/重入停止媒体并恢复缓冲。返修到原接收或固定mock生产目标，上游修订到原准确方案，EditPlan来源仍固定。无需引入新事务、provider、播放时钟、远端权限或任务中心；验收按本包人审并发/失联及直接P3/P4/P5a回归选择。
+
+## 架构解耦审计与重构设计
+
+**评审结论：保留当前权威领域内核，优先建立独立于页面的应用服务合同，再定点调整修订校验、媒体分派和存储装配。前端整体替换可行；当前还没有覆盖全部能力、统一身份语义且承诺兼容的应用 API。无需全仓重写，也无需微服务。** 本节是独立审计和待评审设计，不是已实施架构或施工授权。取舍理由集中在[A23](DECISIONS.md#a23-应用边界优先的架构解耦建议)，分包/gate集中在[AR路线](delivery.md#架构解耦待评审施工路线)。Astra完整交互原型只提供体验参考，不预设框架、组件、路由或状态实现必须移植。
+
+### 审计依据与证据强度
+
+基线为 `7393acf975c4c1ed587339fdc62ca2d14f31973c` 的干净工作树；读取PROJECT、CURRENT、DECISIONS及当前合同后，以源码校正判断。原Alpha、UX-01/02a/02b验收有各自散列和范围；不将它们改名为本轮全仓复验。现行事实是schema v18、原生ES模块、固定Node v22.23.2、每项目SQLite与内容库；上文“目标模块”图中的通用资产目录、完整MCP和任务DAG不能视为全部已经实现。
+
+证据入口：
+
+| 编号 | 本轮证据 | 能证明什么及限制 |
+|---|---|---|
+| S1 | [源码/接口导航清单](evidence/architecture-decoupling/source-inventory.json)，[生成器](evidence/architecture-decoupling/inventory.mjs) | 74个src模块、269条静态本地导入边；Core直接组合23个本地模块。记录逐文件hash、导出、路由字面量和唯一9模块强连通分量。静态字面量不是完整接口规范，依赖数量和环本身不构成缺陷 |
+| B1 | [47项既有行为测试](evidence/architecture-decoupling/behavior-01/results.json)，[原输出](evidence/architecture-decoupling/behavior-01/behavior.stdout.txt) | 9个相关测试文件，47通过、0失败/跳过；覆盖项目隔离、事务/重放、不可变修订、人审、候选、当前creator工具和工作区投影。包含既有五类核心行为，但未另跑整套历史压力或全npm test |
+| F1 | [独立客户端探针](evidence/architecture-decoupling/replacement.mjs)，[客户端](evidence/architecture-decoupling/client.js)，[最终结果](evidence/architecture-decoupling/acceptance/results.json)，[HTTP路径记录](evidence/architecture-decoupling/acceptance/http-trace.json) | 真实Chrome与临时合成短片/连载，独立视图消费原HTTP；原页面控制器均未加载，只复用可分离的EditPlayer。13组观察验证当前前端替换接缝，不证明新目标架构已实施、真人创作质量或长篇性能 |
+| F2 | [短片截图](evidence/architecture-decoupling/acceptance/replacement-0.png)、[连载截图](evidence/architecture-decoupling/acceptance/replacement-1.png) | 展示独立视图及原后台返回的保存/采用身份；播放事件及各作品独立声音电平断言以F1结果为准。这是审计界面，不是正式UX方案 |
+
+F1在同源空白错误页中通过CDP装入独立视图，避免修改产品静态资源白名单；请求仍经过原Host/Origin、cookie、成员、动作许可及Core。没有代理改写鉴权，没有直接给浏览器DB/Core/成员token或批准token。生产部署新前端时仍需将新静态资源接入受信宿主，这是传输装配工作，不能由本探针冒称已经交付。
+
+失败记录保留：[首次外层沙箱拒绝loopback](evidence/architecture-decoupling/attempt-01/results.json)；[第二次探针错误期待](evidence/architecture-decoupling/attempt-02/results.json)在接管请求材料未匹配准确起点时，先收到`REDELEGATION_START_REQUIRED`，未到期待的控制守卫。改的是探针，未改产品。[第三次完整通过](evidence/architecture-decoupling/attempt-03/results.json)后，最终版本进一步独立清空两作品播放采样并刷新截图状态。B1运行期间2819份受保护文件不变；最终F1保护2818份实现、测试、业务合同及历史证据，排除本轮要更新的证据导航索引。未操作真实作品、旧数据库或供体，未调用真实模型/媒体、迁移资产或操作Git历史。
+
+[治理原输出](evidence/architecture-decoupling/governance-01.json)的本地链接无错误，但总命令exit 1：供体根`.DS_Store`的hash/mtime与旧基线不同，且根下`duanjugenenterprisev2.3.5.4.zip`、`编剧工作台v1.8.8.zip`存在于现场而不在历史清单。本轮不改供体或重写基线，完整供体保全不记PASS；这与主仓实现/历史结果未改及本轮行为验证分别判断。
+
+### 当前架构事实图
+
+以下箭头表示实际调用/依赖，虚线表示必要的交叉校验；不是上文目标模块名的复述。
+
+```mermaid
+flowchart TB
+  UI[web 原页面或替换客户端] --> HTTP[workspace HTTP 会话 同源 人审握手]
+  HTTP --> APP[workspace-* 用例与读取投影]
+  APP --> CORE[Core 命令 查询 可信能力 事务 分派]
+  CLI[creator-tools-cli 固定私有绑定] --> CT[creatorTools 受限提案与继续]
+  CT --> CORE
+  JSON[普通工程 JSON CLI] --> CORE
+  CORE --> REV[revisions review drafts collaboration]
+  CORE --> DOM[creation shots audiovisual media video audio edit-plan reuse]
+  CORE --> EXEC[context candidates control execution execution-control]
+  REV -. 类型登记校验 .-> DOM
+  DOM -. 准确修订与采用状态 .-> REV
+  APP --> HOST[应用内 tick 与受信 runner]
+  HOST --> CORE
+  HOST --> AD[Codex 或媒体 adapter 固定 fake 接缝]
+  AD --> HOST
+  REV --> DB[(同一项目 SQLite 与内容库)]
+  DOM --> DB
+  EXEC --> DB
+  BACK[独立 backup 工程入口] --> DB
+```
+
+图中DB连接由Core创建并传入领域函数；领域函数直接使用同一连接SQL，不各自提交。backup另开受控连接做冻结/重建。fake provider的独立SQLite记录模拟供应商受理，不能作为作品任务/采用事实；它是合成执行外部系统的测试账本，不应误判为已建立第二作品库。
+
+| 边界 | 当前公开能力与源码定位 | 事实判断 |
+|---|---|---|
+| Core/存储装配 | [core](../src/core.mjs#L155) `#open/#execute/#query`；会话、人审、human edit、controlHost、controlledExecutionHost、agentTools、私有字节接收 | 同一项目事务、身份核验、幂等收据/事件及能力入口已有实质边界。Core也承担schema链、领域分派、creator额度SQL及workspaceDocument聚合，职责已超出公共内核 |
+| 修订与可信审阅 | [revisions](../src/revisions.mjs#L117)、[review](../src/review.mjs)、[drafts](../src/drafts.mjs)、[collaboration](../src/collaboration.mjs) | head/preview/Selection、工作草稿、稳定Revision、批准及采用分别维护；冲突正文与收据原子保全。此分工应保留 |
+| 创作与视听领域 | [creation](../src/creation.mjs)、[shots](../src/shots.mjs)、[audiovisual](../src/audiovisual.mjs) | Document/可选Episode、准确剧本码点来源、登记AV方案与严格正文/引用校验已独立；无需照目标名再建一层同义模型 |
+| 媒体与编辑 | [media](../src/media.mjs#L51)、[video](../src/video.mjs)、[audio](../src/audio.mjs)、[local-images](../src/local-images.mjs)、[local-audio](../src/local-audio.mjs)、[media-reuse](../src/media-reuse.mjs)、[edit-plan](../src/edit-plan.mjs) | 生成、导入、复用来源不混淆；计划与媒体沿Revision/Selection。media同时是图片域和跨模态入口，是需要调整的历史接缝 |
+| 执行与控制 | [control](../src/control.mjs)、[execution](../src/execution.mjs)、[execution-control](../src/execution-control.mjs)、[controlled-runner](../src/controlled-runner.mjs) | 持久委派/授权/占额/Attempt/观察与接收统一；runner持Core及lease，executor只获准确输入/回调，拆层已有价值 |
+| 页面应用适配 | [workspace](../src/workspace.mjs#L78)、[workspace-agent](../src/workspace-agent.mjs)、[workspace-av](../src/workspace-av.mjs)、[workspace-images](../src/workspace-images.mjs)及video/audio/edit/reuse适配 | 有固定JSON路由和服务端规则，前端并未直接持久作品；但`.api(path,p,e)`混合传输、用例、策略、展示文字及调度生命周期，尚非稳定通用应用服务 |
+| 只读投影 | [workspace-navigation](../src/workspace-navigation.mjs)、[workspace-av-browse](../src/workspace-av-browse.mjs)、[workspace-materials](../src/workspace-materials.mjs) | 可注入只含query的对象，不必依赖Core类；不写事实。但返回页面path、中文状态、重复媒体登记聚合；多次Core读取不是全局一致快照 |
+| 外部主控 | [creator-tools-cli](../src/creator-tools-cli.mjs)、[creatorTools](../src/creator-tools.mjs) | 固定readContext/submitCandidate/candidateResult/status/mediaStatus/continue；工具权限明显窄于人类应用。CLI自行`new Core(root)`，不通过正在运行的workspace HTTP |
+| 内容与备份 | [content-store](../src/content-store.mjs)、[backup](../src/backup.mjs#L307) | 不可变hash字节、同步/原子落盘、逻辑备份及去凭据闭包已有独立职责；数据库连接到blob根的WeakMap绑定是内部隐式依赖，不是客户端可用存储接口 |
+
+**唯一权威数据不等于已经只有一个进程入口。** 目前workspace、creator工具、工程CLI及backup可以分别打开同一项目库，靠同一Core合同/SQLite锁协调；已有多进程验证支持这种本机模式。目标中的“同一后台”目前在事实和命令内核层成立，在统一驻留应用服务/传输层尚未完全成立。不能直接把全Core暴露为HTTP/MCP来补此缺口。
+
+五条关键调用路径可逐步复核：
+
+1. 人工保存：`web → /api/save → entry/scope/allow(edit) → executeHumanRevision → #execute`，事务内先核成员及指纹再查收据，随后`executeRevision → typed guards → writeContent → revisions/head → receipt/event → COMMIT`。[HTTP构造](../src/workspace.mjs#L164)、[事务](../src/core.mjs#L433)、[修订](../src/revisions.mjs#L136)。`/api/draft`只写草稿，`/api/save-version`显式建Revision。
+2. 人审：`/api/review → confirmReview → prepareReview`冻结视图，异步等待时释放DB锁；`/api/confirm`按连接绑定回答，`grantReview`再验视图，`execute → consumeGrant → reviewView → decision/selection`在写事务完成。批准不移动采用。[握手](../src/workspace.mjs#L173)、[冻结](../src/core.mjs#L334)、[守卫](../src/revisions.mjs#L117)。浏览器回传的是挑战答案，批准token始终在宿主。
+3. Agent候选：`creatorTools → agentTools → authorizeAgent/authorizePersistentAgent → executeCandidate → executeRevision`；受控执行另经`execution-control`的dispatch在**同一事务**建立子快照/候选收据。不能把内部分派改成多个独立HTTP提交。[工具](../src/creator-tools.mjs)、[子分派](../src/core.mjs#L516)、[候选](../src/candidates.mjs)。
+4. 媒体：工作区显式委派/授权→`mediaRunner.prepareRun`→原Run/WorkItem→`runControlledStep`→原子领取/提交意图→adapter→持久观察→接收；`media`按登记分流，`media-reception`核remote身份/原字节，再经同一候选链。unknown、取消及late不能由页面状态替代。[共用准备](../src/media-runner.mjs)、[收存](../src/media-reception.mjs)、[受控运行](../src/controlled-runner.mjs)。
+5. 看片：`/api/edit-playback → queryEdit/playback`返回准确EditPlan、固定素材与诊断，`/api/edit-bytes`再次核计划及素材范围；独立播放器只按时基消费字节，不写Selection。[应用适配](../src/workspace-edit.mjs)、[计划读取](../src/edit-plan.mjs#L105)、[播放器](../web/edit-player.js)。
+
+### 耦合、传播路径与改造判断
+
+本表区分已观察到的结构问题和未被证实的后果；没有将导入环解释成已发生的运行故障。
+
+| 问题 | 可核实传播路径/影响 | 判断与处理 |
+|---|---|---|
+| C1 应用用例寄居在HTTP宿主 | 改人工保存/人审需碰workspace内部api及pending/session闭包；换页面路由会碰资源白名单。creator CLI又为一个私有文件读取函数导入workspace全组合 | **现在优先改。** 提取成员应用服务及可信配置读取；HTTP保留同源/解析/凭据连接。不是前端换框架必然要求改DB，而是当前复用用例必须依赖页面适配器 |
+| C2 通用Revision反向依赖上层类型 | revisions直接import六组领域守卫；media/audio/edit/local/reuse又读取state/inputStatus。S1的9模块环由这些实际调用形成；新typed内容需同时检查通用创建、人审、候选冲突前校验和备份 | **值得定点改。** 将修订读取原语与写服务分开，装配受信类型策略。业务上必须校验准确类型，问题是策略装配方向及接入遗漏风险；目前没有证明发生ESM初始化故障 |
+| C3 图片域充当媒体总入口 | execution/candidates/execution-control依赖media；media的validateMediaBinding/Revision/Review、mediaSubmission、receiveMedia再委托video/audio | **值得改。** 新模态不应改图片实现。独立固定媒体分派/端口，保留各模态合同与共用media-reception；不合并来源事实或另造Asset库 |
+| C4 页面投影重复解释素材关系 | av-browse和materials各枚举生成/本地/复用目标，按计划/需求/目标/媒介关联并读reviewHistory/editMaterials；navigation和EditPlan也解析相关登记 | **应用边界后收敛。** 用共享、无页面path的素材读取端口及明确DTO；两个目标的独立Selection必须保留。F1两候选一次material-state实际13次Core query，证明重复接缝；未量化性能，不能据此宣称瓶颈或引入缓存数据库 |
+| C5 HTTP组件持有worker生命周期和固定策略 | startWorkspace构造image/video/audio/av/agent适配器即启动tick；workspaceImages通过公开core.root创建fake provider。AV还内置prompt、一次调用额度与Codex/fake选择 | **拆宿主装配。** 查询/应用服务构造应无派发副作用；bootstrap显式注入executor及启动worker。保留权限、提交占额、lease等在原事务中，UI不能配置任意provider |
+| C6 Core聚合过多不同层职责 | #open保存v1～18迁移链；validate/execute/query多处分派；creatorBudget与creatorDirect写路径直接计候选；workspaceDocument在Core拼UI读模型 | **分层迁移。** 保留公共事务协调及兼容门面；计次移到受控提案策略但仍在同一事务；把读模型移到应用查询服务。简单rename/createObject留在小型身份模块即可，不要求每函数都注册 |
+| C7 schema/备份知识分散 | Core构造迁移串，backup.sqlFor又构造版本串，并维护各域关系/内容检查；一种新登记须更新多处 | **可靠性收益明确，后于应用边界单独施工。** 提取固定有序schema目录；备份仍独立校验精确schema、全部事实和字节。共享DDL不能代替独立恢复oracle |
+| C8 执行通用层知道特定供应商 | controlled-runner与media-runner导入bailianEvent；audio/video内按Qwen/Cosy/Wan配置和封装分支验证 | 事件规范化可在受信adapter边界收敛；媒体域仍须核验已登记provenance和可逆派生。**按下一次provider变化再抽特有校验**，不现在建通用插件市场或删旧WAV完成证据 |
+
+跨领域但应保留的协作包括：Shot固定剧本Revision；AV引用人物/地点/VoiceProfile；媒体冻结准确AV需求与采用前提；EditPlan固定准确媒体与采样/帧；批准核输入、可读字节及预期采用版本；接收与候选/收据/事件同事务；备份覆盖所有保留历史和字节。这些关系不能为了消除导入箭头改成最终一致、模型承诺或多个数据库。
+
+不建议重写的模块：contracts的基础校验/规范化/hash，content-store的落盘与路径机制，legacy-parser的显式文字兼容，shots/audiovisual的业务规则，review的可信快照/一次性消费，context/candidates/control/execution的既有持久语义，codec的真实解码，以及可独立使用的EditPlayer/edit-compose/edit-adjust。后几者可以随着UX替换表现层；其存在不构成必须继承原页面或框架的理由。`edit-compose/adjust`只是提案算术，最终Core复核，前端复用它们不产生第二事实源。
+
+### 推荐目标边界
+
+仍为一个本机模块化单体和一套项目事实。目录名仅为职责示意，保留原ES模块即可；本次不决定TypeScript迁移、UI框架、打包或远程部署。
+
+```mermaid
+flowchart TB
+  FE[任意正式前端] --> TR[本机 HTTP 传输]
+  CX[Codex 固定工具 CLI 或未来桥接] --> TA[受限工具传输]
+  TR --> MA[成员应用服务与查询合同]
+  TA --> AA[Agent 应用服务与限权合同]
+  BOOT[受信 bootstrap 身份 配置 固定装配] --> MA
+  BOOT --> AA
+  BOOT --> WORK[受信 worker 与执行 adapter]
+  MA --> USE[创作 AV 媒体 编辑 控制用例]
+  AA --> USE
+  WORK --> USE
+  USE --> REV[修订与人审公共能力]
+  USE --> DOM[领域规则与固定类型策略]
+  USE --> UOW[项目事务执行器]
+  REV --> UOW
+  DOM --> UOW
+  UOW --> STORE[(同一 SQLite 内容库 与有序schema)]
+  BACK[备份协调与独立闭包验证] --> STORE
+```
+
+具体责任：
+
+- **前端**：呈现、输入、提案算术、未确认缓冲、位置与播放。显示保存/批准/采用的独立结果；不判当前授权、不计算正式采用、不将本地缓存转成候选库。实现与框架可整体替换。
+- **传输层**：HTTP/JSONL解析、版本协商、错误映射、同源/体积限制、受信连接到调用上下文；只分派白名单用例。原URL作兼容适配，不把`api(path,...)`向领域层传递。静态资源与页面路由由宿主/前端装配。
+- **应用服务**：用作品语义定义读取、保存、比较、委派、明确执行、人审和播放；固定Project/Branch/成员能力来自受信上下文。编排已有领域命令，声明哪些是一笔事务、哪些有持久中间结果。请求和响应可供不同UI/测试实现使用；不把中文提示、页面path或模态选择器当权威字段。
+- **Core**：对外可保留兼容facade；内部保留项目定位/归属、命令规范化与指纹、认证先于重放、事务执行、公共收据/事件、错误及内容边界协调。身份、修订、人审是明确公共模块，不必全部藏在Core类中。Core不再亲自实现媒体策略、creator额度SQL、页面读取投影或定时调度。
+- **领域能力**：自治维护自身规则和SQL，调用显式RevisionRead/RevisionWrite、MediaRead或ControlPolicy端口。事务内协作用同一`tx`，不能经外层Core再次开连接/提交。无需给每张表制造repository；端口只在已证实的跨域接缝建立。
+- **执行器**：受信runner持有调度能力、Core内部接口与lease；模型/provider只得到准确输入和受限事件/产物回调。provider事件先白名单规范化再入原execution事件；不能回传任意函数或自行写Selection。worker的进程数量/驻留方式是宿主选择，不是新增队列。
+- **存储和恢复**：固定版本迁移目录、事务连接与内容访问能力只在内部。备份仍是受信管理能力；格式/凭据排除/恢复到新根不改变。模型与浏览器不能获取根路径、原始连接或backup管理入口。
+
+采用**静态显式组合为主、必要的类型策略注入为辅**。启动代码按已知模块装配依赖，重复命令名、缺失typed守卫或已知schema缺恢复校验时启动/验证失败。可保留有限switch或固定表；不要求所有调用经过通用服务定位器。类型登记依据同库不可变登记，不依据传入JSON自报schema。初次重构保持所有匹配守卫及执行顺序，覆盖普通写入、草稿留存、导入、Agent成功/冲突、媒体接收、人审和恢复；不能把未注册策略默默按普通text处理。
+
+一个用例只能由一个事务协调者提交。现有`execution-control → child dispatch → candidate/context → receipt`仍是一笔事务；observe与receive两笔持久事务、异步人审不持写锁的边界也必须原样保留。依赖注入改变代码可见性，不改变这些原子性边界。
+
+### 应用合同与前端替换覆盖
+
+下表的“目标应用名”是设计建议，不宣称这些方法已存在。现有严格payload、错误、大小限制、准确ID和CAS条件继续有效；业务合同仍以domain为准。
+
+| 创作能力 | 已有可用接缝 | 需要调整与目标应用名 |
+|---|---|---|
+| 创建作品/集/文档 | Core的createProject/createBranch/createEpisode/createDocument及工程CLI；workspace只能列私有配置中的作品 | **浏览器缺入口。** `ProjectProvisioning.initialize`由宿主操作员能力调用，明确身份配置和作品接入；不能从已有edit许可推导建项目/签发会话权。`Creation.createDocument`另按可信项目许可开放 |
+| 剧本写作、留存、历史/分叉 | /api/documents、document、save、draft、save-version、direction；workspaceDocument含准确历史及成员草稿 | 提取`Writing.readDocument/saveDraft/retainVersion/forkFromRevision`。保留服务端作者、原inputs、expectedHead/expectedDraftVersion和冲突正文；不要求新UI复制这些规则 |
+| 分镜、AV与文字材料 | /api/av-shot、av-create/save/reference、av-browse；Core严格Shot/AV验证 | `Planning.createShot/saveProposal/readPlan`；让新UI只提交准确来源/提案。scope和类型登记留后台，模型结构化输出也进同一守卫 |
+| 图片/视频/声音 | image/video/audio的固定state/create/delegate/authorize/start/bytes；图片/非人声显式import及reuse | `Media.createTargets/receiveLocal/readCandidates/readBytes`与`Production.delegate/authorize/start/reconcile`分开。provider配置只由受信宿主解析；local/reuse/generated的provenance不扁平化。当前浏览器生产为fake，真实adapter不是HTTP任选供应商 |
+| 比较、人审、采用/回退 | material-state/bytes、review/confirm、material-review-result；每个对象有独立Selection | `Review.prepare/answer/outcome`与`Materials.compare`；将读落账结果推广到准确审阅对象，仍查原事件/decisions而不另存流程。不同UI复用同一可信握手，不让Agent调用 |
+| Agent委派与连续创作 | agent-control/start/state/recover；受信creatorTools固定六工具；AV独立单次路径 | `AgentControl`与限权`Creator`合同共用领域服务。共享后台不等于共享全部权限；当前Codex外部提案不强制套一个虚构Run或再调一次模型 |
+| 连续看片/调整/重开 | edit-state/materials/create/save/playback/bytes、EditPlayer及纯提案算术 | `Editing.savePlan/readPlayback/readMedia`；返回准确Revision/时基/诊断，播放器可复用或替换，既存EditPlan不自动改用最新素材 |
+
+建议按能力发布有版本的应用DTO/错误合同，例如`workbench.application/v1`；不新建一套领域状态枚举。新客户端通过同源client adapter调用具名方法，旧`/api/*`继续兼容。首轮定义以下稳定信息：
+
+| 合同面 | 必须固定的内容 |
+|---|---|
+| 可信调用上下文 | 宿主派生member/tool身份、允许项目及工作线、动作能力；外部请求不能自报actor、session、root、SQL、executor或lease |
+| 准确目标 | Project/Object/Revision及需要时的Branch/Episode/PlanRevision/Requirement/Shot或Cue；名字仅展示，缺目标返回明确错误 |
+| 命令 | 调用方保留commandId和原payload；expectedHead、expectedDraftVersion、expectedSelection或控制version按用例独立传递，不能统称一个version |
+| 结果/错误 | 保留领域稳定code与恢复信息（currentHead、recoveryId、缺失/过时明细）；区分冲突已保全、确定拒绝、连接丢响应、未知远端结果；中文由展示层选择 |
+| 读取 | 返回原事实ID及来源，标明事务快照或多次观察；投影DTO引用逻辑目标，不携`/images`等页面路由。人审快照和最终写入必须重新核验，普通总览无需为原子视图长期锁住解码 |
+| 字节 | 根据准确、已授权媒体引用获取，禁止磁盘路径和远端URL；先保留现有base64合同，二进制/Range仅在真实体量证明必要时加版本，原hash/范围校验不变 |
+| 兼容 | 加性字段明确可忽略，未知写字段仍拒绝；改变行为/含义须新版本或显式适配。旧命令指纹、收据和事件不追溯重新序列化；兼容期两种前端调用同一实现 |
+
+代表性保存时序是：新UI读取`DocumentView`→保留准确head和commandId提交文本→服务从旧Revision提取inputs并验证成员/CAS→返回新Revision→UI再明确准备批准/采用。客户端不重新实现输入继承、冲突保全或审批规则。跨前端只读核对丢响应命令，已提交不能因换UI而产生第二修订；未提交的人审必须重新呈现和确认。
+
+F1实际在两种作品上验证了上述保存、幂等/错指纹、冲突全文、草稿与版本分离、历史分叉、批准与采用分离、准确Unicode来源建镜头；读取PNG/MP4/WAV及hash、显式接收第二个PNG候选并保留旧采用；复用播放器连续两个视频和两段声音；两轮原持久mock候选、接管后阻断、只读成员拒绝和服务/客户端重开。脚本从独立Core重新读取同一Revision与Selection，证明结果回到了同一权威库，而非客户端内存。
+
+证据边界同样明确：作品/初始领域材料由原受信fixture预置；`/api/create-project`实际返回NOT_FOUND。视频/人声生产材料来自本机fake执行，F1经新客户端读取/播放，没有另测新客户端发起这两类生产；其路由判断来自源码和既有接口合同。真实剧本创作使用的身份/修订合同已验证，但本轮不调用真实模型或评价内容质量。B1的creator工具测试补足同库提案、后代继续、控制阻断及无采用权，不是完整桌面桥接实测。
+
+**UX模拟环境**：前端只依赖应用端口，启动时明确选mock adapter或real adapter；mock用独立命名空间及完全合成数据，不持真实会话/凭据、不连接真实host，也不把模拟批准/采用/执行成功导入正式库。两者共享请求/响应schema、错误和场景契约测试；真实授权、并发、来源、事务/恢复仍由real测试证明。切换环境须清掉不属于目标环境的缓存与未确认请求，禁止拿mock commandId/Revision续写真实作品。若需将设计文字作为真实创作输入，必须由人显式提交成新的普通提案。此处是待实施合同，不冒称现有mock provider等于已完成前端mock adapter。
+
+### 可靠性迁移与收口策略
+
+优先做**无schema变化的结构重构**。保留旧Core及HTTP兼容入口，通过同一应用/领域实现服务；不得为比较新旧架构在同一真实项目双写，也不得在正式库做回滚演示。用临时合成副本或另获授权的只读备份，在新目录执行迁移/恢复验证；不覆盖原始包和已保存证据。
+
+| 必须保全 | 验证办法与现有定位 | 改造时的升级依据 |
+|---|---|---|
+| 项目/成员/权限 | 原core、workspace、session-reentry及creator-tools测试；新/旧UI互换、跨项目/成员/只读/伪造字段拒绝，工具仍不能签发或采用 | AR-01/02必须做HTTP与应用直调的同一权限场景，应用层不能信任调用方伪造Context |
+| 不可变历史与准确来源 | 旧所有Revision/inputs/parents/作者/Selection/决定与blob逐项相同；shots/AV/typed媒体/编辑计划的错误来源、Unicode、旧组织和损坏字节均拒绝 | typed策略调整后普通createRevision、草稿、导入、Agent成功/冲突、接收和人审各有绕过负例；漏装策略必须检出 |
+| 人审与冲突 | prepare→等待期间并发修改→grant/consume复核；批准/采用分开、拒用后重批、旧token/跨成员、丢confirm响应只读核对、冲突全文持久化 | 不能把确认移到前端条件判断；重入改新凭据但重放身份仍按actor绑定 |
+| 事务、幂等及调度 | 原core/review-storage/candidates/execution/control故障测试；八进程同键、两写者CAS、双worker、控制介入先后、提交后SIGKILL、观察后接收失败、unknown占额及late | 子分派、认证/重放顺序、共享事务和worker装配受影响时跑完整相关gate，不能仅mock领域函数返回PASS |
+| v1～v18历史/升级 | 固定DDL/trigger金样、各已支持版本的填充fixture；同库四进程首次升级、每步DDL及收据/事件失败；原有事实和字节不被回填新意义 | 抽schema/打开连接是可靠性核心改动。备份继续支持旧schema并严格拒绝未知结构，不让共享目录把校验退化为自证 |
+| 备份/恢复 | 原包→新目录；禁原根完全断网、仅localhost恢复后继续；全表规范化hash/全部blob、未引用/pending、来源档案和旧凭据失效逐项验证 | 新备份器读旧包、新包用独立oracle验证；原数据/schema未变时再验证旧实现能读新包。版本变化不得承诺旧程序可回读 |
+| 真实接缝证据 | 对照原真实记录逐文件绑定，区分仅传输/展示变化与实际绑定文件变化 | 绑定变化则按原资格gate补新的获授权联调；不能改hash清单、放松验收或拿旧PASS充当前。无当前真实许可时只完成本地部分，相关资格明确pending |
+
+旧、新适配器差分用同一操作序列在**两个临时副本**执行：已有事实/字节严格相同，新增随机ID建立一一对应后比较父链、对象/项目归属、事件次序、状态与错误，不能通过删除来源、作者、版本或采用字段来“归一化”差异。禁止在真实库影子执行写命令。每包保存运行前后源码hash、命令/退出码、失败记录及目标环境；新测试要能通过故障注入或变异检出关键守卫缺失。
+
+应用层提取可用小范围行为与Chrome组合验收；触及全体Revision守卫、迁移目录或事务分派则扩大到对应完整跨域组合。具体必须命令与各包收口门槛在[AR路线](delivery.md#架构解耦待评审施工路线)，原P0/P1/P2及媒体gate不降低。本轮是审计，未重跑这些迁移压力/隔离恢复，未来可靠性由该矩阵验证，不能从本轮47项测试推导全体保证已重新成立。
+
+### 改造优先级与结束条件
+
+现在值得投入的是AR-01应用边界、随后AR-02现有能力覆盖及主控/宿主分工，再处理AR-03有实际接入传播的typed/媒体方向和AR-04存储装配。前端UX可以在AR-01的合同及隔离mock上推进，不必等待所有内部重构；每次扩到新能力必须先有真实端口及契约验证。Core内部改造不得以“以后会补应用合同”为由无限延期最有价值的边界。
+
+分页/查询成本、二进制流、长篇批次、界面框架、播放表现及更丰富项目初始化流程随真实创作证据再调。provider特有校验在新增/修改provider时按C8抽取；没有证据要求现在建设微服务、事件总线、全局service locator、动态插件加载、通用ORM/repository层、第二资产库、第二审批/任务系统、通用多模型路由、事件溯源重写或全仓TypeScript迁移。
+
+设计收口标准是：每项现有能力的真实入口/缺口可定位；每个推荐改动有具体传播路径和可观察gate；旧/新前端可共享受限应用合同；领域协作仍在原事实及事务边界内；未验证结论有明确后续证据。本次至此停在设计评审，推荐首个独立施工包为**AR-01：成员应用服务与可替换写作/人审闭环**，没有自动开始该包。

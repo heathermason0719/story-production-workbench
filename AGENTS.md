@@ -422,3 +422,17 @@ npm run evidence:ux02b -- <新结果目录>
 ```
 
 验收仅本机合成双形态/局部素材、独立Chrome配置，运行本包/原媒体接收/候选/人审/采用/看片及导航/会话/控制直接回归、五项既有smoke、语法、真实Chrome多来源/同名/旧方案/实际预览与比较、单目标mock返修、拒用重批、两成员定序冲突、失联原请求核对与自然到期重入、异常字节/权限及准确返回/重开。原UX-02a Chrome和原UX-01深链/重入专项保持完整gate。需要原Chrome与本机媒体工具；沙箱禁loopback时在宿主运行同一命令。新目录不覆盖旧失败/截图/证据，check仅增加相关语法检查；未改schema/事务/锁/lease/备份，不机械重跑P0百轮/P1f/P2i。无真实模型/媒体调用或材料外发，停在UX-02b，不扩称UX-03/04或P2h真人验收。
+
+架构解耦审计正文与事实图在 `docs/architecture.md` 的“架构解耦审计与重构设计”，理由在DECISIONS A23，待评审工作包在delivery AR路线；不新增平行报告。当前只有审计与设计，AR编号不构成施工授权。证据在 `docs/evidence/architecture-decoupling/`：
+
+```sh
+node docs/evidence/architecture-decoupling/inventory.mjs
+node docs/evidence/architecture-decoupling/checks.mjs <新的结果目录>
+node docs/evidence/architecture-decoupling/replacement.mjs <新的结果目录>
+node --check docs/evidence/architecture-decoupling/inventory.mjs
+node --check docs/evidence/architecture-decoupling/checks.mjs
+node --check docs/evidence/architecture-decoupling/replacement.mjs
+node --check docs/evidence/architecture-decoupling/client.js
+```
+
+inventory只读输出静态导入/公开符号/路由字面量和文件hash，不等于调用图或完整API规范；不要覆盖已保存source-inventory.json。checks仅运行九个审计相关行为测试文件，不冒充当前全套或阶段收口。replacement用原临时合成fixture、原loopback工作区和独立Chrome，通过CDP在同源空页安装审计视图；不加载旧页面控制器，只复用EditPlayer。需已有Chrome/ffmpeg/ffprobe/macOS本机合成声音及宿主loopback能力；不访问真实素材/凭据、不真实调用、不改产品。探针与受保护基线不一致须重新审计并保存新基线/新脚本及新结果，不覆盖旧结果或跳过断言；明确维护的证据索引不算历史结果。AR未来施工的重型/真实/恢复gate在delivery单独定义，本轮有限证据不能代替它们。

@@ -1,0 +1,28 @@
+{
+  "schema": "architecture-replacement-evidence/v1",
+  "passed": false,
+  "node": "v22.23.2",
+  "syntheticOnly": true,
+  "realCalls": 0,
+  "results": [
+    {
+      "name": "host-created-projects-and-documents",
+      "passed": true,
+      "forms": [
+        "zero-Episode",
+        "serial-local-Episode"
+      ],
+      "browserCreationAvailable": false
+    },
+    {
+      "passed": false,
+      "error": "EPERM",
+      "stack": "Error: listen EPERM: operation not permitted 127.0.0.1\n    at Server.setupListenHandle [as _listen2] (node:net:1919:21)\n    at listenInCluster (node:net:1998:12)\n    at node:net:2207:7\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)"
+    }
+  ],
+  "protectedFiles": 2819,
+  "protectedFilesUnchanged": true,
+  "probeHash": "4e6a830a9103aa25efba3aa49ecec19818017ee60bb70b8a0092672ddd4249dd",
+  "clientHash": "eb50a4aea158278a03a90fd833d951d2ea1d29f3086633f2715051b66e7b8abd",
+  "limitation": "Synthetic contract feasibility with reused player; not a new product frontend, real creative quality, performance, recovery requalification or target-architecture implementation."
+}

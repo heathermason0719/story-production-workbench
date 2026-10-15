@@ -1,0 +1,245 @@
+{
+  "schema": "architecture-replacement-evidence/v1",
+  "passed": true,
+  "node": "v22.23.2",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/155.0.8059.40",
+    "revision": "@cfaadc5a132d78e1828635aa8405a499f3e14864",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0 Safari/537.36",
+    "jsVersion": "15.5.35.20"
+  },
+  "syntheticOnly": true,
+  "realCalls": 0,
+  "results": [
+    {
+      "name": "host-created-projects-and-documents",
+      "passed": true,
+      "forms": [
+        "zero-Episode",
+        "serial-local-Episode"
+      ],
+      "browserCreationAvailable": false
+    },
+    {
+      "name": "no-unscoped-project-route-or-project-fallback",
+      "passed": true
+    },
+    {
+      "name": "writing-review-shot-0",
+      "passed": true,
+      "head": "55938210-b107-4a0a-a256-dcc01d6dcce1",
+      "adopted": "4531394f-934e-4a80-a37e-3dd93ebcc90d",
+      "sourceRevisionId": "4531394f-934e-4a80-a37e-3dd93ebcc90d",
+      "savedAuthorKind": "human",
+      "conflictPreserved": true,
+      "immutableOldText": "合成开场😀。\n人物走入车站。"
+    },
+    {
+      "name": "three-media-read-and-image-compare-0",
+      "passed": true,
+      "decoded": [
+        {
+          "medium": "image",
+          "byteLength": 2682,
+          "sha256": "8e4953790997ad1d7e02f0d7a0303f743a0dc5c73deec47fa5d8e2964a6a71df",
+          "revisionId": "6975dd6f-4e72-432b-be85-c1e15e6ac48f"
+        },
+        {
+          "medium": "video",
+          "byteLength": 5851,
+          "sha256": "058a755263f6ec36af667f3e509c16a56fd645d0e18c7617cc7a0d0c6f4ef76f",
+          "revisionId": "6fdb443e-2b62-45e3-8edb-4df424c169bb"
+        },
+        {
+          "medium": "audio",
+          "byteLength": 30404,
+          "sha256": "f7ca49b0a77808ed3dd707df255112eedf2ca163b5a8314df2641294288eb9c2",
+          "revisionId": "b2d5f10e-9ad9-4565-b1e6-80a02c1908a7"
+        }
+      ],
+      "independentCandidates": 2
+    },
+    {
+      "name": "continuous-playback-0",
+      "passed": true,
+      "events": [
+        {
+          "kind": "audio-scheduled",
+          "cueId": "702ff854-329f-43c9-9746-6f68520707af",
+          "startTick": 500000,
+          "endTick": 1096553,
+          "sourceIn": 0,
+          "sourceOut": 13154,
+          "sampleRate": 22050
+        },
+        {
+          "kind": "audio-scheduled",
+          "cueId": "8a427d77-e889-4041-9df0-d7b8ad62af9e",
+          "startTick": 2250000,
+          "endTick": 3250000,
+          "sourceIn": 0,
+          "sourceOut": 8000,
+          "sampleRate": 8000
+        },
+        {
+          "kind": "shot-start",
+          "shotId": "deb6cd3d-fc98-44d1-95a3-302741f61f4a",
+          "plannedTick": 0,
+          "actualTick": 0,
+          "kindOfClip": "video"
+        },
+        {
+          "kind": "audio-ended",
+          "cueId": "702ff854-329f-43c9-9746-6f68520707af",
+          "tick": 1098667
+        },
+        {
+          "kind": "shot-start",
+          "shotId": "d72e818e-e031-4fb3-bddb-f479a878548a",
+          "plannedTick": 2000000,
+          "actualTick": 2000000,
+          "kindOfClip": "video"
+        },
+        {
+          "kind": "audio-ended",
+          "cueId": "8a427d77-e889-4041-9df0-d7b8ad62af9e",
+          "tick": 3253333
+        }
+      ],
+      "ended": true,
+      "nonzeroAudio": true
+    },
+    {
+      "name": "writing-review-shot-1",
+      "passed": true,
+      "head": "782baf9e-6b13-4c97-ba5c-a67952cdfc40",
+      "adopted": "47f40751-b26c-45e7-bf48-a3269fce55c5",
+      "sourceRevisionId": "47f40751-b26c-45e7-bf48-a3269fce55c5",
+      "savedAuthorKind": "human",
+      "conflictPreserved": true,
+      "immutableOldText": "合成开场😀。\n人物走入车站。"
+    },
+    {
+      "name": "three-media-read-and-image-compare-1",
+      "passed": true,
+      "decoded": [
+        {
+          "medium": "image",
+          "byteLength": 2682,
+          "sha256": "8e4953790997ad1d7e02f0d7a0303f743a0dc5c73deec47fa5d8e2964a6a71df",
+          "revisionId": "ce12dcf4-83d0-4045-b991-38472d4bce3b"
+        },
+        {
+          "medium": "video",
+          "byteLength": 5644,
+          "sha256": "d59589e8f4223b51225453eb7053b4cbeb145dd1bd745c5acc8a09870f496404",
+          "revisionId": "3ff60efe-b548-4d50-81b5-7f8b6d698b0e"
+        },
+        {
+          "medium": "audio",
+          "byteLength": 30404,
+          "sha256": "f7ca49b0a77808ed3dd707df255112eedf2ca163b5a8314df2641294288eb9c2",
+          "revisionId": "6aef5d69-b57c-445a-a6ec-08581c3ff0bf"
+        }
+      ],
+      "independentCandidates": 2
+    },
+    {
+      "name": "continuous-playback-1",
+      "passed": true,
+      "events": [
+        {
+          "kind": "audio-scheduled",
+          "cueId": "d455c8d9-df3d-4e92-b0a4-f3221728b2cf",
+          "startTick": 500000,
+          "endTick": 1096553,
+          "sourceIn": 0,
+          "sourceOut": 13154,
+          "sampleRate": 22050
+        },
+        {
+          "kind": "audio-scheduled",
+          "cueId": "dad75bdd-1132-49fd-9f19-47346def439b",
+          "startTick": 2250000,
+          "endTick": 3250000,
+          "sourceIn": 0,
+          "sourceOut": 8000,
+          "sampleRate": 8000
+        },
+        {
+          "kind": "shot-start",
+          "shotId": "cf0548f3-a564-4ebd-a6c9-0599b799f2cb",
+          "plannedTick": 0,
+          "actualTick": 0,
+          "kindOfClip": "video"
+        },
+        {
+          "kind": "audio-ended",
+          "cueId": "d455c8d9-df3d-4e92-b0a4-f3221728b2cf",
+          "tick": 1098667
+        },
+        {
+          "kind": "shot-start",
+          "shotId": "643d2a88-02ab-4df9-895f-468fbd701671",
+          "plannedTick": 2000000,
+          "actualTick": 2005333,
+          "kindOfClip": "video"
+        },
+        {
+          "kind": "audio-ended",
+          "cueId": "dad75bdd-1132-49fd-9f19-47346def439b",
+          "tick": 3253333
+        }
+      ],
+      "ended": true,
+      "nonzeroAudio": true
+    },
+    {
+      "name": "shared-agent-two-iterations-and-takeover",
+      "passed": true,
+      "candidateCount": 2,
+      "blocked": "CONTROL_NOT_CURRENT",
+      "selectionUnchanged": true
+    },
+    {
+      "name": "projection-query-observation",
+      "passed": true,
+      "queryCount": 13,
+      "queryTypes": {
+        "avPlan": 1,
+        "imageBatches": 1,
+        "videoBatches": 1,
+        "audioBatches": 1,
+        "localImageTargets": 1,
+        "localAudioTargets": 1,
+        "reusedMediaTargets": 1,
+        "editPlans": 1,
+        "editMaterials": 1,
+        "reviewHistory": 1,
+        "object": 1,
+        "revision": 2
+      },
+      "performanceClaim": false
+    },
+    {
+      "name": "no-original-page-controller-loaded",
+      "passed": true,
+      "reusedEngine": "/edit-player.js",
+      "noClientAuthority": true
+    },
+    {
+      "name": "new-client-and-service-reopen-from-authority",
+      "passed": true
+    },
+    {
+      "name": "read-only-member-cannot-write",
+      "passed": true
+    }
+  ],
+  "protectedFiles": 2819,
+  "protectedFilesUnchanged": true,
+  "probeHash": "0cf6bb983d0e0e539c1ce7460405b1727378e98dc7a9eb1aafd6e660ba17af22",
+  "clientHash": "eb50a4aea158278a03a90fd833d951d2ea1d29f3086633f2715051b66e7b8abd",
+  "limitation": "Synthetic contract feasibility with reused player; not a new product frontend, real creative quality, performance, recovery requalification or target-architecture implementation."
+}

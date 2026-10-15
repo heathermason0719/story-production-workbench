@@ -780,3 +780,15 @@ python3 -B docs/evidence/verify.py
 [完整独立验收](ux02b/acceptance-20261013-01/results.json)3项本包、157项直接回归、五项既有核心smoke全部0失败/跳过，语法通过；219份实现/合同/测试/脚本和2527份既有证据运行中不变。[工程报告/Chrome实际截图](ux02b/README.md)列明19项双形态准确需求、多来源/同名/历史候选与独立采用、PNG/MP4/WAV实际预览、可读原可信人审、所选目标mock新尝试、拒用重批/两成员竞争、丢响应原命令单次核对、未确认意见恢复、异常素材/权限/实际到期和视口/键盘；原UX-02a、UX-01媒体/四会话深链专项全部通过。
 
 无新schema、候选库、自动采用、真实provider/模型调用、外发或真实资产修改。原核心/来源/人审/Selection/EditPlan仍为唯一事实；多个查询是观察而非整体事务快照，标签暂存不是权威草稿/关闭标签恢复。任务中心/播放器改造留UX-03/04，P2h真人gate与长篇性能不由工程结果替代；本轮停在UX-02b。治理仍只报告已知供体根`.DS_Store`历史差异，不宣称全供体保全PASS。
+
+## E44 架构解耦审计与可替换客户端证据
+
+正文及事实图归[architecture](../architecture.md#架构解耦审计与重构设计)，取舍归DECISIONS A23，待评审工作包归delivery；没有另建报告或实施重构。[源码导航清单](architecture-decoupling/source-inventory.json)绑定7393acf上的74个src模块、269条静态导入边和唯一9模块强连通分量，导入统计只提供导航，不作为缺陷判据。
+
+[直接行为结果](architecture-decoupling/behavior-01/results.json)为9个既有测试文件47项通过、0失败/跳过；2819份实现/测试/业务合同/历史证据运行中不变。[独立客户端最终结果](architecture-decoupling/acceptance/results.json)13组观察通过，固定Node与实际Chrome、临时合成零Episode短片/连载局部，从原HTTP完成写作/冲突正文、草稿与版本/历史方向、独立批准采用、准确码点来源Shot、PNG/MP4/WAV读取、第二图片接收比较、两个视频与两段声音连续播放、两轮原mock候选/接管、关页与服务重开、只读拒绝。原页面脚本未加载，仅可选复用原EditPlayer；[路径记录](architecture-decoupling/acceptance/http-trace.json)、[短片](architecture-decoupling/acceptance/replacement-0.png)与[连载截图](architecture-decoupling/acceptance/replacement-1.png)可复核。最终保护2818份文件，明确排除本轮维护的证据导航索引。
+
+测试方法与局限：[探针](architecture-decoupling/replacement.mjs)通过CDP在同源空页装入[独立视图](architecture-decoupling/client.js)，没有放宽原HTTP身份/同源边界或修改产品资源；素材全部原fixture本机合成。项目创建/初始材料为受信预置，浏览器create-project不存在的事实另测NOT_FOUND；视频/人声生产通过原fixture，独立客户端本轮测试其读取/播放。模拟人审不冒充真人评价；UI模拟adapter契约、目标应用服务和统一驻留工具传输仍是设计。
+
+[attempt-01](architecture-decoupling/attempt-01/results.json)保留外层监听EPERM；[attempt-02](architecture-decoupling/attempt-02/results.json)保留探针材料起点与期待守卫不符；[attempt-03](architecture-decoupling/attempt-03/results.json)完整通过后，最终版本将两部作品电平独立采样并刷新截图。全部失败/结果不覆盖，产品未改。复现命令登记在[AGENTS](../../AGENTS.md)；不运行全npm test、旧P0百轮/P1f/P2i组合、新隔离恢复或真实供应商。本轮证明架构判断及有限替换可行性，不重签Alpha/旧provider资格，也不自动开始AR-01。
+
+[治理原输出](architecture-decoupling/governance-01.json)本地链接无错误，整体exit 1：原供体根`.DS_Store`的hash/mtime差异，另有现场存在而历史清单未列的`duanjugenenterprisev2.3.5.4.zip`与`编剧工作台v1.8.8.zip`。没有改供体、删除ZIP或更新基线来消除差异，不宣称全供体保全通过。
