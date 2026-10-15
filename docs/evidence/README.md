@@ -792,3 +792,13 @@ python3 -B docs/evidence/verify.py
 [attempt-01](architecture-decoupling/attempt-01/results.json)保留外层监听EPERM；[attempt-02](architecture-decoupling/attempt-02/results.json)保留探针材料起点与期待守卫不符；[attempt-03](architecture-decoupling/attempt-03/results.json)完整通过后，最终版本将两部作品电平独立采样并刷新截图。全部失败/结果不覆盖，产品未改。复现命令登记在[AGENTS](../../AGENTS.md)；不运行全npm test、旧P0百轮/P1f/P2i组合、新隔离恢复或真实供应商。本轮证明架构判断及有限替换可行性，不重签Alpha/旧provider资格，也不自动开始AR-01。
 
 [治理原输出](architecture-decoupling/governance-01.json)本地链接无错误，整体exit 1：原供体根`.DS_Store`的hash/mtime差异，另有现场存在而历史清单未列的`duanjugenenterprisev2.3.5.4.zip`与`编剧工作台v1.8.8.zip`。没有改供体、删除ZIP或更新基线来消除差异，不宣称全供体保全通过。
+
+## E45 AR-01与真实Codex写作合并设计依据
+
+这是E44之后的增量施工设计，基线`0fa6ba05ddba37151b98a672272783b7f33caba1`；不重新审计、不实施重构。[研究记录](architecture-decoupling/writing-design-01/research.json)保存20份所读源码/合同的基线hash，以及本机`codex --version/--help`、`exec --help`、`app-server --help`的原输出/退出码，CLI为0.160.1。只读帮助不启动推理；PATH alias警告保留，不能据此推定认证/模型成功或失败。
+
+新证据定位到固定单目标JSONL直开Core、continue无请求键/内存后继绑定、落账响应丢失查询缺口、writing mock边界和作品初始化/便捷重入缺口。官方MCP、非交互和app-server文档的已核对URL及限制写入记录；没有读取凭据、启动MCP/app-server、验证Desktop或调用真实模型。20份基线hash用于定位设计依据，后续设计文档更新不改这份研究快照。
+
+方案唯一入口为[delivery合并Goal](../delivery.md#ar-01与真实codex写作的合并goal)，[architecture](../architecture.md#ar-01真实写作接入增量设计)负责接缝选择，[domain](../domain.md#ar-01合并写作增量合同待评审)只保存拟议合同，A23增量说明范围理由。当前完成的是设计，S0～S4、原AR-01 gate、新增W gate及一天真人体验均未执行；E44的47项测试/13组观察保持历史，不算本轮复验。验证仅按文档任务运行差异与本地链接/供体检查，原历史结果不覆盖。
+
+[最终治理输出](architecture-decoupling/writing-design-01/governance-final.json)检查1106处本地文件链接，无坏链接；整体exit 1仍为供体`.DS_Store`的hash/mtime及两份ZIP未列于旧清单的差异。此次未改供体或重写历史基线，不宣称完整供体保全PASS。

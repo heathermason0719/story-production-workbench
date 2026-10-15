@@ -611,3 +611,78 @@ F1实际在两种作品上验证了上述保存、幂等/错指纹、冲突全�
 分页/查询成本、二进制流、长篇批次、界面框架、播放表现及更丰富项目初始化流程随真实创作证据再调。provider特有校验在新增/修改provider时按C8抽取；没有证据要求现在建设微服务、事件总线、全局service locator、动态插件加载、通用ORM/repository层、第二资产库、第二审批/任务系统、通用多模型路由、事件溯源重写或全仓TypeScript迁移。
 
 设计收口标准是：每项现有能力的真实入口/缺口可定位；每个推荐改动有具体传播路径和可观察gate；旧/新前端可共享受限应用合同；领域协作仍在原事实及事务边界内；未验证结论有明确后续证据。本次至此停在设计评审，推荐首个独立施工包为**AR-01：成员应用服务与可替换写作/人审闭环**，没有自动开始该包。
+
+## AR-01真实写作接入增量设计
+
+本节承接A23，不重新审计全仓。用户将首轮施工调整为AR-01与真实Codex写作同一Goal；这里仅设计必要接缝，[delivery](delivery.md#ar-01与真实codex写作的合并goal)保存唯一分段与验收合同。基线`0fa6ba0`源码和本机只读帮助绑定在[研究记录](evidence/architecture-decoupling/writing-design-01/research.json)。本次没有调用模型、启动新MCP/app-server、读取账户凭据或修改产品；下面“应”表示待施工要求。
+
+### 现有接缝与必须补齐的部分
+
+| 实际代码/证据 | 可以直接复用 | 这次必须解决的缺口 |
+|---|---|---|
+| [workspace](../src/workspace.mjs)的`api/entry/allow`、`review/confirm`；[workspace-cli](../src/workspace-cli.mjs) | 成员同源连接、准确保存/草稿/版本/方向、异步可信人审、原成员重入 | 规则仍寄居HTTP闭包；私有配置要求非空projects，创建作品/写作文档没有普通入口；重入要求终端`r 成员序号`。提取服务并补可信启动器，不把这一工程操作当一天体验入口 |
+| [creator-tools-cli](../src/creator-tools-cli.mjs)、[creator-tools](../src/creator-tools.mjs) | 六种受限操作及现行控制核验；当前Codex能直接提交，无需再生成一遍 | 自定义JSONL不是MCP，`openCreatorTools`另开Core；固定单目标配置须人工制作。桥须代理同一应用宿主，提供有限目标选择和可恢复准确绑定，不能把所有Core查询暴露出去 |
+| [Core.creatorBudget/agentTools](../src/core.mjs)、[control](../src/control.mjs)、[candidates](../src/candidates.mjs) | 同事务候选、来源、冲突与幂等；当前授权/控制；每授权/目标/tool的候选次数及输出字节限制 | direct-creator次数不是模型调用次数/费用/全项目总额；executor来自宿主policy而非MCP对模型的认证。须单独证明实际客户端/模型绑定，不伪造推理账本 |
+| `creatorTools.continue`及`candidateResult` | 同目标获许可后代可形成新ContextSnapshot，旧快照保留 | continue无请求键，用随机命令ID并只在内存换binding；candidateResult需要已知candidateId且受原binding限制。新增幂等继续/绑定恢复和成员只读落账核对，不能丢响应后盲目再生成或换head重发 |
+| [workspace-agent](../src/workspace-agent.mjs) | 原P2控制、Run及介入/恢复机制 | 普通writing入口固定mock，不能通过配置名字假称真实。现有mock路径保留作测试，不改其历史来源身份 |
+| [codex-executor](../src/codex-executor.mjs)、[codex-protocol](../src/codex-protocol.mjs)、[workspace-av](../src/workspace-av.mjs) | 已有隔离、JSONL/schema解析、真实单次执行及原P2持久接收 | 当前launch禁用工具/插件，ephemeral且`resume:false`；avCodex只作用AV计划。不是MCP主控或写作开关；不能直接去掉隔离/改prompt就宣称交付主线 |
+| [creation](../src/creation.mjs)、[P2b合同](domain.md#p2b-受限工具与候选接收) | Document用途、可选Episode、`expectedHead:null`首候选 | 成员人工作品创建能力尚未暴露。首稿可只读真实意图Revision并写无head目标，没必要注入预写大纲/人物/剧本来制造可运行样例 |
+
+当前CLI只读探测是`codex-cli 0.160.1`，帮助中有`mcp`、`exec`的`--json/--output-schema/--ignore-user-config`及app-server；帮助命令的PATH alias警告不等于模型不可用。它们仅证明命令表面，未验证当前账户、模型权限、Desktop绑定、工具隔离或实际调用。旧P2真实记录按旧版本保留，不重签当前客户端资格。
+
+官方[MCP文档](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)提供本机STDIO及Streamable HTTP工具接入；据此推荐薄MCP传输，仍须本机实测。官方[非交互文档](https://learn.chatgpt.com/docs/non-interactive-mode)提供JSONL/schema和必需MCP失败退出能力；它与本仓主动禁工具的适配器不同。[App Server文档](https://learn.chatgpt.com/docs/app-server)提供thread/turn与流事件，但命令/部分传输和动态工具存在实验性边界。本Goal不前置app-server内嵌聊天，也不假定存在已经验证的Desktop深链/会话注入API。以上于2026-10-15核对，资格仍由选定版本的真实gate决定。
+
+### 推荐装配与替代方案边界
+
+```mermaid
+flowchart LR
+  L[可信本机启动器 固定成员与账户] --> U[可替换写作与人审前端]
+  L --> C[实际Codex CLI 自然语言创作]
+  U --> M[成员应用服务 Writing Review Creation Control]
+  C --> T[薄MCP桥 绑定项目和获授权目标]
+  T --> A[同一宿主的Creator应用服务]
+  M --> K[原Core 领域事务与内容库]
+  A --> K
+  K --> U
+  K --> T
+```
+
+首选受管CLI加MCP桥，Codex原Harness负责模型推理/工具循环，工作台负责确定性事实。STDIO桥只是转接同一本机宿主的私有连接，不自行`new Core(root)`、保存作品或启动第二队列；内部IPC类型由施工选择，凭据不进入工具参数/结果、浏览器或共享日志。每次工具操作由宿主重验当前控制和绑定，不靠MCP握手成功授予业务权。旧JSON CLI保留兼容工程入口，不作为创作者必须操作的界面。
+
+默认由可信启动器一次配置已有账户/模型、启动宿主并打开工作台与受限Codex入口；之后用户按作品名进入。CLI具体采用原交互界面还是工具可用的受管`exec`交互适配，由S0以身份可观测、隔离和普通创作者操作证据决定，不同时建设两套产品。若使用exec，必须让实际Codex执行工具循环并可靠回送候选，提供自然语言输入/进度及继续入口；不复用旧禁工具单次解析器冒充同一能力，不自写模型规划循环，不再对已经收到的候选启动第二次模型生成。Desktop在同样绑定成立时可复用桥；无Desktop联调不声称支持它。
+
+保留原受控单次executor作独立既有能力，不强制给外部当前Codex的每个候选伪造Run/Attempt。如果本Goal实际增加**由工作台发起**的模型提交，则必须复用P2 Run/WorkItem/Attempt、提交占额、unknown/late/取消和观察后接收，明确一个产物只有一个接收者；MCP直提案与Attempt接收不得对同一输出双写。现有受控接收不能满足工具回调时序时，应先补该最小合同/事务测试，不另建任务系统或按模型的“成功”文本落账。若仅绑定已有Codex交互会话，则如实声明外部推理的提交/费用不受direct-creator提案次数硬限，界面停止只保证后续领域工具被阻断及可确认的本地连接停止。
+
+### 必要应用接口与状态责任
+
+方法名表示语义合同，不逐函数规定文件布局；DTO/错误仍沿原准确ID、CAS与commandId，未知写字段拒绝。首次合并只实现下列能力，原AR-01兼容要求不降低。
+
+| 能力/调用者 | 最小输入输出及权限边界 |
+|---|---|
+| `WorkspaceRead` / 成员 | 列出获准作品、文档、方向、历史、准确候选/来源/冲突及当前采用；按可读标题显示，ID由适配器管理。模型只获其显式可读范围，不借列表读取全部私有草稿 |
+| `ProjectProvisioning` / 本机操作员；`Creation` / 明确获准成员 | 作品名、可选集、文档名及用途；分配ID、初始化和接入可重放。创建作品不由旧edit许可推导，成员/会话签发仍留宿主；普通Agent只能对已授予的现存目标提案 |
+| `Writing` / 成员 | 保存意图和返修要求、草稿/显式版本、准确历史分叉、读取/差异；原成员草稿不因模型候选出现而覆盖。保留现有expectedHead/expectedDraftVersion与冲突全文 |
+| `Review` / 成员 | prepare/answer/outcome统一人审；展示准确全文/输入/差异/expectedSelection及current或明确retain。confirm异步不占写锁，凭据只在宿主。聊天同意、模型点评和MCP approval不等于作品批准 |
+| `WritingControl` / 获controlAgent许可的成员 | 委派文字、允许目标/准确材料/后代策略、候选次数/期限、暂停/接管/重新委派；调用许可另核已有账户/模型/外发边界。复用原控制记录，不把界面草稿当现行合同 |
+| `Creator` / 已绑定的Codex工具 | 仅列已授权写作目标、打开准确上下文、submitCandidate/candidateResult/status、显式有键的continue/刷新绑定。多目标选择只能从宿主发给该连接的集合中选，不能带任意projectId/root/actor/工具配置扩大范围；工具结果返回原收据和准确候选位置 |
+| `SubmissionOutcome` / 成员 | 丢响应时按原requestId、项目/Branch/目标/原binding查询原候选/冲突/事件；不签新许可、不重复接收。旧工具被撤销后仍可由有权成员核对，不能为查旧结果恢复模型写权限 |
+| `CreatorConnection` / 可信启动宿主 | 打开/停止/重新绑定，管理可替换连接地址与临时凭据；凭据失效可重建。会话ID/运行句柄/界面位置只作可丢弃的连接或展示元数据，控制与作品结果都从原库读取 |
+
+初始故事想法先保存为真实成员的intent Revision；大纲、人物、剧本、台词和文字分镜各有明确Document目标。首次无head目标用null绑定和已授权意图材料生成首候选，不预填AI答案。把首次候选或其他文档的新产出用于下一轮时，界面让人一次选择本轮资料与允许后代范围，再落实准确授权；原只允许意图材料的许可不会自动扩为未来所有产出。目标与材料范围已覆盖的后续迭代不逐次重新问许可。正式文字依赖沿Revision.inputs/父链/ContextSnapshot，聊天历史不是来源数据库。
+
+返修输入在工作台保存为意图/参考文字或可信控制指令，再交给工具读取；自由讨论可在Codex中进行，但未入库文字不显示“已保存”或冒称可信成员合同。新的项目、较窄授权或未获准的资料不能继承另一个会话的上下文；切换时隔离/新建模型会话。inputHash证明本次工具所给快照，不宣称覆盖Codex隐藏提示或全部聊天历史。恢复先查后台再形成新准确上下文，模型会话续接只是体验优化。
+
+新旧前端的输入校验、作者派生、输入继承、冲突保全和人审决定都由同一应用/领域服务完成；旧URL仅适配，mock实现仅在独立合成环境提供同一契约。正式新界面不得再存一个可当作品历史的client store；未确认缓冲明确标记，刷新/关闭前能保存或显式保留。Astra原型仅供体验参考，首轮不冻结框架、页面层次或组件。
+
+### 必须尽早证实的技术风险
+
+这些是S0/S1的明确检查项，不是当前已经证实无法实现，也不能以帮助命令PASS替代联调：
+
+1. **协议和身份**：自定义JSONL必须包装为真实MCP的初始化、工具schema、调用/错误协议；模型实际调用而非测试程序代发。MCP clientInfo、工具参数和模型自述都不能证明当前模型。受管启动的固定配置与可观测运行身份应关联到连接/授权；无法核验的Desktop模型切换不得沿旧授权继续，须用可核验CLI路径或报告阻塞。
+2. **进程隔离与配置继承**：CLI与Desktop账户不推定相同；旧executor固定读取既有Codex身份位置，不从工作台复制凭据。当前exec有ignore-user-config，交互CLI帮助未给相同开关，故交互启动的配置合并、其他MCP/插件、文件/命令访问须实际检验。不能以提示词代替隔离，也不能通过全局关闭用户工具或更换账户迁就测试。若新增受管exec/MCP，必须重新验证桥子进程所需权限，不削弱旧隔离gate。
+3. **连续绑定与多文档材料**：现有continue仅同目标、且新head必须落在原材料许可的后代；不能自动让大纲新候选成为另一个剧本的授权材料。有键continue须冻结起点，重放返回原快照，重连从持久记录重建绑定；旧请求不能因UI换目标而写到别处。当前空目标首候选与后续重新委派是不同情形。
+4. **提交结果与预算**：MCP响应丢失不等于生成失败，先以原请求查落账；控制撤销可能阻断原工具重放，成员核对不依赖重新授权。direct提案预算按原维度统计，不冒充跨目标总调用cap或金额封顶；工作台托管推理才用原P2占额。未知用量保持unknown/null。
+5. **接管后到达的正文**：direct入口被撤销时先拒绝写入，不能假称已像Attempt那样持久为late；客户端尚未获确认的输出可保留为未提交缓冲，UI要如实说明。若需持久收存托管晚到结果则用原P2观察/late链，不再建“临时候选库”。已提交候选不依赖聊天历史，所有丢响应/冲突都可从权威事实核对。
+6. **进入与恢复**：新建作品跨项目库和宿主私有接入配置不是一笔SQLite事务。先保留稳定操作标识，逐步重放原命令/收据，接入失败显示“已创建，待接入”；不删除半完成作品冒充回滚。目录仅定位，连接配置只授宿主访问，不保存正文/采用。恢复到新根后旧凭据失效、用户可重新进入，不能要求搬回原Codex状态目录。
+
+源码没有显示必须重写领域核心才能实现真实文字创作；实际阻塞面集中在工具传输、可信启动/身份、连续绑定和创作者入口。是否完成只能由新Goal的真实工具调用、前端操作及恢复证据判断，不能从本轮设计推导“已经可体验”。
