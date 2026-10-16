@@ -1,0 +1,121 @@
+{
+  "schema": "product-design-independent-review/v1",
+  "reviewer": "/root/independent_product_review",
+  "authorization": "用户通过异步问题明确选择“委派独立 Agent 审查（推荐）”。",
+  "independence": "独立于起稿，以fork_turns=none创建；初审只给目标、工作规则、初稿和证据入口，没有预给作者结论。只读，没有产品服务、测试或真实调用。",
+  "initialReview": {
+    "verdict": "2项P2实质依赖遗漏，无P0/P1；A～F总体覆盖，待修订复核。",
+    "findings": [
+      {
+        "id": "PD-01",
+        "priority": "P2",
+        "finding": "跨稿局部返修遗漏Shot不可变来源、AV固定镜头集合及EditPlan同准确方案素材限制。",
+        "evidence": [
+          "src/shots.mjs:4-11,91-95",
+          "tests/shots.test.mjs:75-89",
+          "src/audiovisual.mjs:4-6,35,49",
+          "src/edit-plan.mjs:46,50,60,74",
+          "docs/domain.md:497,658"
+        ],
+        "originalLocations": [
+          "A07/A18",
+          "B6",
+          "T07",
+          "F1"
+        ],
+        "risk": "只补应用接口或人工重定位不能兑现只重做两镜并沿用其余旧方案素材。"
+      },
+      {
+        "id": "PD-02",
+        "priority": "P2",
+        "finding": "直接创作影响与当前递归生产阻塞区分不足。",
+        "evidence": [
+          "src/audio-basis.mjs:25-29",
+          "src/revisions.mjs:105",
+          "docs/domain.md:605,662"
+        ],
+        "originalLocations": [
+          "A17",
+          "B5",
+          "C4",
+          "T05/T08",
+          "F1"
+        ],
+        "risk": "affected=[]不证明可新增生产；retain不放行正式看片。"
+      }
+    ],
+    "nonblocking": [
+      {
+        "id": "PD-03",
+        "finding": "R07即时介入锚点错误，应为即时覆盖。"
+      },
+      {
+        "id": "PD-04",
+        "finding": "Final Draft双击Script Lane场景标记到正文，Beat marker到Beat Board。",
+        "evidence": "https://kb.finaldraft.com/hc/en-us/articles/27613546469652-How-do-I-use-the-Outline-Editor"
+      },
+      {
+        "id": "PD-05",
+        "finding": "建议补采用B后回退A，以及保护/解除保护入口的模拟覆盖。"
+      }
+    ],
+    "coverage": {
+      "A": "主要能力齐全，资格/日常路径/真人成熟度区分成立；需补来源/装配限制。",
+      "B": "双形态、职责、非线性与创作者控制成立；发现影响可实现性。",
+      "C": "四空间有业务理由，数量仍待原型判断。",
+      "D": "两供体、三历史成果/原型抽查一致；13/71历史检查未冒称本轮；外部访问限制如实说明。",
+      "E": "内容、操作、状态及跨空间任务可指导下一轮，需补反例与回退。",
+      "F": "CRR与原评估一致，不是主链前置；新增领域依赖需明确。"
+    }
+  },
+  "disposition": [
+    {
+      "id": "PD-01",
+      "action": "A07/A18、B6、T07和F1明确新Shot/新方案/新计划现合同路径，同镜持续身份与跨方案旧素材沿用列新增领域/装配依赖。",
+      "status": "closed-by-independent-rereview"
+    },
+    {
+      "id": "PD-02",
+      "action": "A17、B5、C4、T05/T08和F1分开直接影响、生产阻塞和旧基线可读预览，加入affected=[]反例，不放宽守卫。",
+      "status": "closed-by-independent-rereview"
+    },
+    {
+      "id": "PD-03",
+      "action": "改正确锚点。",
+      "status": "closed-by-independent-rereview"
+    },
+    {
+      "id": "PD-04",
+      "action": "修正文书及外部参考台账。",
+      "status": "closed-by-independent-rereview"
+    },
+    {
+      "id": "PD-05",
+      "action": "新增T13，保护入口仍标待补，回退重新核基线且不删除B。",
+      "status": "addressed-by-independent-rereview"
+    }
+  ],
+  "rereview": {
+    "reviewedPath": "docs/product-design.md",
+    "reviewedSha256": "d3dcd7f4ae28d3c2150b30fe71f52abea625a6b0031712e1e3236671d483f146",
+    "verdict": "两项P2均关闭，未发现剩余重大矛盾。",
+    "scope": "只读文档复审，依据初审核对的源码与合同；不包含当时正在收口的图示与证据文件。",
+    "limitations": "关闭发现只表示设计依赖表达已修正，不表示新增能力已实现，不代替用户原型体验认可。"
+  },
+  "postReviewEdits": [
+    "审查段落改为实际结果；来源索引描述与三处不存在的文件链接修正。",
+    "主作者依据createAVPlan的shotIds最小1约束，补清A08/B4：零镜头声音先以文字意图保存；无镜头结构化AV属待补。",
+    "收口编辑已由同一独立Agent最终只读一致性确认。"
+  ],
+  "historyTimingEvidence": "independent-initial.json在历史回查前保存；独立审查明确静态文件本身不能证明作者全部阅读时序。",
+  "finalConsistency": {
+    "verdict": "通过，未发现新增矛盾；两项P2保持closed。",
+    "documentSha256": "3a1cd93e82ac58650b3fb39aa4fd30126442c4624782aae960020dc160a568b5",
+    "checks": [
+      "A08/B4符合AV至少一个Shot的校验；零Shot先留文字声音意图。",
+      "A03停顿后自动保存与writing.js:217的500ms一致。",
+      "审查结果、源码索引说明及三处链接修正与职责一致。"
+    ],
+    "limits": "仅检查指定收口改动，未复验图示、全部证据或产品行为。"
+  }
+}

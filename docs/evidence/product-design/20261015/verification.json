@@ -1,0 +1,394 @@
+{
+  "schema": "product-design-delivery-verification/v1",
+  "status": "design-delivery-verified",
+  "capturedAt": "2026-10-16T02:01:01.459592+00:00",
+  "document": {
+    "path": "docs/product-design.md",
+    "sha256": "3a1cd93e82ac58650b3fb39aa4fd30126442c4624782aae960020dc160a568b5"
+  },
+  "requirements": [
+    {
+      "requirement": "定位与安全边界",
+      "evidence": "设计书首段、研究方法、E4；文件起点比较",
+      "assessment": "仅研究/设计/审查；无产品实现或原型；用户冻结权明确",
+      "status": "met-for-design-delivery"
+    },
+    {
+      "requirement": "全面勘察后端/接口/前端/对象/协作",
+      "evidence": "A01～A24、A2、R01～R13、source-catalog.json",
+      "assessment": "24项区分可用/基础/未建/待补；API与前端成熟度分开",
+      "status": "met-for-design-delivery"
+    },
+    {
+      "requirement": "外部产品研究",
+      "evidence": "D1、references.json X01～X09",
+      "assessment": "七产品官方研究；两个来源直接访问失败以索引证据明示；无实操质量声称",
+      "status": "met-for-design-delivery"
+    },
+    {
+      "requirement": "两旧供体",
+      "evidence": "D2、R14/R15与baseline.json",
+      "assessment": "只读源码取舍，当前251文件从调查起点未变；旧审计差异另报",
+      "status": "met-for-design-delivery"
+    },
+    {
+      "requirement": "独立起稿后回查历史",
+      "evidence": "independent-initial.json、D3、R16、review.json",
+      "assessment": "先留存独立方案再读三组历史；历史工程事实与设计选择分开；静态时序证明有限",
+      "status": "met-for-design-delivery"
+    },
+    {
+      "requirement": "CRR-00原始材料与未来边界",
+      "evidence": "A24、B1/B2、F2、R12",
+      "assessment": "原材料可访问；机制实验未建，意见不代理人审或制作",
+      "status": "met-for-design-delivery"
+    },
+    {
+      "requirement": "A能力全景与缺口",
+      "evidence": "A1/A2及16组来源",
+      "assessment": "独立初审抽查通过；Shot/方案/装配及生产阻塞遗漏已修正",
+      "status": "met-for-design-delivery"
+    },
+    {
+      "requirement": "B业务对象/职责/AI/用户决定图",
+      "evidence": "B1～B3、Mermaid、business-v2.html",
+      "assessment": "保存/执行/决定独立，可选评议与在途接管明确",
+      "status": "met-for-design-delivery"
+    },
+    {
+      "requirement": "B双形态与非线性返修",
+      "evidence": "B4～B6",
+      "assessment": "新短片零Episode与30集连载局部情境，声音起点、相邻只读、跨稿返修与旧链限制",
+      "status": "met-for-design-delivery"
+    },
+    {
+      "requirement": "C信息架构与空间",
+      "evidence": "C1～C4、spaces-v2.html",
+      "assessment": "作品桌/四空间/上下文面板/共享能力有理由，用户决定与后台准确性分工",
+      "status": "met-for-design-delivery"
+    },
+    {
+      "requirement": "D取舍可追溯",
+      "evidence": "D1～D3、R14～R16、references.json",
+      "assessment": "源码、历史、官方描述和设计推断各自标明；不复制旧导航/视觉",
+      "status": "met-for-design-delivery"
+    },
+    {
+      "requirement": "E下一轮丰富可操作原型依据",
+      "evidence": "E1～E4、T01～T13",
+      "assessment": "两作品内容/媒体要求、点击编辑比较/状态异常/返修恢复、13任务、8待验证假设",
+      "status": "met-for-design-delivery"
+    },
+    {
+      "requirement": "F后续工程依赖与风险",
+      "evidence": "F1～F3",
+      "assessment": "复用应用服务与原事实；新增领域依赖明确，无正式工作包/技术栈冻结",
+      "status": "met-for-design-delivery"
+    },
+    {
+      "requirement": "独立审查与处理",
+      "evidence": "review.json及最终文书hash",
+      "assessment": "用户授权独立只读Agent，2项P2关闭、3项小修/覆盖建议处理、最终一致性确认",
+      "status": "met-for-design-delivery"
+    },
+    {
+      "requirement": "必要图示",
+      "evidence": "两份v2.delivery.json、v2.visual-check.json、diagrams-review.json",
+      "assessment": "各9/9、四档桌面、明暗截图实际视觉复核；保留失败",
+      "status": "met-for-design-delivery"
+    },
+    {
+      "requirement": "停止与用户冻结权",
+      "evidence": "E4、CURRENT新设计状态",
+      "assessment": "设计待用户评审；不开发模拟/正式前端，不自动进入后续阶段",
+      "status": "met-for-design-delivery"
+    }
+  ],
+  "independentReview": "review.json",
+  "figures": [
+    {
+      "diagram_type": "workflow",
+      "output": "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/product-design/20261015/business-v2.html",
+      "specification_sha256": "c9bcc6d56be81a31b489a1138c8a97b1d5bafcbbb3b546eb92c72313f8f0a6dd",
+      "artifact_sha256": "841e6792ce22aa4eb07ef1eafebd64279e4b413ddf4e19ac48264dbc7444fa28",
+      "validation": "9/9 showcase, 0 errors, 0 warnings",
+      "visual_review": "passed",
+      "correction_rounds": 1,
+      "evidence": "business-v2.visual-check.json"
+    },
+    {
+      "diagram_type": "architecture",
+      "output": "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/product-design/20261015/spaces-v2.html",
+      "specification_sha256": "6d5b7a61db0ddb3fa5bd18d3180840a136d82d2908b76ff1aa64b49228020152",
+      "artifact_sha256": "385aea477d6c0449f5a4bb1f0a92723367f125e3755fe9d5688d2bef46860aab",
+      "validation": "9/9 showcase, 0 errors, 0 warnings",
+      "visual_review": "passed",
+      "correction_rounds": 1,
+      "evidence": "spaces-v2.visual-check.json"
+    }
+  ],
+  "integrity": {
+    "baseline": "baseline.json",
+    "trackedFilesChecked": 2729,
+    "allowedGovernanceChanges": [
+      "AGENTS.md",
+      "docs/CURRENT.md",
+      "docs/evidence/README.md"
+    ],
+    "actualTrackedChanges": [
+      {
+        "path": "AGENTS.md",
+        "fields": [
+          "sha256",
+          "bytes",
+          "mtime_ns"
+        ]
+      },
+      {
+        "path": "docs/CURRENT.md",
+        "fields": [
+          "sha256",
+          "bytes",
+          "mtime_ns"
+        ]
+      },
+      {
+        "path": "docs/evidence/README.md",
+        "fields": [
+          "sha256",
+          "bytes",
+          "mtime_ns"
+        ]
+      }
+    ],
+    "unexpectedChanges": [],
+    "donorFilesChecked": 251,
+    "donorChangesSinceTaskStart": [],
+    "historicalResultFilesChanged": [],
+    "head": "4916fb9131b4cee6f715edb39155167809bec260"
+  },
+  "documentationChecks": {
+    "repositoryCommand": "python3 -B docs/evidence/verify.py",
+    "repositoryCommandExit": 1,
+    "repositoryMarkdownFileLinksChecked": 1283,
+    "repositoryBrokenLinks": [],
+    "newAndNavigationFragmentChecks": 55,
+    "fragmentErrors": [],
+    "sourceHashErrors": [],
+    "gitDiffCheckExit": 0,
+    "newDocumentTrailingWhitespace": [],
+    "legacyDonorBaselinePass": false,
+    "legacyDonorDifferences": [
+      {
+        "source_changed": ".DS_Store",
+        "field": "sha256"
+      },
+      {
+        "source_changed": ".DS_Store",
+        "field": "mtime_ns"
+      },
+      {
+        "source_inventory_mismatch": "duanjugenenterprisev2.3.5.4.zip"
+      },
+      {
+        "source_inventory_mismatch": "编剧工作台v1.8.8.zip"
+      }
+    ],
+    "interpretation": "旧249文件基线与当前供体存在既有.DS_Store及两个ZIP差异；该整体命令不报告PASS。任务开始后的251文件逐项内容/模式/mtime与清单均保全。"
+  },
+  "validationSelection": {
+    "scope": "纯文档/总体设计，按AGENTS采用文档/差异检查；图示另作静态Chrome检查。",
+    "productTestsRun": false,
+    "historicalTestsRerun": false,
+    "realModelOrMediaCalls": 0,
+    "productOrDonorServicesStarted": false,
+    "userExperienceFreeze": false
+  },
+  "limits": [
+    "文档、图形与独立审查不证明最终使用体验；四空间和操作负担须用户亲自使用下一轮模拟判断。",
+    "静态源码及历史记录不等于全量现行产品复验；真实调用资格、P2h、humanDay仍保留原范围。",
+    "未访问真实作品库/凭据；完整私人数据逐字节基线不在本轮采集范围，不以此文件冒称私库恢复验收。"
+  ],
+  "artifactHashes": {
+    "docs/evidence/product-design/20261015/baseline.json": {
+      "sha256": "1613567d51c25dc1526530956fa0536724be6578648d3c83669568d16f28558b",
+      "bytes": 699789
+    },
+    "docs/evidence/product-design/20261015/business-v2.delivery.json": {
+      "sha256": "436df9638345fc03f3ddb56d05aefb52e0d260701b94478d2bd8b45d56d27c1c",
+      "bytes": 756
+    },
+    "docs/evidence/product-design/20261015/business-v2.html": {
+      "sha256": "841e6792ce22aa4eb07ef1eafebd64279e4b413ddf4e19ac48264dbc7444fa28",
+      "bytes": 709713
+    },
+    "docs/evidence/product-design/20261015/business-v2.json": {
+      "sha256": "c9bcc6d56be81a31b489a1138c8a97b1d5bafcbbb3b546eb92c72313f8f0a6dd",
+      "bytes": 3579
+    },
+    "docs/evidence/product-design/20261015/business-v2.visual-check.1440x900.dark.png": {
+      "sha256": "bac7a0070fa56b7faf927a1c52550b736575f25714bc57855214a6fc65966e5f",
+      "bytes": 148167
+    },
+    "docs/evidence/product-design/20261015/business-v2.visual-check.1440x900.light.png": {
+      "sha256": "ec267e0a089c64199c6dacfa477fff78825a1d53e40c1809d592a456d5aeeb9c",
+      "bytes": 145561
+    },
+    "docs/evidence/product-design/20261015/business-v2.visual-check.2048x1320.dark.png": {
+      "sha256": "51deeb522a59686a17efbf7eada01790dd16cc9d8818627c4bad0df7944cb599",
+      "bytes": 199377
+    },
+    "docs/evidence/product-design/20261015/business-v2.visual-check.2048x1320.light.png": {
+      "sha256": "b37103368d0f6b0835d77be7430072c468bf62fbb06a847f1391be1c188b75ec",
+      "bytes": 195550
+    },
+    "docs/evidence/product-design/20261015/business-v2.visual-check.html": {
+      "sha256": "1d3a09bf41fcd1df6c80c302254d52f9c43205fcec6252135b069a52eaad9f59",
+      "bytes": 1876
+    },
+    "docs/evidence/product-design/20261015/business-v2.visual-check.json": {
+      "sha256": "212cd1d24c16187953cb70b082872bdf05f45b226a89825205e09108da5d70af",
+      "bytes": 17171
+    },
+    "docs/evidence/product-design/20261015/business.html": {
+      "sha256": "d69054a9a343cc330b08e155619397a6942e2d366410d0e91646a6993345d389",
+      "bytes": 712005
+    },
+    "docs/evidence/product-design/20261015/business.json": {
+      "sha256": "d873b649c6584c43ea9f1a6a09e874bf9bb97e26ea0f7f1f23360592941346cf",
+      "bytes": 3524
+    },
+    "docs/evidence/product-design/20261015/business.visual-check-sandbox-failed.json": {
+      "sha256": "1709d6b7fe23fae353808957ad63c67818203ad4ee5cd3e48e791a66f7d459e2",
+      "bytes": 1719
+    },
+    "docs/evidence/product-design/20261015/business.visual-check.1440x900.dark.png": {
+      "sha256": "4ae6141c99875a22378de4c780edb84d4f6b6ea295a33d865fa3ce207bb78393",
+      "bytes": 142498
+    },
+    "docs/evidence/product-design/20261015/business.visual-check.1440x900.light.png": {
+      "sha256": "72bb8f0fbb23a554c903e02c814572dab6b9bf275f3c576afc305ed1573cb962",
+      "bytes": 140402
+    },
+    "docs/evidence/product-design/20261015/business.visual-check.2048x1320.dark.png": {
+      "sha256": "1093227fcc134c4c7fcd28e1c55486ea55633c216037bbfc024af06dc41b8667",
+      "bytes": 178909
+    },
+    "docs/evidence/product-design/20261015/business.visual-check.2048x1320.light.png": {
+      "sha256": "398d3cee19494aadf3a51efa637cdf5c289232b2815aa4456acd6576ed031e5c",
+      "bytes": 176938
+    },
+    "docs/evidence/product-design/20261015/business.visual-check.html": {
+      "sha256": "44d07054243cf7b36a7fb91a5ba35365bc08ef711baf7db9fe53c4504a1296cd",
+      "bytes": 1858
+    },
+    "docs/evidence/product-design/20261015/business.visual-check.json": {
+      "sha256": "aa6a724a8e0741e0a2f0d4524b90be91fe09137f796ea599e464a9bb840f441b",
+      "bytes": 21597
+    },
+    "docs/evidence/product-design/20261015/diagrams-review.json": {
+      "sha256": "d3ef134704a6ff390c68bef894bc63a5124255bd6ac735bce03f7eedecc26280",
+      "bytes": 1889
+    },
+    "docs/evidence/product-design/20261015/governance-final.json": {
+      "sha256": "4fc8286dc4d8fd90827c1970bea16ca69765dcb9020aa6579a432329c3791f73",
+      "bytes": 696
+    },
+    "docs/evidence/product-design/20261015/governance-initial.json": {
+      "sha256": "ddaeb3e4f7ebf478352d033a92107b410b86f358d39257098e1fdebd7db29f18",
+      "bytes": 1434
+    },
+    "docs/evidence/product-design/20261015/independent-initial.json": {
+      "sha256": "975ef15e2955e8fa33c969abc54b79fc58ea46d5e7d7e9ee20064cb938bb9778",
+      "bytes": 2387
+    },
+    "docs/evidence/product-design/20261015/links-initial.json": {
+      "sha256": "0f65145c7c67e179f62ef676112d1498ecd88cb2e99d6ef624865492c550298a",
+      "bytes": 620
+    },
+    "docs/evidence/product-design/20261015/references.json": {
+      "sha256": "28ee372cb21881f2080dfd54c4fcec00b40f5aef016f7697a655069aafe66ddc",
+      "bytes": 4057
+    },
+    "docs/evidence/product-design/20261015/review.json": {
+      "sha256": "8086cf385aa24c84c7796acdfc42052b0c45634a9ab01ad0547089999ac09acc",
+      "bytes": 5393
+    },
+    "docs/evidence/product-design/20261015/source-catalog.json": {
+      "sha256": "6842c3cd679c60e1cba2a66e5a23e03df0cf7824bf58b79c98fccd2d7085611f",
+      "bytes": 56457
+    },
+    "docs/evidence/product-design/20261015/spaces-v2.delivery.json": {
+      "sha256": "8ec68314fff39bc9f27d529adb35953ceba5bb31c64a890dd293b171a0da5d24",
+      "bytes": 756
+    },
+    "docs/evidence/product-design/20261015/spaces-v2.html": {
+      "sha256": "385aea477d6c0449f5a4bb1f0a92723367f125e3755fe9d5688d2bef46860aab",
+      "bytes": 707096
+    },
+    "docs/evidence/product-design/20261015/spaces-v2.json": {
+      "sha256": "6d5b7a61db0ddb3fa5bd18d3180840a136d82d2908b76ff1aa64b49228020152",
+      "bytes": 3424
+    },
+    "docs/evidence/product-design/20261015/spaces-v2.visual-check.1440x900.dark.png": {
+      "sha256": "a075c0857efbcc82b02e392f25ab4260ea57668ece7df96f3b11bc78a46c1224",
+      "bytes": 80065
+    },
+    "docs/evidence/product-design/20261015/spaces-v2.visual-check.1440x900.light.png": {
+      "sha256": "364d5f634845057c897e5fbeddb5ce4a715020c7a9a2b8b9cd5083884cfddcd5",
+      "bytes": 79969
+    },
+    "docs/evidence/product-design/20261015/spaces-v2.visual-check.2048x1320.dark.png": {
+      "sha256": "d6a3a0e67e55ca44928bd140c91de37c7b9844f3a74afecf6de99fec2f4ef7d6",
+      "bytes": 113131
+    },
+    "docs/evidence/product-design/20261015/spaces-v2.visual-check.2048x1320.light.png": {
+      "sha256": "87b19ca282bd31988da5d08363554bf082e6c641a263eaeaf0b63b92c5c79947",
+      "bytes": 112988
+    },
+    "docs/evidence/product-design/20261015/spaces-v2.visual-check.html": {
+      "sha256": "3c9b4c340d2b3dfe9df47359819edbf2b95536fd720b4f811136978fec604f45",
+      "bytes": 1864
+    },
+    "docs/evidence/product-design/20261015/spaces-v2.visual-check.json": {
+      "sha256": "3f0190ce73731d529e7417ea36c380ee02ef1139b1ca5e469b83f3a81468dec1",
+      "bytes": 17184
+    },
+    "docs/evidence/product-design/20261015/spaces.html": {
+      "sha256": "5c9cceb01f86ddf34b2048b45ad21a89a6bd6ff2ad8993dd9d34232f8b7a995b",
+      "bytes": 707072
+    },
+    "docs/evidence/product-design/20261015/spaces.json": {
+      "sha256": "e051abc1148464fb666eb251a29704ae780fab222f0a5521b5c9315436a79202",
+      "bytes": 3242
+    },
+    "docs/evidence/product-design/20261015/spaces.visual-check-sandbox-failed.json": {
+      "sha256": "77d598626678a9052ba121e597c298f7afe1819d88139ccef8e49e9b8924c2cb",
+      "bytes": 1711
+    },
+    "docs/evidence/product-design/20261015/spaces.visual-check.1440x900.dark.png": {
+      "sha256": "bcf3e266091f8f1cdabdc00307d9e2cd1a8ca01948afcc19339fa694a7fda5f0",
+      "bytes": 79323
+    },
+    "docs/evidence/product-design/20261015/spaces.visual-check.1440x900.light.png": {
+      "sha256": "c63182fe8aa728d7542cbff3a3b808829f1145400e3b9cbed52b1eb6d83e4566",
+      "bytes": 79261
+    },
+    "docs/evidence/product-design/20261015/spaces.visual-check.2048x1320.dark.png": {
+      "sha256": "698f500a0b1c42f9194f77e1234f0fdf304bd3a3a28f120e23409d04e9e35c27",
+      "bytes": 111687
+    },
+    "docs/evidence/product-design/20261015/spaces.visual-check.2048x1320.light.png": {
+      "sha256": "a77c95b88b6f3c493612e06b967aeea59841dd67132adebb0989926f1530328f",
+      "bytes": 111425
+    },
+    "docs/evidence/product-design/20261015/spaces.visual-check.html": {
+      "sha256": "7577718d7ed12cd3706fdfbbbf4f7c4fec13099347a8b097d4c6adbcaa65bc3e",
+      "bytes": 1846
+    },
+    "docs/evidence/product-design/20261015/spaces.visual-check.json": {
+      "sha256": "21a0db223b140f7d2cc3633634b0feb562ab680d6e725ed4f69b9ad90019d253",
+      "bytes": 17160
+    }
+  }
+}

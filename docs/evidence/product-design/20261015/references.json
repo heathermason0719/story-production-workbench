@@ -1,0 +1,78 @@
+{
+  "accessedOn": "2026-10-15",
+  "method": "官方网页/帮助读取与检索；没有外部产品账户实操、素材上传或模型生成",
+  "sources": [
+    {
+      "id": "X01",
+      "product": "Scrivener",
+      "url": "https://www.literatureandlatte.com/blog/see-more-of-your-project-splitting-the-scrivener-editor",
+      "evidence": "官方文章的搜索索引正文；直接打开两次超时。未实机使用。",
+      "finding": "分栏可同时呈现正文、参考或结构视图。",
+      "use": "参考固定与主编辑保持同屏；不继承自由文件树作为采用事实。"
+    },
+    {
+      "id": "X02",
+      "product": "Final Draft",
+      "url": "https://kb.finaldraft.com/hc/en-us/articles/27613546469652-How-do-I-use-the-Outline-Editor",
+      "evidence": "官方操作文档直接读取。未实机使用。",
+      "finding": "双击Script Lane场景标记定位剧本正文；Beat标记定位Beat Board。",
+      "use": "结构导航定位准确文本；不套用页数衡量AI影视时长。"
+    },
+    {
+      "id": "X03",
+      "product": "Storyboard Pro",
+      "url": "https://docs.toonboom.com/help/storyboard-pro-25/storyboard/reference/views/timeline-view.html",
+      "evidence": "官方帮助的搜索索引正文；直接打开返回404，24版亦失败。未实机使用。",
+      "finding": "分镜、声音片段与播放位置共同呈现，调整panel时长和声音入出点。",
+      "use": "镜头与跨镜头声音共同判断；不要求先补绘图或专业动画工具。"
+    },
+    {
+      "id": "X04",
+      "product": "DaVinci Resolve",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "evidence": "官方产品说明直接读取；包含营销陈述，不以其易用性或性能说法作证。",
+      "finding": "同一作品下按剪辑、声音等职责切换工作空间。",
+      "use": "共享作品定位的专注空间；不照搬全部专业页面。"
+    },
+    {
+      "id": "X05",
+      "product": "Frame.io",
+      "url": "https://help.frame.io/en/articles/9952618-comparison-viewer",
+      "evidence": "官方V4帮助直接读取，文内更新2026-09-09。未登录。",
+      "finding": "并列比较及关联播放、缩放，允许对具体素材分别留言。",
+      "use": "对比绑定准确候选，反馈保留目标；平台完成标记不等于本项目人审采用。"
+    },
+    {
+      "id": "X06",
+      "product": "Frame.io",
+      "url": "https://help.frame.io/en/articles/9105251-commenting-on-your-media",
+      "evidence": "官方V4帮助直接读取，文内更新2026-09-09。未登录。",
+      "finding": "评论可以定位单帧、时间范围或全局。",
+      "use": "返修意见区分作品整体、时间区间与准确版本。"
+    },
+    {
+      "id": "X07",
+      "product": "Runway",
+      "url": "https://help.runwayml.com/hc/en-us/articles/33545310653203-Generating-with-Sessions",
+      "evidence": "官方帮助直接读取。未登录或生成。",
+      "finding": "Session组织一次生成探索，项目进一步组织素材与流程。",
+      "use": "探索尝试分组可折叠；模型会话不作为作品真相或正式版本。"
+    },
+    {
+      "id": "X08",
+      "product": "Runway",
+      "url": "https://help.runwayml.com/hc/en-us/articles/45763528999699-Introduction-to-Workflows",
+      "evidence": "官方帮助直接读取。未执行工作流。",
+      "finding": "节点连接表达可重复的输入输出生产流程。",
+      "use": "范围与依赖可预览；节点画布不是创作者必经入口。"
+    },
+    {
+      "id": "X09",
+      "product": "LTX Studio",
+      "url": "https://ltx.io/blog/ltx-studio-tutorial",
+      "evidence": "官方教程/产品描述直接读取。效果、稳定性、宣传的生产质量未验证。",
+      "finding": "生成探索、Storyboard编排、Elements一致性与局部修改分别组织。",
+      "use": "人物/场景连续性和局部返修保留入口；不承诺自动一致性或一键成片。"
+    }
+  ]
+}

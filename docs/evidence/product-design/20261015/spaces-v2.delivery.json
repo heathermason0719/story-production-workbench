@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/product-design/20261015/spaces-v2.json",
+  "output": "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/product-design/20261015/spaces-v2.html",
+  "specification": {
+    "sha256": "6d5b7a61db0ddb3fa5bd18d3180840a136d82d2908b76ff1aa64b49228020152",
+    "bytes": 3424
+  },
+  "artifact": {
+    "sha256": "385aea477d6c0449f5a4bb1f0a92723367f125e3755fe9d5688d2bef46860aab",
+    "bytes": 707096
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

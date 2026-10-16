@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/product-design/20261015/business-v2.json",
+  "output": "/Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/product-design/20261015/business-v2.html",
+  "specification": {
+    "sha256": "c9bcc6d56be81a31b489a1138c8a97b1d5bafcbbb3b546eb92c72313f8f0a6dd",
+    "bytes": 3579
+  },
+  "artifact": {
+    "sha256": "841e6792ce22aa4eb07ef1eafebd64279e4b413ddf4e19ac48264dbc7444fa28",
+    "bytes": 709713
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

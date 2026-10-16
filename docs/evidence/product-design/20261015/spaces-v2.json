@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "工作空间关系 · 总体设计提案",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "viewBox": [
+      1200,
+      760
+    ],
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "创作空间"
+        },
+        "backend": {
+          "label": "共享能力"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "library",
+      "type": "frontend",
+      "label": "作品库",
+      "sublabel": "新建 / 继续 / 显式接收",
+      "pos": [
+        60,
+        65
+      ],
+      "size": [
+        220,
+        80
+      ]
+    },
+    {
+      "id": "position",
+      "type": "frontend",
+      "label": "作品桌与共享定位",
+      "sublabel": "作品 · 范围 · 所看版本 · 返回",
+      "pos": [
+        460,
+        65
+      ],
+      "size": [
+        280,
+        80
+      ]
+    },
+    {
+      "id": "story",
+      "type": "frontend",
+      "label": "故事",
+      "sublabel": "写作 · 阅读 · 结构与提案",
+      "pos": [
+        40,
+        310
+      ],
+      "size": [
+        240,
+        90
+      ]
+    },
+    {
+      "id": "av",
+      "type": "frontend",
+      "label": "视听",
+      "sublabel": "镜头 · 独立声音 · 来源",
+      "pos": [
+        330,
+        310
+      ],
+      "size": [
+        240,
+        90
+      ]
+    },
+    {
+      "id": "materials",
+      "type": "frontend",
+      "label": "素材",
+      "sublabel": "按需求比较 · 导入 · 制作",
+      "pos": [
+        620,
+        310
+      ],
+      "size": [
+        240,
+        90
+      ]
+    },
+    {
+      "id": "screening",
+      "type": "frontend",
+      "label": "看片",
+      "sublabel": "片段关系 · 试听 · 局部返修",
+      "pos": [
+        910,
+        310
+      ],
+      "size": [
+        240,
+        90
+      ]
+    },
+    {
+      "id": "shared",
+      "type": "backend",
+      "label": "随对象展开的共享能力",
+      "sublabel": "设定册 / 版本与决定 / 委派与异常",
+      "pos": [
+        390,
+        610
+      ],
+      "size": [
+        420,
+        90
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "library",
+      "to": "position",
+      "label": "进入或继续"
+    },
+    {
+      "from": "position",
+      "to": "story"
+    },
+    {
+      "from": "position",
+      "to": "av",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "position",
+      "to": "materials",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "position",
+      "to": "screening"
+    },
+    {
+      "from": "story",
+      "to": "shared"
+    },
+    {
+      "from": "av",
+      "to": "shared",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "materials",
+      "to": "shared",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "screening",
+      "to": "shared"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "平行的创作视角",
+      "items": [
+        "四个空间可自由切换；保持同一作品与准确对象，不代表四个制作阶段。"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "局部优先",
+      "items": [
+        "镜头旁直接比较素材；长任务可展开完整空间，再返回原文和未确认输入。"
+      ]
+    }
+  ]
+}

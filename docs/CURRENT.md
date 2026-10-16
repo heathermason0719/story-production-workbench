@@ -6,6 +6,12 @@
 
 P4a-09实现阶段仅施工显式本地PNG接收及必要人审/恢复增量；2026-10-08另以获准本地真实图片补齐材料gate，没有新生成API调用或材料外发。工程原验收结果保留为当时的engineeringPassed=true / gatePassed=false，补验独立记录真实材料PASS；历史测试数、源码散列和provider资格不追溯改写。
 
+## 总体产品设计待用户评审
+
+[总体产品设计书](product-design.md)已完成现状、七个外部产品、两旧供体和初稿后的历史UX回查，提出故事/视听/素材/看片四个可往返空间及共享创作能力。独立只读Agent审查的两项实质依赖遗漏已修正复审：跨稿Shot/AV/EditPlan不可变范围与跨方案素材沿用，及直接影响/生产阻塞/旧基线预览的区别；[审查与图示证据](evidence/README.md#e48-总体产品设计与独立审查)单独留存。
+
+当前交付是待评审设计提案，含双形态合成内容、13项跨空间原型任务和CRR未来接口边界；尚未开发下一轮交互模拟，不改变现行产品合同或上述工程成熟度。下一步须先评审总体方案，再另行启动独立高保真模拟，由用户亲自操作并明确决定体验是否冻结；在此之前不启动正式前端施工规划或迁移。
+
 ## AR-01动态账号与模型配置本轮
 
 当前实现支持主/副账号界面选择、各自7个可展示文字模型及实际档位，目录来自账号绑定的Codex app-server/model/list并与模型缓存交叉核验。新任务按原授权/Run持久绑定账号hash、CLI/tool-host hash、模型和推理档位；原binding及旧任务/产物保留，后续偏好不改绑原任务。已完成独立审查修复（配置拒绝后明确另建出口、探测兼容CLI），[真实图形入口](evidence/ar01/configuration/native-04/results.json)、[配置故障/改选Chrome](evidence/ar01/configuration/browser-02/results.json)及[51项针对性回归](evidence/ar01/configuration/behavior-02/stdout.txt)通过。

@@ -1,0 +1,45 @@
+{
+  "schema": "product-design-diagram-review/v1",
+  "visualReview": "passed",
+  "reviewMethod": "实际读取最终v2的1440×900浅色和2048×1320深色截图；四档尺寸的自动测量与四主题/尺寸组合截图保留。",
+  "checks": [
+    "文字与节点容纳",
+    "线条/标签不遮挡",
+    "READ / Still默认状态",
+    "图例按创作业务解释",
+    "大屏主体与说明卡完整、无页外溢出"
+  ],
+  "artifacts": [
+    {
+      "type": "workflow",
+      "file": "business-v2.html",
+      "correction_rounds": 1,
+      "specification_sha256": "c9bcc6d56be81a31b489a1138c8a97b1d5bafcbbb3b546eb92c72313f8f0a6dd",
+      "artifact_sha256": "841e6792ce22aa4eb07ef1eafebd64279e4b413ddf4e19ac48264dbc7444fa28",
+      "validation": "9/9 showcase; 0 errors, 0 warnings",
+      "visual_receipt": "business-v2.visual-check.json"
+    },
+    {
+      "type": "architecture",
+      "file": "spaces-v2.html",
+      "correction_rounds": 1,
+      "specification_sha256": "6d5b7a61db0ddb3fa5bd18d3180840a136d82d2908b76ff1aa64b49228020152",
+      "artifact_sha256": "385aea477d6c0449f5a4bb1f0a92723367f125e3755fe9d5688d2bef46860aab",
+      "validation": "9/9 showcase; 0 errors, 0 warnings",
+      "visual_receipt": "spaces-v2.visual-check.json"
+    }
+  ],
+  "preservedFailures": [
+    "business.visual-check-sandbox-failed.json",
+    "spaces.visual-check-sandbox-failed.json",
+    "business.visual-check.json"
+  ],
+  "corrections": [
+    "业务图首版三泳道首屏超高；合并创作与可选意见一行并去除冗余技术图例；一个端口修正消除紧邻路径。",
+    "空间图首版通过容纳检查；将默认技术图例改为创作空间/共享能力。"
+  ],
+  "limits": [
+    "截图/形状校验只证明图示可读，不证明产品空间安排有效。",
+    "没有改工具运行时或产品前端；图示不是交互模拟软件。"
+  ]
+}

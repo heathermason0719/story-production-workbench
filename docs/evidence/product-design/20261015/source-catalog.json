@@ -1,0 +1,1180 @@
+{
+  "schema": "product-design-source-catalog/v1",
+  "capturedAt": "2026-10-16T01:57:33.052913+00:00",
+  "scope": "R01～R16实际关注点、可回查文件散列及选定历史结果。只记录研究证据，不把静态哈希当产品验收。",
+  "sourceHead": "4916fb9131b4cee6f715edb39155167809bec260",
+  "groups": [
+    {
+      "id": "R01",
+      "label": "R01 目标与现状",
+      "inspectionFocus": "PROJECT目标/双形态/非线性；CURRENT最新AR动态配置与历史阶段；delivery完整产品地图与待建范围。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "docs/PROJECT.md",
+          "sha256": "c8918818bfb8573179a8b683d9e1a04bbaccea53dff22c3f5e20e5bd828cb708",
+          "bytes": 14973,
+          "link": "PROJECT.md",
+          "initialRepositorySha256": "c8918818bfb8573179a8b683d9e1a04bbaccea53dff22c3f5e20e5bd828cb708"
+        },
+        {
+          "path": "docs/CURRENT.md",
+          "sha256": "b9839d931a54eb7be683d8e1ad17247fd2090b4b044b627761fa40b27269f806",
+          "bytes": 93852,
+          "link": "CURRENT.md",
+          "initialRepositorySha256": "31595fc5b0dbd682499899b6c93c4ee170aa2cc15b77e7aaba1463678236aeba"
+        },
+        {
+          "path": "docs/delivery.md",
+          "sha256": "34bda0571324aa1bcdaa3a8076a5a560513151e7f7bfb9e62b2d63b0a50fcab5",
+          "bytes": 128214,
+          "link": "delivery.md#完整产品地图与必须保留的关系",
+          "initialRepositorySha256": "34bda0571324aa1bcdaa3a8076a5a560513151e7f7bfb9e62b2d63b0a50fcab5"
+        },
+        {
+          "path": "docs/domain.md",
+          "sha256": "1b209c529eb4659db54654ce8b9b8e4730f626110d184d62b76b9b1ef3783744",
+          "bytes": 162002,
+          "link": "domain.md#对象与责任",
+          "initialRepositorySha256": "1b209c529eb4659db54654ce8b9b8e4730f626110d184d62b76b9b1ef3783744"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "label": "R02 现行写作应用",
+      "inspectionFocus": "workspace-application完整方法分派；writing-service配置/prepare/start/接管/结果；当前界面入口与AR/配置历史结果。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "src/workspace-application.mjs",
+          "sha256": "f8363ac64b24f2aa4c77a781179eb89d6b7ca0f8d10d8136812c1857789c6a3c",
+          "bytes": 10812,
+          "link": "../src/workspace-application.mjs",
+          "initialRepositorySha256": "f8363ac64b24f2aa4c77a781179eb89d6b7ca0f8d10d8136812c1857789c6a3c"
+        },
+        {
+          "path": "src/writing-service.mjs",
+          "sha256": "abe752c9ffb424aa6fd638d0ba1fba603869e1c4ac065178de28fc6382355820",
+          "bytes": 12259,
+          "link": "../src/writing-service.mjs",
+          "initialRepositorySha256": "abe752c9ffb424aa6fd638d0ba1fba603869e1c4ac065178de28fc6382355820"
+        },
+        {
+          "path": "src/writing-configuration.mjs",
+          "sha256": "0e0499cbad8ee2fea81f5a706b2a6aeda5bb55e4a7208139a3e7f4dd9cb3b8b4",
+          "bytes": 10847,
+          "link": "../src/writing-configuration.mjs",
+          "initialRepositorySha256": "0e0499cbad8ee2fea81f5a706b2a6aeda5bb55e4a7208139a3e7f4dd9cb3b8b4"
+        },
+        {
+          "path": "web/writing.html",
+          "sha256": "2cc7d5663d9f7cf6dbc8e8057020a7f0b48ce708f218a06d78738d9381eb2d51",
+          "bytes": 9672,
+          "link": "../web/writing.html",
+          "initialRepositorySha256": "2cc7d5663d9f7cf6dbc8e8057020a7f0b48ce708f218a06d78738d9381eb2d51"
+        },
+        {
+          "path": "docs/domain.md",
+          "sha256": "1b209c529eb4659db54654ce8b9b8e4730f626110d184d62b76b9b1ef3783744",
+          "bytes": 162002,
+          "link": "domain.md#ar-01合并写作增量合同",
+          "initialRepositorySha256": "1b209c529eb4659db54654ce8b9b8e4730f626110d184d62b76b9b1ef3783744"
+        },
+        {
+          "path": "docs/evidence/ar01/s4/seal-04.json",
+          "sha256": "7708c3368e34d799f9ed495bcafc43f0b6e74b66a8cd5c03facb67a4c846e962",
+          "bytes": 37335,
+          "link": "evidence/ar01/s4/seal-04.json",
+          "initialRepositorySha256": "7708c3368e34d799f9ed495bcafc43f0b6e74b66a8cd5c03facb67a4c846e962"
+        },
+        {
+          "path": "docs/evidence/ar01/configuration/review-01.json",
+          "sha256": "47dd5d3cf4bd4697aa6b4c067b66583cd883377f132074a3800e623e312148b2",
+          "bytes": 25177,
+          "link": "evidence/ar01/configuration/review-01.json",
+          "initialRepositorySha256": "47dd5d3cf4bd4697aa6b4c067b66583cd883377f132074a3800e623e312148b2"
+        },
+        {
+          "path": "docs/evidence/ar01/configuration/full-02/results.json",
+          "sha256": "9ff0341c81b7c3b4ca973b66c3fb8b7991dee756c4c6de5bb1223f8beca7fc4c",
+          "bytes": 26965,
+          "link": "evidence/ar01/configuration/full-02/results.json",
+          "initialRepositorySha256": "9ff0341c81b7c3b4ca973b66c3fb8b7991dee756c4c6de5bb1223f8beca7fc4c"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "label": "R03 导入/组织",
+      "inspectionFocus": "显式UTF-8解析/导入与收据；文档用途/分集组织；没有通用旧资产迁移的事实边界。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "src/imports.mjs",
+          "sha256": "7b37de10042b928e4856755b8bf3abe4ff6b89ed89859c2a4a83964955fff825",
+          "bytes": 15690,
+          "link": "../src/imports.mjs",
+          "initialRepositorySha256": "7b37de10042b928e4856755b8bf3abe4ff6b89ed89859c2a4a83964955fff825"
+        },
+        {
+          "path": "src/legacy-parser.mjs",
+          "sha256": "51f69368a6e135c177c7380662256d5cac4a668b302d51b3bde71a301ecbb5a6",
+          "bytes": 29660,
+          "link": "../src/legacy-parser.mjs",
+          "initialRepositorySha256": "51f69368a6e135c177c7380662256d5cac4a668b302d51b3bde71a301ecbb5a6"
+        },
+        {
+          "path": "src/creation.mjs",
+          "sha256": "4079ef24d249874afc944930220bdd036fc49ff44a6bb1f34016b2f441702bf0",
+          "bytes": 6551,
+          "link": "../src/creation.mjs",
+          "initialRepositorySha256": "4079ef24d249874afc944930220bdd036fc49ff44a6bb1f34016b2f441702bf0"
+        },
+        {
+          "path": "src/organization.mjs",
+          "sha256": "136f354597fae28d7ebe2e5fe00d76b5e012422bc65fcab5878f4375f699272d",
+          "bytes": 1373,
+          "link": "../src/organization.mjs",
+          "initialRepositorySha256": "136f354597fae28d7ebe2e5fe00d76b5e012422bc65fcab5878f4375f699272d"
+        },
+        {
+          "path": "docs/domain.md",
+          "sha256": "1b209c529eb4659db54654ce8b9b8e4730f626110d184d62b76b9b1ef3783744",
+          "bytes": 162002,
+          "link": "domain.md#p0c-本地解析与导入合同",
+          "initialRepositorySha256": "1b209c529eb4659db54654ce8b9b8e4730f626110d184d62b76b9b1ef3783744"
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "label": "R04 草稿/历史/协作",
+      "inspectionFocus": "草稿/版本/冲突/分叉与正式采用分离；P1f历史范围；应用行为用例。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "src/drafts.mjs",
+          "sha256": "5ac4d5a17ee4e4d1fabcef2d3cbb7411106f50a5530472fa4ae09adf44799fd4",
+          "bytes": 6319,
+          "link": "../src/drafts.mjs",
+          "initialRepositorySha256": "5ac4d5a17ee4e4d1fabcef2d3cbb7411106f50a5530472fa4ae09adf44799fd4"
+        },
+        {
+          "path": "src/collaboration.mjs",
+          "sha256": "228f138d5e3aa56fb27d8eb681f69dffdb76eb665eaf7fbda611591813ff7f44",
+          "bytes": 3629,
+          "link": "../src/collaboration.mjs",
+          "initialRepositorySha256": "228f138d5e3aa56fb27d8eb681f69dffdb76eb665eaf7fbda611591813ff7f44"
+        },
+        {
+          "path": "src/revisions.mjs",
+          "sha256": "42a3d82ca7fa2a0896d916669718667e37155f0bac42e84f311c7b1de4b10fe8",
+          "bytes": 17623,
+          "link": "../src/revisions.mjs",
+          "initialRepositorySha256": "42a3d82ca7fa2a0896d916669718667e37155f0bac42e84f311c7b1de4b10fe8"
+        },
+        {
+          "path": "docs/evidence/p1f/results.json",
+          "sha256": "6cd875ab988ca9773ab58f90f87748795ce3d63f8e61d463ab25d1c707458258",
+          "bytes": 2124280,
+          "link": "evidence/p1f/results.json",
+          "initialRepositorySha256": "6cd875ab988ca9773ab58f90f87748795ce3d63f8e61d463ab25d1c707458258"
+        },
+        {
+          "path": "tests/workspace-application.test.mjs",
+          "sha256": "75b3ea885c99ebaf71ed17af3b9be5955acdea60c36bacd291219389a69a98d2",
+          "bytes": 5950,
+          "link": "../tests/workspace-application.test.mjs",
+          "initialRepositorySha256": "75b3ea885c99ebaf71ed17af3b9be5955acdea60c36bacd291219389a69a98d2"
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "label": "R05 人审/影响",
+      "inspectionFocus": "prepare/answer/outcome与人审/Selection；inputStatus、准确来源、采用与旧基线合同。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "src/review.mjs",
+          "sha256": "7c5c8f5d8384086b2ff2f784b5605067f6b8c8e2849784e510520280c03a5ebe",
+          "bytes": 5038,
+          "link": "../src/review.mjs",
+          "initialRepositorySha256": "7c5c8f5d8384086b2ff2f784b5605067f6b8c8e2849784e510520280c03a5ebe"
+        },
+        {
+          "path": "src/revisions.mjs",
+          "sha256": "42a3d82ca7fa2a0896d916669718667e37155f0bac42e84f311c7b1de4b10fe8",
+          "bytes": 17623,
+          "link": "../src/revisions.mjs",
+          "initialRepositorySha256": "42a3d82ca7fa2a0896d916669718667e37155f0bac42e84f311c7b1de4b10fe8"
+        },
+        {
+          "path": "docs/domain.md",
+          "sha256": "1b209c529eb4659db54654ce8b9b8e4730f626110d184d62b76b9b1ef3783744",
+          "bytes": 162002,
+          "link": "domain.md#修订分叉与采用",
+          "initialRepositorySha256": "1b209c529eb4659db54654ce8b9b8e4730f626110d184d62b76b9b1ef3783744"
+        },
+        {
+          "path": "docs/domain.md",
+          "sha256": "1b209c529eb4659db54654ce8b9b8e4730f626110d184d62b76b9b1ef3783744",
+          "bytes": 162002,
+          "link": "domain.md#最小本机可信确认边界",
+          "initialRepositorySha256": "1b209c529eb4659db54654ce8b9b8e4730f626110d184d62b76b9b1ef3783744"
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "label": "R06 视听与来源",
+      "inspectionFocus": "Shot来源仅首次绑定、AV登记镜头集合与至少一Shot；独立Cue/VoiceProfile；音频直接影响与递归生产阻塞。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "src/shots.mjs",
+          "sha256": "40a37c8d6344de932a3922e1f3c16a5eaa1d97fbee342ffff81183b08debcef8",
+          "bytes": 9390,
+          "link": "../src/shots.mjs",
+          "initialRepositorySha256": "40a37c8d6344de932a3922e1f3c16a5eaa1d97fbee342ffff81183b08debcef8"
+        },
+        {
+          "path": "src/audiovisual.mjs",
+          "sha256": "54436d680478b01d828033f801014bf20db49192e3c511614aada1d187bff338",
+          "bytes": 13352,
+          "link": "../src/audiovisual.mjs",
+          "initialRepositorySha256": "54436d680478b01d828033f801014bf20db49192e3c511614aada1d187bff338"
+        },
+        {
+          "path": "src/workspace-av.mjs",
+          "sha256": "6dea55a9edd82365990c762027833634c1549d9aed677ff42094923b017225fc",
+          "bytes": 10588,
+          "link": "../src/workspace-av.mjs",
+          "initialRepositorySha256": "6dea55a9edd82365990c762027833634c1549d9aed677ff42094923b017225fc"
+        },
+        {
+          "path": "src/workspace-av-browse.mjs",
+          "sha256": "20fd8fecf639b91d9c4ae73b9566a957c116910e46b853eeaa917a3fe4b1469d",
+          "bytes": 4527,
+          "link": "../src/workspace-av-browse.mjs",
+          "initialRepositorySha256": "20fd8fecf639b91d9c4ae73b9566a957c116910e46b853eeaa917a3fe4b1469d"
+        },
+        {
+          "path": "docs/evidence/p3b/results.json",
+          "sha256": "517a78a8249e010b146e0c0a881422f0bdedc2841486a121a43ce95ffc829fda",
+          "bytes": 342766,
+          "link": "evidence/p3b/results.json",
+          "initialRepositorySha256": "517a78a8249e010b146e0c0a881422f0bdedc2841486a121a43ce95ffc829fda"
+        },
+        {
+          "path": "src/audio-basis.mjs",
+          "sha256": "b5001f3187c85603d0a1b7c816f45b701cb66676caec82cd75ee7d6f3a09845a",
+          "bytes": 4586,
+          "link": "../src/audio-basis.mjs",
+          "initialRepositorySha256": "b5001f3187c85603d0a1b7c816f45b701cb66676caec82cd75ee7d6f3a09845a"
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "label": "R07 控制与执行",
+      "inspectionFocus": "合同/覆盖/授权/Run与受控接收；未知/晚到不自动重发；P2i仅工程收口。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "src/control.mjs",
+          "sha256": "17767862d1378ba409e27c3a401c191e2ed7530145fba4df129df6d11ead4a52",
+          "bytes": 25947,
+          "link": "../src/control.mjs",
+          "initialRepositorySha256": "17767862d1378ba409e27c3a401c191e2ed7530145fba4df129df6d11ead4a52"
+        },
+        {
+          "path": "src/execution.mjs",
+          "sha256": "d8f082a60b018a292bea3e9019a3f1bb260f8aca9219fc49471a1e5fcd0cf8ae",
+          "bytes": 30041,
+          "link": "../src/execution.mjs",
+          "initialRepositorySha256": "d8f082a60b018a292bea3e9019a3f1bb260f8aca9219fc49471a1e5fcd0cf8ae"
+        },
+        {
+          "path": "src/controlled-runner.mjs",
+          "sha256": "433efc57e928e52fb8dc2fb468815c5216dafcfd3c5e2200a2ca35fbea9d47b6",
+          "bytes": 6681,
+          "link": "../src/controlled-runner.mjs",
+          "initialRepositorySha256": "433efc57e928e52fb8dc2fb468815c5216dafcfd3c5e2200a2ca35fbea9d47b6"
+        },
+        {
+          "path": "src/creator-tools.mjs",
+          "sha256": "b65c556595f3b5f4b24afb0910d1af2cc86e14843c115d823e96c5798c828e91",
+          "bytes": 3708,
+          "link": "../src/creator-tools.mjs",
+          "initialRepositorySha256": "b65c556595f3b5f4b24afb0910d1af2cc86e14843c115d823e96c5798c828e91"
+        },
+        {
+          "path": "src/creator-bridge.mjs",
+          "sha256": "23797864a4fba644ac2dc933fd86ce6cfae1e34921fbc8bb363c7b79f3ca41a5",
+          "bytes": 5567,
+          "link": "../src/creator-bridge.mjs",
+          "initialRepositorySha256": "23797864a4fba644ac2dc933fd86ce6cfae1e34921fbc8bb363c7b79f3ca41a5"
+        },
+        {
+          "path": "docs/evidence/p2i/acceptance-final/summary.json",
+          "sha256": "b0ab4aaf804bb025c80c4945564e10435e45bac9e6b56fbb99588a30b9239bb4",
+          "bytes": 16704,
+          "link": "evidence/p2i/acceptance-final/summary.json",
+          "initialRepositorySha256": "b0ab4aaf804bb025c80c4945564e10435e45bac9e6b56fbb99588a30b9239bb4"
+        },
+        {
+          "path": "docs/domain.md",
+          "sha256": "1b209c529eb4659db54654ce8b9b8e4730f626110d184d62b76b9b1ef3783744",
+          "bytes": 162002,
+          "link": "domain.md#项目创作合同与即时覆盖",
+          "initialRepositorySha256": "1b209c529eb4659db54654ce8b9b8e4730f626110d184d62b76b9b1ef3783744"
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "label": "R08 媒体",
+      "inspectionFocus": "普通媒体HTTP固定fake/本机say；PNG/WAV显式接收；P4a09材料与P4b03选定真实资格范围分开。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "src/workspace-images.mjs",
+          "sha256": "b9c46a18fc3864443241c8980a55874667f945c45529656a7772dca0159f91c2",
+          "bytes": 8931,
+          "link": "../src/workspace-images.mjs",
+          "initialRepositorySha256": "b9c46a18fc3864443241c8980a55874667f945c45529656a7772dca0159f91c2"
+        },
+        {
+          "path": "src/workspace-videos.mjs",
+          "sha256": "470718400a4d40d793d81459a489e7cbad48065764f4767d8ae9a9b64624d8c6",
+          "bytes": 7421,
+          "link": "../src/workspace-videos.mjs",
+          "initialRepositorySha256": "470718400a4d40d793d81459a489e7cbad48065764f4767d8ae9a9b64624d8c6"
+        },
+        {
+          "path": "src/workspace-audio.mjs",
+          "sha256": "0fbdae582439b14c32e1f3045597e33778b4ddde5dc0f809f8d8e284bccfc296",
+          "bytes": 8936,
+          "link": "../src/workspace-audio.mjs",
+          "initialRepositorySha256": "0fbdae582439b14c32e1f3045597e33778b4ddde5dc0f809f8d8e284bccfc296"
+        },
+        {
+          "path": "src/local-images.mjs",
+          "sha256": "968293fd2ffd32d6348071484e828694646e3c045826b1bc268114d3dd0a7d2a",
+          "bytes": 9803,
+          "link": "../src/local-images.mjs",
+          "initialRepositorySha256": "968293fd2ffd32d6348071484e828694646e3c045826b1bc268114d3dd0a7d2a"
+        },
+        {
+          "path": "src/local-audio.mjs",
+          "sha256": "e2dbb2768868e83434a9e38f6e6e043cbe6d7f97ceb5810d2cb2b2bb72753c61",
+          "bytes": 9695,
+          "link": "../src/local-audio.mjs",
+          "initialRepositorySha256": "e2dbb2768868e83434a9e38f6e6e043cbe6d7f97ceb5810d2cb2b2bb72753c61"
+        },
+        {
+          "path": "docs/evidence/p4a09/real-material-acceptance.json",
+          "sha256": "14bef429bffb1eac40b8b5ef25ec74d4ac1d1d5fc9cf3d5fe878fdde8580f1fa",
+          "bytes": 5709,
+          "link": "evidence/p4a09/real-material-acceptance.json",
+          "initialRepositorySha256": "14bef429bffb1eac40b8b5ef25ec74d4ac1d1d5fc9cf3d5fe878fdde8580f1fa"
+        },
+        {
+          "path": "docs/evidence/p4b03/README.md",
+          "sha256": "71ca6fc4e1de2806bf48d2c01fe941ed7910ea93e048cfde6c51453784a66951",
+          "bytes": 29606,
+          "link": "evidence/p4b03/README.md",
+          "initialRepositorySha256": "71ca6fc4e1de2806bf48d2c01fe941ed7910ea93e048cfde6c51453784a66951"
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "label": "R09 跨页与比较可靠性",
+      "inspectionFocus": "导航投影/准确身份与返回；materials完整文件；多目标Selection、原计划引用、意见仅标签页缓存；UX历史专项。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "src/workspace-navigation.mjs",
+          "sha256": "58b18317d0963c9a59d1fe653f17faa94ef6c1bc8aa010e36c3aa050eb468aa0",
+          "bytes": 11845,
+          "link": "../src/workspace-navigation.mjs",
+          "initialRepositorySha256": "58b18317d0963c9a59d1fe653f17faa94ef6c1bc8aa010e36c3aa050eb468aa0"
+        },
+        {
+          "path": "src/workspace-materials.mjs",
+          "sha256": "fa07fdad5d4695551549a8ef362a2f737a2d58d0b1ff2737879ae0c166caf178",
+          "bytes": 5832,
+          "link": "../src/workspace-materials.mjs",
+          "initialRepositorySha256": "fa07fdad5d4695551549a8ef362a2f737a2d58d0b1ff2737879ae0c166caf178"
+        },
+        {
+          "path": "web/materials.js",
+          "sha256": "016c98493479815a15d71b7939a7659ef31f8658ab44725af4259a33a25bd8fc",
+          "bytes": 23020,
+          "link": "../web/materials.js",
+          "initialRepositorySha256": "016c98493479815a15d71b7939a7659ef31f8658ab44725af4259a33a25bd8fc"
+        },
+        {
+          "path": "docs/evidence/ux01/acceptance-takeover-20261013/results.json",
+          "sha256": "c32c45a3dc052e13c5982b998d1c2598543d3db7d560145e10cf0b8c4c637713",
+          "bytes": 393313,
+          "link": "evidence/ux01/acceptance-takeover-20261013/results.json",
+          "initialRepositorySha256": "c32c45a3dc052e13c5982b998d1c2598543d3db7d560145e10cf0b8c4c637713"
+        },
+        {
+          "path": "docs/evidence/ux02a/acceptance-20261013/results.json",
+          "sha256": "10a6a2efffe66d2905f1fc7af9cfcc74af3ba0cd5683dd08c3002551fceacaf6",
+          "bytes": 406821,
+          "link": "evidence/ux02a/acceptance-20261013/results.json",
+          "initialRepositorySha256": "10a6a2efffe66d2905f1fc7af9cfcc74af3ba0cd5683dd08c3002551fceacaf6"
+        },
+        {
+          "path": "docs/evidence/ux02b/acceptance-20261013-01/results.json",
+          "sha256": "d2ad3ff4b984567d59beca0a2b39bc91186acec56b2739823856ef47a140a8b8",
+          "bytes": 429306,
+          "link": "evidence/ux02b/acceptance-20261013-01/results.json",
+          "initialRepositorySha256": "d2ad3ff4b984567d59beca0a2b39bc91186acec56b2739823856ef47a140a8b8"
+        },
+        {
+          "path": "docs/evidence/ux02b/README.md",
+          "sha256": "5fe92a78d87d046b662dda8aad893b0c482d7baaceffa08857598ac39ccc6d8c",
+          "bytes": 10793,
+          "link": "evidence/ux02b/README.md",
+          "initialRepositorySha256": "5fe92a78d87d046b662dda8aad893b0c482d7baaceffa08857598ac39ccc6d8c"
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "label": "R10 复用与看片",
+      "inspectionFocus": "EditPlan准确方案/Shot范围/同方案素材校验；最小时间/增益；源包复用边界；P5a03工程组合与限制。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "src/media-reuse.mjs",
+          "sha256": "8eb84c9313c7a2da73eb0b1995b1d55ca5ffc6c648e73a1d80c1dc7af047633a",
+          "bytes": 16146,
+          "link": "../src/media-reuse.mjs",
+          "initialRepositorySha256": "8eb84c9313c7a2da73eb0b1995b1d55ca5ffc6c648e73a1d80c1dc7af047633a"
+        },
+        {
+          "path": "src/edit-plan.mjs",
+          "sha256": "b036bb58965f320da243d4887560e5aec6479656894c1f3b0e73bd0fdd4b9596",
+          "bytes": 17563,
+          "link": "../src/edit-plan.mjs",
+          "initialRepositorySha256": "b036bb58965f320da243d4887560e5aec6479656894c1f3b0e73bd0fdd4b9596"
+        },
+        {
+          "path": "src/edit-adjust.mjs",
+          "sha256": "22fb71676daf643889e2f37d3d4f559b25cf4c71f0f42f8efec029383f901dec",
+          "bytes": 2298,
+          "link": "../src/edit-adjust.mjs",
+          "initialRepositorySha256": "22fb71676daf643889e2f37d3d4f559b25cf4c71f0f42f8efec029383f901dec"
+        },
+        {
+          "path": "web/edit-player.js",
+          "sha256": "8fc5d233110b50bbf1c6c54bebb3bf38454e8dc80f0928b5d4d2ca15ead80d5a",
+          "bytes": 5245,
+          "link": "../web/edit-player.js",
+          "initialRepositorySha256": "8fc5d233110b50bbf1c6c54bebb3bf38454e8dc80f0928b5d4d2ca15ead80d5a"
+        },
+        {
+          "path": "docs/evidence/p5a03/acceptance-current/results.json",
+          "sha256": "04ce00b70ac4f31c3a49398f6a05329632543897c81703f9f406e9a9778c2234",
+          "bytes": 1729408,
+          "link": "evidence/p5a03/acceptance-current/results.json",
+          "initialRepositorySha256": "04ce00b70ac4f31c3a49398f6a05329632543897c81703f9f406e9a9778c2234"
+        },
+        {
+          "path": "docs/domain.md",
+          "sha256": "1b209c529eb4659db54654ce8b9b8e4730f626110d184d62b76b9b1ef3783744",
+          "bytes": 162002,
+          "link": "domain.md#p5a-01-准确-editplan-与连续看片合同",
+          "initialRepositorySha256": "1b209c529eb4659db54654ce8b9b8e4730f626110d184d62b76b9b1ef3783744"
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "label": "R11 恢复与未建范围",
+      "inspectionFocus": "备份白名单与恢复身份；workspace reenterConnected/重入路径；P5/P6、后移项、Q1～Q9。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "src/backup.mjs",
+          "sha256": "9de105b437d7e2a3a37afa49a586803e2d2d07b7c1b67e384af7a1ab02a02399",
+          "bytes": 26266,
+          "link": "../src/backup.mjs",
+          "initialRepositorySha256": "9de105b437d7e2a3a37afa49a586803e2d2d07b7c1b67e384af7a1ab02a02399"
+        },
+        {
+          "path": "src/workspace.mjs",
+          "sha256": "9e850cd992161b840a18fe2aeedee974f1eef62748ac83e290081d594a371a52",
+          "bytes": 13916,
+          "link": "../src/workspace.mjs",
+          "initialRepositorySha256": "9e850cd992161b840a18fe2aeedee974f1eef62748ac83e290081d594a371a52"
+        },
+        {
+          "path": "docs/delivery.md",
+          "sha256": "34bda0571324aa1bcdaa3a8076a5a560513151e7f7bfb9e62b2d63b0a50fcab5",
+          "bytes": 128214,
+          "link": "delivery.md#p5-长项目恢复与交付验收",
+          "initialRepositorySha256": "34bda0571324aa1bcdaa3a8076a5a560513151e7f7bfb9e62b2d63b0a50fcab5"
+        },
+        {
+          "path": "docs/delivery.md",
+          "sha256": "34bda0571324aa1bcdaa3a8076a5a560513151e7f7bfb9e62b2d63b0a50fcab5",
+          "bytes": 128214,
+          "link": "delivery.md#后移项与最终重新汇合",
+          "initialRepositorySha256": "34bda0571324aa1bcdaa3a8076a5a560513151e7f7bfb9e62b2d63b0a50fcab5"
+        },
+        {
+          "path": "docs/CURRENT.md",
+          "sha256": "b9839d931a54eb7be683d8e1ad17247fd2090b4b044b627761fa40b27269f806",
+          "bytes": 93852,
+          "link": "CURRENT.md#未决问题与实验",
+          "initialRepositorySha256": "31595fc5b0dbd682499899b6c93c4ee170aa2cc15b77e7aaba1463678236aeba"
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "label": "R12 CRR原始材料（本机外部文件，只读）",
+      "inspectionFocus": "CRR评估原文与第一次概念：先机制实验、独立意见/少数意见、主创可选择接收、无自动人审/生产。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "/Users/xiaobaimac/Documents/Codex/任务回复/CRR-00 创作监理部门立项评估.md",
+          "sha256": "d412281851c38ec87d94b925be5f7d9965d8ef02fdce908b022df2f72a7595cb",
+          "bytes": 25109,
+          "link": "/Users/xiaobaimac/Documents/Codex/任务回复/CRR-00 创作监理部门立项评估.md",
+          "initialRepositorySha256": null
+        },
+        {
+          "path": "/Users/xiaobaimac/Documents/Obsidian资料库/短片工作台/监理部门/第一次概念.md",
+          "sha256": "79e419a22a75f949989148498b0a3235f21c6e2dae7bf1071a581670558ad7d5",
+          "bytes": 7881,
+          "link": "/Users/xiaobaimac/Documents/Obsidian资料库/短片工作台/监理部门/第一次概念.md",
+          "initialRepositorySha256": null
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "label": "R13 应用与架构",
+      "inspectionFocus": "workspace路由映射、writing v1与其余HTTP适配区别；A23～A25及应用边界；未先行重构技术栈。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "src/workspace.mjs",
+          "sha256": "9e850cd992161b840a18fe2aeedee974f1eef62748ac83e290081d594a371a52",
+          "bytes": 13916,
+          "link": "../src/workspace.mjs",
+          "initialRepositorySha256": "9e850cd992161b840a18fe2aeedee974f1eef62748ac83e290081d594a371a52"
+        },
+        {
+          "path": "docs/architecture.md",
+          "sha256": "3c825993e397073bc9e2dc483650cc4b7ff93a6b6a5897a0cdf562e79da83754",
+          "bytes": 128098,
+          "link": "architecture.md#应用合同与前端替换覆盖",
+          "initialRepositorySha256": "3c825993e397073bc9e2dc483650cc4b7ff93a6b6a5897a0cdf562e79da83754"
+        },
+        {
+          "path": "docs/DECISIONS.md",
+          "sha256": "a51f312046b15d0b5708697a74278a51d01618d3325689bf6cefeaed3306f050",
+          "bytes": 38796,
+          "link": "DECISIONS.md#a23-应用边界优先的架构解耦建议",
+          "initialRepositorySha256": "a51f312046b15d0b5708697a74278a51d01618d3325689bf6cefeaed3306f050"
+        },
+        {
+          "path": "docs/DECISIONS.md",
+          "sha256": "a51f312046b15d0b5708697a74278a51d01618d3325689bf6cefeaed3306f050",
+          "bytes": 38796,
+          "link": "DECISIONS.md#a24-真实写作采用原生工具循环与唯一受控接收",
+          "initialRepositorySha256": "a51f312046b15d0b5708697a74278a51d01618d3325689bf6cefeaed3306f050"
+        },
+        {
+          "path": "docs/delivery.md",
+          "sha256": "34bda0571324aa1bcdaa3a8076a5a560513151e7f7bfb9e62b2d63b0a50fcab5",
+          "bytes": 128214,
+          "link": "delivery.md#架构解耦待评审施工路线",
+          "initialRepositorySha256": "34bda0571324aa1bcdaa3a8076a5a560513151e7f7bfb9e62b2d63b0a50fcab5"
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "label": "R14 旧编剧W",
+      "inspectionFocus": "W版本Reader/目录/选区修改、常驻主agent布局；workflow all_approved后setCurrent；历史F7不作为本轮运行。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "/Users/xiaobaimac/Developer/workbench-source-lab/screenwriter_workbench_v1.8.8/client/js/views/versioned-module.js",
+          "sha256": "3f5b73cdeb9e6570179c552f8724bfb0daa14b6278c763c9950882e6b8f91b51",
+          "bytes": 74951,
+          "link": "../../workbench-source-lab/screenwriter_workbench_v1.8.8/client/js/views/versioned-module.js",
+          "initialRepositorySha256": null
+        },
+        {
+          "path": "/Users/xiaobaimac/Developer/workbench-source-lab/screenwriter_workbench_v1.8.8/client/js/views/workbench.js",
+          "sha256": "0719cb8e48384fd2f61a05daf49e7ba21f9026224963a5832547527b2b0e7c38",
+          "bytes": 25342,
+          "link": "../../workbench-source-lab/screenwriter_workbench_v1.8.8/client/js/views/workbench.js",
+          "initialRepositorySha256": null
+        },
+        {
+          "path": "/Users/xiaobaimac/Developer/workbench-source-lab/screenwriter_workbench_v1.8.8/server/review-engine.js",
+          "sha256": "77769a1891eaf71267588b3ce6da90d49b31856e877b381ae2275b9f0d508c6c",
+          "bytes": 36014,
+          "link": "../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/review-engine.js",
+          "initialRepositorySha256": null
+        },
+        {
+          "path": "/Users/xiaobaimac/Developer/workbench-source-lab/screenwriter_workbench_v1.8.8/server/workflow-engine.js",
+          "sha256": "9654899bb4c0186c3de9b80328940032cfb66edb826b9a62bd875ac7bc6ba09d",
+          "bytes": 14005,
+          "link": "../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/workflow-engine.js",
+          "initialRepositorySha256": null
+        },
+        {
+          "path": "docs/evidence/writer/probe.log",
+          "sha256": "c32052dafec2df1f376125f79f6c135daba09c1d58c7863a7c5200ea82dd84dc",
+          "bytes": 2407,
+          "link": "evidence/writer/probe.log",
+          "initialRepositorySha256": "c32052dafec2df1f376125f79f6c135daba09c1d58c7863a7c5200ea82dd84dc"
+        },
+        {
+          "path": "docs/audit.md",
+          "sha256": "9228205eb89fba89eaf081420283a45d035d1cd9f9da5437d330cee8891ef2e3",
+          "bytes": 58760,
+          "link": "audit.md",
+          "initialRepositorySha256": "9228205eb89fba89eaf081420283a45d035d1cd9f9da5437d330cee8891ef2e3"
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "label": "R15 旧视觉V",
+      "inspectionFocus": "V ShotExpansion局部DOM/最后请求、分集镜头批次、autoLink替换、selected_video_id与is_starred/导出差异。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "/Users/xiaobaimac/Developer/workbench-source-lab/duanju-gen-enterprise/frontend/app.js",
+          "sha256": "ade5d04a38b7aa2b7db36d9acc5873ececa3259a53b284846b63538fd1491a4c",
+          "bytes": 423789,
+          "link": "../../workbench-source-lab/duanju-gen-enterprise/frontend/app.js",
+          "initialRepositorySha256": null
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "label": "R16 历史UX（初稿后回查）",
+      "inspectionFocus": "独立初稿后读取三组设计正文及原型选定路径；状态模拟不等于产品功能，13/71为历史检查。",
+      "scope": "选定合同、源码符号、静态交互路径或历史结果；非逐行全仓审计，非本轮产品运行。",
+      "files": [
+        {
+          "path": "/Users/xiaobaimac/Documents/Codex/设计交付/Alpha创作者工作台UX规划/plan.html",
+          "sha256": "60e30469d5e23f07cdcda7868f18b862972155c43fe5488f8c7ff19d5cf2412c",
+          "bytes": 59998,
+          "link": "/Users/xiaobaimac/Documents/Codex/设计交付/Alpha创作者工作台UX规划/plan.html",
+          "initialRepositorySha256": null
+        },
+        {
+          "path": "/Users/xiaobaimac/Documents/Codex/设计交付/Alpha创作者工作台UX规划/prototype.html",
+          "sha256": "4f3e9f6462cca29d6513286d965fafb50671aa50c0a35e21a17768487352c91f",
+          "bytes": 38109,
+          "link": "/Users/xiaobaimac/Documents/Codex/设计交付/Alpha创作者工作台UX规划/prototype.html",
+          "initialRepositorySha256": null
+        },
+        {
+          "path": "/Users/xiaobaimac/Developer/story-workbench-ux-review-20261014/review.html",
+          "sha256": "3bc461ea34272364a8ed42a1b13e9380af4e6190e9b67f212fa480f04326992f",
+          "bytes": 18876,
+          "link": "/Users/xiaobaimac/Developer/story-workbench-ux-review-20261014/review.html",
+          "initialRepositorySha256": null
+        },
+        {
+          "path": "/Users/xiaobaimac/Developer/story-workbench-ux-review-20261014/prototype.html",
+          "sha256": "63de85a0d8b0677cdf1e48148291776b95f737b18c33e1985c4b1568c7c4a566",
+          "bytes": 4885,
+          "link": "/Users/xiaobaimac/Developer/story-workbench-ux-review-20261014/prototype.html",
+          "initialRepositorySha256": null
+        },
+        {
+          "path": "/Users/xiaobaimac/Developer/story-workbench-alpha-full-20261014/design.html",
+          "sha256": "ad95c76c6d0fcdf7a9b7e47aca44726327cb0f9e2bd1f6ce0ea0de6e4c69fda0",
+          "bytes": 10840,
+          "link": "/Users/xiaobaimac/Developer/story-workbench-alpha-full-20261014/design.html",
+          "initialRepositorySha256": null
+        },
+        {
+          "path": "/Users/xiaobaimac/Developer/story-workbench-alpha-full-20261014/index.html",
+          "sha256": "07192704808be16988e8510dbe945b5584d4fd3cc68d7c858bd9cf03aa2f1906",
+          "bytes": 1929,
+          "link": "/Users/xiaobaimac/Developer/story-workbench-alpha-full-20261014/index.html",
+          "initialRepositorySha256": null
+        },
+        {
+          "path": "/Users/xiaobaimac/Developer/story-workbench-alpha-full-20261014/decisions.html",
+          "sha256": "eab49960455ea4d08d36f2d571d3fa47091a255c890e6e2c827213af443395a6",
+          "bytes": 8413,
+          "link": "/Users/xiaobaimac/Developer/story-workbench-alpha-full-20261014/decisions.html",
+          "initialRepositorySha256": null
+        }
+      ]
+    }
+  ],
+  "additionalInspection": [
+    {
+      "path": "web/writing.js",
+      "inspectionFocus": "217行：当前写作入口500ms保存调度；停顿保存不等于已确认持久化。",
+      "sha256": "0f262bee5c0d58eb99e73166eebb7cec4e7e5117055487f5b3836b2081c82ede",
+      "bytes": 35208
+    },
+    {
+      "path": "src/media.mjs",
+      "inspectionFocus": "currentInputs/executeMedia整方案准确输入守卫",
+      "sha256": "ce8e1a33b0dd0f86cd82f876a70dce614458281c89493dd7b53c25ca1b4a9603",
+      "bytes": 14313
+    },
+    {
+      "path": "src/video.mjs",
+      "inspectionFocus": "currentInputs/executeVideo整方案准确输入守卫",
+      "sha256": "c478c8380e4f3d49de6466bda0422856ce8ab5be9e01f4cdafe54f92552dfad2",
+      "bytes": 14612
+    },
+    {
+      "path": "tests/shots.test.mjs",
+      "inspectionFocus": "75～89已绑定来源拒绝重绑",
+      "sha256": "d8d3edc430870b68b5464b040ae0ef5e5bd2e1664b198524684df55ae77f7dd5",
+      "bytes": 15968
+    },
+    {
+      "path": "/Users/xiaobaimac/Developer/story-workbench-ux-review-20261014/prototype.js",
+      "inspectionFocus": "14,33,37,63等：候选/比较/草稿分离、局部意见、旧来源",
+      "sha256": "9ba1c5042897729816315fdf5d270ea74534670f54a897672c91cb68399aba11",
+      "bytes": 23254
+    },
+    {
+      "path": "/Users/xiaobaimac/Developer/story-workbench-alpha-full-20261014/app.js",
+      "inspectionFocus": "1～28及55～56等：保存/人审/状态、媒体比较、unknown/late与持久模拟",
+      "sha256": "64beeabe869894f647c5b860fa8fe78de420d7b4de1fed2f168ab6046ffe0c59",
+      "bytes": 63082
+    },
+    {
+      "path": "/Users/xiaobaimac/Developer/story-workbench-alpha-full-20261014/data.js",
+      "inspectionFocus": "独立审查抽查合成数据与模拟记录",
+      "sha256": "7d57abe0b6b0261e20ebb34da2130bca2e3d285820fbd5352595ab4e9ebd2efe",
+      "bytes": 8332
+    }
+  ],
+  "historicalResults": [
+    {
+      "path": "docs/evidence/ar01/configuration/full-02/results.json",
+      "sha256": "9ff0341c81b7c3b4ca973b66c3fb8b7991dee756c4c6de5bb1223f8beca7fc4c",
+      "historicalProjection": {
+        "schema": "writing-configuration-regression/v1",
+        "ok": true,
+        "counts": {
+          "tests": 719,
+          "pass": 719,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "newModelCalls": 0,
+        "targetUnchanged": true
+      }
+    },
+    {
+      "path": "docs/evidence/ar01/s4/seal-04.json",
+      "sha256": "7708c3368e34d799f9ed495bcafc43f0b6e74b66a8cd5c03facb67a4c846e962",
+      "historicalProjection": {
+        "schema": "ar01-engineering-seal/v1",
+        "ok": true,
+        "status": {
+          "application": "PASS",
+          "creatorBridge": "PASS",
+          "realWriting": "PASS",
+          "recovery": "PASS",
+          "experienceReady": true,
+          "humanDay": "not_started"
+        },
+        "limitations": [
+          "Engineering review is not creator approval or content quality evaluation.",
+          "Historical directions support human editing; current Codex entry is explicitly bound to the configured home branch.",
+          "CLI internal requests, reasoning tokens breakdown and monetary amount are not hard capped or fully observable.",
+          "Unconfirmed browser buffers are not authoritative backup; restore requires a new trusted local connection.",
+          "AR-02 remainder, AR-03/04, UX-03/04 and P2h human acceptance remain outside this delivery."
+        ]
+      }
+    },
+    {
+      "path": "docs/evidence/p4a09/real-material-acceptance.json",
+      "sha256": "14bef429bffb1eac40b8b5ef25ec74d4ac1d1d5fc9cf3d5fe878fdde8580f1fa",
+      "historicalProjection": {
+        "schema": "p4a09-real-material-acceptance/v1",
+        "summary": {
+          "realCreativeSamples": true,
+          "realMaterialGatePassed": true,
+          "p4a09GatePassed": true,
+          "engineeringGatePreviouslyPassed": true,
+          "originalP4a08RealProviderGate": "pending",
+          "alphaEngineeringReady": false,
+          "actualImageGenerationAPICallsDuringAcceptance": 0
+        },
+        "evidenceLimits": [
+          "Historical acceptance/results.json remains engineering-only with gatePassed=false; its results were not overwritten. The new supplemental material evidence closes the new P4a-09 material gate.",
+          "The real-user-test projects had no previously submitted fake/unknown/cancel tasks; their mixed restoration is separately verified by the original E34 synthetic engineering acceptance on the same implementation.",
+          "The original A PNG with bKGD was rejected despite being a valid PNG. Only the documented compatibility copy passed; this is an observed PNG-profile limitation to consider in targeted repair.",
+          "Permission/source are user declarations, not independently authenticated provider identity or copyright adjudication.",
+          "No provider qualification, video generation, voice production or full Alpha Engineering Ready is implied."
+        ]
+      }
+    },
+    {
+      "path": "docs/evidence/p5a03/acceptance-current/results.json",
+      "sha256": "04ce00b70ac4f31c3a49398f6a05329632543897c81703f9f406e9a9778c2234",
+      "historicalProjection": {
+        "schema": "p5a03-acceptance/v1",
+        "alphaConditions": [
+          {
+            "condition": "双作品与材料",
+            "passed": true,
+            "evidence": "one common authority/workspace, two projects, real input hashes, adjacent exact ContextSnapshot reference"
+          },
+          {
+            "condition": "连续创作/视听准备",
+            "passed": true,
+            "evidence": "actual current Codex structured proposal and exact descendant continuation in both projects; human workspace edits; original P3/P5a02 regressions"
+          },
+          {
+            "condition": "真实媒体",
+            "passed": true,
+            "evidence": "pinned genuine P4 image/Wan/Qwen origin qualification/archive bytes; explicit local nonvoice cue; no new generation identity"
+          },
+          {
+            "condition": "比较/返修/人审",
+            "passed": true,
+            "evidence": "common independent members, image compare/reject/selected repair/rollback, creator save versus other reviewer approve/adopt, unrelated table/byte equality"
+          },
+          {
+            "condition": "准确看片调整",
+            "passed": true,
+            "evidence": "actual source video time, Qwen PCM, independent tone gain/sampling schedule, switch, exact saved history and reopen"
+          },
+          {
+            "condition": "主控/协作/继续",
+            "passed": true,
+            "evidence": "bounded local current Codex tools/continue, control fences/status, same two identities, natural expiry/reentry retaining unconfirmed buffer"
+          },
+          {
+            "condition": "可靠性恢复",
+            "passed": true,
+            "evidence": "schema/transaction targeted races/faults/mutations; complete paired restore denied original common/P4/image roots and denied network/localhost; credentials disabled and synthetic unknown never reissued"
+          }
+        ],
+        "limits": [
+          "Engineering fixture members and browser confirmations establish trusted mechanism, not new genuine human experience or original supplier user qualification",
+          "Same old real Wan/Qwen bytes deliberately reused, no assertion of new generation, new spoken text, extra account authorization or independently verified billing",
+          "Frontmost Chrome bounded clips; video source drift under 120 ms observed, no professional synchronization/NLE/render/subtitles/lips/export/remote identity/60-episode claim",
+          "Unconfirmed EditPlan buffers remain per-tab or explicit local file; original P5a02 contract unchanged",
+          "Real media, full original source archives, workspaces, screenshots, raw JSONL and credentials tests remain outside repository; public evidence contains only synthetic logs and sanitized real metrics/hashes"
+        ]
+      }
+    },
+    {
+      "path": "docs/evidence/p2i/acceptance-final/summary.json",
+      "sha256": "b0ab4aaf804bb025c80c4945564e10435e45bac9e6b56fbb99588a30b9239bb4",
+      "historicalProjection": {
+        "scope": "P2i engineering closure; P2h deferred",
+        "passed": true,
+        "p2h": "deferred",
+        "limits": [
+          "All creation/workspace scenarios use synthetic material. Actual CLI evidence is separate and requires explicit authorization.",
+          "No P3/P4 implementation, media, migration or Git history change.",
+          "Original P0 heavy gates execute through P1f once; P2a/b/c through P2f once. Nested historical gate contents are not skipped."
+        ]
+      }
+    },
+    {
+      "path": "docs/evidence/ux01/acceptance-takeover-20261013/results.json",
+      "sha256": "c32c45a3dc052e13c5982b998d1c2598543d3db7d560145e10cf0b8c4c637713",
+      "historicalProjection": {
+        "schema": "ux01-acceptance/v1",
+        "passed": true,
+        "browserGates": {
+          "screenshots": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "namedGateCount": 25,
+            "gates": {
+              "chooserAndNames": true,
+              "sevenRouteCycle": true,
+              "e02Green": true,
+              "e03Green": true,
+              "readOnlyNavigationAndRuntimeFacts": true,
+              "directProposalDeepLink": true,
+              "backgroundRefreshKeepsHistoricalView": true,
+              "historicalVersionReloadReopenReturn": true,
+              "invalidTargetsNoFallback": true,
+              "keyboardAndViewports": true,
+              "shortAndEmpty": true,
+              "exactFakeVideoAudioCandidatesPreview": true,
+              "storyLostResponseSameKeyGuard": true,
+              "storySaveForkReview": true,
+              "avNavigationGuard": true,
+              "avExplicitSave": true,
+              "actualVideoAudioPlayback": true,
+              "editNavigationGuard": true,
+              "editTimingSave": true,
+              "/imagesLocalFileGuard": true,
+              "localImageReceivePreviewRejectApproveAdoptRepair": true,
+              "/audioLocalFileGuard": true,
+              "readonlyMemberFactsUnchanged": true,
+              "offlineNotEmpty": true,
+              "naturalExpiryReentryBuffer": true
+            }
+          },
+          "initial-expiry": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "namedGateCount": 0,
+            "gates": "Reentry initializes the page, reveals main and retains exact project/object/revision with restored write permission."
+          },
+          "pending-expiry": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "namedGateCount": 0,
+            "gates": "An accepted draft with a lost response survives natural expiry; trusted same-member reentry remains available and retry reuses the original commandId."
+          },
+          "story-reentry": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "namedGateCount": 5,
+            "gates": {
+              "expiredWritesBlocked": true,
+              "cleanStoryControlsRestored": true,
+              "editAndVersionSave": true,
+              "historicalFork": true,
+              "independentHistoricalApproveAdopt": true
+            }
+          },
+          "interrupted-deeplink": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "namedGateCount": 0,
+            "gates": "A failed first document read retains explicit object/revision in the URL; retry enters that exact historical version."
+          },
+          "media": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "namedGateCount": 10,
+            "gates": {
+              "exactReadOnlyMediaTargetsAndReload": true,
+              "exactRequestRevision": true,
+              "objectOnlyNoLatestCandidate": true,
+              "localBufferNavigationGuard": true,
+              "acceptedLostReplySameIdAfterGuardAndReentry": true,
+              "retainedLocalReviewAndAdopt": true,
+              "oldRevisionAfterNewReceiptAndAdoption": true,
+              "reuseSameRequestBufferPreviewReview": true,
+              "generatedBatchSameRequestAndOriginalSelection": true,
+              "readonlyPermissions": true
+            }
+          }
+        },
+        "limits": [
+          "Synthetic small works; Chrome engineering evidence does not claim two human creator trial or long-form production performance."
+        ]
+      }
+    },
+    {
+      "path": "docs/evidence/ux02a/acceptance-20261013/results.json",
+      "sha256": "10a6a2efffe66d2905f1fc7af9cfcc74af3ba0cd5683dd08c3002551fceacaf6",
+      "historicalProjection": {
+        "schema": "ux02a-acceptance/v1",
+        "passed": true,
+        "browserGates": {
+          "screenshots": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "gates": {
+              "shortSourceSoundReturnReloadReopen": true,
+              "serialLocalSourceSoundReturnReloadReopen": true,
+              "staleReferenceExactLookup": true,
+              "sameNameIdentity": true,
+              "alternateSchemeNoMaterialGuess": true,
+              "historicalSchemePlaybackExactReturn": true,
+              "videoPreviewExactReturn": true,
+              "exactPlanPlaybackPreparation": true,
+              "imageCandidatePreviewExactReturn": true,
+              "browseAndLinksDoNotWrite": true,
+              "unconfirmedReloadGuardSameRequestAndNoAdoption": true,
+              "actualUnicodeSelectionAndShotCreation": true,
+              "adjacentEpisodeBoundary": true,
+              "missingMaterialExactRequirementEntry": true,
+              "existingIndependentReviewAndAdoption": true,
+              "invalidShotNoFallback": true,
+              "readOnlyCanBrowseCannotEdit": true,
+              "keyboardAndResponsiveViews": true,
+              "authorityRestart": true
+            }
+          },
+          "initial-expiry": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "gates": null
+          },
+          "pending-expiry": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "gates": null
+          },
+          "story-reentry": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "gates": {
+              "expiredWritesBlocked": true,
+              "cleanStoryControlsRestored": true,
+              "editAndVersionSave": true,
+              "historicalFork": true,
+              "independentHistoricalApproveAdopt": true
+            }
+          },
+          "interrupted-deeplink": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "gates": null
+          }
+        },
+        "limits": [
+          "Synthetic small-work Chrome evidence, not human comprehensibility or long-series capacity.",
+          "AV unconfirmed sessionStorage is a same-origin tab buffer, not authority/backup/closed-tab recovery.",
+          "Multiple Core reads are observations, not a multi-query transaction snapshot.",
+          "Full candidate/review redesign remains UX-02b; task/timeline redesign remains UX-03/04."
+        ]
+      }
+    },
+    {
+      "path": "docs/evidence/ux02b/acceptance-20261013-01/results.json",
+      "sha256": "d2ad3ff4b984567d59beca0a2b39bc91186acec56b2739823856ef47a140a8b8",
+      "historicalProjection": {
+        "schema": "ux02b-acceptance/v1",
+        "passed": true,
+        "browserGates": {
+          "screenshots": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "gates": {
+              "shortMultiSourceExactComparisonMediaReload": true,
+              "serialLocalMultiSourceExactComparisonMediaReload": true,
+              "browsePreviewDoNotWrite": true,
+              "originalShotAndCueSurviveForwardReturn": true,
+              "zeroAssociatedSoundNeedReadable": true,
+              "invalidComparisonDoesNotPickCandidate": true,
+              "exactReceptionRepairReturn": true,
+              "upstreamChangeExactSchemeReturn": true,
+              "sameFrozenTargetLocalRetryOnly": true,
+              "rejectReapproveTwoMembersAndHistoricalAdoption": true,
+              "concurrentReviewKeepsExactRequestAndNotes": true,
+              "lostConfirmationReloadReconcileOnce": true,
+              "unconfirmedOpinionAndConnectionPreserved": true,
+              "differentLocationRecoversOriginalOpinion": true,
+              "unreadableCandidateNoFallback": true,
+              "readonlyBrowseWithoutHumanRights": true,
+              "responsiveAndKeyboard": true,
+              "authorityRestartExactComparison": true,
+              "naturalExpiryReentryPreservesOpinion": true
+            }
+          },
+          "ux02a": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "gates": {
+              "shortSourceSoundReturnReloadReopen": true,
+              "serialLocalSourceSoundReturnReloadReopen": true,
+              "staleReferenceExactLookup": true,
+              "sameNameIdentity": true,
+              "alternateSchemeNoMaterialGuess": true,
+              "historicalSchemePlaybackExactReturn": true,
+              "videoPreviewExactReturn": true,
+              "exactPlanPlaybackPreparation": true,
+              "imageCandidatePreviewExactReturn": true,
+              "browseAndLinksDoNotWrite": true,
+              "unconfirmedReloadGuardSameRequestAndNoAdoption": true,
+              "actualUnicodeSelectionAndShotCreation": true,
+              "adjacentEpisodeBoundary": true,
+              "missingMaterialExactRequirementEntry": true,
+              "existingIndependentReviewAndAdoption": true,
+              "invalidShotNoFallback": true,
+              "readOnlyCanBrowseCannotEdit": true,
+              "keyboardAndResponsiveViews": true,
+              "authorityRestart": true
+            }
+          },
+          "media": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "gates": {
+              "exactReadOnlyMediaTargetsAndReload": true,
+              "exactRequestRevision": true,
+              "objectOnlyNoLatestCandidate": true,
+              "localBufferNavigationGuard": true,
+              "acceptedLostReplySameIdAfterGuardAndReentry": true,
+              "retainedLocalReviewAndAdopt": true,
+              "oldRevisionAfterNewReceiptAndAdoption": true,
+              "reuseSameRequestBufferPreviewReview": true,
+              "generatedBatchSameRequestAndOriginalSelection": true,
+              "readonlyPermissions": true
+            }
+          },
+          "initial-expiry": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "gates": null
+          },
+          "pending-expiry": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "gates": null
+          },
+          "story-reentry": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "gates": {
+              "expiredWritesBlocked": true,
+              "cleanStoryControlsRestored": true,
+              "editAndVersionSave": true,
+              "historicalFork": true,
+              "independentHistoricalApproveAdopt": true
+            }
+          },
+          "interrupted-deeplink": {
+            "passed": true,
+            "targetUnchangedDuringRun": true,
+            "gates": null
+          }
+        },
+        "limits": [
+          "Synthetic small-work Chrome evidence does not prove human comprehensibility or long-series capacity.",
+          "Unconfirmed opinions/requests are same-origin tab buffers, not authority/backup/closed-tab recovery.",
+          "Multiple Core reads are observations, not a multi-query transaction snapshot.",
+          "Same frozen retry remains original bounded local mock; remarks are not supplier parameters.",
+          "Original Cue media requires a shot timing anchor; zero-associated Cue requirements remain browsable.",
+          "UX-03 task center, UX-04 playback redesign and P2h human gates remain outside this package."
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "静态文档和文件时间不能单独证明作者全部阅读顺序；独立初稿、对话工具顺序和独立审查各自保留。",
+    "历史结果有原源码/环境绑定；本轮没有重跑产品、供应商或历史原型。",
+    "本机CRR/历史原型绝对路径只供本机回查；设计书包含必要判断摘要，未复制完整原文。"
+  ]
+}

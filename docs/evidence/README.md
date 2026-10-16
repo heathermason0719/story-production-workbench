@@ -852,3 +852,14 @@ python3 -B docs/evidence/verify.py
 [real-main-01](ar01/configuration/real-main-01/results.json)因合成路径128字节超过macOS Unix socket长度在宿主启动前失败，缩短至99；[real-main-02](ar01/configuration/real-main-02/results.json)prepare成功但start前报WORKSPACE_ERROR，无Attempt/实际启动。补齐目录错误码与兼容元数据核对后real-main-03成功；未把失败重写为成功，也未重新生成已成功任务。旧full-01为修复前718项历史绿，不冒充最终719项。
 
 [治理结果](ar01/configuration/governance-02.json)验证本地文件链接；供体根.DS_Store hash/mtime与两个既有ZIP清单差异仍保留，完整供体保全不宣称PASS。本轮不改供体或旧AR-01结果，不重跑无关旧P0百轮/P1f/P2i；范围依据是共享执行来源JSON的全套回归、控制竞态/故障及新来源OS恢复，没有改DDL/锁算法。未来CLI仅在通过必要能力/目录及客户端身份检查后可用，本轮实际真实资格为0.162.1；7模型展示资格不代表七次供应商写作资格，真人一天/P2h仍not_started。工程交付后停止自动施工。
+
+
+## E48 总体产品设计与独立审查
+
+[总体产品设计书](../product-design.md)以`4916fb9`为调查基线，交付A～F：24项现状与缺口、双形态非线性动线、四空间及共享能力、七个外部产品/两供体/三组历史UX取舍、13项下一轮独立原型任务、工程依赖与CRR未来边界。[独立初稿](product-design/20261015/independent-initial.json)先于历史设计回查留存；[参考台账](product-design/20261015/references.json)区分官方帮助、营销说明和访问失败，[源码索引](product-design/20261015/source-catalog.json)绑定调查文件及所引用历史结果，不把旧PASS算成本轮产品验收。
+
+用户明确授权独立只读Agent审查，[初审/处理/复审](product-design/20261015/review.json)关闭两项P2依赖遗漏：不可变Shot/AV/EditPlan范围与跨方案旧素材沿用，及直接影响/递归生产阻塞/旧基线可读预览的区别。补正参考操作与锚点、回退/保护场景；关闭发现不表示新增能力实现或体验获准冻结。
+
+[创作关系图](product-design/20261015/business-v2.html)和[空间关系图](product-design/20261015/spaces-v2.html)是可独立阅读的HTML图示，非产品交互模拟；各自9/9图形检查、四档桌面尺寸及明暗截图已核查。原三泳道图的首屏溢出、沙箱Chrome启动失败及修正前图示保留，最终交付以v2及其散列收据为准。[交付核验](product-design/20261015/verification.json)逐项对应需求、文档链接/锚点、图示和起点保全；本轮仅文档/研究，不运行产品测试、真实模型或媒体，不修改供体、产品源码、既有运行结果或真实作品。
+
+设计提案待用户评审。下一轮须另行启动丰富内容的独立高保真交互模拟，由用户操作、反馈并决定整体体验是否冻结；当前没有正式施工包、迁移或自动后续实施许可。

@@ -1,0 +1,27 @@
+{
+  "command": "one-off Markdown file and fragment scan of docs/product-design.md",
+  "exitCode": 0,
+  "result": {
+    "fragmentsChecked": 54,
+    "errors": [
+      {
+        "missing": "evidence/product-design/20261015/review.json"
+      },
+      {
+        "missing": "evidence/product-design/20261015/verification.json"
+      },
+      {
+        "missing": "evidence/product-design/20261015/source-catalog.json"
+      },
+      {
+        "missing": "evidence/p1f/README.md"
+      },
+      {
+        "missing": "evidence/p3b/README.md"
+      },
+      {
+        "missing": "../src/session-reentry.mjs"
+      }
+    ]
+  }
+}
