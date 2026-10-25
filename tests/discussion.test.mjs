@@ -139,12 +139,12 @@ test('trusted observation preserves late results after session expiry and reject
   host.claim(key);host.observe({...key,patch:{status:'running',nativeThreadId:'thread-one',nativeTurnId:'turn-one',assistantText:'部分答复'}});
   for(const patch of [{nativeThreadId:'thread-two'},{nativeTurnId:'turn-two'},{actorId:s.members[1].actorId}])assert.throws(()=>host.observe({...key,patch}),/DISCUSSION_(?:IDENTITY_MISMATCH|INVALID_REQUEST)/);
   host.observe({...key,patch:{status:'cancel_requested'}});assert.equal(host.claim(key).claimed,false);
-  const db=s.db();db.exec('UPDATE review_sessions SET expires_at=0');db.close();
-  assert.throws(()=>host.read({...s.scope,threadId:key.threadId},s.session),/SESSION_EXPIRED/);
+  const db=s.db();db.exec('UPDATE review_members SET active=0');db.close();
+  assert.throws(()=>host.read({...s.scope,threadId:key.threadId},s.session),/INVALID_MEMBER_SESSION/);
   assert.equal(new Core(s.root).discussionHost().observe({...key,patch:{status:'completed',assistantText:'取消后实际完成的结果'}}).turn.status,'completed');
   for(const patch of [{status:'failed'},{assistantText:'替换人工已经看到的结果'}])assert.throws(()=>host.observe({...key,patch}),/DISCUSSION_FINALIZED/);
   assert.throws(()=>host.observe({...key,turnId:newId(),patch:{status:'failed'}}),/DISCUSSION_NOT_FOUND/);
-  const fresh=s.core.reenterReviewSession(s.projectId,s.members[0].actorId);assert.equal(host.read({...s.scope,threadId:key.threadId},fresh).turns[0].assistantText,'取消后实际完成的结果');
+  const fresh=s.core.openReviewSession(s.projectId,s.members[0].actorId);assert.equal(host.read({...s.scope,threadId:key.threadId},fresh).turns[0].assistantText,'取消后实际完成的结果');
 });
 
 // Detects missing final evidence and byte limits, or reading a private draft in place of an exact revision.

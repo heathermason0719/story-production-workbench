@@ -22,6 +22,8 @@ browser使用临时合成Core和独立Chrome，故障注入覆盖慢响应、会
 
 ## U2 编剧与双模式助手的验证
 
+本机权限现按[持续会话合同](docs/domain.md#u2-本机持续会话与操作权限)执行：可信会话无固定到期，人工人审不领取短期批准凭据；明确生成冻结本次范围和额度，不因成员有权限就允许Agent自行消费。`setMemberPermissions`只由受信宿主维护，撤销持久保存，不能暴露为HTTP/Agent工具。旧期限/重入证据保留历史结论，当前持续会话gate取代原定时踢出要求。 原`browser/lifecycle`及其他历史验收器的固定到期专项不是当前持续会话gate，复验本次权限改动使用`session-permissions.mjs`，不把旧定时踢出预期强加给新模型。
+
 U2在同一`/studio`外壳接入人工编辑、版本、人审和原受控写作；上节U1只读说明是原交付边界。共享缓冲/原请求身份在`web/writing-client.js`，新视图在`studio-editor.js`和`studio-assistant.js`。连续讨论由`src/discussion.mjs`、`discussion-service.mjs`、`discussion-codex.mjs`提供；同项目SQLite v19保存成员私有的线程、全文、准确参考及冻结配置，不能修改文稿或人审。无第二作品库，原生缓存不进备份；未知请求只核对，不重发。
 
 ```sh
@@ -37,6 +39,8 @@ node docs/evidence/u2/ux-preview.mjs <tmp/u2/ux-rebuild/preview/内的新目录>
 node docs/evidence/u2/ux-browser.mjs <tmp/u2/ux-rebuild/内的新结果目录>
 node docs/evidence/u2/ux-visual.mjs <tmp/u2/ux-rebuild/内的新结果目录>
 node --test tests/revision-names.test.mjs tests/studio-editor.test.mjs
+node --test tests/session-reentry.test.mjs tests/session-permissions-media.test.mjs
+node docs/evidence/u2/session-permissions.mjs <tmp/u2/内的新结果目录>
 npm run studio:start
 ```
 

@@ -1,6 +1,6 @@
 import { canonical, fail, hash, id, keys, name, newId } from './contracts.mjs';
 import { readContent } from './content-store.mjs';
-import { memberAuthor } from './review.mjs';
+import { memberAuthor,authorizeMemberAction } from './review.mjs';
 
 const error='DISCUSSION_INVALID_REQUEST';
 const statuses=['prepared','submitted','running','completed','failed','interrupted','unknown','cancel_requested'];
@@ -130,6 +130,7 @@ function snapshot(db,value,checked) {
 }
 function prepare(db,value,sessionToken) {
   const member=author(db,sessionToken),checked=checkedScope(db,value),fingerprint=hash(canonical({input:value,actorId:member.actorId}));
+  for(const action of ['controlAgent','executeAgent'])authorizeMemberAction(db,member.actorId,action);
   const previous=preparedReplay(db,value,member.actorId);if(previous)return previous;
   if(db.prepare('SELECT 1 FROM receipts WHERE command_id=?').get(value.commandId))fail('IDEMPOTENCY_CONFLICT');
   const now=Date.now();let thread,sequence=1;
@@ -155,6 +156,8 @@ function claim(db,value) {
   const thread=threadRow(db,value.threadId),turn=turnRow(db,value.threadId,value.turnId);
   if(thread.project_id!==value.projectId)fail('DISCUSSION_SCOPE_MISMATCH');
   if(turn.status!=='prepared')return {claimed:false,...result(db,thread.id,turn.id)};
+  if(!db.prepare('SELECT actor_id FROM review_members WHERE actor_id=? AND active=1').get(thread.actor_id))fail('INVALID_MEMBER_SESSION');
+  for(const action of ['controlAgent','executeAgent'])authorizeMemberAction(db,thread.actor_id,action);
   const now=Math.max(Date.now(),thread.updated_at,turn.updated_at);
   const changed=db.prepare("UPDATE discussion_turns SET status='submitted',updated_at=? WHERE id=? AND status='prepared'").run(now,turn.id).changes;
   if(changed)db.prepare('UPDATE discussion_threads SET updated_at=? WHERE id=?').run(now,thread.id);

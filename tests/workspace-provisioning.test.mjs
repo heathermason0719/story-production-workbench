@@ -10,7 +10,7 @@ import { client } from './collaboration-fixture.mjs';
 test('operator empty-library path, explicit creation permission and fresh launcher reentry share the original facts',async t=>{
   const parent=mkdtempSync(join(tmpdir(),'writing-host-'));t.after(()=>rmSync(parent,{recursive:true,force:true}));
   const root=join(parent,'library'),owner={actorId:newId(),name:'创作者',uid:process.getuid()},core=new Core(root),provisioning=createProjectProvisioner({core,privateDirectory:join(parent,'private'),owner});
-  const host=await startWorkspace({root,policy:{actorIds:[owner.actorId],projects:[]},provisioning,sessionLifetimeMs:500});t.after(()=>host.close());
+  const host=await startWorkspace({root,policy:{actorIds:[owner.actorId],projects:[]},provisioning});t.after(()=>host.close());
   const c=await client(host.url),invoke=async(method,input={})=>c.call('v1',{version:'workbench/writing/v1',method,input});
   assert.deepEqual((await invoke('listProjects')).result,[]);assert.equal((await invoke('inspectSession')).result.canCreateProject,true);
   const request={commandId:newId(),name:'新作品',format:'short',episodeName:null,idea:'一个合成想法',targetName:'大纲',purpose:'outline'};
@@ -19,7 +19,7 @@ test('operator empty-library path, explicit creation permission and fresh launch
   assert.equal((await invoke('readDocument',{projectId:a.projectId,objectId:a.targetId})).result.state.head,null);
   const p={projectId:a.projectId,commandId:newId(),name:'人物设定',purpose:'setting',episodeId:null};
   const d=await invoke('createDocument',p);assert.equal(d.ok,true);assert.deepEqual(await invoke('createDocument',p),d);
-  await new Promise(r=>setTimeout(r,520));assert.equal((await invoke('createProject',{...request,commandId:newId()})).error.code,'SESSION_EXPIRED');
+  assert.equal((await invoke('createProject',request)).result.projectId,a.projectId);
   const fresh=await client(host.issueReentry(owner.actorId).url);assert.equal((await fresh.call('v1',{version:'workbench/writing/v1',method:'listProjects',input:{}})).result.length,1);
   const policy={actorIds:[owner.actorId],projects:provisioning.projects().map(p=>({...p,access:[{actorId:owner.actorId,actions:['edit','organize']}]}))};
   const old=await startWorkspace({root,policy});t.after(()=>old.close());const ordinary=await client(old.url);

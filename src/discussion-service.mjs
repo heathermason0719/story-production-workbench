@@ -1,3 +1,4 @@
+import {currentMemberActions} from './workspace-policy.mjs';
 import {canonical,fail,id,keys} from './contracts.mjs';
 import {startDiscussionCodex,recoverDiscussionCodex} from './discussion-codex.mjs';
 
@@ -13,7 +14,7 @@ export function createDiscussionService({core,runtime,start=startDiscussionCodex
     core.queryForMember({projectId:e.projectId,type:'project'},e.session);
   }
   const scope=(e,p)=>({projectId:e.projectId,branchId:e.branchId,objectId:p.objectId});
-  const allow=e=>{if(!e.actions.includes('controlAgent')||!e.actions.includes('executeAgent'))fail('ACTION_NOT_ALLOWED');};
+  const allow=e=>{if(!currentMemberActions(core,e).includes('controlAgent')||!currentMemberActions(core,e).includes('executeAgent'))fail('ACTION_NOT_ALLOWED');};
   const configured=()=>{if(!runtime?.resolve)fail('DISCUSSION_RUNTIME_NOT_CONFIGURED');};
   const read=(e,p)=>host.read({...scope(e,p),threadId:p.threadId},e.session);
   const locate=(e,p)=>{const value=read(e,p),turn=value.turns.find(t=>t.turnId===p.turnId);if(!turn)fail('DISCUSSION_NOT_FOUND');return {thread:value.thread,turn};};
@@ -39,13 +40,13 @@ export function createDiscussionService({core,runtime,start=startDiscussionCodex
     if(method==='prepareDiscussion'){
       allow(e);const fields=[...base,'commandId','threadId','expectedLastTurnId','selection','instruction','materials'];keys(p,fields,fields,'DISCUSSION_INVALID_REQUEST');
       const input={...p,branchId:e.branchId},replayed=host.replay(input,e.session);if(replayed)return replayed;
-      configured();await runtime.resolve(p.selection);current(e,p);return host.prepare(input,e.session);
+      configured();await runtime.resolve(p.selection);current(e,p);allow(e);return host.prepare(input,e.session);
     }
     if(method==='startDiscussion'){
       allow(e);keys(p,located,located);const original=locate(e,p);
       if(original.turn.status!=='prepared')return {threadId:p.threadId,turnId:p.turnId,status:observedView(original.turn).status,replayed:true};
       configured();if(active.size)fail('DISCUSSION_RUNTIME_BUSY');
-      const selected=await runtime.resolve(original.thread.selection);current(e,p);
+      const selected=await runtime.resolve(original.thread.selection);current(e,p);allow(e);
       const latest=locate(e,p);if(canonical(latest.thread.selection)!==canonical(original.thread.selection))fail('EXECUTOR_CONFIGURATION_MISMATCH');
       if(active.size)fail('DISCUSSION_RUNTIME_BUSY');
       const locator={projectId:e.projectId,threadId:p.threadId,turnId:p.turnId},claimed=host.claim(locator);
@@ -66,7 +67,7 @@ export function createDiscussionService({core,runtime,start=startDiscussionCodex
       allow(e);keys(p,located,located);const value=locate(e,p);
       if(terminal.has(value.turn.status)||value.turn.status==='prepared')return {...value.turn,replayed:true};
       if(active.has(p.turnId))fail('DISCUSSION_RUNTIME_BUSY');configured();
-      const selected=await runtime.resolve(value.thread.selection);current(e,p);
+      const selected=await runtime.resolve(value.thread.selection);current(e,p);allow(e);
       const result=await recover({runtime:selected,...value});
       const patch=result.status==='running'?{...result,status:'unknown',diagnostic:'DISCUSSION_REMOTE_STATUS_UNCONFIRMED'}:result;
       // This observation is already bound to the authorized original turn.

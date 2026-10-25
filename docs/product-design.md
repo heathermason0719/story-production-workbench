@@ -2,6 +2,10 @@
 
 **现行方向：统一工作台。** 用户实际体验后已正式确定：编剧工作台 v1.8.8 是主要 UI/UX 基准，短剧生成工作台 v2.3.5.4 提供制作功能参考；同一工作台连续承载编剧、制作、声音、素材和看片。目标以 [PROJECT](PROJECT.md)、[A26](DECISIONS.md#a26-统一工作台与参考软件驱动的前端重建) 为准，状态看 [CURRENT](CURRENT.md)，外壳与编剧接入边界见 [U1/U2](delivery.md#统一工作台-u-施工路线)。
 
+## 本机连续操作
+
+本机可信会话持续有效，取消定时退出和日常续领操作凭据。保存、批准、正式采用继续是明确的独立动作；人审展示准确版本与影响，以按钮确认，不要求输入确认码。生成所选目标在一次明确动作中保存用户的目标、模型/材料和费用条件；权限不等于Agent无限消费。权限撤销/连接中断显示当前原因并保留未确认文字，不显示固定到期倒计时。当前合同见[持续会话与权限](domain.md#u2-本机持续会话与操作权限)。
+
 ## 统一工作台体验基线
 
 主要参照W的[工作台布局](../../workbench-source-lab/screenwriter_workbench_v1.8.8/client/js/views/workbench.js)与[版本化内容面板](../../workbench-source-lab/screenwriter_workbench_v1.8.8/client/js/views/versioned-module.js)：作品选择后进入常驻外壳，顶部模块页签、左侧项目资料树、中部阅读/编辑/比较、右侧创作助手、底部可收起运行区；分栏可调整，同作品切页签不销毁助手与外壳。V的[制作界面](../../workbench-source-lab/duanju-gen-enterprise/frontend/app.js)贡献人物/地点/道具卡片、分集与镜头、素材挑选、批次和媒体结果操作，逐项进入这一外壳。

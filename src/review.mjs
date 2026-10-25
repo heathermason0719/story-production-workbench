@@ -4,8 +4,7 @@ import { reviewCommands, reviewView, validateRevisionCommand } from './revisions
 export const token = () => randomBytes(32).toString('hex');
 export function validateReviewHost(host) {
   if (host === undefined) return;
-  keys(host,['members','confirm','sessionLifetimeMs'],['members','confirm'],'INVALID_REVIEW_HOST');
-  if(host.sessionLifetimeMs!==undefined&&(!Number.isSafeInteger(host.sessionLifetimeMs)||host.sessionLifetimeMs<1||host.sessionLifetimeMs>30*60*1000))fail('INVALID_REVIEW_HOST');
+  keys(host,['members','confirm'],['members','confirm'],'INVALID_REVIEW_HOST');
   if (!Array.isArray(host.members) || !host.members.length || typeof host.confirm !== 'function' || typeof process.getuid !== 'function') fail('INVALID_REVIEW_HOST');
   const seen=new Set();
   for(const member of host.members) {
@@ -25,7 +24,9 @@ export function openSession(db,host,actorId) {
 }
 function insertSession(db,host,member){
   const sessionToken=token();
-  db.prepare('INSERT INTO review_sessions VALUES (?,?,?,?,?)').run(hash(sessionToken),member.actorId,member.name,member.uid,Date.now()+(host.sessionLifetimeMs??30*60*1000));
+  // Zero explicitly denotes a local session with no time deadline. Old finite
+  // deadlines are historical metadata and no longer terminate local membership.
+  db.prepare('INSERT INTO review_sessions VALUES (?,?,?,?,?)').run(hash(sessionToken),member.actorId,member.name,member.uid,0);
   return sessionToken;
 }
 // Re-entry is a trusted host capability. It must not re-activate membership.
@@ -40,13 +41,34 @@ export function inspectSession(db,host,sessionToken){
   if(!host)fail('TRUSTED_REVIEW_ONLY');
   const s=db.prepare('SELECT s.* FROM review_sessions s JOIN review_members m ON m.actor_id=s.actor_id AND m.os_uid=s.os_uid WHERE s.token_hash=? AND m.active=1').get(hash(sessionToken));
   if(!s||!host.members.some(m=>m.actorId===s.actor_id&&m.uid===s.os_uid&&m.uid===process.getuid()))fail('INVALID_MEMBER_SESSION');
-  return {actorId:s.actor_id,name:s.member_name,expiresAt:s.expires_at,expired:s.expires_at<=Date.now()};
+  return {actorId:s.actor_id,name:s.member_name,expiresAt:null,expired:false};
 }
 function session(db,sessionHash) {
   const s=db.prepare('SELECT s.* FROM review_sessions s JOIN review_members m ON m.actor_id=s.actor_id AND m.os_uid=s.os_uid WHERE s.token_hash=? AND m.active=1').get(sessionHash);
   if(!s) fail('INVALID_MEMBER_SESSION');
-  if(s.expires_at<=Date.now()) fail('SESSION_EXPIRED');
   return s;
+}
+export function authorizeHumanReview(db,c,host) {
+  const actor=memberAuthor(db,host.sessionToken),p=host.permissions;
+  const action=c.type==='rejectRevision'?'approveRevision':c.type;
+  if(actor.actorId!==p.actorId||c.projectId!==p.projectId||c.payload.branchId!==p.branchId||!p.actions.includes(action))fail('ACTION_NOT_ALLOWED');
+  authorizeMemberAction(db,actor.actorId,action);
+  if(c.approvalToken!==undefined)fail('INVALID_REVIEW_ACTION');
+  return actor;
+}
+export function authorizeMemberAction(db,actorId,action) {
+  const row=db.prepare("SELECT payload FROM control_records WHERE kind='setMemberPermissions' AND json_extract(payload,'$.actorId')=? ORDER BY sequence DESC LIMIT 1").get(actorId);
+  if(row&&!JSON.parse(row.payload).actions.includes(action))fail('ACTION_NOT_ALLOWED');
+}
+export function recordHumanReview(db,c,host,actor) {
+  const view=prepareReview(db,c,host.sessionToken);
+  if(host.viewHash!==undefined&&hash(canonical(view))!==host.viewHash)fail('REVIEW_CHANGED');
+  const grantId=newId();
+  // Preserve the existing historical FK and event ordering without minting a
+  // bearer credential. This audit row is born consumed in the decision's own
+  // transaction; its marker cannot match any valid approval token hash.
+  db.prepare('INSERT INTO approval_grants VALUES (?,?,?,?,?,?,?)').run(grantId,'direct-operation:'+c.commandId,hash(host.sessionToken),hash(canonical(c)),hash(canonical(reviewView(db,c))),0,c.commandId);
+  return {actorId:actor.actorId,grantId};
 }
 export function memberAuthor(db,sessionToken) {
   const s=session(db,hash(sessionToken));
@@ -73,6 +95,7 @@ export function consumeGrant(db,c) {
   if(grant.used_command) fail('APPROVAL_USED');
   if(grant.expires_at<=Date.now()) fail('APPROVAL_EXPIRED');
   const s=session(db,grant.session_hash);
+  authorizeMemberAction(db,s.actor_id,c.type==='rejectRevision'?'approveRevision':c.type);
   const {approvalToken:_,...intent}=c;
   if(grant.intent_hash!==hash(canonical(intent))) fail('APPROVAL_SCOPE_MISMATCH');
   const view=reviewView(db,c);

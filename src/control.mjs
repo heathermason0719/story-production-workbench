@@ -1,6 +1,6 @@
 import { fail, keys, id, name, canonical, hash } from './contracts.mjs';
 import { validateExecutor } from './executor-identity.mjs';
-import { memberAuthor } from './review.mjs';
+import { memberAuthor,authorizeMemberAction } from './review.mjs';
 
 export const controlSchema=`
 CREATE TABLE control_records(sequence INTEGER PRIMARY KEY AUTOINCREMENT,id TEXT NOT NULL UNIQUE REFERENCES receipts(command_id) DEFERRABLE INITIALLY DEFERRED,kind TEXT NOT NULL,actor TEXT NOT NULL,payload TEXT NOT NULL,created_at INTEGER NOT NULL) STRICT;
@@ -14,9 +14,10 @@ CREATE TRIGGER retain_execution_dispatches BEFORE DELETE ON execution_dispatches
 ${['execution_dispatch_events','execution_deliveries'].flatMap(t=>['UPDATE','DELETE'].map(op=>`CREATE TRIGGER retain_${t}_${op.toLowerCase()} BEFORE ${op} ON ${t} BEGIN SELECT RAISE(ABORT,'immutable execution fact'); END;`)).join('\n')}
 ${['control_records','control_conflicts','production_authorizations'].flatMap(t=>['UPDATE','DELETE'].map(op=>`CREATE TRIGGER retain_${t}_${op.toLowerCase()} BEFORE ${op} ON ${t} BEGIN SELECT RAISE(ABORT,'immutable control fact'); END;`)).join('\n')}
 PRAGMA user_version=10;`;
-export const controlCommands=['setCreationContract','setUserOverride','authorizeProduction','revokeProductionAuthorization'];
+export const controlCommands=['setCreationContract','setUserOverride','authorizeProduction','revokeProductionAuthorization','setMemberPermissions'];
 export const controlQueries=['projectControl','effectiveControl'];
-const actions={setCreationContract:'contract',setUserOverride:'override',authorizeProduction:'authorize',revokeProductionAuthorization:'revoke'};
+const actions={setCreationContract:'contract',setUserOverride:'override',authorizeProduction:'authorize',revokeProductionAuthorization:'revoke',setMemberPermissions:'permissions'};
+export const memberActions=['edit','organize','approveRevision','adoptRevision','controlAgent','executeAgent','createWriting'];
 const exact=(x,fs)=>keys(x,fs,fs,'INVALID_CONTROL_COMMAND');
 const integer=(n,min,max)=>{if(!Number.isSafeInteger(n)||n<min||n>max)fail('INVALID_CONTROL_COMMAND');};
 const ids=a=>{if(!Array.isArray(a)||!a.length||a.length>100||new Set(a).size!==a.length)fail('INVALID_CONTROL_COMMAND');a.forEach(x=>id(x));};
@@ -52,7 +53,7 @@ export function validateControlCommand(c) {
     exact(p,['text','scope','controlHashes','executor','materials','expiresAt','limits','derivation']);text(p.text);scope(p.scope);
     validateExecutor(p.executor);
     if(!['none','within-scope'].includes(p.derivation))fail('INVALID_CONTROL_COMMAND');
-    integer(p.expiresAt,1,Number.MAX_SAFE_INTEGER);
+    if(p.expiresAt!==null)integer(p.expiresAt,1,Number.MAX_SAFE_INTEGER);
     exact(p.limits,['maxCalls','maxConcurrent','maxInputBytes','maxOutputBytes','maxAmount']);
     integer(p.limits.maxCalls,1,1000);integer(p.limits.maxConcurrent,1,p.limits.maxCalls);integer(p.limits.maxInputBytes,1024,2097152);integer(p.limits.maxOutputBytes,1,524288);
     if(p.limits.maxAmount!==null)fail('UNSUPPORTED_HARD_AMOUNT_CAP');
@@ -60,6 +61,9 @@ export function validateControlCommand(c) {
     if(!Array.isArray(p.controlHashes)||p.controlHashes.length!==p.scope.documentIds.length)fail('CONTROL_SCOPE_MISMATCH');
     for(const h of p.controlHashes){exact(h,['documentId','controlHash']);id(h.documentId);if(!/^[a-f0-9]{64}$/.test(h.controlHash))fail('INVALID_CONTROL_COMMAND');}
     if(canonical(p.controlHashes.map(h=>h.documentId).sort())!==canonical([...p.scope.documentIds].sort()))fail('CONTROL_SCOPE_MISMATCH');
+  } else if(c.type==='setMemberPermissions') {
+    exact(p,['actorId','actions']);id(p.actorId);
+    if(!Array.isArray(p.actions)||new Set(p.actions).size!==p.actions.length||p.actions.some(a=>!memberActions.includes(a)))fail('INVALID_CONTROL_PERMISSIONS');
   } else if(c.type==='revokeProductionAuthorization') {exact(p,['text','authorizationId']);text(p.text);id(p.authorizationId);}
   else fail('INVALID_CONTROL_COMMAND');
   return hash(canonical(c));
@@ -72,6 +76,8 @@ export function validateControlPermissions(permissions) {
 export function authorizeControl(db,c,host) {
   const actor=memberAuthor(db,host.sessionToken);
   if(!host.permissions.some(p=>p.actorId===actor.actorId&&p.actions.includes(actions[c.type])))fail('CONTROL_ACTION_DENIED');
+  if(['contract','override','authorize'].includes(actions[c.type]))authorizeMemberAction(db,actor.actorId,'controlAgent');
+  if(c.type==='authorizeProduction')authorizeMemberAction(db,actor.actorId,'executeAgent');
   return actor;
 }
 const decode=r=>({id:r.id,version:r.sequence,kind:r.kind,actor:JSON.parse(r.actor),payload:JSON.parse(r.payload),createdAt:r.created_at});
@@ -136,7 +142,7 @@ export function executeControl(db,c,actor) {
       if(!p.rule?.materials.some(m=>m.documentId===p.scope.documentIds[0]&&m.revisionId===p.startRevisionId))fail('REDELEGATION_START_REQUIRED');
     }
   } else if(c.type==='authorizeProduction') {
-    checkScope(db,p.scope);if(p.expiresAt<=now)fail('AUTHORIZATION_EXPIRED');
+    checkScope(db,p.scope);if(p.expiresAt!==null&&p.expiresAt<=now)fail('AUTHORIZATION_EXPIRED');
     checkRule(db,{...p.scope,materials:p.materials});
     for(const h of p.controlHashes) {
       const current=effectiveControl(db,{...p.scope,documentId:h.documentId,projectId:c.projectId},now);
@@ -144,6 +150,8 @@ export function executeControl(db,c,actor) {
       for(const m of p.materials)if(!current.rule.materials.some(x=>canonical(x)===canonical(m)))fail('AUTHORIZATION_MATERIAL_SCOPE');
       if(p.derivation==='within-scope'&&!current.rule.actions.includes('derive'))fail('CONTROL_ACTION_DENIED');
     }
+  } else if(c.type==='setMemberPermissions') {
+    if(!db.prepare('SELECT actor_id FROM review_members WHERE actor_id=?').get(p.actorId))fail('NOT_PROJECT_MEMBER');
   } else if(!db.prepare('SELECT id FROM production_authorizations WHERE id=?').get(p.authorizationId))fail('AUTHORIZATION_NOT_FOUND');
   db.prepare('INSERT INTO control_records(id,kind,actor,payload,created_at) VALUES (?,?,?,?,?)').run(c.commandId,c.type,canonical(actor),canonical(p),now);
   if(c.type==='authorizeProduction')db.prepare('INSERT INTO production_authorizations VALUES (?,?)').run(c.commandId,canonical(p));
@@ -152,7 +160,8 @@ export function executeControl(db,c,actor) {
   for(const dispatch of db.prepare("SELECT d.*,w.binding,r.spec FROM execution_dispatches d JOIN execution_attempts a ON a.id=d.attempt_id JOIN execution_work_items w ON w.id=a.work_id JOIN execution_runs r ON r.id=w.run_id WHERE d.status IN ('reserved','submitted','unknown','cancel_requested')").all()) {
     const b=JSON.parse(dispatch.binding),spec=JSON.parse(dispatch.spec),request=JSON.parse(dispatch.request);
     const active=effectiveControl(db,{projectId:c.projectId,branchId:b.branchId,documentId:b.documentId,responsibility:spec.responsibility},now);
-    const revoked=c.type==='revokeProductionAuthorization'&&p.authorizationId===dispatch.authorization_id;
+    const owner=JSON.parse(db.prepare('SELECT actor FROM control_records WHERE id=?').get(dispatch.authorization_id).actor).actorId;
+    const revoked=(c.type==='revokeProductionAuthorization'&&p.authorizationId===dispatch.authorization_id)||(c.type==='setMemberPermissions'&&p.actorId===owner&&['controlAgent','executeAgent'].some(a=>!p.actions.includes(a)));
     if(!revoked&&active.allowed&&active.controlHash===request.controlHash)continue;
     const status=dispatch.status==='reserved'?'cancelled':'cancel_requested';
     if(status===dispatch.status)continue;
@@ -200,6 +209,7 @@ export function validateControlFacts(rows,projectId) {
       if(!(rows.production_authorizations??[]).some(a=>a.id===r.id&&a.payload===r.payload))bad();
     }
     if(r.kind==='revokeProductionAuthorization'&&!all.some(a=>a.id===p.authorizationId&&a.kind==='authorizeProduction'&&a.sequence<r.sequence))bad();
+    if(r.kind==='setMemberPermissions'&&!(rows.review_members??[]).some(m=>m.actor_id===p.actorId))bad();
   }
   const sorted=[...all].sort((a,b)=>a.sequence-b.sequence);if(sorted.some((r,i)=>r.sequence!==i+1))bad();
   for(const a of rows.production_authorizations??[])if(!all.some(r=>r.id===a.id&&r.kind==='authorizeProduction'&&r.payload===a.payload))bad();
@@ -256,7 +266,12 @@ export function authorizePersistentAgent(db,policy,b,s,tool) {
   const row=db.prepare('SELECT * FROM production_authorizations WHERE id=?').get(policy.authorizationId);
   if(!row)fail('AUTHORIZATION_NOT_FOUND');const a=JSON.parse(row.payload);
   if(records(db).some(r=>r.kind==='revokeProductionAuthorization'&&r.payload.authorizationId===row.id))fail('AUTHORIZATION_REVOKED');
-  if(a.expiresAt<=Date.now())fail('AUTHORIZATION_EXPIRED');
+  const owner=JSON.parse(db.prepare('SELECT actor FROM control_records WHERE id=?').get(row.id).actor).actorId;
+  const permissionHistory=records(db).filter(r=>r.kind==='setMemberPermissions'&&r.payload.actorId===owner);
+  const permissions=permissionHistory.at(-1),issuedAt=records(db).find(r=>r.id===row.id).version;
+  if((permissions&&['controlAgent','executeAgent'].some(a=>!permissions.payload.actions.includes(a)))||permissionHistory.some(r=>r.version>issuedAt&&['controlAgent','executeAgent'].some(a=>!r.payload.actions.includes(a))))fail('AUTHORIZATION_REVOKED');
+  if(!db.prepare('SELECT actor_id FROM review_members WHERE actor_id=? AND active=1').get(owner))fail('AUTHORIZATION_REVOKED');
+  if(a.expiresAt!==null&&a.expiresAt<=Date.now())fail('AUTHORIZATION_EXPIRED');
   if(!applies(a.scope,d)||a.controlHashes.find(h=>h.documentId===b.documentId)?.controlHash!==d.controlHash)fail('AUTHORIZATION_SCOPE_MISMATCH');
   if(canonical(a.executor)!==canonical(policy.executor))fail('AUTHORIZATION_EXECUTOR_MISMATCH');
   if(s.inputBytes>a.limits.maxInputBytes)fail('AUTHORIZATION_INPUT_LIMIT');

@@ -127,6 +127,7 @@ for(const [id,action] of [['reject','rejectRevision'],['approve','approveRevisio
 });
 $('confirm').onclick=()=>perform(async()=>{await api('confirm',{reviewId:review.reviewId,answer:review.challenge});$('review').close();review=null;await refresh();});
 $('cancel').onclick=()=>perform(async()=>{const current=review;review=null;$('review').close();try{await api('confirm',{reviewId:current.reviewId,answer:''});}catch(e){if((e.code??e.message)!=='REVIEW_DECLINED')throw e;}});
+$('review').oncancel=e=>{e.preventDefault();$('cancel').click();};
 navigation=createNavigation({onEnter:async nav=>{projectId=nav.context.projectId;await refresh();},hasUnconfirmed:unconfirmed,
   onReenter:async nav=>{projectId=nav.context.projectId;review=null;$('review').close();if(!unconfirmed())await refresh();updateControls();},
   onExpire:()=>{stop();review=null;$('review').close();updateControls();}});

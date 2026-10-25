@@ -2,6 +2,19 @@
 
 本文件是对象身份、数据责任、修订、状态和命令不变量的权威合同。涉及数据/API/任务状态的设计与实现人员按需阅读；合同变化时更新，并同步delivery对应gate。目标来自 [PROJECT](PROJECT.md)，实现进度由 [CURRENT](CURRENT.md)负责，改变数据策略的理由由 [DECISIONS](DECISIONS.md)负责。下文所有 ID 是不可变不透明标识；名称、集号、镜头序号、文件路径都是可变显示/定位属性，绝不能充当跨领域主键。
 
+## U2 本机持续会话与操作权限
+
+本节是本机版当前合同，替代下文历史P0b/P1/P5a/UX/AR固定成员会话期限、定时重新进入、一次性有期限批准凭据的要求；历史对象、修订、决定与证据不改写。当前DB仍为v20，无需迁移旧作品事实。
+
+- **身份与生命周期。** 本机可信宿主建立成员会话，持久表的新会话`expires_at=0`明确表示无时限，旧行的时间仅为历史元数据，不再用于定时踢出；查询返回`expiresAt:null`。有效成员、OS绑定、项目与工作线隔离继续核验。服务重启/备份恢复后从可信入口重建连接；备份仍禁用旧会话/执行密钥。短期一次性进入链接只用于安全交付连接，不能充当正在创作成员的到期条件。
+- **统一操作权限。** `edit`保存，`organize`组织，`approveRevision`批准/拒用，`adoptRevision`正式采用；明确生成使用`controlAgent`与`executeAgent`，建文稿使用`createWriting`，建作品仍为本机operator。`setMemberPermissions({actorId,actions})`由宿主专有`permissions`能力沿原控制事务持久保存；普通成员HTTP和Agent工具不能赋权。受信配置是上限，当前持久权限可进一步收窄。撤销后包括原commandId重试也须再次核权限；重启/恢复保留撤销事实，重新赋权须宿主明确操作。
+- **直接人审。** 当前应用及可信终端用`humanReviewHost`，命令与会话由宿主绑定成员、项目、工作线和动作。事务内先检查当前成员及动作权限，再读幂等收据，并核准确Revision/输入/Selection/锁定与批准状态。批准不移动采用，保存不隐含批准。新决定不签发或消费短期批准token；原`grantId`关联保留为审计身份，新审计行`token_hash=direct-operation:<commandId>`且在同一事务出生即已落账，不能当作凭据。
+- **界面预览。** `prepareReview`只返回绑定原Context的准确预览，`answerReview`的`answer:'confirm'`是固定确认动作，非秘密、非短期凭据；无五分钟计时。确认时重读当前权限及原视图hash，变化拒绝。预览取消/关闭/宿主重启即丢弃，丢响应通过原commandId核对原决定，不能自动代用户再次决定。旧页不再要求输入确认码。
+- **明确生成。** `image/video/audio-generate`接受原commandId、准确batch/targets和expectedVersion，核生成权限后内部冻结该次委派、配置、材料和调用上限并创建原Run，不要求创作者先领取授权ID。普通页面仍使用固定fake，不据此开放真实provider。`ProductionAuthorization`保存本次有界执行/费用条件，`expiresAt:null`表示没有人为设置的时间截止；次数、并发、输入、模型与材料范围、撤销、报价条件及原子占额仍须满足。显式期限的旧请求仍按其期限停止执行，不影响成员会话。
+- **中断与工具。** submitted/unknown保持占额，恢复只核原请求，不生成新调用；已发生费用不因取消回退。撤销生成权限在同一控制事务取消未提交执行、记录已提交任务取消意图，旧请求不能由重新赋权自动复活。晚到正文/媒体仍由原接收器保存来源，不能覆盖人工决定。Agent只持原受限工具，不能取得成员会话、humanReviewHost、permissions或生产请求扩权能力。
+
+本合同仅用于本机OS可信服务，验收仅用合成/隔离执行，不构成真实付费调用许可。对应gate见[持续会话验收](delivery.md#u2-本机持续会话与操作权限验收)。
+
 ## 对象与责任
 
 | 对象 | 关键关系/内容 | 唯一写入责任 |
@@ -740,7 +753,7 @@ EditPlan历史按持久创建事件排序，不按SQLite物理行；恢复和跨
 | retainVersion | P/O/B、commandId、expectedDraftVersion→原Revision收据 | edit；草稿与共同head检查 |
 | saveRevision | P/O、commandId、expectedHead、text→原Revision收据；继承准确父稿inputs | edit；原head CAS |
 | forkFromRevision | P/O、commandId、sourceRevisionId、name→原方向/Branch收据 | edit；明确历史来源 |
-| prepareReview | P/O、revisionId、expectedSelection、reason、action、可选baseline/commandId→reviewId、准确view、challenge | approveRevision / adoptRevision；reject使用approve许可 |
+| prepareReview | P/O、revisionId、expectedSelection、reason、action、可选baseline/commandId→reviewId、准确view、固定确认动作 | approveRevision / adoptRevision；reject使用approve许可 |
 | answerReview | reviewId、answer→原决定收据；空回答拒绝 | 原prepare的同一可信Context |
 | reviewOutcome | P/O、revisionId、原commandId→applied/action/decisionId或applied:false | 原决定的成员、工作线、对象和修订；不发新批准 |
 | createProject | commandId、name、format、episodeName、idea、targetName、purpose→稳定项目/工作线/意图/首目标身份 | 本机operator；不能由旧edit许可推导 |
@@ -751,7 +764,7 @@ EditPlan历史按持久创建事件排序，不按SQLite物理行；恢复和跨
 | startWriting / recoverWriting | P/O/runId→原启动重放标记或原对账结果 | executeAgent；当前授权，恢复不自动调用模型 |
 | takeoverWriting | P/O、commandId、expectedControlVersion、text→原覆盖收据 | controlAgent |
 
-典型错误沿原语义：无可信对象 `TRUSTED_CONTEXT_REQUIRED`、越项目 `PROJECT_NOT_ALLOWED`、缺动作 `ACTION_NOT_ALLOWED`、过期 `SESSION_EXPIRED`、失效成员 `INVALID_MEMBER_SESSION`、错指纹 `IDEMPOTENCY_CONFLICT`、草稿/head冲突、旧审阅 `REVIEW_CHANGED`、旧挑战 `REVIEW_NOT_PENDING`、已落账决定 `REVIEW_ALREADY_APPLIED`。版本错配为 `UNSUPPORTED_APPLICATION_VERSION`，写作起点/控制过时分别为 `STALE_EXECUTION_INPUT` / `CONTROL_NOT_CURRENT`，缺准确返修起点为 `REDELEGATION_START_REQUIRED`。应用构造不启动worker；HTTP和MCP仅适配可信能力。
+典型错误沿原语义：无可信对象 `TRUSTED_CONTEXT_REQUIRED`、越项目 `PROJECT_NOT_ALLOWED`、缺动作 `ACTION_NOT_ALLOWED`、失效成员 `INVALID_MEMBER_SESSION`、错指纹 `IDEMPOTENCY_CONFLICT`、草稿/head冲突、旧审阅 `REVIEW_CHANGED`、旧挑战 `REVIEW_NOT_PENDING`、已落账决定 `REVIEW_ALREADY_APPLIED`。版本错配为 `UNSUPPORTED_APPLICATION_VERSION`，写作起点/控制过时分别为 `STALE_EXECUTION_INPUT` / `CONTROL_NOT_CURRENT`，缺准确返修起点为 `REDELEGATION_START_REQUIRED`。应用构造不启动worker；HTTP和MCP仅适配可信能力。
 
 **作品与写作目标。** 本机受信操作员可初始化/接入新试用作品，成员仅在明确的新建写作文档/集许可内操作；旧edit/organize或旧配置不自动升级为建项目、发成员或赋权能力。宿主生成Project/Branch/Episode/Document和请求标识，用户只管理名字、内容与明确用途。同名不等于同一对象。初始化每步沿原命令/收据幂等，可解释和继续部分成功；私有目录只定位和授予宿主访问，不保存作品正文/进度/Selection，不删除已建事实模拟跨库回滚。Agent工具不获得这些操作员能力。
 

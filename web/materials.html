@@ -17,5 +17,5 @@
     </div>
   </div>
   <section id="material-pending" hidden><h2>人审请求尚未确认</h2><p>保留原对象、版本、原因与请求标识。先核对原请求；没有落账时仍需重新看过并独立确认。</p><button id="material-reconcile">核对并继续同一次人审</button><button id="material-abandon">核对后明确结束此请求</button></section>
-  <dialog id="material-review"><h2 id="material-review-title"></h2><div id="material-review-summary"></div><details><summary>完整可信审阅快照</summary><pre id="material-review-technical"></pre></details><p>输入本次确认码，表示你确认上方准确版本与决定。</p><p id="material-challenge"></p><label>确认码<input id="material-answer" autocomplete="off"></label><p id="material-confirm-status" role="status"></p><div class="actions"><button id="material-confirm" class="primary">确认这个决定</button><button id="material-dismiss">取消本次确认</button></div></dialog>
+  <dialog id="material-review"><h2 id="material-review-title"></h2><div id="material-review-summary"></div><details><summary>完整可信审阅快照</summary><pre id="material-review-technical"></pre></details><p>核对以上准确版本后，确认这个决定。</p><p id="material-challenge" hidden></p><input id="material-answer" hidden><p id="material-confirm-status" role="status"></p><div class="actions"><button id="material-confirm" class="primary">确认这个决定</button><button id="material-dismiss">取消本次确认</button></div></dialog>
 </main></body></html>

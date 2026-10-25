@@ -23,7 +23,7 @@ import { creationSchema, creationCommands, creationQueries, validateCreationComm
 import { importSchema, importQueries, validateImportCommand, validateImportQuery, executeImport, queryImport } from './imports.mjs';
 import { newId, fail, plain, keys, id, name, number, canonical, hash } from './contracts.mjs';
 import { revisionSchema, revisionCommands, revisionQueries, reviewCommands, validateRevisionCommand, validateRevisionQuery, executeRevision, queryRevision } from './revisions.mjs';
-import { validateReviewHost, openSession, reenterSession, inspectSession, prepareReview, grantReview, consumeGrant, memberAuthor, token } from './review.mjs';
+import { validateReviewHost, openSession, reenterSession, inspectSession, prepareReview, grantReview, consumeGrant, memberAuthor, token, authorizeHumanReview, recordHumanReview, authorizeMemberAction } from './review.mjs';
 export { newId, DomainError } from './contracts.mjs';
 import { mkdirSync, existsSync, lstatSync } from 'node:fs';
 import { resolve, join } from 'node:path';
@@ -151,7 +151,7 @@ export class Core {
   #reviewHost;
   constructor(root, reviewHost) {
     validateReviewHost(reviewHost);
-    this.#reviewHost = reviewHost ? { members: structuredClone(reviewHost.members), confirm: reviewHost.confirm, ...(reviewHost.sessionLifetimeMs===undefined?{}:{sessionLifetimeMs:reviewHost.sessionLifetimeMs}) } : undefined;
+    this.#reviewHost = reviewHost ? { members: structuredClone(reviewHost.members), confirm: reviewHost.confirm } : undefined;
     if (typeof root !== 'string' || !root.trim()) fail('INVALID_STORAGE_ROOT');
     this.root = resolve(root);
   }
@@ -357,6 +357,24 @@ export class Core {
   execute(command) {
     return this.#execute(command);
   }
+  // Trusted human application assembly only; never install this in Agent tools.
+  humanReviewHost(permissions) {
+    if(!this.#reviewHost)fail('TRUSTED_REVIEW_ONLY');
+    keys(permissions,['projectId','branchId','actorId','actions'],['projectId','branchId','actorId','actions']);
+    for(const key of ['projectId','branchId','actorId'])id(permissions[key]);
+    if(!this.#reviewHost.members.some(m=>m.actorId===permissions.actorId&&m.uid===process.getuid()))fail('NOT_PROJECT_MEMBER');
+    if(!Array.isArray(permissions.actions)||permissions.actions.some(a=>!reviewCommands.includes(a)))fail('ACTION_NOT_ALLOWED');
+    const frozen=structuredClone(permissions);
+    return Object.freeze({
+      prepare:(command,sessionToken)=>this.#reviewTransaction(command.projectId,db=>{
+        authorizeHumanReview(db,command,{permissions:frozen,sessionToken});return prepareReview(db,command,sessionToken);
+      }),
+      execute:(command,sessionToken,viewHash)=>{
+        if(!reviewCommands.includes(command.type))fail('INVALID_REVIEW_ACTION');
+        return this.#execute(structuredClone(command),undefined,undefined,undefined,undefined,undefined,{permissions:frozen,sessionToken,viewHash});
+      }
+    });
+  }
   // Trusted application assembly only. Browser and Agent surfaces never receive
   // claim/observe. An already-dispatched result must survive member expiry.
   discussionHost() {
@@ -465,7 +483,7 @@ export class Core {
     checkLocalBytes(command,bytes);
     return this.#execute(structuredClone(command),sessionToken,undefined,undefined,undefined,Buffer.from(bytes));
   }
-  #execute(command, sessionToken, agent, executionHost, controlHost, localBytes) {
+  #execute(command, sessionToken, agent, executionHost, controlHost, localBytes, humanReview) {
     let fingerprint = validateCommand(command);
     const { projectId, commandId, type, expectedVersion, payload: p } = command;
     if(revisionNameCommands.includes(type)&&sessionToken===undefined)fail('TRUSTED_HUMAN_EDIT_REQUIRED');
@@ -490,9 +508,12 @@ export class Core {
         const controller=controlHost?authorizeControl(db,command,controlHost):null;
         if(controller)fingerprint=hash(canonical({fingerprint,actorId:controller.actorId,mode:'human-control'}));
         if(agent)fingerprint=hash(canonical({fingerprint,binding:agent.binding,mode:'agent-candidate'}));
+        const reviewer=humanReview?authorizeHumanReview(db,command,humanReview):null;
+        if(reviewer)fingerprint=hash(canonical({fingerprint,actorId:reviewer.actorId,mode:'human-review'}));
         // Authenticate even cached human edits. Bind replay to the member, not a
         // renewable credential; never store the session token in an event/receipt.
         const author = sessionToken === undefined ? null : memberAuthor(db,sessionToken);
+        if(author)authorizeMemberAction(db,author.actorId,['orderEpisode','organizeDocument'].includes(type)?'organize':['createDocument','createEpisode'].includes(type)?'createWriting':'edit');
         if (author) fingerprint = hash(canonical({fingerprint,actorId:author.actorId,mode:'human-edit'}));
         const receipt = db.prepare('SELECT fingerprint, result FROM receipts WHERE command_id=?').get(commandId);
         if (receipt) {
@@ -505,7 +526,7 @@ export class Core {
           if(type==='admitControlledSubmission')return {...result,replayed:true};
           return executionHost?executionResponse(db,command,executionHost,result):result;
         }
-        const actor = reviewCommands.includes(type) ? consumeGrant(db,command) : null;
+        const actor = reviewCommands.includes(type) ? (humanReview?recordHumanReview(db,command,humanReview,reviewer):consumeGrant(db,command)) : null;
         let result;
         if (type === 'createProject') {
           if (exists) fail('PROJECT_EXISTS');

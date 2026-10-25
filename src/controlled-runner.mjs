@@ -26,7 +26,7 @@ export async function runControlledStep({core,projectId,policy,workId,workerId,e
         let current=state();
         const b=current.request.binding,control=core.query({type:'effectiveControl',projectId,branchId:b.branchId,documentId:b.documentId,responsibility:policy.responsibility});
         const grant=core.query({type:'projectControl',projectId}).authorizations.find(g=>g.id===policy.authorizationId);
-        if(current.status==='submitted'&&(!control.allowed||control.controlHash!==current.request.controlHash||grant.payload.expiresAt<=Date.now())){call('refreshControlledAttempt',own);current=state();}
+        if(current.status==='submitted'&&(!control.allowed||control.controlHash!==current.request.controlHash||(grant.payload.expiresAt!==null&&grant.payload.expiresAt<=Date.now()))){call('refreshControlledAttempt',own);current=state();}
         if(current.status==='cancel_requested'&&!cancelSent){cancelSent=true;handle.cancel();}
       } catch(error) {observerFailure=error.code??'CONTROL_POLL_FAILED';if(!cancelSent){cancelSent=true;handle.cancel();}}
     };

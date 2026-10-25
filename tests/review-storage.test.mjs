@@ -25,11 +25,10 @@ test('declined and changed review snapshots issue no approval; caller mutation c
 });
 
 // Detects expiry/member validation being skipped at consumption, including persisted approvals after reopen.
-test('expired grants, expired sessions and removed membership fail closed without consuming approval',async t=>{
+test('expired grants, revoked membership fail closed without consuming approval',async t=>{
   const s=setup(t),objectId=s.object(),r=s.revision(objectId,'审核稿'),db=dbFor(s,t);
   for(const [sql,code] of [
     ['UPDATE approval_grants SET expires_at=0','APPROVAL_EXPIRED'],
-    ['UPDATE review_sessions SET expires_at=0','SESSION_EXPIRED'],
     ['UPDATE review_members SET active=0','INVALID_MEMBER_SESSION']
   ]) {
     const c=s.command('approveRevision',payload(s,objectId,r.revisionId));

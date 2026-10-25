@@ -1,3 +1,4 @@
+import {currentMemberActions} from './workspace-policy.mjs';
 import { canonical,fail,id,keys,newId } from './contracts.mjs';
 import { delegationFor } from './control.mjs';
 import { creatorCommandId } from './controlled-creator.mjs';
@@ -27,7 +28,7 @@ export function createWritingService({core,runtime,start=startControlledWriting}
     if(closed)fail('WRITING_HOST_STOPPED');
     if(p?.projectId!==e.projectId)fail('PROJECT_NOT_ALLOWED');id(p.objectId);
     core.queryForMember({projectId:e.projectId,type:'document',objectId:p.objectId},e.session);
-    const allow=action=>{if(!e.actions.includes(action))fail('ACTION_NOT_ALLOWED');};
+    const allow=action=>{if(!currentMemberActions(core,e).includes(action))fail('ACTION_NOT_ALLOWED');};
     const base=['projectId','objectId'];
     if(method==='refreshWritingConfiguration'){
       allow('controlAgent');allow('executeAgent');keys(p,base,base);if(!runtime?.catalog)fail('WRITING_RUNTIME_NOT_CONFIGURED');return {accounts:await runtime.catalog({refresh:true})};
@@ -43,13 +44,14 @@ export function createWritingService({core,runtime,start=startControlledWriting}
       allow('controlAgent');allow('executeAgent');if(!runtime)fail('WRITING_RUNTIME_NOT_CONFIGURED');
       const fields=[...base,'commandId','expectedHead','expectedControlVersion','instruction','materials','maxCalls','expiresAt'];keys(p,[...fields,...(runtime.resolve?['selection']:[])],fields,'INVALID_WRITING_REQUEST');id(p.commandId);if(p.expectedHead!==null)id(p.expectedHead);
       if(typeof p.instruction!=='string'||!p.instruction.trim()||Buffer.byteLength(p.instruction)>8192)fail('INVALID_WRITING_REQUEST');
-      if(!Number.isSafeInteger(p.maxCalls)||p.maxCalls<1||p.maxCalls>10||!Number.isSafeInteger(p.expiresAt)||p.expiresAt>Date.now()+7*86400000||!Number.isSafeInteger(p.expectedControlVersion)||p.expectedControlVersion<0)fail('INVALID_WRITING_REQUEST');
+      if(!Number.isSafeInteger(p.maxCalls)||p.maxCalls<1||p.maxCalls>10||(p.expiresAt!==null&&(!Number.isSafeInteger(p.expiresAt)||p.expiresAt>Date.now()+7*86400000))||!Number.isSafeInteger(p.expectedControlVersion)||p.expectedControlVersion<0)fail('INVALID_WRITING_REQUEST');
       if(!Array.isArray(p.materials)||!p.materials.length||p.materials.length>100)fail('INVALID_WRITING_REQUEST');
       for(const m of p.materials){keys(m,['documentId','revisionId','descendants'],['documentId','revisionId','descendants'],'INVALID_WRITING_REQUEST');id(m.documentId);id(m.revisionId);if(typeof m.descendants!=='boolean')fail('INVALID_WRITING_REQUEST');}
       const run=allRuns(e).find(r=>r.runId===p.commandId);
       if(run){const snapshot=query(e.projectId,'contextSnapshot',{snapshotId:run.spec.binding.snapshotId});if(snapshot.request.tools.text!==canonical(p))fail('IDEMPOTENCY_CONFLICT');return {runId:run.runId,replayed:true};}
       const selectedRuntime=runtime.resolve?await runtime.resolve(p.selection):runtime;
-      if(p.expiresAt<=Date.now())fail('AUTHORIZATION_EXPIRED');
+      allow('controlAgent');allow('executeAgent');core.queryForMember({projectId:e.projectId,type:'project'},e.session);
+      if(p.expiresAt!==null&&p.expiresAt<=Date.now())fail('AUTHORIZATION_EXPIRED');
       const state=query(e.projectId,'branchObject',{branchId:e.branchId,objectId:p.objectId});if(state.head!==p.expectedHead)fail('STALE_EXECUTION_INPUT');
       const current=query(e.projectId,'projectControl'),scope={branchId:e.branchId,documentIds:[p.objectId],responsibility};
       const rule={...scope,materials:structuredClone(p.materials),actions:['readContext','candidateResult','submitCandidate','execute','derive'],maxIterations:p.maxCalls};
@@ -101,6 +103,8 @@ export function createWritingService({core,runtime,start=startControlledWriting}
       }
       if(canonical(policy.executor)!==canonical(selectedRuntime.executor))fail('EXECUTOR_CONFIGURATION_MISMATCH');
       if(active.size)fail('WRITING_RUNTIME_BUSY');
+      allow('executeAgent');core.queryForMember({projectId:e.projectId,type:'project'},e.session);
+      core.authorizeAgentTool(run.spec.binding,policy,'readContext');
       const pending=start({core,projectId:e.projectId,policy,binding:run.spec.binding,commandId:run.runId,runtime:selectedRuntime});
       active.set(run.runId,{pending});
       try{const handle=await pending;active.set(run.runId,handle);handle.completion.catch(()=>{}).finally(()=>active.delete(run.runId));return {runId:run.runId,replayed:handle.replayed??false};}

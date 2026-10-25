@@ -68,8 +68,8 @@ test('human edit sessions expire, revoke and remain scoped to one project, inclu
     assert.throws(()=>s.core.executeHumanRevision(c,foreignSession),{code:'INVALID_MEMBER_SESSION'});
     const session=s.core.openReviewSession(s.projectId,s.members[0].actorId);
     const rev=s.core.executeHumanRevision(c,session);
-    db.exec('UPDATE review_sessions SET expires_at=0');
-    assert.throws(()=>s.core.executeHumanRevision(c,session),{code:'SESSION_EXPIRED'});
+    db.exec('UPDATE review_members SET active=0');
+    assert.throws(()=>s.core.executeHumanRevision(c,session),{code:'INVALID_MEMBER_SESSION'});
     const fresh=s.core.openReviewSession(s.projectId,s.members[0].actorId);
     assert.deepEqual(s.core.executeHumanRevision(c,fresh),rev);
     db.exec('UPDATE review_members SET active=0');

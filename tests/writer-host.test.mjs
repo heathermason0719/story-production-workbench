@@ -11,13 +11,13 @@ import {newId} from '../src/core.mjs';
 import {client} from './collaboration-fixture.mjs';
 function root(t){const p=mkdtempSync(join(tmpdir(),'ar-w-'));t.after(()=>rmSync(p,{recursive:true,force:true}));return p;}
 const call=c=>(method,input={})=>c.call('v1',{version:'workbench/writing/v1',method,input});
-test('native reentry renews expired open pages while old pending challenges stay invalid; restart preserves origin and facts only',async t=>{
-  const directory=root(t);let s=await startWriterHost({directory,sessionLifetimeMs:180});t.after(()=>s.close());
+test('native entry reconnects open pages while old pending challenges stay invalid; restart preserves origin and facts only',async t=>{
+  const directory=root(t);let s=await startWriterHost({directory});t.after(()=>s.close());
   const original=await nativeRequest(s.path,'open'),c=await client(original.url),invoke=call(c);
   const p={commandId:newId(),name:'原生启动合成',format:'short',episodeName:null,idea:'私有合成意图',targetName:'大纲',purpose:'outline'},created=(await invoke('createProject',p)).result;
   const scope={projectId:created.projectId,objectId:created.targetId},revision=(await invoke('saveRevision',{...scope,commandId:newId(),expectedHead:null,text:'已确认初稿'})).result;
   const pending=(await invoke('prepareReview',{...scope,commandId:newId(),revisionId:revision.revisionId,expectedSelection:0,action:'approveRevision',reason:'工程人审'})).result;
-  await new Promise(r=>setTimeout(r,220));assert.equal((await invoke('readDocument',scope)).error.code,'SESSION_EXPIRED');
+  assert.equal((await invoke('readDocument',scope)).result.state.head,revision.revisionId);
   await nativeRequest(s.path,'open');
   assert.equal((await invoke('readDocument',scope)).result.state.head,revision.revisionId);
   assert.equal((await invoke('answerReview',{reviewId:pending.reviewId,answer:pending.challenge})).error.code,'REVIEW_NOT_PENDING');

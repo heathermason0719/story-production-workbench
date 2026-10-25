@@ -1,13 +1,20 @@
 import { readFileSync, lstatSync } from 'node:fs';
 import { keys, id, fail } from './contracts.mjs';
 import { validateReviewHost } from './review.mjs';
+import { memberActions } from './control.mjs';
+
+// Config grants a ceiling; a durable local operator decision may narrow it.
+export function currentMemberActions(core,e) {
+  const record=core.query({projectId:e.projectId,type:'projectControl'}).history.filter(r=>r.kind==='setMemberPermissions'&&r.payload.actorId===e.actorId).at(-1);
+  const configured=e.configuredActions??e.actions;
+  return record?configured.filter(a=>record.payload.actions.includes(a)):configured;
+}
 
 export function readWorkspacePolicy(path) {
   const stat=lstatSync(path);
   if(!stat.isFile()||stat.isSymbolicLink()||stat.uid!==process.getuid()||(stat.mode&0o077)) fail('UNTRUSTED_MEMBER_POLICY');
   return JSON.parse(readFileSync(path,'utf8'));
 }
-const allActions=['edit','organize','approveRevision','adoptRevision'];
 export function validatePolicy(policy,{provisioningActorId}={}) {
   const multi=Object.hasOwn(policy,'actorIds');
   keys(policy,[multi?'actorIds':'actorId','projects'],[multi?'actorIds':'actorId','projects'],'INVALID_WORKSPACE_POLICY');
@@ -27,7 +34,7 @@ export function validatePolicy(policy,{provisioningActorId}={}) {
       for(const a of p.access){
         keys(a,['actorId','actions'],['actorId','actions'],'INVALID_WORKSPACE_POLICY');
         if(!actorIds.includes(a.actorId)||!p.members.some(m=>m.actorId===a.actorId&&m.uid===process.getuid()))fail('NOT_PROJECT_MEMBER');
-        if(!Array.isArray(a.actions)||new Set(a.actions).size!==a.actions.length||a.actions.some(v=>![...allActions,'controlAgent','executeAgent','createWriting'].includes(v)))fail('INVALID_WORKSPACE_POLICY');
+        if(!Array.isArray(a.actions)||new Set(a.actions).size!==a.actions.length||a.actions.some(v=>!memberActions.includes(v)))fail('INVALID_WORKSPACE_POLICY');
       }
     }else if(!p.members.some(m=>m.actorId===policy.actorId&&m.uid===process.getuid()))fail('NOT_PROJECT_MEMBER');
   }

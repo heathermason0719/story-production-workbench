@@ -275,7 +275,7 @@ export function createStudioAssistant({root,client,editor,notify,openCandidate,r
       if(run?.workItems.some(w=>w.status!=='ready'||w.attempts.length)){const known=await reconcileWriting(pending);if(ticket!==epoch)return;await refresh();notify(known?'原任务结果已核对。下一次明确点击才会按当前要求新建写作。':'原任务仍未确认，原请求继续保留；没有重新发起模型。');return;}
     }else{
       const instruction=$('assistant-instruction').value.trim();if(!instruction)throw Error('请先写下本次创作要求');
-      pending={...p,commandId:client.uid(),expectedHead:view.document.state.head,expectedControlVersion:state.control.version,instruction,materials:materialChoice.selected().map(m=>({...m,descendants:false})),...(state.accounts?{selection:choice()}:{}),maxCalls:1,expiresAt:Date.now()+3600000};
+      pending={...p,commandId:client.uid(),expectedHead:view.document.state.head,expectedControlVersion:state.control.version,instruction,materials:materialChoice.selected().map(m=>({...m,descendants:false})),...(state.accounts?{selection:choice()}:{}),maxCalls:1,expiresAt:null};
       if(!pending.materials.length)throw Error('请明确勾选本次要发送的已保存材料');client.put(key,pending);
     }
     let prepared;try{prepared=await invoke('prepareWriting',pending);}catch(e){if(!uncertain(e))client.removeIf(key,pending);throw e;}

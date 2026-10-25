@@ -3,7 +3,7 @@ import { workspacePages, readLocation, locationURL, routePreferenceKey, remember
 const explanations = {
   FORBIDDEN:'尚未连接有效成员。请从受信本机启动终端取得自己的进入链接。',
   INVALID_MEMBER_SESSION:'成员会话已失效。请用本机启动终端签发的原成员链接重新进入。',
-  SESSION_EXPIRED:'成员会话已到期。已确认保存的内容仍在作品中；请先保留未确认输入，再以原成员重新进入。',
+  SESSION_EXPIRED:'成员访问已撤销或连接已断开。已确认保存的内容仍在作品中；请先保留未确认输入，再以原成员重新进入。',
   SESSION_MEMBER_MISMATCH:'该链接属于另一位成员。请使用原成员的链接，或在独立浏览器配置中进入。',
   PROJECT_NOT_ALLOWED:'当前成员没有这个作品的访问权限。请联系本机工作区管理者配置权限，或明确选择其他作品。',
   ACTION_NOT_ALLOWED:'当前成员未获此操作许可。可以继续阅读；如需编辑或人审，请由工作区管理者配置相应许可。',
@@ -31,7 +31,7 @@ export async function workspaceRequest(path,p={}) {
 /** Shared location/identity UI. Its preferences contain IDs only, never credentials or content. */
 export function createNavigation({onEnter,canLeave=()=>true,hasUnconfirmed=()=>false,onExpire=()=>{},onReenter,onOverview=()=>{}}={}) {
   const page=location.pathname,main=document.querySelector('main');
-  let context=readLocationSafe(),catalog=null,projects=[],session=null,preferences={},active=false,entering=false,expired=false,expiryTimer,pollTimer,overviewTimer,guardedActions={},lastURL=location.pathname+location.search;
+  let context=readLocationSafe(),catalog=null,projects=[],session=null,preferences={},active=false,entering=false,expired=false,pollTimer,overviewTimer,guardedActions={},lastURL=location.pathname+location.search;
   const root=node('div',null,{id:'workspace-shell'}),header=node('header',null,{class:'workbench-header'}),brand=node('a','STORY / WORKBENCH',{class:'workbench-brand',href:'/overview'});
   const heading=node('div',null,{class:'workbench-heading'}),title=node('h1','创作者工作台'),subtitle=node('p','准确保存 · 自由继续');heading.append(title,subtitle);
   const selectors=node('div',null,{class:'workbench-selectors'}),projectSelect=node('select',null,{id:'workspace-project','aria-label':'当前作品'}),episodeSelect=node('select',null,{id:'workspace-episode','aria-label':'当前创作范围'});
@@ -43,7 +43,7 @@ export function createNavigation({onEnter,canLeave=()=>true,hasUnconfirmed=()=>f
   const back=node('a','返回作品总览',{id:'workspace-return',href:'/overview'});sidebar.append(navigation,position,back,node('p','创作对话与编排在 Codex 中继续。这里保存作品事实与创作者决定。',{class:'workbench-footnote'}));
   const notice=node('section',null,{id:'workspace-notice',class:'workbench-notice',role:'status','aria-live':'polite'}),noticeText=node('p','正在读取作品身份…',{id:'workspace-notice-text'}),retry=node('button','重试读取',{id:'workspace-retry'});notice.append(noticeText,retry);retry.hidden=true;
   const reentry=node('details',null,{id:'workspace-reentry'});reentry.append(node('summary','会话与可信重新进入'));
-  reentry.append(node('p','会话到期后，在本机启动终端输入 r 成员序号，取得原成员的一次性链接。粘贴后保留当前作品与页面输入。服务重启时请使用新服务的入口，并先复制或下载未确认内容。'));
+  reentry.append(node('p','本机可信会话持续有效。连接失效后可从本机入口取得原成员链接，保留当前作品与页面输入。服务重启时请使用新入口，并先复制或下载未确认内容。'));
   const reentryLabel=node('label','原成员重新进入链接'),reentryInput=node('input',null,{type:'password',autocomplete:'off',id:'workspace-reentry-link'}),reenter=node('button','以原成员重新进入',{id:'workspace-reenter'});reentryLabel.append(reentryInput);reentry.append(reentryLabel,reenter);notice.append(reentry);
   const chooser=node('section',null,{id:'workspace-chooser',class:'workbench-chooser'});chooser.append(node('h2','选择一部作品'),node('p','从已有内容继续。作品身份与成员身份分别显示；未选择前不会打开第一部作品。'));
   const choices=node('div',null,{class:'workbench-projects'});chooser.append(choices);chooser.hidden=true;
@@ -82,7 +82,7 @@ export function createNavigation({onEnter,canLeave=()=>true,hasUnconfirmed=()=>f
   }
   reenter.onclick=async()=>{try{await reenterFromLink(reentryInput.value);}catch(e){reportError(e);}};
   function choose(){active=false;main.hidden=true;chooser.hidden=false;choices.replaceChildren();projectSelect.replaceChildren(option('','选择作品'),...projects.map(p=>option(p.project.projectId,`${p.project.name||'未命名作品'} · ${shortId(p.project.projectId)}`)));episodeSelect.replaceChildren(option('','选择作品后显示范围'));episodeSelect.disabled=true;for(const p of projects){const a=node('a',null,{class:'workbench-project-card',href:locationURL({path:'/overview',projectId:p.project.projectId}),'data-project-id':p.project.projectId});a.append(node('strong',p.project.name||'未命名作品'),node('span',`成员 ${p.member.name} · 作品 ${shortId(p.project.projectId)}`),node('span',p.actions.includes('edit')?'可编辑与继续':'只读访问'));choices.append(a);}noticeText.textContent='身份已确认，请选择作品。';notice.dataset.state='ready';retry.hidden=true;identity.textContent=projects[0]?`成员 ${projects[0].member.name} · ${shortId(session.actorId)}`:'当前成员暂无可进入作品';updateLinks();}
-  async function readSession(){session=await workspaceRequest('session');const item=session.projects.find(p=>p.projectId===context.projectId);if(item?.invalid||item?.expired)throw Object.assign(Error(item.code??'SESSION_EXPIRED'),{code:item.code??'SESSION_EXPIRED'});clearTimeout(expiryTimer);if(item?.expiresAt){const delay=Math.max(0,item.expiresAt-Date.now()+20);expiryTimer=setTimeout(()=>checkSession(),Math.min(delay,2147483647));if(delay<=20)throw Object.assign(Error('SESSION_EXPIRED'),{code:'SESSION_EXPIRED'});}return session;}
+  async function readSession(){session=await workspaceRequest('session');const item=session.projects.find(p=>p.projectId===context.projectId);if(item?.invalid||item?.expired)throw Object.assign(Error(item.code??'SESSION_EXPIRED'),{code:item.code??'SESSION_EXPIRED'});return session;}
   async function checkSession(){try{await readSession();}catch(e){reportError(e);}}
   async function refreshSummary(){if(!context.projectId)return;const payload={projectId:context.projectId,episode:context.episode??undefined,path:page,...(context.objectId?{objectId:context.objectId}:{}),...(context.revisionId?{revisionId:context.revisionId}:{}),...(context.directionId?{directionId:context.directionId}:{})};
     const result=await workspaceRequest('navigation',payload);catalog=result;context.episode=result.episode;renderContext();await onOverview(result,api);return result;
@@ -133,10 +133,10 @@ export function createNavigation({onEnter,canLeave=()=>true,hasUnconfirmed=()=>f
   }
   function showEmpty(text,links=[]){let empty=document.getElementById('workspace-empty');if(!empty){empty=node('section',null,{id:'workspace-empty',class:'workbench-empty'});main.prepend(empty);}empty.replaceChildren(node('h2','从已有内容继续'),node('p',text));for(const [path,label] of links)empty.append(node('a',label,{href:href(path,{objectId:null,revisionId:null,directionId:null})}));empty.hidden=!text;}
   function registerActions(map){guardedActions=map;for(const [action,selectors] of Object.entries(map))for(const selector of selectors)for(const el of main.querySelectorAll(selector))el.dataset.workspaceAction=action;applyPermissions();}
-  function applyPermissions(){if(!catalog&&!expired)return;for(const [action,selectors] of Object.entries(guardedActions))for(const selector of selectors)for(const el of main.querySelectorAll(selector)){el.dataset.workspaceAction=action;const prop=el.matches('textarea,input:not([type=button]):not([type=checkbox]):not([type=file])')?'readOnly':'disabled';if(expired||!catalog?.actions.includes(action)){if(!el.dataset.workspaceRestricted)el.dataset.workspaceRestricted=JSON.stringify({prop,value:el[prop],title:el.title});el[prop]=true;el.title=expired?'会话已到期，请以原成员重新进入':'当前成员未获此操作许可';}else if(el.dataset.workspaceRestricted){const old=JSON.parse(el.dataset.workspaceRestricted);el[old.prop]=old.value;el.title=old.title;delete el.dataset.workspaceRestricted;}}}
+  function applyPermissions(){if(!catalog&&!expired)return;for(const [action,selectors] of Object.entries(guardedActions))for(const selector of selectors)for(const el of main.querySelectorAll(selector)){el.dataset.workspaceAction=action;const prop=el.matches('textarea,input:not([type=button]):not([type=checkbox]):not([type=file])')?'readOnly':'disabled';if(expired||!catalog?.actions.includes(action)){if(!el.dataset.workspaceRestricted)el.dataset.workspaceRestricted=JSON.stringify({prop,value:el[prop],title:el.title});el[prop]=true;el.title=expired?'成员访问已失效，请核对当前权限':'当前成员未获此操作许可';}else if(el.dataset.workspaceRestricted){const old=JSON.parse(el.dataset.workspaceRestricted);el[old.prop]=old.value;el.title=old.title;delete el.dataset.workspaceRestricted;}}}
   const observer=new MutationObserver(()=>applyPermissions());observer.observe(main,{subtree:true,childList:true});
   window.addEventListener('beforeunload',e=>{if(hasUnconfirmed()){e.preventDefault();e.returnValue='';}});
-  window.addEventListener('pagehide',()=>{clearInterval(pollTimer);clearInterval(overviewTimer);clearTimeout(expiryTimer);observer.disconnect();});
+  window.addEventListener('pagehide',()=>{clearInterval(pollTimer);clearInterval(overviewTimer);observer.disconnect();});
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
   window.addEventListener('popstate',async()=>{if(!await leave()){history.pushState(null,'',lastURL);return;}await start();});
   return api;

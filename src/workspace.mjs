@@ -7,7 +7,7 @@ import { workspaceAV } from './workspace-av.mjs';
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { Core, DomainError } from './core.mjs';
-import { keys, id, fail } from './contracts.mjs';
+import { keys, id, fail, newId } from './contracts.mjs';
 import { token } from './review.mjs';
 import { workspaceAgent } from './workspace-agent.mjs';
 import { workspaceNavigation } from './workspace-navigation.mjs';
@@ -66,7 +66,7 @@ for(const file of ['reset.css','layout.css','project-picker.css','workbench.css'
 
 // Operator-launched local member-capability host. No arbitrary command, actor,
 // filesystem, SQL, session-minting or approval-token route is exposed.
-export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sessionLifetimeMs,reentryLifetimeMs=5*60*1000,provisioning,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,discussionQualification,listenPort=0}) {
+export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reentryLifetimeMs=5*60*1000,provisioning,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,discussionQualification,listenPort=0}) {
   if(!Number.isSafeInteger(listenPort)||listenPort<0||listenPort>65535)fail('INVALID_WORKSPACE_PORT');
   if(!Number.isSafeInteger(reentryLifetimeMs)||reentryLifetimeMs<1||reentryLifetimeMs>5*60*1000)fail('INVALID_WORKSPACE_POLICY');
   const actorIds=validatePolicy(policy,{provisioningActorId:provisioning?.owner.actorId});policy=structuredClone(policy);
@@ -78,11 +78,11 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sess
       const actions=p.access?.find(a=>a.actorId===actorId)?.actions??(p.access?null:allActions);
       if(!actions)continue;
       core.query({projectId:p.projectId,type:'branch',branchId:p.branchId});
-      const host=new Core(root,{members:p.members,confirm:()=>{throw new Error('UI_CONFIRMATION_REQUIRED');},...(sessionLifetimeMs===undefined?{}:{sessionLifetimeMs})});
+      const host=new Core(root,{members:p.members,confirm:()=>{throw new Error('UI_CONFIRMATION_REQUIRED');}});
       entries.set(p.projectId,{...p,actorId,actions,session:host.openReviewSession(p.projectId,actorId)});
     }
     const operator=provisioning?.owner.actorId===actorId;
-    identities.set(token(),{actorId,entries,operator,...(operator?{authorityExpiresAt:Date.now()+(sessionLifetimeMs??30*60*1000)}:{}),expiresAt:Date.now()+30*60*1000});
+    identities.set(token(),{actorId,entries,operator,expiresAt:null});
   }
   const agent=workspaceAgent(core,policy.projects);
   const av=workspaceAV(core,policy.projects,avRuntime);
@@ -95,13 +95,13 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sess
   const materials=workspaceMaterials(core);
   const writingService=createWritingService({core,runtime:writingRuntime,...(writingStart?{start:writingStart}:{})});
   const discussionService=createDiscussionService({core,runtime:discussionRuntime,...(discussionStart?{start:discussionStart}:{}),...(discussionRecover?{recover:discussionRecover}:{}),...(discussionQualification?{qualification:discussionQualification}:{})});
-  const application=createWorkspaceApplication({core,writingService,discussionService,reviewHost:(e,confirm)=>new Core(root,{members:e.members,confirm,...(sessionLifetimeMs===undefined?{}:{sessionLifetimeMs})}),
+  const application=createWorkspaceApplication({core,writingService,discussionService,reviewHost:(e,confirm)=>new Core(root,{members:e.members,confirm}),
     ...(provisioning?{provisionProject:(request,actorId)=>{
       const result=provisioning.create(request,actorId),project=provisioning.projects().find(p=>p.projectId===result.projectId);
       if(!project)fail('PROJECT_CONNECTION_PENDING');
       if(!policy.projects.some(p=>p.projectId===project.projectId))policy.projects.push(project);
       const actions=project.access.find(a=>a.actorId===actorId)?.actions;if(!actions)fail('NOT_PROJECT_MEMBER');
-      const host=new Core(root,{members:project.members,confirm:()=>{},...(sessionLifetimeMs===undefined?{}:{sessionLifetimeMs})});
+      const host=new Core(root,{members:project.members,confirm:()=>{}});
       const e={...project,actorId,actions,session:host.openReviewSession(project.projectId,actorId)};
       for(const i of [...identities.values(),...accesses.values()])if(i.actorId===actorId)i.entries.set(e.projectId,e);
       application.attachProject(actorId,e);return result;
@@ -150,16 +150,16 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sess
       let p;try {p=JSON.parse(Buffer.concat(chunks).toString('utf8'));} catch {fail('INVALID_JSON');}
       if(req.url==='/api/connect') {
         keys(p,['key'],['key']);const next=identities.get(p.key);if(!next)fail('FORBIDDEN');
-        if(next.expiresAt<=Date.now())fail('REENTRY_LINK_EXPIRED');
+        if(next.expiresAt!==null&&next.expiresAt<=Date.now())fail('REENTRY_LINK_EXPIRED');
         if(identity&&identity.actorId!==next.actorId)fail('SESSION_MEMBER_MISMATCH');
         let connected=next;
         if(next.reentry){
           const entries=new Map();
           for(const [projectId,e] of next.entries){
-            const host=new Core(root,{members:e.members,confirm:()=>{},...(sessionLifetimeMs===undefined?{}:{sessionLifetimeMs})});
+            const host=new Core(root,{members:e.members,confirm:()=>{}});
             entries.set(projectId,{...e,session:host.reenterReviewSession(projectId,next.actorId)});
           }
-          connected={actorId:next.actorId,entries,operator:next.operator,...(next.operator?{authorityExpiresAt:Date.now()+(sessionLifetimeMs??30*60*1000)}:{})};
+          connected={actorId:next.actorId,entries,operator:next.operator};
           // Consume once, invalidate old access and pending confirmations.
           for(const [key,value] of identities)if(value.actorId===next.actorId)identities.delete(key);
           for(const [key,value] of accesses)if(value.actorId===next.actorId){application.releaseContext(value.context);accesses.delete(key);}
@@ -176,13 +176,33 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sess
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(listenPort,'127.0.0.1',resolve);});
   origin=`http://127.0.0.1:${server.address().port}`;
   const sessions=[...identities].map(([key,i])=>({actorId:i.actorId,url:origin+'/#'+key}));
-  return {url:sessions[0].url,sessions,reenterConnected:actorId=>{
+  return {url:sessions[0].url,sessions,updateAccess:({projectId,actorId,actions})=>{
+    // Operator capability only. No HTTP or Agent route can change permissions.
+    const candidate=structuredClone(policy),project=candidate.projects.find(p=>p.projectId===projectId);
+    const access=project?.access?.find(a=>a.actorId===actorId);if(!access)fail('NOT_PROJECT_MEMBER');
+    access.actions=actions;validatePolicy(candidate,{provisioningActorId:provisioning?.owner.actorId});
+    const known=[...accesses.values(),...identities.values()].find(i=>i.actorId===actorId&&i.entries.has(projectId));
+    const e=known?.entries.get(projectId);if(!e)fail('NOT_PROJECT_MEMBER');
+    const change=core.controlHost([{actorId,actions:['permissions']}]).execute({projectId,commandId:newId(),type:'setMemberPermissions',expectedVersion:core.query({projectId,type:'projectControl'}).version,payload:{actorId,actions:[...actions]}},e.session);
+    if(change.status!=='applied')fail('CONTROL_NOT_CURRENT');
+    if(['controlAgent','executeAgent'].some(a=>e.actions.includes(a)&&!actions.includes(a))){
+      const state=core.query({projectId,type:'projectControl'}),revoked=new Set(state.history.filter(r=>r.kind==='revokeProductionAuthorization').map(r=>r.payload.authorizationId));
+      let version=state.version;
+      for(const a of state.authorizations.filter(a=>a.actor.actorId===actorId&&!revoked.has(a.id))){
+        const result=core.controlHost([{actorId,actions:['revoke']}]).execute({projectId,commandId:newId(),type:'revokeProductionAuthorization',expectedVersion:version++,payload:{text:'本机操作权限已撤销',authorizationId:a.id}},e.session);
+        if(result.status!=='applied')fail('CONTROL_NOT_CURRENT');
+      }
+    }
+    policy.projects.find(p=>p.projectId===projectId).access.find(a=>a.actorId===actorId).actions=[...actions];
+    for(const i of [...identities.values(),...accesses.values()])if(i.actorId===actorId&&i.entries.has(projectId))i.entries.get(projectId).actions=[...actions];
+    application.updateActions(projectId,actorId,actions);
+  },reenterConnected:actorId=>{
     // Native operator action only. It can renew an already open page without
     // asking the browser to mint a session or discard its unconfirmed buffer.
     const known=[...accesses.values(),...identities.values()].find(i=>i.actorId===actorId);if(!known)fail('NOT_PROJECT_MEMBER');
     const entries=new Map();
-    for(const [projectId,e]of known.entries){const host=new Core(root,{members:e.members,confirm:()=>{},...(sessionLifetimeMs===undefined?{}:{sessionLifetimeMs})});entries.set(projectId,{...e,session:host.reenterReviewSession(projectId,actorId)});}
-    const next={actorId,entries,operator:known.operator,...(known.operator?{authorityExpiresAt:Date.now()+(sessionLifetimeMs??30*60*1000)}:{})};
+    for(const [projectId,e]of known.entries){const host=new Core(root,{members:e.members,confirm:()=>{}});entries.set(projectId,{...e,session:host.reenterReviewSession(projectId,actorId)});}
+    const next={actorId,entries,operator:known.operator};
     for(const [key,i]of identities)if(i.actorId===actorId)identities.delete(key);
     for(const [key,i]of accesses)if(i.actorId===actorId){application.releaseContext(i.context);accesses.set(key,{...next,context:application.createContext(next)});}
     const key=token();identities.set(key,{...next,expiresAt:Date.now()+reentryLifetimeMs});return {actorId,url:origin+'/write#'+key};

@@ -1,4 +1,5 @@
-import { keys, id, fail, newId } from './contracts.mjs';
+import { keys, id, fail, newId, canonical, hash } from './contracts.mjs';
+import { currentMemberActions } from './workspace-policy.mjs';
 
 export const WRITING_API_VERSION='workbench/writing/v1';
 export const writingCapabilities=Object.freeze({
@@ -17,11 +18,12 @@ export const writingCapabilities=Object.freeze({
 export function createWorkspaceApplication({core,reviewHost,provisionProject,writingService,discussionService}) {
   const contexts=new Map(),pending=new Map();
   function requireContext(context){const identity=contexts.get(context);if(!identity)fail('TRUSTED_CONTEXT_REQUIRED');return identity;}
-  function entry(context,projectId){id(projectId);const e=requireContext(context).entries.get(projectId);if(!e)fail('PROJECT_NOT_ALLOWED');core.queryForMember({projectId,type:'project'},e.session);return e;}
+  function entry(context,projectId){id(projectId);const e=requireContext(context).entries.get(projectId);if(!e)fail('PROJECT_NOT_ALLOWED');core.queryForMember({projectId,type:'project'},e.session);e.actions=currentMemberActions(core,e);return e;}
   function scope(context,p){const e=entry(context,p.projectId);id(p.objectId);core.query({projectId:p.projectId,type:'document',objectId:p.objectId});return e;}
   const allow=(e,action)=>{if(!e.actions.includes(action))fail('ACTION_NOT_ALLOWED');};
   const command=(e,type,payload,commandId=newId())=>({projectId:e.projectId,commandId,type,expectedVersion:null,payload});
-  function cancel(reviewId){const r=pending.get(reviewId);if(!r)return;clearTimeout(r.timer);pending.delete(reviewId);r.release('');}
+  function cancel(reviewId){pending.delete(reviewId);}
+  const reviewer=e=>reviewHost(e,()=>{}).humanReviewHost({projectId:e.projectId,branchId:e.branchId,actorId:e.actorId,actions:e.actions.filter(a=>['approveRevision','adoptRevision','setLock'].includes(a))});
   function reviewOutcome(context,p){
     keys(p,['projectId','commandId','objectId','revisionId'],['projectId','commandId','objectId','revisionId']);
     for(const k of ['commandId','objectId','revisionId'])id(p[k]);const e=scope(context,p);
@@ -41,19 +43,17 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
     const {method,input:p}=request,{actorId,entries}=requireContext(context);
     if(method==='inspectSession'){
       const identity=requireContext(context);
-      keys(p,[],[]);return {actorId,canCreateProject:identity.operator===true,authorityExpiresAt:identity.authorityExpiresAt??null,projects:[...entries.values()].map(e=>{
-        try{return {projectId:e.projectId,actions:e.actions,...reviewHost(e,()=>{}).inspectReviewSession(e.projectId,e.session)};}
+      keys(p,[],[]);return {actorId,canCreateProject:identity.operator===true,authorityExpiresAt:null,projects:[...entries.values()].map(e=>{
+        try{return {projectId:e.projectId,actions:currentMemberActions(core,e),...reviewHost(e,()=>{}).inspectReviewSession(e.projectId,e.session)};}
         catch(error){return {projectId:e.projectId,actions:e.actions,invalid:true,code:error.code??'INVALID_MEMBER_SESSION'};}
       })};
     }
     if(method==='listProjects'){
-      if(requireContext(context).authorityExpiresAt<=Date.now())fail('SESSION_EXPIRED');
-      keys(p,[],[]);return [...entries.values()].map(e=>({project:core.queryForMember({projectId:e.projectId,type:'project'},e.session),branch:core.query({projectId:e.projectId,type:'branch',branchId:e.branchId}),member:e.members.find(m=>m.actorId===actorId),actions:e.actions}));
+      keys(p,[],[]);return [...entries.values()].map(e=>({project:core.queryForMember({projectId:e.projectId,type:'project'},e.session),branch:core.query({projectId:e.projectId,type:'branch',branchId:e.branchId}),member:e.members.find(m=>m.actorId===actorId),actions:currentMemberActions(core,e)}));
     }
     if(method==='createProject'){
       const identity=requireContext(context);
       if(!identity.operator||typeof provisionProject!=='function')fail('PROJECT_PROVISIONING_DENIED');
-      if(identity.authorityExpiresAt<=Date.now())fail('SESSION_EXPIRED');
       return provisionProject(p,actorId);
     }
     if(['createDocument','createEpisode'].includes(method)){
@@ -120,24 +120,27 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
       allow(e,p.action==='rejectRevision'?'approveRevision':p.action);
       if(pending.size>=32)fail('TOO_MANY_PENDING_REVIEWS');
       const c=command(e,p.action,{branchId:e.branchId,objectId:p.objectId,revisionId:p.revisionId,expectedSelection:p.expectedSelection,baseline:p.baseline??'current',reason:p.reason},p.commandId);
-      const reviewId=newId();let view,challenge,release;
-      const host=reviewHost(e,(v,c)=>{view=v;challenge=c;return new Promise(resolve=>{release=resolve;});});
-      const completion=host.confirmReview(c,e.session).then(approvalToken=>host.execute({...c,approvalToken}));completion.catch(()=>{});
-      if(!view)return await completion;
-      const timer=setTimeout(()=>cancel(reviewId),5*60*1000);timer.unref();
-      pending.set(reviewId,{release,completion,timer,context});return {reviewId,view,challenge};
+      const reviewId=newId(),view=reviewer(e).prepare(c,e.session);
+      // A review is an untimed UI preview, not an authorization credential.
+      pending.set(reviewId,{command:c,viewHash:hash(canonical(view)),context,projectId:e.projectId});
+      return {reviewId,view,challenge:'confirm'};
     }
     if(method==='answerReview'){
       keys(p,['reviewId','answer'],['reviewId','answer']);id(p.reviewId);
       if(typeof p.answer!=='string'||p.answer.length>100)fail('INVALID_COMMAND');
       const review=pending.get(p.reviewId);if(!review||review.context!==context)fail('REVIEW_NOT_PENDING');
-      pending.delete(p.reviewId);clearTimeout(review.timer);review.release(p.answer);return await review.completion;
+      pending.delete(p.reviewId);
+      if(p.answer!=='confirm')fail('REVIEW_DECLINED');
+      const e=entry(context,review.projectId);
+      allow(e,review.command.type==='rejectRevision'?'approveRevision':review.command.type);
+      return reviewer(e).execute(review.command,e.session,review.viewHash);
     }
     fail('NOT_FOUND');
   }
   return Object.freeze({version:WRITING_API_VERSION,capabilities:writingCapabilities,
-    createContext:identity=>{const context=Object.freeze({});contexts.set(context,{actorId:identity.actorId,operator:identity.operator===true,authorityExpiresAt:identity.authorityExpiresAt,entries:new Map([...identity.entries].map(([id,e])=>[id,structuredClone(e)]))});return context;},
-    attachProject:(actorId,e)=>{for(const value of contexts.values())if(value.actorId===actorId)value.entries.set(e.projectId,structuredClone(e));},
+    createContext:identity=>{const context=Object.freeze({});contexts.set(context,{actorId:identity.actorId,operator:identity.operator===true,entries:new Map([...identity.entries].map(([id,e])=>[id,{...structuredClone(e),configuredActions:[...e.actions]}]))});return context;},
+    attachProject:(actorId,e)=>{for(const value of contexts.values())if(value.actorId===actorId)value.entries.set(e.projectId,{...structuredClone(e),configuredActions:[...e.actions]});},
+    updateActions:(projectId,actorId,actions)=>{for(const value of contexts.values())if(value.actorId===actorId){const e=value.entries.get(projectId);if(e){e.actions=[...actions];e.configuredActions=[...actions];}}},
     authorizedEntry:entry,invoke,
     releaseContext:context=>{for(const [id,r]of pending)if(r.context===context)cancel(id);contexts.delete(context);},
     close:()=>{for(const id of pending.keys())cancel(id);contexts.clear();}

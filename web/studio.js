@@ -65,7 +65,7 @@ function notice(text,bad=false){$('studio-notice').textContent=messages[text]??t
 const messages={
   CONNECTION_UNCERTAIN:'连接已中断。请确认本机工作台仍在运行，再重新读取。',
   FORBIDDEN:'本次进入已失效。请重新双击「打开统一工作台」，再继续核对原请求。',
-  SESSION_EXPIRED:'本次进入已到期。请重新双击「打开统一工作台」，再继续核对原请求。',
+  SESSION_EXPIRED:'本机连接已断开。请重新双击「打开统一工作台」，再继续核对原请求。',
   INVALID_MEMBER_SESSION:'本次进入已失效，请通过「打开统一工作台」重新进入。',
   SESSION_MEMBER_MISMATCH:'此浏览器已有另一位成员的会话，请使用该成员的独立浏览器入口。',
   PROJECT_NOT_ALLOWED:'当前成员不能进入这个作品。请选择有权限的作品。',
@@ -311,14 +311,14 @@ window.addEventListener('beforeunload',e=>{editor?.preserve();assistant?.preserv
 $('studio-export-buffer').onclick=()=>editor?.download();$('studio-reconnect').onclick=()=>boot();
 $('studio-new-project').onclick=()=>openProjectForm();$('studio-new-document').onclick=openDocumentForm;$('studio-new-episode').onclick=openEpisodeForm;$('studio-organize').onclick=openOrganization;
 // Session checks do not read model catalogs or dispatch work. Keep the reader
-// DOM and scroll position while observing access expiry.
+// DOM and scroll position while observing access changes.
 setInterval(async()=>{
   if(document.hidden||!session||state.current.status==='loading')return;
   const generation=bootEpoch,checkedSession=session,checkedPosition=state.current.position;
   const stillCurrent=()=>generation===bootEpoch&&session===checkedSession&&state.current.position===checkedPosition;
   try{const identity=await api.session();if(!stillCurrent())return;if(identity.actorId!==session.actorId){await boot();return;}
     const active=identity.projects.find(x=>x.projectId===state.current.position.projectId);
-    if(active?.expired||active?.invalid||(identity.authorityExpiresAt!==null&&identity.authorityExpiresAt<=Date.now()))throw Object.assign(Error('SESSION_EXPIRED'),{code:'SESSION_EXPIRED'});
+    if(active?.expired||active?.invalid)throw Object.assign(Error('SESSION_EXPIRED'),{code:'SESSION_EXPIRED'});
   }catch(error){if(stillCurrent()){editor?.preserve();assistant?.preserve();$('studio-expired').hidden=false;notice(messages[error.code]??error.message,true);}}
 },5000);
 setInterval(()=>{if(!document.hidden&&state.current.status==='ready'&&!assistant?.busy)assistant?.refresh().catch(e=>notice(e.message,true));},3000);

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
-import {resolve} from 'node:path';
+import {DatabaseSync} from 'node:sqlite';
+import {resolve,join} from 'node:path';
 import {setup} from './p0b-support.mjs';
 import {Core,newId} from '../src/core.mjs';
 import {canonical,hash} from '../src/contracts.mjs';
@@ -67,12 +68,13 @@ test('host interruption and restart keep unknown result; explicit recovery reads
   await next.invoke('startDiscussion',locator,s.e);assert.equal(s.counts().launches,1);
   const found=await next.invoke('recoverDiscussion',locator,s.e);assert.equal(found.assistantText,'找回原讨论回复');assert.equal(s.counts().recoveries,1);assert.equal(s.counts().launches,1);
 });
-test('late completion is retained after session expiry and is visible only after trusted reentry',async t=>{
-  const s=fixture(t),short=new Core(s.root,{members:s.members,confirm:()=>'',sessionLifetimeMs:250});
+test('late completion is retained after membership revocation and remains isolated',async t=>{
+  const s=fixture(t),short=new Core(s.root,{members:s.members,confirm:()=>''});
   const e={...s.e,session:short.openReviewSession(s.projectId,s.members[0].actorId)};
   const prepared=await s.service.invoke('prepareDiscussion',s.request,e);await s.service.invoke('startDiscussion',s.locator(prepared),e);
-  await new Promise(r=>setTimeout(r,300));s.handles[0].finish({status:'completed',nativeTurnId:'native-'+prepared.turn.turnId,assistantText:'会话到期后到达的原讨论',diagnostic:null});await new Promise(r=>setImmediate(r));
-  await assert.rejects(()=>s.service.invoke('readDiscussion',{projectId:s.projectId,objectId:s.document.objectId,threadId:prepared.thread.threadId},e),/SESSION_EXPIRED/);
+  const db=new DatabaseSync(join(s.root,s.projectId,'metadata.sqlite'));db.prepare('UPDATE review_members SET active=0 WHERE actor_id=?').run(s.members[0].actorId);db.close();s.handles[0].finish({status:'completed',nativeTurnId:'native-'+prepared.turn.turnId,assistantText:'会话到期后到达的原讨论',diagnostic:null});await new Promise(r=>setImmediate(r));
+  await assert.rejects(()=>s.service.invoke('readDiscussion',{projectId:s.projectId,objectId:s.document.objectId,threadId:prepared.thread.threadId},e),/INVALID_MEMBER_SESSION/);
+  s.core.openReviewSession(s.projectId,s.members[0].actorId);
   const value=await s.service.invoke('readDiscussion',{projectId:s.projectId,objectId:s.document.objectId,threadId:prepared.thread.threadId},s.e);assert.equal(value.turns[0].status,'completed');
 });
 test('HTTP application wiring preserves per-member discussion history and denies forged scope and permissions',async t=>{

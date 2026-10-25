@@ -86,8 +86,8 @@ test('workspace preserves pinned inputs and rejects stale saves, expiry and even
     db.exec('DROP TRIGGER fail_workspace');
     const saved=(await s.call('/api/save',payload)).result;assert.deepEqual(saved.inputs,base.inputs);
     assert.equal((await s.call('/api/save',{...payload,commandId:newId()})).error.code,'HEAD_CONFLICT');
-    db.exec('UPDATE review_sessions SET expires_at=0');
-    assert.equal((await s.call('/api/save',payload)).error.code,'SESSION_EXPIRED');
+    db.exec('UPDATE review_members SET active=0');
+    assert.equal((await s.call('/api/save',payload)).error.code,'INVALID_MEMBER_SESSION');
     assert.equal(s.query('branchObject',{branchId:s.branch,objectId:s.doc.objectId}).selection,s.original.revisionId);
   } finally {db.close();}
 });

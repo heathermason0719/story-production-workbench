@@ -15,7 +15,7 @@
 <button id="localReceive">接收为新候选 / 局部替换</button><p>传输失败可重试同一请求；刷新后先核对已接收候选。旧声音及旧采用保留。</p>
 <div id="localCandidates"></div></section>
 <section><h2>合成批次与授权</h2><select id="batch"></select><div id="targets"></div><p id="bounds"></p>
-<button id="delegate">委派所选需求</button><button id="authorize">授权本机生成</button><button id="start">开始 / 局部重做</button><button id="takeover">接管所选需求</button><button id="cancel">取消所选需求</button><div id="runs"></div></section>
+<button id="delegate" hidden>委派所选需求</button><button id="authorize" hidden>授权本机生成</button><button id="start">生成所选需求 / 局部重做</button><button id="takeover">接管所选需求</button><button id="cancel">取消所选需求</button><div id="runs"></div></section>
 <section><h2>候选并列比较</h2><p>先选中准确候选，再分别批准和采用；旧候选始终保留。</p><div id="candidates"></div></section>
 <dialog id="review"><h2>确认准确声音修订</h2><pre id="reviewText"></pre><button id="confirm">确认此决定</button><button id="dismiss">暂不确认</button></dialog>
 </main></body></html>

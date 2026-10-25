@@ -84,8 +84,8 @@ test('draft rejects spoofed sessions stale updates foreign sources and rolls bac
     for(const [type,p] of [['saveDraft',{...payload,expectedDraftVersion:2,text:'不得留下'}],['saveDraftVersion',{...s.scope,expectedDraftVersion:2}],['createDirection',{homeBranchId:s.branch,objectId:s.doc.objectId,sourceRevisionId:s.first.revisionId,name:'不得留下'}]]){
       assert.throws(()=>s.exec(type,p),/synthetic failure/);assert.deepEqual(facts(join(s.root,s.projectId)),before);
     }
-    db.exec('DROP TRIGGER fail_draft; UPDATE review_sessions SET expires_at=0');
-    assert.throws(()=>s.core.executeHumanRevision(c,s.session),{code:'SESSION_EXPIRED'});
+    db.exec('DROP TRIGGER fail_draft; UPDATE review_members SET active=0');
+    assert.throws(()=>s.core.executeHumanRevision(c,s.session),{code:'INVALID_MEMBER_SESSION'});
   }finally{db.close();}
 });
 

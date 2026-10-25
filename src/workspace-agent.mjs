@@ -27,7 +27,7 @@ export function workspaceAgent(core,projects) {
   if(!e.allowed)return `职责已停止：${e.mode} · ${e.reason.text}`;
   if(!grant||grant.controlHashes.find(h=>h.documentId===b.documentId)?.controlHash!==e.controlHash)return '控制已改变，旧计划不再有效；需要准确起点和新调用授权';
   if(control.history.some(r=>r.kind==='revokeProductionAuthorization'&&r.payload.authorizationId===p.authorizationId))return '调用授权已撤销';
-  if(grant.expiresAt<=Date.now())return '调用授权已到期';
+  if(grant.expiresAt!==null&&grant.expiresAt<=Date.now())return '调用授权已到期';
   if(w.status==='succeeded'&&(grant.derivation!=='within-scope'||!e.rule.actions.includes('derive')))return '未获连续派生许可；选择单轮或重新明确委派';
   const snapshot=q(b.projectId,'contextSnapshot',{snapshotId:b.snapshotId});
   for(const m of snapshot.request.materials){const state=q(b.projectId,'branchObject',{branchId:b.branchId,objectId:m.reference.documentId});
