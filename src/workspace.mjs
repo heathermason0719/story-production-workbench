@@ -19,6 +19,11 @@ import { validatePolicy } from './workspace-policy.mjs';
 import { createWorkspaceApplication, WRITING_API_VERSION } from './workspace-application.mjs';
 const allActions=['edit','organize','approveRevision','adoptRevision'];
 const resources={
+  '/studio':['../web/studio.html','text/html; charset=utf-8'],
+  '/studio.js':['../web/studio.js','text/javascript; charset=utf-8'],
+  '/studio-state.js':['../web/studio-state.js','text/javascript; charset=utf-8'],
+  '/studio-api.js':['../web/studio-api.js','text/javascript; charset=utf-8'],
+  '/studio.css':['../web/studio.css','text/css; charset=utf-8'],
   '/write':['../web/writing.html','text/html; charset=utf-8'],
   '/writing.js':['../web/writing.js','text/javascript; charset=utf-8'],
   '/writing-api.js':['../web/writing-api.js','text/javascript; charset=utf-8'],
@@ -50,6 +55,9 @@ const resources={
   '/workspace.js':['../web/workspace.js','text/javascript; charset=utf-8'],
   '/workspace.css':['../web/workspace.css','text/css; charset=utf-8']
 };
+
+// Fixed, audited vendor assets; no client-controlled filesystem path.
+for(const file of ['reset.css','layout.css','project-picker.css','workbench.css','main-agent.css','markdown.css','editor.css','agent-card.css','modal.css','forms.css','v1-additions.css','dark.css','markdown-it.min.js'])resources['/studio-vendor/'+file]=['../web/vendor/screenwriter-1.8.8/'+file,file.endsWith('.js')?'text/javascript; charset=utf-8':'text/css; charset=utf-8'];
 
 // Operator-launched local member-capability host. No arbitrary command, actor,
 // filesystem, SQL, session-minting or approval-token route is exposed.

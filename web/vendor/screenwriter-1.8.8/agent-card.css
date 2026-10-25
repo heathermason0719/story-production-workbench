@@ -1,0 +1,71 @@
+/* agent-card.css - sub-agent 卡片(主工作台底部抽屉) */
+.agent-drawer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+  max-height: 280px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+.agent-drawer.collapsed { max-height: 36px; overflow: hidden; }
+.agent-drawer-header {
+  height: 36px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  background: var(--bg-soft2);
+  font-size: 12px;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--border-soft);
+}
+.agent-drawer-cards {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  overflow-x: auto;
+  flex-wrap: wrap;
+}
+
+.agent-card {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  font-size: 12px;
+  min-width: 260px;
+  max-width: 320px;
+  flex-shrink: 0;
+}
+.agent-card.running { border-color: var(--success); box-shadow: 0 0 0 2px rgba(76,175,80,0.08); }
+.agent-card.error { border-color: var(--danger); background: #fff5f5; }
+.agent-card.complete { opacity: 0.85; }
+.agent-card-header {
+  padding: 8px 10px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.agent-card.running .agent-card-header { background: #f0f9f0; }
+.agent-status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+.agent-status-dot.queued { background: #999; }
+.agent-status-dot.running { background: var(--success); animation: pulse 1.5s infinite; }
+.agent-status-dot.complete { background: var(--primary); }
+.agent-status-dot.error { background: var(--danger); }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+.agent-name { font-weight: 600; font-size: 12px; }
+.agent-elapsed { font-size: 10px; color: var(--text-3); font-family: ui-monospace, monospace; }
+.agent-card-body { padding: 6px 10px; font-size: 11px; line-height: 1.5; max-height: 160px; overflow-y: auto; color: var(--text-2); }
+.agent-card-body .text-out { white-space: pre-wrap; color: var(--text-1); }
+.agent-card-body .thinking-line { color: var(--text-3); font-style: italic; }
+.agent-card-body .tool-line { color: var(--primary); font-family: ui-monospace, monospace; font-size: 10px; }
+.agent-card-body .err-line { color: var(--danger); font-family: ui-monospace, monospace; font-size: 10px; }
+.agent-card-footer {
+  padding: 6px 10px;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-3);
+}

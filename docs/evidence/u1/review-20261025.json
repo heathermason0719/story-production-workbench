@@ -1,0 +1,18 @@
+{
+  "schema": "studio-independent-review/v1",
+  "base": "be2f540f5a20b8ba6c3839107d288ad295ed5c5f",
+  "reviewedProductSha256": "a5af473fd1ebc65f04ab70b8c7b44a3b24364ee80fe9b9fb925f7cac47f00574",
+  "reviewer": "independent review_gate, read-only",
+  "findings": [
+    {
+      "priority": "P2",
+      "file": "web/studio.js",
+      "issue": "A late inspectSession error could overwrite successful trusted reentry.",
+      "status": "addressed",
+      "fix": "Fence success and failure by boot generation, session reference and position reference.",
+      "red": "development/browser-race-red.json",
+      "regression": "acceptance-20261025/results.json:lateSessionPollCannotRevokeReentry"
+    }
+  ],
+  "scopedRereview": "No remaining actionable findings. Independently checked stale responses after reentry/navigation and current expiry."
+}

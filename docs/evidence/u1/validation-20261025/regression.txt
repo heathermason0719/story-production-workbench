@@ -1,0 +1,185 @@
+TAP version 13
+# Subtest: navigation round trips exact project, Episode and historical revision across pages
+ok 1 - navigation round trips exact project, Episode and historical revision across pages
+  ---
+  duration_ms: 2.199241
+  type: 'test'
+  ...
+# Subtest: explicit locations are never replaced by member preferences or the first project
+ok 2 - explicit locations are never replaced by member preferences or the first project
+  ---
+  duration_ms: 0.386581
+  type: 'test'
+  ...
+# Subtest: ambiguous, malformed and orphaned deep links fail closed
+ok 3 - ambiguous, malformed and orphaned deep links fail closed
+  ---
+  duration_ms: 0.364258
+  type: 'test'
+  ...
+# (node:31138) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Actual bounded session expiry, trusted re-entry, revoked membership and insertion failure
+ok 4 - Actual bounded session expiry, trusted re-entry, revoked membership and insertion failure
+  ---
+  duration_ms: 1064.711856
+  type: 'test'
+  ...
+# Subtest: Workspace re-entry is single-use, expiring, bound to member and configured actions
+ok 5 - Workspace re-entry is single-use, expiring, bound to member and configured actions
+  ---
+  duration_ms: 1770.383075
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=32
+# Subtest: Expiry across a human confirmation rejects approval and re-entry never carries a pending grant
+ok 6 - Expiry across a human confirmation rejects approval and re-entry never carries a pending grant
+  ---
+  duration_ms: 2094.71648
+  type: 'test'
+  ...
+# (node:31139) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: direct v1 contract: drafts, immutable versions, exact forks and independent review share authority
+ok 7 - direct v1 contract: drafts, immutable versions, exact forks and independent review share authority
+  ---
+  duration_ms: 198.030524
+  type: 'test'
+  ...
+# Subtest: direct v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+ok 8 - direct v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+  ---
+  duration_ms: 48.833104
+  type: 'test'
+  ...
+# Subtest: http v1 contract: drafts, immutable versions, exact forks and independent review share authority
+ok 9 - http v1 contract: drafts, immutable versions, exact forks and independent review share authority
+  ---
+  duration_ms: 268.524794
+  type: 'test'
+  ...
+# Subtest: http v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+ok 10 - http v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+  ---
+  duration_ms: 73.198962
+  type: 'test'
+  ...
+# (node:31140) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: navigation observes an empty zero-Episode project without creating facts or granting actions
+ok 11 - navigation observes an empty zero-Episode project without creating facts or granting actions
+  ---
+  duration_ms: 159.033559
+  type: 'test'
+  ...
+# Subtest: navigation keeps duplicate names and legacy Documents distinct and opens the exact historical version
+ok 12 - navigation keeps duplicate names and legacy Documents distinct and opens the exact historical version
+  ---
+  duration_ms: 172.993991
+  type: 'test'
+  ...
+# Subtest: navigation filters project/all/exact Episode scopes and rejects explicit invalid targets without fallback
+ok 13 - navigation filters project/all/exact Episode scopes and rejects explicit invalid targets without fallback
+  ---
+  duration_ms: 450.440595
+  type: 'test'
+  ...
+# Subtest: navigation validates a writing direction against both its document and fixed home branch without exposing drafts
+ok 14 - navigation validates a writing direction against both its document and fixed home branch without exposing drafts
+  ---
+  duration_ms: 329.860401
+  type: 'test'
+  ...
+# Subtest: navigation keeps a direct proposal pending without inventing a Run and uses ordered review decisions
+ok 15 - navigation keeps a direct proposal pending without inventing a Run and uses ordered review decisions
+  ---
+  duration_ms: 297.605325
+  type: 'test'
+  ...
+# Subtest: navigation retains unknown, cancellation requested, late and failed attempts with exact runtime diagnostics
+ok 16 - navigation retains unknown, cancellation requested, late and failed attempts with exact runtime diagnostics
+  ---
+  duration_ms: 237.943796
+  type: 'test'
+  ...
+# Subtest: registered audiovisual, media, edit and reuse objects route by identity, never request JSON or names
+ok 17 - registered audiovisual, media, edit and reuse objects route by identity, never request JSON or names
+  ---
+  duration_ms: 8557.13775
+  type: 'test'
+  ...
+# Subtest: navigation includes local receipt candidates once and keeps read-only member mutations denied
+ok 18 - navigation includes local receipt candidates once and keeps read-only member mutations denied
+  ---
+  duration_ms: 401.563569
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=1880
+# Subtest: navigation never misclassifies another work line media target as an ordinary Document
+ok 19 - navigation never misclassifies another work line media target as an ordinary Document
+  ---
+  duration_ms: 331.996364
+  type: 'test'
+  ...
+# (node:31141) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: workspace saves authenticated immutable candidates and requires two explicit review decisions
+ok 20 - workspace saves authenticated immutable candidates and requires two explicit review decisions
+  ---
+  duration_ms: 226.288686
+  type: 'test'
+  ...
+# Subtest: workspace rejects unauthenticated/cross-origin clients, author spoofing and wrong project scope
+ok 21 - workspace rejects unauthenticated/cross-origin clients, author spoofing and wrong project scope
+  ---
+  duration_ms: 72.168215
+  type: 'test'
+  ...
+# Subtest: workspace review cancellation and changes while reading cannot authorize adoption
+ok 22 - workspace review cancellation and changes while reading cannot authorize adoption
+  ---
+  duration_ms: 97.650894
+  type: 'test'
+  ...
+# Subtest: workspace preserves pinned inputs and rejects stale saves, expiry and event failures without partial writes
+ok 23 - workspace preserves pinned inputs and rejects stale saves, expiry and event failures without partial writes
+  ---
+  duration_ms: 99.7116
+  type: 'test'
+  ...
+# Subtest: private workspace policy and browser surface enforce the operator boundary
+ok 24 - private workspace policy and browser surface enforce the operator boundary
+  ---
+  duration_ms: 63.040189
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=55
+# Subtest: workspace draft routes retain trusted author and reject arbitrary direction scopes
+ok 25 - workspace draft routes retain trusted author and reject arbitrary direction scopes
+  ---
+  duration_ms: 131.132825
+  type: 'test'
+  ...
+# (node:31142) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: native reentry renews expired open pages while old pending challenges stay invalid; restart preserves origin and facts only
+ok 26 - native reentry renews expired open pages while old pending challenges stay invalid; restart preserves origin and facts only
+  ---
+  duration_ms: 421.017703
+  type: 'test'
+  ...
+# Subtest: native startup refuses a live owner and reclaims a killed launcher lock without signalling any process
+ok 27 - native startup refuses a live owner and reclaims a killed launcher lock without signalling any process
+  ---
+  duration_ms: 4.770755
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11174.276018

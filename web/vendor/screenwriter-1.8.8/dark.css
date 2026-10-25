@@ -1,0 +1,181 @@
+/* dark.css - 深色模式 / body.dark 时生效
+   策略:大部分界面走 :root 变量 / 这里重定义深色调色板就自动适配 /
+   再针对那些硬编码浅色(白底 / 浅背景 / 深色主题代码块等)做定点覆盖。
+   v1.7.28 新增。 */
+
+body.dark {
+  --bg-page: #1b1c20;
+  --bg-card: #25262c;
+  --bg-soft: #2c2d34;
+  --bg-soft2: #33343c;
+  --border: #3a3b44;
+  --border-soft: #34353d;
+  --text-1: #e6e6e9;
+  --text-2: #aeaeb6;
+  --text-3: #8a8a94;
+  --text-4: #74747e;
+  --primary: #5b91dd;
+  --primary-hover: #74a3e6;
+  --success: #5cb860;
+  --warning: #f0a93b;
+  --danger: #ef5350;
+  --accent: #b3a472;
+  color-scheme: dark;
+}
+
+/* ===== 硬编码白底 / 浅底 → 深 ===== */
+body.dark #topbar { background: var(--bg-card); }
+body.dark .btn-secondary { background: var(--bg-soft); color: var(--text-1); border-color: var(--border); }
+body.dark .btn-secondary:hover { background: var(--bg-soft2); }
+body.dark .icon-btn { color: var(--text-2); }
+body.dark .icon-btn:hover { background: var(--bg-soft); }
+
+/* 输入控件 */
+body.dark input,
+body.dark textarea,
+body.dark select,
+body.dark .form-select,
+body.dark .form-input {
+  background: var(--bg-soft);
+  color: var(--text-1);
+  border-color: var(--border);
+}
+body.dark input::placeholder,
+body.dark textarea::placeholder { color: var(--text-4); }
+/* forms.css 的 .form-group input[type=text]{background:white} 特异性(0,2,1)高过 body.dark input(0,1,1)/
+   所以弹窗里的输入框文字变了但底没变(白底)。这里用同样带 .form-group + [type] 的选择器盖回去。 */
+body.dark .form-group input[type="text"],
+body.dark .form-group input[type="number"],
+body.dark .form-group input[type="password"],
+body.dark .form-group input[type="email"],
+body.dark .form-group textarea,
+body.dark .form-group select { background: var(--bg-soft); color: var(--text-1); border-color: var(--border); }
+
+/* 主 agent 我方气泡:.msg-user 硬编码 #e7f0fc 浅蓝(assistant 用 var(--bg-card) 已自适应 / 所以只有我方漏)*/
+body.dark .msg-user { background: #243b57; }
+
+/* 分集大纲/剧本"分段生成"高亮框:内联 #fef9c3 浅黄 / 走 var(--seg-box-bg) fallback 覆盖成深琥珀 */
+body.dark { --seg-box-bg: #3a3520; }
+
+/* 主 agent 回复气泡里的工具调用小标签:.tool-pill 硬编码 #f0eee2 浅底(字是 var(--text-2) 已自适应)/ 错误态 #ffeaea 浅红 */
+body.dark .tool-pill { background: var(--bg-soft2); }
+body.dark .tool-pill.error { background: #3a2020; }
+body.dark .checkbox-option:hover { background: rgba(255,255,255,0.06); }
+
+/* 卡片 / 面板 / 弹窗 通用白底 */
+body.dark .modal-content,
+body.dark .card,
+body.dark .panel,
+body.dark .agent-card,
+body.dark .vmod-version-row,
+body.dark .rv-card { background: var(--bg-card); }
+body.dark .modal-overlay { background: rgba(0,0,0,0.6); }
+
+/* notice / 提示条(原来是浅黄底) */
+body.dark .notice { background: rgba(240,169,59,0.12); color: var(--text-2); }
+
+/* ===== markdown.css 硬编码了 body 文字 #2a2a2a / 标题 #1a1a1a / h2 下边框 #eee =====
+   reader 那边我用 .reader-body 盖过了 / 但概览页等用 .markdown-body(不带 .reader-body)的地方
+   还是暗字暗底 + 浅边框 / 这里统一盖 */
+body.dark .markdown-body { color: var(--text-1); }
+body.dark .markdown-body h1, body.dark .markdown-body h2, body.dark .markdown-body h3,
+body.dark .markdown-body h4, body.dark .markdown-body h5, body.dark .markdown-body h6 { color: var(--text-1); }
+body.dark .markdown-body h1 { border-bottom-color: var(--border); }
+body.dark .markdown-body h2 { border-bottom-color: var(--border); }
+body.dark .markdown-body a { color: var(--primary); }
+body.dark .markdown-body strong, body.dark .markdown-body b { color: var(--text-1); }   /* 之前漏了 / 加粗值(如"90")成 #1a1a1a 暗字暗底 */
+body.dark .markdown-body del { color: var(--text-3); }
+body.dark .markdown-body hr { background: var(--border); }   /* markdown.css 是 background:#e0ddd0 不是 border */
+
+/* ===== markdown 渲染(reader 内容)===== */
+/* blockquote / 引用 */
+body.dark .markdown-body blockquote,
+body.dark .reader-body.editable blockquote {
+  background: rgba(91,145,221,0.08);
+  color: var(--text-2);
+}
+/* 行内 code */
+body.dark .markdown-body code {
+  background: var(--bg-soft2);
+  color: #e0907f;
+}
+body.dark .reader-body.editable code {
+  background: var(--bg-soft2);
+  color: #e0907f;
+}
+/* ``` 代码块:只要"底框(box)+ 文字颜色"/ 块里的文字本身不要再叠背景色(Leo 明确要求)
+   坑:上面 `body.dark .reader-body.editable code` 的底色会被 pre 里的 code 继承(特异性比浅色模式的 pre code 透明规则高)
+   → 块里每段文字都顶一层底色 = 花的。这里把 pre 里的 code 强制透明 / 用 pre 自己的底框就够了。 */
+body.dark .reader-body.editable pre code,
+body.dark .markdown-body pre code { background: transparent; color: inherit; }
+/* markdown.css 本来就是深底浅字 / 深色下只调和谐一点 */
+body.dark .markdown-body pre { background: #15161a; color: #d4d4d8; }
+/* reader 里的 ``` 块:底框(深底)+ 边框 / 文字用 --text-1 / 不叠底色 */
+body.dark .reader-body.editable pre { border-color: var(--border); }
+
+/* ===== agent 卡片状态色(原来浅底)===== */
+body.dark .agent-card.error,
+body.dark .agent-card.v3.error { background: rgba(239,83,80,0.10); }
+body.dark .agent-card.running .agent-card-header { background: rgba(92,184,96,0.10); }
+body.dark .agent-card.v3.partial { background: rgba(240,169,59,0.12); }
+body.dark .interrupt-btn { background: rgba(240,169,59,0.18); color: #f0c070; border-color: var(--warning); }
+
+/* ===== 表格 ===== */
+body.dark .markdown-body table th,
+body.dark .reader-body.editable table th { background: var(--bg-soft2); }
+body.dark .markdown-body table td,
+body.dark .markdown-body table th,
+body.dark .reader-body.editable table td,
+body.dark .reader-body.editable table th { border-color: var(--border); }
+
+/* ===== 选中高亮 / hover(黑色叠加在深底上看不见 → 换成白色微叠加)===== */
+body.dark .outline-item:hover,
+body.dark .vmod-version-row:hover,
+body.dark .adapt-source-row:hover { background: rgba(255,255,255,0.05); }
+body.dark .is-selected,
+body.dark .vmod-version-row.is-selected { background: rgba(91,145,221,0.16); }
+
+/* ===== 扫描发现的漏网白底 ===== */
+body.dark .icon-btn { background: transparent; }
+body.dark .module-header { background: var(--bg-card); border-color: var(--border); }
+body.dark .reader-toolbar { background: var(--bg-card); border-color: var(--border); }
+/* reader 阅读/编辑主面板 —— Leo 主要盯的地方 / 必须深底浅字 */
+body.dark .reader-body { background: var(--bg-page); color: var(--text-1); }
+body.dark .reader-raw { background: var(--bg-page); color: var(--text-1); border-color: var(--border); }
+/* 模块/版本视图的各种白底子面板兜底 */
+body.dark .vmod-reader-area,
+body.dark .vmod-versions,
+body.dark .vmod-outline-area,
+body.dark .module-area,
+body.dark .view-container,
+body.dark #view-container,
+body.dark .wb-center,
+body.dark .wb-center-wrap { background: var(--bg-page); }   /* .wb-center/.wb-center-wrap 硬编码 #fffefa 白底 / 概览页本体 */
+/* 顶部 tab 条 —— 真实类名是 .wb-tabs-row / 它 background 硬编码了浅色渐变 / 之前我写错类名(.module-tabs)等于没改 */
+body.dark .wb-tabs-row { background: var(--bg-soft); border-bottom-color: var(--border); }
+body.dark .wb-tab { color: var(--text-2); }
+body.dark .wb-tab:hover { background: rgba(255,255,255,0.05); color: var(--text-1); }
+body.dark .wb-tab.active { background: var(--bg-card); color: var(--primary); }
+body.dark .wb-tab-sep { background: var(--border); }
+
+/* ===== 滚动条(layout.css 全局 thumb 硬编码 #d4d0c4 浅色 / 深色下所有滚动条成"浅色条")===== */
+body.dark ::-webkit-scrollbar-thumb { background: #4a4b55; }
+body.dark ::-webkit-scrollbar-thumb:hover { background: #5a5b66; }
+body.dark ::-webkit-scrollbar-track { background: transparent; }
+body.dark ::-webkit-scrollbar-corner { background: transparent; }
+body.dark * { scrollbar-color: #4a4b55 transparent; }   /* firefox */
+/* tabs 行的横向滚动条:webkit 部分样式化会用系统默认浅色渲染 / 深色下不论怎么调色都显成浅条 /
+   直接藏掉(滚轮/触控板照样能滚 / Leo 宽屏本来也不溢出) */
+body.dark .wb-tabs-row::-webkit-scrollbar { display: none; }
+body.dark .wb-tabs-row { scrollbar-width: none; }
+
+/* 试聊弹窗(agent-manager)/ v1.7.32 / 黄色提示条 + 角色气泡硬编码浅色 → 深 /
+   结构件(历史区/状态条/输入框/标签)已走主题变量、自动适配 / 不用在这覆盖 */
+body.dark .agent-chat-note { background: #3a3414; border-left-color: #9c7e1f; color: #e6d28a; }
+body.dark .agent-chat-msg--user     { background: #243b57; }   /* 同主 agent .msg-user */
+body.dark .agent-chat-msg--tool     { background: var(--bg-soft2); }
+body.dark .agent-chat-msg--thinking { background: #2e2640; }
+body.dark .agent-chat-msg--error    { background: #3f2120; }
+/* assistant 气泡走 var(--bg-card) 已自适应 / 不覆盖 */
+
+/* ws 状态点 / version badge 等小元素继承变量即可 / 不单独处理 */

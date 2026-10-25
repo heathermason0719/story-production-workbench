@@ -1,0 +1,9 @@
+Screenwriter Workbench v1.8.8
+Author: Leo + Claude
+Source: workbench-source-lab/screenwriter_workbench_v1.8.8
+The source package.json declares MIT. No separate license file was supplied.
+These CSS files are copied byte-for-byte; changes live in ../../studio.css.
+markdown-it 14.1.0 retains its upstream MIT notice in the minified file.
+Full upstream license: LICENSE-markdown-it.txt
+https://raw.githubusercontent.com/markdown-it/markdown-it/14.1.0/LICENSE
+Layout and interaction adaptations are attributed in studio.js.

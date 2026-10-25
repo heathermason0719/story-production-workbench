@@ -1,0 +1,79 @@
+{
+  "source": "screenwriter_workbench_v1.8.8",
+  "declaredLicense": "MIT",
+  "author": "Leo + Claude",
+  "files": [
+    {
+      "source": "client/css/reset.css",
+      "target": "web/vendor/screenwriter-1.8.8/reset.css",
+      "sha256": "20a64d9c664ad73d6716924f28b14166e886e8c54d3eeca1ac23fc3d14e06077"
+    },
+    {
+      "source": "client/css/layout.css",
+      "target": "web/vendor/screenwriter-1.8.8/layout.css",
+      "sha256": "db0c520388cf5276e56ba7812b4626e401703573a8da35163863edf505f21f1f"
+    },
+    {
+      "source": "client/css/project-picker.css",
+      "target": "web/vendor/screenwriter-1.8.8/project-picker.css",
+      "sha256": "4c12e9eb1a96a4d97dfacc02e03e77994ac4640ff8c4df499c41926443027c8d"
+    },
+    {
+      "source": "client/css/workbench.css",
+      "target": "web/vendor/screenwriter-1.8.8/workbench.css",
+      "sha256": "2c54a0da55823e96021e1d751d0f014d49127a561aead1c816c5c58f7af83d2e"
+    },
+    {
+      "source": "client/css/main-agent.css",
+      "target": "web/vendor/screenwriter-1.8.8/main-agent.css",
+      "sha256": "eeff58b032e057ff73417cf455f628d5286fd04f76a0587def6aeb6642313e0c"
+    },
+    {
+      "source": "client/css/markdown.css",
+      "target": "web/vendor/screenwriter-1.8.8/markdown.css",
+      "sha256": "4b18dcfe06b5c4bc0b225c96a955756afb2b23bf9351be9da9873ed924ea2e16"
+    },
+    {
+      "source": "client/css/editor.css",
+      "target": "web/vendor/screenwriter-1.8.8/editor.css",
+      "sha256": "001ef0aea3e4cf25fc09bdaf20d70260283016dac47f25eafb87929f633f406e"
+    },
+    {
+      "source": "client/css/agent-card.css",
+      "target": "web/vendor/screenwriter-1.8.8/agent-card.css",
+      "sha256": "21a8b708437f62b19aee4515dd7f950d3884a9a3c1fec3e7da6249a2412adc47"
+    },
+    {
+      "source": "client/css/modal.css",
+      "target": "web/vendor/screenwriter-1.8.8/modal.css",
+      "sha256": "5f541e5d7ff461137957ad3ce5a7a7fa75b31c3de66355b1709462346bcbc79e"
+    },
+    {
+      "source": "client/css/forms.css",
+      "target": "web/vendor/screenwriter-1.8.8/forms.css",
+      "sha256": "9d903b9b90c2dd35c8e184103a12966068a6764403c1dff6a23e98b71badca05"
+    },
+    {
+      "source": "client/css/v1-additions.css",
+      "target": "web/vendor/screenwriter-1.8.8/v1-additions.css",
+      "sha256": "89d39a6f809c06b368acd31140cb1f63b07ad2b872ac14d7a79a6c074db7b2ac"
+    },
+    {
+      "source": "client/css/dark.css",
+      "target": "web/vendor/screenwriter-1.8.8/dark.css",
+      "sha256": "0b904e3733c7f6b0b92f3a9387a11470c585f7cd3fd68b11047a583f9d16dc74"
+    },
+    {
+      "source": "client/vendor/markdown-it.min.js",
+      "target": "web/vendor/screenwriter-1.8.8/markdown-it.min.js",
+      "sha256": "38c70a1e7ca91ab40e2d9e6e60129851a717ed1c7d4acbbdd41bf9503791cf68"
+    }
+  ],
+  "adaptedInteractions": [
+    "client/js/views/workbench.js: persistent shell and attachSplitter",
+    "client/js/main.js: theme toggle",
+    "client/js/views/project-picker.js: project cards",
+    "client/js/views/versioned-module.js: version reader composition",
+    "client/js/components/reader.js: reading toolbar and outline"
+  ]
+}

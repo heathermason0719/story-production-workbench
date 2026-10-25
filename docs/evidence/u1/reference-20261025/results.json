@@ -1,0 +1,214 @@
+{
+  "schema": "studio-reference/v1",
+  "simulation": true,
+  "frontend": [
+    {
+      "file": "css/agent-card.css",
+      "sha256": "21a8b708437f62b19aee4515dd7f950d3884a9a3c1fec3e7da6249a2412adc47"
+    },
+    {
+      "file": "css/dark.css",
+      "sha256": "0b904e3733c7f6b0b92f3a9387a11470c585f7cd3fd68b11047a583f9d16dc74"
+    },
+    {
+      "file": "css/editor.css",
+      "sha256": "001ef0aea3e4cf25fc09bdaf20d70260283016dac47f25eafb87929f633f406e"
+    },
+    {
+      "file": "css/forms.css",
+      "sha256": "9d903b9b90c2dd35c8e184103a12966068a6764403c1dff6a23e98b71badca05"
+    },
+    {
+      "file": "css/layout.css",
+      "sha256": "db0c520388cf5276e56ba7812b4626e401703573a8da35163863edf505f21f1f"
+    },
+    {
+      "file": "css/main-agent.css",
+      "sha256": "eeff58b032e057ff73417cf455f628d5286fd04f76a0587def6aeb6642313e0c"
+    },
+    {
+      "file": "css/markdown.css",
+      "sha256": "4b18dcfe06b5c4bc0b225c96a955756afb2b23bf9351be9da9873ed924ea2e16"
+    },
+    {
+      "file": "css/modal.css",
+      "sha256": "5f541e5d7ff461137957ad3ce5a7a7fa75b31c3de66355b1709462346bcbc79e"
+    },
+    {
+      "file": "css/project-picker.css",
+      "sha256": "4c12e9eb1a96a4d97dfacc02e03e77994ac4640ff8c4df499c41926443027c8d"
+    },
+    {
+      "file": "css/reset.css",
+      "sha256": "20a64d9c664ad73d6716924f28b14166e886e8c54d3eeca1ac23fc3d14e06077"
+    },
+    {
+      "file": "css/v1-additions.css",
+      "sha256": "89d39a6f809c06b368acd31140cb1f63b07ad2b872ac14d7a79a6c074db7b2ac"
+    },
+    {
+      "file": "css/workbench.css",
+      "sha256": "2c54a0da55823e96021e1d751d0f014d49127a561aead1c816c5c58f7af83d2e"
+    },
+    {
+      "file": "js/chat-page.js",
+      "sha256": "d52b934eec182743122ffd99093e63cc5b799c0cba7849a87abb3b2fb75fb29b"
+    },
+    {
+      "file": "js/components/agent-card.js",
+      "sha256": "1bca56bbc60e823b68d7097dfbd242b934e1a973133eef4d339140520874e14d"
+    },
+    {
+      "file": "js/components/agent-chat.js",
+      "sha256": "1db2d410f89c2ea4a6e364287f8ab4f3272ca3c67cdf016eda430eae2112e056"
+    },
+    {
+      "file": "js/components/agent-panel.js",
+      "sha256": "9460520cab69389176dcef4ca9035471f319c968289302c96aae9a341a3757ae"
+    },
+    {
+      "file": "js/components/annotator.js",
+      "sha256": "aedea6326a9b7029a663716fee4282b3e6e94f69a4958f2663642d4e4cb094b5"
+    },
+    {
+      "file": "js/components/filetree.js",
+      "sha256": "e5aaf62e4165047733ca943eef34b8d9ced6c63ff5764029e57ba8574ee6fb2a"
+    },
+    {
+      "file": "js/components/global-settings.js",
+      "sha256": "f4db06f98a5c63c923cc68601a34791e48ceccf0cfff552d9bae1d39bab654df"
+    },
+    {
+      "file": "js/components/main-agent-panel.js",
+      "sha256": "0ed6616c95ec87328c8ab3e8a4f1ad86a4e98c790b2d7ae5a74f964abe1f0dca"
+    },
+    {
+      "file": "js/components/outline.js",
+      "sha256": "e7c8ffa5ea219787413f8882e01258020037cd5564f68454c1897b3030db1577"
+    },
+    {
+      "file": "js/components/prompt-editor.js",
+      "sha256": "2056299e3b610a491d64fd661153501f47ef2f4423830a65b3d3779d6e56c8f9"
+    },
+    {
+      "file": "js/components/reader.js",
+      "sha256": "c31966e40b3dc1dc95960748e8789a94c5bfe6c6a605844baf3569727e9879d3"
+    },
+    {
+      "file": "js/components/review-runner.js",
+      "sha256": "2ac5a66dece1198237b2fb3d8e1a435ba00c70b36b72986e58b693f9b45dcfe1"
+    },
+    {
+      "file": "js/components/room-runner.js",
+      "sha256": "0a6fe36d6b53699cbf940fccc00fd4a2af3fa5a068f08f9bdfe8d3c06e8e9a89"
+    },
+    {
+      "file": "js/components/selector.js",
+      "sha256": "339631dab952359e9749e9655a62dc7a6ee919b6b16892fecb1717271552953d"
+    },
+    {
+      "file": "js/components/uploader.js",
+      "sha256": "9a3fdf8bb1a9bfdb1aac1973f77ece1cf25821ce2f0bce79f4b24ab8ab12f37f"
+    },
+    {
+      "file": "js/lib/api.js",
+      "sha256": "fd19a81942fbc964d42bfcbb497aaffd19754b6a7d2fc8ddbbc6bdf437a5463c"
+    },
+    {
+      "file": "js/lib/channels.js",
+      "sha256": "6170b51ad6a2d83a0081bb76f29beac7df8053017c5fe50bd75f57cc84f46d78"
+    },
+    {
+      "file": "js/lib/debug-log.js",
+      "sha256": "8548d159bfaea9aefe51fcb9b7ae2115cd096ef5fbef66b5ae4084d258c54d34"
+    },
+    {
+      "file": "js/lib/modal.js",
+      "sha256": "3eb87e24ac6730851cd28313cc36d7c840026bd0480c098e5e1a115546664b5e"
+    },
+    {
+      "file": "js/lib/router.js",
+      "sha256": "17ed50d11c79b6aad0dbff4dc3065440264d8fdcdfc6ce7baa2434d6dbf7be5e"
+    },
+    {
+      "file": "js/lib/run-tracker.js",
+      "sha256": "471090d25b80e5750bc10ae8211c872d10629eb7a0a3f5fa49e0738917167cbd"
+    },
+    {
+      "file": "js/lib/state.js",
+      "sha256": "ec181d35eccd96d987b0b53fd6523898d7e978a13e9368505fb20571c5fa65e2"
+    },
+    {
+      "file": "js/lib/utils.js",
+      "sha256": "d06a38af897baf8c83d67b713fb925823fd9df4c8ca5dfc2e55cd2605615f011"
+    },
+    {
+      "file": "js/lib/ws-client.js",
+      "sha256": "0708f070d69586f247d4182d9c19da131c62465f5c60e4ba65f07e2f8cfc8404"
+    },
+    {
+      "file": "js/main.js",
+      "sha256": "e57f87f27b600b5210dc8dd5591419a9daed4efccf526b3d334d1d64b8933ce5"
+    },
+    {
+      "file": "js/views/agent-manager.js",
+      "sha256": "3544aee1eee21f7cdaa8210e2be3ec517f982083060fe00a773d9d9adbc160ce"
+    },
+    {
+      "file": "js/views/agent-templates.js",
+      "sha256": "31ac268cf8e909fe220c1925254f1f35707ed02d93ed0ac1bed6f8fbecbe7a09"
+    },
+    {
+      "file": "js/views/automation.js",
+      "sha256": "b823e68cb29580fe15d8608c6eb467b4797b2143dcf3d64cfd67d908d8d64e66"
+    },
+    {
+      "file": "js/views/modules.js",
+      "sha256": "fa48908ec260b817d33c28b6a1cdf4622ec7562b53aecb7d3de9d5ee061153ab"
+    },
+    {
+      "file": "js/views/project-picker.js",
+      "sha256": "a25af6a5f9530c71e73dcbe137a045d2e82f804d213d32d4c067fe469a7eabaf"
+    },
+    {
+      "file": "js/views/reference.js",
+      "sha256": "1a95368b38a1f2b15a9e56a46169d47d933012ecfc7520198e5e68d807f54c19"
+    },
+    {
+      "file": "js/views/reviews-manager.js",
+      "sha256": "d8ea37510e7fbca169c74c6b95d6d9b3024810d7bd99f26621e2a7dd844f80ee"
+    },
+    {
+      "file": "js/views/shared-docs-view.js",
+      "sha256": "d8b24726f42b96018016f406e5eaab94117af7dd1c935d8796f2267dcf64beab"
+    },
+    {
+      "file": "js/views/versioned-module.js",
+      "sha256": "3f5b73cdeb9e6570179c552f8724bfb0daa14b6278c763c9950882e6b8f91b51"
+    },
+    {
+      "file": "js/views/workbench.js",
+      "sha256": "0719cb8e48384fd2f61a05daf49e7ba21f9026224963a5832547527b2b0e7c38"
+    },
+    {
+      "file": "vendor/diff.min.js",
+      "sha256": "c9bd9f7442db093c796b51b62ae199b619c158fd761a4ca9ac85da58a8024b8c"
+    },
+    {
+      "file": "vendor/markdown-it.min.js",
+      "sha256": "38c70a1e7ca91ab40e2d9e6e60129851a717ed1c7d4acbbdd41bf9503791cf68"
+    }
+  ],
+  "frontendUnmodified": true,
+  "gates": {
+    "originalPickerAndScriptBothThemes": true
+  },
+  "chrome": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/156.0.8078.48",
+    "revision": "@d0c02bfad08ec92a6ffcf989e53cd995e6381a4c",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "jsVersion": "15.6.75.19"
+  },
+  "ok": true
+}

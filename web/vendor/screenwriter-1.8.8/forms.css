@@ -1,0 +1,97 @@
+/* forms.css */
+.form-group { margin-bottom: 16px; }
+.form-group:last-child { margin-bottom: 0; }
+.form-group label { display: block; font-size: 12px; color: var(--text-2); margin-bottom: 6px; font-weight: 500; }
+.form-group .form-help { font-size: 11px; color: var(--text-3); margin-top: 4px; }
+.form-group input[type="text"], .form-group input[type="number"], .form-group textarea, .form-group select {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: white;
+  font-family: inherit;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+.form-group textarea { resize: vertical; min-height: 80px; }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(44, 90, 160, 0.1);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.form-row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+.radio-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.radio-option input { cursor: pointer; }
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px;
+  background: var(--bg-soft);
+}
+.checkbox-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 4px;
+  border-radius: 3px;
+}
+.checkbox-option:hover { background: white; }
+
+/* 列表项卡片(用在 agent / 必读 管理页)*/
+.list-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.list-card-info { flex: 1; min-width: 0; }
+.list-card-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.list-card-meta { font-size: 11px; color: var(--text-3); margin-bottom: 4px; }
+.list-card-desc { font-size: 12px; color: var(--text-2); line-height: 1.6; word-wrap: break-word; }
+.list-card-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.list-card-actions .btn-sm { padding: 4px 10px; font-size: 11px; }
+
+/* 表头操作 */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.section-header h2 { font-size: 18px; font-weight: 600; }
+.section-header .section-desc { font-size: 12px; color: var(--text-3); margin-top: 4px; }

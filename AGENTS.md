@@ -4,7 +4,21 @@
 
 正式方向以[PROJECT](docs/PROJECT.md)和[DECISIONS A26](docs/DECISIONS.md#a26-统一工作台与参考软件驱动的前端重建)为准：编剧工作台v1.8.8为主要UI/UX基准，整合短剧生成工作台v2.3.5.4制作功能，保留同一领域核心与现有业务能力。前端工作先读[现行功能地图](docs/product-design.md#统一工作台功能接入地图)和[U1/U2合同](docs/delivery.md#统一工作台-u-施工路线)；旧四空间原型路线为历史参考，不再要求先重做总体研究/独立原型或完成AR-02～04。
 
-U0只做主仓文档准备；没有施工新前端或迁移/清理授权。后续按当前任务授权逐包接入，允许有依据的最小后端增量，不破坏作品/版本/人审/授权语义。不得改写旧工程结论或沿用历史真实调用额度。U路线运行物统一在`tmp/u1/`、`tmp/u2/`等对应父目录，可共享验收在`docs/evidence/u1/`、`docs/evidence/u2/`新结果目录；U0检查放`tmp/u0/`。拟新增脚本须实际实现后登记命令，不把计划里的命令称为已可运行。
+U0文档准备已结束；U1增加`/studio`只读外壳，默认仍从`/write`进入。U2及后续按当前任务授权逐包接入，允许有依据的最小后端增量，不破坏作品/版本/人审/授权语义。不得改写旧工程结论或沿用历史真实调用额度。U路线运行物统一在`tmp/u1/`、`tmp/u2/`等对应父目录，可共享验收在`docs/evidence/u1/`、`docs/evidence/u2/`新结果目录；U0检查放`tmp/u0/`。拟新增脚本须实际实现后登记命令，不把计划里的命令称为已可运行。
+
+## U1 外壳的复用与验证
+
+`web/vendor/screenwriter-1.8.8/`保存原样CSS及markdown-it；来源与散列见`docs/evidence/u1/reuse.json`，许可声明见该目录`NOTICE.txt`。视觉适配放`web/studio.css`，不修改供体或vendor副本。`studio-api.js`只组合既有读取；不使用`readWritingState`或模型目录刷新。偏好仅保存成员隔离的布局与准确位置，正文不入localStorage。制作对象按导航登记类型识别。
+
+```sh
+node --test tests/studio-state.test.mjs tests/studio-api.test.mjs
+node docs/evidence/u1/browser.mjs <新的结果目录>
+python3 -B docs/evidence/u1/reference-server.py <tmp/u1/内的新运行目录>
+node docs/evidence/u1/reference.mjs <上条输出的本机URL> <新的结果目录> <同一运行目录>
+node docs/evidence/u1/native.mjs <tmp/u1/内的新私有结果目录> --native [--open]
+```
+
+browser使用临时合成Core和独立Chrome，故障注入覆盖慢响应、会话重入与隔离，不调用模型；reference-server只复制已隔离模拟器和原版前端到新目录，不启动供体后端。native须当前授权，读取本机既有作品、正文和运行状态并核对事实/字节不变；截图与明细仅写忽略的`tmp/u1/`，`--open`另在真实Chrome打开已有工作台并保留服务。新增script不授权真实调用、新建作品或将私有明细提交。Chrome宿主权限要求同既有验收；check仅增加三份新客户端模块语法检查。相关回归与smoke依U1合同，不重复无关旧组合压力。
 
 ## AR-01 写作入口与验证
 

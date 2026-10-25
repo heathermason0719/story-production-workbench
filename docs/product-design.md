@@ -1,21 +1,21 @@
 # AI 影视创作工作台总体产品设计书
 
-**现行方向：统一工作台。** 用户实际体验后已正式确定：编剧工作台 v1.8.8 是主要 UI/UX 基准，短剧生成工作台 v2.3.5.4 提供制作功能参考；同一工作台连续承载编剧、制作、声音、素材和看片。目标以 [PROJECT](PROJECT.md)、[A26](DECISIONS.md#a26-统一工作台与参考软件驱动的前端重建) 为准，状态看 [CURRENT](CURRENT.md)，下一轮执行 [U1](delivery.md#u1-统一工作台外壳)。本轮仅做U0准备，未施工新前端。
+**现行方向：统一工作台。** 用户实际体验后已正式确定：编剧工作台 v1.8.8 是主要 UI/UX 基准，短剧生成工作台 v2.3.5.4 提供制作功能参考；同一工作台连续承载编剧、制作、声音、素材和看片。目标以 [PROJECT](PROJECT.md)、[A26](DECISIONS.md#a26-统一工作台与参考软件驱动的前端重建) 为准，状态看 [CURRENT](CURRENT.md)，外壳与编剧接入边界见 [U1/U2](delivery.md#统一工作台-u-施工路线)。
 
 ## 统一工作台体验基线
 
 主要参照W的[工作台布局](../../workbench-source-lab/screenwriter_workbench_v1.8.8/client/js/views/workbench.js)与[版本化内容面板](../../workbench-source-lab/screenwriter_workbench_v1.8.8/client/js/views/versioned-module.js)：作品选择后进入常驻外壳，顶部模块页签、左侧项目资料树、中部阅读/编辑/比较、右侧创作助手、底部可收起运行区；分栏可调整，同作品切页签不销毁助手与外壳。V的[制作界面](../../workbench-source-lab/duanju-gen-enterprise/frontend/app.js)贡献人物/地点/道具卡片、分集与镜头、素材挑选、批次和媒体结果操作，逐项进入这一外壳。
 
-这是交互基准，不要求复制供体的文件目录、固定集数、同名身份或生成即选用行为。短片保持零Episode，连载可按集工作；树中展示真实作品对象，名称可读而准确ID由系统携带。创作者围绕内容操作，版本、来源、范围和授权在需要判断时可见，不把Revision/Run编号变成日常输入。现有业务能力必须有接入位置；尚未接通的制作能力有明确状态和原入口，不用假成功按钮表示完成。
+优先复用W的实际布局、视觉样式和已验证交互，不从三栏概念重新设计。U1将原CSS保留在`web/vendor/screenwriter-1.8.8/`并以`studio.css`补只读及窄屏适配；版本区可收起，正文目录按需展开。供体的文件目录、固定集数、同名身份和生成即选用行为不随视觉复用继承。短片保持零Episode，连载可按集工作；树中展示真实作品对象，名称可读而准确ID由系统携带。创作者围绕内容操作，版本、来源、范围和授权在需要判断时可见，不把Revision/Run编号变成日常输入。现有业务能力必须有接入位置；尚未接通的制作能力有明确状态和原入口，不用假成功按钮表示完成。
 
 ## 统一工作台功能接入地图
 
-本表按当前源码核对；W/V编号对应既有[46项审计](audit.md#能力取舍清单)，用于覆盖追踪，不重做审计。**已接入**仅指现有页面可执行；**有基础**表示核心/API存在但新入口或完整能力未齐；**待建**不作实现承诺。所有行在新统一前端中都尚未接通。U1为外壳与只读接入，U2为编剧闭环，U后续表示按产品需求另包接入，不能解释成全部纳入U1。
+本表按当前源码核对；W/V编号对应既有[46项审计](audit.md#能力取舍清单)，用于覆盖追踪，不重做审计。**已接入**仅指现有页面可执行；**有基础**表示核心/API存在但新入口或完整能力未齐；**待建**不作实现承诺。新壳已接入的范围是作品/文档导航、准确保存版本只读与运行摘要；写入、可信人审、助手发起和制作操作仍按后续包接入。U1为外壳与只读接入，U2为编剧闭环，U后续表示按产品需求另包接入，不能解释成全部纳入U1。
 
 | 功能与参考覆盖 | 主仓现存源码 / 接口依据 | 当前边界与接入位置 |
 |---|---|---|
 | 作品选择、新建、原创/改编、项目隔离（W01；V05、V06） | [application](../src/workspace-application.mjs)：`listProjects/createProject/createDocument/createEpisode`；[provisioning](../src/project-provisioning.mjs) | 已接入`/write`。U1读作品与可选集，U2接新建；原创/改编组织资料，不建两套存储或自动猜项目 |
-| 模块页签、资料树、常驻助手、可调分栏（W03、W13；V26） | [navigation](../src/workspace-navigation.mjs)：`/api/navigation`；[writing adapter](../web/writing-api.js)、[原界面](../web/writing.js) | 有真实目录/位置投影，尚无统一常驻壳。U1接外壳和只读正文；制作不是另一套作品入口 |
+| 模块页签、资料树、常驻助手、可调分栏（W03、W13；V26） | [navigation](../src/workspace-navigation.mjs)：`/api/navigation`；[writing adapter](../web/writing-api.js)、[原界面](../web/writing.js) | U1已有`/studio`常驻壳和只读正文，使用同一真实目录/位置投影；制作不是另一套作品入口 |
 | 上传、资料/共享文档、旧格式桥接与增量导入（W02、W03、W16、W17；V01、V02、V03、V04） | [imports](../src/imports.mjs)、[legacy-parser](../src/legacy-parser.mjs)、[creation](../src/creation.mjs)；现有`createDocument/saveRevision` | U2可保存文字资料；P0c仅显式UTF-8/已支持格式预演与收据。有基础，通用DOCX/PDF提取、AI整理、旧视觉库/资产迁移及自由增量替换待建；原文与采用保全 |
 | 创意、设定总纲、分集大纲、剧本、分集阅读（W03、W06、W07） | [organization](../src/organization.mjs)、[application](../src/workspace-application.mjs)：`listDocuments/readReading/orderEpisode/organizeDocument` | U1按用途/集只读导航；U2接文稿组织。已有多文档与正式阅读；分段自动创作、长篇规划策略及唯一主剧本不能由页签推定已实现 |
 | 正文编辑、版本阅读/差异、另写一版、版本备注/批注（W04、W05） | [drafts](../src/drafts.mjs)、[collaboration](../src/collaboration.mjs)、[writing](../web/writing.js)：`saveDraft/retainVersion/forkFromRevision/readDocument` | U2接已有草稿/历史/比较/冲突；持久批注、版本命名归档与自动合并待建。供体current/文件版次不能替代准确Revision/Selection |

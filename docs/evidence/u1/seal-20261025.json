@@ -1,0 +1,143 @@
+{
+  "schema": "studio-u1-seal/v1",
+  "base": "be2f540f5a20b8ba6c3839107d288ad295ed5c5f",
+  "status": "engineering_passed",
+  "humanAcceptance": "pending_user_experience",
+  "boundary": "U1 only; default /write retained; no model, review, body writes, media backend or U2",
+  "requirements": {
+    "U1-01": [
+      "acceptance-20261025/results.json",
+      "comparison.html",
+      "reference-20261025/results.json"
+    ],
+    "U1-02": [
+      "acceptance-20261025/results.json",
+      "native-summary-20261025.json",
+      "validation-20261025/behavior.txt"
+    ],
+    "U1-03": [
+      "acceptance-20261025/results.json",
+      "review-20261025.json"
+    ],
+    "U1-04": [
+      "compat-write-20261025/results.json",
+      "compat-navigation-20261025/results.json",
+      "validation-20261025/regression.txt"
+    ],
+    "U1-05": [
+      "validation-20261025/behavior.txt",
+      "validation-20261025/regression.txt",
+      "validation-20261025/core-smoke.txt",
+      "validation-20261025/syntax.txt"
+    ]
+  },
+  "tests": {
+    "package": 5,
+    "related": 27,
+    "coreSmoke": 5,
+    "browserObservations": 18,
+    "actualProjects": 8,
+    "actualRuns": 10
+  },
+  "compatibilityReuse": {
+    "changedSinceWriteBrowser": [
+      "web/studio.js",
+      "tests/studio-api.test.mjs"
+    ],
+    "basis": "Only new studio polling and its AV behavior test changed; neither is loaded by /write or old UX-01 interrupted-deeplink. Final studio and native gates bind current source."
+  },
+  "preservation": {
+    "donors": {
+      "screenwriter_workbench_v1.8.8": 194,
+      "duanju-gen-enterprise": 54
+    },
+    "bytesModeMtimeUnchanged": true,
+    "historicalEvidenceFilesUnchanged": 3154,
+    "expectedIndexUpdate": [
+      "docs/evidence/README.md"
+    ],
+    "governanceHistoricalErrors": 137,
+    "newGovernanceErrors": 0,
+    "baseline": "tmp/u1/baseline.json"
+  },
+  "filesSha256": {
+    "AGENTS.md": "72e23547e3c5c7cc9d52080dac04d7d670ac1c70ec9345e54f93afc5127e183c",
+    "README.md": "c17edd56d716b5ef8909b9c06cdece1f2f3d51db28142567d09a9c44ab7f74e8",
+    "docs/CURRENT.md": "59e136b429a13b822d9e7a70d9155ba17cd59d683ff2edeb2bd5c321e17db168",
+    "docs/architecture.md": "1884b892864a31a6a0158d5733baed644e6b2dd61756f66a8733e9b15f58f80b",
+    "docs/delivery.md": "42afe7153b611d5432951f762c8be875adcf28a208507f62b190facfaba237bd",
+    "docs/evidence/README.md": "fdc76fd97eb670561d640fd98cfb48664b4050be5e9afe4ed9471ac27be5ad5a",
+    "docs/evidence/u1/acceptance-20261025/01-projects-light.png": "810962e671521d431edbf5b4150ead57c30e80852b42dea306215c2549393964",
+    "docs/evidence/u1/acceptance-20261025/02-reader-light-1440.png": "c6bbbd66a1fe1164de70bfcda166201182e3ae643fd70ad7273209c59c659d6b",
+    "docs/evidence/u1/acceptance-20261025/03-reader-dark-1440.png": "5ad0f279271e7d084814448b45d73bb1ef3cefcbbfad1d35b9629f3ee6e5ebc9",
+    "docs/evidence/u1/acceptance-20261025/04-splitters-drawer-1280.png": "ccf880af44b1918a642edff5246b2ec8a7f805d078f265e7dc2b66957b6ea967",
+    "docs/evidence/u1/acceptance-20261025/05-production-entry.png": "c93ccd90513e5457d8a100501b621dc1048618026a43b54a4d0aad39b4af04f0",
+    "docs/evidence/u1/acceptance-20261025/06-empty-zero-episode.png": "509124c04c32cf17ff28e585027e987092129cd35d523d291db3803797c0f7a9",
+    "docs/evidence/u1/acceptance-20261025/07-narrow-reader.png": "723cbe7bca7831047086d03862bfc2c932f6926c814b63a340e1223cead0cf3d",
+    "docs/evidence/u1/acceptance-20261025/08-narrow-assistant.png": "0d91db708130a8d11fc7839f0c84f9bb31d61b42be7acef3adbdb5485bba6fd4",
+    "docs/evidence/u1/acceptance-20261025/09-expired-session.png": "f7723f27fa97045dc11e5e746ebebef2efe85377c6a152c54ad00ac084a46963",
+    "docs/evidence/u1/acceptance-20261025/results.json": "09c7286d5e0e3c14b9a4a55e97076e026d80a64f3b491bac194c35ccd80d1ee3",
+    "docs/evidence/u1/browser.mjs": "f6e0e4832d61f9ea39d05b113896f73e8f7b1f7f51fc826002be6b6fc0666ff9",
+    "docs/evidence/u1/comparison.html": "dc78a1b75d9687e272fe051fd72baff0d4ed21987eccabdfc1dbfdd7ad14acae",
+    "docs/evidence/u1/compat-navigation-20261025/interrupted-deeplink.png": "ecd33bc6f1cb006c07be02b49a6d1816aa88435a8b1e78be0578963a595614a3",
+    "docs/evidence/u1/compat-navigation-20261025/results.json": "3cb96eee9c8562d339e835d800d80a6a2576afe020464e31553c433c37af7a24",
+    "docs/evidence/u1/compat-navigation-20261025/retried-exact-deeplink.png": "90049762695eb1792161ed77d25b752075126f34442b60e2bb4deda8f347492b",
+    "docs/evidence/u1/compat-write-20261025/narrow-configuration.png": "3fc6fdadb72ce35e54d529966a56e0e4557e22f5949d984ced35cf07db0dca47",
+    "docs/evidence/u1/compat-write-20261025/results.json": "be1c988915a518e6dd0f9656653e5f7b13817fc1a7dac6c40ac82d2d86bed016",
+    "docs/evidence/u1/compat-write-20261025/serial-alt-seven-models.png": "bb237eaf51ff9c9c62b5a77227c9e59a7ddf3fda6021f94e71a6ed4268334742",
+    "docs/evidence/u1/compat-write-20261025/serial-original-task-source.png": "0c2d63df4815a2afaf9897fa13a3dc8bdc27a6682118da0e34e0af540e312121",
+    "docs/evidence/u1/compat-write-20261025/short-alt-seven-models.png": "c164456e8ace0a39d558bd40efd40b469580e9b808ecc0d517b11fd25add6db9",
+    "docs/evidence/u1/compat-write-20261025/short-original-task-source.png": "f7e924807375117a1c410b11f6ebcaf248c780ffb60cffaacc780e4f81783413",
+    "docs/evidence/u1/development/behavior-red.txt": "68dfbbd5fb841c87186fcc15a4a0f64363880171eb89c21e9f7a5407f87e3389",
+    "docs/evidence/u1/development/browser-01.json": "970becfab4838b7396f93f0b98fd5fc3e45144be534393fa60adf234d3b595b3",
+    "docs/evidence/u1/development/browser-02.json": "e966671b62ead07e04dd223e3cf8db4bcc7a0e44b9ed9f3088a7b0c473690b9c",
+    "docs/evidence/u1/development/browser-03.json": "cf826370246778334efe25d9e14e2534f9ce3950435beb7e584d4d01009261ef",
+    "docs/evidence/u1/development/browser-04.json": "4cbfc20ea4c135eb72a8f712e59294797b970749c91f40e3c4c7ecf15ab72ad9",
+    "docs/evidence/u1/development/browser-05.json": "0eabd025fd7dde470e3dfb433c663420de9d4d4b556f479a2d6a20c7b2268a27",
+    "docs/evidence/u1/development/browser-06.json": "1484b81359ebd2391a7572b6a6ca03495bf9573ff7a2541b1931ab6fae287d7b",
+    "docs/evidence/u1/development/browser-07.json": "c51af4f979c27781af28c53e7f0487d0ef7a25f59631d477842175fc33f108ae",
+    "docs/evidence/u1/development/browser-08.json": "a659434a783f9c30c6ba9f4acd7bd14e1bb66a862a758a25f697224960310664",
+    "docs/evidence/u1/development/browser-race-red.json": "d48c384104ceb48e21e0a028ebb0a7011459a1cb5f45cf2e9ef776d1a587c58b",
+    "docs/evidence/u1/native-summary-20261025.json": "33c1eda33c32d08eae4a5a92de75d929c34d22c2cfb693c6967b4fc37d7b648b",
+    "docs/evidence/u1/native.mjs": "47e52fe0ec9181426beff2b70188a0c5792be93f6825ac73061cb25ebae9d7a0",
+    "docs/evidence/u1/reference-20261025/original-projects-light.png": "60ede26ff405a5a496591ca737a3726b4653404830ff6e88f54f3bc0dd7d187f",
+    "docs/evidence/u1/reference-20261025/original-reader-dark.png": "74ae3dc6f2e5f446a5bfacff12d1bd7ed165c23bf06a9683bd635fd98f399bca",
+    "docs/evidence/u1/reference-20261025/original-reader-light.png": "52154d6d88f2b882458df3984640b3aceb12ef9a64c155cc7e29413fd016b601",
+    "docs/evidence/u1/reference-20261025/results.json": "b4b879f774d5396d25834577583bbf2e3896b2ebf6b0318e5a0f280ea5a5c9de",
+    "docs/evidence/u1/reference-server.py": "cdfe233e1586210c357096c91957475ccc571d690bf34109accdca1fc5b7443f",
+    "docs/evidence/u1/reference.mjs": "c21bdc0b47d0fa2c763c7b1e8e1bd42dbd91bbf62a702207d50fd69d128c17d3",
+    "docs/evidence/u1/reuse.json": "0b6c339764dd78e5775a93bbe1b2749a43bbf83ecf7e379eeedb881a0dad642c",
+    "docs/evidence/u1/review-20261025.json": "6151db45ce36288556ad033aa2d1e303ca60a4dadd709db8eada892b20f14868",
+    "docs/evidence/u1/validation-20261025/behavior.txt": "9d5abcdf6a28af2ab7230994d23377d31a8530f3f5e5d14b084843bf326933ba",
+    "docs/evidence/u1/validation-20261025/core-smoke.txt": "366ad4b3f16b42b222824d0c8a444608ca28b083a07d798fbd230ac57fc5dca4",
+    "docs/evidence/u1/validation-20261025/regression.txt": "ab1b7738f8cae8f610c63be29e5aec18792e4cffa35bbeb543e6e8e2c6b244fe",
+    "docs/evidence/u1/validation-20261025/syntax.txt": "6d89a1995d92627fb80b56a5f3df508799f351f64b1ee4affda7ace1172c6f5f",
+    "docs/product-design.md": "ffad302a36fc95eb325dfb754b6d0d4117b72cc1ba8b6e077b6dcd3dc6d9a06c",
+    "package.json": "fccdf61c6a275ad58f7d468d2df5e804fd192bfc94d6e79403f2ed8e98e003df",
+    "src/workspace.mjs": "a3ff7261557af24b5872408df9a0cfda4296c2d6d56dc8c9c8460022e3d71f8a",
+    "tests/studio-api.test.mjs": "ef4f241612f79898884a34705d31926063fb46f93563bd6bd5413461a37cdca3",
+    "tests/studio-state.test.mjs": "11777feb6e08246cf0334a5a9ef381d00118a7aa3e4313cf261a067b0b2abc95",
+    "web/studio-api.js": "a37c81628a803df8a63adb383516176b63d46e0d092872a4c5984f67bbad0f64",
+    "web/studio-state.js": "7939b87f0d1f527491a50016c93ac4a4df6b1e9f66b0cfaf7adb31de559bbbf7",
+    "web/studio.css": "b88de66857b93a7a802bf9ea13bdbab264935cd67f832eb9531028ad8188cd01",
+    "web/studio.html": "40f5a8326c4f6b76cf3ad94f0ec135d28a6351a06e2858f99dd9a5d8f372c318",
+    "web/studio.js": "a5af473fd1ebc65f04ab70b8c7b44a3b24364ee80fe9b9fb925f7cac47f00574",
+    "web/vendor/screenwriter-1.8.8/LICENSE-markdown-it.txt": "e49d00f6ae64b3cfe9f5c9477c418627eac6e37ef9dfc6f49f5afe7410dc10cc",
+    "web/vendor/screenwriter-1.8.8/NOTICE.txt": "1ed59611ea80a049de9b7193b24ab61f5684e92c2539a9e14e7e6e6a8486b345",
+    "web/vendor/screenwriter-1.8.8/agent-card.css": "21a8b708437f62b19aee4515dd7f950d3884a9a3c1fec3e7da6249a2412adc47",
+    "web/vendor/screenwriter-1.8.8/dark.css": "0b904e3733c7f6b0b92f3a9387a11470c585f7cd3fd68b11047a583f9d16dc74",
+    "web/vendor/screenwriter-1.8.8/editor.css": "001ef0aea3e4cf25fc09bdaf20d70260283016dac47f25eafb87929f633f406e",
+    "web/vendor/screenwriter-1.8.8/forms.css": "9d903b9b90c2dd35c8e184103a12966068a6764403c1dff6a23e98b71badca05",
+    "web/vendor/screenwriter-1.8.8/layout.css": "db0c520388cf5276e56ba7812b4626e401703573a8da35163863edf505f21f1f",
+    "web/vendor/screenwriter-1.8.8/main-agent.css": "eeff58b032e057ff73417cf455f628d5286fd04f76a0587def6aeb6642313e0c",
+    "web/vendor/screenwriter-1.8.8/markdown-it.min.js": "38c70a1e7ca91ab40e2d9e6e60129851a717ed1c7d4acbbdd41bf9503791cf68",
+    "web/vendor/screenwriter-1.8.8/markdown.css": "4b18dcfe06b5c4bc0b225c96a955756afb2b23bf9351be9da9873ed924ea2e16",
+    "web/vendor/screenwriter-1.8.8/modal.css": "5f541e5d7ff461137957ad3ce5a7a7fa75b31c3de66355b1709462346bcbc79e",
+    "web/vendor/screenwriter-1.8.8/project-picker.css": "4c12e9eb1a96a4d97dfacc02e03e77994ac4640ff8c4df499c41926443027c8d",
+    "web/vendor/screenwriter-1.8.8/reset.css": "20a64d9c664ad73d6716924f28b14166e886e8c54d3eeca1ac23fc3d14e06077",
+    "web/vendor/screenwriter-1.8.8/v1-additions.css": "89d39a6f809c06b368acd31140cb1f63b07ad2b872ac14d7a79a6c074db7b2ac",
+    "web/vendor/screenwriter-1.8.8/workbench.css": "2c54a0da55823e96021e1d751d0f014d49127a561aead1c816c5c58f7af83d2e",
+    "web/writing.html": "ddad88319be73e4006798b5988a4576c7a6e57844d8b9be784b912bc63bcb36d"
+  },
+  "syntaxLogFormatting": "Trailing blank line normalized; original npm stdout retained in tmp/u1/syntax.log."
+}

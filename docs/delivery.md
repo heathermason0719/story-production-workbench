@@ -6,7 +6,7 @@
 
 ## 统一工作台 U 施工路线
 
-产品方向已由用户决定；参考体验与功能覆盖见[product-design](product-design.md#统一工作台功能接入地图)，不再重做总体产品研究。此路线是接入与验收边界，不新增整体架构。当前任务只授权U0准备；U1/U2及制作接入需在对应施工任务中实施，真实调用、数据迁移与发布单独授权。P0～P6最终责任、原工程成熟度和真人gate继续有效。
+产品方向已由用户决定；参考体验与功能覆盖见[product-design](product-design.md#统一工作台功能接入地图)，不再重做总体产品研究。此路线是接入与验收边界，不新增整体架构。U0准备、U1/U2及制作接入按各自施工任务授权实施，真实调用、数据迁移与发布单独授权。P0～P6最终责任、原工程成熟度和真人gate继续有效。
 
 ### U0 前端重建准备
 
@@ -14,17 +14,17 @@
 
 ### U1 统一工作台外壳
 
-**可直接启动的下一包目标：** 在主仓增加可运行的 `/studio`，按W的作品入口与常驻三栏布局，接入同一后台的真实作品/资料目录、准确正文只读视图和运行摘要；同作品切页签不拆掉整个外壳。交付一个可亲自操作的连续工作面。U1不接正文写入、人审提交或Agent发起，尚未接入的动作明确显示状态；不以静态截图或所有功能跳到旧页的门户代替外壳验收。
+**工作包目标：** 在主仓增加可运行的 `/studio`，按W的作品入口与常驻三栏布局，接入同一后台的真实作品/资料目录、准确正文只读视图和运行摘要；同作品切页签不拆掉整个外壳。交付一个可亲自操作的连续工作面。U1不接正文写入、人审提交或Agent发起，尚未接入的动作明确显示状态；不以静态截图或所有功能跳到旧页的门户代替外壳验收。
 
 **体验范围：** 作品选择/切换；顶部创意与资料、设定总纲、分集大纲、剧本及制作/素材/看片入口；左侧可选集与文档树；中央真实正文、明确的历史版本选择与阅读；右侧当前作品/文档和实际任务状态；底部可收起运行区。树、右栏可调整或收起，窄屏折叠仍可访问内容。现有purpose只有`reference/intent/setting/outline/script/unspecified`：分集大纲由`outline + episodeId`组织，旧未分类内容仍可找到；不得为仿造供体目录自动改数据。媒体正文必须按登记类型识别，不把其text/v1清单当普通剧本。
 
 制作/素材/看片在U1显示接入状态与带准确上下文的原页面入口，属于分包过渡；后续须把实际操作纳入常驻壳，不能将多页跳转宣布为最终统一体验。U1保持现有「开始写作.command」→`/write`默认入口及旧路由可用；通过当前受信会话的显式链接进入`/studio`并返回，链接不带凭据。默认入口切换在U2闭环验证后进行，不先替换可用写作路径。
 
-**最小实施落点（以下新文件为拟新增，不代表已存在）：**
+**实施落点：**
 
 | 范围 | 文件与做法 | 不扩大的边界 |
 |---|---|---|
-| 独立外壳与可卸载内容视图 | 新`web/studio.html`、`web/studio.css`、`web/studio.js`，原生ES模块沿现有静态资源方式；新增`web/studio-state.js`管理位置与面板生命周期 | 不先换全仓框架/构建系统；不是永久冻结A7。借鉴W布局和视觉层级，直接复制第三方文件须先核许可；无许可仍可用本仓代码实现交互 |
+| 独立外壳与可卸载内容视图 | 新`web/studio.html`、`web/studio.css`、`web/studio.js`，原生ES模块沿现有静态资源方式；新增`web/studio-state.js`管理位置与面板生命周期 | 不先换全仓框架/构建系统；不是永久冻结A7。优先复用W实际布局/样式/交互；许可与原样文件散列登记于[复用清单](evidence/u1/reuse.json)，适配单独保存 |
 | 客户端接入 | 新`web/studio-api.js`组合现有`web/writing-api.js`与只读`/api/navigation`；`src/workspace.mjs`仅登记资源；在`web/writing.html`提供同源入口 | `createWorkspaceApplication`仍是写作应用边界；不把Core、确认凭据或私有路径交给浏览器 |
 | 状态隔离与准确返回 | 复用`web/navigation-state.js`的标识/验证规则，按成员、作品、方向、对象、准确版本隔离；适配旧`path`到新面板 | 不冒充`/api/navigation`已接受`/studio`路径；请求可省略旧path，旧页面路由保持。只存布局/标识，正文和作品事实仍由后台读取 |
 | 验收 | 新`tests/studio-state.test.mjs`、`tests/studio-api.test.mjs`和`docs/evidence/u1/browser.mjs`；合成数据复用既有工作区fixture | 运行物统一`tmp/u1/`，可共享证据在`docs/evidence/u1/`的新结果目录；新增命令实施时登记AGENTS，不覆盖旧证据 |
@@ -54,10 +54,9 @@ const body = {
 | U1-04 边界与兼容 | 只读/过期/失联显示可理解状态，可信重入沿原宿主；入口/导航不派发Agent、不探测模型目录、不产生人审/采用。旧`/write`及媒体入口仍可使用，未接能力不显示已完成 |
 | U1-05 交付与判断 | 本包行为测试、下列相关回归和smoke、真实Chrome双形态/空态/慢响应/重开有当前证据；源/证据hash及失败记录保留。提供入口和参考对照供用户体验，工程PASS不代签真人接受，不自动进入U2 |
 
-实施顺序为：先固定位置隔离与adapter行为用例（尤其A→B慢响应、无效历史版本），再接实际只读服务并完成外壳，最后跑浏览器路径和兼容回归。沿用Node v22.23.2；**以下是下一轮的验证命令，不是U0已执行结果**：
+实施顺序为：先固定位置隔离与adapter行为用例（尤其A→B慢响应、无效历史版本），再接实际只读服务并完成外壳，最后跑浏览器路径和兼容回归。沿用Node v22.23.2；**本包验证命令**（U0未执行这些产品gate）：
 
 ```sh
-# 新测试与浏览器脚本仅在U1实现后存在
 node --test tests/studio-state.test.mjs tests/studio-api.test.mjs
 node --test tests/navigation-state.test.mjs tests/workspace-navigation.test.mjs tests/workspace-application.test.mjs tests/workspace.test.mjs tests/writer-host.test.mjs tests/session-reentry.test.mjs
 node --test --test-name-pattern='duplicate display numbers across projects|command replay is canonical|immutable content and decision history survive|event failure rolls back approval|candidate, preview, approval and adoption remain independent' tests/core.test.mjs tests/revisions.test.mjs tests/review-storage.test.mjs

@@ -1,0 +1,118 @@
+/* project-picker.css */
+.project-picker {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+.project-picker-inner {
+  max-width: 900px;
+  width: 100%;
+}
+.picker-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.picker-header h1 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.picker-header p {
+  color: var(--text-3);
+  font-size: 13px;
+}
+.picker-actions {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.picker-actions .btn { padding: 10px 20px; font-size: 14px; }
+
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+.project-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.project-card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-bottom: 8px;
+}
+.project-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.project-tag {
+  background: var(--bg-soft2);
+  color: var(--text-2);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.project-card-genre {
+  color: var(--text-3);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.project-card-time {
+  color: var(--text-4);
+  font-size: 11px;
+}
+.project-card-delete {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  color: var(--text-4);
+  font-size: 14px;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.15s;
+}
+.project-card:hover .project-card-delete { opacity: 1; }
+.project-card-delete:hover { background: #ffeaea; color: var(--danger); }
+
+/* v1.6.10: 重命名按钮 / 跟删除按钮对齐 / 在它左边 */
+.project-card-rename {
+  position: absolute;
+  top: 12px;
+  right: 40px;
+  color: var(--text-4);
+  font-size: 12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.15s;
+}
+.project-card:hover .project-card-rename { opacity: 1; }
+.project-card-rename:hover { background: var(--bg-soft); color: var(--primary); }

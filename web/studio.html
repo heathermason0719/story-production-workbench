@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>统一创作工作台</title>
+  <link rel="stylesheet" href="/studio-vendor/reset.css"><link rel="stylesheet" href="/studio-vendor/layout.css">
+  <link rel="stylesheet" href="/studio-vendor/project-picker.css"><link rel="stylesheet" href="/studio-vendor/workbench.css">
+  <link rel="stylesheet" href="/studio-vendor/main-agent.css"><link rel="stylesheet" href="/studio-vendor/markdown.css">
+  <link rel="stylesheet" href="/studio-vendor/editor.css"><link rel="stylesheet" href="/studio-vendor/agent-card.css">
+  <link rel="stylesheet" href="/studio-vendor/modal.css"><link rel="stylesheet" href="/studio-vendor/forms.css">
+  <link rel="stylesheet" href="/studio-vendor/v1-additions.css"><link rel="stylesheet" href="/studio-vendor/dark.css">
+  <link rel="stylesheet" href="/studio.css"><script src="/studio-vendor/markdown-it.min.js"></script><script type="module" src="/studio.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="topbar-left"><button class="logo" id="logo-link">🎬 编剧工作台</button><span class="version-badge">统一工作台 · U1</span><span class="separator">·</span><span class="project-name" id="topbar-project-name"></span><span class="project-meta" id="topbar-project-meta"></span></div>
+    <div class="topbar-right"><span id="member-name"></span><button class="icon-btn" id="btn-theme-toggle" aria-label="切换明暗主题">🌙</button><button class="icon-btn" id="btn-switch-project">切换作品</button><a class="icon-btn" href="/write" id="write-link">写作间 ↗</a></div>
+  </header>
+  <div id="studio-notice" role="status" aria-live="polite" hidden></div>
+  <main id="view-container">
+    <section id="project-picker" class="project-picker" hidden><div class="project-picker-inner"><div class="picker-header"><h1>🎬 编剧工作台</h1><p>选一个作品继续 · 文稿与制作共用同一作品库</p></div><div class="picker-actions"><a class="btn btn-primary" href="/write">在写作间新建作品 ↗</a></div><div id="project-list" class="project-list"></div></div></section>
+    <div id="studio-shell" class="workbench-v2" hidden>
+      <nav id="studio-tabs" class="wb-tabs-row" aria-label="作品模块"></nav>
+      <div class="studio-view-tools"><button class="icon-btn" id="toggle-tree" aria-controls="wb-tree-pane">📂 项目文件</button><span id="scope-label"></span><span class="studio-spacer"></span><button class="icon-btn" id="refresh-studio">↻ 重新读取</button><button class="icon-btn" id="toggle-agent" aria-controls="wb-agent-pane">🎬 创作助手</button></div>
+      <div class="wb-main" id="studio-columns">
+        <aside class="wb-tree-pane" id="wb-tree-pane"><div class="pane-header"><span class="pane-title">📂 项目文件</span><button class="icon-btn" id="close-tree" aria-label="收起项目文件">‹</button></div><div class="studio-tree-tools"><label for="episode-select">阅读范围</label><select id="episode-select"></select><label class="sr-only" for="find-document">查找文档</label><input id="find-document" type="search" placeholder="查找文档…"></div><nav class="filetree-area" id="document-tree" aria-label="文档树"></nav></aside>
+        <div class="wb-splitter" id="tree-splitter" tabindex="0" role="separator" aria-orientation="vertical" aria-label="调整项目文件栏宽度" aria-controls="wb-tree-pane"></div>
+        <div class="wb-center-wrap"><section class="wb-center" id="wb-center" aria-label="正文阅读区"></section></div>
+        <div class="wb-splitter" id="agent-splitter" tabindex="0" role="separator" aria-orientation="vertical" aria-label="调整创作助手栏宽度" aria-controls="wb-agent-pane"></div>
+        <aside class="wb-agent-pane" id="wb-agent-pane"><div class="pane-header"><span class="pane-title">🎬 创作助手</span><span class="pane-stats">常驻 · 当前作品</span><button class="icon-btn" id="close-agent" aria-label="收起创作助手">›</button></div><div class="main-agent-panel" id="studio-assistant"><div class="main-agent-toolbar"><span class="project-tag">运行状态只读</span></div><div class="main-agent-conversation"><div class="studio-context"><strong id="assistant-project"></strong><p id="assistant-document"></p><p id="assistant-version"></p></div><p class="notice">助手创作尚未接入此界面。现有任务状态可在下方查看；继续写作请进入写作间。</p><div id="assistant-runs"></div></div><div class="main-agent-input-area"><textarea class="main-agent-textarea" rows="3" aria-label="创作助手尚未接入" placeholder="创作指令将在后续编剧接入中开放" disabled></textarea><div class="studio-input-footer"><span>尚未接入</span><button class="btn btn-primary btn-sm" disabled>发送</button></div></div></div></aside>
+      </div>
+      <div class="wb-drawer-slot"><section id="run-drawer" class="agent-drawer collapsed"><button class="agent-drawer-handle" id="toggle-runs" aria-expanded="false" aria-controls="run-list"><span class="drawer-icon">▲</span><span class="drawer-title">运行记录</span><span class="drawer-stats" id="run-stats"></span></button><div class="agent-drawer-body" id="run-list"></div></section></div>
+    </div>
+    <section id="studio-error" class="studio-error" hidden><h1>暂时无法读取</h1><p id="error-text"></p><p id="error-target"></p><button class="btn btn-primary" id="retry-studio">重新读取</button><button class="btn btn-secondary" id="choose-project">选择其他作品</button><a href="/write" class="btn btn-secondary">返回写作间 ↗</a></section>
+  </main>
+</div>
+</body></html>

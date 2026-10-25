@@ -38,6 +38,8 @@ flowchart TB
 
 U1/U2分包与唯一验收合同见[delivery](delivery.md#统一工作台-u-施工路线)。写作已由`workspace-application`经`/api/v1`提供`workbench/writing/v1`；`workspace-navigation`及AV、媒体、EditPlan仍有旧HTTP适配。U1复用现存只读接口和静态资源宿主，U2将写作/审阅交互接入同一外壳；不预先提取全部AR-02端口，不更换Core或增加schema。技术路径沿当前原生ES模块即可起步，不代表冻结完整A7应用栈。
 
+`web/studio.js`持常驻DOM，`studio-state.js`以请求代次淘汰晚到结果，`studio-api.js`仅调用既有会话/目录/正文和导航读取。`workspace.mjs`用固定资源表提供`/studio`及逐项登记的vendor文件；不放宽路径或HTTP权限。供体CSS原样归档、交互适配另存，Markdown禁原始HTML及远端图片加载。
+
 新壳位置/布局状态不持权威正文，不能把聚合查询当原子快照或业务授权。实际产品需要新的写入行为、持久讨论/批注、跨稿来源等时，在对应包扩应用与领域合同并补验收；不能靠前端状态模拟，也不以“后端不能改”为由牺牲已明确的创作需求。旧页面的能力在等价接入前保持可用，旧源码与历史证据不因重建被清理。
 
 ## 模块边界

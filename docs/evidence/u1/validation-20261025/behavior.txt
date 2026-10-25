@@ -1,0 +1,42 @@
+TAP version 13
+# (node:31135) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: studio reads exact saved text and adoption from real Core without mutating facts or invoking writing
+ok 1 - studio reads exact saved text and adoption from real Core without mutating facts or invoking writing
+  ---
+  duration_ms: 345.921633
+  type: 'test'
+  ...
+# Subtest: studio recognizes a registered media document even when its manifest uses text/v1
+ok 2 - studio recognizes a registered media document even when its manifest uses text/v1
+  ---
+  duration_ms: 192.115973
+  type: 'test'
+  ...
+# Subtest: studio ignores late content and errors after changing work, including A to B to A
+ok 3 - studio ignores late content and errors after changing work, including A to B to A
+  ---
+  duration_ms: 1.56289
+  type: 'test'
+  ...
+# Subtest: studio location round trips exact direction and revision without a head fallback
+ok 4 - studio location round trips exact direction and revision without a head fallback
+  ---
+  duration_ms: 3.096702
+  type: 'test'
+  ...
+# Subtest: studio preferences store identity and layout only and cannot leak between members
+ok 5 - studio preferences store identity and layout only and cannot leak between members
+  ---
+  duration_ms: 0.838829
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 769.432851
