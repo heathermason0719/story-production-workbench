@@ -4,6 +4,8 @@
 
 结论：两个供体已积累可复用的创作、分段处理、镜头/素材组织和供应商适配能力，也有可运行的跨仓JSON链路；**不宜把两个现有服务直接拼接成新工作台**。版本身份、项目隔离、人审采用、任务恢复和外部调用边界需要建立新的共同核心。依据见下文及各证据报告；目标形态见 [产品](PROJECT.md) 和 [架构](architecture.md)。
 
+**现行前端参考优先级已由[A26](DECISIONS.md#a26-统一工作台与参考软件驱动的前端重建)更新：W为主要UI/UX基准，V提供制作功能参考。** 本文的实现/许可/数据风险及46项去留仍是历史审计依据；“仅参考交互”不限制新工作台采用参考端的布局和操作习惯，也不使其存储/队列或供应商自动获得复用资格。现行接入状态见[功能地图](product-design.md#统一工作台功能接入地图)，不在本审计中重写为已实现。
+
 ## 证据边界
 
 W = `workbench-source-lab/screenwriter_workbench_v1.8.8`；V = `workbench-source-lab/duanju-gen-enterprise`。两者为无Git历史的源码快照，分别194/54文件（不计lab根`.DS_Store`）；非vendor代码约23,029/29,491行。W package版本1.8.8，V目录/README名称不能代表实际版本，运行源码为2.3.5.4。完整文件身份见 [manifest](evidence/baseline/source-manifest.json)。

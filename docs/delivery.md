@@ -1,8 +1,95 @@
 # 施工路线与验收
 
-本文件只定义P0～P6的依赖、工作包边界和验收合同，不记录完成进度。施工与验收执行者按需阅读；仅在拆分、依赖、验收或实验要求变化时更新。当前阶段、下一步与Q1～Q9未决问题由 [CURRENT](CURRENT.md)负责；目标来自 [PROJECT](PROJECT.md)，已执行证据见 [证据索引](evidence/README.md)。每阶段交付可运行的有限纵向能力，不用“代码已搬过来”作为完成标准。P3～P6保留最终责任，实际施工按下文[Alpha优先路线](#alpha-优先的施工路线)组合其必要切片，不再把阶段编号当作逐阶段做满的串行顺序。
+本文件定义P0～P6、UX/AR及统一工作台U路线的依赖、工作包边界和验收合同，不记录完成进度。施工与验收执行者按需阅读；仅在拆分、依赖、验收或实验要求变化时更新。当前阶段、下一步与Q1～Q9未决问题由 [CURRENT](CURRENT.md)负责；目标来自 [PROJECT](PROJECT.md)，已执行证据见 [证据索引](evidence/README.md)。每阶段交付可运行的有限纵向能力，不用“代码已搬过来”作为完成标准。P3～P6保留最终责任，实际施工按下文[Alpha优先路线](#alpha-优先的施工路线)组合其必要切片，不再把阶段编号当作逐阶段做满的串行顺序。
 
-首版以Codex桌面端 / CLI为创作与编排入口，工作台为唯一作品事实后台及必要人审/媒体界面，不要求内置独立聊天/Agent产品。P0～P6为工程依赖提案，G1/G2/G3为人审语义示例，均不冻结创作者的AI制作步骤或审批顺序。供体路线已有E12有限比较依据；正式实施按CURRENT的推荐薄核心边界开展，仍须核实际抽取文件许可及运行时/驱动，不重复无新疑点的整仓选型。不得因本文列出包而自动启动开发。
+现行前端以[A26](DECISIONS.md#a26-统一工作台与参考软件驱动的前端重建)和下方U路线为准：统一工作台承载日常创作，Codex保留受控执行能力，同一本地服务维护作品事实。旧Alpha/UX/AR包的历史合同与gate保留，不将其布局或阶段顺序作为新前端前置。P0～P6为工程依赖提案，G1/G2/G3为人审语义示例，均不冻结创作者的AI制作步骤或审批顺序。供体路线已有E12有限比较依据；正式实施按CURRENT的推荐薄核心边界开展，仍须核实际抽取文件许可及运行时/驱动，不重复无新疑点的整仓选型。不得因本文列出包而自动启动开发。
+
+## 统一工作台 U 施工路线
+
+产品方向已由用户决定；参考体验与功能覆盖见[product-design](product-design.md#统一工作台功能接入地图)，不再重做总体产品研究。此路线是接入与验收边界，不新增整体架构。当前任务只授权U0准备；U1/U2及制作接入需在对应施工任务中实施，真实调用、数据迁移与发布单独授权。P0～P6最终责任、原工程成熟度和真人gate继续有效。
+
+### U0 前端重建准备
+
+交付：PROJECT/A26明确新决定及旧路线替代范围；product-design以现存源码/API形成W/V及本仓能力地图；本节规定U1/U2范围、实施落点和验收；README/CURRENT/AGENTS可直达。验收为文档导航、源码/接口存在性、Git diff及历史/供体保全。仅文档修改不运行产品smoke或模型探针；治理校验的既有差异单独报告，不改旧manifest来制造PASS。U0不实现前端、不清理旧prototype、不迁移真实数据、不修改参考源码。
+
+### U1 统一工作台外壳
+
+**可直接启动的下一包目标：** 在主仓增加可运行的 `/studio`，按W的作品入口与常驻三栏布局，接入同一后台的真实作品/资料目录、准确正文只读视图和运行摘要；同作品切页签不拆掉整个外壳。交付一个可亲自操作的连续工作面。U1不接正文写入、人审提交或Agent发起，尚未接入的动作明确显示状态；不以静态截图或所有功能跳到旧页的门户代替外壳验收。
+
+**体验范围：** 作品选择/切换；顶部创意与资料、设定总纲、分集大纲、剧本及制作/素材/看片入口；左侧可选集与文档树；中央真实正文、明确的历史版本选择与阅读；右侧当前作品/文档和实际任务状态；底部可收起运行区。树、右栏可调整或收起，窄屏折叠仍可访问内容。现有purpose只有`reference/intent/setting/outline/script/unspecified`：分集大纲由`outline + episodeId`组织，旧未分类内容仍可找到；不得为仿造供体目录自动改数据。媒体正文必须按登记类型识别，不把其text/v1清单当普通剧本。
+
+制作/素材/看片在U1显示接入状态与带准确上下文的原页面入口，属于分包过渡；后续须把实际操作纳入常驻壳，不能将多页跳转宣布为最终统一体验。U1保持现有「开始写作.command」→`/write`默认入口及旧路由可用；通过当前受信会话的显式链接进入`/studio`并返回，链接不带凭据。默认入口切换在U2闭环验证后进行，不先替换可用写作路径。
+
+**最小实施落点（以下新文件为拟新增，不代表已存在）：**
+
+| 范围 | 文件与做法 | 不扩大的边界 |
+|---|---|---|
+| 独立外壳与可卸载内容视图 | 新`web/studio.html`、`web/studio.css`、`web/studio.js`，原生ES模块沿现有静态资源方式；新增`web/studio-state.js`管理位置与面板生命周期 | 不先换全仓框架/构建系统；不是永久冻结A7。借鉴W布局和视觉层级，直接复制第三方文件须先核许可；无许可仍可用本仓代码实现交互 |
+| 客户端接入 | 新`web/studio-api.js`组合现有`web/writing-api.js`与只读`/api/navigation`；`src/workspace.mjs`仅登记资源；在`web/writing.html`提供同源入口 | `createWorkspaceApplication`仍是写作应用边界；不把Core、确认凭据或私有路径交给浏览器 |
+| 状态隔离与准确返回 | 复用`web/navigation-state.js`的标识/验证规则，按成员、作品、方向、对象、准确版本隔离；适配旧`path`到新面板 | 不冒充`/api/navigation`已接受`/studio`路径；请求可省略旧path，旧页面路由保持。只存布局/标识，正文和作品事实仍由后台读取 |
+| 验收 | 新`tests/studio-state.test.mjs`、`tests/studio-api.test.mjs`和`docs/evidence/u1/browser.mjs`；合成数据复用既有工作区fixture | 运行物统一`tmp/u1/`，可共享证据在`docs/evidence/u1/`的新结果目录；新增命令实施时登记AGENTS，不覆盖旧证据 |
+
+既有调用形状可直接作为adapter入口，不必先新增应用门面：
+
+```js
+// 同源已认证会话；方法/版本来自现行应用合同。
+const body = {
+  version: 'workbench/writing/v1',
+  method: 'listDocuments',
+  input: {projectId}
+};
+// POST /api/v1，Content-Type: application/json
+// 只读正文：method='readDocument', input={projectId, objectId}
+// 只读位置/任务：POST /api/navigation，body={projectId, objectId, revisionId}
+// 无准确目标/版本时省略对应可选字段，不以空字符串或最新head补造。
+```
+
+先接`inspectSession/listProjects/listDocuments/readDocument`及`/api/navigation`；后者返回`member/actions/episodes/objects/runs/pending/attention/target`，是多个查询的聚合，不是批准依据或事务快照。U1不调用`prepareWriting/startWriting`或配置刷新；`readWritingState`可能触发账号目录探测，也不作为外壳轮询来源。UI显示后端已有状态，不生成任务或“示范成果”。如准确历史读取确有缺口，只补原服务的只读投影及针对性测试，不因此施工AR-02～04或改变业务合同。
+
+| Gate | U1完成必须观察到的结果 |
+|---|---|
+| U1-01 参考体验成立 | 实际Chrome中作品入口→常驻三栏/页签/运行区；切同作品模块不重建助手及外壳，正文区是实际读取的内容；1280/1440宽和390窄屏可操作，键盘可切换/收起面板 |
+| U1-02 同一事实 | 空作品、零Episode短片、连载局部、同名作品/文档、未分类文档及历史版本均能定位；正文/采用标识与Core查询一致，浏览前后领域表和blob不新增或改写，不造占位Episode |
+| U1-03 位置与隔离 | A作品慢响应在切B后不能回填；同名对象不串；版本/方向返回不漂到head；刷新/前进后退/重新进入恢复有效位置，无效或越权目标明确拒绝。布局偏好不跨成员泄漏 |
+| U1-04 边界与兼容 | 只读/过期/失联显示可理解状态，可信重入沿原宿主；入口/导航不派发Agent、不探测模型目录、不产生人审/采用。旧`/write`及媒体入口仍可使用，未接能力不显示已完成 |
+| U1-05 交付与判断 | 本包行为测试、下列相关回归和smoke、真实Chrome双形态/空态/慢响应/重开有当前证据；源/证据hash及失败记录保留。提供入口和参考对照供用户体验，工程PASS不代签真人接受，不自动进入U2 |
+
+实施顺序为：先固定位置隔离与adapter行为用例（尤其A→B慢响应、无效历史版本），再接实际只读服务并完成外壳，最后跑浏览器路径和兼容回归。沿用Node v22.23.2；**以下是下一轮的验证命令，不是U0已执行结果**：
+
+```sh
+# 新测试与浏览器脚本仅在U1实现后存在
+node --test tests/studio-state.test.mjs tests/studio-api.test.mjs
+node --test tests/navigation-state.test.mjs tests/workspace-navigation.test.mjs tests/workspace-application.test.mjs tests/workspace.test.mjs tests/writer-host.test.mjs tests/session-reentry.test.mjs
+node --test --test-name-pattern='duplicate display numbers across projects|command replay is canonical|immutable content and decision history survive|event failure rolls back approval|candidate, preview, approval and adoption remain independent' tests/core.test.mjs tests/revisions.test.mjs tests/review-storage.test.mjs
+node docs/evidence/u1/browser.mjs <新的结果目录>
+node docs/evidence/ar01/configuration/browser.mjs <新的结果目录>
+node docs/evidence/ux01/browser.mjs --interrupted-deeplink <另一新的结果目录>
+python3 -B docs/evidence/verify.py
+git diff --check
+```
+
+五项smoke沿已有用例覆盖身份/项目隔离、幂等、不可变历史、回滚及保存/批准/采用分离。U1仅客户端/只读适配，不默认重跑P0百轮、P1f/P2i或真实模型；若实际改会话、持久化、事务/锁/lease，则按AGENTS风险规则扩验。不得跳既有验收器内部gate；预览环境异常不单独作为修改产品的理由。
+
+### U2 编剧功能接入
+
+**依赖U1可用外壳，目标是创作者可在其中完成现有写作闭环。** 依次接作品/可选集/文档新建与组织、正文阅读编辑与草稿自动保存、保存版本/比较/历史分叉、独立批准/采用、准确资料选择与Codex指令/交稿/返修/接管/结果核对。沿用`workspace-application`、`writing-service`、`writing-configuration`、`creator-bridge`和原受控接收；把`web/writing.js`内可复用的编辑/审阅/运行交互拆成可挂载视图，不同时挂载两份旧控制器或新增一份草稿库。
+
+| 交付面 | 接口与验收边界 |
+|---|---|
+| 人工作品与文字 | `createProject/createEpisode/createDocument/orderEpisode/organizeDocument/saveDraft/retainVersion/forkFromRevision`；双形态与多成员冲突、不采用的版本均保全。保存/批准/采用始终独立，未确认输入可保留；同键重试不重复留存 |
+| 可信审阅 | `prepareReview/answerReview/reviewOutcome`；准确全文/来源/expectedSelection，取消不落决定，丢响应先核原结果；异步确认期间他人修改拒绝旧视图，旧方向和未采用内容不受覆盖 |
+| 创作助手 | `prepareWriting/startWriting/readWritingState/readWritingOutcome/takeoverWriting/recoverWriting`；主/副账号及实际模型档位按任务固定。资料不是整库默认外发，手工草稿不被晚到候选覆盖；当前Agent只支持主线的限制须可见，分叉真实写作若需扩展另补准确起点合同与gate |
+| 正文/会话连续性 | 导航切换、关页/强退/宿主重启、自然到期重入后从原事实继续；未知先核对，成功不重做。旧新界面对同一文档/候选/决定一致，运行中切作品/账号不能串写或改绑原任务 |
+
+U2可以用已有文字任务表达“请评这稿”，但不将它包装为已完成的多Agent评审会、持久讨论、人格/模板管理或CRR。通用文件提取、长篇自动分段/编排、完整批注事项及制作功能不塞入编剧接入首包；现有资料/版本能力不能删减来制造闭环。当前准确草稿需进入Agent时，显式保存为可引用版本并由用户选择，不能偷偷把未保存正文加入上下文。
+
+验收至少包括本包adapter/视图行为，原writing-service/configuration/reliability、workspace-application、drafts/collaboration/review-storage、creator-bridge/controlled-creator回归和五项smoke；新壳双形态真实浏览器写作/人审/恢复意图，原AR-01本地整包及受影响的UX-01/02b路径。已确认新写入事实做禁原根/断网与仅localhost恢复并继续人工编辑/人审；新增初始化、提交或重放接缝按实际改动加故障/竞态验证。
+
+常规测试注入合成执行器，不发起真实调用。新前端真实写作接入须有本轮有效的账户/模型/材料/次数授权及当前目标证据；未授权可完成本地工程，将真实gate明确保持pending，旧AR/CFG资格不自动盖到新前端。U2本地闭环、恢复及获授权的真实接入gate均通过后，才能把统一壳设为默认日常入口；真实gate未通过不得宣布完整编剧接入完成。旧URL继续兼容，旧实现退出须在能力全部接替和单独清理授权后进行。
+
+### U后续 制作逐项进入同一外壳
+
+后续按功能地图将视听/实体与需求、图片/视频/声音、统一素材审阅/复用、看片与调整逐项接入；每包都保留原能力并按对应P3/P4/P5/UX合同验证。只为该用例提取缺少的应用端口，AR-02/03/04不是统一壳或编剧接入的整体前置。跨方案复用、持久批注/返修、通用素材库、FCFE与导出等未建部分另定有界合同，不提前建设通用架构，也不把未选供应商扩展变成前端前置。
 
 ## P0 身份、修订、导入与恢复底座
 
