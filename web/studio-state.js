@@ -23,6 +23,15 @@ export function createStudioState(read,onChange=()=>{}) {
     catch(error){if(ticket===epoch)publish({status:'error',position,view:null,error});}
   },clear(){epoch++;publish({status:'idle',position:{},view:null,error:null});}};
 }
+// Every route change enters here before changing the URL or replacing content.
+// A slower earlier flush cannot win over the user's latest navigation intent.
+export function createStudioTransition(beforeLeave,onBlocked=()=>{}){
+  let epoch=0;
+  return {get sequence(){return epoch;},invalidate(){epoch++;},async run(commit){const ticket=++epoch;
+    try{await beforeLeave();}catch(error){if(ticket===epoch)onBlocked(error);return false;}
+    if(ticket!==epoch)return false;return commit();
+  }};
+}
 const defaults={theme:'light',treeWidth:240,agentWidth:400,treeHidden:false,agentHidden:false,drawerOpen:false,last:null};
 function clean(value={}) {
   const p={...defaults};p.theme=value.theme==='dark'?'dark':'light';

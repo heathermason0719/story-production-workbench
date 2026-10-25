@@ -1,4 +1,5 @@
 import {createWritingAdapter} from './writing-api.js';
+import {createWritingClient,uncertain} from './writing-client.js';
 
 const api=createWritingAdapter(),$=id=>document.getElementById(id),uid=()=>crypto.randomUUID();
 const purposes={intent:'创作意图',outline:'大纲',setting:'人物 / 设定',script:'剧本 / 台词 / 文字分镜',reference:'文字资料',unspecified:'文稿'};
@@ -8,11 +9,11 @@ let session,projects=[],project,directory={documents:[],episodes:[]},documentDat
 let renderedConfiguration=null;
 let writingState,review,activeRunId,dirty=false,busy=false,saving=null,timer,needsReload=false,materialData=[];
 const invoke=(method,input={})=>api.invoke(method,input),scope=()=>({projectId:project.project.projectId,objectId:documentData.document.objectId});
-const uncertain=e=>e.network||['SESSION_EXPIRED','FORBIDDEN','INVALID_MEMBER_SESSION'].includes(e.code);
-const storageKey=part=>'writing/v1/'+(session?.actorId??'unknown')+'/'+part;
+let sharedClient;
+function client(){const actorId=session?.actorId??'unknown';if(sharedClient?.actorId!==actorId)sharedClient=createWritingClient({actorId,storage:localStorage,invoke,onStorageError:()=>message('浏览器暂时不能保留未确认输入，请用「下载本页文字」自行保存。',true)});return sharedClient;}
 const draftKey=()=>`draft/${project.project.projectId}/${documentData.document.objectId}/${directionId}`;
-function get(part){try{return JSON.parse(localStorage.getItem(storageKey(part)));}catch{return null;}}
-function put(part,value){try{value===null?localStorage.removeItem(storageKey(part)):localStorage.setItem(storageKey(part),JSON.stringify(value));}catch{message('浏览器暂时不能保留未确认输入，请用「下载本页文字」自行保存。',true);}}
+function get(part){return client().get(part);}
+function put(part,value){client().put(part,value);}
 function message(text,bad=false){$('notice').textContent=text;$('notice').classList.toggle('error',bad);}
 function error(e){const code=e.code??e.message,text=errors[code]??(e.network?e.message:'操作未完成：'+code);message(text,true);const dialog=document.querySelector('dialog[open] .dialog-error');if(dialog)dialog.textContent=text;if(['SESSION_EXPIRED','INVALID_MEMBER_SESSION','FORBIDDEN'].includes(code))$('expired').hidden=false;}
 function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o);}
@@ -39,11 +40,7 @@ function setDraftStatus(){
   $('save-state').classList.toggle('warning',dirty||needsReload);$('word-count').textContent=Array.from($('editor').value).length.toLocaleString()+' 字符';
 }
 function rememberLocation(){if(!documentData)return;put('location',{projectId:project.project.projectId,objectId:documentData.document.objectId,directionId,rightRevision:$('right-revision').value,leftRevision:$('left-revision').value,compare:!$('compare-pane').hidden,scroll:$('editor').scrollTop});}
-async function operation(name,method,input){
-  const pending=get('request/'+name)??{method,input};put('request/'+name,pending);
-  try{const result=await invoke(pending.method,pending.input);put('request/'+name,null);return result;}
-  catch(e){if(!uncertain(e))put('request/'+name,null);throw e;}
-}
+const operation=(name,method,input)=>client().operation(name,method,input);
 async function saveDraft(){
   clearTimeout(timer);if(saving)return saving;if(!documentData||needsReload||(!dirty&&!get('request/'+draftKey())))return;
   saving=(async()=>{

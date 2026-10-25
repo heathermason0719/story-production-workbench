@@ -1,0 +1,162 @@
+TAP version 13
+# (node:45837) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: studio reads exact saved text and adoption from real Core without mutating facts or invoking writing
+ok 1 - studio reads exact saved text and adoption from real Core without mutating facts or invoking writing
+  ---
+  duration_ms: 256.443294
+  type: 'test'
+  ...
+# Subtest: studio recognizes a registered media document even when its manifest uses text/v1
+ok 2 - studio recognizes a registered media document even when its manifest uses text/v1
+  ---
+  duration_ms: 202.213455
+  type: 'test'
+  ...
+# Subtest: studio explicit editing uses the original Core and lost retain response replays one unchanged version
+ok 3 - studio explicit editing uses the original Core and lost retain response replays one unchanged version
+  ---
+  duration_ms: 97.216336
+  type: 'test'
+  ...
+# Subtest: discussion lost prepare reply retains original instruction, account and revision for reconciliation
+ok 4 - discussion lost prepare reply retains original instruction, account and revision for reconciliation
+  ---
+  duration_ms: 2.078037
+  type: 'test'
+  ...
+# Subtest: an uncertain discussion start is read and recovered, never dispatched again
+ok 5 - an uncertain discussion start is read and recovered, never dispatched again
+  ---
+  duration_ms: 0.262886
+  type: 'test'
+  ...
+# Subtest: configuration choice requires the full current account and CLI identity
+ok 6 - configuration choice requires the full current account and CLI identity
+  ---
+  duration_ms: 0.130684
+  type: 'test'
+  ...
+# Subtest: mount restores unsent assistant text without overwriting it from an empty DOM
+ok 7 - mount restores unsent assistant text without overwriting it from an empty DOM
+  ---
+  duration_ms: 1.754115
+  type: 'test'
+  ...
+# Subtest: switching assistant object and project preserves each scope input and refresh restores the right one
+ok 8 - switching assistant object and project preserves each scope input and refresh restores the right one
+  ---
+  duration_ms: 0.977236
+  type: 'test'
+  ...
+# Subtest: discussion and writing inputs remain separate through mode changes and a fresh mount
+ok 9 - discussion and writing inputs remain separate through mode changes and a fresh mount
+  ---
+  duration_ms: 0.71424
+  type: 'test'
+  ...
+# Subtest: late A catalog results cannot replace B assistant text or change its recovery key
+ok 10 - late A catalog results cannot replace B assistant text or change its recovery key
+  ---
+  duration_ms: 1.248677
+  type: 'test'
+  ...
+# Subtest: lost writing start reply is reconciled to a known outcome before a later click can create a new run
+ok 11 - lost writing start reply is reconciled to a known outcome before a later click can create a new run
+  ---
+  duration_ms: 1.196359
+  type: 'test'
+  ...
+# Subtest: unknown writing outcome keeps the original pending request and never starts a replacement
+ok 12 - unknown writing outcome keeps the original pending request and never starts a replacement
+  ---
+  duration_ms: 0.73926
+  type: 'test'
+  ...
+# Subtest: studio ignores late content and errors after changing work, including A to B to A
+ok 13 - studio ignores late content and errors after changing work, including A to B to A
+  ---
+  duration_ms: 1.440751
+  type: 'test'
+  ...
+# Subtest: studio location round trips exact direction and revision without a head fallback
+ok 14 - studio location round trips exact direction and revision without a head fallback
+  ---
+  duration_ms: 2.605316
+  type: 'test'
+  ...
+# Subtest: studio preferences store identity and layout only and cannot leak between members
+ok 15 - studio preferences store identity and layout only and cannot leak between members
+  ---
+  duration_ms: 0.580526
+  type: 'test'
+  ...
+# Subtest: a failed draft flush leaves the current route and content untouched
+ok 16 - a failed draft flush leaves the current route and content untouched
+  ---
+  duration_ms: 0.217532
+  type: 'test'
+  ...
+# Subtest: only the latest navigation can commit after delayed flush and session reentry
+ok 17 - only the latest navigation can commit after delayed flush and session reentry
+  ---
+  duration_ms: 0.166382
+  type: 'test'
+  ...
+# Subtest: lost retain reply replays original command and input across remount, isolated by actor
+ok 18 - lost retain reply replays original command and input across remount, isolated by actor
+  ---
+  duration_ms: 2.747151
+  type: 'test'
+  ...
+# Subtest: draft buffer shares the existing actor project object direction key and failed navigation preserves text
+ok 19 - draft buffer shares the existing actor project object direction key and failed navigation preserves text
+  ---
+  duration_ms: 3.913841
+  type: 'test'
+  ...
+# Subtest: late save completion cannot replace a new object or clear later human edits
+ok 20 - late save completion cannot replace a new object or clear later human edits
+  ---
+  duration_ms: 0.246643
+  type: 'test'
+  ...
+# Subtest: an uncertain draft request is reconciled before sending newer text
+ok 21 - an uncertain draft request is reconciled before sending newer text
+  ---
+  duration_ms: 0.364974
+  type: 'test'
+  ...
+# Subtest: explicit material revisions and exclusions survive catalog changes and remounts
+ok 22 - explicit material revisions and exclusions survive catalog changes and remounts
+  ---
+  duration_ms: 0.355592
+  type: 'test'
+  ...
+# Subtest: an older client response cannot erase a newer pending request after session reentry
+ok 23 - an older client response cannot erase a newer pending request after session reentry
+  ---
+  duration_ms: 0.251253
+  type: 'test'
+  ...
+# Subtest: leaving a clean draft does not manufacture a recovery buffer that shadows later server edits
+ok 24 - leaving a clean draft does not manufacture a recovery buffer that shadows later server edits
+  ---
+  duration_ms: 0.20076
+  type: 'test'
+  ...
+# Subtest: a completed save preserves another surface newer unsent buffer
+ok 25 - a completed save preserves another surface newer unsent buffer
+  ---
+  duration_ms: 0.230503
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 755.006216

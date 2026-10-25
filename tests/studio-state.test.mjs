@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newId} from '../src/contracts.mjs';
-import {createStudioState,readStudioLocation,studioURL,readPreferences,writePreferences} from '../web/studio-state.js';
+import {createStudioState,createStudioTransition,readStudioLocation,studioURL,readPreferences,writePreferences} from '../web/studio-state.js';
 
 test('studio ignores late content and errors after changing work, including A to B to A',async()=>{
   const pending=[],updates=[];
@@ -32,4 +32,18 @@ test('studio preferences store identity and layout only and cannot leak between 
   assert.equal(readPreferences(storage,b).theme,'light');assert.equal(readPreferences(storage,b).last,null);
   values.set('studio:v1:'+a,'{"treeWidth":-900,"agentWidth":99999,"theme":"bogus"}');
   assert.equal(readPreferences(storage,a).treeWidth,240);assert.equal(readPreferences(storage,a).agentWidth,400);
+});
+
+test('a failed draft flush leaves the current route and content untouched',async()=>{
+  const kept={route:'document-a',text:'unsent human text'},errors=[];
+  const transition=createStudioTransition(async()=>{throw Error('save failed');},e=>errors.push(e.message));
+  assert.equal(await transition.run(()=>{kept.route='document-b';kept.text='other';}),false);
+  assert.deepEqual(kept,{route:'document-a',text:'unsent human text'});assert.deepEqual(errors,['save failed']);
+});
+
+test('only the latest navigation can commit after delayed flush and session reentry',async()=>{
+  const pending=[],commits=[],transition=createStudioTransition(()=>new Promise(resolve=>pending.push(resolve)));
+  const a=transition.run(()=>commits.push('a')),b=transition.run(()=>commits.push('b'));
+  pending[1]();await b;pending[0]();await a;assert.deepEqual(commits,['b']);
+  const old=transition.run(()=>commits.push('expired member'));transition.invalidate();pending[2]();await old;assert.deepEqual(commits,['b']);
 });

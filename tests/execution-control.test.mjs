@@ -69,5 +69,5 @@ test('settled controlled late and failed outcomes close old work while retaining
  const r2=s.start(s.docs[1]),b=s.claim(r2);s.submit(b);s.call('recordControlledOutcome',{attemptId:b.attemptId,workerId:b.workerId,status:'failed',diagnostic:'verified executor failure',usage:null});
  assert.equal(s.run(r2.runId).workItems[0].status,'failed');const late=s.deliver(b);assert.equal(late.status,'failed');assert.equal(late.late,true);
  assert.equal(s.run(r2.runId).workItems[0].attempts[0].runtime.status,'failed');
- const backup=join(s.root,'settled-backup');assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,18);
+ const backup=join(s.root,'settled-backup');assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,19);
 });

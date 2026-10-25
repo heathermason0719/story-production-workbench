@@ -1,0 +1,17 @@
+{
+  "base": "e2e4743b8e2f246b5993155e5451d66eba276151",
+  "files": {
+    "src/discussion-codex.mjs": "ab9dc3d5a7a829a9bde27de5ab1f146965b96cd88d52cecbb21535cd60046350",
+    "src/discussion-service.mjs": "726ab473a4dfaae586545e54042abd5ef4025091825277f6a2270fa0b34c55f4",
+    "src/workspace-application.mjs": "7f8dfa0681773c3bea03b48b9cbde56196d0717b71889d7e006a7de15ce0509f",
+    "src/workspace.mjs": "bd9e6477a77170ee9297b292754fd28554677d96840e294a8be7ca00b92c108c",
+    "src/writer-host.mjs": "2c85f1393b78a85752a1c77febd2ba3532fd64f9f1310497649e493f67893494",
+    "tests/discussion-codex.test.mjs": "742b7c3c79c784f135e66ac08744807ec3f3d343c68d050bd37e32bfd1a1fe03",
+    "tests/discussion-service.test.mjs": "bc9fea8942e2bb23e41de7222f6eff14c506c4081f4b1adcc8950fa54b7b8ad4"
+  },
+  "evidence": [
+    "tmp/u2/native-green-review.txt",
+    "tmp/u2/service-http-02.txt",
+    "tmp/u2/service-wiring-01.txt"
+  ]
+}

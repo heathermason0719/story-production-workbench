@@ -36,11 +36,19 @@ flowchart TB
 
 ## 统一前端的接入边界
 
-U1/U2分包与唯一验收合同见[delivery](delivery.md#统一工作台-u-施工路线)。写作已由`workspace-application`经`/api/v1`提供`workbench/writing/v1`；`workspace-navigation`及AV、媒体、EditPlan仍有旧HTTP适配。U1复用现存只读接口和静态资源宿主，U2将写作/审阅交互接入同一外壳；不预先提取全部AR-02端口，不更换Core或增加schema。技术路径沿当前原生ES模块即可起步，不代表冻结完整A7应用栈。
+U1/U2分包与唯一验收合同见[delivery](delivery.md#统一工作台-u-施工路线)。写作已由`workspace-application`经`/api/v1`提供`workbench/writing/v1`；`workspace-navigation`及AV、媒体、EditPlan仍有旧HTTP适配。U1复用现存只读接口和静态资源宿主，U2将写作/审阅交互接入同一外壳；新增讨论按A27扩展同库v19，不更换Core，也不预先提取全部AR-02端口。技术路径沿当前原生ES模块即可起步，不代表冻结完整A7应用栈。
 
-`web/studio.js`持常驻DOM，`studio-state.js`以请求代次淘汰晚到结果，`studio-api.js`仅调用既有会话/目录/正文和导航读取。`workspace.mjs`用固定资源表提供`/studio`及逐项登记的vendor文件；不放宽路径或HTTP权限。供体CSS原样归档、交互适配另存，Markdown禁原始HTML及远端图片加载。
+`web/studio.js`持常驻DOM，`studio-state.js`以请求代次淘汰晚到结果，`studio-api.js`调用同一成员应用接口及导航读取。`studio-editor.js`与`studio-assistant.js`分别挂载编辑/人审和两种助手模式；`writing-client.js`抽取与旧`/write`共用的成员缓冲及原请求重试。`workspace.mjs`用固定资源表提供`/studio`及逐项登记的vendor文件；不放宽路径或HTTP权限。供体CSS原样归档、交互适配另存，Markdown禁原始HTML及远端图片加载。
 
 新壳位置/布局状态不持权威正文，不能把聚合查询当原子快照或业务授权。实际产品需要新的写入行为、持久讨论/批注、跨稿来源等时，在对应包扩应用与领域合同并补验收；不能靠前端状态模拟，也不以“后端不能改”为由牺牲已明确的创作需求。旧页面的能力在等价接入前保持可用，旧源码与历史证据不因重建被清理。
+
+### U2 讨论装配
+
+`discussion.mjs`由Core持有同库v19线程/轮次，负责成员/scope、固定输入、原子claim、观测状态及备份语义；`discussion-service.mjs`装配现有账号目录，复核当前会话和原配置后调度一次发送。内存active表只是当前进程的句柄索引，持久claim才是单次提交依据，重启不靠内存猜测成功或补发。
+
+`discussion-codex.mjs`是薄app-server协议客户端：每线程私有CODEX_HOME、只读引用选定认证，固定CLI及tool-host hash；操作系统default-deny隔离仅允许客户端运行目录与必需的认证/运行文件。初始化及账号/线程响应核实际身份、模型、档位、只读sandbox；禁用工具/插件/浏览器/技能，收到工具或审批RPC立即拒绝并终止。thread/start或resume沿原配置，turn/start使用本地turnId作为clientUserMessageId，通知按准确native thread/turn绑定。完整终态优先取明确完成item，缺失时通过分页thread/turns/list与thread/items/list核原请求；不会把流式片段当成最终回复，不截断为最近500轮。
+
+重入只读Core历史；明确“核对原结果”才读取原生历史，且不调用thread/start、resume或turn/start。私有原生缓存位于客户端stage/discussions，随本机账号可用性决定能否续聊，不能作为备份的依赖。旧prototype只参考原生协议机制，不读取/搬迁其用户资料或复制第二套业务store。真实资格仍须当前授权及浏览器证据，transport fixture仅证明受测协议行为。
 
 ## 模块边界
 
@@ -671,7 +679,7 @@ flowchart LR
 
 默认由可信启动器一次配置已有账户/模型、启动宿主并打开工作台与受限Codex入口；之后用户按作品名进入。CLI具体采用原交互界面还是工具可用的受管`exec`交互适配，由S0以身份可观测、隔离和普通创作者操作证据决定，不同时建设两套产品。若使用exec，必须让实际Codex执行工具循环并可靠回送候选，提供自然语言输入/进度及继续入口；不复用旧禁工具单次解析器冒充同一能力，不自写模型规划循环，不再对已经收到的候选启动第二次模型生成。Desktop在同样绑定成立时可复用桥；无Desktop联调不声称支持它。
 
-保留原受控单次executor作独立既有能力，不强制给外部当前Codex的每个候选伪造Run/Attempt。如果本Goal实际增加**由工作台发起**的模型提交，则必须复用P2 Run/WorkItem/Attempt、提交占额、unknown/late/取消和观察后接收，明确一个产物只有一个接收者；MCP直提案与Attempt接收不得对同一输出双写。现有受控接收不能满足工具回调时序时，应先补该最小合同/事务测试，不另建任务系统或按模型的“成功”文本落账。若仅绑定已有Codex交互会话，则如实声明外部推理的提交/费用不受direct-creator提案次数硬限，界面停止只保证后续领域工具被阻断及可确认的本地连接停止。
+保留原受控单次executor作独立既有能力，不强制给外部当前Codex的每个候选伪造Run/Attempt。**由工作台发起**的创作模型提交必须复用P2 Run/WorkItem/Attempt、提交占额、unknown/late/取消和观察后接收，明确一个产物只有一个接收者；MCP直提案与Attempt接收不得对同一输出双写。A27新增无作品工具的纯讨论例外，按上方U2讨论装配与独立合同持久化，不扩展到候选或媒体。现有受控接收不能满足工具回调时序时，应先补该最小合同/事务测试，不另建任务系统或按模型的“成功”文本落账。若仅绑定已有Codex交互会话，则如实声明外部推理的提交/费用不受direct-creator提案次数硬限，界面停止只保证后续领域工具被阻断及可确认的本地连接停止。
 
 ### 必要应用接口与状态责任
 

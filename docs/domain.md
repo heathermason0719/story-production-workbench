@@ -767,7 +767,7 @@ EditPlan历史按持久创建事件排序，不按SQLite物理行；恢复和跨
 
 当前实现由成员的 `prepareWriting(commandId)` 形成下一次准确绑定，再启动独立Codex工具会话；桥固定一个Attempt，只有read_context、submit_candidate、candidate_result、status四个工具。它不暴露模型自行切换目标或另开任务的continue工具。桥重连的提交键由持久Attempt推导，保持原来源和正文；换文档由成员端创建另一个明确请求。正文提交先观察、再调用原P2唯一接收器，candidate_result要求其自身当前动作许可，不能借readContext权限查看。接管后的到达正文进入原late事实，不移动head或采用。
 
-**外部推理与作品权限分离。** direct creator仍按原授权/目标/tool计提案次数及输出字节，不把它包装成Codex推理次数、跨目标共享总额或金额硬封顶。宿主保存可核验的配置来源，观察到的CLI/模型/会话与未观测字段明确区分；MCP clientInfo和模型自述不作为授权身份。使用已有Codex会话时，桥只承诺领域工具边界；工作台若主动发起推理，则复用原P2提交、占额、Attempt、unknown、取消及late规则，同一输出只接收一次。模型不能获得任意shell/数据库/人审宿主来绕过入口；不能因相同OS账户而声称能防御恶意用户任意直接改库。
+**外部推理与作品权限分离。** direct creator仍按原授权/目标/tool计提案次数及输出字节，不把它包装成Codex推理次数、跨目标共享总额或金额硬封顶。宿主保存可核验的配置来源，观察到的CLI/模型/会话与未观测字段明确区分；MCP clientInfo和模型自述不作为授权身份。使用已有Codex会话时，桥只承诺领域工具边界；工作台主动发起创作推理时复用原P2提交、占额、Attempt、unknown、取消及late规则，同一输出只接收一次。U2无作品工具的纯讨论是[A27](DECISIONS.md#a27-统一助手的连续讨论与受控写作分离)明确定义的窄例外，其单次发送与恢复合同见下节，不授予候选/作品写权。模型不能获得任意shell/数据库/人审宿主来绕过入口；不能因相同OS账户而声称能防御恶意用户任意直接改库。
 
 **接管与重新进入。** 当前控制改变即阻断旧工具的相应操作；已提交事实保留。direct工具未获确认的正文不是持久候选，不能假称已纳入恢复；托管执行的晚到产物才走原观察/late链。新凭据/模型会话不能复活旧委派；重新进入由可信本机启动器交付原成员能力，保留未确认输入并重新呈现人审，浏览器/模型不提供任意会话签发入口。已确认草稿、版本、候选、冲突、来源、控制和决定均从同一库恢复；私有桥凭据不入备份，旧凭据失效；恢复不自动启动模型或媒体。对话不可恢复不影响作品事实。
 
@@ -780,3 +780,13 @@ EditPlan历史按持久创建事件排序，不按SQLite物理行；恢复和跨
 ProductionAuthorization和执行policy的`executor`保留`id/version/model`并可加`configuration:{accountId,accountHash,reasoningEffort,executableHash,codeModeHostHash}`；带此字段只能是codex-cli。新交稿provenance携同一configuration，观察、接收和恢复要求与原policy完全相等并核CLI版本；无此字段的旧授权/来源继续按旧合同查询及恢复。schema未变，正文、候选、人审和采用语义未变。
 
 后续偏好变化不修改已准备Run、授权、快照或来源；start重新核验原账号/hash/版本及模型档位，失配明确拒绝且不得fallback。原任务存在Attempt或未知结果时仍走原核对/恢复，不能因为改选而自动提交。旧缺完整来源的ready任务不自动补绑；成员可核对无Attempt后明确放下本地准备请求，再以新命令和当前控制版本另行授权，原任务事实保留。恢复不需要认证目录、CLI历史或浏览器偏好，也不自动启动模型。
+
+### U2 连续讨论合同
+
+`discussion_threads`与`discussion_turns`是schema v19的同项目记录。线程固定Project、Branch、可空对象、可信成员以及与AR-01相同的完整selection；对象为空表示作品级讨论，不表示可读整库。每轮冻结明确文字及显式选中的Document/Revision正文、名称与hash；成员草稿、未选材料及其他成员讨论不进入快照。读/准备/开始/核对/停止均验证当前成员与准确scope；发送还须controlAgent和executeAgent。`Core.discussionHost()`的claim/observe仅供受信宿主，普通JSON、浏览器和模型不能直接调用。
+
+prepare使用commandId固定原输入；同键同成员同输入返回原准备结果，同键改内容或配置拒绝。续聊须给出准确threadId和expectedLastTurnId，末轮只有completed/failed/interrupted才可追加；切账号、模型、档位或CLI身份不能改写旧线程，需显式新讨论。单次instruction最多8192字节、输入与冻结快照合计262144字节、最多100份准确材料；回复及诊断最多65536字节。字节限制不冒充供应商token或金额硬上限。
+
+状态为prepared → submitted → running及completed/failed/interrupted/unknown/cancel_requested。事务claim只能有一名赢家，先落账再对外发一条turn；submitted/running失去宿主只能视为待核对，不能恢复为prepared。原生thread/turn ID一经绑定不可改；completed要求完整非空回复和原nativeTurnId，终态内容不可再写。工具请求或不完整/归属不明结果不能成为成功；取消只确认本地停止或原生明确interrupted，远端未证实则保留unknown/cancel_requested。对已授权原轮的迟到观察不因成员会话到期而丢弃，但新读取和新动作仍须当前会话。
+
+讨论的回复没有作品工具和自动采用效果，不创建或修改Draft、Revision、Candidate、Review、Selection、控制授权或写作Run。继续正式写作仍由成员另行prepareWriting，沿P2准确材料/授权/候选与独立人审。备份保存完整讨论及准确材料快照，排除原生历史缓存、认证与运行句柄；恢复不启动任何模型。缓存缺失时可读本地全文，但不能声称原生续聊或结果核对可用；创作者可以明确新建讨论。原生历史不是作品来源库，不能替换准确Revision。

@@ -20,6 +20,25 @@ node docs/evidence/u1/native.mjs <tmp/u1/内的新私有结果目录> --native [
 
 browser使用临时合成Core和独立Chrome，故障注入覆盖慢响应、会话重入与隔离，不调用模型；reference-server只复制已隔离模拟器和原版前端到新目录，不启动供体后端。native须当前授权，读取本机既有作品、正文和运行状态并核对事实/字节不变；截图与明细仅写忽略的`tmp/u1/`，`--open`另在真实Chrome打开已有工作台并保留服务。新增script不授权真实调用、新建作品或将私有明细提交。Chrome宿主权限要求同既有验收；check仅增加三份新客户端模块语法检查。相关回归与smoke依U1合同，不重复无关旧组合压力。
 
+## U2 编剧与双模式助手的验证
+
+U2在同一`/studio`外壳接入人工编辑、版本、人审和原受控写作；上节U1只读说明是原交付边界。共享缓冲/原请求身份在`web/writing-client.js`，新视图在`studio-editor.js`和`studio-assistant.js`。连续讨论由`src/discussion.mjs`、`discussion-service.mjs`、`discussion-codex.mjs`提供；同项目SQLite v19保存成员私有的线程、全文、准确参考及冻结配置，不能修改文稿或人审。无第二作品库，原生缓存不进备份；未知请求只核对，不重发。
+
+```sh
+node --test tests/discussion.test.mjs tests/discussion-service.test.mjs tests/discussion-codex.test.mjs
+node --test tests/studio-*.test.mjs tests/writing-client.test.mjs
+node docs/evidence/u2/browser.mjs <新的结果目录>
+node docs/evidence/u2/lifecycle.mjs <新的结果目录>
+node docs/evidence/u2/recovery.mjs <当前成功browser结果.json> <新的结果目录>
+node docs/evidence/u2/qualification.mjs --synthetic --out=<新的结果目录>
+node docs/evidence/u2/catalog.mjs <新的结果目录>
+node docs/evidence/u2/qualification.mjs --real --out=<新的结果目录>
+```
+
+browser/lifecycle/qualification的synthetic模式使用当前本机账号缓存及合成执行器，无联网目录刷新或推理，不证明实际模型资格。recovery用前一browser的准确合成库，在禁原库、禁私有配置/账号缓存下分别完全断网及仅localhost恢复并继续人工编辑/人审。全部运行物归`tmp/u2/`；公开证据只放明确合成内容。Chrome与sandbox-exec宿主条件同原验收，不能跳gate。
+
+catalog只调用initialize/model/list，但本轮仍须明确取得真实账号联网目录读取许可；此前自动审批拒绝不由本命令登记解除。qualification的real入口也不构成授权：当前拟议范围为主账号Luna/High两轮讨论及一次写作，副账号6.1-Sol/Medium一轮独立讨论及一次写作，共最多5次受管提交、并发1、仅脚本内纯合成材料。执行前须当前明确许可；不沿用AR/CFG旧额度。独立账本在`tmp/u2/real/starts/`，一次begin保留；失败/未知不自动重发，也不删账本重跑。真实gate未通过前默认仍`/write`，不宣称完整U2完成。
+
 ## AR-01 写作入口与验证
 
 日常入口为根目录 `开始写作.command` / `停止写作.command`，启动既有 Node v22.23.2，动态发现已安装兼容 Codex CLI，Chrome 打开 `/write`；创作者在界面选择主/副账号、实际模型目录及推理档位。持久作品库在忽略的 `workspace-data/library/`；本机成员、启动 socket、账户绑定与客户端状态在 `workspace-data/private/`，备份在 `workspace-data/backups/`。不把这些私有配置或内容提交到 Git。合成验收运行物统一在 `tmp/ar01/`，可共享的脚本、结果及截图在 `docs/evidence/ar01/s0/`～`s4/`，失败记录不覆盖。

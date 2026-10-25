@@ -1,0 +1,108 @@
+TAP version 13
+# (node:44313) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: discussion client pins isolated account and observed model/effort; identity mismatch cannot submit
+ok 1 - discussion client pins isolated account and observed model/effort; identity mismatch cannot submit
+  ---
+  duration_ms: 20.179737
+  type: 'test'
+  ...
+# Subtest: completion before start response is bound by exact native turn and persists only final discussion text
+ok 2 - completion before start response is bound by exact native turn and persists only final discussion text
+  ---
+  duration_ms: 14.47232
+  type: 'test'
+  ...
+# Subtest: recovery pages beyond 500 turns, matches original client id and never starts or resumes a turn
+ok 3 - recovery pages beyond 500 turns, matches original client id and never starts or resumes a turn
+  ---
+  duration_ms: 21.914523
+  type: 'test'
+  ...
+# Subtest: tool requests are rejected and cannot become successful prose
+ok 4 - tool requests are rejected and cannot become successful prose
+  ---
+  duration_ms: 17.402329
+  type: 'test'
+  ...
+# Subtest: streaming partial text cannot become a completed reply without a completed item or full persisted turn
+ok 5 - streaming partial text cannot become a completed reply without a completed item or full persisted turn
+  ---
+  duration_ms: 19.046044
+  type: 'test'
+  ...
+# Subtest: missing start response and foreign notifications remain unknown without retrying dispatch
+ok 6 - missing start response and foreign notifications remain unknown without retrying dispatch
+  ---
+  duration_ms: 43.712122
+  type: 'test'
+  ...
+# Subtest: recovery rejects a known native turn whose stored user request belongs to a different client id
+ok 7 - recovery rejects a known native turn whose stored user request belongs to a different client id
+  ---
+  duration_ms: 25.588439
+  type: 'test'
+  ...
+# Subtest: a tool request during initialization fails closed before opening any discussion thread
+ok 8 - a tool request during initialization fails closed before opening any discussion thread
+  ---
+  duration_ms: 20.125816
+  type: 'test'
+  ...
+# Subtest: completed start responses and notifications cannot claim an explicitly different user request
+not ok 9 - completed start responses and notifications cannot claim an explicitly different user request
+  ---
+  duration_ms: 14.788871
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/discussion-codex.test.mjs:143:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'completed'
+    - 'unknown'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unknown'
+  actual: 'completed'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/discussion-codex.test.mjs:152:49)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: explicit commentary and partial_answer phases never substitute for a final answer
+not ok 10 - explicit commentary and partial_answer phases never substitute for a final answer
+  ---
+  duration_ms: 14.175653
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/discussion-codex.test.mjs:155:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'completed'
+    - 'unknown'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unknown'
+  actual: 'completed'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/discussion-codex.test.mjs:159:49)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 8
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 390.275513

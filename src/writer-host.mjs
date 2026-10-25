@@ -8,14 +8,14 @@ import { startWorkspace } from './workspace.mjs';
 import { createWritingConfiguration } from './writing-configuration.mjs';
 import { fail } from './contracts.mjs';
 
-export async function startWriterHost({directory,writingRuntime,writingStart,sessionLifetimeMs}={}){
+export async function startWriterHost({directory,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,sessionLifetimeMs}={}){
   directory=resolve(directory);privateDirectory(directory);
   const privateRoot=join(directory,'private'),root=join(directory,'library');privateDirectory(privateRoot);privateDirectory(root);
   const ownerFile=join(privateRoot,'owner.json');
   if(!existsSync(ownerFile))immutableRecord(privateRoot,'owner.json',{actorId:newId(),name:'创作者',uid:process.getuid()});
   const owner=readPrivate(ownerFile),core=new Core(root),provisioning=createProjectProvisioner({core,privateDirectory:privateRoot,owner});
   const addressFile=join(privateRoot,'address.json'),listenPort=existsSync(addressFile)?readPrivate(addressFile).port:0;
-  const host=await startWorkspace({root,policy:{actorIds:[owner.actorId],projects:provisioning.projects()},provisioning,writingRuntime,writingStart,sessionLifetimeMs,listenPort});
+  const host=await startWorkspace({root,policy:{actorIds:[owner.actorId],projects:provisioning.projects()},provisioning,writingRuntime,writingStart,discussionRuntime,discussionStart,discussionRecover,sessionLifetimeMs,listenPort});
   if(!listenPort)immutableRecord(privateRoot,'address.json',{port:Number(new URL(host.url).port)});
   const path=join(privateRoot,'control.sock');let closing=false;
   const native=createServer(socket=>{

@@ -78,11 +78,14 @@ git diff --check
 | 人工作品与文字 | `createProject/createEpisode/createDocument/orderEpisode/organizeDocument/saveDraft/retainVersion/forkFromRevision`；双形态与多成员冲突、不采用的版本均保全。保存/批准/采用始终独立，未确认输入可保留；同键重试不重复留存 |
 | 可信审阅 | `prepareReview/answerReview/reviewOutcome`；准确全文/来源/expectedSelection，取消不落决定，丢响应先核原结果；异步确认期间他人修改拒绝旧视图，旧方向和未采用内容不受覆盖 |
 | 创作助手 | `prepareWriting/startWriting/readWritingState/readWritingOutcome/takeoverWriting/recoverWriting`；主/副账号及实际模型档位按任务固定。资料不是整库默认外发，手工草稿不被晚到候选覆盖；当前Agent只支持主线的限制须可见，分叉真实写作若需扩展另补准确起点合同与gate |
+| 连续讨论 | `readDiscussionState/readDiscussion/prepareDiscussion/startDiscussion/recoverDiscussion/cancelDiscussion`；同库v19按成员/作品/对象/完整配置隔离。每轮明确发送，持久claim只提交一次；未知只核对原生历史，不能重发或改绑。回复不能写入草稿、版本、候选或人审；无原生缓存时完整本地历史仍可读 |
 | 正文/会话连续性 | 导航切换、关页/强退/宿主重启、自然到期重入后从原事实继续；未知先核对，成功不重做。旧新界面对同一文档/候选/决定一致，运行中切作品/账号不能串写或改绑原任务 |
 
-U2可以用已有文字任务表达“请评这稿”，但不将它包装为已完成的多Agent评审会、持久讨论、人格/模板管理或CRR。通用文件提取、长篇自动分段/编排、完整批注事项及制作功能不塞入编剧接入首包；现有资料/版本能力不能删减来制造闭环。当前准确草稿需进入Agent时，显式保存为可引用版本并由用户选择，不能偷偷把未保存正文加入上下文。
+U2按[A27](DECISIONS.md#a27-统一助手的连续讨论与受控写作分离)新增有界的单助手连续讨论，并给它独立工程与真实资格；不将已有写作“请评这稿”或普通讨论包装为多Agent评审会、人格/模板管理或CRR。通用文件提取、长篇自动分段/编排、完整批注事项及制作功能不塞入编剧接入首包；现有资料/版本能力不能删减来制造闭环。当前准确草稿需进入Agent时，显式保存为可引用版本并由用户选择，不能偷偷把未保存正文加入上下文。
 
 验收至少包括本包adapter/视图行为，原writing-service/configuration/reliability、workspace-application、drafts/collaboration/review-storage、creator-bridge/controlled-creator回归和五项smoke；新壳双形态真实浏览器写作/人审/恢复意图，原AR-01本地整包及受影响的UX-01/02b路径。已确认新写入事实做禁原根/断网与仅localhost恢复并继续人工编辑/人审；新增初始化、提交或重放接缝按实际改动加故障/竞态验证。
+
+讨论新增gate：同成员两账号/两对象/两作品与跨成员历史隔离；改选不改已发请求；两进程同轮只有一次claim；旧expectedLastTurn拒绝；流式片段、工具请求、外来turn、丢响应不成为成功；超过500轮的分页核对不漏原请求；关闭/重开/服务中断/会话到期后的原结果可查且不重发。v18升级与备份语义校验须覆盖讨论全文、准确参考及非讨论事实不变，OS隔离恢复证明无原缓存仍能读完整历史。真实讨论资格须用当前准确账户/模型与合成材料，在浏览器观察至少两轮续聊及另一账号独立历史；合成执行器不关闭该gate。
 
 常规测试注入合成执行器，不发起真实调用。新前端真实写作接入须有本轮有效的账户/模型/材料/次数授权及当前目标证据；未授权可完成本地工程，将真实gate明确保持pending，旧AR/CFG资格不自动盖到新前端。U2本地闭环、恢复及获授权的真实接入gate均通过后，才能把统一壳设为默认日常入口；真实gate未通过不得宣布完整编剧接入完成。旧URL继续兼容，旧实现退出须在能力全部接替和单独清理授权后进行。
 

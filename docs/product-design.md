@@ -10,7 +10,7 @@
 
 ## 统一工作台功能接入地图
 
-本表按当前源码核对；W/V编号对应既有[46项审计](audit.md#能力取舍清单)，用于覆盖追踪，不重做审计。**已接入**仅指现有页面可执行；**有基础**表示核心/API存在但新入口或完整能力未齐；**待建**不作实现承诺。新壳已接入的范围是作品/文档导航、准确保存版本只读与运行摘要；写入、可信人审、助手发起和制作操作仍按后续包接入。U1为外壳与只读接入，U2为编剧闭环，U后续表示按产品需求另包接入，不能解释成全部纳入U1。
+本表按当前源码核对；W/V编号对应既有[46项审计](audit.md#能力取舍清单)，用于覆盖追踪，不重做审计。**已接入**仅指现有页面可执行；**有基础**表示核心/API存在但新入口或完整能力未齐；**待建**不作实现承诺。新壳在U1已接作品/文档导航、准确保存版本只读与运行摘要；U2接入编辑、人审、受控写作和有界连续讨论，当前验收资格以CURRENT为准；制作操作仍按后续包接入。U1为外壳与只读接入，U2为编剧闭环，U后续表示按产品需求另包接入，不能解释成全部纳入U1。
 
 | 功能与参考覆盖 | 主仓现存源码 / 接口依据 | 当前边界与接入位置 |
 |---|---|---|
@@ -19,8 +19,8 @@
 | 上传、资料/共享文档、旧格式桥接与增量导入（W02、W03、W16、W17；V01、V02、V03、V04） | [imports](../src/imports.mjs)、[legacy-parser](../src/legacy-parser.mjs)、[creation](../src/creation.mjs)；现有`createDocument/saveRevision` | U2可保存文字资料；P0c仅显式UTF-8/已支持格式预演与收据。有基础，通用DOCX/PDF提取、AI整理、旧视觉库/资产迁移及自由增量替换待建；原文与采用保全 |
 | 创意、设定总纲、分集大纲、剧本、分集阅读（W03、W06、W07） | [organization](../src/organization.mjs)、[application](../src/workspace-application.mjs)：`listDocuments/readReading/orderEpisode/organizeDocument` | U1按用途/集只读导航；U2接文稿组织。已有多文档与正式阅读；分段自动创作、长篇规划策略及唯一主剧本不能由页签推定已实现 |
 | 正文编辑、版本阅读/差异、另写一版、版本备注/批注（W04、W05） | [drafts](../src/drafts.mjs)、[collaboration](../src/collaboration.mjs)、[writing](../web/writing.js)：`saveDraft/retainVersion/forkFromRevision/readDocument` | U2接已有草稿/历史/比较/冲突；持久批注、版本命名归档与自动合并待建。供体current/文件版次不能替代准确Revision/Selection |
-| 主Agent指令、上下文选择、配置与模板（W11、W12、W13、W14、W20） | [writing-service](../src/writing-service.mjs)：`readWritingState/prepareWriting/startWriting/takeoverWriting/readWritingOutcome/recoverWriting`；[configuration](../src/writing-configuration.mjs)、[creator-bridge](../src/creator-bridge.mjs) | U1只有面板及真实状态读取，U2接现有受控写作与账号/模型选择；通用持久讨论、人格/提示模板管理未产品化。保留Codex原生工具循环，不搬Claude/Gemini spawn、tmux或旧会话存储 |
-| AI评审、报告、多轮讨论/评审会、参考学习（W08、W09） | [W评审](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/review-engine.js)、[W讨论](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/deliberation-team.js)；主仓[候选](../src/candidates.mjs)与[人审](../src/review.mjs)仅为基础 | 通用文字意见可作为候选；专用评审/讨论/学习记录和CRR待建，U后续。AI建议不签发人审，不把W多轮重复评审说成已建交叉质询 |
+| 主Agent指令、上下文选择、配置与模板（W11、W12、W13、W14、W20） | [writing-service](../src/writing-service.mjs)：`readWritingState/prepareWriting/startWriting/takeoverWriting/readWritingOutcome/recoverWriting`；[configuration](../src/writing-configuration.mjs)、[creator-bridge](../src/creator-bridge.mjs) | U2在常驻面板接已有受控写作与账号/模型选择，并按A27新增同库单助手连续讨论；人格/提示模板管理未产品化。保留Codex原生工具循环，不搬Claude/Gemini spawn、tmux或旧会话存储 |
+| AI评审、报告、多轮讨论/评审会、参考学习（W08、W09） | [W评审](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/review-engine.js)、[W讨论](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/deliberation-team.js)；主仓[候选](../src/candidates.mjs)与[人审](../src/review.mjs)仅为基础 | 普通写作意见可作为候选，U2连续讨论只保留成员自己的对话而不生成候选；专用多Agent评审/学习和CRR待建，U后续。AI建议不签发人审，不把W多轮重复评审说成已建交叉质询 |
 | 自动流程、按集分段、运行反馈（W06、W07、W10、W19） | [execution](../src/execution.mjs)、[control](../src/control.mjs)、[navigation](../src/workspace-navigation.mjs)；W的[workflow](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/workflow-engine.js) | U1显示真实运行摘要；U2接当前单项写作。既有有界执行可复用；长篇分段/多阶段流水线需补策略与产品接入，不照搬AI gate自动通过 |
 | 剧本行/场、拆镜、原文覆盖、转换保真（W17、W18；V07） | [shots](../src/shots.mjs)、[audiovisual](../src/audiovisual.mjs)、[AV browse](../src/workspace-av-browse.mjs)：`/api/av-browse` | 已有准确剧本码点来源、Shot/AV和`/av`，U后续接制作。跨稿同镜持续身份、完整StoryScene/多区间、任意行重排仍有缺口；文字分镜不自动成为登记镜头 |
 | 人物、地点、道具、造型、主图/图库、引用与缺素材（V09、V10） | [audiovisual](../src/audiovisual.mjs)、[workspace-av](../src/workspace-av.mjs)、[materials](../src/workspace-materials.mjs) | Character/Location/Variant/VoiceProfile及准确引用有基础；完整Prop、别名、设定册/通用图库和自动关联待建。U后续制作/素材面；同名不自动合并 |

@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "expiredPending": {
+    "reenterDisabled": false,
+    "editorText": "到期后仍须保留的待确认草稿",
+    "requests": [
+      {
+        "projectId": "389224ee-36e8-4065-966c-eeddae356ad0",
+        "objectId": "21abab58-9f49-4933-9063-aca7a081ee43",
+        "commandId": "9f57001a-00bc-4ef0-99c4-ada25061c660",
+        "branchId": "98cd4844-86ed-4ab7-a507-5eac19d6d840",
+        "expectedDraftVersion": 0,
+        "baseRevisionId": "8b3ba489-971e-48a9-995d-fe27af55c447",
+        "text": "到期后仍须保留的待确认草稿"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {browser} from '../../../tests/browser-driver.mjs';
+
+export async function exerciseRestoredStudio({url,projectId,objectId,branchId,head,draftText,threads},screenshots){
+  const chrome=await browser();let page;
+  try{
+    const origin=new URL(url).origin,target=new URL(url);target.pathname='/studio';target.search=new URLSearchParams({project:projectId,object:objectId,panel:'script'}).toString();page=await chrome.page(target.href);
+    const wait=expression=>page.wait(`(()=>{try{return Boolean(${expression});}catch(e){if(e instanceof TypeError)return false;throw e;}})()`);
+    const select=async(selector,value)=>page.evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+    await wait("document.body?.dataset.status==='ready' && document.querySelector('#studio-editor')");
+    assert.equal(await page.evaluate("document.querySelector('#studio-editor').value"),draftText);
+    await page.click('#assistant-mode-discussion');await wait("document.querySelector('#assistant-account').options.length>1");
+    for(const record of threads){
+      await select('#assistant-account',record.thread.selection.accountId);await select('#assistant-thread',record.thread.threadId);
+      await wait('document.querySelectorAll("#assistant-transcript [data-turn-id]").length==='+record.turns.length);
+      const replies=await page.evaluate("[...document.querySelectorAll('#assistant-transcript [data-assistant-text]')].map(n=>n.textContent)");assert.deepEqual(replies,record.turns.filter(t=>t.assistantText).map(t=>t.assistantText));
+    }
+    assert.equal(await page.evaluate("document.querySelector('#assistant-send').disabled"),true);
+    writeFileSync(join(screenshots,'restored-discussion.png'),await page.screenshot(),{flag:'wx'});
+    await page.click('#studio-mode-compare');await select('#studio-right-revision',head);await page.click('#studio-fork-version');
+    await wait('document.querySelector("#studio-direction").value!=='+JSON.stringify(branchId));
+    const directionId=await page.evaluate("document.querySelector('#studio-direction').value");
+    const text='恢复后从准确候选另写。\n'+draftText+'\n这次由成员显式保存并独立审阅。';
+    await page.fill('#studio-editor',text);await page.click('#studio-retain-version');await wait('!!document.querySelector("#studio-right-revision")?.value && document.querySelector("#studio-right-revision").value!=='+JSON.stringify(head));
+    const revisionId=await page.evaluate("document.querySelector('#studio-right-revision').value");assert.notEqual(revisionId,head);
+    await page.click('#studio-mode-compare');await page.click('#studio-retain-inputs');
+    for(const action of ['approveRevision','adoptRevision']){
+      await page.click('#studio-'+action);await wait("document.querySelector('#studio-review-dialog')?.open");await page.click('#studio-confirm-review');await wait("!document.querySelector('#studio-review-dialog')?.open && document.querySelector('#studio-approveRevision')?.disabled===false");
+    }
+    writeFileSync(join(screenshots,'restored-edit-review.png'),await page.screenshot(),{flag:'wx'});
+    const old=await chrome.page(origin+'/write');
+    await old.wait("document.body?.dataset.ready==='true' && !!document.querySelector('#editor')");
+    await old.evaluate(`(()=>{const e=document.querySelector('#project-select');e.value=${JSON.stringify(projectId)};e.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+    await old.click('[data-document="'+objectId+'"]');
+    await old.wait('!document.querySelector("#direction").disabled && !!document.querySelector('+JSON.stringify('#direction option[value="'+directionId+'"]')+')');
+    await old.evaluate(`(()=>{const e=document.querySelector('#direction');e.value=${JSON.stringify(directionId)};e.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+    await old.wait('document.querySelector("#direction")?.value==='+JSON.stringify(directionId)+' && !document.querySelector("#direction").disabled && document.querySelector("#editor").value==='+JSON.stringify(text));
+    assert.equal(await old.evaluate("document.querySelector('#editor').value"),text);
+    assert.equal(await old.evaluate("document.querySelector('#start-writing').disabled"),true);
+    writeFileSync(join(screenshots,'old-write-same-restored-facts.png'),await old.screenshot(),{flag:'wx'});
+    assert.deepEqual(chrome.errors,[]);return {revisionId,directionId,text,discussionTurns:threads.reduce((n,t)=>n+t.turns.length,0),oldWriteAgrees:true};
+  }catch(error){if(page)writeFileSync(join(screenshots,'failure.png'),await page.screenshot().catch(()=>Buffer.alloc(0)),{flag:'wx'});throw error;}
+  finally{await chrome.close();}
+}

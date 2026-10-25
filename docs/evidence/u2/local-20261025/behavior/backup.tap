@@ -1,0 +1,199 @@
+TAP version 13
+# (node:41072) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: complete backup restores unadopted revisions and project facts into a new root
+ok 1 - complete backup restores unadopted revisions and project facts into a new root
+  ---
+  duration_ms: 234.839502
+  type: 'test'
+  ...
+# Subtest: all facts, branch histories, receipts and bytes survive with credentials disabled
+ok 2 - all facts, branch histories, receipts and bytes survive with credentials disabled
+  ---
+  duration_ms: 535.098697
+  type: 'test'
+  ...
+# Subtest: offline restore under OS denial of original content root and network
+ok 3 - offline restore under OS denial of original content root and network
+  ---
+  duration_ms: 772.955444
+  type: 'test'
+  ...
+# Subtest: backup rejects missing content and leaves no successful package
+ok 4 - backup rejects missing content and leaves no successful package
+  ---
+  duration_ms: 41.703833
+  type: 'test'
+  ...
+# Subtest: backup rejects wrong hash content and leaves no successful package
+ok 5 - backup rejects wrong hash content and leaves no successful package
+  ---
+  duration_ms: 45.775206
+  type: 'test'
+  ...
+# Subtest: backup rejects symlink content and leaves no successful package
+ok 6 - backup rejects symlink content and leaves no successful package
+  ---
+  duration_ms: 37.463503
+  type: 'test'
+  ...
+# Subtest: backup rejects external filename content and leaves no successful package
+ok 7 - backup rejects external filename content and leaves no successful package
+  ---
+  duration_ms: 35.73658
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package lost blob
+ok 8 - verify and restore reject package lost blob
+  ---
+  duration_ms: 82.013382
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package damaged blob
+ok 9 - verify and restore reject package damaged blob
+  ---
+  duration_ms: 77.470694
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package manifest omission
+ok 10 - verify and restore reject package manifest omission
+  ---
+  duration_ms: 66.848928
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package schema changed
+ok 11 - verify and restore reject package schema changed
+  ---
+  duration_ms: 75.89163
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package database changed
+ok 12 - verify and restore reject package database changed
+  ---
+  duration_ms: 70.694341
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package extra file
+ok 13 - verify and restore reject package extra file
+  ---
+  duration_ms: 70.886999
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package missing seal
+ok 14 - verify and restore reject package missing seal
+  ---
+  duration_ms: 66.576977
+  type: 'test'
+  ...
+# Subtest: verify and restore reject package path traversal
+ok 15 - verify and restore reject package path traversal
+  ---
+  duration_ms: 67.285689
+  type: 'test'
+  ...
+# Subtest: new directories only: originals, existing targets and symlink aliases never overwritten
+ok 16 - new directories only: originals, existing targets and symlink aliases never overwritten
+  ---
+  duration_ms: 117.81684
+  type: 'test'
+  ...
+# Subtest: embedded recognizable credentials block backup without altering creative bytes: api_key
+ok 17 - embedded recognizable credentials block backup without altering creative bytes: api_key
+  ---
+  duration_ms: 32.169134
+  type: 'test'
+  ...
+# Subtest: embedded recognizable credentials block backup without altering creative bytes: {"access_token"
+ok 18 - embedded recognizable credentials block backup without altering creative bytes: {"access_token"
+  ---
+  duration_ms: 42.388328
+  type: 'test'
+  ...
+# Subtest: embedded recognizable credentials block backup without altering creative bytes: -----BEGIN
+ok 19 - embedded recognizable credentials block backup without altering creative bytes: -----BEGIN
+  ---
+  duration_ms: 36.002988
+  type: 'test'
+  ...
+# Subtest: embedded recognizable credentials block backup without altering creative bytes: Bearer
+ok 20 - embedded recognizable credentials block backup without altering creative bytes: Bearer
+  ---
+  duration_ms: 33.68141
+  type: 'test'
+  ...
+# Subtest: embedded recognizable credentials block backup without altering creative bytes: https
+ok 21 - embedded recognizable credentials block backup without altering creative bytes: https
+  ---
+  duration_ms: 30.923464
+  type: 'test'
+  ...
+# Subtest: embedded recognizable credentials block backup without altering creative bytes: xoxb-12345678901234567890123456789012
+ok 22 - embedded recognizable credentials block backup without altering creative bytes: xoxb-12345678901234567890123456789012
+  ---
+  duration_ms: 34.697299
+  type: 'test'
+  ...
+# Subtest: unknown schema, external reference schema and mismatched project fail closed
+ok 23 - unknown schema, external reference schema and mismatched project fail closed
+  ---
+  duration_ms: 38.700957
+  type: 'test'
+  ...
+# Subtest: consistent snapshot includes live WAL commits and rejects dangling semantic references
+ok 24 - consistent snapshot includes live WAL commits and rejects dangling semantic references
+  ---
+  duration_ms: 98.498683
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=104
+# Subtest: backup waits for a concurrent project writer before snapshotting
+ok 25 - backup waits for a concurrent project writer before snapshotting
+  ---
+  duration_ms: 259.151101
+  type: 'test'
+  ...
+# Subtest: unmaterialized structured external resources explicitly block completeness
+ok 26 - unmaterialized structured external resources explicitly block completeness
+  ---
+  duration_ms: 30.205322
+  type: 'test'
+  ...
+# Subtest: unmaterialized structured external resources explicitly block completeness
+ok 27 - unmaterialized structured external resources explicitly block completeness
+  ---
+  duration_ms: 35.302315
+  type: 'test'
+  ...
+# Subtest: unmodeled project resource directory cannot be silently omitted
+ok 28 - unmodeled project resource directory cannot be silently omitted
+  ---
+  duration_ms: 12.31774
+  type: 'test'
+  ...
+# Subtest: schema v1 restores without silently migrating source or losing schema
+ok 29 - schema v1 restores without silently migrating source or losing schema
+  ---
+  duration_ms: 16.414562
+  type: 'test'
+  ...
+# Subtest: schema v2 restores without silently migrating source or losing schema
+ok 30 - schema v2 restores without silently migrating source or losing schema
+  ---
+  duration_ms: 26.928451
+  type: 'test'
+  ...
+# Subtest: fresh database excludes deleted credential bytes and leaves source credential records unchanged
+ok 31 - fresh database excludes deleted credential bytes and leaves source credential records unchanged
+  ---
+  duration_ms: 217.227493
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3521.253103

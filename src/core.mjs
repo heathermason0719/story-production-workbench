@@ -1,3 +1,4 @@
+import { discussionSchema, validateDiscussionRequest, discussionOperation } from './discussion.mjs';
 import { reuseSchema,reuseQueries,validateReuseCommand,checkReuseSource,executeReuse,validateReuseQuery,queryReuse,restoredReuseSources } from './media-reuse.mjs';
 import { editSchema,editCommands,editQueries,validateEditCommand,validateEditQuery,executeEdit,queryEdit } from './edit-plan.mjs';
 import { audioSchema,audioCommands,audioQueries,validateAudioCommand,validateAudioQuery,executeAudio,queryAudio } from './audio.mjs';
@@ -172,12 +173,12 @@ export class Core {
             if (db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n) {
               fail('UNSUPPORTED_SCHEMA');
             }
-            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema + executionSchema + controlSchema + shotSchema + avSchema + mediaSchema + localImageSchema + videoSchema + audioSchema + localAudioSchema + editSchema + reuseSchema);
-          } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].includes(version)) fail('UNSUPPORTED_SCHEMA');
+            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema + executionSchema + controlSchema + shotSchema + avSchema + mediaSchema + localImageSchema + videoSchema + audioSchema + localAudioSchema + editSchema + reuseSchema + discussionSchema);
+          } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].includes(version)) fail('UNSUPPORTED_SCHEMA');
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
         db.exec('PRAGMA journal_mode=WAL');
-      } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].includes(version)) fail('UNSUPPORTED_SCHEMA');
+      } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].includes(version)) fail('UNSUPPORTED_SCHEMA');
       // Additive local schema upgrade; never import donor data or rewrite P0a receipts.
       if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 1) {
         db.exec('BEGIN IMMEDIATE');
@@ -290,6 +291,9 @@ export class Core {
       if(!readOnly && db.prepare('PRAGMA user_version').get().user_version===17){
         db.exec('BEGIN IMMEDIATE');try{const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();if(owner&&owner.id!==projectId)fail('PROJECT_MISMATCH');if(db.prepare('PRAGMA user_version').get().user_version===17)db.exec(reuseSchema);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
       }
+      if(!readOnly && db.prepare('PRAGMA user_version').get().user_version===18){
+        db.exec('BEGIN IMMEDIATE');try{const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();if(owner&&owner.id!==projectId)fail('PROJECT_MISMATCH');if(db.prepare('PRAGMA user_version').get().user_version===18)db.exec(discussionSchema);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
+      }
       bindStore(db, join(directory, 'blobs'));
       return db;
     } catch (error) { db.close(); throw error; }
@@ -342,6 +346,20 @@ export class Core {
   }
   execute(command) {
     return this.#execute(command);
+  }
+  // Trusted application assembly only. Browser and Agent surfaces never receive
+  // claim/observe. An already-dispatched result must survive member expiry.
+  discussionHost() {
+    const invoke=(operation,request,sessionToken)=>{
+      validateDiscussionRequest(operation,request);const input=structuredClone(request),readOnly=operation==='list'||operation==='read'||operation==='replay';
+      const db=this.#open(input.projectId,false,operation==='replay');
+      try {
+        db.exec(readOnly?'BEGIN':'BEGIN IMMEDIATE');
+        try {this.#project(db,input.projectId);const result=discussionOperation(db,operation,input,sessionToken);db.exec('COMMIT');return result;}
+        catch(error){db.exec('ROLLBACK');throw error;}
+      } finally {db.close();}
+    };
+    return Object.freeze({prepare:(input,sessionToken)=>invoke('prepare',input,sessionToken),replay:(input,sessionToken)=>invoke('replay',input,sessionToken),list:(input,sessionToken)=>invoke('list',input,sessionToken),read:(input,sessionToken)=>invoke('read',input,sessionToken),claim:input=>invoke('claim',input),observe:input=>invoke('observe',input)});
   }
   // Host config selects member actions; the caller cannot supply an actor.
   // Keep this capability with the human controller, never in agent tools.

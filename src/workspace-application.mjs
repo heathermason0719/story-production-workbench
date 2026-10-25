@@ -7,13 +7,14 @@ export const writingCapabilities=Object.freeze({
   orderEpisode:'organize',organizeDocument:'organize',prepareReview:'requested-review-action',
   answerReview:'original-context',reviewOutcome:'read-own-decision',inspectSession:'read',
   createProject:'local-operator',createDocument:'createWriting',createEpisode:'createWriting',
-  refreshWritingConfiguration:'controlAgent+executeAgent',readWritingState:'read',readWritingOutcome:'read',prepareWriting:'controlAgent+executeAgent',startWriting:'executeAgent',takeoverWriting:'controlAgent',recoverWriting:'executeAgent'
+  refreshWritingConfiguration:'controlAgent+executeAgent',readWritingState:'read',readWritingOutcome:'read',prepareWriting:'controlAgent+executeAgent',startWriting:'executeAgent',takeoverWriting:'controlAgent',recoverWriting:'executeAgent',
+  readDiscussionState:'read-own-discussion',readDiscussion:'read-own-discussion',refreshDiscussionConfiguration:'controlAgent+executeAgent',prepareDiscussion:'controlAgent+executeAgent',startDiscussion:'controlAgent+executeAgent',recoverDiscussion:'controlAgent+executeAgent',cancelDiscussion:'controlAgent+executeAgent'
 });
 
 // The assembly supplies one Core and a trusted human-confirmation factory.
 // Constructing this application neither opens a DB nor starts any worker.
 // Contexts are unforgeable object capabilities, not client-supplied actor DTOs.
-export function createWorkspaceApplication({core,reviewHost,provisionProject,writingService}) {
+export function createWorkspaceApplication({core,reviewHost,provisionProject,writingService,discussionService}) {
   const contexts=new Map(),pending=new Map();
   function requireContext(context){const identity=contexts.get(context);if(!identity)fail('TRUSTED_CONTEXT_REQUIRED');return identity;}
   function entry(context,projectId){id(projectId);const e=requireContext(context).entries.get(projectId);if(!e)fail('PROJECT_NOT_ALLOWED');core.queryForMember({projectId,type:'project'},e.session);return e;}
@@ -60,6 +61,10 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
       keys(p,fields,fields);const e=entry(context,p.projectId);allow(e,'createWriting');
       const {projectId,commandId,...payload}=p;
       return core.executeHumanOrganization(command(e,method,payload,commandId),e.session);
+    }
+    if(['readDiscussionState','readDiscussion','refreshDiscussionConfiguration','prepareDiscussion','startDiscussion','recoverDiscussion','cancelDiscussion'].includes(method)){
+      if(!discussionService)fail('DISCUSSION_RUNTIME_NOT_CONFIGURED');
+      return discussionService.invoke(method,p,entry(context,p.projectId));
     }
     if(['refreshWritingConfiguration','readWritingState','readWritingOutcome','prepareWriting','startWriting','takeoverWriting','recoverWriting'].includes(method)){
       if(!writingService)fail('WRITING_RUNTIME_NOT_CONFIGURED');

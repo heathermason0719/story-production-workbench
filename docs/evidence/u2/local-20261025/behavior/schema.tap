@@ -1,0 +1,302 @@
+TAP version 13
+# (node:41020) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P0A_ASSERTIONS=255
+# Subtest: audio five-table DDL failures are atomic; four concurrent first opens preserve predecessor facts
+ok 1 - audio five-table DDL failures are atomic; four concurrent first opens preserve predecessor facts
+  ---
+  duration_ms: 2453.453932
+  type: 'test'
+  ...
+# (node:41021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P3b populated v11 upgrade and original backup preserve P3a and P0 history
+ok 2 - P3b populated v11 upgrade and original backup preserve P3a and P0 history
+  ---
+  duration_ms: 823.940832
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=57
+# Subtest: P3b registry migration failure concurrency and missing closure fail explicitly
+ok 3 - P3b registry migration failure concurrency and missing closure fail explicitly
+  ---
+  duration_ms: 349.468382
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=42
+# (node:41043) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: candidate populated v7 upgrade and v8 backup restore preserve all old facts, context and conflict output
+ok 4 - candidate populated v7 upgrade and v8 backup restore preserve all old facts, context and conflict output
+  ---
+  duration_ms: 640.420317
+  type: 'test'
+  ...
+# Subtest: candidate backup rejects corrupt provenance, parent, author, output and conflict relationships
+ok 5 - candidate backup rejects corrupt provenance, parent, author, output and conflict relationships
+  ---
+  duration_ms: 210.479879
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=29
+# (node:41067) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: collaboration populated v5 migration preserves drafts and old backups before member isolation
+ok 6 - collaboration populated v5 migration preserves drafts and old backups before member isolation
+  ---
+  duration_ms: 279.723781
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=54
+# (node:41068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: context diagnostics locate cross-project, missing, wrong revision, stale adoption and unknown schemas
+ok 7 - context diagnostics locate cross-project, missing, wrong revision, stale adoption and unknown schemas
+  ---
+  duration_ms: 120.697214
+  type: 'test'
+  ...
+# Subtest: context unknown content schema, missing and corrupt blobs produce diagnostic snapshots
+ok 8 - context unknown content schema, missing and corrupt blobs produce diagnostic snapshots
+  ---
+  duration_ms: 98.729209
+  type: 'test'
+  ...
+# Subtest: context v6 populated upgrade and old backup preserve all P0 P1 facts and bytes
+ok 9 - context v6 populated upgrade and old backup preserve all P0 P1 facts and bytes
+  ---
+  duration_ms: 299.585269
+  type: 'test'
+  ...
+# Subtest: context backup retains snapshots and rejects broken relationships, rewritten text and sensitive basis
+ok 10 - context backup retains snapshots and rejects broken relationships, rewritten text and sensitive basis
+  ---
+  duration_ms: 383.256917
+  type: 'test'
+  ...
+# (node:41069) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: backup rejects drifted controlled status rather than interpreting unknown as retryable failure
+ok 11 - backup rejects drifted controlled status rather than interpreting unknown as retryable failure
+  ---
+  duration_ms: 138.868513
+  type: 'test'
+  ...
+# Subtest: legacy synthetic failure reason beginning controlled remains valid backup history
+ok 12 - legacy synthetic failure reason beginning controlled remains valid backup history
+  ---
+  duration_ms: 290.459162
+  type: 'test'
+  ...
+# (node:41073) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: control restoring default content creates a new record and redelegation requires exact start
+ok 13 - control restoring default content creates a new record and redelegation requires exact start
+  ---
+  duration_ms: 114.280316
+  type: 'test'
+  ...
+# Subtest: control v9 migration and backup preserve history while old member sessions stay disabled
+ok 14 - control v9 migration and backup preserve history while old member sessions stay disabled
+  ---
+  duration_ms: 441.835984
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=42
+# (node:41074) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: populated v3 upgrade and old-format backup preserve all prior facts without inferred roles or authors
+ok 15 - populated v3 upgrade and old-format backup preserve all prior facts without inferred roles or authors
+  ---
+  duration_ms: 562.493955
+  type: 'test'
+  ...
+# Subtest: current schema backup preserves organization and human authors but disables old edit sessions
+ok 16 - current schema backup preserves organization and human authors but disables old edit sessions
+  ---
+  duration_ms: 171.14951
+  type: 'test'
+  ...
+# Subtest: review history chronological query survives logical backup reconstruction
+ok 17 - review history chronological query survives logical backup reconstruction
+  ---
+  duration_ms: 432.283448
+  type: 'test'
+  ...
+# Subtest: backup rejects mismatched creation kinds and missing human membership rather than declaring complete
+ok 18 - backup rejects mismatched creation kinds and missing human membership rather than declaring complete
+  ---
+  duration_ms: 52.676447
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=25
+# (node:41075) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: draft v4 migration and backup retain prior facts and validate draft sources
+ok 19 - draft v4 migration and backup retain prior facts and validate draft sources
+  ---
+  duration_ms: 305.588133
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=0
+# (node:41077) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+1..0
+# Subtest: tests/edit-plan.test.mjs
+ok 10 - tests/edit-plan.test.mjs
+  ---
+  duration_ms: 157.528506
+  type: 'test'
+  ...
+# (node:41079) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P0A_ASSERTIONS=11
+# Subtest: Populated v16 four-process upgrade and DDL failure preserve original facts, blobs and old backup
+ok 21 - Populated v16 four-process upgrade and DDL failure preserve original facts, blobs and old backup
+  ---
+  duration_ms: 7077.891484
+  type: 'test'
+  ...
+# (node:41083) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: controlled result and control history survive backup with no old execution capability
+ok 22 - controlled result and control history survive backup with no old execution capability
+  ---
+  duration_ms: 231.205118
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=42
+# (node:41094) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: execution populated v8 upgrade and complete v9 restore preserve creator, candidate and unfinished attempt facts
+ok 23 - execution populated v8 upgrade and complete v9 restore preserve creator, candidate and unfinished attempt facts
+  ---
+  duration_ms: 517.034661
+  type: 'test'
+  ...
+# Subtest: execution backup rejects unrecorded failed and interrupted transitions
+ok 24 - execution backup rejects unrecorded failed and interrupted transitions
+  ---
+  duration_ms: 171.618266
+  type: 'test'
+  ...
+# Subtest: execution backup rejects false success, wrong provenance and broken event or artifact relationships
+ok 25 - execution backup rejects false success, wrong provenance and broken event or artifact relationships
+  ---
+  duration_ms: 123.206933
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=5
+# (node:41126) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: dry-run does not migrate v2 storage; command upgrades without rewriting prior facts
+ok 26 - dry-run does not migrate v2 storage; command upgrades without rewriting prior facts
+  ---
+  duration_ms: 66.357713
+  type: 'test'
+  ...
+# (node:41135) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: local reception backup closure catches missing, corrupt and removed receipts; restores all facts and bytes
+ok 27 - local reception backup closure catches missing, corrupt and removed receipts; restores all facts and bytes
+  ---
+  duration_ms: 533.311539
+  type: 'test'
+  ...
+# Subtest: local v13 additive migration is atomic, four first opens and eight same-key receives serialize
+ok 28 - local v13 additive migration is atomic, four first opens and eight same-key receives serialize
+  ---
+  duration_ms: 1026.860413
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=117
+# Subtest: populated v13 generation and unknown survive upgrade; local targets do not overwrite unrelated requirements or generated adoption
+ok 29 - populated v13 generation and unknown survive upgrade; local targets do not overwrite unrelated requirements or generated adoption
+  ---
+  duration_ms: 971.813112
+  type: 'test'
+  ...
+# (node:41233) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P0A_ASSERTIONS=64
+# Subtest: image v12 populated migration, four concurrent first opens, DDL and batch rollback preserve old facts
+ok 30 - image v12 populated migration, four concurrent first opens, DDL and batch rollback preserve old facts
+  ---
+  duration_ms: 1055.684202
+  type: 'test'
+  ...
+# (node:41266) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P0A_ASSERTIONS=7
+# Subtest: populated v17 backup and four-process migration preserve all old facts; DDL faults roll back
+ok 31 - populated v17 backup and four-process migration preserve all old facts; DDL faults roll back
+  ---
+  duration_ms: 7482.426078
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=4
+# (node:41338) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: additive P0a schema upgrade preserves object, receipt and event bytes
+ok 32 - additive P0a schema upgrade preserves object, receipt and event bytes
+  ---
+  duration_ms: 39.445851
+  type: 'test'
+  ...
+# (node:41345) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P0A_ASSERTIONS=361
+# Subtest: P3a every supported v1 through v10 opens and legacy backup restores without rewriting old facts
+ok 33 - P3a every supported v1 through v10 opens and legacy backup restores without rewriting old facts
+  ---
+  duration_ms: 2138.23743
+  type: 'test'
+  ...
+# Subtest: P3a backup detects source relationship and exact span corruption
+ok 34 - P3a backup detects source relationship and exact span corruption
+  ---
+  duration_ms: 134.794811
+  type: 'test'
+  ...
+# Subtest: P3a backup rechecks exact source bytes even when receipt and event agree
+ok 35 - P3a backup rechecks exact source bytes even when receipt and event agree
+  ---
+  duration_ms: 29.398193
+  type: 'test'
+  ...
+# Subtest: P3a migration failure rolls back new DDL and preserves populated v10 facts
+ok 36 - P3a migration failure rolls back new DDL and preserves populated v10 facts
+  ---
+  duration_ms: 168.7314
+  type: 'test'
+  ...
+# Subtest: P3a backup rejects missing entire source or position instead of degrading to legacy
+ok 37 - P3a backup rejects missing entire source or position instead of degrading to legacy
+  ---
+  duration_ms: 41.131004
+  type: 'test'
+  ...
+# (node:41470) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: video v15 upgrade preserves populated v14 generated and local images, reviews, unknown and cancellation
+ok 38 - video v15 upgrade preserves populated v14 generated and local images, reviews, unknown and cancellation
+  ---
+  duration_ms: 1484.892128
+  type: 'test'
+  ...
+# P0A_ASSERTIONS=120
+# Subtest: video v14 populated migration, four concurrent first opens, DDL and batch rollback preserve old facts
+ok 39 - video v14 populated migration, four concurrent first opens, DDL and batch rollback preserve old facts
+  ---
+  duration_ms: 1177.739789
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18343.663361

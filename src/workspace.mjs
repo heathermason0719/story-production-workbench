@@ -13,6 +13,7 @@ import { workspaceAgent } from './workspace-agent.mjs';
 import { workspaceNavigation } from './workspace-navigation.mjs';
 import { workspaceMaterials } from './workspace-materials.mjs';
 import { createWritingService } from './writing-service.mjs';
+import { createDiscussionService } from './discussion-service.mjs';
 
 export { readWorkspacePolicy } from './workspace-policy.mjs';
 import { validatePolicy } from './workspace-policy.mjs';
@@ -24,6 +25,9 @@ const resources={
   '/studio-state.js':['../web/studio-state.js','text/javascript; charset=utf-8'],
   '/studio-api.js':['../web/studio-api.js','text/javascript; charset=utf-8'],
   '/studio.css':['../web/studio.css','text/css; charset=utf-8'],
+  '/studio-editor.js':['../web/studio-editor.js','text/javascript; charset=utf-8'],
+  '/studio-assistant.js':['../web/studio-assistant.js','text/javascript; charset=utf-8'],
+  '/writing-client.js':['../web/writing-client.js','text/javascript; charset=utf-8'],
   '/write':['../web/writing.html','text/html; charset=utf-8'],
   '/writing.js':['../web/writing.js','text/javascript; charset=utf-8'],
   '/writing-api.js':['../web/writing-api.js','text/javascript; charset=utf-8'],
@@ -61,7 +65,7 @@ for(const file of ['reset.css','layout.css','project-picker.css','workbench.css'
 
 // Operator-launched local member-capability host. No arbitrary command, actor,
 // filesystem, SQL, session-minting or approval-token route is exposed.
-export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sessionLifetimeMs,reentryLifetimeMs=5*60*1000,provisioning,writingRuntime,writingStart,listenPort=0}) {
+export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sessionLifetimeMs,reentryLifetimeMs=5*60*1000,provisioning,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,discussionQualification,listenPort=0}) {
   if(!Number.isSafeInteger(listenPort)||listenPort<0||listenPort>65535)fail('INVALID_WORKSPACE_PORT');
   if(!Number.isSafeInteger(reentryLifetimeMs)||reentryLifetimeMs<1||reentryLifetimeMs>5*60*1000)fail('INVALID_WORKSPACE_POLICY');
   const actorIds=validatePolicy(policy,{provisioningActorId:provisioning?.owner.actorId});policy=structuredClone(policy);
@@ -89,7 +93,8 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sess
   const navigation=workspaceNavigation(core);
   const materials=workspaceMaterials(core);
   const writingService=createWritingService({core,runtime:writingRuntime,...(writingStart?{start:writingStart}:{})});
-  const application=createWorkspaceApplication({core,writingService,reviewHost:(e,confirm)=>new Core(root,{members:e.members,confirm,...(sessionLifetimeMs===undefined?{}:{sessionLifetimeMs})}),
+  const discussionService=createDiscussionService({core,runtime:discussionRuntime,...(discussionStart?{start:discussionStart}:{}),...(discussionRecover?{recover:discussionRecover}:{}),...(discussionQualification?{qualification:discussionQualification}:{})});
+  const application=createWorkspaceApplication({core,writingService,discussionService,reviewHost:(e,confirm)=>new Core(root,{members:e.members,confirm,...(sessionLifetimeMs===undefined?{}:{sessionLifetimeMs})}),
     ...(provisioning?{provisionProject:(request,actorId)=>{
       const result=provisioning.create(request,actorId),project=provisioning.projects().find(p=>p.projectId===result.projectId);
       if(!project)fail('PROJECT_CONNECTION_PENDING');
@@ -189,7 +194,7 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],sess
     const key=token(),expiresAt=Date.now()+reentryLifetimeMs;identities.set(key,{actorId,entries:known.entries,operator:known.operator,reentry:true,expiresAt});
     return {actorId,url:origin+'/edit#'+key,expiresAt};
   },close:async()=>{
-    await writingService.close();
+    await Promise.all([writingService.close(),discussionService.close()]);
     await images.close();
     await videos.close();
     await audio.close();

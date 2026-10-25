@@ -1,0 +1,39 @@
+TAP version 13
+# (node:72419) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: mounted conflict recovery saves its full text in the new direction and can leave it
+not ok 1 - mounted conflict recovery saves its full text in the new direction and can leave it
+  ---
+  duration_ms: 111.584314
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/studio-editor.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: 'DRAFT_CONFLICT'
+  code: 'DRAFT_CONFLICT'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    conflictResult (file:///Users/xiaobaimac/Developer/story-production-workbench/src/collaboration.mjs:32:22)
+    #execute (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:584:81)
+    Core.executeHumanRevision (file:///Users/xiaobaimac/Developer/story-production-workbench/src/core.mjs:438:25)
+    Object.invoke (file:///Users/xiaobaimac/Developer/story-production-workbench/src/workspace-application.mjs:94:19)
+    Array.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/studio-editor.test.mjs:35:40)
+    invoke (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/studio-editor.test.mjs:44:65)
+    file:///Users/xiaobaimac/Developer/story-production-workbench/web/writing-client.js:17:50
+    Object.operation (file:///Users/xiaobaimac/Developer/story-production-workbench/web/writing-client.js:18:90)
+    file:///Users/xiaobaimac/Developer/story-production-workbench/web/writing-client.js:48:41
+  ...
+# Subtest: replaying an accepted conflict fork cannot overwrite a newer human draft in that direction
+ok 2 - replaying an accepted conflict fork cannot overwrite a newer human draft in that direction
+  ---
+  duration_ms: 116.479635
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 386.313783

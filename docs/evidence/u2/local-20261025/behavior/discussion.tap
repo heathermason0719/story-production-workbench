@@ -1,0 +1,108 @@
+TAP version 13
+# (node:41600) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: two discussion turns freeze exact materials and survive Core reopen without altering writing facts or blobs
+ok 1 - two discussion turns freeze exact materials and survive Core reopen without altering writing facts or blobs
+  ---
+  duration_ms: 60.786349
+  type: 'test'
+  ...
+# Subtest: discussion replay retains historical names and exact source revision after normal writing changes
+ok 2 - discussion replay retains historical names and exact source revision after normal writing changes
+  ---
+  duration_ms: 98.715238
+  type: 'test'
+  ...
+# Subtest: replay and access are bound to member, full configuration and exact project branch object
+ok 3 - replay and access are bound to member, full configuration and exact project branch object
+  ---
+  duration_ms: 72.493325
+  type: 'test'
+  ...
+# Subtest: read-only replay returns the original prepare result without runtime lookup or writes and rejects mismatches
+ok 4 - read-only replay returns the original prepare result without runtime lookup or writes and rejects mismatches
+  ---
+  duration_ms: 44.993214
+  type: 'test'
+  ...
+# Subtest: read-only replay of an old v18 project does not upgrade schema or change any fact
+ok 5 - read-only replay of an old v18 project does not upgrade schema or change any fact
+  ---
+  duration_ms: 27.107434
+  type: 'test'
+  ...
+# Subtest: append requires terminal predecessor and exact last turn; account changes require a new thread
+ok 6 - append requires terminal predecessor and exact last turn; account changes require a new thread
+  ---
+  duration_ms: 47.262618
+  type: 'test'
+  ...
+# Subtest: two independent SQLite claimants produce exactly one dispatch winner and never reclaim unknown
+ok 7 - two independent SQLite claimants produce exactly one dispatch winner and never reclaim unknown
+  ---
+  duration_ms: 182.134275
+  type: 'test'
+  ...
+# Subtest: trusted observation preserves late results after session expiry and rejects native identity replacement
+ok 8 - trusted observation preserves late results after session expiry and rejects native identity replacement
+  ---
+  duration_ms: 57.410743
+  type: 'test'
+  ...
+# Subtest: preparation excludes private drafts and unsupported objects; UTF-8 input and output bounds fail closed
+ok 9 - preparation excludes private drafts and unsupported objects; UTF-8 input and output bounds fail closed
+  ---
+  duration_ms: 85.66421
+  type: 'test'
+  ...
+# Subtest: registered audiovisual documents cannot become discussion targets or materials on any branch
+ok 10 - registered audiovisual documents cannot become discussion targets or materials on any branch
+  ---
+  duration_ms: 43.353445
+  type: 'test'
+  ...
+# Subtest: SQLite insert, claim and observation failures roll back all discussion facts
+ok 11 - SQLite insert, claim and observation failures roll back all discussion facts
+  ---
+  duration_ms: 38.436913
+  type: 'test'
+  ...
+# Subtest: populated v18 upgrades concurrently while every old fact and blob remains unchanged
+ok 12 - populated v18 upgrades concurrently while every old fact and blob remains unchanged
+  ---
+  duration_ms: 236.052721
+  type: 'test'
+  ...
+# Subtest: discussion migration failure rolls back schema and permits a later exact retry
+ok 13 - discussion migration failure rolls back schema and permits a later exact retry
+  ---
+  duration_ms: 35.219356
+  type: 'test'
+  ...
+# Subtest: backup restores all discussion states and exact inputs while disabling credentials and preserving other facts
+ok 14 - backup restores all discussion states and exact inputs while disabling credentials and preserving other facts
+  ---
+  duration_ms: 202.730769
+  type: 'test'
+  ...
+# Subtest: backup semantic validation rejects impossible discussion completion
+ok 15 - backup semantic validation rejects impossible discussion completion
+  ---
+  duration_ms: 35.484219
+  type: 'test'
+  ...
+# Subtest: backup rejects snapshot text that disagrees with the referenced revision even with matching local hashes
+ok 16 - backup rejects snapshot text that disagrees with the referenced revision even with matching local hashes
+  ---
+  duration_ms: 34.879942
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1485.825597

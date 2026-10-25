@@ -1,0 +1,134 @@
+TAP version 13
+# Subtest: mount restores unsent assistant text without overwriting it from an empty DOM
+not ok 1 - mount restores unsent assistant text without overwriting it from an empty DOM
+  ---
+  duration_ms: 5.147474
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/studio-assistant.test.mjs:61:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + ''
+    - 'saved unsent instruction'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'saved unsent instruction'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/studio-assistant.test.mjs:63:49)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: switching assistant object and project preserves each scope input and refresh restores the right one
+not ok 2 - switching assistant object and project preserves each scope input and refresh restores the right one
+  ---
+  duration_ms: 1.031919
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/studio-assistant.test.mjs:66:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'A unsent instruction'
+    - 'B saved instruction'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'B saved instruction'
+  actual: 'A unsent instruction'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/studio-assistant.test.mjs:69:35)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: lost writing start reply is reconciled to a known outcome before a later click can create a new run
+not ok 3 - lost writing start reply is reconciled to a known outcome before a later click can create a new run
+  ---
+  duration_ms: 3.32733
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/studio-assistant.test.mjs:75:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + {
+    +   commandId: 'command-1',
+    +   expectedControlVersion: 1,
+    +   expectedHead: 'saved-a',
+    +   expiresAt: 1792910978816,
+    +   instruction: 'write first',
+    +   materials: [
+    +     {
+    +       descendants: false,
+    +       documentId: 'reference-a',
+    +       revisionId: 'old-revision'
+    +     }
+    +   ],
+    +   maxCalls: 1,
+    +   objectId: 'document-a',
+    +   projectId: 'project-a',
+    +   selection: {
+    +     accountHash: 'old-account',
+    +     accountId: 'main',
+    +     cliVersion: '1',
+    +     codeModeHostHash: 'host',
+    +     executableHash: 'cli',
+    +     model: 'selected-model',
+    +     reasoningEffort: 'high'
+    +   }
+    + }
+    - null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual:
+    projectId: 'project-a'
+    objectId: 'document-a'
+    commandId: 'command-1'
+    expectedHead: 'saved-a'
+    expectedControlVersion: 1
+    instruction: 'write first'
+    materials:
+      0:
+        documentId: 'reference-a'
+        revisionId: 'old-revision'
+        descendants: false
+    selection:
+      accountId: 'main'
+      accountHash: 'old-account'
+      cliVersion: '1'
+      executableHash: 'cli'
+      codeModeHostHash: 'host'
+      model: 'selected-model'
+      reasoningEffort: 'high'
+    maxCalls: 1
+    expiresAt: 1792910978816
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/studio-assistant.test.mjs:87:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: unknown writing outcome keeps the original pending request and never starts a replacement
+ok 4 - unknown writing outcome keeps the original pending request and never starts a replacement
+  ---
+  duration_ms: 1.966586
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 167.042671

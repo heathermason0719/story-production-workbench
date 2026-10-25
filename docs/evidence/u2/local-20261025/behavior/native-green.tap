@@ -1,0 +1,72 @@
+TAP version 13
+# (node:44339) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: discussion client pins isolated account and observed model/effort; identity mismatch cannot submit
+ok 1 - discussion client pins isolated account and observed model/effort; identity mismatch cannot submit
+  ---
+  duration_ms: 20.633486
+  type: 'test'
+  ...
+# Subtest: completion before start response is bound by exact native turn and persists only final discussion text
+ok 2 - completion before start response is bound by exact native turn and persists only final discussion text
+  ---
+  duration_ms: 13.238701
+  type: 'test'
+  ...
+# Subtest: recovery pages beyond 500 turns, matches original client id and never starts or resumes a turn
+ok 3 - recovery pages beyond 500 turns, matches original client id and never starts or resumes a turn
+  ---
+  duration_ms: 17.948541
+  type: 'test'
+  ...
+# Subtest: tool requests are rejected and cannot become successful prose
+ok 4 - tool requests are rejected and cannot become successful prose
+  ---
+  duration_ms: 12.276471
+  type: 'test'
+  ...
+# Subtest: streaming partial text cannot become a completed reply without a completed item or full persisted turn
+ok 5 - streaming partial text cannot become a completed reply without a completed item or full persisted turn
+  ---
+  duration_ms: 11.103304
+  type: 'test'
+  ...
+# Subtest: missing start response and foreign notifications remain unknown without retrying dispatch
+ok 6 - missing start response and foreign notifications remain unknown without retrying dispatch
+  ---
+  duration_ms: 39.828957
+  type: 'test'
+  ...
+# Subtest: recovery rejects a known native turn whose stored user request belongs to a different client id
+ok 7 - recovery rejects a known native turn whose stored user request belongs to a different client id
+  ---
+  duration_ms: 16.700845
+  type: 'test'
+  ...
+# Subtest: a tool request during initialization fails closed before opening any discussion thread
+ok 8 - a tool request during initialization fails closed before opening any discussion thread
+  ---
+  duration_ms: 8.145863
+  type: 'test'
+  ...
+# Subtest: completed start responses and notifications cannot claim an explicitly different user request
+ok 9 - completed start responses and notifications cannot claim an explicitly different user request
+  ---
+  duration_ms: 23.80202
+  type: 'test'
+  ...
+# Subtest: explicit commentary and partial_answer phases never substitute for a final answer
+ok 10 - explicit commentary and partial_answer phases never substitute for a final answer
+  ---
+  duration_ms: 23.969041
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 347.103468

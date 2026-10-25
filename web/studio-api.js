@@ -1,7 +1,8 @@
 import {createWritingAdapter} from './writing-api.js';
 const fail=code=>{throw Object.assign(Error(code),{code});};
-// Only existing reads are reachable from this facade. It has no model catalog,
-// generic invocation, draft, review or execution surface.
+// Navigation remains read-only. Explicit U2 actions use the same versioned
+// application; no paths, author identities or executor factories are accepted.
+const actions=new Set(['inspectSession','listProjects','listDocuments','readDocument','readReading','createProject','createEpisode','createDocument','orderEpisode','organizeDocument','saveDraft','retainVersion','forkFromRevision','prepareReview','answerReview','reviewOutcome','readWritingState','refreshWritingConfiguration','prepareWriting','startWriting','readWritingOutcome','takeoverWriting','recoverWriting','readDiscussionState','refreshDiscussionConfiguration','readDiscussion','prepareDiscussion','startDiscussion','recoverDiscussion','cancelDiscussion']);
 export function createStudioAdapter({fetchImpl=globalThis.fetch.bind(globalThis)}={}) {
   const writing=createWritingAdapter({fetchImpl});
   const navigation=async input=>{
@@ -9,7 +10,7 @@ export function createStudioAdapter({fetchImpl=globalThis.fetch.bind(globalThis)
     catch{fail('CONNECTION_UNCERTAIN');}
     if(!data.ok)fail(data.error.code);return data.result;
   };
-  return Object.freeze({connect:writing.connect,session:()=>writing.invoke('inspectSession'),projects:()=>writing.invoke('listProjects'),async read(position){
+  return Object.freeze({connect:writing.connect,session:()=>writing.invoke('inspectSession'),projects:()=>writing.invoke('listProjects'),catalog:navigation,action(method,input={}){if(!actions.has(method))fail('ACTION_NOT_ALLOWED');return writing.invoke(method,input);},async read(position){
     const {projectId,objectId,revisionId,directionId,episode}=position;
     const input={projectId};for(const [k,v]of Object.entries({objectId,revisionId,directionId,episode}))if(v)input[k]=v;
     const [catalog,listing]=await Promise.all([navigation(input),writing.invoke('listDocuments',{projectId})]);

@@ -1,0 +1,27 @@
+{
+  "base": "e2e4743b8e2f246b5993155e5451d66eba276151",
+  "files": {
+    "src/discussion.mjs": "9ae82c416b178d971ee2bf169f54d9f7f1bdae9e0c8230ac0ce1d554ded1b470",
+    "src/discussion-codex.mjs": "ab9dc3d5a7a829a9bde27de5ab1f146965b96cd88d52cecbb21535cd60046350",
+    "src/discussion-service.mjs": "726ab473a4dfaae586545e54042abd5ef4025091825277f6a2270fa0b34c55f4",
+    "src/workspace-application.mjs": "7f8dfa0681773c3bea03b48b9cbde56196d0717b71889d7e006a7de15ce0509f",
+    "src/workspace.mjs": "bd9e6477a77170ee9297b292754fd28554677d96840e294a8be7ca00b92c108c",
+    "src/writer-host.mjs": "2c85f1393b78a85752a1c77febd2ba3532fd64f9f1310497649e493f67893494",
+    "web/writing-client.js": "a6a5bd7f5f8ddfadd3da89b8a0bcebb8d3295e95ad5890fb46f26c681b6af0ba",
+    "web/writing.js": "83e8371fb109f7b0523a1eff679f2cfb6b571944a04f31e6562e95b24dc3ae68",
+    "web/studio.js": "e62adb075509e817637e810c5c0341b1c5c7fe1c921040902618ec48bf6a19b4",
+    "web/studio-api.js": "d47b1ea44723a5954d81c2fcb6db9407a3892a8ab00c23fc3b21db473036d645",
+    "web/studio-state.js": "053abc97ed7e7292781d4b0de6fdcb432138b0daffcc8566e06c1ee66067a203",
+    "web/studio-editor.js": "91e87d1968fd790af70838a39eaff8e93972f898bb8f11070eeb819a9cae70c1",
+    "web/studio-assistant.js": "c51a17dcfb60f635f220f934e027fcc09149b3f264f7b8a47242c820848d7bf9",
+    "web/studio.html": "eb5ae6f10044dd2cf9f32a7e3aa75a8a553ca88ffc096900438d3528ad616747",
+    "web/studio.css": "75a196031c6a5345fac406eca8b5ff1bf272b363aa0c03d9a139ba853c830773",
+    "docs/PROJECT.md": "06ad5b01d52f8fee2d1dae5140bb7a8e563997841dd52e71b6a614ed76137d46",
+    "docs/DECISIONS.md": "105a51b39d0bb2d3040be06ea717e339cd5f78aad6f675c11684b3481411bb39",
+    "docs/domain.md": "be926659e35fe9d36dd771664523c86fe76b5e0f39ebc73c7a19a075f1136c85",
+    "docs/architecture.md": "76ea32a6b035c7e2931b8c2e0b98605c43daacfad13cee75a2e9a803f3d48e2d",
+    "docs/delivery.md": "31618ebd40fee1f3154ae8353c6a42de9e1a544ec5a341e508825a702fc6493b",
+    "docs/evidence/u2/qualification.mjs": "d514b4d04ad46e42ba43c65504fa45281f57b70e8a1c0657102d49c557fcf2fe",
+    "tests/studio-editor.test.mjs": "5b64c103546d32ca0e3b81abc99632ce8d9e39029c19574edf54575e5bb33743"
+  }
+}

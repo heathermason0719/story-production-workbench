@@ -7,6 +7,7 @@ import {facts,contentBytes} from './p0d-support.mjs';
 import {join} from 'node:path';
 import {createStudioAdapter} from '../web/studio-api.js';
 import {avFixture} from './av-fixture.mjs';
+import {createWritingClient} from '../web/writing-client.js';
 
 test('studio reads exact saved text and adoption from real Core without mutating facts or invoking writing',async t=>{
   const s=setup(t),objectId=s.core.execute(s.command('createDocument',{name:'同名文稿',purpose:'script',episodeId:null})).objectId;
@@ -48,4 +49,22 @@ test('studio recognizes a registered media document even when its manifest uses 
   assert.equal(view.catalog.target.type,'av');assert.equal(view.catalog.target.path,'/av');
   assert.equal(view.position.revisionId,saved.revisionId);assert.equal(view.document,null);assert.equal(view.revision,null);
   assert.ok(!calls.includes('readDocument'));
+});
+
+test('studio explicit editing uses the original Core and lost retain response replays one unchanged version',async t=>{
+  const s=setup(t),objectId=s.core.execute(s.command('createDocument',{name:'准确保存目标',purpose:'script',episodeId:null})).objectId;
+  const first=s.revision(objectId,'原保存稿'),host=await startWorkspace({root:s.root,policy:{actorIds:[s.members[0].actorId],projects:[{projectId:s.projectId,branchId:s.branch,members:s.members,access:[{actorId:s.members[0].actorId,actions:['edit']}]}]}});
+  t.after(()=>host.close());const url=new URL(host.sessions[0].url),retains=[];let cookie='',loseReply=true;
+  const adapter=createStudioAdapter({fetchImpl:async(path,options)=>{const payload=JSON.parse(options.body),response=await fetch(url.origin+path,{...options,headers:{...options.headers,Origin:url.origin,Cookie:cookie}});if(response.headers.has('set-cookie'))cookie=response.headers.get('set-cookie').split(';')[0];
+    if(payload.method==='retainVersion'){retains.push(payload.input);if(loseReply){loseReply=false;await response.json();throw Error('reply lost after Core accepted');}}return response;
+  }});
+  await adapter.connect(url.hash.slice(1));const values=new Map(),storage={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)},client=createWritingClient({actorId:s.members[0].actorId,storage,invoke:adapter.action});
+  await client.operation('draft/'+objectId,'saveDraft',{projectId:s.projectId,objectId,branchId:s.branch,commandId:newId(),baseRevisionId:first.revisionId,expectedDraftVersion:0,text:'手工新稿'});
+  const key='retain/draft/'+objectId,input={projectId:s.projectId,objectId,branchId:s.branch,commandId:newId(),expectedDraftVersion:1};
+  await assert.rejects(client.operation(key,'retainVersion',input),/连接中断/);
+  const remount=createWritingClient({actorId:s.members[0].actorId,storage,invoke:adapter.action});const result=await remount.operation(key,'retainVersion',{...input,commandId:newId(),expectedDraftVersion:99});
+  assert.equal(retains.length,2);assert.deepEqual(retains[1],retains[0]);
+  const view=await adapter.read({projectId:s.projectId,objectId,revisionId:result.revisionId,panel:'script'});
+  assert.equal(view.revision.content.text,'手工新稿');assert.equal(view.document.revisions.length,2);assert.equal(view.document.state.selection,null);assert.equal(view.document.reviews.length,0);
+  assert.throws(()=>adapter.action('executeArbitraryCommand',{}),/ACTION_NOT_ALLOWED/);
 });

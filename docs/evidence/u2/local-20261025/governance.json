@@ -1,0 +1,427 @@
+{
+  "source_files": 249,
+  "source_inventory_and_bytes_mode_mtime_unchanged": false,
+  "local_markdown_links_checked": 1410,
+  "errors": [
+    {
+      "source_changed": ".DS_Store",
+      "field": "bytes"
+    },
+    {
+      "source_changed": ".DS_Store",
+      "field": "sha256"
+    },
+    {
+      "source_changed": ".DS_Store",
+      "field": "mtime_ns"
+    },
+    {
+      "source_changed": "duanju-gen-enterprise/.DS_Store",
+      "field": "sha256"
+    },
+    {
+      "source_changed": "duanju-gen-enterprise/.DS_Store",
+      "field": "mtime_ns"
+    },
+    {
+      "source_inventory_mismatch": "duanjugenenterprisev2.3.5.4.zip"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.DS_Store"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/.DS_Store"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/COMMIT_EDITMSG"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/HEAD"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/config"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/description"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/hooks/applypatch-msg.sample"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/hooks/commit-msg.sample"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/hooks/fsmonitor-watchman.sample"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/hooks/post-update.sample"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/hooks/pre-applypatch.sample"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/hooks/pre-commit.sample"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/hooks/pre-merge-commit.sample"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/hooks/pre-push.sample"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/hooks/pre-rebase.sample"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/hooks/pre-receive.sample"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/hooks/prepare-commit-msg.sample"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/hooks/push-to-checkout.sample"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/hooks/update.sample"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/index"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/info/exclude"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/logs/HEAD"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/logs/refs/heads/main"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/objects/63/a8f999917f18d1b8be4f8e764917f42e230bd5"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/objects/9a/0404f199bc2523e7cc6558e3628ddf261a09f1"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/objects/ab/3add4d625694c224802676473d552735287f2d"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/objects/bf/589a12c02e3956ba86f79de9959a58de843084"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.git/refs/heads/main"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.gitignore"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.local/audit.jsonl"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/.local/state.json"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/README.md"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/__pycache__/server.cpython-314.pyc"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/.DS_Store"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/duanju/app.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/duanju/index.html"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/duanju/style.css"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/.DS_Store"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/chat.html"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/css/agent-card.css"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/css/dark.css"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/css/editor.css"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/css/forms.css"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/css/layout.css"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/css/main-agent.css"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/css/markdown.css"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/css/modal.css"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/css/project-picker.css"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/css/reset.css"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/css/v1-additions.css"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/css/workbench.css"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/index.html"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/chat-page.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/components/agent-card.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/components/agent-chat.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/components/agent-panel.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/components/annotator.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/components/filetree.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/components/global-settings.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/components/main-agent-panel.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/components/outline.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/components/prompt-editor.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/components/reader.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/components/review-runner.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/components/room-runner.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/components/selector.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/components/uploader.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/lib/api.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/lib/channels.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/lib/debug-log.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/lib/modal.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/lib/router.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/lib/run-tracker.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/lib/state.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/lib/utils.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/lib/ws-client.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/main.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/views/agent-manager.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/views/agent-templates.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/views/automation.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/views/modules.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/views/project-picker.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/views/reference.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/views/reviews-manager.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/views/shared-docs-view.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/views/versioned-module.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/js/views/workbench.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/vendor/README.md"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/vendor/diff.min.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/apps/screenwriter/vendor/markdown-it.min.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/assets/cafe.svg"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/assets/demo.mp4"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/assets/letter.svg"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/assets/lin.svg"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/assets/sample-script.md"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/assets/shen.svg"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/assets/street.svg"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/00-entry.png"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/01-writer-projects.png"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/02-writer-create.png"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/03-writer-annotation.png"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/04-writer-workspace.png"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/05-duanju-projects.png"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/06-duanju-characters.png"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/07-duanju-parameters.png"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/08-duanju-scenes.png"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/09-duanju-shots.png"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/10-duanju-material-picker.png"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/11-duanju-prompt.png"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/12-duanju-video-results.png"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/13-duanju-fcfe.png"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/14-duanju-create.png"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/acceptance.json"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/clean-start.json"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/isolation.json"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/lifecycle.json"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/evidence/reference-sha256.json"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/guide.html"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/index.html"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/mock-bridge.js"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/scripts/.DS_Store"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/scripts/__pycache__/check_runtime.cpython-314.pyc"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/scripts/__pycache__/verify_isolation.cpython-314.pyc"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/scripts/acceptance.cjs"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/scripts/check_runtime.py"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/scripts/verify_isolation.py"
+    },
+    {
+      "source_inventory_mismatch": "reference-ux-playground/server.py"
+    },
+    {
+      "source_changed": "screenwriter_workbench_v1.8.8/.DS_Store",
+      "field": "sha256"
+    },
+    {
+      "source_changed": "screenwriter_workbench_v1.8.8/.DS_Store",
+      "field": "mtime_ns"
+    },
+    {
+      "source_inventory_mismatch": "编剧工作台v1.8.8.zip"
+    },
+    {
+      "broken_link": "docs/product-design.md",
+      "target": "/Users/xiaobaimac/Documents/Codex/任务回复/CRR-00 创作监理部门立项评估.md"
+    }
+  ],
+  "limitations": "Checks file targets, not Markdown fragment anchors, web availability, or architectural semantics."
+}

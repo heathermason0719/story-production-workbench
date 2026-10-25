@@ -1,0 +1,115 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createAssistantRequests,configurationChoice,createStudioAssistant} from '../web/studio-assistant.js';
+import {createWritingClient} from '../web/writing-client.js';
+const storage=()=>{const map=new Map();return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};};
+const input={projectId:'project-a',objectId:'document-a',commandId:'original-turn',threadId:null,expectedLastTurnId:null,instruction:'Discuss this saved material',materials:[{documentId:'reference-a',revisionId:'old-revision'}],selection:{accountId:'main',accountHash:'old-account',model:'selected-model',reasoningEffort:'high',cliVersion:'1',executableHash:'cli',codeModeHostHash:'host'}};
+
+test('discussion lost prepare reply retains original instruction, account and revision for reconciliation',async()=>{
+  const calls=[];let first=true;
+  const client=createWritingClient({actorId:'member-a',storage:storage(),invoke:async(method,p)=>{calls.push({method,input:p});if(method==='prepareDiscussion'){if(first){first=false;throw Object.assign(Error('lost'),{network:true});}return {thread:{threadId:'thread-a'},turn:{turnId:'original-turn',status:'prepared'}};}if(method==='startDiscussion')return {threadId:'thread-a',turnId:'original-turn',status:'running'};}});
+  const requests=createAssistantRequests(client);await assert.rejects(requests.discuss(input),/lost/);
+  await requests.discuss({...input,commandId:'replacement',instruction:'new text',materials:[],selection:{...input.selection,accountHash:'new-account'}});
+  assert.deepEqual(calls[1],{method:'prepareDiscussion',input});
+  assert.equal(client.get('discussion/project-a/document-a').input.commandId,'original-turn');
+});
+
+test('an uncertain discussion start is read and recovered, never dispatched again',async()=>{
+  const calls=[];const client=createWritingClient({actorId:'member-a',storage:storage(),invoke:async(method,p)=>{calls.push(method);if(method==='prepareDiscussion')return {thread:{threadId:'thread-a'},turn:{turnId:'original-turn',status:'prepared'}};if(method==='startDiscussion')throw Object.assign(Error('lost start'),{network:true});if(method==='readDiscussion')return {thread:{threadId:'thread-a'},turns:[{turnId:'original-turn',status:'unknown'}]};if(method==='recoverDiscussion')return {turnId:'original-turn',status:'unknown'};}});
+  const requests=createAssistantRequests(client);await assert.rejects(requests.discuss(input),/lost start/);await requests.discuss({...input,commandId:'next'});
+  assert.equal(calls.filter(m=>m==='startDiscussion').length,1);assert.deepEqual(calls.slice(-2),['readDiscussion','recoverDiscussion']);
+  assert.equal(client.get('discussion/project-a/document-a').input.commandId,'original-turn');
+});
+
+test('configuration choice requires the full current account and CLI identity',()=>{
+  const account={id:'main',available:true,accountHash:'current-account',cliVersion:'2',executableHash:'cli2',codeModeHostHash:'host2',models:[{model:'actual-model',efforts:[{value:'high'}]}]};
+  assert.equal(configurationChoice([account],{...input.selection,model:'actual-model'}),null);
+  assert.deepEqual(configurationChoice([account],{accountId:'main',accountHash:'current-account',cliVersion:'2',executableHash:'cli2',codeModeHostHash:'host2',model:'actual-model',reasoningEffort:'high'}),{accountId:'main',accountHash:'current-account',cliVersion:'2',executableHash:'cli2',codeModeHostHash:'host2',model:'actual-model',reasoningEffort:'high'});
+});
+
+// Minimal DOM boundary for state/control tests. It does not simulate layout or
+// browser rendering; the real mounted assistant and its event handlers run.
+function assistantDOM(t){
+  const nodes=new Map();
+  class Element {
+    constructor(tag){this.tagName=tag.toUpperCase();this.value='';this.children=[];this.hidden=false;this.disabled=false;this.attributes={};this.textContent='';}
+    setAttribute(k,v){this.attributes[k]=String(v);if(k==='id')this.id=v;if(k==='value')this.value=v;}
+    append(...children){this.children.push(...children);}
+    replaceChildren(...children){this.children=[...children];}
+    querySelector(selector){return nodes.get(selector.slice(1))??null;}
+    querySelectorAll(){return [...nodes.values()];}
+    set innerHTML(html){for(const match of html.matchAll(/<([a-z]+)[^>]*\bid="([^"]+)"[^>]*>/g)){const node=new Element(match[1]);node.id=match[2];nodes.set(node.id,node);}}
+  }
+  const previous=globalThis.document;globalThis.document={createElement:tag=>new Element(tag)};
+  t.after(()=>{if(previous===undefined)delete globalThis.document;else globalThis.document=previous;});
+  return {root:new Element('div'),get:id=>nodes.get(id)};
+}
+const account={id:'main',label:'Main',available:true,accountHash:'old-account',cliVersion:'1',executableHash:'cli',codeModeHostHash:'host',models:[{model:'selected-model',label:'Selected',defaultEffort:'high',efforts:[{value:'high'}]}]};
+const assistantView=(projectId='project-a',objectId='document-a')=>({position:{projectId,objectId,directionId:'main',revisionId:'saved-a'},catalog:{project:{projectId,name:projectId},actions:['read','edit','controlAgent','executeAgent'],objects:[]},document:{document:{objectId,name:objectId},branch:{branchId:'main'},state:{head:'saved-a'}},listing:{documents:[]}});
+function mountedAssistant(t,{invoke:override}={}){
+  const dom=assistantDOM(t),messages=[],calls=[];let sequence=0;
+  const invoke=async(method,p)=>{calls.push({method,input:structuredClone(p)});if(override){const value=await override(method,p);if(value!==undefined)return value;}
+    if(method==='readDiscussionState')return {enabled:true,mode:'synthetic',qualification:'synthetic',accounts:[account],threads:[],activeTurnIds:[]};
+    if(method==='readWritingState')return {enabled:true,mode:'mock',executor:null,accountLabel:null,accounts:[account],control:{version:1},effective:null,runs:[],activeRunIds:[]};
+    throw Error('Unexpected method '+method);
+  };
+  const client=createWritingClient({actorId:'member-a',storage:storage(),invoke,uid:()=>`command-${++sequence}`});client.put('codex-selection',input.selection);
+  const assistant=createStudioAssistant({root:dom.root,client,editor:{flush:async()=>{}},notify:text=>messages.push(text),openCandidate:async()=>{},readCatalog:async()=>({objects:[]})});
+  return {dom,client,assistant,messages,calls};
+}
+
+test('mount restores unsent assistant text without overwriting it from an empty DOM',async t=>{
+  const {dom,client,assistant}=mountedAssistant(t);client.put('assistant-instruction/discussion/project-a/document-a','saved unsent instruction');
+  await assistant.mount(assistantView());assert.equal(dom.get('assistant-instruction').value,'saved unsent instruction');assert.equal(client.get('assistant-instruction/discussion/project-a/document-a'),'saved unsent instruction');
+});
+
+test('switching assistant object and project preserves each scope input and refresh restores the right one',async t=>{
+  const {dom,client,assistant}=mountedAssistant(t),a=assistantView(),b=assistantView('project-b','document-b');client.put('assistant-instruction/discussion/project-b/document-b','B saved instruction');
+  await assistant.mount(a);dom.get('assistant-instruction').value='A unsent instruction';dom.get('assistant-instruction').oninput();
+  await assistant.mount(b);assert.equal(dom.get('assistant-instruction').value,'B saved instruction');assert.equal(client.get('assistant-instruction/discussion/project-a/document-a'),'A unsent instruction');
+  dom.get('assistant-instruction').value='B newer instruction';dom.get('assistant-instruction').oninput();await assistant.refresh();assert.equal(dom.get('assistant-instruction').value,'B newer instruction');
+  await assistant.mount(a);assert.equal(dom.get('assistant-instruction').value,'A unsent instruction');
+  assistant.preserve();assistant.clear();await assistant.mount(b);assert.equal(dom.get('assistant-instruction').value,'B newer instruction');
+});
+
+test('discussion and writing inputs remain separate through mode changes and a fresh mount',async t=>{
+  const {dom,client,assistant}=mountedAssistant(t);client.put('assistant-instruction/discussion/project-a/document-a','discussion saved');client.put('instruction/project-a/document-a','legacy writing saved');
+  await assistant.mount(assistantView());assert.equal(dom.get('assistant-instruction').value,'discussion saved');
+  dom.get('assistant-mode-writing').onclick();assert.equal(dom.get('assistant-instruction').value,'legacy writing saved');dom.get('assistant-instruction').value='writing unsent';dom.get('assistant-instruction').oninput();
+  dom.get('assistant-mode-discussion').onclick();assert.equal(dom.get('assistant-instruction').value,'discussion saved');
+  assistant.clear();await assistant.mount(assistantView());assert.equal(dom.get('assistant-instruction').value,'discussion saved');dom.get('assistant-mode-writing').onclick();assert.equal(dom.get('assistant-instruction').value,'writing unsent');assert.equal(client.get('instruction/project-a/document-a'),'writing unsent');
+});
+
+test('late A catalog results cannot replace B assistant text or change its recovery key',async t=>{
+  let release;const blocked=new Promise(resolve=>{release=resolve;});
+  const {dom,client,assistant}=mountedAssistant(t,{invoke:async(method,p)=>{if(method==='readWritingState'&&p.projectId==='project-a'){await blocked;return {enabled:true,mode:'mock',accounts:[account],control:{version:1},runs:[],activeRunIds:[]};}}});
+  client.put('assistant-instruction/discussion/project-a/document-a','A saved');client.put('assistant-instruction/discussion/project-b/document-b','B saved');
+  const a=assistant.mount(assistantView());await assistant.mount(assistantView('project-b','document-b'));
+  dom.get('assistant-instruction').value='B latest unsent';dom.get('assistant-instruction').oninput();release();await a;
+  assert.equal(dom.get('assistant-instruction').value,'B latest unsent');assert.equal(client.get('assistant-instruction/discussion/project-a/document-a'),'A saved');assert.equal(client.get('assistant-instruction/discussion/project-b/document-b'),'B latest unsent');
+});
+
+test('lost writing start reply is reconciled to a known outcome before a later click can create a new run',async t=>{
+  let run=null,starts=0;
+  const {dom,client,assistant,calls}=mountedAssistant(t,{invoke:async(method,p)=>{
+    if(method==='readWritingState')return {enabled:true,mode:'mock',accounts:[account],control:{version:1},runs:run?[run]:[],activeRunIds:[]};
+    if(method==='prepareWriting'){run={runId:p.commandId,status:'open',events:[],workItems:[{status:'ready',attempts:[],candidateId:null}]};return {runId:run.runId,replayed:false};}
+    if(method==='startWriting'){starts++;run={...run,status:'completed',workItems:[{status:'succeeded',candidateId:'candidate-a',attempts:[{status:'succeeded',runtime:{status:'succeeded'}}]}]};if(starts===1)throw Object.assign(Error('lost accepted start reply'),{network:true});return {runId:run.runId,replayed:false};}
+    if(method==='readWritingOutcome')return {run,candidates:[{candidateId:'candidate-a',revisionId:'result-a'}]};
+    if(method==='recoverWriting')return {status:'succeeded'};
+  }});
+  client.put('materials/project-a/document-a',{'reference-a':{selected:true,revisionId:'old-revision'}});await assistant.mount(assistantView());dom.get('assistant-mode-writing').onclick();dom.get('assistant-instruction').value='write first';dom.get('assistant-instruction').oninput();await dom.get('assistant-send').onclick();
+  const original=client.get('writing/project-a/document-a');assert.ok(original);assert.equal(starts,1);
+  dom.get('assistant-instruction').value='write next';dom.get('assistant-instruction').oninput();await dom.get('assistant-send').onclick();
+  assert.equal(client.get('writing/project-a/document-a'),null);assert.equal(starts,1);assert.equal(calls.filter(c=>c.method==='prepareWriting').length,1);assert.ok(calls.some(c=>c.method==='readWritingOutcome'&&c.input.runId===original.commandId));
+  await dom.get('assistant-send').onclick();assert.equal(starts,2);const preparations=calls.filter(c=>c.method==='prepareWriting');assert.notEqual(preparations[1].input.commandId,original.commandId);assert.equal(preparations[1].input.instruction,'write next');
+});
+
+test('unknown writing outcome keeps the original pending request and never starts a replacement',async t=>{
+  const pending={projectId:'project-a',objectId:'document-a',commandId:'unknown-original',instruction:'first'},run={runId:'unknown-original',status:'open',events:[],workItems:[{status:'interrupted',candidateId:null,attempts:[{status:'interrupted',runtime:{status:'unknown'}}]}]};
+  const {dom,client,assistant,calls}=mountedAssistant(t,{invoke:async method=>{
+    if(method==='readWritingState')return {enabled:true,mode:'mock',accounts:[account],control:{version:1},runs:[run],activeRunIds:[]};if(method==='readWritingOutcome')return {run,candidates:[]};if(method==='recoverWriting')return {status:'unknown'};
+  }});
+  client.put('writing/project-a/document-a',pending);await assistant.mount(assistantView());dom.get('assistant-mode-writing').onclick();dom.get('assistant-instruction').value='different instruction';await dom.get('assistant-send').onclick();await dom.get('assistant-send').onclick();
+  assert.deepEqual(client.get('writing/project-a/document-a'),pending);assert.equal(calls.filter(c=>['startWriting','prepareWriting'].includes(c.method)).length,0);
+});

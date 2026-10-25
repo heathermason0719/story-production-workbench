@@ -49,7 +49,7 @@ try{
     const scroll=await page.evaluate("({top:document.querySelector('#editor').scrollTop,height:document.querySelector('#editor').scrollHeight,entries:Object.fromEntries(Object.entries(localStorage).filter(([k])=>k.endsWith('/location')))})");report.observations.push({format,scroll});
     assert.ok(scroll.top>600,JSON.stringify(scroll));
     const imports=await page.evaluate("performance.getEntriesByType('resource').filter(x=>x.name.endsWith('.js')).map(x=>new URL(x.name).pathname)");
-    assert.deepEqual(imports.sort(),['/writing-api.js','/writing.js']);
+    assert.deepEqual(imports.sort(),['/writing-api.js','/writing-client.js','/writing.js']);
     results.push({projectId,targetId:target.objectId,branchId,first,second,format});report.gates[format+'EmptyCreateMockDraftForkReviewReload']=true;
   }
   assert.notEqual(results[0].projectId,results[1].projectId);report.gates.sameNameIsolation=true;

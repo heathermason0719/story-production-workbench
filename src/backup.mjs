@@ -1,3 +1,4 @@
+import { discussionSchema,validateDiscussionFacts } from './discussion.mjs';
 import { reuseSchema,validateReuseFacts } from './media-reuse.mjs';
 import { editSchema,validateEditFacts } from './edit-plan.mjs';
 import { audioSchema,validateAudioFacts } from './audio.mjs';
@@ -28,7 +29,7 @@ const digestPattern=/^[a-f0-9]{64}$/;
 const pendingPattern=/^\.pending-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const disabled='backup-disabled:';
 const credentialPolicy=version=>version>=9?'disabled-session-approval-and-execution-key-hashes/v2':'disabled-session-and-approval-token-hashes/v1';
-const sqlFor=v=>schema+(v>=2?revisionSchema:'')+(v>=3?importSchema:'')+(v>=4?creationSchema:'')+(v>=5?draftSchema:'')+(v>=6?collaborationSchema:'')+(v>=7?contextSchema:'')+(v>=8?candidateSchema:'')+(v>=9?executionSchema:'')+(v>=10?controlSchema:'')+(v>=11?shotSchema:'')+(v>=12?avSchema:'')+(v>=13?mediaSchema:'')+(v>=14?localImageSchema:'')+(v>=15?videoSchema:'')+(v>=16?audioSchema+localAudioSchema:'')+(v>=17?editSchema:'')+(v>=18?reuseSchema:'');
+const sqlFor=v=>schema+(v>=2?revisionSchema:'')+(v>=3?importSchema:'')+(v>=4?creationSchema:'')+(v>=5?draftSchema:'')+(v>=6?collaborationSchema:'')+(v>=7?contextSchema:'')+(v>=8?candidateSchema:'')+(v>=9?executionSchema:'')+(v>=10?controlSchema:'')+(v>=11?shotSchema:'')+(v>=12?avSchema:'')+(v>=13?mediaSchema:'')+(v>=14?localImageSchema:'')+(v>=15?videoSchema:'')+(v>=16?audioSchema+localAudioSchema:'')+(v>=17?editSchema:'')+(v>=18?reuseSchema:'')+(v>=19?discussionSchema:'');
 const quote=s=>'"'+s.replaceAll('"','""')+'"';
 const stableRows=rows=>rows.map(r=>({...r})).sort((a,b)=>canonical(a).localeCompare(canonical(b),'en'));
 function exists(path) { try { lstatSync(path); return true; } catch(e) { if(e.code==='ENOENT') return false; throw e; } }
@@ -59,7 +60,7 @@ function schemaInfo(db) {
     objects:db.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name").all().map(r=>({...r}))};
 }
 function expectedSchema(version) {
-  if(![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].includes(version)) fail('UNSUPPORTED_BACKUP_SCHEMA');
+  if(![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].includes(version)) fail('UNSUPPORTED_BACKUP_SCHEMA');
   const db=new DatabaseSync(':memory:');
   try {db.exec(sqlFor(version));return schemaInfo(db);} finally {db.close();}
 }
@@ -126,6 +127,7 @@ function sourceLayout(directory) {
 function validateFacts(rows,projectId) {
   if(rows.projects.length!==1||rows.projects[0].id!==projectId) fail('PROJECT_MISMATCH');
   id(projectId,'PROJECT_MISMATCH');
+  validateDiscussionFacts(rows,projectId);
   validateReuseFacts(rows,projectId);
   validateEditFacts(rows,projectId);
   validateMediaFacts(rows,projectId);
@@ -259,6 +261,7 @@ function contentInventory(directory,rows) {
   validateShotFacts(rows, rows.projects[0].id, digest => JSON.parse(readFileSync(join(directory,digest),'utf8')));
   validateAVFacts(rows,rows.projects[0].id,digest=>JSON.parse(readFileSync(join(directory,digest),'utf8')));
   validateContextContents(rows, digest => JSON.parse(readFileSync(join(directory,digest),'utf8')));
+  validateDiscussionFacts(rows,rows.projects[0].id,digest=>JSON.parse(readFileSync(join(directory,digest),'utf8')));
   validateExecutionContents(rows, digest => JSON.parse(readFileSync(join(directory,digest),'utf8')));
   validateControlledContents(rows, digest => JSON.parse(readFileSync(join(directory,digest),'utf8')));
   return inventory;
