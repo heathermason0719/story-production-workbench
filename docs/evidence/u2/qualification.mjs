@@ -1,3 +1,4 @@
+import {saveVersion,forkVersion,openAssistantPanel,closeAssistantPanel} from './ui-actions.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync,mkdtempSync,readFileSync,writeFileSync,readdirSync,existsSync} from 'node:fs';
 import {join,resolve} from 'node:path';
@@ -55,7 +56,7 @@ const discussionStart=async args=>{
 const wait=expression=>page.wait(`(()=>{try{return Boolean(${expression});}catch(e){if(e instanceof TypeError)return false;throw e;}})()`);
 const select=(selector,value)=>page.evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('change',{bubbles:true}));})()`);
 const ready=()=>wait("document.body?.dataset.status==='ready' && document.querySelector('#studio-editor') && document.querySelector('#assistant-instruction')");
-const choose=async account=>{await page.evaluate("document.querySelector('#assistant-configuration').open=true");await select('#assistant-account',account);await select('#assistant-model',configurations[account].model);await select('#assistant-effort',configurations[account].reasoningEffort);};
+const choose=async account=>{await openAssistantPanel(page,'configuration');await select('#assistant-account',account);await select('#assistant-model',configurations[account].model);await select('#assistant-effort',configurations[account].reasoningEffort);await closeAssistantPanel(page,'configuration');};
 const until=async check=>{const end=Date.now()+330000;while(Date.now()<end){const result=await check();if(result)return result;await new Promise(r=>setTimeout(r,200));}throw Error('qualification observation timed out; do not resubmit');};
 const snap=async name=>writeFileSync(join(out,name+'.png'),await page.screenshot(),{flag:'wx'});
 const review=async action=>{await page.click('#studio-'+action);await wait("document.querySelector('#studio-review-dialog')?.open");await page.click('#studio-confirm-review');await wait("!document.querySelector('#studio-review-dialog')?.open && document.querySelector('#studio-approveRevision')?.disabled===false");};
@@ -74,11 +75,11 @@ try{
     const core=new Core(host.root,{members:[host.owner],confirm:()=>{throw Error('Browser must perform review');}}),session=core.openReviewSession(projectId,host.owner.actorId),query=(type,p={})=>core.query({projectId,type,...p}),branchId=query('branches')[0].branchId,scope={projectId,branchId,objectId};
     const memberDraft=()=>core.queryForMember({projectId,type:'workspaceDocument',branchId,objectId},session).directions.find(d=>d.branchId===branchId).draft;
     await page.click('#studio-mode-edit');const source='纯合成故事资料：雨夜，修钟人阿澄收到无名明信片。信上只写着“明天，钟停以前回家”。他决定查明寄信的人。';
-    await page.fill('#studio-editor',source);await page.click('#studio-retain-version');await wait("document.querySelector('#studio-right-revision').options.length===1");const base=await page.evaluate("document.querySelector('#studio-right-revision').value");
+    await page.fill('#studio-editor',source);await saveVersion(page);await wait("document.querySelector('#studio-right-revision').options.length===1");const base=await page.evaluate("document.querySelector('#studio-right-revision').value");
     await page.click('#studio-mode-compare');await review('approveRevision');await review('adoptRevision');
     await page.click('#studio-mode-edit');await page.fill('#studio-editor',source+'\n尚未留存的个人改动：钟声只响三次。');await page.click('#studio-save-draft');await wait("document.querySelector('#studio-save-state').dataset.state==='saved'");const draft=memberDraft();
     await page.click('#assistant-mode-discussion');await wait("document.querySelector('#assistant-account').options.length===3");await choose(accountId);
-    await page.evaluate("document.querySelector('#assistant-materials-details').open=true");await page.evaluate(`(()=>{const c=document.querySelector('[data-material-document="${objectId}"]');c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));})()`);await select('[data-material-revision="'+objectId+'"]',base);
+    await openAssistantPanel(page,'materials');await page.evaluate(`(()=>{const c=document.querySelector('[data-material-document="${objectId}"]');c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));})()`);await select('[data-material-revision="'+objectId+'"]',base);
     const before=facts(join(host.root,projectId)),discussionHost=core.discussionHost();let threadId;
     for(let index=0;index<configurations[accountId].discussion;index++){
       await page.fill('#assistant-instruction',index===0?'只讨论，不修改文稿。依据选定合成资料，用约80字提出两种人物动机。':'继续本段讨论，选你刚才第二种动机，用约80字说明它如何引出一个温暖的结尾。');
@@ -91,7 +92,7 @@ try{
     }
     const after=facts(join(host.root,projectId));for(const table of Object.keys(before))if(!['discussion_threads','discussion_turns'].includes(table))assert.deepEqual(after[table],before[table],table);
     await snap(accountId+'-discussion');report.gates[accountId+'DiscussionReadbackAndNoWorkMutation']=true;
-    await page.click('#assistant-mode-writing');await choose(accountId);await page.evaluate("document.querySelector('#assistant-materials-details').open=true");await page.evaluate(`(()=>{const c=document.querySelector('[data-material-document="${objectId}"]');c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));})()`);await select('[data-material-revision="'+objectId+'"]',base);
+    await page.click('#assistant-mode-writing');await choose(accountId);await openAssistantPanel(page,'materials');await page.evaluate(`(()=>{const c=document.querySelector('[data-material-document="${objectId}"]');c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));})()`);await select('[data-material-revision="'+objectId+'"]',base);
     await page.fill('#assistant-instruction','先读取准确上下文，仅用已选纯合成资料，写约150字中文故事大纲，有具体转折和温暖结尾。通过工具提交候选并查询结果；不得采用或改写用户草稿。');await page.click('#assistant-send');
     const entry=await until(()=>writing.find(e=>e.projectId===projectId)),result=await entry.handle.completion;
     if(real){writeFileSync(join(run,accountId+'-writing-client.json'),JSON.stringify(result,null,2),{flag:'wx',mode:0o600});writeFileSync(join(run,accountId+'-protocol.json'),JSON.stringify(entry.protocol,null,2),{flag:'wx',mode:0o600});assert.equal(result.client.exitCode,0,result.client.diagnostic);assert.equal(result.identity.model,configurations[accountId].model);assert.equal(result.identity.reasoningEffort,configurations[accountId].reasoningEffort);for(const tool of ['read_context','submit_candidate','candidate_result'])assert.ok(entry.protocol.some(e=>e.direction==='request'&&e.message.method==='tools/call'&&e.message.params.name===tool));}

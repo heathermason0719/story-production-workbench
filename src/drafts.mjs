@@ -1,5 +1,6 @@
 import { fail, keys, id, name, newId, hash, canonical } from './contracts.mjs';
 import { branch, state, revision, objectExists, executeRevision } from './revisions.mjs';
+import { validateVersionName, revisionName, renameRevisionName } from './revision-names.mjs';
 
 export const draftCommands=['saveDraft','saveDraftVersion','createDirection'];
 export const draftSchema=`
@@ -10,12 +11,13 @@ export function validateDraftCommand(c) {
   keys(c,['projectId','commandId','type','expectedVersion','payload'],['projectId','commandId','type','expectedVersion','payload']);
   id(c.projectId);id(c.commandId);if(c.expectedVersion!==null)fail('INVALID_COMMAND');
   const fields={saveDraft:['homeBranchId','branchId','objectId','baseRevisionId','expectedDraftVersion','text'],saveDraftVersion:['homeBranchId','branchId','objectId','expectedDraftVersion'],createDirection:['homeBranchId','objectId','sourceRevisionId','name']}[c.type];
-  keys(c.payload,fields,fields);const p=c.payload;
+  keys(c.payload,[...fields,...(c.type==='saveDraftVersion'?['versionName']:[])],fields);const p=c.payload;
   for(const f of ['homeBranchId','branchId','objectId','sourceRevisionId'])if(f in p)id(p[f]);
   if('baseRevisionId' in p&&p.baseRevisionId!==null)id(p.baseRevisionId);
   if('expectedDraftVersion' in p&&(!Number.isSafeInteger(p.expectedDraftVersion)||p.expectedDraftVersion<0))fail('INVALID_COMMAND');
   if('text' in p&&(typeof p.text!=='string'||Buffer.byteLength(p.text)>512*1024))fail('INVALID_DRAFT');
   if('name' in p)name(p.name);
+  if('versionName' in p)validateVersionName(p.versionName);
   return hash(canonical(c));
 }
 export function directionScope(db,homeBranchId,branchId,objectId) {
@@ -67,5 +69,6 @@ export function executeDraft(db,c,author) {
   if(base?.content.text===current.text)fail('DRAFT_UNCHANGED');
   const result=executeRevision(db,{...c,type:'createRevision',payload:{branchId:p.branchId,objectId:p.objectId,expectedHead:current.baseRevisionId,parentRevisionIds:base?[base.revisionId]:[],content:{schema:'text/v1',text:current.text},inputs:base?.inputs.map(({objectId,revisionId,role})=>({objectId,revisionId,role}))??[]}},author);
   db.prepare('UPDATE working_drafts SET base_revision_id=?,version=version+1 WHERE branch_id=? AND object_id=? AND actor_id=?').run(result.revisionId,p.branchId,p.objectId,author.actorId);
-  return result;
+  const named=Object.hasOwn(p,'versionName')?renameRevisionName(db,c.projectId,{objectId:p.objectId,revisionId:result.revisionId,expectedNameVersion:0,versionName:p.versionName},author):revisionName(db,c.projectId,p.objectId,result.revisionId);
+  return {...result,...named};
 }

@@ -3,7 +3,7 @@ import { keys, id, fail, newId } from './contracts.mjs';
 export const WRITING_API_VERSION='workbench/writing/v1';
 export const writingCapabilities=Object.freeze({
   listProjects:'read',listDocuments:'read',readDocument:'read',readOverview:'read',readReading:'read',
-  saveDraft:'edit',retainVersion:'edit',saveRevision:'edit',forkFromRevision:'edit',
+  saveDraft:'edit',retainVersion:'edit',renameRevision:'edit',saveRevision:'edit',forkFromRevision:'edit',
   orderEpisode:'organize',organizeDocument:'organize',prepareReview:'requested-review-action',
   answerReview:'original-context',reviewOutcome:'read-own-decision',inspectSession:'read',
   createProject:'local-operator',createDocument:'createWriting',createEpisode:'createWriting',
@@ -90,8 +90,13 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
     if(['saveDraft','retainVersion','forkFromRevision'].includes(method)){
       const type={saveDraft:'saveDraft',retainVersion:'saveDraftVersion',forkFromRevision:'createDirection'}[method];
       const fields=['projectId','objectId','commandId',...(type==='createDirection'?['sourceRevisionId','name']:['branchId','expectedDraftVersion',...(type==='saveDraft'?['baseRevisionId','text']:[])])];
-      keys(p,fields,fields);const e=scope(context,p);allow(e,'edit');const {projectId,commandId,...payload}=p;
+      keys(p,[...fields,...(method==='retainVersion'?['versionName']:[])],fields);const e=scope(context,p);allow(e,'edit');const {projectId,commandId,...payload}=p;
       return core.executeHumanRevision(command(e,type,{...payload,homeBranchId:e.branchId},commandId),e.session);
+    }
+    if(method==='renameRevision'){
+      const fields=['projectId','objectId','revisionId','commandId','expectedNameVersion','versionName'];
+      keys(p,fields,fields);const e=scope(context,p);allow(e,'edit');const {projectId,commandId,...payload}=p;
+      return core.executeHumanRevision(command(e,'renameRevision',payload,commandId),e.session);
     }
     if(method==='saveRevision'){
       keys(p,['projectId','objectId','commandId','expectedHead','text'],['projectId','objectId','commandId','expectedHead','text']);const e=scope(context,p);allow(e,'edit');id(p.commandId);

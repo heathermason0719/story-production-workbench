@@ -1,3 +1,4 @@
+import {versionName} from './studio-presentation.js';
 import {createWritingAdapter} from './writing-api.js';
 import {createWritingClient,uncertain} from './writing-client.js';
 
@@ -75,7 +76,7 @@ function renderDirectory(){
     b.onclick=()=>run(async()=>{if(documentData)await flushBeforeLeave();await loadDocument(d.objectId);});$('document-list').append(b);
   }
 }
-function revisionLabel(r){return (r.revisionId===documentData.state.selection?'已采用 · ':'')+(r.author.kind==='human'?'你的留存':'Codex 候选')+' · '+r.content.text.split('\n').find(x=>x.trim())?.slice(0,35)+' · '+r.revisionId.slice(0,8);}
+function revisionLabel(r){return (r.revisionId===documentData.state.selection?'已采用 · ':'')+versionName(r);}
 async function loadDocument(id,{direction=null,revision=null,restore=false}={}){
   clearTimeout(timer);documentData=await invoke('readDocument',{projectId:project.project.projectId,objectId:id});
   directionId=direction??(documentData.directions.some(d=>d.branchId===directionId)?directionId:documentData.branch.branchId);
@@ -109,7 +110,7 @@ function renderComparison(){
     for(const source of right.inputs)$('provenance').append(node('p',(directory.documents.find(d=>d.objectId===source.objectId)?.name??'来源文稿')+' · '+source.revisionId+' · '+source.role));
     if(!right.inputs.length)$('provenance').append(node('p','这稿没有上游文字引用。'));
   }
-  $('reviews').replaceChildren();for(const r of documentData.reviews){const li=node('li',(reviewLabels[r.action]??r.action)+' · '+r.revisionId.slice(0,8)+' · '+r.reason);li.dataset.decision=r.decisionId;$('reviews').append(li);}
+  $('reviews').replaceChildren();for(const r of documentData.reviews){const li=node('li',(reviewLabels[r.action]??r.action)+' · '+versionName(documentData.revisions.find(v=>v.revisionId===r.revisionId))+' · '+r.reason);li.dataset.decision=r.decisionId;$('reviews').append(li);}
   if(!documentData.reviews.length)$('reviews').append(node('li','尚无人审决定。'));controls();rememberLocation();
 }
 function renderConflicts(){
@@ -126,7 +127,7 @@ async function loadMaterials(){
     const label=node('label',undefined,'material-row'),check=node('input');check.type='checkbox';check.value=d.document.objectId;
     check.checked=d.document.objectId===documentData.document.objectId||old.get(check.value)===true||(!old.size&&d.document.purpose==='intent');
     const select=node('select');select.dataset.material=d.document.objectId;select.setAttribute('aria-label',d.document.name+'的材料版本');
-    for(const r of d.revisions)option(select,r.revisionId,(r.revisionId===d.state.selection?'已采用':'探索输入')+' · '+r.content.text.split('\n')[0].slice(0,24)+' · '+r.revisionId.slice(0,8));
+    for(const r of d.revisions)option(select,r.revisionId,(r.revisionId===d.state.selection?'已采用':'探索输入')+' · '+versionName(r));
     select.value=d.state.head??d.state.selection;label.append(check,node('span',d.document.name),select);$('writing-materials').append(label);
   }
 }
@@ -202,7 +203,7 @@ async function prepareReview(action){
   await flushBeforeLeave();await checkReviewOutcome();const revisionId=$('right-revision').value;if(!revisionId)return;
   const p={...scope(),revisionId,expectedSelection:documentData.state.selectionVersion,commandId:uid(),action,baseline:$('retain-inputs').checked?'retain':'current',reason:'创作者在写作间核对准确正文后'+reviewLabels[action]};
   const r=await invoke('prepareReview',p);review={...r,p};$('review-title').textContent=reviewLabels[action];
-  $('review-summary').textContent=project.project.name+' / '+documentData.document.name+' · '+revisionId.slice(0,8)+'。本次只执行「'+reviewLabels[action]+'」。';
+  $('review-summary').textContent=project.project.name+' / '+documentData.document.name+' · '+versionName(documentData.revisions.find(r=>r.revisionId===revisionId))+'。本次只执行「'+reviewLabels[action]+'」。';
   $('review-text').textContent=r.view.target.content.text;$('review-source-note').textContent=r.view.staleInputs.length?'来源版本已变化。本次明确保留这稿当时的准确输入。':'输入按本次准确人审视图核对。';$('review-dialog').showModal();
 }
 async function answerReview(accept){

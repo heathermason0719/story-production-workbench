@@ -179,18 +179,18 @@ test('candidate receipt and event failures roll back revision, head and candidat
 
 test('candidate populated v7 upgrade and v8 backup restore preserve all old facts, context and conflict output',async t=>{
   const s=await candidateFixture(t),db=openDb(s,t),directory=join(s.root,s.projectId);
-  db.exec('DROP TABLE discussion_turns; DROP TABLE discussion_threads; DROP TABLE reused_media_receipts; DROP TABLE reused_media_targets; DROP TABLE edit_documents; DROP TABLE local_audio_receipts; DROP TABLE local_audio_targets; DROP TABLE audio_receipts; DROP TABLE audio_targets; DROP TABLE audio_batches; DROP TABLE video_receipts; DROP TABLE video_targets; DROP TABLE video_batches; DROP TABLE local_image_receipts; DROP TABLE local_image_targets; DROP TABLE media_receipts; DROP TABLE image_targets; DROP TABLE image_batches; DROP TABLE av_documents; DROP TABLE shot_sources; DROP TABLE shot_positions; DROP TABLE execution_deliveries; DROP TABLE execution_dispatch_events; DROP TABLE execution_dispatches; DROP TABLE production_authorizations; DROP TABLE control_conflicts; DROP TABLE control_records; DROP TABLE execution_events; DROP TABLE execution_artifacts; DROP TABLE execution_attempts; DROP TABLE execution_work_items; DROP TABLE execution_runs; DROP TABLE agent_candidates; PRAGMA user_version=7;');
+  db.exec('DROP TABLE revision_names; DROP TABLE discussion_turns; DROP TABLE discussion_threads; DROP TABLE reused_media_receipts; DROP TABLE reused_media_targets; DROP TABLE edit_documents; DROP TABLE local_audio_receipts; DROP TABLE local_audio_targets; DROP TABLE audio_receipts; DROP TABLE audio_targets; DROP TABLE audio_batches; DROP TABLE video_receipts; DROP TABLE video_targets; DROP TABLE video_batches; DROP TABLE local_image_receipts; DROP TABLE local_image_targets; DROP TABLE media_receipts; DROP TABLE image_targets; DROP TABLE image_batches; DROP TABLE av_documents; DROP TABLE shot_sources; DROP TABLE shot_positions; DROP TABLE execution_deliveries; DROP TABLE execution_dispatch_events; DROP TABLE execution_dispatches; DROP TABLE production_authorizations; DROP TABLE control_conflicts; DROP TABLE control_records; DROP TABLE execution_events; DROP TABLE execution_artifacts; DROP TABLE execution_attempts; DROP TABLE execution_work_items; DROP TABLE execution_runs; DROP TABLE agent_candidates; PRAGMA user_version=7;');
   const before=facts(directory),blobs=contentBytes(directory),old=join(s.root,'v7-backup');
   assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:old}).schemaVersion,7);
   assert.equal(db.prepare('PRAGMA user_version').get().user_version,7);
   const oldRestore=restoreBackup({backup:old,destination:join(s.root,'v7-restored')});assert.deepEqual(facts(oldRestore.projectDirectory),before);
   const tools=s.core.agentTools(s.binding,()=>s.basis);tools.call({tool:'readContext',arguments:{}});
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version,19);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version,20);
   for(const [table,rows]of Object.entries(before))assert.deepEqual(facts(directory)[table],rows);
   assert.deepEqual(contentBytes(directory),blobs);
   const accepted=tools.call(s.submission()),conflict=tools.call(s.submission('合成恢复冲突'));
   const complete=facts(directory),bytes=contentBytes(directory),backup=join(s.root,'v8-backup');
-  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,19);
+  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,20);
   const restored=restoreBackup({backup,destination:join(s.root,'v8-restored')});
   assert.deepEqual(facts(restored.projectDirectory),complete);assert.deepEqual(contentBytes(restored.projectDirectory),bytes);
   const fresh=new Core(join(s.root,'v8-restored'));

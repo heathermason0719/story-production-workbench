@@ -1,0 +1,124 @@
+TAP version 13
+# (node:9003) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: named retain persists through reopen, rename and exact backup restore without changing revision facts
+ok 1 - named retain persists through reopen, rename and exact backup restore without changing revision facts
+  ---
+  duration_ms: 260.77916
+  type: 'test'
+  ...
+# Subtest: rename has exact member-bound replay and stale CAS returns the current metadata
+ok 2 - rename has exact member-bound replay and stale CAS returns the current metadata
+  ---
+  duration_ms: 75.258899
+  type: 'test'
+  ...
+# Subtest: independent processes race one name version and exactly one rename commits
+ok 3 - independent processes race one name version and exactly one rename commits
+  ---
+  duration_ms: 327.506495
+  type: 'test'
+  ...
+# Subtest: reader, foreign scope, forged member and Agent cannot rename; authorized members can name a candidate
+ok 4 - reader, foreign scope, forged member and Agent cannot rename; authorized members can name a candidate
+  ---
+  duration_ms: 78.236891
+  type: 'test'
+  ...
+# Subtest: names trim and count Unicode codepoints; invalid retain/rename leaves all facts unchanged
+ok 5 - names trim and count Unicode codepoints; invalid retain/rename leaves all facts unchanged
+  ---
+  duration_ms: 158.250662
+  type: 'test'
+  ...
+# Subtest: retain and rename roll back metadata, revision and receipts on transaction failure
+ok 6 - retain and rename roll back metadata, revision and receipts on transaction failure
+  ---
+  duration_ms: 96.714503
+  type: 'test'
+  ...
+# Subtest: populated v19 upgrades deterministically with parent precedence, event order and UUID fallback
+ok 7 - populated v19 upgrades deterministically with parent precedence, event order and UUID fallback
+  ---
+  duration_ms: 428.439719
+  type: 'test'
+  ...
+# Subtest: v19 migration failure rolls back the entire new schema and can retry after the synthetic fault is removed
+ok 8 - v19 migration failure rolls back the entire new schema and can retry after the synthetic fault is removed
+  ---
+  duration_ms: 40.369403
+  type: 'test'
+  ...
+# Subtest: v19 completed unnamed retain replays its original receipt after upgrade
+ok 9 - v19 completed unnamed retain replays its original receipt after upgrade
+  ---
+  duration_ms: 46.516176
+  type: 'test'
+  ...
+# Subtest: backup and resealed restore reject semantically invalid version metadata
+ok 10 - backup and resealed restore reject semantically invalid version metadata
+  ---
+  duration_ms: 733.497377
+  type: 'test'
+  ...
+# (node:9004) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: studio reads exact saved text and adoption from real Core without mutating facts or invoking writing
+ok 11 - studio reads exact saved text and adoption from real Core without mutating facts or invoking writing
+  ---
+  duration_ms: 335.076094
+  type: 'test'
+  ...
+# Subtest: studio recognizes a registered media document even when its manifest uses text/v1
+ok 12 - studio recognizes a registered media document even when its manifest uses text/v1
+  ---
+  duration_ms: 235.074123
+  type: 'test'
+  ...
+# Subtest: studio explicit editing uses the original Core and lost retain response replays one unchanged version
+ok 13 - studio explicit editing uses the original Core and lost retain response replays one unchanged version
+  ---
+  duration_ms: 124.785897
+  type: 'test'
+  ...
+# (node:9005) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: mounted conflict recovery saves its full text in the new direction and can leave it
+ok 14 - mounted conflict recovery saves its full text in the new direction and can leave it
+  ---
+  duration_ms: 111.288335
+  type: 'test'
+  ...
+# Subtest: replaying an accepted conflict fork cannot overwrite a newer human draft in that direction
+ok 15 - replaying an accepted conflict fork cannot overwrite a newer human draft in that direction
+  ---
+  duration_ms: 142.946173
+  type: 'test'
+  ...
+# Subtest: cross-document provenance reads the persisted source version name without changing revision identity
+ok 16 - cross-document provenance reads the persisted source version name without changing revision identity
+  ---
+  duration_ms: 125.608269
+  type: 'test'
+  ...
+# Subtest: session teardown cancels an open version-name dialog and releases its pending action without a command
+ok 17 - session teardown cancels an open version-name dialog and releases its pending action without a command
+  ---
+  duration_ms: 117.579246
+  type: 'test'
+  ...
+# Subtest: cancelling an actual prepared review closes quietly and leaves review facts unchanged
+ok 18 - cancelling an actual prepared review closes quietly and leaves review facts unchanged
+  ---
+  duration_ms: 87.586522
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2403.688913

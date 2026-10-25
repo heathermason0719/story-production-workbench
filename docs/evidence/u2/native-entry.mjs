@@ -11,6 +11,7 @@ import {createBackup,restoreBackup,verifyBackup} from '../../../src/backup.mjs';
 import {privateDirectory} from '../../../src/project-provisioning.mjs';
 import {launchWriter,nativeRequest} from '../../../src/writer-launcher.mjs';
 import {facts,contentBytes} from '../../../tests/p0d-support.mjs';
+import {validateRevisionNameFacts,validateRevisionNameDatabase} from '../../../src/revision-names.mjs';
 import {browser} from '../../../tests/browser-driver.mjs';
 
 const out=resolve(process.argv[2]??''),allowed=resolve('tmp/u2');
@@ -35,8 +36,8 @@ const clients=join(privateRoot,'clients');
 const clientEntries=()=>existsSync(clients)?readdirSync(clients,{recursive:true}).sort():[];
 const protectedFiles=['owner.json','codex-binding.json','address.json'].map(f=>join(privateRoot,f)).concat(['.codex','.codex-alt'].flatMap(d=>['auth.json','config.toml','installation_id','models_cache.json','.env'].map(f=>join(homedir(),d,f)))).filter(existsSync);
 const protectedHashes=protectedFiles.map(f=>hash(readFileSync(f))),clientsBefore=clientEntries();
-const sourceFiles=['src/writer-launcher.mjs','src/writer-host.mjs','src/core.mjs','src/backup.mjs','web/studio.js','web/studio.html','web/studio-assistant.js','web/studio-editor.js','web/writing-client.js','docs/evidence/u2/native-entry.mjs','打开统一工作台.command'];
-const report={schema:'u2-native-handoff/v1',newModelCalls:0,catalogRefreshes:0,defaultEntry:'/write',entry:'/studio',humanAcceptance:'pending_user',sourceSha256:Object.fromEntries(sourceFiles.map(f=>[f,hash(readFileSync(f))])),gates:{},works:[]};
+const sourceFiles=['src','web'].flatMap(d=>readdirSync(d).filter(f=>/\.(mjs|js|html|css)$/.test(f)).map(f=>d+'/'+f)).concat(['docs/evidence/u2/native-entry.mjs','打开统一工作台.command']);
+const report={schema:'u2-native-handoff/v2',newModelCalls:0,catalogRefreshes:0,defaultEntry:'/write',entry:'/studio',humanAcceptance:'pending_user',sourceSha256:Object.fromEntries(sourceFiles.map(f=>[f,hash(readFileSync(f))])),gates:{},works:[]};
 let chrome,page;
 try{
   const projects=ids();assert.ok(projects.length);for(const id of projects)assertQuiescent(join(root,id));
@@ -60,7 +61,7 @@ try{
   report.gates.preUpgradeBackupAndRestoration=true;
   const started=await launchWriter({directory,open:false,studio:true}),url=new URL(started.url);assert.equal(url.pathname,'/studio');
   const currentPid=readFileSync(pidFile,'utf8').trim();if(previousPid!==null)assert.notEqual(currentPid,previousPid);report.gates.newHostLoaded=true;
-  for(const file of ['studio.html','studio.js','studio-assistant.js','studio-editor.js','writing-client.js','writing.js']){
+  for(const file of ['studio.html','studio.js','studio.css','studio-assistant.js','studio-editor.js','studio-presentation.js','writing-client.js','writing.js']){
     const response=await fetch(url.origin+(file==='studio.html'?'/studio':'/'+file));assert.equal(response.status,200,file);assert.equal(hash(Buffer.from(await response.arrayBuffer())),hash(readFileSync('web/'+file)),file);
   }
   report.gates.currentNativeAssets=true;
@@ -81,13 +82,16 @@ try{
   writeFileSync(join(out,'native-write-picker.png'),await oldPage.screenshot(),{flag:'wx',mode:0o600});report.gates.legacyDefaultAndPickerPreserved=true;
   assert.deepEqual(ids(),projects);
   for(const projectId of projects){
-    const after=snapshot(join(root,projectId)),prior=before[projectId];assert.equal(after.version,19);
+    const directory=join(root,projectId),after=snapshot(directory),prior=before[projectId];assert.equal(after.version,20);
     for(const [table,digest]of Object.entries(prior.tables))assert.equal(after.tables[table],digest,table);
-    for(const table of Object.keys(after.tables).filter(t=>!(t in prior.tables))){assert.ok(['discussion_threads','discussion_turns'].includes(table));assert.equal(after.tables[table],hash(canonical([])));}
+    for(const table of Object.keys(after.tables).filter(t=>!(t in prior.tables))){assert.ok(['discussion_threads','discussion_turns','revision_names'].includes(table));if(table!=='revision_names')assert.equal(after.tables[table],hash(canonical([])));}
+    const rows=facts(directory);validateRevisionNameFacts(rows,projectId);
+    const db=new DatabaseSync(join(directory,'metadata.sqlite'),{readOnly:true});try{validateRevisionNameDatabase(db);}finally{db.close();}
+    if(!Object.hasOwn(prior.tables,'revision_names'))assert.ok(rows.revision_names.every(r=>r.name_version===0&&r.version_name==='版本 '+r.version_number));
     assert.deepEqual(after.blobs,prior.blobs);
   }
   assert.deepEqual(clientEntries(),clientsBefore);assert.ok(protectedFiles.every((file,i)=>hash(readFileSync(file))===protectedHashes[i]));
-  report.gates.existingBusinessFactsAndBlobsPreserved=true;report.gates.noCatalogOrModelActivity=true;report.gates.accountAndHostConfigurationPreserved=true;
+  report.gates.existingBusinessFactsAndBlobsPreserved=true;report.gates.revisionNamesCompleteAndValid=true;report.gates.noCatalogOrModelActivity=true;report.gates.accountAndHostConfigurationPreserved=true;
   report.projectCount=projects.length;report.ok=true;
 }catch(error){report.ok=false;report.error={message:error.message,stack:error.stack};if(page)writeFileSync(join(out,'failure.png'),await page.screenshot().catch(()=>Buffer.alloc(0)),{flag:'wx',mode:0o600});process.exitCode=1;}
 finally{

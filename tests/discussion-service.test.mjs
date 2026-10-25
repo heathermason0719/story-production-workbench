@@ -97,3 +97,14 @@ test('HTTP application wiring preserves per-member discussion history and denies
   assert.equal((await calls[0]('readDiscussionState',{...scope,objectId:null})).threads[0].threadId,projectDiscussion.thread.threadId);
   assert.equal((await calls[0]('readDiscussionState',scope)).threads[0].selection.accountId,'main');
 });
+
+test('discussion history uses the original prompt and turn count without changing facts or member isolation',async t=>{
+  const s=fixture(t),scope={projectId:s.projectId,objectId:s.document.objectId};
+  const first=await s.service.invoke('prepareDiscussion',s.request,s.e);await s.service.invoke('startDiscussion',s.locator(first),s.e);
+  s.handles[0].finish({status:'completed',nativeTurnId:'native-'+first.turn.turnId,assistantText:'先把冲突放进人物动作里。',diagnostic:null});await new Promise(r=>setImmediate(r));
+  await s.service.invoke('prepareDiscussion',{...s.request,commandId:newId(),threadId:first.thread.threadId,expectedLastTurnId:first.turn.turnId,instruction:'再说说第二种可能。'},s.e);
+  const before=s.query('workspaceDocument',{branchId:s.branch,objectId:s.document.objectId});
+  const state=await s.service.invoke('readDiscussionState',scope,s.e);assert.equal(state.threads[0].title,s.request.instruction);assert.equal(state.threads[0].turnCount,2);
+  assert.deepEqual((await s.service.invoke('readDiscussionState',scope,{...s.e,actorId:s.members[1].actorId,session:s.other})).threads,[]);
+  assert.deepEqual(s.query('workspaceDocument',{branchId:s.branch,objectId:s.document.objectId}),before);assert.equal(s.counts().launches,1);
+});

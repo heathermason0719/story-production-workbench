@@ -75,7 +75,7 @@ git diff --check
 
 | 交付面 | 接口与验收边界 |
 |---|---|
-| 人工作品与文字 | `createProject/createEpisode/createDocument/orderEpisode/organizeDocument/saveDraft/retainVersion/forkFromRevision`；双形态与多成员冲突、不采用的版本均保全。保存/批准/采用始终独立，未确认输入可保留；同键重试不重复留存 |
+| 人工作品与文字 | `createProject/createEpisode/createDocument/orderEpisode/organizeDocument/saveDraft/retainVersion/renameRevision/forkFromRevision`；版本名称持久保存且跨入口一致，双形态与多成员冲突、不采用的版本均保全。保存/批准/采用始终独立，未确认输入可保留；同键重试不重复留存 |
 | 可信审阅 | `prepareReview/answerReview/reviewOutcome`；准确全文/来源/expectedSelection，取消不落决定，丢响应先核原结果；异步确认期间他人修改拒绝旧视图，旧方向和未采用内容不受覆盖 |
 | 创作助手 | `prepareWriting/startWriting/readWritingState/readWritingOutcome/takeoverWriting/recoverWriting`；主/副账号及实际模型档位按任务固定。资料不是整库默认外发，手工草稿不被晚到候选覆盖；当前Agent只支持主线的限制须可见，分叉真实写作若需扩展另补准确起点合同与gate |
 | 连续讨论 | `readDiscussionState/readDiscussion/prepareDiscussion/startDiscussion/recoverDiscussion/cancelDiscussion`；同库v19按成员/作品/对象/完整配置隔离。每轮明确发送，持久claim只提交一次；未知只核对原生历史，不能重发或改绑。回复不能写入草稿、版本、候选或人审；无原生缓存时完整本地历史仍可读 |
@@ -88,6 +88,8 @@ U2按[A27](DECISIONS.md#a27-统一助手的连续讨论与受控写作分离)新
 讨论新增gate：同成员两账号/两对象/两作品与跨成员历史隔离；改选不改已发请求；两进程同轮只有一次claim；旧expectedLastTurn拒绝；流式片段、工具请求、外来turn、丢响应不成为成功；超过500轮的分页核对不漏原请求；关闭/重开/服务中断/会话到期后的原结果可查且不重发。v18升级与备份语义校验须覆盖讨论全文、准确参考及非讨论事实不变，OS隔离恢复证明无原缓存仍能读完整历史。真实讨论资格由用户在浏览器中使用自己明确选择的账户、模型、档位与材料，观察至少两轮续聊及另一账号独立历史；合成执行器不关闭该gate。
 
 常规测试注入合成执行器，不发起真实调用。按用户调整后的安排，取消Agent自动执行五次真实调用的计划；完成上述本地工程/回归/恢复、保全既有作品并交付可实际使用的新版独立入口，即可关闭本轮工程收口。真实讨论/写作、内容质量与真人体验另列待用户验收，未测试不得记PASS；旧AR/CFG资格不自动盖到新前端。用户可在界面亲自选择账号、模型、推理档位及材料并提交，Agent不代发调用以通过gate。工程交付不宣称完整真实资格通过，也不切换默认入口；即使后来真人验收通过，默认入口切换仍须单独明确授权。旧URL继续兼容，旧实现退出须在能力全部接替和单独清理授权后进行。
+
+首次真人反馈后，U2另增加体验重构gate：实际研究原版源码、隔离参考模拟页和U1界面；在真实浏览器观察空白/多轮/长回复、历史与双账号配置、写作中/结果、命名保存/改名/分叉/比较/人审、目录定位与关闭、Command/Ctrl+Return及输入法守卫。覆盖明暗主题与1440/1280/1024/390视口，保留新旧对照；截图和工程断言不代签最终真人UX。名称v20需验证原事实保全升级、同键/并发/回滚、跨成员拒绝和带名称的隔离恢复。资料仍显式选择，未知请求仅核对原请求。用户授权的本地commit不包含push，交付时保持新版专用入口可用。
 
 ### U后续 制作逐项进入同一外壳
 

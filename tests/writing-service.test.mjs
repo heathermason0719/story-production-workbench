@@ -19,6 +19,8 @@ test('writing application prepares first empty target through persistent contrac
   assert.equal(s.launches(),0);assert.equal(s.query('branchObject',{branchId:s.branch,objectId:s.target.objectId}).head,null);
   const run=s.query('executionRun',{runId:r.runId}),snapshot=s.query('contextSnapshot',{snapshotId:run.spec.binding.snapshotId});
   assert.equal(run.spec.binding.expectedHead,null);assert.equal(snapshot.request.prompt.text,s.request.instruction);
+  const readable=await s.service.invoke('readWritingState',{projectId:s.projectId,objectId:s.target.objectId},s.e);
+  assert.equal(readable.runs.find(run=>run.runId===r.runId).instruction,s.request.instruction);
   assert.equal(snapshot.request.materials[0].reference.revisionId,s.idea.revisionId);
   assert.deepEqual(await s.service.invoke('prepareWriting',s.request,s.e),{...r,replayed:true});
   await assert.rejects(()=>s.service.invoke('prepareWriting',{...s.request,instruction:'同键改指令'},s.e),/IDEMPOTENCY_CONFLICT/);

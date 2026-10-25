@@ -11,7 +11,7 @@ import {exerciseRestoredStudio} from './recovery-browser.mjs';
 
 const [sourceFile,outArg]=process.argv.slice(2);if(!sourceFile||!outArg)throw Error('successful current U2 browser or qualification result and fresh output directory required');
 const out=resolve(outArg);mkdirSync(out);mkdirSync('tmp/u2/recovery',{recursive:true});const temporary=mkdtempSync(resolve('tmp/u2/recovery/run-'));
-const recoveryFiles=['docs/evidence/u2/recovery.mjs','docs/evidence/u2/restore.mjs','docs/evidence/u2/recovery-browser.mjs','tests/p0d-support.mjs'];
+const recoveryFiles=['docs/evidence/u2/recovery.mjs','docs/evidence/u2/restore.mjs','docs/evidence/u2/recovery-browser.mjs','docs/evidence/u2/ui-actions.mjs','tests/p0d-support.mjs'];
 const report={schema:'u2-recovery/v1',newModelCalls:0,source:{file:sourceFile,hash:hash(readFileSync(sourceFile))},recoverySha256:Object.fromEntries(recoveryFiles.map(file=>[file,hash(readFileSync(file))])),realQualificationRecovery:false,scenarios:[]};
 try{
   const source=JSON.parse(readFileSync(sourceFile));assert.equal(source.ok,true);assert.equal(source.targetUnchanged,true);

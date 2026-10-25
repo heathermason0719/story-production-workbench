@@ -18,7 +18,16 @@ const req=(w,medium='image')=>w.body.requirements.find(r=>r.medium===medium);
 const url=(w,r=req(w),c=null,compare=null)=>new URL('/materials?'+new URLSearchParams({project:w.projectId,episode:w.episode?.objectId??'project',plan:w.current.objectId,planRevision:w.current.revisionId,requirement:r.requirementId,...(c?{object:c.objectId,revision:c.revisionId}:{}),...(compare?{compareObject:compare.objectId,compareRevision:compare.revisionId}:{})}),host.url).href;
 const ready=async(p=page)=>{await p.wait("document.body.dataset.workspaceReady==='true'");};
 const materials=async(p=page)=>{await ready(p);await p.wait("document.body.dataset.materialReady==='true'");};
-const nav=async(w,r,c,comparison)=>{await page.evaluate('window.__old=true');await page.cdp('Page.navigate',{url:url(w,r,c,comparison)});await page.wait('!window.__old');await materials();};
+const nav=async(w,r,c,comparison)=>{
+  await page.evaluate('window.__old=true');await page.cdp('Page.navigate',{url:url(w,r,c,comparison)});
+  try{await page.wait('!window.__old');}catch(error){
+    // Chrome can leave the first Runtime.evaluate unanswered during navigation.
+    // Only re-read the same completed navigation once; never navigate or mutate again.
+    if(error.message!=='CDP timeout Runtime.evaluate')throw error;
+    observations.push({label:'navigation-read-timeout',readOnlyRecheck:true});await page.wait('!window.__old');
+  }
+  await materials();
+};
 const snap=async(name,p=page)=>{const hidden=await p.evaluate("(()=>{const e=document.querySelector('#material-challenge');if(!e)return null;const old=e.textContent;e.textContent='[本次确认码已遮蔽]';return old;})()");const bytes=await p.evaluate("!!document.querySelector('#material-review')?.open")?Buffer.from((await p.cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'):await p.screenshot();writeFileSync(join(out,name+'.png'),bytes,{flag:'wx'});if(hidden!==null)await p.evaluate(`document.querySelector('#material-challenge').textContent=${JSON.stringify(hidden)}`);};
 const clickCandidate=async(c,comparison=false)=>page.click(`[data-revision-id="${c.revisionId}"] button:nth-of-type(${comparison?2:1})`);
 const query=(w,type,args={})=>s.core.query({projectId:w.projectId,type,...args});

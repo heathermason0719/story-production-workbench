@@ -1,0 +1,93 @@
+TAP version 13
+# (node:8965) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: mounted conflict recovery saves its full text in the new direction and can leave it
+ok 1 - mounted conflict recovery saves its full text in the new direction and can leave it
+  ---
+  duration_ms: 108.782265
+  type: 'test'
+  ...
+# Subtest: replaying an accepted conflict fork cannot overwrite a newer human draft in that direction
+ok 2 - replaying an accepted conflict fork cannot overwrite a newer human draft in that direction
+  ---
+  duration_ms: 127.470203
+  type: 'test'
+  ...
+# Subtest: cross-document provenance reads the persisted source version name without changing revision identity
+not ok 3 - cross-document provenance reads the persisted source version name without changing revision identity
+  ---
+  duration_ms: 105.147078
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/studio-editor.test.mjs:78:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    版本 3 · 助手来稿
+    人物小传 · 未命名来稿
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/studio-editor.test.mjs:86:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: session teardown cancels an open version-name dialog and releases its pending action without a command
+not ok 4 - session teardown cancels an open version-name dialog and releases its pending action without a command
+  ---
+  duration_ms: 77.222565
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/studio-editor.test.mjs:90:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/studio-editor.test.mjs:93:29)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: cancelling an actual prepared review closes quietly and leaves review facts unchanged
+not ok 5 - cancelling an actual prepared review closes quietly and leaves review facts unchanged
+  ---
+  duration_ms: 76.300563
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/studio-editor.test.mjs:97:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'REVIEW_DECLINED'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'REVIEW_DECLINED'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/studio-editor.test.mjs:101:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 651.683095

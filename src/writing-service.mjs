@@ -33,7 +33,7 @@ export function createWritingService({core,runtime,start=startControlledWriting}
       allow('controlAgent');allow('executeAgent');keys(p,base,base);if(!runtime?.catalog)fail('WRITING_RUNTIME_NOT_CONFIGURED');return {accounts:await runtime.catalog({refresh:true})};
     }
     if(method==='readWritingState'){
-      keys(p,base,base);const accounts=runtime?.catalog?await runtime.catalog():null;return {accounts,executor:runtime?.executor??null,accountLabel:runtime?.accountLabel??null,mode:runtime?.mode??'unconfigured',enabled:!!runtime,control:query(e.projectId,'projectControl'),effective:effective(e,p.objectId),runs:allRuns(e).filter(r=>r.spec.binding.documentId===p.objectId),activeRunIds:[...active.keys()]};
+      keys(p,base,base);const accounts=runtime?.catalog?await runtime.catalog():null;return {accounts,executor:runtime?.executor??null,accountLabel:runtime?.accountLabel??null,mode:runtime?.mode??'unconfigured',enabled:!!runtime,control:query(e.projectId,'projectControl'),effective:effective(e,p.objectId),runs:allRuns(e).filter(r=>r.spec.binding.documentId===p.objectId).map(r=>({...r,instruction:query(e.projectId,'contextSnapshot',{snapshotId:r.spec.binding.snapshotId}).request.prompt.text})),activeRunIds:[...active.keys()]};
     }
     if(method==='readWritingOutcome'){
       keys(p,[...base,'runId'],[...base,'runId']);const run=boundRun(e,p);

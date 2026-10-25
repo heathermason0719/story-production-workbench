@@ -1,0 +1,103 @@
+{
+  "schema": "u2-ux-review/v1",
+  "base": "c43ec9a14e72c6529f51508987cefa53c64d05c1",
+  "backend": {
+    "target": {
+      "base": "c43ec9a14e72c6529f51508987cefa53c64d05c1",
+      "files": {
+        "src/revision-names.mjs": "75a6bc1e7c5f158154f7a4b2a9453eeb22ad5b90e350a244a50f585cdd025e13",
+        "src/revisions.mjs": "b22c1eb837e67614e0bbf4e1e063dcf9c33bd326834f229bf34917c7d6a256aa",
+        "src/drafts.mjs": "202dae83391488d8a97a863fe44cb3a4c800e71196fc035521cbb75c3d17b827",
+        "src/core.mjs": "8ff08bf9870d0325031f0584d03c888cfb1ae85e8408affaaab26fd520da2d00",
+        "src/backup.mjs": "edad60f06589aafc142ab39dba6ecb01172c077012dc207b69af96a5b5ceaea3",
+        "src/workspace-application.mjs": "0c8450c2e65becb7152fd7ae9cc59bbdb49612ef1c81bbf9d25ab123e65ad139",
+        "tests/revision-names.test.mjs": "1c07ff25adabdd8df5ef06c963ac43f47584a42cee10f128c0e983908d8e9f23",
+        "tests/workspace-application.test.mjs": "e0be66b114098ea174d8e82a41ee685731113d859ab349bf19177d10d3239da7",
+        "tests/audio-reliability.test.mjs": "9b28fdf96df8b0a1967215519fc27419731ea0e8c36a2a52c9fbe0b6b59d8d41",
+        "tests/audiovisual.test.mjs": "36670d618c8304d1a1f30301c28c342cc98f09fc0407d7541527a49af39f4437",
+        "tests/backup.test.mjs": "b900ec5c3c2eadab026da9eeee53ab27a23b00f96edb7cb5cbd5f67d846382cc",
+        "tests/candidates.test.mjs": "389dc55d9928b11a79a4e010e462cffcc47202bc471b94ebda87765c04080e5c",
+        "tests/collaboration.test.mjs": "292d5988bd9e5ffc6e2595553ebad6a7032695567d50df4347e24f0311259de7",
+        "tests/context.test.mjs": "f90e3ebdac80051d7985ea458bee86b7c99c514398dc3b33a7cc12cd2e57fa94",
+        "tests/control-faults.test.mjs": "948c7590a650b2987ef84b159396a00f50951ef19fe35f8ac0aec5fb6b2f1d1b",
+        "tests/control.test.mjs": "533c73c59bcd4824dc115dc5e6ddbbaa6cc56165561a731791d1bbd568e78099",
+        "tests/creation.test.mjs": "feae46ffe8fe4885842773595d97bf3494301d6126a24c60a1fedb5b42ba78b5",
+        "tests/discussion.test.mjs": "b4ebf69ae51f5094db4fe26458bdf99a3ed60af5d69e48682a91bcdd0122826f",
+        "tests/drafts.test.mjs": "e3be9c6f47a8ac4e347339a8d2d34ab8f20f26a3c96e92fbe63a78e687a241ff",
+        "tests/edit-plan.test.mjs": "b58b6414e7f3b0206d4e908f2c65905056297c21989c2c5dc919362e20bc896f",
+        "tests/edit-reliability.test.mjs": "180851366686b5edc94a109bd76c16c13b19947872c77986ffe528f20095e425",
+        "tests/execution-control.test.mjs": "d62f84d5b729762c65d08c53550322b9963b6c333794c90d30d378407ad0f2ca",
+        "tests/execution.test.mjs": "043bc5cc858cf4eed61ad2853b536a5b27664d67db068076a1f5d1b878ef1b79",
+        "tests/imports.test.mjs": "2c72b62fb6e9752c961c02827df7d0e9ab327d6fb3f0716676460dcf7dfaed12",
+        "tests/local-images.test.mjs": "f745c88fb5ae8b6e31c5a26493928dda110a6eb64e10fad18e59b0e850b58e6d",
+        "tests/media-reliability.test.mjs": "2f5bfb58cac0b73a56ea0174309e3c41198ff89935fb78c9fe46538fa982ea0e",
+        "tests/media-reuse.test.mjs": "2d6bcd585adadc5c645e5ad973ea8c9b6c7380fb57fce3012d4db319bf7eed71",
+        "tests/review-storage.test.mjs": "1ae88fc6457a1980c9529f423c68d41a401d4991b4f8f5c6574508d901d8135d",
+        "tests/shots.test.mjs": "054a72357cd6237e2fe25a9d9948bf22f0add937b03c599745a7d42c6ea2209a",
+        "tests/video-reliability.test.mjs": "f6bd96f8431bf7ac336a3ce5aa47e78b611cfa6f6671229e9d134b4d8c78ab21"
+      }
+    },
+    "findings": [],
+    "reportSha256": "08bcca14cc095c3e1a9f99f6781538a1879b8a627cdbb8e3ec48e57bad854d00"
+  },
+  "frontend": {
+    "initialTarget": {
+      "base": "c43ec9a14e72c6529f51508987cefa53c64d05c1",
+      "sha256": {
+        "web/studio-presentation.js": "aaa329aefcec6517f0c47b877a666f5416b0b4edb2cbdd4de2056aef5983b402",
+        "web/studio-api.js": "69cba36149eb072eb2ecb4613fd1b200529ce9f74758c27d019afd145c2c2c79",
+        "web/studio-editor.js": "88629cb78ee5cd5214b8252807cf1fd50a671966834f30b2a156ff86a6a0f6a8",
+        "web/studio-assistant.js": "ba5b784c07cc319699b2a4c75a051794c36082e915e5e115710b3045bbb51065",
+        "web/studio.js": "d38f6004b470ab1e29e14b306807f4457c0e504425831d131cb88ef3a8bfb739",
+        "web/studio.css": "d6f20ba56191c07041937482878df034867130f9e5dce92041c972d12c1941ae",
+        "web/studio.html": "a5dddbf72ef32ffd0225d4135a83939cba59075122d0be026bf0d15c06f9f7a4",
+        "web/writing.js": "9e841b9f6feb5179bd0f87403e040349062eb3b1d737c5ee5e2957c9c28c0a18",
+        "src/discussion-service.mjs": "1b46d7deccf1877529e53924a425b5541cb6d8776b0e9baba0ee14ffee631c51",
+        "src/writing-service.mjs": "c74170cf7aa89c07afa98eb22533c3b3603c63984bb900592ec3b1cd1f43e11d",
+        "src/workspace.mjs": "280ce890f3b0bae679d87131f1d71c280edc164da165b21cbadb2d378468c5bd",
+        "tests/studio-assistant.test.mjs": "06e37e7a9d290e70a1d6799c7b78f335ea746551c6383030fdcdd672cb73a6f5",
+        "tests/discussion-service.test.mjs": "ceb9c7ec73414a0d86b7e3e65ac9def8bd2d3b79a73aebf7dc8307033331a624",
+        "tests/writing-service.test.mjs": "1a9a4982214e8fea9e8b42c3fe5239f5fe91b3ab19e67b2ddae116cd0d52b8c9",
+        "docs/evidence/u2/ui-actions.mjs": "f7953b8113bee1934b6c82eec50a61311849efa22aa26d774adcf9a65a507ed9",
+        "docs/evidence/u2/browser.mjs": "ac6159b8c0e6b2aef647bd86ed2dc7a9f829962dfc5a3745095cb368276c99dd",
+        "docs/evidence/u2/lifecycle.mjs": "4452a015fdf47aead7b39c4403b94811761087530a163325991ca3bb91b6f114",
+        "docs/evidence/u2/qualification.mjs": "52876521fb35dedc53e45377e1e3a8ca17133ee14cf964cbebaf9a1ebd542751",
+        "docs/evidence/u2/recovery-browser.mjs": "58fc6e2b0f23b5dd8f84fc2491db55c075f4c8a4d60d3e0c9dab6b78b27e96c2"
+      }
+    },
+    "finalFixTarget": {
+      "src/core.mjs": "c9a003e964be6733ee588433758c6e6d1bda51cc04cb7034d500263a2cc95d5a",
+      "web/studio-editor.js": "bcf8cfb4d5cdf687fbc4d37bb06c364b58afba99371d04306a25a6c90b23443c",
+      "web/studio-presentation.js": "58554a934f68d7604eefec6b3725a40a6924d7cab0af26807b6a63f860d54347",
+      "tests/studio-editor.test.mjs": "9be0ee59c308b67b55dabbb7421b563ee096e01527e92bc248f754f2e380f485",
+      "web/studio.css": "ee74b960eb50c3e4acd582c960405417f0cf613a717379f8a276d844fc48c3cd"
+    },
+    "findings": [
+      {
+        "priority": 2,
+        "issue": "Cross-document sources lost their persisted display name",
+        "status": "closed",
+        "verification": "Core-backed mounted regression; exact source identity preserved"
+      },
+      {
+        "priority": 2,
+        "issue": "Naming dialogs survived session teardown",
+        "status": "closed",
+        "verification": "Mounted regression and actual Chrome same-page auth-hash reentry"
+      }
+    ],
+    "additionalVisualFinding": {
+      "issue": "Normal review cancellation displayed REVIEW_DECLINED",
+      "status": "closed",
+      "verification": "Actual Core review cancel regression and Chrome no-notice assertion before refresh"
+    },
+    "independentRerunTests": 18,
+    "reportSha256": "1ecbb1a6120375527047116ecaf149500716161cc9a31680ba9d6a44bc1a4032"
+  },
+  "native": {
+    "findings": [],
+    "targetSha256": "920f6c9efe0b1a74980f5ef36dc57c49633a6400af20114b33633124fb8b0c0b",
+    "reportSha256": "214365ec5eb1a9e7ac1117239604b3b7143770ee05dac3e2ea7eed256cb61651"
+  },
+  "currentProductVerification": "behavior/full-suite.tap and browser/results.json cover the final source after the read-only revisionSources projection increment."
+}

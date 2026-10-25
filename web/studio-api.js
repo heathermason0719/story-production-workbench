@@ -2,7 +2,7 @@ import {createWritingAdapter} from './writing-api.js';
 const fail=code=>{throw Object.assign(Error(code),{code});};
 // Navigation remains read-only. Explicit U2 actions use the same versioned
 // application; no paths, author identities or executor factories are accepted.
-const actions=new Set(['inspectSession','listProjects','listDocuments','readDocument','readReading','createProject','createEpisode','createDocument','orderEpisode','organizeDocument','saveDraft','retainVersion','forkFromRevision','prepareReview','answerReview','reviewOutcome','readWritingState','refreshWritingConfiguration','prepareWriting','startWriting','readWritingOutcome','takeoverWriting','recoverWriting','readDiscussionState','refreshDiscussionConfiguration','readDiscussion','prepareDiscussion','startDiscussion','recoverDiscussion','cancelDiscussion']);
+const actions=new Set(['inspectSession','listProjects','listDocuments','readDocument','readReading','createProject','createEpisode','createDocument','orderEpisode','organizeDocument','saveDraft','retainVersion','renameRevision','forkFromRevision','prepareReview','answerReview','reviewOutcome','readWritingState','refreshWritingConfiguration','prepareWriting','startWriting','readWritingOutcome','takeoverWriting','recoverWriting','readDiscussionState','refreshDiscussionConfiguration','readDiscussion','prepareDiscussion','startDiscussion','recoverDiscussion','cancelDiscussion']);
 export function createStudioAdapter({fetchImpl=globalThis.fetch.bind(globalThis)}={}) {
   const writing=createWritingAdapter({fetchImpl});
   const navigation=async input=>{

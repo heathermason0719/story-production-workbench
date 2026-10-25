@@ -1,3 +1,4 @@
+import {saveVersion,forkVersion,openAssistantPanel,closeAssistantPanel} from './ui-actions.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync,mkdtempSync,readFileSync,writeFileSync,readdirSync} from 'node:fs';
 import {join,resolve} from 'node:path';
@@ -20,10 +21,10 @@ const select=async(selector,value)=>page.evaluate(`(()=>{const e=document.queryS
 const snap=async name=>writeFileSync(join(out,name+'.png'),await page.screenshot(),{flag:'wx'});
 const ready=()=>wait("document.body?.dataset.status==='ready' && !!document.querySelector('#studio-editor')");
 const choose=async accountId=>{
-  await page.evaluate("document.querySelector('#assistant-configuration').open=true");await select('#assistant-account',accountId);
+  await openAssistantPanel(page,'configuration');await select('#assistant-account',accountId);
   const account=report.accounts.find(a=>a.id===accountId),model=account.models.find(m=>m.model===(accountId==='main'?'gpt-6-luna':'gpt-6.1-sol'))??account.models[0];
   await select('#assistant-model',model.model);await select('#assistant-effort',model.defaultEffort);
-  return {accountId,model:model.model,reasoningEffort:model.defaultEffort};
+  await closeAssistantPanel(page,'configuration');return {accountId,model:model.model,reasoningEffort:model.defaultEffort};
 };
 try{
   report.accounts=await runtime.catalog();assert.ok(report.accounts.every(a=>a.available),JSON.stringify(report.accounts));
@@ -45,14 +46,14 @@ try{
     assert.equal(query('episodes').length,format==='short'?0:1);assert.equal(query('branchObject',scope).head,null);
     await page.click('#studio-mode-edit');const text='U2 人工首稿 · '+format+'\n雨声遮住脚步，他把信留在旧钟下面。🙂\n这段正文必须保留。';
     await page.fill('#studio-editor',text);await page.click('#studio-save-draft');await wait("document.querySelector('#studio-save-state').dataset.state==='saved'");
-    assert.equal(query('revisions',{objectId}).length,0);await page.click('#studio-retain-version');await wait("document.querySelector('#studio-right-revision').options.length===1");
+    assert.equal(query('revisions',{objectId}).length,0);await saveVersion(page);await wait("document.querySelector('#studio-right-revision').options.length===1");
     const first=await page.evaluate("document.querySelector('#studio-right-revision').value");assert.equal(query('revision',{revisionId:first}).content.text,text);
     await page.fill('#studio-editor',text+'\n第二次人工编辑，尚未采用。');
     if(format==='short')await page.evaluate('window.__u2Drop.retainVersion=true');
-    await page.click('#studio-retain-version');
+    await saveVersion(page);
     if(format==='short'){
       await wait("document.querySelector('#studio-notice').textContent.includes('连接中断')");assert.equal(query('revisions',{objectId}).length,2);
-      await page.click('#studio-retain-version');
+      await saveVersion(page);
     }
     await wait("document.querySelector('#studio-right-revision').options.length===2");
     const second=await page.evaluate("document.querySelector('#studio-right-revision').value");assert.notEqual(first,second);
@@ -66,10 +67,10 @@ try{
     await select('#studio-left-revision',first);await snap(format+'-human-review');report.gates[format+'EditRetainCompareIndependentReview']=true;
     if(format==='short'){
       const retained=await page.evaluate("window.__u2Calls.filter(c=>c.method==='retainVersion').map(c=>c.input)");assert.deepEqual(retained[1],retained[2]);report.gates.lostRetainResponseUsesOriginalCommand=true;
-      await select('#studio-right-revision',first);await page.click('#studio-fork-version');await wait("document.querySelector('#studio-direction').options.length===2");
+      await select('#studio-right-revision',first);await forkVersion(page);await wait("document.querySelector('#studio-direction').options.length===2");
       const direction=await page.evaluate("document.querySelector('#studio-direction').value");assert.notEqual(direction,branchId);assert.equal(await page.evaluate("document.querySelector('#studio-editor').value"),text);
       await page.click('#assistant-mode-writing');assert.equal(await page.evaluate("document.querySelector('#assistant-send').disabled"),true);
-      await page.fill('#studio-editor','从准确第一稿另写，原写法和采用保持。');await page.click('#studio-retain-version');await wait("document.querySelector('#studio-right-revision').options.length===3");
+      await page.fill('#studio-editor','从准确第一稿另写，原写法和采用保持。');await saveVersion(page);await wait("document.querySelector('#studio-right-revision').options.length===3");
       assert.equal(query('branchObject',scope).head,second);assert.equal(query('branchObject',scope).selection,second);
       await select('#studio-direction',branchId);await ready();await wait('document.querySelector("#studio-direction").value==='+JSON.stringify(branchId));report.gates.exactHistoryForkPreservesHomeAndWritingLimit=true;
     }
@@ -77,7 +78,7 @@ try{
     const draftBefore=memberDraft();assert.ok(draftBefore.text.includes('留在草稿的个人修改'));
     await wait("document.querySelector('#assistant-account').options.length===3");await page.click('#assistant-mode-discussion');await choose('main');
     const revisionCount=query('revisions',{objectId}).length;
-    await page.evaluate("document.querySelector('#assistant-materials-details').open=true");
+    await openAssistantPanel(page,'materials');
     await wait('!!document.querySelector('+JSON.stringify('[data-material-document="'+objectId+'"]')+')');
     await page.evaluate(`(()=>{const c=document.querySelector('[data-material-document="${objectId}"]');c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));})()`);await select('[data-material-revision="'+objectId+'"]',first);
     await page.fill('#assistant-instruction','第一轮：人物为什么保留这封信？');await page.click('#assistant-send');await wait("!document.querySelector('#assistant-account').disabled");
@@ -85,7 +86,7 @@ try{
     assert.equal(await page.evaluate("document.querySelectorAll('#assistant-transcript [data-assistant-text]').length"),0);
     await choose('main');await wait("document.querySelector('#assistant-thread').options.length===2");
     const threadId=await page.evaluate("document.querySelector('#assistant-thread').options[1].value");await select('#assistant-thread',threadId);
-    await wait("document.querySelector('#assistant-transcript').textContent.includes('U2 合成讨论') && document.querySelector('#assistant-transcript').textContent.includes('已完成')");
+    await wait("document.querySelector('#assistant-transcript').textContent.includes('U2 合成讨论') && !!document.querySelector('#assistant-transcript [data-turn-status=completed]')");
     await page.fill('#assistant-instruction','第二轮：请继续上一轮人物动机。');await page.click('#assistant-send');await wait("document.querySelectorAll('#assistant-transcript [data-assistant-text]').length===2 && document.querySelector('#assistant-transcript').textContent.includes('第 2 轮')");
     await choose('alt');await page.click('#assistant-new-discussion');await page.fill('#assistant-instruction','副账号独立讨论：换一个动机。');await page.click('#assistant-send');
     await wait("document.querySelector('#assistant-transcript').textContent.includes('U2 合成讨论 · alt')");
@@ -93,14 +94,14 @@ try{
     assert.equal(canonical(memberDraft()),canonical(draftBefore));assert.equal(query('revisions',{objectId}).length,revisionCount);assert.equal(query('branchObject',scope).selection,second);
     const references=executors.discussionStarts.filter(s=>s.snapshot.project.id===projectId);assert.equal(references.length,3);assert.ok(references.every(s=>s.snapshot.materials.length===1&&s.snapshot.materials[0].revisionId===first&&s.snapshot.materials[0].text===text));
     await snap(format+'-account-discussion');report.gates[format+'DiscussionContinuityAccountIsolationNoWorkMutation']=true;
-    await page.click('#assistant-mode-writing');await choose('main');await page.evaluate("document.querySelector('#assistant-materials-details').open=true");
+    await page.click('#assistant-mode-writing');await choose('main');await openAssistantPanel(page,'materials');
     await wait('!!document.querySelector('+JSON.stringify('[data-material-document="'+objectId+'"]')+')');
     await page.evaluate(`(()=>{const c=document.querySelector('[data-material-document="${objectId}"]');c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));})()`);
     await select('[data-material-revision="'+objectId+'"]',second);
     await page.fill('#assistant-instruction','依据准确第二稿给出一个新候选，保留草稿。');
     if(format==='short')await page.evaluate('window.__u2Drop.startWriting=true');
     await page.click('#assistant-send');await wait("!document.querySelector('#assistant-account').disabled");await choose('alt');
-    await wait("document.querySelector('#assistant-writing-status').textContent.includes('已交稿')");
+    await wait("document.querySelector('[data-writing-run] [data-kind]')?.dataset.kind==='ready'");
     const run=query('executionRun',{runId:executors.starts.at(-1).runId}),provenance=run.workItems[0].attempts[0].runtime.delivery.provenance;
     assert.equal(provenance.configuration.accountId,'main');assert.equal(canonical(memberDraft()),canonical(draftBefore));assert.equal(query('branchObject',scope).selection,second);
     if(format==='short'){

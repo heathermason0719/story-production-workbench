@@ -17,6 +17,10 @@ function editorDOM(t){
     replaceChildren(...children){this.children=[];this.append(...children);}
     after(child){const i=this.parent.children.indexOf(this);this.parent.children.splice(i+1,0,child);child.parent=this.parent;}
     focus(){}
+    select(){}
+    showModal(){this.open=true;}
+    close(){this.open=false;}
+    remove(){if(this.parent)this.parent.children=this.parent.children.filter(c=>c!==this);}
     querySelector(selector){const matches=n=>selector.startsWith('#')?n.id===selector.slice(1):selector.startsWith('.')?n.classList?.contains(selector.slice(1)):n.tagName===selector.toUpperCase();for(const child of this.children){if(typeof child!=='object')continue;if(matches(child))return child;const match=child.querySelector(selector);if(match)return match;}return null;}
   }
   const previous=globalThis.document,document={createElement:tag=>new Element(tag),createTextNode:text=>text,getElementById:id=>nodes.get(id),querySelector:selector=>selector.split(' ').reduce((root,part)=>root?.querySelector(part),document.body)};
@@ -28,7 +32,7 @@ function editorDOM(t){
 const storage=()=>{const data=new Map();return {getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};};
 
 async function mountedConflict(t,{loseFirstForkReply=false}={}){
-  const s=setup(t),document=s.core.execute(s.command('createDocument',{name:'双成员文稿',purpose:'script',episodeId:null})),first=s.revision(document.objectId,'准确历史起点'),scope={projectId:s.projectId,objectId:document.objectId},actions=['edit','organize'];
+  const s=setup(t),document=s.core.execute(s.command('createDocument',{name:'双成员文稿',purpose:'script',episodeId:null})),first=s.revision(document.objectId,'准确历史起点'),scope={projectId:s.projectId,objectId:document.objectId},actions=['edit','organize','approveRevision'];
   const application=createWorkspaceApplication({core:s.core,reviewHost:(entry,confirm)=>new Core(s.root,{members:entry.members,confirm})});t.after(()=>application.close());
   const calls=s.members.map(member=>{
     const context=application.createContext({actorId:member.actorId,entries:new Map([[s.projectId,{projectId:s.projectId,branchId:s.branch,members:s.members,actorId:member.actorId,actions,session:s.core.openReviewSession(s.projectId,member.actorId)}]])});
@@ -69,4 +73,30 @@ test('replaying an accepted conflict fork cannot overwrite a newer human draft i
   await assert.rejects(s.editor.flush(),{code:'DRAFT_CONFLICT'});
   const after=await s.calls[0]('readDocument',s.scope);assert.equal(after.directions.length,2);assert.equal(after.directions.find(d=>d.branchId===branchId).draft.text,laterText);assert.equal(after.state.head,s.other.revisionId);
   assert.equal(s.editor.current.text,s.ownText);assert.equal(s.client.get(s.editor.current.key).text,s.ownText);
+});
+
+test('cross-document provenance reads the persisted source version name without changing revision identity',async t=>{
+  const s=await mountedConflict(t),source=s.core.execute(s.command('createDocument',{name:'人物小传',purpose:'setting',episodeId:null})),sourceRevision=s.revision(source.objectId,'人物经历');
+  const session=s.core.openReviewSession(s.projectId,s.members[0].actorId);
+  s.core.executeHumanRevision(s.command('renameRevision',{objectId:source.objectId,revisionId:sourceRevision.revisionId,expectedNameVersion:0,versionName:'童年经历 · 补充版'}),session);
+  const current=s.revision(s.scope.objectId,'引用人物小传的新稿',[s.other.revisionId],[{objectId:source.objectId,revisionId:sourceRevision.revisionId,role:'source'}]);
+  const doc=await s.calls[0]('readDocument',s.scope);s.editor.unmount();s.dom.reset();
+  s.editor.mount({position:{...s.scope,directionId:s.branch,revisionId:current.revisionId},catalog:{project:doc.project,actions:['edit']},document:doc,listing:{documents:[doc.document,{objectId:source.objectId,name:'人物小传'}]}});
+  const sourceText=s.dom.get('studio-provenance').children.filter(n=>n.tagName==='P').map(n=>n.textContent);
+  assert.ok(sourceText.includes('人物小传 · 童年经历 · 补充版'),sourceText.join('\n'));
+  assert.equal(s.query('revision',{revisionId:current.revisionId}).inputs[0].revisionId,sourceRevision.revisionId);
+});
+
+test('session teardown cancels an open version-name dialog and releases its pending action without a command',async t=>{
+  const s=await mountedConflict(t),before=await s.calls[0]('readDocument',s.scope),action=s.editor.renameVersion(s.other.revisionId);
+  await new Promise(r=>setImmediate(r));const dialog=document.querySelector('#studio-rename-dialog');assert.equal(dialog.open,true);
+  s.editor.unmount();assert.equal(dialog.open,false);assert.equal(document.querySelector('#studio-rename-dialog'),null);await action;
+  assert.equal(s.editor.busy,false);assert.deepEqual((await s.calls[0]('readDocument',s.scope)).revisions,before.revisions);
+});
+
+test('cancelling an actual prepared review closes quietly and leaves review facts unchanged',async t=>{
+  const s=await mountedConflict(t),before=s.query('reviewHistory',{branchId:s.branch,objectId:s.scope.objectId});
+  await s.dom.get('studio-approveRevision').onclick();assert.equal(document.querySelector('#studio-review-dialog').open,true);
+  await s.dom.get('studio-cancel-review').onclick();assert.equal(document.querySelector('#studio-review-dialog'),null);
+  assert.deepEqual(s.messages,[]);assert.deepEqual(s.query('reviewHistory',{branchId:s.branch,objectId:s.scope.objectId}),before);
 });

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createAssistantRequests,configurationChoice,createStudioAssistant} from '../web/studio-assistant.js';
 import {createWritingClient} from '../web/writing-client.js';
+import {isSendShortcut} from '../web/studio-presentation.js';
 const storage=()=>{const map=new Map();return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};};
 const input={projectId:'project-a',objectId:'document-a',commandId:'original-turn',threadId:null,expectedLastTurnId:null,instruction:'Discuss this saved material',materials:[{documentId:'reference-a',revisionId:'old-revision'}],selection:{accountId:'main',accountHash:'old-account',model:'selected-model',reasoningEffort:'high',cliVersion:'1',executableHash:'cli',codeModeHostHash:'host'}};
 
@@ -112,4 +113,39 @@ test('unknown writing outcome keeps the original pending request and never start
   }});
   client.put('writing/project-a/document-a',pending);await assistant.mount(assistantView());dom.get('assistant-mode-writing').onclick();dom.get('assistant-instruction').value='different instruction';await dom.get('assistant-send').onclick();await dom.get('assistant-send').onclick();
   assert.deepEqual(client.get('writing/project-a/document-a'),pending);assert.equal(calls.filter(c=>['startWriting','prepareWriting'].includes(c.method)).length,0);
+});
+
+test('send shortcut respects composition, plain Return and modifier intent',()=>{
+  const key={key:'Enter',metaKey:false,ctrlKey:false,shiftKey:false,altKey:false,isComposing:false,keyCode:13};
+  assert.equal(isSendShortcut(key),false);
+  for(const modifier of ['metaKey','ctrlKey']){
+    const shortcut={...key,[modifier]:true};assert.equal(isSendShortcut(shortcut),true);
+    for(const patch of [{isComposing:true},{keyCode:229},{shiftKey:true},{altKey:true},{key:'a'}])assert.equal(isSendShortcut({...shortcut,...patch}),false);
+  }
+});
+
+test('keyboard and button share one discussion dispatch and preserve text entered while sending',async t=>{
+  let release,started=false;const blocked=new Promise(resolve=>{release=resolve;});
+  const thread={threadId:'thread-a',selection:input.selection,title:'这场重逢怎么写？'},turn={turnId:'turn-a',sequence:1,instruction:'这场重逢怎么写？',status:'completed',assistantText:'先把冲突放进动作里。',materials:[]};
+  const {dom,assistant,calls}=mountedAssistant(t,{invoke:async(method)=>{
+    if(method==='readDiscussionState')return {enabled:true,mode:'synthetic',accounts:[account],threads:started?[thread]:[],activeTurnIds:[]};
+    if(method==='prepareDiscussion')return {thread,turn:{...turn,status:'prepared'}};
+    if(method==='startDiscussion'){started=true;await blocked;return {threadId:thread.threadId,turnId:turn.turnId,status:'completed'};}
+    if(method==='readDiscussion')return {thread,turns:[turn]};
+  }});
+  await assistant.mount(assistantView());dom.get('assistant-instruction').value=turn.instruction;dom.get('assistant-instruction').oninput();
+  let prevented=0;const key={key:'Enter',metaKey:true,ctrlKey:false,isComposing:false,preventDefault(){prevented++;}};
+  const sending=dom.get('assistant-instruction').onkeydown(key);await new Promise(r=>setImmediate(r));
+  assert.equal(dom.get('assistant-send').disabled,true);await dom.get('assistant-send').onclick();await dom.get('assistant-instruction').onkeydown({...key,metaKey:false,ctrlKey:true});
+  dom.get('assistant-instruction').value='下一轮想追问的一句话';dom.get('assistant-instruction').oninput();release();await sending;
+  assert.equal(prevented,2);assert.equal(calls.filter(c=>c.method==='prepareDiscussion').length,1);assert.equal(calls.filter(c=>c.method==='startDiscussion').length,1);
+  assert.equal(dom.get('assistant-instruction').value,'下一轮想追问的一句话');
+  const firstRenderedTurn=dom.get('assistant-transcript').children[0];await assistant.refresh();assert.equal(dom.get('assistant-transcript').children[0],firstRenderedTurn);
+});
+
+test('reentry restores usable presentation controls while preserving execution permissions',async t=>{
+  const {dom,assistant}=mountedAssistant(t);await assistant.mount(assistantView());assistant.clear();
+  assert.equal(dom.get('assistant-history-toggle').disabled,true);await assistant.mount({...assistantView(),catalog:{...assistantView().catalog,actions:['read']}});
+  for(const id of ['assistant-history-toggle','assistant-configuration-toggle','assistant-materials-toggle'])assert.equal(dom.get(id).disabled,false);
+  assert.equal(dom.get('assistant-send').disabled,true);assert.equal(dom.get('assistant-account').disabled,true);
 });

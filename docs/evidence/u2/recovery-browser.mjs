@@ -1,3 +1,4 @@
+import {saveVersion,forkVersion,openAssistantPanel,closeAssistantPanel} from './ui-actions.mjs';
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -13,17 +14,20 @@ export async function exerciseRestoredStudio({url,projectId,objectId,branchId,he
     assert.equal(await page.evaluate("document.querySelector('#studio-editor').value"),draftText);
     await page.click('#assistant-mode-discussion');await wait("document.querySelector('#assistant-account').options.length>1");
     for(const record of threads){
-      await select('#assistant-account',record.thread.selection.accountId);await select('#assistant-thread',record.thread.threadId);
+      await openAssistantPanel(page,'configuration');await select('#assistant-account',record.thread.selection.accountId);await closeAssistantPanel(page,'configuration');
+      await openAssistantPanel(page,'history');await wait('!!document.querySelector('+JSON.stringify('#assistant-thread option[value="'+record.thread.threadId+'"]')+')');await select('#assistant-thread',record.thread.threadId);await closeAssistantPanel(page,'history');
       await wait('document.querySelectorAll("#assistant-transcript [data-turn-id]").length==='+record.turns.length);
-      const replies=await page.evaluate("[...document.querySelectorAll('#assistant-transcript [data-assistant-text]')].map(n=>n.textContent)");assert.deepEqual(replies,record.turns.filter(t=>t.assistantText).map(t=>t.assistantText));
+      // The full stored replies are byte-checked independently by restore.mjs.
+      // Markdown closes its final paragraph with a rendered newline.
+      const replies=await page.evaluate("[...document.querySelectorAll('#assistant-transcript [data-assistant-text]')].map(n=>n.textContent.trimEnd())");assert.deepEqual(replies,record.turns.filter(t=>t.assistantText).map(t=>t.assistantText.trimEnd()));
     }
     assert.equal(await page.evaluate("document.querySelector('#assistant-send').disabled"),true);
     writeFileSync(join(screenshots,'restored-discussion.png'),await page.screenshot(),{flag:'wx'});
-    await page.click('#studio-mode-compare');await select('#studio-right-revision',head);await page.click('#studio-fork-version');
+    await page.click('#studio-mode-compare');await select('#studio-right-revision',head);await forkVersion(page);
     await wait('document.querySelector("#studio-direction").value!=='+JSON.stringify(branchId));
     const directionId=await page.evaluate("document.querySelector('#studio-direction').value");
     const text='恢复后从准确候选另写。\n'+draftText+'\n这次由成员显式保存并独立审阅。';
-    await page.fill('#studio-editor',text);await page.click('#studio-retain-version');await wait('!!document.querySelector("#studio-right-revision")?.value && document.querySelector("#studio-right-revision").value!=='+JSON.stringify(head));
+    await page.fill('#studio-editor',text);await saveVersion(page);await wait('!!document.querySelector("#studio-right-revision")?.value && document.querySelector("#studio-right-revision").value!=='+JSON.stringify(head));
     const revisionId=await page.evaluate("document.querySelector('#studio-right-revision').value");assert.notEqual(revisionId,head);
     await page.click('#studio-mode-compare');await page.click('#studio-retain-inputs');
     for(const action of ['approveRevision','adoptRevision']){

@@ -313,7 +313,7 @@ P1c沿用P1a组织事实与P1b本机工作区。`workspaceOverview(projectId, br
 | 命令 | payload | 合同 |
 |---|---|---|
 | saveDraft | homeBranchId, branchId, objectId, baseRevisionId, expectedDraftVersion, text | 首次计数为0；后续要求计数、起点、作者匹配；同一事务更新草稿、元数据收据和事件 |
-| saveDraftVersion | homeBranchId, branchId, objectId, expectedDraftVersion | 原子读取已保存草稿，要求head仍等于其起点；以起点为父修订、继承准确inputs，生成UUIDv4 Revision及human作者，更新本方向head和草稿起点/计数；采用不变 |
+| saveDraftVersion | homeBranchId, branchId, objectId, expectedDraftVersion，可选versionName | 原子读取已保存草稿，要求head仍等于其起点；以起点为父修订、继承准确inputs，生成UUIDv4 Revision及human作者，更新本方向head和草稿起点/计数；名称按下节v20合同同事务保存，采用不变 |
 | createDirection | homeBranchId, objectId, sourceRevisionId, name | 来源须为本Document的任意既有Revision；创建新方向及对应草稿，以source为起点/head；不创建Revision、不复制其他文档或采用、不改变原路径 |
 
 保存版本拒绝空白正文以及与起点正文完全相同的重复留存（DRAFT_UNCHANGED）；不同内容的显式留存产生唯一不可变Revision。相同commandId重试返回同一结果，不能多建版本/方向。DRAFT_CONFLICT拒绝过时计数，DRAFT_BASE_CONFLICT拒绝起点漂移，DRAFT_OWNER_MISMATCH拒绝另一成员覆盖该草稿，DIRECTION_NOT_FOUND拒绝跨文档/工作线方向；旧入口推进head后显式留存报HEAD_CONFLICT，已保存草稿仍保留，须人工核对。P1d阶段仅拒绝覆盖；P1e下节增加成员隔离和持久冲突正文。
@@ -328,6 +328,14 @@ schema v5只增creative_directions和working_drafts两表，旧v4升级为空表
 
 暂不建设草稿历史清理、方向删除/隐藏/重排、版本命名/归档、作品级全剧Snapshot/Baseline、复杂合并或P2 AI；P1e协作见下节。命名和长历史展示、是否需要更高阶内容组合、自动保存节奏/保留策略与真人长期使用效果仍待验证；现有UI仅作行为验收载体。
 
+
+### U2 版本名称与稳定显示编号
+
+schema v20的`revision_names`为每条Revision登记同项目/对象的稳定正整数`versionNumber`、可编辑`versionName`及`nameVersion`。默认名为“版本 N”，用户名称去除首尾空白后为1～120个Unicode码点，不接受控制字符或无效Unicode；名称可以重复，不参与Revision身份、正文hash、来源、人审或采用判断。
+
+新增Revision与默认名称同事务登记；`retainVersion`可传`versionName`，与草稿留存原子完成。可信人工命令`renameRevision`接收objectId、revisionId、expectedNameVersion、versionName；应用层要求edit许可，命令收据绑定成员并沿原commandId幂等。过时名称计数返回`REVISION_NAME_CONFLICT`，不覆盖他人新名称。普通Core入口与Agent工具不能改名，原不可变Revision行不更新。
+
+v19升级在原立即事务锁内先按父修订关系排序，再用既有事件顺序及稳定ID解并列，登记一次默认编号；编号只作稳定显示，不宣称精确创建时间。原修订、草稿、人审、采用、讨论和内容字节保持。`workspaceDocument.revisions`加性返回名称三字段，`revisionSources`在同一读事务投影准确上游引用的名称，不额外取来源正文；备份校验全覆盖、所属对象、唯一编号、名称计数、合法文本与实际UTF-8字节，恢复保留名称；旧v1～v19备份保持原schema。
 
 ## P1e 小团队协作与冲突保护
 

@@ -7,6 +7,7 @@ import {locationURL,shortId} from './navigation-state.js';
 import {createWritingClient} from './writing-client.js';
 import {createStudioEditor,purposes} from './studio-editor.js';
 import {createStudioAssistant} from './studio-assistant.js';
+import {versionName,orderedVersions} from './studio-presentation.js';
 
 const $=id=>document.getElementById(id),api=createStudioAdapter();
 const el=(tag,text,attributes={})=>{const n=document.createElement(tag);if(text!==null&&text!==undefined)n.textContent=text;for(const [k,v]of Object.entries(attributes))n.setAttribute(k,v);return n;};
@@ -17,6 +18,7 @@ const md=window.markdownit({html:false,linkify:false,breaks:false});
 md.renderer.rules.image=(tokens,i)=>md.utils.escapeHtml('[图片：'+tokens[i].content+']');
 let session,projects=[],preferences,bootEpoch=0,requestPosition={},routes=new Map();
 let client,editor,assistant,formBusy=false;
+let outlineEvents;
 let mobileTree=false,mobileAgent=false,rawMode=false,fontSize=16;
 const narrow=()=>matchMedia('(max-width:760px)').matches;
 const key=p=>[p.projectId,p.episode,p.panel].join('|');
@@ -32,7 +34,7 @@ function layout(){
   $('btn-theme-toggle').textContent=preferences.theme==='dark'?'☀️':'🌙';
   $('btn-theme-toggle').setAttribute('aria-pressed',String(preferences.theme==='dark'));
   const treeHidden=narrow()?!mobileTree:preferences.treeHidden,agentHidden=narrow()?!mobileAgent:preferences.agentHidden;
-  const available=Math.max(0,innerWidth-300-12);
+  const available=Math.max(0,innerWidth-440-12);
   const tree=Math.min(preferences.treeWidth,Math.max(120,available-(agentHidden?0:240)));
   const agent=Math.min(preferences.agentWidth,Math.max(240,available-(treeHidden?0:tree)));
   document.documentElement.style.setProperty('--tree-width',tree+'px');document.documentElement.style.setProperty('--agent-width',agent+'px');
@@ -81,6 +83,8 @@ const messages={
   DRAFT_UNCHANGED:'草稿与已保存版本相同，无需重复留存。',
   REVISION_NOT_APPROVED:'请先批准这份准确版本，再正式采用。',
   APPROVAL_REQUIRED:'请先批准这份准确版本，再正式采用。',
+  REVISION_NAME_CONFLICT:'这个版本的名称已在另一页面更新。请重新读取后再命名。',
+  INVALID_REVISION_NAME:'版本名称需要1至120字，不能含换行或控制字符。',
   ACTION_NOT_ALLOWED:'当前成员没有此操作权限。'
 };
 function showError(error,position=requestPosition){
@@ -99,7 +103,7 @@ function picker(){
     const b=button('',()=>go({projectId:p.project.projectId,panel:'overview'}),'project-card');b.dataset.projectId=p.project.projectId;
     b.append(el('div',p.project.name,{class:'project-card-title'}));const meta=el('div',null,{class:'project-card-meta'});
     for(const text of [p.branch.name,p.actions.includes('edit')?'可继续写作':'只读成员'])meta.append(el('span',text,{class:'project-tag'}));
-    b.append(meta,el('div','作品 '+shortId(p.project.projectId)+' · '+p.member.name,{class:'project-card-time'}));list.append(b);
+    b.append(meta,el('div',p.member.name,{class:'project-card-time'}));list.append(b);
   }
   if(!projects.length)list.append(el('p','当前成员还没有可进入的作品。从一个故事想法建立第一部作品。',{class:'empty-msg'}));
   $('studio-new-project').disabled=!session?.canCreateProject;
@@ -134,7 +138,7 @@ function renderTree(view){
     const items=rows.filter(d=>id==='unclassified'?documentPanel(d)==='overview':documentPanel(d)===id);if(!items.length)continue;
     tree.append(el('div',icon+' '+label,{class:'tree-group-title'}));
     for(const d of items){const b=button('',()=>openDocument(d),'tree-row file md'+(d.objectId===view.position.objectId?' selected':''));b.dataset.objectId=d.objectId;
-      b.title=d.name+' · '+d.objectId;b.append(el('span','',{class:'icon'}),el('span',d.name,{class:'name'}),el('small',shortId(d.objectId)));tree.append(b);}
+      b.title=d.name;b.append(el('span','',{class:'icon'}),el('span',d.name,{class:'name'}));tree.append(b);}
   }
   if(!rows.length)tree.append(el('p',find?'没有匹配的文档':'这个范围还没有文档',{class:'empty-msg'}));
 }
@@ -160,20 +164,21 @@ function renderState(s){
   history.replaceState(null,'',studioURL(p));routes.set(key(p),p);preferences.last=p;savePreferences();
   $('studio-error').hidden=true;$('project-picker').hidden=true;$('studio-shell').hidden=false;
   $('topbar-project-name').textContent=c.project.name;$('topbar-project-meta').textContent=c.episodes.length?c.episodes.length+' 集':'作品级 · 不分集';
-  $('assistant-project').textContent=c.project.name+' · '+shortId(c.project.projectId);
-  $('assistant-document').textContent=view.document?view.document.document.name+' · '+shortId(p.objectId):'当前阅读范围 · 未选择文档';
-  $('assistant-version').textContent=p.revisionId?'版本 '+shortId(p.revisionId)+(view.document?.state.selection===p.revisionId?' · 已采用':' · 未采用'):'尚未指定版本';
+  $('assistant-project').textContent=c.project.name;
+  $('assistant-document').textContent=view.document?view.document.document.name:'作品讨论';
+  $('assistant-version').textContent=p.revisionId?versionName(view.revision)+(view.document?.state.selection===p.revisionId?' · 已采用':''):'';
   const episodes=$('episode-select');episodes.replaceChildren();if(c.episodes.length)episodes.append(option('all','全部分集'));
-  episodes.append(option('project','作品级 · 不分集'));for(const episode of c.episodes)episodes.append(option(episode.objectId,episode.name+' · '+shortId(episode.objectId)));episodes.value=c.episode;
+  episodes.append(option('project','作品级 · 不分集'));for(const episode of c.episodes)episodes.append(option(episode.objectId,episode.name));episodes.value=c.episode;
   $('scope-label').textContent=episodes.selectedOptions[0]?.textContent??'';
   for(const b of $('studio-tabs').children){b.classList.toggle('active',b.dataset.panel===p.panel);b.setAttribute('aria-current',b.dataset.panel===p.panel?'page':'false');}
   renderTree(view);renderRuns(c);renderCenter(view);notice('');layout();
   editor?.mount(view);assistant?.mount(view).catch(e=>notice(e.message,true));
   $('studio-new-document').disabled=!c.actions.includes('createWriting');$('studio-new-episode').disabled=!c.actions.includes('createWriting');$('studio-organize').disabled=!c.actions.includes('organize');
 }
-function cards(rows){const grid=el('div',null,{class:'studio-document-grid'});for(const d of rows){const b=button('',()=>openDocument(d),'studio-doc-card');b.dataset.documentId=d.objectId;b.append(el('strong',d.name),el('small',(d.state.selection?'有正式采用':'尚未采用')+' · '+shortId(d.objectId)));grid.append(b);}return grid;}
+function cards(rows){const grid=el('div',null,{class:'studio-document-grid'});for(const d of rows){const b=button('',()=>openDocument(d),'studio-doc-card');b.dataset.documentId=d.objectId;b.append(el('strong',d.name),el('small',d.state.selection?'有正式采用':'尚未采用'));grid.append(b);}return grid;}
 function legacyLink(path,text,p){return el('a',text,{class:'btn btn-secondary',href:locationURL({path,projectId:p.projectId,episode:p.episode})});}
 function renderCenter(view){
+  outlineEvents?.abort();outlineEvents=null;
   const center=$('wb-center'),p=view.position;center.replaceChildren();
   if(['production','materials','screening'].includes(p.panel)){
     const box=el('div',null,{class:'studio-overview'}),title=panels.find(([id])=>id===p.panel);
@@ -192,24 +197,30 @@ function renderCenter(view){
   center.append(box);
 }
 function renderReader(view){
-  const {document:doc,revision,position:p}=view,wrap=el('div',null,{class:'module-area vmod-area studio-vmod'+(narrow()?' versions-hidden':'')});
-  const header=el('div',null,{class:'module-header'}),title=el('div');title.append(el('h2','📝 '+doc.document.name),el('div',(doc.episode?.name??'作品级')+' · 草稿 / 保存版本 / 正式采用分别保留',{class:'module-subtitle'}));
-  const toggle=button('版本',()=>{wrap.classList.toggle('versions-hidden');toggle.setAttribute('aria-expanded',String(!wrap.classList.contains('versions-hidden')));},'icon-btn');toggle.id='toggle-versions';toggle.setAttribute('aria-expanded',String(!narrow()));header.append(title,toggle);wrap.append(header);
+  const {document:doc,revision,position:p}=view,wrap=el('div',null,{class:'module-area vmod-area studio-vmod'+(innerWidth<1180?' versions-hidden':'')});
+  const header=el('div',null,{class:'module-header'}),title=el('div');title.append(el('h2','📝 '+doc.document.name),el('div',(doc.episode?.name??'作品级')+' · '+(purposes[doc.document.purpose]??'文稿'),{class:'module-subtitle'}));
+  const toggle=button('版本',()=>{wrap.classList.toggle('versions-hidden');toggle.setAttribute('aria-expanded',String(!wrap.classList.contains('versions-hidden')));},'icon-btn');toggle.id='toggle-versions';toggle.setAttribute('aria-expanded',String(innerWidth>=1180));header.append(title,toggle);wrap.append(header);
   const body=el('div',null,{class:'vmod-body'}),versions=el('aside',null,{class:'vmod-versions'}),select=el('select',null,{class:'studio-select','aria-label':'选择写法',id:'studio-direction'});
   for(const d of doc.directions)select.append(option(d.branchId,d.name));select.value=p.directionId;select.onchange=()=>go({...p,directionId:select.value,revisionId:null});versions.append(select,el('div','全部已保存版本',{class:'vmod-versions-header'}));
-  for(const [index,r]of doc.revisions.entries()){
+  for(const r of orderedVersions(doc.revisions)){
     const b=button('',()=>{editor?.readNext();go({...p,revisionId:r.revisionId});},'vmod-version-row studio-version'+(r.revisionId===p.revisionId?' active is-selected':''));b.dataset.revisionId=r.revisionId;
-    b.append(el('span','版本 '+shortId(r.revisionId),{class:'vmod-version-label'}),el('small',r.revisionId===doc.state.selection?'● 正式采用':r.revisionId===doc.state.head?'最新保存 · 未采用':'历史保存 · 未采用'),el('small',r.author?.name??r.author?.kind??'已保存'));versions.append(b);
+    b.append(el('span',versionName(r),{class:'vmod-version-label'}),el('small',r.revisionId===doc.state.selection?'● 正式采用':r.revisionId===doc.state.head?'当前稿':'历史稿'),el('small',r.author?.kind==='human'?(r.author.name??'人工保存'):'助手来稿'));versions.append(b);
   }
   const area=el('div',null,{class:'vmod-reader-area'}),toolbar=el('div',null,{class:'reader-toolbar'}),text=revision?.content?.schema==='text/v1'?revision.content.text:'';
   const reader=el('article',null,{class:'reader-body markdown-body',id:'studio-reader',tabindex:'0'}),raw=el('textarea',null,{class:'reader-raw',id:'studio-raw','aria-label':'准确版本原文',readonly:''});
   reader.dataset.revisionId=p.revisionId??'';reader.innerHTML=md.render(text);reader.style.fontSize=fontSize+'px';raw.value=text;raw.hidden=!rawMode;reader.hidden=rawMode;
   const actions=el('div',null,{class:'reader-actions'}),rawButton=button(rawMode?'📖 阅读':'📝 看原文',()=>{rawMode=!rawMode;raw.hidden=!rawMode;reader.hidden=rawMode;rawButton.textContent=rawMode?'📖 阅读':'📝 看原文';},'btn btn-sm btn-secondary');rawButton.id='toggle-source';
   actions.append(button('A−',()=>{fontSize=Math.max(12,fontSize-1);reader.style.fontSize=fontSize+'px';},'btn btn-sm'),button('A+',()=>{fontSize=Math.min(24,fontSize+1);reader.style.fontSize=fontSize+'px';},'btn btn-sm'),rawButton);
-  const outline=el('nav',null,{class:'studio-outline','aria-label':'正文目录'});outline.hidden=true;let headings=0;
-  for(const h of reader.querySelectorAll('h1,h2,h3,h4')){const id='heading-'+headings++;h.id=id;outline.append(button(h.textContent,()=>{h.scrollIntoView({block:'start'});outline.hidden=true;},'outline-item '+h.tagName.toLowerCase()));}
-  if(!headings)outline.append(el('p','这份文稿没有标题',{class:'empty-msg'}));actions.append(button('📑 目录',()=>{outline.hidden=!outline.hidden;},'btn btn-sm'));
-  toolbar.append(el('span',(p.revisionId?'版本 '+shortId(p.revisionId):'尚无保存版本')+' · '+text.length+' 字',{class:'reader-title'}),actions);area.append(toolbar,reader,raw,outline);
+  const outlineWrap=el('div',null,{class:'studio-outline-anchor'}),outline=el('nav',null,{id:'studio-outline',class:'studio-outline','aria-label':'正文目录'});outline.hidden=true;let headings=0;
+  const outlineButton=button('目录',()=>setOutline(outline.hidden),'btn btn-sm');outlineButton.id='toggle-outline';outlineButton.setAttribute('aria-controls','studio-outline');outlineButton.setAttribute('aria-expanded','false');
+  function setOutline(open,focus=false){outline.hidden=!open;outlineButton.setAttribute('aria-expanded',String(open));if(focus)outlineButton.focus();}
+  const close=button('×',()=>setOutline(false,true),'icon-btn');close.id='close-outline';close.setAttribute('aria-label','关闭正文目录');const outlineHeader=el('div',null,{class:'studio-outline-header'});outlineHeader.append(el('strong','正文目录'),close);outline.append(outlineHeader);
+  for(const h of reader.querySelectorAll('h1,h2,h3,h4')){const id='heading-'+headings++;h.id=id;h.tabIndex=-1;outline.append(button(h.textContent,()=>{setOutline(false);h.scrollIntoView({block:'start'});h.focus({preventScroll:true});},'outline-item '+h.tagName.toLowerCase()));}
+  if(!headings)outline.append(el('p','添加标题后，可从这里快速跳转。',{class:'empty-msg'}));outlineWrap.append(outlineButton,outline);actions.append(outlineWrap);
+  outlineEvents=new AbortController();document.addEventListener('pointerdown',event=>{if(!outline.hidden&&!outlineWrap.contains(event.target))setOutline(false);},{signal:outlineEvents.signal});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!outline.hidden){event.preventDefault();setOutline(false,true);}},{signal:outlineEvents.signal});
+  const name=el('span',(p.revisionId?versionName(revision):'尚无保存版本')+' · '+Array.from(text).length+' 字',{class:'reader-title'});toolbar.append(name);
+  if(revision&&view.catalog.actions.includes('edit')){const rename=button('✎',()=>editor?.renameVersion(p.revisionId),'icon-btn');rename.id='studio-reader-rename';rename.setAttribute('aria-label','重命名当前版本');rename.title='重命名';toolbar.append(rename);}
+  toolbar.append(actions);area.append(toolbar,reader,raw);
   if(!revision)reader.append(el('p',doc.directions.some(d=>d.draft)?'此写法尚无已保存版本。可切换「编辑」继续工作草稿。':'这份文档还没有保存版本。',{class:'empty-msg'}));
   body.append(versions,area);wrap.append(body);$('wb-center').append(wrap);
 }
@@ -261,7 +272,7 @@ async function openProjectForm(saved={}){
 }
 async function openDocumentForm(){
   try{await guard();const view=state.current.view,p=view.position,pending=client.get('request/document/'+p.projectId)?.input??{}, {form,finish}=formDialog('studio-document-dialog','添加一份文稿');
-    formField(form,'文稿名','name',{value:pending.name});formField(form,'用途','purpose',{value:pending.purpose??'script',choices:Object.entries(purposes).filter(([v])=>v!=='unspecified')});formField(form,'所属分集','episodeId',{required:false,value:pending.episodeId??(view.catalog.episode==='all'||view.catalog.episode==='project'?'':view.catalog.episode),choices:[['','作品级 · 不分集'],...view.listing.episodes.map(e=>[e.objectId,e.name+' · '+shortId(e.objectId)])]});
+    formField(form,'文稿名','name',{value:pending.name});formField(form,'用途','purpose',{value:pending.purpose??'script',choices:Object.entries(purposes).filter(([v])=>v!=='unspecified')});formField(form,'所属分集','episodeId',{required:false,value:pending.episodeId??(view.catalog.episode==='all'||view.catalog.episode==='project'?'':view.catalog.episode),choices:[['','作品级 · 不分集'],...view.listing.episodes.map(e=>[e.objectId,e.name])]});
     finish(async f=>{const input={projectId:p.projectId,commandId:client.uid(),name:f.get('name'),purpose:f.get('purpose'),episodeId:f.get('episodeId')||null},r=await client.operation('document/'+p.projectId,'createDocument',input);return {projectId:p.projectId,episode:input.episodeId??'project',objectId:r.objectId,panel:documentPanel({...input,type:'story'})};});
   }catch(e){notice(e.message,true);}
 }
@@ -274,8 +285,8 @@ async function openEpisodeForm(){
 async function openOrganization(){
   try{await guard();const view=state.current.view,p=view.position,{dialog,form,finish}=formDialog('studio-organization-dialog','整理文稿与分集');
     const rows=view.listing.documents.filter(d=>view.catalog.objects.some(o=>o.objectId===d.objectId&&o.type==='story'));
-    const target=formField(form,'文稿','objectId',{value:p.objectId??rows[0]?.objectId,choices:rows.map(d=>[d.objectId,d.name+' · '+shortId(d.objectId)]),required:rows.length>0});
-    const purpose=formField(form,'用途','purpose',{choices:Object.entries(purposes).filter(([v])=>v!=='unspecified'),required:rows.length>0}),episode=formField(form,'所属分集','episodeId',{required:false,choices:[['','作品级 · 不分集'],...view.listing.episodes.map(e=>[e.objectId,e.name+' · '+shortId(e.objectId)])]});
+    const target=formField(form,'文稿','objectId',{value:p.objectId??rows[0]?.objectId,choices:rows.map(d=>[d.objectId,d.name]),required:rows.length>0});
+    const purpose=formField(form,'用途','purpose',{choices:Object.entries(purposes).filter(([v])=>v!=='unspecified'),required:rows.length>0}),episode=formField(form,'所属分集','episodeId',{required:false,choices:[['','作品级 · 不分集'],...view.listing.episodes.map(e=>[e.objectId,e.name])]});
     const fill=()=>{const d=rows.find(d=>d.objectId===target.value);purpose.value=d?.purpose==='unspecified'?'reference':d?.purpose??'reference';episode.value=d?.episodeId??'';};target.onchange=fill;fill();
     form.append(el('h3','分集顺序'),el('p','每集使用独立序号；目标序号已占用时会明确拒绝，不自动交换。',{class:'studio-help'}));
     for(const item of view.listing.episodes){const row=el('div',null,{class:'studio-episode-order'}),position=el('input',null,{type:'number',min:'1','aria-label':item.name+'的顺序','data-episode-order':item.objectId});position.value=item.position??'';const save=button('保存顺序',async()=>{if(formBusy)return;formBusy=true;save.disabled=true;try{const r=await client.operation('order/'+item.objectId,'orderEpisode',{projectId:p.projectId,objectId:item.objectId,commandId:client.uid(),expectedVersion:item.version,position:Number(position.value)});item.version=r.version;item.position=r.position;notice('分集顺序已保存。');}catch(e){notice(e.message,true);}finally{formBusy=false;save.disabled=false;}});save.type='button';row.append(el('span',item.name),position,save);form.append(row);}

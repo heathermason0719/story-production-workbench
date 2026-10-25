@@ -35,8 +35,11 @@ for(const transport of ['direct','http']){
     const saved=await call('saveDraft',draft);assert.equal(saved.version,1);
     assert.deepEqual(await call('saveDraft',draft),saved);
     assert.equal((await call('readDocument',s.scope)).revisions.length,0);
-    const first=await call('retainVersion',{...s.scope,commandId:newId(),branchId:s.branch,expectedDraftVersion:1});
+    const first=await call('retainVersion',{...s.scope,commandId:newId(),branchId:s.branch,expectedDraftVersion:1,versionName:'  初稿 · 雨夜  '});
     assert.equal(first.author.actorId,s.members[0].actorId);
+    assert.equal(first.versionName,'初稿 · 雨夜');assert.equal(first.nameVersion,1);assert.equal(first.versionNumber,1);
+    const renamed=await call('renameRevision',{...s.scope,commandId:newId(),revisionId:first.revisionId,expectedNameVersion:1,versionName:'初稿 · 修订说明'});
+    assert.deepEqual(renamed,{revisionId:first.revisionId,versionName:'初稿 · 修订说明',nameVersion:2,versionNumber:1});
     const second=await call('saveRevision',{...s.scope,commandId:newId(),expectedHead:first.revisionId,text:'明确留存第二稿'});
     const fork=await call('forkFromRevision',{...s.scope,commandId:newId(),sourceRevisionId:first.revisionId,name:'旧稿另写'});assert.notEqual(fork.branchId,s.branch);
     assert.equal((await call('readDocument',s.scope)).state.selection,null);
@@ -51,6 +54,7 @@ for(const transport of ['direct','http']){
       assert.equal((await call('readDocument',s.scope)).state.selection,action==='adoptRevision'?second.revisionId:null);
     }
     const doc=await call('readDocument',s.scope);assert.equal(doc.revisions.length,2);assert.equal(doc.directions.length,2);
+    assert.equal(doc.revisions.find(r=>r.revisionId===first.revisionId).versionName,'初稿 · 修订说明');
   });
   test(`${transport} v1 contract: forged identity, stale review and scope escalation fail without blocking other writes`,async t=>{
     const s=await fixture(t,transport),call=s.calls[0];

@@ -29,7 +29,7 @@ export function createDiscussionService({core,runtime,start=startDiscussionCodex
       const accounts=runtime?.catalog?await runtime.catalog():null;current(e,p);
       const threads=host.list(scope(e,p),e.session).map(thread=>{
         const turns=host.read({...scope(e,p),threadId:thread.threadId},e.session).turns;
-        return {...thread,status:observedView(turns.at(-1)).status};
+        return {...thread,title:turns[0].instruction.slice(0,160),turnCount:turns.length,status:observedView(turns.at(-1)).status};
       });
       return {enabled:!!runtime?.resolve&&e.actions.includes('controlAgent')&&e.actions.includes('executeAgent'),mode:runtime?.mode??'unconfigured',qualification:runtime?.mode==='synthetic'?'synthetic':qualification,accounts,threads,activeTurnIds:[...active.values()].filter(x=>x.projectId===e.projectId&&x.actorId===e.actorId&&x.objectId===p.objectId).map(x=>x.turnId)};
     }

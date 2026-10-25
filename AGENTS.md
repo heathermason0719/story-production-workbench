@@ -33,6 +33,10 @@ node docs/evidence/u2/recovery.mjs <当前成功browser或qualification结果.js
 node docs/evidence/u2/qualification.mjs --synthetic --out=<新的结果目录>
 node docs/evidence/u2/catalog.mjs <新的结果目录>
 node docs/evidence/u2/native-entry.mjs <tmp/u2/内的新私有结果目录> --native
+node docs/evidence/u2/ux-preview.mjs <tmp/u2/ux-rebuild/preview/内的新目录> [--baseline]
+node docs/evidence/u2/ux-browser.mjs <tmp/u2/ux-rebuild/内的新结果目录>
+node docs/evidence/u2/ux-visual.mjs <tmp/u2/ux-rebuild/内的新结果目录>
+node --test tests/revision-names.test.mjs tests/studio-editor.test.mjs
 npm run studio:start
 ```
 
@@ -40,7 +44,9 @@ browser/lifecycle/qualification的synthetic模式使用当前本机账号缓存�
 
 用户已取消由Agent自动执行五次真实讨论/写作的方案，改由本人在新版工作台验收；`qualification --real` 在创建运行目录/账本或外部交互之前拒绝。工程完成与真人/真实资格分别记录，未经真人测试保持pending，不代发调用以取得PASS。catalog只调用initialize/model/list，但Agent运行仍须当前真实账号联网目录读取许可；此前自动审批拒绝不由命令登记解除。旧AR/CFG额度不沿用。
 
-`打开统一工作台.command` / `studio:start` 只选择`/studio`，原`开始写作.command`仍进入`/write`；默认入口切换须单独明确授权。native-entry须本轮明确的本机交付准备授权，先检查无活跃任务，停旧宿主，为每个原作品创建并还原核验备份，再启动当前代码，只查看新旧作品选择页。它不打开文稿、不刷新账号目录、不发起模型；私有截图/详情留`tmp/u2/`，正式备份留`workspace-data/backups/`，公开只保存聚合结果。失败不覆盖备份或自动重跑未知副作用。
+UX重构的版本名由同库v20 `revision_names`持久保存，人工改名不修改Revision身份、正文或人审；跨稿来源名称也从准确引用投影。`ux-preview/ux-browser/ux-visual`仅用内存合成账号与执行器，不读真实账号缓存；分别提供丰富样例、交互gate及明暗主题/运行状态补拍，不能关闭真人或真实资格。`--baseline`须事先有本轮冻结的`tmp/u2/ux-rebuild/before-source/`，不会修改或切换Git。运行物集中在`tmp/u2/ux-rebuild/`，可共享合成证据在`docs/evidence/u2/ux-20261025/`。旧验收共用`ui-actions.mjs`操作新版命名与助手面板；源码绑定须包含该脚本。
+
+`打开统一工作台.command` / `studio:start` 只选择`/studio`，原`开始写作.command`仍进入`/write`；默认入口切换须单独明确授权。native-entry须本轮明确的本机交付准备授权，先检查无活跃任务，停旧宿主，为每个原作品创建并还原核验备份，再启动当前代码，只查看新旧作品选择页。v20核验原事实/字节保全和完整合法的名称元数据。它不打开文稿、不刷新账号目录、不发起模型；私有截图/详情留`tmp/u2/`，正式备份留`workspace-data/backups/`，公开只保存聚合结果。失败不覆盖备份或自动重跑未知副作用。
 
 ## AR-01 写作入口与验证
 

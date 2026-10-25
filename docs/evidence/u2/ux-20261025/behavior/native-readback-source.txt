@@ -1,0 +1,31 @@
+// Read-only continuation after native-entry reached both pickers and hit SQLITE_BUSY.
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync,readdirSync,existsSync,mkdirSync,writeFileSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {homedir} from 'node:os';
+import {hash,canonical} from '../../../src/contracts.mjs';
+import {validateRevisionNameFacts,validateRevisionNameDatabase} from '../../../src/revision-names.mjs';
+const original=resolve('tmp/u2/ux-rebuild/native-handoff-01'),out=resolve('tmp/u2/ux-rebuild/native-readback-01');mkdirSync(out,{mode:0o700});
+const prior=JSON.parse(readFileSync(join(original,'results.json'))),before=JSON.parse(readFileSync(join(original,'before.json')));
+assert.equal(prior.error?.message,'database is locked');assert.equal(prior.targetUnchanged,true);
+for(const gate of ['preUpgradeBackupAndRestoration','newHostLoaded','currentNativeAssets','nativePickerShowsExistingLibrary','legacyDefaultAndPickerPreserved'])assert.equal(prior.gates[gate],true,gate);
+for(const [file,digest]of Object.entries(prior.sourceSha256))assert.equal(hash(readFileSync(file)),digest,file);
+const root=resolve('workspace-data/library'),privateRoot=resolve('workspace-data/private'),ids=readdirSync(root).filter(n=>/^[0-9a-f-]{36}$/.test(n)).sort();assert.deepEqual(ids,Object.keys(before).sort());
+const protectedFiles=['owner.json','codex-binding.json','address.json'].map(f=>join(privateRoot,f)).concat(['.codex','.codex-alt'].flatMap(d=>['auth.json','config.toml','installation_id','models_cache.json','.env'].map(f=>join(homedir(),d,f)))).filter(existsSync);
+const currentHashes=protectedFiles.map(f=>hash(readFileSync(f))),clients=join(privateRoot,'clients'),clientEntries=()=>existsSync(clients)?readdirSync(clients,{recursive:true}).sort():[],clientsBefore=clientEntries();
+const report={schema:'u2-native-readback/v1',readOnly:true,originalResultSha256:hash(readFileSync(join(original,'results.json'))),beforeSha256:hash(readFileSync(join(original,'before.json'))),newModelCalls:0,catalogRefreshes:0,newBackups:0,hostRestarts:0,works:[],accountEvidence:'Initial handoff ended before its final byte comparison. Readback checks current configuration stability; the reviewed picker and launcher paths perform no account writes.'};
+try{
+for(const projectId of ids){
+ const directory=join(root,projectId),db=new DatabaseSync(join(directory,'metadata.sqlite'),{readOnly:true});let rows,version;
+ try{db.exec('PRAGMA busy_timeout=5000; BEGIN');version=db.prepare('PRAGMA user_version').get().user_version;rows=Object.fromEntries(db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(({name})=>[name,db.prepare('SELECT * FROM "'+name.replaceAll('"','""')+'"').all().map(row=>{const r={...row};if(name==='review_sessions')delete r.token_hash;if(name==='approval_grants'){delete r.token_hash;delete r.session_hash;}if(name==='execution_attempts')delete r.lease_key_hash;return r;}).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'))]));validateRevisionNameFacts(rows,projectId);validateRevisionNameDatabase(db);}finally{db.close();}
+ assert.equal(version,20);delete rows.review_sessions;delete rows.approval_grants;
+ for(const [table,digest]of Object.entries(before[projectId].tables))assert.equal(hash(canonical(rows[table])),digest,table);
+ for(const table of Object.keys(rows).filter(t=>!(t in before[projectId].tables))){assert.ok(['discussion_threads','discussion_turns','revision_names'].includes(table));if(table!=='revision_names')assert.deepEqual(rows[table],[]);}
+ if(!Object.hasOwn(before[projectId].tables,'revision_names'))assert.ok(rows.revision_names.every(r=>r.name_version===0&&r.version_name==='版本 '+r.version_number));
+ const blobs=Object.fromEntries(readdirSync(join(directory,'blobs')).sort().map(f=>[f,hash(readFileSync(join(directory,'blobs',f)))]));assert.deepEqual(blobs,before[projectId].blobs);
+ report.works.push({projectId,priorSchema:before[projectId].version,schema:version,originalTablesEqual:true,blobsEqual:true,namesCompleteAndValid:true});
+}
+assert.deepEqual(clientEntries(),clientsBefore);assert.ok(protectedFiles.every((f,i)=>hash(readFileSync(f))===currentHashes[i]));report.currentAccountConfigurationStableDuringReadback=true;report.projectCount=ids.length;report.ok=true;
+}catch(e){report.ok=false;report.error={message:e.message,stack:e.stack};process.exitCode=1;}
+writeFileSync(join(out,'results.json'),JSON.stringify(report,null,2),{flag:'wx',mode:0o600});console.log(JSON.stringify({ok:report.ok,projects:report.projectCount,readOnly:true,hostRestarts:0,newBackups:0,error:report.error?.message}));

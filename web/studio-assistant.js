@@ -1,4 +1,5 @@
 import {createMaterialSelection,uncertain} from './writing-client.js';
+import {versionName,orderedVersions,configurationLabel,accountName,effortName,isSendShortcut,previewText,renderProse} from './studio-presentation.js';
 
 const terminal=status=>['completed','failed','interrupted'].includes(status);
 const discussionKey=p=>'discussion/'+p.projectId+'/'+(p.objectId??'project');
@@ -43,15 +44,16 @@ export function createAssistantRequests(client){
 
 const el=(tag,text,attributes={})=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;for(const [k,v]of Object.entries(attributes))n.setAttribute(k,v);return n;};
 const option=(value,text)=>el('option',text,{value});
-const statusLabels={prepared:'已准备 · 尚未启动',submitted:'已提交 · 等待原结果',running:'正在讨论',completed:'已完成',failed:'失败 · 正文可能不完整',interrupted:'已中断 · 正文可能不完整',unknown:'结果未知 · 请核对原结果',cancel_requested:'已请求停止 · 尚未确认'};
-const identity=selection=>selection?[selection.accountId,selection.accountHash?.slice(0,10),selection.model,selection.reasoningEffort,'CLI '+selection.cliVersion].filter(Boolean).join(' / '):'历史配置未提供';
+const statusLabels={prepared:'等待开始',submitted:'正在连接…',running:'正在思考…',completed:'已完成',failed:'这次回复未完成',interrupted:'回复已中断',unknown:'连接中断，结果待核对',cancel_requested:'正在停止…'};
 const knownWritingOutcome=outcome=>!!outcome.run.workItems.length&&outcome.run.workItems.every(work=>
   ['succeeded','failed','interrupted','conflict'].includes(work.status)&&
   ['succeeded','failed','cancelled','late','conflict'].includes(work.attempts.at(-1)?.runtime?.status));
+const sameChoice=(a,b)=>!!a&&!!b&&['accountId','accountHash','cliVersion','executableHash','codeModeHostHash','model','reasoningEffort'].every(k=>a[k]===b[k]);
+const dateLabel=value=>value?new Date(value).toLocaleDateString('zh-CN',{month:'short',day:'numeric'}):'';
 
 export function createStudioAssistant({root,client,editor,notify,openCandidate,readCatalog}){
   let view=null,epoch=0,busy=false,writing=null,discussion=null,transcript=null,selectedThread=null,mode='discussion',accounts=[],materials=[],materialChoice=null,renderedAccounts='';
-  let activeRunId=null,refreshSequence=0;
+  let activeRunId=null,refreshSequence=0,transcriptSignature='',writingSignature='',threadSignature='',scrollToLatest=false,pendingScroll=null,openPanel=null;
   const requests=createAssistantRequests(client),invoke=client.invoke;
   const scope=()=>({projectId:view.position.projectId,objectId:view.document?.document.objectId??null});
   const scopeKey=()=>view.position.projectId+'/'+(scope().objectId??'project');
@@ -59,116 +61,209 @@ export function createStudioAssistant({root,client,editor,notify,openCandidate,r
   const can=action=>view?.catalog.actions.includes(action);
   const canExecute=()=>can('controlAgent')&&can('executeAgent');
   const $=id=>root.querySelector('#'+id);
-  root.innerHTML=`<div class="main-agent-toolbar studio-assistant-tabs" role="tablist" aria-label="助手模式"><button class="btn btn-sm" id="assistant-mode-discussion" role="tab">讨论</button><button class="btn btn-sm" id="assistant-mode-writing" role="tab">交给 Agent 写</button></div>
-    <div class="main-agent-conversation" id="studio-assistant-content"><div class="studio-context"><strong id="assistant-project"></strong><p id="assistant-document"></p><p id="assistant-version"></p></div>
-    <p id="assistant-qualification" class="studio-help"></p><details id="assistant-configuration"><summary>账号与模型 · 用于下一次请求</summary><label for="assistant-account">账号</label><select id="assistant-account"></select><label for="assistant-model">模型</label><select id="assistant-model"></select><label for="assistant-effort">推理档位</label><select id="assistant-effort"></select><button class="btn btn-sm btn-secondary" id="assistant-refresh-configuration">刷新账号与模型目录</button><p id="assistant-configuration-note" class="studio-help"></p></details>
-    <section id="assistant-discussion"><div class="studio-edit-tools"><label for="assistant-thread">讨论记录</label><button class="btn btn-sm btn-secondary" id="assistant-new-discussion">新讨论</button></div><select id="assistant-thread" aria-label="本账号的讨论记录"></select><p id="assistant-thread-identity" class="studio-help"></p><div id="assistant-transcript" aria-live="polite"></div><div class="studio-edit-tools"><button class="btn btn-sm btn-secondary" id="assistant-recover-discussion">核对原结果</button><button class="btn btn-sm btn-secondary" id="assistant-cancel-discussion">停止本轮</button></div></section>
-    <section id="assistant-writing" hidden><p id="assistant-writing-limit" class="studio-help"></p><div id="assistant-writing-status" role="status"></div><button class="btn btn-sm btn-secondary" id="assistant-takeover">我来接手</button><button class="btn btn-sm btn-secondary" id="assistant-recover-writing">核对原结果</button><button class="btn btn-sm btn-secondary" id="assistant-discard-writing" hidden>保留原准备任务，另建一次</button><div id="assistant-writing-runs"></div></section>
-    <details id="assistant-materials-details"><summary>本次使用的准确材料</summary><div id="assistant-materials"></div><p class="studio-help">只发送勾选的已保存版本；未勾选的草稿留在本机。写作须包含当前保存稿作为起点。</p></details><div id="assistant-runs" hidden></div></div>
-    <div class="main-agent-input-area"><label for="assistant-instruction" id="assistant-instruction-label">继续聊聊这个作品</label><textarea id="assistant-instruction" class="main-agent-textarea" rows="4" placeholder="写下问题或创作要求…"></textarea><div class="studio-input-footer"><span id="assistant-send-note">只讨论，不写入文稿</span><button class="btn btn-primary btn-sm" id="assistant-send">发送讨论</button></div><p id="assistant-pending-note" class="studio-help" role="status"></p></div>`;
+  root.innerHTML=`
+    <div class="main-agent-toolbar studio-assistant-tabs">
+      <div class="studio-assistant-modes" role="tablist" aria-label="助手模式"><button class="btn btn-sm" id="assistant-mode-discussion" role="tab">讨论</button><button class="btn btn-sm" id="assistant-mode-writing" role="tab">写作</button></div>
+      <span class="studio-spacer"></span><button class="icon-btn" id="assistant-history-toggle" aria-controls="assistant-history" aria-expanded="false">历史</button><button class="icon-btn" id="assistant-new-discussion" aria-label="开始新讨论" title="新讨论">＋</button>
+    </div>
+    <div class="studio-assistant-context"><strong id="assistant-project" class="sr-only"></strong><span id="assistant-document"></span><span id="assistant-version" class="sr-only"></span></div>
+    <p id="assistant-qualification" class="studio-environment" hidden></p>
+    <div class="main-agent-conversation" id="studio-assistant-content">
+      <section id="assistant-discussion"><div id="assistant-transcript" aria-live="polite"></div><div id="assistant-discussion-actions" class="studio-response-actions"><button class="btn btn-sm btn-secondary" id="assistant-recover-discussion">核对原回复</button><button class="btn btn-sm btn-secondary" id="assistant-cancel-discussion">停止回复</button></div></section>
+      <section id="assistant-writing" hidden><p id="assistant-writing-limit" class="studio-inline-notice" hidden></p><div id="assistant-writing-status" role="status"></div><div class="studio-response-actions"><button class="btn btn-sm btn-secondary" id="assistant-takeover">我来接手</button><button class="btn btn-sm btn-secondary" id="assistant-recover-writing">核对原结果</button><button class="btn btn-sm btn-secondary" id="assistant-discard-writing" hidden>换个要求，另开一次</button></div><div id="assistant-writing-runs"></div></section>
+      <div id="assistant-runs" hidden></div>
+    </div>
+    <button class="btn btn-sm studio-jump-latest" id="assistant-jump-latest" hidden>↓ 回到最新回复</button>
+    <section class="studio-assistant-sheet" id="assistant-history" hidden aria-label="讨论历史"><header><strong>讨论历史</strong><button class="icon-btn" data-close-panel="history" aria-label="关闭讨论历史">×</button></header><p class="studio-help" id="assistant-history-account"></p><label class="sr-only" for="assistant-thread">选择讨论</label><select id="assistant-thread" aria-label="本账号的讨论记录"></select><div id="assistant-history-preview"></div></section>
+    <section class="studio-assistant-sheet" id="assistant-configuration" hidden aria-label="账号与模型"><header><strong>账号与模型</strong><button class="icon-btn" data-close-panel="configuration" aria-label="关闭账号设置">×</button></header><p class="studio-help">为接下来的创作选择配置。</p><label for="assistant-account">Codex 账号</label><select id="assistant-account"></select><label for="assistant-model">模型</label><select id="assistant-model"></select><label for="assistant-effort">思考深度</label><select id="assistant-effort"></select><p id="assistant-configuration-note" class="studio-help"></p><button class="btn btn-sm btn-secondary" id="assistant-refresh-configuration">刷新可用模型</button><details class="studio-technical-details"><summary>连接详情</summary><pre id="assistant-configuration-technical" class="studio-technical"></pre></details></section>
+    <section class="studio-assistant-sheet" id="assistant-materials-details" hidden aria-label="选择参考资料"><header><strong>参考资料</strong><button class="icon-btn" data-close-panel="materials" aria-label="关闭参考资料">×</button></header><p class="studio-help">勾选这次要交给助手的稿件。每份资料使用你选择的保存版本。</p><div id="assistant-materials"></div><p class="studio-help" id="assistant-materials-note"></p></section>
+    <div class="main-agent-input-area">
+      <div id="assistant-thread-identity" class="studio-composer-context" hidden></div>
+      <div class="studio-composer-tools"><button class="studio-composer-chip" id="assistant-configuration-toggle" aria-controls="assistant-configuration" aria-expanded="false">选择账号与模型</button><button class="studio-composer-chip" id="assistant-materials-toggle" aria-controls="assistant-materials-details" aria-expanded="false">＋ 资料</button></div>
+      <label for="assistant-instruction" id="assistant-instruction-label" class="sr-only">和创作助手讨论</label><textarea id="assistant-instruction" class="main-agent-textarea" rows="3" placeholder="聊聊人物、情节，或一个还没成形的想法…"></textarea>
+      <div class="studio-input-footer"><span id="assistant-send-note">讨论不会改动文稿</span><span class="studio-key-hint" title="Command 或 Ctrl + Enter 发送；Enter 换行">⌘ ↵</span><button class="btn btn-primary btn-sm" id="assistant-send">发送</button></div><p id="assistant-pending-note" class="studio-help" role="status" hidden></p>
+    </div>`;
+
   function choice(){return configurationChoice(accounts,client.get('codex-selection'));}
+  function thread(){return discussion?.threads.find(t=>t.threadId===selectedThread)??transcript?.thread;}
+  const scrollKey=()=> 'assistant-scroll/'+mode+'/'+scopeKey()+'/'+(mode==='discussion'?(selectedThread??'new'):'writing');
+  function panel(which){
+    openPanel=openPanel===which?null:which;
+    for(const [name,id,toggle]of [['history','assistant-history','assistant-history-toggle'],['configuration','assistant-configuration','assistant-configuration-toggle'],['materials','assistant-materials-details','assistant-materials-toggle']]){
+      $(id).hidden=openPanel!==name;$(toggle).setAttribute('aria-expanded',String(openPanel===name));
+    }
+    if(openPanel==='configuration')$('assistant-account').focus?.();
+  }
+  function closePanel(){if(openPanel)panel(openPanel);}
   function control(){
     if(!view){for(const node of root.querySelectorAll('button,input,textarea,select'))node.disabled=true;return;}
+    for(const id of ['assistant-history-toggle','assistant-configuration-toggle','assistant-materials-toggle','assistant-jump-latest'])$(id).disabled=false;
+    for(const node of root.querySelectorAll('[data-close-panel]'))node.disabled=false;
+    const home=!!view.document&&view.position.directionId===view.document.branch.branchId,selection=choice(),selected=thread();
+    const pending=client.get(mode==='writing'?'writing/'+scopeKey():discussionKey(scope()));
+    const mismatch=mode==='discussion'&&selected&&!sameChoice(selected.selection,selection);
     $('assistant-instruction').disabled=false;$('assistant-thread').disabled=busy;
     for(const m of ['discussion','writing'])$('assistant-mode-'+m).disabled=busy;
-    const home=!!view?.document&&view.position.directionId===view.document.branch.branchId;
-    $('assistant-send').disabled=busy||!canExecute()||!choice()||(mode==='writing'?(!home||!writing?.enabled||!!writing?.activeRunIds.length):!discussion?.enabled);
-    $('assistant-account').disabled=busy;
-    for(const id of ['assistant-model','assistant-effort','assistant-refresh-configuration'])$(id).disabled=busy||!canExecute();
-    $('assistant-new-discussion').disabled=busy||!view;
-    $('assistant-takeover').disabled=busy||!home||!can('controlAgent');
-    $('assistant-recover-writing').disabled=busy||!activeRunId||!can('executeAgent');
-    const turn=transcript?.turns.at(-1);$('assistant-recover-discussion').disabled=busy||!turn||terminal(turn.status)||turn.status==='prepared'||!can('executeAgent');
-    $('assistant-cancel-discussion').disabled=busy||!turn||terminal(turn.status)||!can('executeAgent');
-    $('assistant-discard-writing').disabled=busy;
-    const pending=client.get(mode==='writing'?'writing/'+scopeKey():discussionKey(scope()));
-    $('assistant-pending-note').textContent=pending?'原请求尚待核对；账号、模型、材料与指令保留原值。':'';
-    $('assistant-send').textContent=pending?'继续核对原请求':mode==='writing'?'明确开始本次写作':'发送讨论';
+    $('assistant-send').disabled=busy||!canExecute()||(!pending&&!selection)||(mode==='writing'?(!home||!writing?.enabled||!!writing?.activeRunIds.length):(!discussion?.enabled||(!pending&&mismatch)));
+    for(const id of ['assistant-account','assistant-model','assistant-effort','assistant-refresh-configuration'])$(id).disabled=busy||!canExecute();
+    $('assistant-new-discussion').disabled=busy;
+    $('assistant-takeover').disabled=busy||!home||!can('controlAgent');$('assistant-recover-writing').disabled=busy||!activeRunId||!can('executeAgent');$('assistant-discard-writing').disabled=busy;
+    const turn=transcript?.turns.at(-1),unsettled=turn&&!terminal(turn.status);
+    $('assistant-recover-discussion').hidden=!unsettled||['prepared','running','submitted','cancel_requested'].includes(turn.status);
+    $('assistant-cancel-discussion').hidden=!unsettled;
+    $('assistant-recover-discussion').disabled=busy||!can('executeAgent');$('assistant-cancel-discussion').disabled=busy||!can('executeAgent');
+    $('assistant-pending-note').hidden=!pending;$('assistant-pending-note').textContent=pending?'有一条请求尚未确认。再次点击只核对原请求。':'';
+    $('assistant-send').textContent=busy?'请稍候…':pending?'核对原请求':mode==='writing'?'开始写作':'发送';
+    $('assistant-configuration-toggle').textContent=selection?accountName(selection)+' · '+(accounts.find(a=>a.id===selection.accountId)?.models.find(m=>m.model===selection.model)?.label??selection.model):'选择账号与模型';
+    $('assistant-configuration-toggle').title=configurationLabel(selection);
+    $('assistant-thread-identity').hidden=!mismatch;
+    $('assistant-thread-identity').textContent=mismatch?'这段讨论使用 '+configurationLabel(selected.selection)+'。继续请恢复原配置，或点「＋」开始新讨论。':'';
   }
-  async function act(fn){if(busy)return;busy=true;control();const ticket=epoch;let result;try{result=await fn(ticket);}catch(e){if(ticket===epoch)notify(e.message,true);}finally{if(ticket===epoch){busy=false;control();}}if(ticket===epoch&&result?.candidateRevisionId)try{await openCandidate(result.candidateRevisionId);}catch(e){notify(e.message,true);}}
+  async function act(fn){
+    if(busy)return;busy=true;control();const ticket=epoch;let result;
+    try{result=await fn(ticket);}catch(e){if(ticket===epoch)notify(e.message,true);}
+    finally{if(ticket===epoch){busy=false;control();}}
+    if(ticket===epoch&&result?.candidateRevisionId)try{await openCandidate(result.candidateRevisionId);}catch(e){notify(e.message,true);}
+  }
   function renderModels(saved){
-    const a=accounts.find(a=>a.id===$('assistant-account').value&&a.available);$('assistant-model').replaceChildren(option('','请选择模型'));
+    const a=accounts.find(a=>a.id===$('assistant-account').value&&a.available);$('assistant-model').replaceChildren(option('','选择模型'));
     for(const m of a?.models??[])$('assistant-model').append(option(m.model,m.label??m.model));$('assistant-model').value=saved?.model??'';renderEfforts(saved?.reasoningEffort);
   }
-  function renderEfforts(saved){const a=accounts.find(a=>a.id===$('assistant-account').value),m=a?.models.find(m=>m.model===$('assistant-model').value);$('assistant-effort').replaceChildren();for(const e of m?.efforts??[])$('assistant-effort').append(option(e.value,e.value));$('assistant-effort').value=saved??m?.defaultEffort??'';}
+  function renderEfforts(saved){
+    const a=accounts.find(a=>a.id===$('assistant-account').value),m=a?.models.find(m=>m.model===$('assistant-model').value);$('assistant-effort').replaceChildren();
+    for(const e of m?.efforts??[])$('assistant-effort').append(option(e.value,effortName(e.value)+' ('+e.value+')'));$('assistant-effort').value=saved??m?.defaultEffort??'';
+  }
+  function configurationNote(){
+    const selected=choice();$('assistant-configuration-note').textContent=selected?'下次使用 '+configurationLabel(selected)+'。已开始的讨论和写作保留原配置。':'请选择账号、模型和思考深度。';
+    $('assistant-configuration-technical').textContent=selected?JSON.stringify(selected,null,2):'';control();
+  }
   function rememberChoice(){
     const a=accounts.find(a=>a.id===$('assistant-account').value),candidate=a?{accountId:a.id,accountHash:a.accountHash,cliVersion:a.cliVersion,executableHash:a.executableHash,codeModeHostHash:a.codeModeHostHash,model:$('assistant-model').value,reasoningEffort:$('assistant-effort').value}:null;
-    client.put('codex-selection',configurationChoice(accounts,candidate));$('assistant-configuration-note').textContent=choice()?'下次请求：'+identity(choice())+'。已有任务保留原配置。':'请明确选择有效账号、模型和档位。';control();
+    const selected=configurationChoice(accounts,candidate);client.put('codex-selection',selected);if(selected)client.put('codex-choice/'+selected.accountHash,selected);configurationNote();
   }
   function renderConfiguration(){
     const historical=[...new Set((discussion?.threads??[]).map(t=>t.selection?.accountId).filter(Boolean))],signature=JSON.stringify([accounts,historical]);if(signature===renderedAccounts)return;renderedAccounts=signature;
-    const saved=client.get('codex-selection'),valid=configurationChoice(accounts,saved);$('assistant-account').replaceChildren(option('','请选择账号'));
-    for(const a of accounts)$('assistant-account').append(option(a.id,a.label+(a.available?' · '+a.accountHash.slice(0,10):' · 不可用，仅查看历史（'+a.error+'）')));
-    for(const id of historical.filter(id=>!accounts.some(a=>a.id===id)))$('assistant-account').append(option(id,id+' · 历史账号，仅可阅读'));
-    $('assistant-account').value=valid?.accountId??(saved?.accountId&&(accounts.some(a=>a.id===saved.accountId)||historical.includes(saved.accountId))?saved.accountId:'');renderModels(valid);$('assistant-configuration-note').textContent=valid?'下次请求：'+identity(valid)+'。已有任务保留原配置。':'请明确选择有效账号、模型和档位；旧任务不会改绑。';
+    const saved=client.get('codex-selection'),valid=configurationChoice(accounts,saved);$('assistant-account').replaceChildren(option('','选择账号'));
+    for(const a of accounts)$('assistant-account').append(option(a.id,(a.id==='main'?'主账号':a.id==='alt'?'副账号':a.label)+(a.available?'':' · 暂不可用')));
+    for(const id of historical.filter(id=>!accounts.some(a=>a.id===id)))$('assistant-account').append(option(id,accountName({accountId:id})+' · 历史记录'));
+    $('assistant-account').value=valid?.accountId??(saved?.accountId&&(accounts.some(a=>a.id===saved.accountId)||historical.includes(saved.accountId))?saved.accountId:'');renderModels(valid);configurationNote();
+  }
+  function materialCount(){
+    const count=materialChoice?.selected().length??0;$('assistant-materials-toggle').textContent=count?'资料 '+count+' 份':'＋ 资料';
+    $('assistant-materials-note').textContent=mode==='writing'?'写作需要勾选当前已保存稿作为起点；空白文稿可使用其他资料开始。':'未勾选的文稿与工作草稿不会发送。也可以不带资料直接讨论。';
   }
   function renderMaterials(){
     materialChoice=createMaterialSelection(client,(mode==='writing'?'materials/':'discussion-materials/')+scopeKey());const box=$('assistant-materials');box.replaceChildren();
-    for(const d of materialChoice.rows(materials)){const row=el('label',undefined,{class:'studio-material'}),check=el('input',undefined,{type:'checkbox','data-material-document':d.documentId}),select=el('select',undefined,{'aria-label':d.document.name+'的材料版本','data-material-revision':d.documentId});check.checked=d.selected;
-      for(const r of d.revisions)select.append(option(r.revisionId,(r.revisionId===d.state.selection?'已采用':'已保存')+' · '+r.revisionId.slice(0,8)+' · '+r.content.text.split('\n')[0].slice(0,20)));
-      if(!d.revisions.some(r=>r.revisionId===d.revisionId))select.append(option(d.revisionId,'所选准确版本暂不可读 · '+d.revisionId.slice(0,8)));
-      select.value=d.revisionId;const update=()=>materialChoice.choose(d.documentId,select.value,check.checked);check.onchange=update;select.onchange=update;row.append(check,el('span',d.document.name),select);box.append(row);}
-    if(!materials.length)box.append(el('p','暂无可选择的已保存版本。讨论可不带材料。',{class:'studio-help'}));
+    for(const d of materialChoice.rows(materials)){
+      const row=el('label',undefined,{class:'studio-material'}),check=el('input',undefined,{type:'checkbox','data-material-document':d.documentId}),select=el('select',undefined,{'aria-label':d.document.name+'的材料版本','data-material-revision':d.documentId});check.checked=d.selected;
+      for(const r of orderedVersions(d.revisions))select.append(option(r.revisionId,versionName(r)+(r.revisionId===d.state.selection?' · 已采用':'')));
+      if(!d.revisions.some(r=>r.revisionId===d.revisionId))select.append(option(d.revisionId,'所选版本暂不可读'));
+      select.value=d.revisionId;const update=()=>{materialChoice.choose(d.documentId,select.value,check.checked);materialCount();};check.onchange=update;select.onchange=update;
+      row.append(check,el('span',d.revisions.length?d.document.name:'暂不可读的已选资料'),select);box.append(row);
+    }
+    if(!materials.length)box.append(el('p','还没有已保存的版本。先在文稿区保存一个版本，就能在这里选择它。',{class:'studio-help'}));materialCount();
   }
   function renderThreads(){
-    const selectedAccount=$('assistant-account').value,all=discussion?.threads??[],rows=all.filter(t=>t.selection?.accountId===selectedAccount);
-    // A selected historical thread stays visible even after its original account
-    // is no longer available; it can be read, but cannot be silently rebound.
-    const existing=all.find(t=>t.threadId===selectedThread);if(existing&&!rows.includes(existing))rows.push(existing);
-    $('assistant-thread').replaceChildren(option('','新讨论 · 尚未发送'));
-    for(const t of rows)$('assistant-thread').append(option(t.threadId,(statusLabels[t.status]??t.status??'讨论')+' · '+identity(t.selection)+' · '+t.threadId.slice(0,8)));
-    $('assistant-thread').value=selectedThread??'';
-    $('assistant-thread-identity').textContent=existing?'本对话固定配置：'+identity(existing.selection):'新讨论使用当前选择；继续旧讨论始终保留原账号与模型。';
+    const selectedAccount=$('assistant-account').value,all=discussion?.threads??[],rows=all.filter(t=>t.selection?.accountId===selectedAccount).sort((a,b)=>(b.updatedAt??0)-(a.updatedAt??0));
+    const existing=all.find(t=>t.threadId===selectedThread);if(existing&&!rows.includes(existing))rows.unshift(existing);
+    const signature=JSON.stringify([mode,selectedAccount,selectedThread,rows]);if(signature===threadSignature)return;threadSignature=signature;
+    $('assistant-document').textContent=mode==='discussion'&&existing?.title?previewText(existing.title,70):view.document?'当前文稿 · '+view.document.document.name:'围绕「'+view.catalog.project.name+'」讨论';
+    $('assistant-document').title=mode==='discussion'&&existing?.title?existing.title:view.document?.document.name??view.catalog.project.name;
+    $('assistant-thread').replaceChildren(option('','新讨论'));
+    for(const t of rows)$('assistant-thread').append(option(t.threadId,previewText(t.title??'创作讨论',48)+(t.createdAt?' · '+dateLabel(t.createdAt):'')));
+    $('assistant-thread').value=selectedThread??'';$('assistant-history-account').textContent=(selectedAccount?accountName({accountId:selectedAccount}):'先选择账号')+' · '+rows.length+' 段讨论';
+    const preview=$('assistant-history-preview');preview.replaceChildren();
+    for(const t of rows){const b=el('button',undefined,{class:'studio-history-item','data-thread-id':t.threadId});b.setAttribute('aria-current',String(t.threadId===selectedThread));b.append(el('strong',previewText(t.title??'创作讨论',84)),el('span',[dateLabel(t.updatedAt),t.turnCount?t.turnCount+'轮交流':'',configurationLabel(t.selection)].filter(Boolean).join(' · ')));b.onclick=()=>act(()=>chooseThread(t.threadId));preview.append(b);}
+    if(!rows.length)preview.append(el('p','新的讨论会保存在这里，随时可以回来继续。',{class:'studio-help'}));
   }
+  function nearBottom(){const box=$('studio-assistant-content');return box.scrollHeight-box.clientHeight-box.scrollTop<60;}
+  function jumpLatest(){const box=$('studio-assistant-content');box.scrollTop=box.scrollHeight;$('assistant-jump-latest').hidden=true;}
   function renderTranscript(){
-    const box=$('assistant-transcript');box.replaceChildren();
-    for(const turn of transcript?.turns??[]){const item=el('article',undefined,{class:'studio-discussion-turn','data-turn-id':turn.turnId});item.append(el('strong','你 · 第 '+turn.sequence+' 轮'),el('pre',turn.instruction,{class:'studio-message'}),el('small',statusLabels[turn.status]??turn.status));
-      if(turn.assistantText)item.append(el('strong','助手'),el('pre',turn.assistantText,{class:'studio-message','data-assistant-text':turn.turnId}));
-      if(turn.diagnostic)item.append(el('p',typeof turn.diagnostic==='string'?turn.diagnostic:JSON.stringify(turn.diagnostic),{class:'studio-help'}));
-      const evidence=el('details');evidence.append(el('summary','本轮准确材料与配置'),el('p',identity(transcript.thread.selection)));
-      for(const m of turn.snapshot?.materials??turn.materials??[])evidence.append(el('p',(m.documentName??m.documentId)+' · '+m.revisionId));item.append(evidence);box.append(item);}
-    if(!transcript?.turns.length)box.append(el('p','在这里讨论作品。讨论历史与文稿分别保存。',{class:'studio-help'}));
+    const signature=JSON.stringify([selectedThread,transcript?.turns]);if(signature===transcriptSignature)return;transcriptSignature=signature;
+    const scroll=$('studio-assistant-content'),pinned=scrollToLatest||nearBottom(),top=scroll.scrollTop,box=$('assistant-transcript');box.replaceChildren();
+    const turns=transcript?.turns??[];
+    if(!turns.length){const empty=el('div',undefined,{class:'studio-assistant-empty'});empty.append(el('div','✦',{class:'studio-empty-mark'}),el('h3','让故事再往前一步'),el('p','聊一个人物的选择，推敲一场戏，或把还没成形的想法说出来。'),el('small','需要参考文稿时，在下方选择资料。'));box.append(empty);}
+    for(const turn of turns){
+      const item=el('article',undefined,{class:'studio-discussion-turn','data-turn-id':turn.turnId,'data-turn-status':turn.status,'aria-label':'第 '+turn.sequence+' 轮讨论'});
+      item.append(el('div',turn.instruction,{class:'studio-user-message'}));
+      const reply=el('div',undefined,{class:'studio-assistant-message'});reply.append(el('span','✦ 创作助手',{class:'studio-message-author'}));
+      if(turn.assistantText){const prose=el('div',undefined,{class:'studio-prose markdown-body','data-assistant-text':turn.turnId});renderProse(prose,turn.assistantText);reply.append(prose);}
+      if(turn.status!=='completed')reply.append(el('p',statusLabels[turn.status]??'回复待核对',{class:'studio-response-status','data-turn-status':turn.status}));
+      const refs=turn.snapshot?.materials??turn.materials??[],evidence=el('details',undefined,{class:'studio-message-details'});evidence.append(el('summary',refs.length?'参考资料 · '+refs.length+'份':'本轮信息'),el('p',configurationLabel(transcript.thread.selection)));
+      for(const m of refs){const doc=materials.find(d=>d.document.objectId===m.documentId),rev=doc?.revisions.find(r=>r.revisionId===m.revisionId);evidence.append(el('p',(m.documentName??doc?.document.name??'参考文稿')+' · '+versionName(rev)));}
+      if(turn.diagnostic){const detail=el('details');detail.append(el('summary','连接诊断'),el('pre',typeof turn.diagnostic==='string'?turn.diagnostic:JSON.stringify(turn.diagnostic),{class:'studio-technical'}));evidence.append(detail);}
+      reply.append(evidence);item.append(reply);box.append(item);
+    }
+    if(pendingScroll!==null&&(!selectedThread||transcript)){scroll.scrollTop=pendingScroll;pendingScroll=null;}else if(pinned)jumpLatest();else scroll.scrollTop=top;scrollToLatest=false;
+  }
+  function writingState(run){const work=run?.workItems.at(-1),attempt=work?.attempts.at(-1),status=attempt?.runtime?.status??work?.status??run?.status;
+    if(work?.candidateId)return {label:'新稿已送达',kind:'ready',description:'先读一读，再决定是否采用。'};
+    if(['running','submitted','claimed'].includes(status)||writing?.activeRunIds.includes(run?.runId))return {label:'正在写作',kind:'working',description:'可以继续阅读文稿。来稿会单独保存。'};
+    if(status==='unknown')return {label:'结果待核对',kind:'attention',description:'连接中断，先查找原结果。不会重复发起写作。'};
+    if(status==='ready')return {label:'准备已保存',kind:'prepared',description:'这次写作尚未开始。'};
+    if(['failed','interrupted','cancelled'].includes(status))return {label:status==='failed'?'这次写作未完成':'写作已停止',kind:'attention',description:'已有内容保留，可以查看原结果。'};
+    return {label:'查看这次写作',kind:'complete',description:'来稿与文稿草稿分别保存。'};
   }
   function renderWriting(){
     const home=view.document&&view.position.directionId===view.document.branch.branchId;
-    $('assistant-writing-limit').textContent=!view.document?'先选择要写的文稿。':!home?'当前为历史分叉写法，可人工编辑和保存。Agent 当前只支持原写法；切回后再明确委派。':'一次明确委派最多 1 次受控调用；新要求不自动启动或采用。';
+    const limit=!view.document?'先选择要写的文稿。':!home?'当前是另一种写法。你可以继续人工编辑；委派助手请切回原写法。':'';
+    $('assistant-writing-limit').textContent=limit;$('assistant-writing-limit').hidden=!limit;
     const runs=writing?.runs??[],last=runs.find(r=>r.runId===activeRunId)??runs.at(-1);activeRunId=last?.runId??null;
-    const work=last?.workItems.at(-1),attempt=work?.attempts.at(-1);$('assistant-writing-status').textContent=last?'原任务状态：'+(attempt?.runtime?.status??work?.status??last.status)+(work?.candidateId?' · 已交稿，等待你决定':''):'还没有写作任务。';
-    $('assistant-writing-runs').replaceChildren();for(const r of runs){const ex=r.events.find(e=>e.kind==='createExecutionRun')?.payload.basis.candidateBasis.policy.executor,c=ex?.configuration,b=el('button','查看交稿 · '+r.workItems.at(-1).status+' · '+(c?identity({...c,model:ex.model,cliVersion:ex.version}):ex?.model??'历史配置'),{class:'studio-run-button','data-run-id':r.runId});b.onclick=()=>act(()=>showResult(r.runId));$('assistant-writing-runs').append(b);}
+    const status=writingState(last);$('assistant-writing-status').textContent=runs.length?'最近写作 · '+status.label:'';
+    $('assistant-takeover').hidden=!last||!['working','prepared'].includes(status.kind);
+    $('assistant-recover-writing').hidden=!last||status.kind!=='attention';
     const pending=client.get('writing/'+scopeKey()),prepared=runs.find(r=>r.runId===pending?.commandId);$('assistant-discard-writing').hidden=!prepared||prepared.workItems.some(w=>w.status!=='ready'||w.attempts.length);
+    const signature=JSON.stringify([runs,writing?.activeRunIds]);if(signature===writingSignature)return;writingSignature=signature;
+    const box=$('assistant-writing-runs');box.replaceChildren();
+    if(!runs.length){const empty=el('div',undefined,{class:'studio-assistant-empty'});empty.append(el('div','✎',{class:'studio-empty-mark'}),el('h3','把这一稿交给助手'),el('p','选好参考资料，说清这次想写什么。来稿会单独保留，等待你阅读、修改和采用。'));box.append(empty);}
+    for(const r of [...runs].reverse()){
+      const state=writingState(r),ex=r.events.find(e=>e.kind==='createExecutionRun')?.payload.basis.candidateBasis.policy.executor,c=ex?.configuration;
+      const card=el('article',undefined,{class:'studio-writing-card','data-writing-run':r.runId}),heading=el('div',undefined,{class:'studio-writing-card-heading'});heading.append(el('span',state.label,{class:'studio-writing-state','data-kind':state.kind}),el('small',c?accountName(c):'创作助手'));card.append(heading);
+      card.append(el('h3',previewText(r.instruction??'为「'+(view.document?.document.name??'文稿')+'」写一稿',100)),el('p',state.description));
+      const button=el('button',r.workItems.at(-1)?.candidateId?'阅读与比较':'查看原结果',{class:'btn btn-sm btn-secondary','data-run-id':r.runId});button.onclick=()=>act(()=>showResult(r.runId));card.append(button);
+      const details=el('details',undefined,{class:'studio-message-details'});details.append(el('summary','本次要求与配置'),el('p',r.instruction??'已保留原请求'),el('p',c?configurationLabel({...c,model:ex.model}):ex?.model??'历史配置'));card.append(details);box.append(card);
+    }
+  }
+  async function chooseThread(id){
+    preserveInstruction();selectedThread=id||null;const selected=discussion?.threads.find(t=>t.threadId===selectedThread),valid=configurationChoice(accounts,selected?.selection);
+    if(valid){client.put('codex-selection',valid);renderedAccounts='';renderConfiguration();}
+    client.put(threadKey(),selectedThread);pendingScroll=client.get(scrollKey());scrollToLatest=pendingScroll===null;closePanel();await loadTranscript();renderThreads();control();
   }
   async function loadTranscript(ticket=epoch){
     if(!selectedThread){transcript=null;renderTranscript();return;}
     const selected=selectedThread,result=await invoke('readDiscussion',{...scope(),threadId:selected});if(ticket!==epoch||selected!==selectedThread)return;
-    transcript=result;requests.reconcile(scope(),result.turns);renderTranscript();renderThreads();control();
+    transcript=result;requests.reconcile(scope(),result.turns);renderTranscript();control();
   }
   async function refresh(){
     if(!view)return;const ticket=epoch,sequence=++refreshSequence,p=scope();
     const results=await Promise.allSettled([invoke('readDiscussionState',p),p.objectId?invoke('readWritingState',p):Promise.resolve(null)]);
     if(ticket!==epoch||sequence!==refreshSequence)return;
-    if(results[0].status==='fulfilled'){discussion=results[0].value;}else{discussion=null;$('assistant-qualification').textContent='讨论服务暂未接通；历史与未确认请求保留。'+results[0].reason.message;}
-    if(results[1].status==='fulfilled')writing=results[1].value;else writing=null;
-    accounts=writing?.accounts??discussion?.accounts??[];renderConfiguration();
-    if(discussion){const synthetic=discussion.mode==='synthetic'||discussion.mode==='mock';$('assistant-qualification').textContent=synthetic?'合成验收环境；未调用真实模型。':'真实讨论与写作待你亲自验收。发送将使用下方所选账号与配置。';}
+    if(results[0].status==='fulfilled')discussion=results[0].value;else discussion=null;
+    writing=results[1].status==='fulfilled'?results[1].value:null;accounts=writing?.accounts??discussion?.accounts??[];renderConfiguration();
+    const synthetic=['synthetic','mock'].includes(discussion?.mode??writing?.mode);$('assistant-qualification').hidden=!synthetic&&!!discussion;
+    $('assistant-qualification').textContent=synthetic?'体验样本 · 合成内容，未调用模型':discussion?'':'暂时连接不上助手。历史和未发送文字仍保留。';
     renderThreads();renderWriting();await loadTranscript(ticket);if(ticket===epoch)control();
   }
   function preserveInstruction(){
     if(!view)return;const value=$('assistant-instruction').value;client.put('assistant-instruction/'+mode+'/'+scopeKey(),value);if(mode==='writing')client.put('instruction/'+scopeKey(),value);
+    if(mode==='writing'||transcript||!selectedThread)client.put(scrollKey(),$('studio-assistant-content').scrollTop);
   }
   function loadMode(next){
     mode=next;client.put('assistant-mode',mode);
     for(const value of ['discussion','writing']){$('assistant-mode-'+value).setAttribute('aria-selected',String(mode===value));$('assistant-'+value).hidden=mode!==value;}
+    $('assistant-history-toggle').hidden=mode!=='discussion';$('assistant-new-discussion').hidden=mode!=='discussion';
     $('assistant-instruction').value=client.get('assistant-instruction/'+mode+'/'+scopeKey())??(mode==='writing'?client.get('instruction/'+scopeKey()):'')??'';
-    $('assistant-instruction-label').textContent=mode==='writing'?'这一次，想写什么？':'继续聊聊这个作品';$('assistant-send-note').textContent=mode==='writing'?'单次写作 · 待你审阅采用':'只讨论，不写入文稿';renderMaterials();control();
+    $('assistant-instruction-label').textContent=mode==='writing'?'这次想让助手写什么？':'和创作助手讨论';$('assistant-instruction').placeholder=mode==='writing'?'例如：重写重逢这场戏，把没说出口的话留在动作里…':'聊聊人物、情节，或一个还没成形的想法…';
+    $('assistant-send-note').textContent=mode==='writing'?'来稿由你审阅采用':'讨论不会改动文稿';renderMaterials();renderThreads();control();
+    pendingScroll=client.get(scrollKey());if(mode==='writing'||transcript||!selectedThread){$('studio-assistant-content').scrollTop=pendingScroll??0;pendingScroll=null;}
   }
-  function setMode(next){preserveInstruction();loadMode(next);}
+  function setMode(next){preserveInstruction();closePanel();loadMode(next);}
   async function sendDiscussion(ticket){
-    const p=scope(),pending=client.get(discussionKey(p));
-    const thread=discussion?.threads.find(t=>t.threadId===selectedThread),selection=choice();
-    if(!pending&&thread&&['accountId','accountHash','cliVersion','executableHash','codeModeHostHash','model','reasoningEffort'].some(k=>thread.selection[k]!==selection?.[k]))throw Error('当前选择与这段对话的固定配置不同。请切回原配置，或明确新建讨论。');
-    const instruction=$('assistant-instruction').value.trim();if(!pending&&!instruction)throw Error('请先写下讨论内容');
-    const result=await requests.discuss({...p,commandId:client.uid(),threadId:selectedThread,expectedLastTurnId:transcript?.turns.at(-1)?.turnId??thread?.lastTurnId??null,selection,instruction,materials:materialChoice.selected()},{isCurrent:()=>ticket===epoch});
-    if(ticket!==epoch)return;selectedThread=result.threadId??result.thread?.threadId??client.get(discussionKey(p))?.threadId??selectedThread;client.put(threadKey(),selectedThread);
+    const p=scope(),pending=client.get(discussionKey(p)),selected=thread(),selection=choice();
+    if(!pending&&selected&&!sameChoice(selected.selection,selection))throw Error('请恢复这段讨论的原配置，或开始新讨论。');
+    const instruction=$('assistant-instruction').value.trim();if(!pending&&!instruction)throw Error('先写下想聊的内容。');
+    const result=await requests.discuss({...p,commandId:client.uid(),threadId:selectedThread,expectedLastTurnId:transcript?.turns.at(-1)?.turnId??selected?.lastTurnId??null,selection,instruction,materials:materialChoice.selected()},{isCurrent:()=>ticket===epoch});
+    if(ticket!==epoch)return;selectedThread=result.threadId??result.thread?.threadId??client.get(discussionKey(p))?.threadId??selectedThread;client.put(threadKey(),selectedThread);scrollToLatest=true;
     if($('assistant-instruction').value.trim()===(pending?.input.instruction??instruction)){$('assistant-instruction').value='';client.put('assistant-instruction/discussion/'+scopeKey(),'');}await refresh();
   }
   async function sendWriting(ticket){
@@ -184,7 +279,9 @@ export function createStudioAssistant({root,client,editor,notify,openCandidate,r
       if(!pending.materials.length)throw Error('请明确勾选本次要发送的已保存材料');client.put(key,pending);
     }
     let prepared;try{prepared=await invoke('prepareWriting',pending);}catch(e){if(!uncertain(e))client.removeIf(key,pending);throw e;}
-    if(ticket!==epoch)return;activeRunId=prepared.runId;await invoke('startWriting',{projectId:pending.projectId,objectId:pending.objectId,runId:prepared.runId});client.removeIf(key,pending);await refresh();
+    if(ticket!==epoch)return;activeRunId=prepared.runId;await invoke('startWriting',{projectId:pending.projectId,objectId:pending.objectId,runId:prepared.runId});client.removeIf(key,pending);
+    if($('assistant-instruction').value.trim()===pending.instruction){$('assistant-instruction').value='';client.put('assistant-instruction/writing/'+scopeKey(),'');client.put('instruction/'+scopeKey(),'');}
+    await refresh();
   }
   async function reconcileWriting(pending){
     const input={projectId:pending.projectId,objectId:pending.objectId,runId:pending.commandId};
@@ -199,26 +296,42 @@ export function createStudioAssistant({root,client,editor,notify,openCandidate,r
     const ticket=epoch,p=scope(),outcome=await invoke('readWritingOutcome',{...p,runId});if(ticket!==epoch)return;activeRunId=runId;
     const candidate=outcome.candidates.at(-1);if(candidate?.revisionId)return {candidateRevisionId:candidate.revisionId};
     const text=candidate?.output?.text??outcome.run.workItems.at(-1)?.attempts.at(-1)?.runtime?.delivery?.output?.text;
-    if(text)$('assistant-writing-runs').append(el('pre',text,{class:'studio-message'}));notify(text?'交稿全文已保留，未覆盖当前草稿。':'尚无交稿；请核对原任务，不会自动重发。');
+    if(text){const prose=el('article',undefined,{class:'studio-writing-card studio-prose markdown-body'});renderProse(prose,text);$('assistant-writing-runs').append(prose);}notify(text?'交稿全文已保留，未覆盖当前草稿。':'尚无交稿；请核对原任务，不会自动重发。');
   }
-  $('assistant-account').onchange=()=>{renderModels();rememberChoice();selectedThread=null;transcript=null;renderThreads();renderTranscript();};
+  $('assistant-account').onchange=()=>{
+    const a=accounts.find(a=>a.id===$('assistant-account').value),saved=a?configurationChoice(accounts,client.get('codex-choice/'+a.accountHash)):null;
+    renderModels(saved);rememberChoice();selectedThread=null;transcript=null;renderThreads();renderTranscript();control();
+  };
   $('assistant-model').onchange=()=>{renderEfforts();rememberChoice();};$('assistant-effort').onchange=rememberChoice;
   $('assistant-refresh-configuration').onclick=()=>act(async()=>{await invoke(scope().objectId?'refreshWritingConfiguration':'refreshDiscussionConfiguration',scope());renderedAccounts='';await refresh();});
   for(const value of ['discussion','writing'])$('assistant-mode-'+value).onclick=()=>{if(!busy)setMode(value);};
-  $('assistant-thread').onchange=()=>act(async()=>{selectedThread=$('assistant-thread').value||null;client.put(threadKey(),selectedThread);await loadTranscript();});
-  $('assistant-new-discussion').onclick=()=>{if(busy)return;requests.newDiscussion(scope());selectedThread=null;transcript=null;client.put(threadKey(),null);$('assistant-instruction').value='';client.put('assistant-instruction/discussion/'+scopeKey(),'');renderThreads();renderTranscript();control();};
+  $('assistant-thread').onchange=()=>act(()=>chooseThread($('assistant-thread').value));
+  $('assistant-new-discussion').onclick=()=>{
+    if(busy||!view)return;requests.newDiscussion(scope());selectedThread=null;transcript=null;client.put(threadKey(),null);closePanel();
+    $('assistant-instruction').value='';client.put('assistant-instruction/discussion/'+scopeKey(),'');renderThreads();renderTranscript();control();$('assistant-instruction').focus?.();
+  };
   $('assistant-instruction').oninput=preserveInstruction;
-  $('assistant-send').onclick=()=>act(ticket=>mode==='discussion'?sendDiscussion(ticket):sendWriting(ticket));
+  const send=()=>{if(!view||busy||$('assistant-send').disabled)return;closePanel();return act(ticket=>mode==='discussion'?sendDiscussion(ticket):sendWriting(ticket));};
+  $('assistant-send').onclick=send;
+  $('assistant-instruction').onkeydown=event=>{if(!isSendShortcut(event))return;event.preventDefault();return send();};
   $('assistant-recover-discussion').onclick=()=>act(async()=>{const turn=transcript.turns.at(-1);await invoke('recoverDiscussion',{...scope(),threadId:selectedThread,turnId:turn.turnId});await refresh();});
   $('assistant-cancel-discussion').onclick=()=>act(async()=>{const turn=transcript.turns.at(-1);await invoke('cancelDiscussion',{...scope(),threadId:selectedThread,turnId:turn.turnId});await refresh();});
-  $('assistant-takeover').onclick=()=>act(async()=>{await editor.flush();const p=scope(),state=await invoke('readWritingState',p);await client.operation('takeover/'+editor.current.key,'takeoverWriting',{...p,commandId:client.uid(),expectedControlVersion:state.control.version,text:'创作者从统一工作台明确接管本稿，停止后续读取和提交。'});await refresh();notify('你已接手。已提交的远端请求只尽力停止，晚到内容保留。');});
+  $('assistant-takeover').onclick=()=>act(async()=>{await editor.flush();const p=scope(),state=await invoke('readWritingState',p);await client.operation('takeover/'+editor.current.key,'takeoverWriting',{...p,commandId:client.uid(),expectedControlVersion:state.control.version,text:'创作者从统一工作台明确接管本稿，停止后续读取和提交。'});await refresh();notify('你已接手。正在提交的请求会尽力停止，晚到来稿仍保留。');});
   $('assistant-recover-writing').onclick=()=>act(async ticket=>{const pending=client.get('writing/'+scopeKey());if(pending?.commandId===activeRunId)await reconcileWriting(pending);else await invoke('recoverWriting',{...scope(),runId:activeRunId});if(ticket===epoch)await refresh();});
-  $('assistant-discard-writing').onclick=()=>act(async()=>{const key='writing/'+scopeKey(),pending=client.get(key);if(!pending)return;const outcome=await invoke('readWritingOutcome',{projectId:pending.projectId,objectId:pending.objectId,runId:pending.commandId});if(outcome.run.workItems.some(w=>w.status!=='ready'||w.attempts.length))throw Error('原任务已有执行记录，请先核对结果');client.put(key,null);await refresh();notify('原准备任务与授权保留。下次明确开始将建立新请求。');});
+  $('assistant-discard-writing').onclick=()=>act(async()=>{const key='writing/'+scopeKey(),pending=client.get(key);if(!pending)return;const outcome=await invoke('readWritingOutcome',{projectId:pending.projectId,objectId:pending.objectId,runId:pending.commandId});if(outcome.run.workItems.some(w=>w.status!=='ready'||w.attempts.length))throw Error('这次写作已有执行记录，请先核对结果');client.put(key,null);await refresh();notify('原准备记录保留。现在可以填写新的写作要求。');});
+  $('assistant-history-toggle').onclick=()=>panel('history');$('assistant-configuration-toggle').onclick=()=>panel('configuration');$('assistant-materials-toggle').onclick=()=>panel('materials');
+  root.onclick=event=>{if(event.target.closest?.('[data-close-panel]'))closePanel();};
+  root.onkeydown=event=>{if(event.key==='Escape'&&openPanel){event.preventDefault();event.stopPropagation();closePanel();$('assistant-instruction').focus?.();}};
+  root.onpointerdown=event=>{if(openPanel&&!event.target.closest?.('.studio-assistant-sheet,.studio-composer-chip,#assistant-history-toggle'))closePanel();};
+  $('studio-assistant-content').onscroll=()=>{$('assistant-jump-latest').hidden=mode!=='discussion'||nearBottom();if(view&&(mode==='writing'||transcript||!selectedThread))client.put(scrollKey(),$('studio-assistant-content').scrollTop);};$('assistant-jump-latest').onclick=jumpLatest;
   return {async mount(next){
-    preserveInstruction();view=next;const ticket=++epoch;refreshSequence++;busy=false;writing=discussion=transcript=null;accounts=[];renderedAccounts='';materials=[];activeRunId=null;
-    $('assistant-project').textContent=next.catalog.project.name;$('assistant-document').textContent=next.document?.document.name??'作品级讨论';$('assistant-version').textContent=next.position.revisionId?'准确版本 '+next.position.revisionId.slice(0,8):'尚未指定版本';
-    selectedThread=client.get(threadKey())??client.get(discussionKey(scope()))?.threadId??null;loadMode(client.get('assistant-mode')??'discussion');renderThreads();renderTranscript();renderWriting();
-    const materialTask=readCatalog({projectId:next.position.projectId,episode:'all'}).then(catalog=>{if(ticket!==epoch)return [];const ids=new Set(catalog.objects.filter(d=>d.kind==='Document'&&d.type==='story').map(d=>d.objectId));return Promise.all(next.listing.documents.filter(d=>ids.has(d.objectId)).map(d=>invoke('readDocument',{projectId:next.position.projectId,objectId:d.objectId})));}).then(result=>{if(ticket===epoch){materials=result;renderMaterials();}});
-    const results=await Promise.allSettled([refresh(),materialTask]);if(ticket===epoch&&results[1].status==='rejected')$('assistant-materials').append(el('p','准确材料读取未完成，请重新读取作品。',{class:'studio-help'}));
-  },refresh,get busy(){return busy;},clear(){preserveInstruction();epoch++;view=null;writing=discussion=transcript=null;busy=false;control();},preserve:preserveInstruction};
+    preserveInstruction();view=next;const ticket=++epoch;refreshSequence++;busy=false;writing=discussion=transcript=null;accounts=[];renderedAccounts='';materials=[];activeRunId=null;transcriptSignature=writingSignature=threadSignature='';closePanel();
+    $('assistant-project').textContent=next.catalog.project.name;$('assistant-document').textContent=next.document?'当前文稿 · '+next.document.document.name:'围绕「'+next.catalog.project.name+'」讨论';$('assistant-version').textContent=next.revision?versionName(next.revision):'';
+    selectedThread=client.get(threadKey())??client.get(discussionKey(scope()))?.threadId??null;scrollToLatest=true;loadMode(client.get('assistant-mode')??'discussion');renderThreads();renderTranscript();renderWriting();
+    const materialTask=readCatalog({projectId:next.position.projectId,episode:'all'}).then(catalog=>{
+      if(ticket!==epoch)return [];const ids=new Set(catalog.objects.filter(d=>d.kind==='Document'&&d.type==='story').map(d=>d.objectId));
+      return Promise.all(next.listing.documents.filter(d=>ids.has(d.objectId)).map(d=>invoke('readDocument',{projectId:next.position.projectId,objectId:d.objectId})));
+    }).then(result=>{if(ticket===epoch){materials=result;renderMaterials();}});
+    const results=await Promise.allSettled([refresh(),materialTask]);if(ticket===epoch&&results[1].status==='rejected')$('assistant-materials').append(el('p','资料暂时读取不完整，请重新读取作品。',{class:'studio-help'}));
+  },refresh,get busy(){return busy;},clear(){preserveInstruction();epoch++;view=null;writing=discussion=transcript=null;busy=false;closePanel();control();},preserve:preserveInstruction};
 }

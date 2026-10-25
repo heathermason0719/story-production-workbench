@@ -176,7 +176,7 @@ test('P3a backup rechecks exact source bytes even when receipt and event agree',
 test('P3a migration failure rolls back new DDL and preserves populated v10 facts',async t=>{
   const s=shotFixture(t);await richFixture(s);const db=open(s);
   try {
-    db.exec('DROP TABLE discussion_turns; DROP TABLE discussion_threads; DROP TABLE reused_media_receipts; DROP TABLE reused_media_targets; DROP TABLE edit_documents; DROP TABLE local_audio_receipts; DROP TABLE local_audio_targets; DROP TABLE audio_receipts; DROP TABLE audio_targets; DROP TABLE audio_batches; DROP TABLE video_receipts; DROP TABLE video_targets; DROP TABLE video_batches; DROP TABLE local_image_receipts; DROP TABLE local_image_targets; DROP TABLE media_receipts; DROP TABLE image_targets; DROP TABLE image_batches; DROP TABLE av_documents; DROP TABLE shot_sources; DROP TABLE shot_positions; PRAGMA user_version=10; CREATE TABLE shot_positions(synthetic_fault TEXT) STRICT;');
+    db.exec('DROP TABLE revision_names; DROP TABLE discussion_turns; DROP TABLE discussion_threads; DROP TABLE reused_media_receipts; DROP TABLE reused_media_targets; DROP TABLE edit_documents; DROP TABLE local_audio_receipts; DROP TABLE local_audio_targets; DROP TABLE audio_receipts; DROP TABLE audio_targets; DROP TABLE audio_batches; DROP TABLE video_receipts; DROP TABLE video_targets; DROP TABLE video_batches; DROP TABLE local_image_receipts; DROP TABLE local_image_targets; DROP TABLE media_receipts; DROP TABLE image_targets; DROP TABLE image_batches; DROP TABLE av_documents; DROP TABLE shot_sources; DROP TABLE shot_positions; PRAGMA user_version=10; CREATE TABLE shot_positions(synthetic_fault TEXT) STRICT;');
     const before=facts(join(s.root,s.projectId));
     assert.throws(()=>s.query('shots',{episodeId:null}),/already exists/);
     assert.deepEqual(facts(join(s.root,s.projectId)),before);
@@ -184,7 +184,7 @@ test('P3a migration failure rolls back new DDL and preserves populated v10 facts
     assert.equal(db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name='shot_sources'").get().n,0);
     db.exec('DROP TABLE shot_positions');
     assert.deepEqual(s.query('shots',{episodeId:null}),[]);
-    assert.equal(db.prepare('PRAGMA user_version').get().user_version,19);
+    assert.equal(db.prepare('PRAGMA user_version').get().user_version,20);
   } finally {db.close();}
 });
 

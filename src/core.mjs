@@ -1,4 +1,5 @@
 import { discussionSchema, validateDiscussionRequest, discussionOperation } from './discussion.mjs';
+import { revisionNameSchema, revisionNameCommands, validateRevisionNameCommand, migrateRevisionNames, revisionName, renameRevisionName } from './revision-names.mjs';
 import { reuseSchema,reuseQueries,validateReuseCommand,checkReuseSource,executeReuse,validateReuseQuery,queryReuse,restoredReuseSources } from './media-reuse.mjs';
 import { editSchema,editCommands,editQueries,validateEditCommand,validateEditQuery,executeEdit,queryEdit } from './edit-plan.mjs';
 import { audioSchema,audioCommands,audioQueries,validateAudioCommand,validateAudioQuery,executeAudio,queryAudio } from './audio.mjs';
@@ -36,6 +37,7 @@ const parents = {
 const kinds = Object.keys(parents);
 const commands = ['createProject', 'renameProject', 'createObject', 'renameObject'];
 function validateCommand(c) {
+  if (plain(c) && revisionNameCommands.includes(c.type)) return validateRevisionNameCommand(c);
   if (plain(c) && editCommands.includes(c.type)) return validateEditCommand(c);
   if (plain(c) && c.type==='receiveReusedMedia') return validateReuseCommand(c);
   if (plain(c) && c.type==='receiveLocalAudio') return validateLocalAudioCommand(c);
@@ -173,12 +175,12 @@ export class Core {
             if (db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n) {
               fail('UNSUPPORTED_SCHEMA');
             }
-            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema + executionSchema + controlSchema + shotSchema + avSchema + mediaSchema + localImageSchema + videoSchema + audioSchema + localAudioSchema + editSchema + reuseSchema + discussionSchema);
-          } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].includes(version)) fail('UNSUPPORTED_SCHEMA');
+            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema + executionSchema + controlSchema + shotSchema + avSchema + mediaSchema + localImageSchema + videoSchema + audioSchema + localAudioSchema + editSchema + reuseSchema + discussionSchema + revisionNameSchema);
+          } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].includes(version)) fail('UNSUPPORTED_SCHEMA');
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
         db.exec('PRAGMA journal_mode=WAL');
-      } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].includes(version)) fail('UNSUPPORTED_SCHEMA');
+      } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].includes(version)) fail('UNSUPPORTED_SCHEMA');
       // Additive local schema upgrade; never import donor data or rewrite P0a receipts.
       if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 1) {
         db.exec('BEGIN IMMEDIATE');
@@ -293,6 +295,14 @@ export class Core {
       }
       if(!readOnly && db.prepare('PRAGMA user_version').get().user_version===18){
         db.exec('BEGIN IMMEDIATE');try{const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();if(owner&&owner.id!==projectId)fail('PROJECT_MISMATCH');if(db.prepare('PRAGMA user_version').get().user_version===18)db.exec(discussionSchema);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
+      }
+      if(!readOnly && db.prepare('PRAGMA user_version').get().user_version===19){
+        db.exec('BEGIN IMMEDIATE');
+        try{
+          const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();if(owner&&owner.id!==projectId)fail('PROJECT_MISMATCH');
+          if(db.prepare('PRAGMA user_version').get().user_version===19){db.exec(revisionNameSchema);migrateRevisionNames(db,projectId);}
+          db.exec('COMMIT');
+        }catch(e){db.exec('ROLLBACK');throw e;}
       }
       bindStore(db, join(directory, 'blobs'));
       return db;
@@ -433,7 +443,7 @@ export class Core {
     return this.#execute(command,sessionToken);
   }
   executeHumanRevision(command, sessionToken) {
-    if (!plain(command) || !['createRevision',...draftCommands,...avCommands,...mediaCommands,...videoCommands,...audioCommands,...editCommands].includes(command.type)) fail('INVALID_HUMAN_EDIT');
+    if (!plain(command) || !['createRevision',...revisionNameCommands,...draftCommands,...avCommands,...mediaCommands,...videoCommands,...audioCommands,...editCommands].includes(command.type)) fail('INVALID_HUMAN_EDIT');
     if (typeof sessionToken !== 'string' || !/^[a-f0-9]{64}$/.test(sessionToken)) fail('INVALID_MEMBER_SESSION');
     return this.#execute(command, sessionToken);
   }
@@ -458,6 +468,7 @@ export class Core {
   #execute(command, sessionToken, agent, executionHost, controlHost, localBytes) {
     let fingerprint = validateCommand(command);
     const { projectId, commandId, type, expectedVersion, payload: p } = command;
+    if(revisionNameCommands.includes(type)&&sessionToken===undefined)fail('TRUSTED_HUMAN_EDIT_REQUIRED');
     if(type==='receiveReusedMedia'&&localBytes===undefined)fail('TRUSTED_REUSE_HOST_REQUIRED');
     if(type==='receiveLocalAudio'&&localBytes===undefined)fail('TRUSTED_LOCAL_AUDIO_HOST_REQUIRED');
     if(type==='receiveLocalImage'&&localBytes===undefined)fail('TRUSTED_LOCAL_IMAGE_HOST_REQUIRED');
@@ -562,6 +573,8 @@ export class Core {
           result = executeCandidate(db,command,agent,authorization);
         } else if (type === 'createContextSnapshot') {
           result = executeContext(db, command);
+        } else if (revisionNameCommands.includes(type)) {
+          result=renameRevisionName(db,projectId,p,author);
         } else if (draftCommands.includes(type)) {
           try {result = executeDraft(db,command,author);} catch(error) {result=preserveConflict(db,command,author,error);}
         } else if (creationCommands.includes(type)) {
@@ -626,8 +639,11 @@ export class Core {
       if (type === 'workspaceDocument') {
         const document = queryCreation(db,{projectId,type:'document',objectId:query.objectId});
         const rq = type => queryRevision(db,{...query,type});
+        const revisions=rq('revisions').map(r=>({...r,...revisionName(db,projectId,query.objectId,r.revisionId)}));
+        const references=[...new Map(revisions.flatMap(r=>r.inputs).map(input=>[input.revisionId,input])).values()];
+        const revisionSources=references.map(input=>({objectId:input.objectId,...revisionName(db,projectId,input.objectId,input.revisionId)}));
         return {project,document,episode:document.episodeId ? queryCreation(db,{projectId,type:'episode',objectId:document.episodeId}) : null,
-          directions:queryDirections(db,query.branchId,query.objectId,author?.actorId),conflicts:queryConflicts(db,query.objectId,author?.actorId),branch:rq('branch'),state:rq('branchObject'),revisions:rq('revisions'),reviews:rq('reviewHistory'),selections:rq('selectionHistory')};
+          directions:queryDirections(db,query.branchId,query.objectId,author?.actorId),conflicts:queryConflicts(db,query.objectId,author?.actorId),branch:rq('branch'),state:rq('branchObject'),revisions,revisionSources,reviews:rq('reviewHistory'),selections:rq('selectionHistory')};
       }
       if (importQueries.includes(type)) return queryImport(db,query);
       if (creationQueries.includes(type)) return queryCreation(db,query);

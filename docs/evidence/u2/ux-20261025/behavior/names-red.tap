@@ -1,0 +1,138 @@
+TAP version 13
+# (node:93647) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: named retain persists through reopen, rename and exact backup restore without changing revision facts
+not ok 1 - named retain persists through reopen, rename and exact backup restore without changing revision facts
+  ---
+  duration_ms: 25.207684
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:37:1'
+  failureType: 'testCodeFailure'
+  error: 'INVALID_COMMAND'
+  code: 'INVALID_COMMAND'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    keys (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:9:124)
+    Object.invoke (file:///Users/xiaobaimac/Developer/story-production-workbench/src/workspace-application.mjs:93:7)
+    Object.call (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:24:90)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:41:23)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: rename has exact member-bound replay and stale CAS returns the current metadata
+not ok 2 - rename has exact member-bound replay and stale CAS returns the current metadata
+  ---
+  duration_ms: 29.141607
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:64:1'
+  failureType: 'testCodeFailure'
+  error: 'NOT_FOUND'
+  code: 'NOT_FOUND'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    Object.invoke (file:///Users/xiaobaimac/Developer/story-production-workbench/src/workspace-application.mjs:131:5)
+    Object.call (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:24:90)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:65:91)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: independent processes race one name version and exactly one rename commits
+not ok 3 - independent processes race one name version and exactly one rename commits
+  ---
+  duration_ms: 158.278186
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:74:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:78:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: reader, foreign scope, forged member and Agent cannot rename; authorized members can name a candidate
+not ok 4 - reader, foreign scope, forged member and Agent cannot rename; authorized members can name a candidate
+  ---
+  duration_ms: 43.913736
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:84:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      Comparison {
+    +   code: 'NOT_FOUND'
+    -   code: 'ACTION_NOT_ALLOWED'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'ACTION_NOT_ALLOWED'
+  actual:
+  error: 'NOT_FOUND'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    Object.invoke (file:///Users/xiaobaimac/Developer/story-production-workbench/src/workspace-application.mjs:131:5)
+    Object.call (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:24:90)
+    assert.rejects.code (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:90:30)
+    waitForActual (node:assert:630:21)
+    Function.rejects (node:assert:767:31)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:90:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:90:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: names trim and count Unicode codepoints; invalid retain/rename leaves all facts unchanged
+not ok 5 - names trim and count Unicode codepoints; invalid retain/rename leaves all facts unchanged
+  ---
+  duration_ms: 28.575649
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:105:1'
+  failureType: 'testCodeFailure'
+  error: 'NOT_FOUND'
+  code: 'NOT_FOUND'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    Object.invoke (file:///Users/xiaobaimac/Developer/story-production-workbench/src/workspace-application.mjs:131:5)
+    Object.call (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:24:90)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:107:54)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: retain and rename roll back metadata, revision and receipts on transaction failure
+not ok 6 - retain and rename roll back metadata, revision and receipts on transaction failure
+  ---
+  duration_ms: 30.89284
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:121:1'
+  failureType: 'testCodeFailure'
+  error: 'no such table: main.revision_names'
+  code: 'ERR_SQLITE_ERROR'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/revision-names.test.mjs:127:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 0
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 462.655092

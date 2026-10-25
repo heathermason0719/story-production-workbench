@@ -5,6 +5,7 @@ import { validateLocalRevision,validateLocalReview } from './local-images.mjs';
 import { validateMediaRevision,validateMediaReview } from './media.mjs';
 import { validateAVRevision } from './audiovisual.mjs';
 import { readContent, writeContent } from './content-store.mjs';
+import { registerRevisionName } from './revision-names.mjs';
 import { fail, keys, id, name, newId, canonical, hash } from './contracts.mjs';
 export const reviewCommands = ['approveRevision', 'adoptRevision', 'rejectRevision', 'setLock'];
 export const revisionCommands = ['createBranch', 'createRevision', 'previewRevision', ...reviewCommands];
@@ -161,6 +162,7 @@ export function executeRevision(db,c,actor) {
     const inputs=p.inputs.map(input => ({ ...input, contentHash:revision(db,input.revisionId,input.objectId).contentHash }));
     const revisionId=newId(), content=canonical(p.content);
     db.prepare('INSERT INTO revisions VALUES (?,?,?,?,?,?,?)').run(revisionId,p.objectId,p.branchId,writeContent(db,content),JSON.stringify(p.parentRevisionIds),JSON.stringify(inputs),JSON.stringify(actor ?? { kind:'tool' }));
+    registerRevisionName(db,c.projectId,p.objectId,revisionId);
     ensureState(db,p);
     db.prepare('UPDATE branch_objects SET head=? WHERE branch_id=? AND object_id=?').run(revisionId,p.branchId,p.objectId);
     bump(db,p.branchId); return revision(db,revisionId);
