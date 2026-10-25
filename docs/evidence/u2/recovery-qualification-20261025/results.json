@@ -1,0 +1,47 @@
+{
+  "schema": "u2-qualification-recovery-rehearsal/v1",
+  "ok": true,
+  "fullU2Completed": false,
+  "realQualification": false,
+  "newModelCalls": 0,
+  "defaultEntry": "/write",
+  "qualificationRecovery": "qualification/results.json",
+  "originalBrowserRecovery": "browser/results.json",
+  "rejectedInputs": "guards.json",
+  "review": "review.json",
+  "scenarios": {
+    "qualification": 4,
+    "browser": 4
+  },
+  "visualInspection": [
+    "qualification/short-workspace/restored-discussion.png",
+    "qualification/serial-workspace/restored-edit-review.png"
+  ],
+  "filesSha256": {
+    "docs/evidence/u2/recovery.mjs": "86c04039a3bade31d68a76c7f232ecada0c5010b9e280ecc7dbd85324ed5ee2f",
+    "docs/evidence/u2/restore.mjs": "365adabaf0e55e0dd02b32542bc08caa367dc8730861704a8388ee7b150c1a3f",
+    "docs/evidence/u2/recovery-browser.mjs": "f3fdff816f2d5f5437c70781eade5fb5942bd916c54c83158c0eb87560f97741",
+    "tests/p0d-support.mjs": "fc6e74d42c8ee6c5c65481336f6052c84200e844d8010a68ce758f6d3edbdcea",
+    "AGENTS.md": "a50ea1d4955937fa91ca06c3d37989475bdeb5de8ffef233cdfee9db3b8c038e",
+    "docs/CURRENT.md": "fed770a91c776fd71f2468332017ab514b40c59f8cb8cc7f573fc09f62541529",
+    "docs/evidence/README.md": "d26259619e2a769e4e1e38451354810ac0c997fbed4f770d388da92c1d3b446b"
+  },
+  "unchangedProductTarget": {
+    "source": "../local-20261025/results.json",
+    "matchedFiles": 256,
+    "previousTests": 778,
+    "repeatNeeded": false,
+    "reason": "Only the evidence recovery adapter and its source navigation changed; all implementation, behavior test and package bytes match the prior complete acceptance."
+  },
+  "remaining": [
+    "Explicit current permission for network catalog and at most five bounded real submissions",
+    "Real qualification and recovery using those exact original records",
+    "Default entry and native library acceptance after qualification"
+  ],
+  "governance": {
+    "historicalErrors": 137,
+    "newErrors": 0,
+    "fullGovernancePassed": false,
+    "sameAs": "../local-20261025/governance.json"
+  }
+}

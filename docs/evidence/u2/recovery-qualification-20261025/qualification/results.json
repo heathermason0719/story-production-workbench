@@ -1,0 +1,105 @@
+{
+  "schema": "u2-recovery/v1",
+  "newModelCalls": 0,
+  "source": {
+    "file": "tmp/u2/qualification-rehearsal-03/results.json",
+    "hash": "dad45300c0a82de3f5873cd158f1494bac99f50ee59225261d4a43cc477c476d",
+    "schema": "u2-qualification/v1",
+    "mode": "synthetic"
+  },
+  "recoverySha256": {
+    "docs/evidence/u2/recovery.mjs": "86c04039a3bade31d68a76c7f232ecada0c5010b9e280ecc7dbd85324ed5ee2f",
+    "docs/evidence/u2/restore.mjs": "365adabaf0e55e0dd02b32542bc08caa367dc8730861704a8388ee7b150c1a3f",
+    "docs/evidence/u2/recovery-browser.mjs": "f3fdff816f2d5f5437c70781eade5fb5942bd916c54c83158c0eb87560f97741",
+    "tests/p0d-support.mjs": "fc6e74d42c8ee6c5c65481336f6052c84200e844d8010a68ce758f6d3edbdcea"
+  },
+  "realQualificationRecovery": false,
+  "scenarios": [
+    {
+      "ok": true,
+      "mode": "offline",
+      "format": "short",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 57,
+      "blobs": 3,
+      "discussionThreads": 1,
+      "discussionTurns": 2,
+      "originalReadDenied": true,
+      "privateDirectoriesReadDenied": 2,
+      "network": "fully-denied",
+      "oldSessionRejected": true,
+      "privateNativeCacheExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": "offline exact-head human edit and original command replay"
+    },
+    {
+      "ok": true,
+      "mode": "workspace",
+      "format": "short",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 57,
+      "blobs": 3,
+      "discussionThreads": 1,
+      "discussionTurns": 2,
+      "originalReadDenied": true,
+      "privateDirectoriesReadDenied": 2,
+      "network": "localhost-only",
+      "oldSessionRejected": true,
+      "privateNativeCacheExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": {
+        "studioHumanForkEditReview": true,
+        "originalDraftPreserved": true,
+        "revisionId": "174b42ec-3cd0-42ee-976d-9897c3802002",
+        "directionId": "2368966b-1d0c-4cbc-b87f-c437004a75c1",
+        "text": "恢复后从准确候选另写。\n纯合成故事资料：雨夜，修钟人阿澄收到无名明信片。信上只写着“明天，钟停以前回家”。他决定查明寄信的人。\n尚未留存的个人改动：钟声只响三次。\n这次由成员显式保存并独立审阅。",
+        "discussionTurns": 2,
+        "oldWriteAgrees": true
+      }
+    },
+    {
+      "ok": true,
+      "mode": "offline",
+      "format": "serial",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 57,
+      "blobs": 3,
+      "discussionThreads": 1,
+      "discussionTurns": 1,
+      "originalReadDenied": true,
+      "privateDirectoriesReadDenied": 2,
+      "network": "fully-denied",
+      "oldSessionRejected": true,
+      "privateNativeCacheExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": "offline exact-head human edit and original command replay"
+    },
+    {
+      "ok": true,
+      "mode": "workspace",
+      "format": "serial",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 57,
+      "blobs": 3,
+      "discussionThreads": 1,
+      "discussionTurns": 1,
+      "originalReadDenied": true,
+      "privateDirectoriesReadDenied": 2,
+      "network": "localhost-only",
+      "oldSessionRejected": true,
+      "privateNativeCacheExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": {
+        "studioHumanForkEditReview": true,
+        "originalDraftPreserved": true,
+        "revisionId": "cf18d796-cb3b-4afd-ac12-9f10ad3759e8",
+        "directionId": "c89ba9c8-c373-42ff-a007-826a09398e46",
+        "text": "恢复后从准确候选另写。\n纯合成故事资料：雨夜，修钟人阿澄收到无名明信片。信上只写着“明天，钟停以前回家”。他决定查明寄信的人。\n尚未留存的个人改动：钟声只响三次。\n这次由成员显式保存并独立审阅。",
+        "discussionTurns": 1,
+        "oldWriteAgrees": true
+      }
+    }
+  ],
+  "targetUnchanged": true,
+  "ok": true
+}

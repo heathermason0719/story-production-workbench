@@ -9,6 +9,7 @@ import {facts,contentBytes} from '../../../tests/p0d-support.mjs';
 
 const [backup,destination,original,file,mode]=process.argv.slice(2),e=JSON.parse(readFileSync(file));
 assert.throws(()=>readFileSync(join(original,'metadata.sqlite')),x=>['EPERM','EACCES'].includes(x.code));
+for(const directory of e.deniedDirectories??[])assert.throws(()=>readdirSync(directory),x=>['EPERM','EACCES'].includes(x.code));
 assert.equal(await new Promise(resolve=>{const socket=createConnection({host:'192.0.2.1',port:9});socket.setTimeout(1000,()=>{socket.destroy();resolve(false);});socket.once('error',x=>resolve(['EPERM','EACCES'].includes(x.code)));socket.once('connect',()=>{socket.destroy();resolve(false);});}),true);
 if(mode==='offline')assert.equal(await new Promise(resolve=>{const server=createServer();server.once('error',x=>resolve(['EPERM','EACCES'].includes(x.code)));server.listen(0,'127.0.0.1',()=>server.close(()=>resolve(false)));}),true);
 const restored=restoreBackup({backup,destination});assert.deepEqual(facts(restored.projectDirectory),e.tables);assert.deepEqual(contentBytes(restored.projectDirectory),e.blobs);
@@ -34,5 +35,5 @@ try{
   }
   const after=facts(restored.projectDirectory);for(const table of ['discussion_threads','discussion_turns','control_records','execution_runs','execution_attempts','agent_candidates','execution_deliveries'])assert.deepEqual(after[table],e.tables[table]);
   for(const [name,bytes]of Object.entries(e.blobs))assert.equal(contentBytes(restored.projectDirectory)[name],bytes);
-  console.log(JSON.stringify({ok:true,mode,format:e.format,initialAllFactsAndBytesEqual:true,tables:Object.keys(e.tables).length,blobs:Object.keys(e.blobs).length,discussionThreads:e.threads.length,discussionTurns:e.threads.reduce((n,t)=>n+t.turns.length,0),originalReadDenied:true,network:mode==='offline'?'fully-denied':'localhost-only',oldSessionRejected:true,privateNativeCacheExcluded:true,automaticModelStarts:0,continued}));
+  console.log(JSON.stringify({ok:true,mode,format:e.format,initialAllFactsAndBytesEqual:true,tables:Object.keys(e.tables).length,blobs:Object.keys(e.blobs).length,discussionThreads:e.threads.length,discussionTurns:e.threads.reduce((n,t)=>n+t.turns.length,0),originalReadDenied:true,privateDirectoriesReadDenied:e.deniedDirectories?.length??0,network:mode==='offline'?'fully-denied':'localhost-only',oldSessionRejected:true,privateNativeCacheExcluded:true,automaticModelStarts:0,continued}));
 }finally{await server?.close();process.disconnect?.();}

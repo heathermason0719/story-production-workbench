@@ -1,0 +1,8 @@
+{
+  "schema": "u2-recovery-review/v1",
+  "base": "aa855c3cb6588f01d680c7d5f537385af02908be",
+  "readOnly": true,
+  "target": "review-target.json",
+  "actionableFindings": [],
+  "conclusion": "Both input kinds preserve their distinct counts and identity checks; four isolation scenarios pass for each. Real qualification remains unverified. No real calls or repeated tests by reviewer."
+}

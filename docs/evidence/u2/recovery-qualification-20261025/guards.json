@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "newModelCalls": 0,
+  "cases": [
+    {
+      "case": "synthetic-cannot-claim-real",
+      "exitCode": 1,
+      "rejectedBeforeRecovery": true,
+      "error": "Expected values to be strictly equal:\n\nfalse !== true\n"
+    },
+    {
+      "case": "incomplete-submissions",
+      "exitCode": 1,
+      "rejectedBeforeRecovery": true,
+      "error": "Expected values to be strictly equal:\n\n4 !== 5\n"
+    },
+    {
+      "case": "stale-target",
+      "exitCode": 1,
+      "rejectedBeforeRecovery": true,
+      "error": "source binding src/discussion.mjs\n+ actual - expected\n\n+ '9ae82c416b178d971ee2bf169f54d9f7f1bdae9e0c8230ac0ce1d554ded1b470'\n- '0000000000000000000000000000000000000000000000000000000000000000'\n"
+    }
+  ]
+}
