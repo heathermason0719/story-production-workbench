@@ -32,12 +32,15 @@ node docs/evidence/u2/lifecycle.mjs <新的结果目录>
 node docs/evidence/u2/recovery.mjs <当前成功browser或qualification结果.json> <新的结果目录>
 node docs/evidence/u2/qualification.mjs --synthetic --out=<新的结果目录>
 node docs/evidence/u2/catalog.mjs <新的结果目录>
-node docs/evidence/u2/qualification.mjs --real --out=<新的结果目录>
+node docs/evidence/u2/native-entry.mjs <tmp/u2/内的新私有结果目录> --native
+npm run studio:start
 ```
 
 browser/lifecycle/qualification的synthetic模式使用当前本机账号缓存及合成执行器，无联网目录刷新或推理，不证明实际模型资格。recovery接受当前成功browser或qualification结果，按来源分别核对讨论轮数和配置；在禁原库、禁私有配置/账号及原生缓存下分别完全断网及仅localhost恢复并继续人工编辑/人审。资格脚本的合成预演只能证明恢复衔接，不能关闭真实gate。全部运行物归`tmp/u2/`；公开证据只放明确合成内容。Chrome与sandbox-exec宿主条件同原验收，不能跳gate。
 
-catalog只调用initialize/model/list，但本轮仍须明确取得真实账号联网目录读取许可；此前自动审批拒绝不由本命令登记解除。qualification的real入口也不构成授权：当前拟议范围为主账号Luna/High两轮讨论及一次写作，副账号6.1-Sol/Medium一轮独立讨论及一次写作，共最多5次受管提交、并发1、仅脚本内纯合成材料。执行前须当前明确许可；不沿用AR/CFG旧额度。独立账本在`tmp/u2/real/starts/`，一次begin保留；失败/未知不自动重发，也不删账本重跑。真实gate未通过前默认仍`/write`，不宣称完整U2完成。
+用户已取消由Agent自动执行五次真实讨论/写作的方案，改由本人在新版工作台验收；`qualification --real` 在创建运行目录/账本或外部交互之前拒绝。工程完成与真人/真实资格分别记录，未经真人测试保持pending，不代发调用以取得PASS。catalog只调用initialize/model/list，但Agent运行仍须当前真实账号联网目录读取许可；此前自动审批拒绝不由命令登记解除。旧AR/CFG额度不沿用。
+
+`打开统一工作台.command` / `studio:start` 只选择`/studio`，原`开始写作.command`仍进入`/write`；默认入口切换须单独明确授权。native-entry须本轮明确的本机交付准备授权，先检查无活跃任务，停旧宿主，为每个原作品创建并还原核验备份，再启动当前代码，只查看新旧作品选择页。它不打开文稿、不刷新账号目录、不发起模型；私有截图/详情留`tmp/u2/`，正式备份留`workspace-data/backups/`，公开只保存聚合结果。失败不覆盖备份或自动重跑未知副作用。
 
 ## AR-01 写作入口与验证
 

@@ -1,0 +1,21 @@
+{
+  "base": "6fa3c830edc5974e3b994ed9329d0eda72e8bbf7",
+  "filesSha256": {
+    "src/writer-launcher.mjs": "c405f55003a9985ed15f7fd9835ec0d05ef233a5018e496f8e9ec0aeefac5ab6",
+    "web/studio-assistant.js": "a2bd02aab5d18aebc0acc98f72bab763861f727c3412864cf13129c0a1ade6ac",
+    "web/studio.html": "64a1181a6d72f3e2da8525de4b56acb5568e8774253d4ea65eb23a0b05849d6a",
+    "web/studio.js": "57145a30cb3e43de8ce48d79dc3674e507decee24d1aee009ac0f44d080c7212",
+    "tests/writer-host.test.mjs": "dd929dd7b0fc972d74cd47f559a29fb1871f045f6683087582151b060c32c056",
+    "docs/evidence/u2/qualification.mjs": "ac21d3d2231377dc707c1b5ae58d6c148e684b906091edca72170784c9146432",
+    "package.json": "36199c8d58270f97a7b9862a028d7d30f642ac273cf48ca08daa9b711d1a77fd",
+    "README.md": "2635af2d0ba683a3d690e0d9a33d93ef874b4608b71069637a77283981aa886b",
+    "AGENTS.md": "dfc9c1ed70d42caf157cb8efc08b7ec5b1596a71f3ac71af1296b0ea7d4e6450",
+    "docs/CURRENT.md": "4cf0919c1e8acd74b4b38004dd3ae5aca64fc67ecf379879a9f383b8d9267668",
+    "docs/DECISIONS.md": "402dbfcba9b4bacd62fb1f08748d4e37e68c28698859c71f552b631c27f3037b",
+    "docs/delivery.md": "28393baf77d9308833936bf4f4625d5e4694b8ec085ac0b15050f00cf43572b3",
+    "docs/evidence/README.md": "8bd59dc52484bc2003489ec279df3ca97d13d94d370366b2d6fe96cd470da040",
+    "打开统一工作台.command": "4bc7ea4691cfdbc63e3f5867b2d8169abc1310f12460258128331da6ecbadb2f",
+    "docs/evidence/u2/native-entry.mjs": "3fbeef9b0ade0dea4c12fb7594c846a378d35135a71d383dd2b1e24669f74063",
+    "docs/evidence/u2/handoff-20261025/results.json": "41c7086daf84cb8c175d5a6b7cf7466751d4e75bed6eb966a8f212a86142e901"
+  }
+}

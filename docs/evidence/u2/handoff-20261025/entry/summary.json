@@ -1,0 +1,71 @@
+{
+  "schema": "u2-studio-entry/v1",
+  "baseline": "6fa3c83",
+  "files": {
+    "src/writer-launcher.mjs": {
+      "sha256": "c405f55003a9985ed15f7fd9835ec0d05ef233a5018e496f8e9ec0aeefac5ab6",
+      "mode": "0o644"
+    },
+    "打开统一工作台.command": {
+      "sha256": "4bc7ea4691cfdbc63e3f5867b2d8169abc1310f12460258128331da6ecbadb2f",
+      "mode": "0o755"
+    },
+    "package.json": {
+      "sha256": "36199c8d58270f97a7b9862a028d7d30f642ac273cf48ca08daa9b711d1a77fd",
+      "mode": "0o644"
+    },
+    "tests/writer-host.test.mjs": {
+      "sha256": "dd929dd7b0fc972d74cd47f559a29fb1871f045f6683087582151b060c32c056",
+      "mode": "0o644"
+    }
+  },
+  "red": {
+    "command": "node --test --test-name-pattern='studio launch' tests/writer-host.test.mjs",
+    "log": "tmp/u2/handoff-entry/red-01.txt",
+    "counts": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "expectedFailure": "studio option previously returned /write"
+  },
+  "green": {
+    "command": "node --test tests/writer-host.test.mjs",
+    "log": "tmp/u2/handoff-entry/green-01.txt",
+    "counts": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "regression": {
+    "command": "node --test tests/writer-host.test.mjs tests/workspace-application.test.mjs tests/project-provisioning.test.mjs tests/workspace-provisioning.test.mjs",
+    "log": "tmp/u2/handoff-entry/regression-01.txt",
+    "counts": {
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "syntax": {
+    "node --check src/writer-launcher.mjs": 0,
+    "zsh -n 打开统一工作台.command": 0
+  },
+  "runtime": "/usr/local/bin/node v22.23.2",
+  "entryCommands": [
+    "./打开统一工作台.command",
+    "npm run studio:start"
+  ],
+  "scope": {
+    "actualWorkspaceServiceStartedOrStopped": false,
+    "browserGuiOpened": false,
+    "catalogOrModelCalled": false,
+    "gitHistoryChanged": false
+  }
+}

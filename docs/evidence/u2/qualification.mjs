@@ -14,11 +14,13 @@ import {browser} from '../../../tests/browser-driver.mjs';
 import {facts} from '../../../tests/p0d-support.mjs';
 import {cachedConfiguration,syntheticExecutors} from './fixtures.mjs';
 
-// --real requires fresh human authorization for this exact scope. The flag is
-// an execution guard, never permission by itself. No old AR/CFG allowance applies.
+// The user cancelled the five-call Agent qualification plan. Keep the local
+// synthetic rehearsal; actual discussion and writing are tested by the user
+// in /studio. Reject the former real entry before creating any run or ledger.
 const real=process.argv.includes('--real'),synthetic=process.argv.includes('--synthetic');
+if(real)throw Error('U2_AGENT_REAL_QUALIFICATION_CANCELLED: use the workbench for human acceptance');
 const outArg=process.argv.find(a=>a.startsWith('--out='))?.slice(6);
-if(real===synthetic||!outArg)throw Error('Exactly one of --synthetic or currently authorized --real, plus a fresh --out=directory, is required');
+if(!synthetic||!outArg)throw Error('--synthetic and a fresh --out=directory are required');
 const configurations={main:{model:'gpt-6-luna',reasoningEffort:'high',discussion:2,writing:1},alt:{model:'gpt-6.1-sol',reasoningEffort:'medium',discussion:1,writing:1}};
 // Keep the local socket below macOS's sockaddr_un path limit.
 const parent=resolve('tmp/u2/'+(real?'real':'qual'));privateDirectory(parent);

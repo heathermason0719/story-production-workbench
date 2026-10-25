@@ -43,6 +43,7 @@
     "evidence:ux02a": "node docs/evidence/ux02a/verify.mjs",
     "evidence:ux02b": "node docs/evidence/ux02b/verify.mjs",
     "writing:start": "node src/writer-launcher.mjs",
+    "studio:start": "node src/writer-launcher.mjs --studio",
     "writing:stop": "node src/writer-launcher.mjs --stop",
     "evidence:ar01": "node docs/evidence/ar01/s4/local.mjs"
   }

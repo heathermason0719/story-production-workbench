@@ -62,9 +62,9 @@ function attachSplitter(target){
 function notice(text,bad=false){$('studio-notice').textContent=messages[text]??text;$('studio-notice').hidden=!text;$('studio-notice').classList.toggle('error',bad);}
 const messages={
   CONNECTION_UNCERTAIN:'连接已中断。请确认本机工作台仍在运行，再重新读取。',
-  FORBIDDEN:'本次进入已失效。请重新双击「开始写作」，再从写作间进入统一工作台。',
-  SESSION_EXPIRED:'本次进入已到期。请重新双击「开始写作」，再从写作间进入统一工作台。',
-  INVALID_MEMBER_SESSION:'本次进入已失效，请通过「开始写作」重新进入。',
+  FORBIDDEN:'本次进入已失效。请重新双击「打开统一工作台」，再继续核对原请求。',
+  SESSION_EXPIRED:'本次进入已到期。请重新双击「打开统一工作台」，再继续核对原请求。',
+  INVALID_MEMBER_SESSION:'本次进入已失效，请通过「打开统一工作台」重新进入。',
   SESSION_MEMBER_MISMATCH:'此浏览器已有另一位成员的会话，请使用该成员的独立浏览器入口。',
   PROJECT_NOT_ALLOWED:'当前成员不能进入这个作品。请选择有权限的作品。',
   NAV_INVALID_LOCATION:'这个阅读位置无效，请重新选择作品或文档。',

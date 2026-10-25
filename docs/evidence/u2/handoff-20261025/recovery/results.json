@@ -1,0 +1,105 @@
+{
+  "schema": "u2-recovery/v1",
+  "newModelCalls": 0,
+  "source": {
+    "file": "tmp/u2/handoff-browser-01/results.json",
+    "hash": "100735ee967da7ceeb17a07780103613026fb72b9a61bc77642f5497ae6e8e86",
+    "schema": "u2-browser/v1",
+    "mode": "synthetic"
+  },
+  "recoverySha256": {
+    "docs/evidence/u2/recovery.mjs": "86c04039a3bade31d68a76c7f232ecada0c5010b9e280ecc7dbd85324ed5ee2f",
+    "docs/evidence/u2/restore.mjs": "365adabaf0e55e0dd02b32542bc08caa367dc8730861704a8388ee7b150c1a3f",
+    "docs/evidence/u2/recovery-browser.mjs": "f3fdff816f2d5f5437c70781eade5fb5942bd916c54c83158c0eb87560f97741",
+    "tests/p0d-support.mjs": "fc6e74d42c8ee6c5c65481336f6052c84200e844d8010a68ce758f6d3edbdcea"
+  },
+  "realQualificationRecovery": false,
+  "scenarios": [
+    {
+      "ok": true,
+      "mode": "offline",
+      "format": "short",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 57,
+      "blobs": 5,
+      "discussionThreads": 2,
+      "discussionTurns": 3,
+      "originalReadDenied": true,
+      "privateDirectoriesReadDenied": 1,
+      "network": "fully-denied",
+      "oldSessionRejected": true,
+      "privateNativeCacheExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": "offline exact-head human edit and original command replay"
+    },
+    {
+      "ok": true,
+      "mode": "workspace",
+      "format": "short",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 57,
+      "blobs": 5,
+      "discussionThreads": 2,
+      "discussionTurns": 3,
+      "originalReadDenied": true,
+      "privateDirectoriesReadDenied": 1,
+      "network": "localhost-only",
+      "oldSessionRejected": true,
+      "privateNativeCacheExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": {
+        "studioHumanForkEditReview": true,
+        "originalDraftPreserved": true,
+        "revisionId": "790a3bc5-8e92-4086-8437-df8117f396fa",
+        "directionId": "2ece7e22-e83c-41ae-a7eb-96e97fea8322",
+        "text": "恢复后从准确候选另写。\nU2 人工首稿 · short\n雨声遮住脚步，他把信留在旧钟下面。🙂\n这段正文必须保留。\n留在草稿的个人修改，Agent 不得覆盖。\n这次由成员显式保存并独立审阅。",
+        "discussionTurns": 3,
+        "oldWriteAgrees": true
+      }
+    },
+    {
+      "ok": true,
+      "mode": "offline",
+      "format": "serial",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 57,
+      "blobs": 4,
+      "discussionThreads": 2,
+      "discussionTurns": 3,
+      "originalReadDenied": true,
+      "privateDirectoriesReadDenied": 1,
+      "network": "fully-denied",
+      "oldSessionRejected": true,
+      "privateNativeCacheExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": "offline exact-head human edit and original command replay"
+    },
+    {
+      "ok": true,
+      "mode": "workspace",
+      "format": "serial",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 57,
+      "blobs": 4,
+      "discussionThreads": 2,
+      "discussionTurns": 3,
+      "originalReadDenied": true,
+      "privateDirectoriesReadDenied": 1,
+      "network": "localhost-only",
+      "oldSessionRejected": true,
+      "privateNativeCacheExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": {
+        "studioHumanForkEditReview": true,
+        "originalDraftPreserved": true,
+        "revisionId": "678d470d-44a1-4971-8c3d-9b195d6f58e3",
+        "directionId": "b82457aa-22c9-42b0-aba4-8d1d95129030",
+        "text": "恢复后从准确候选另写。\nU2 人工首稿 · serial\n雨声遮住脚步，他把信留在旧钟下面。🙂\n这段正文必须保留。\n留在草稿的个人修改，Agent 不得覆盖。\n这次由成员显式保存并独立审阅。",
+        "discussionTurns": 3,
+        "oldWriteAgrees": true
+      }
+    }
+  ],
+  "targetUnchanged": true,
+  "ok": true
+}

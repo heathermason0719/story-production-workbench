@@ -1,0 +1,8 @@
+file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/u2/qualification.mjs:21
+if(real)throw Error('U2_AGENT_REAL_QUALIFICATION_CANCELLED: use the workbench for human acceptance');
+              ^
+
+Error: U2_AGENT_REAL_QUALIFICATION_CANCELLED: use the workbench for human acceptance
+    at file:///Users/xiaobaimac/Developer/story-production-workbench/docs/evidence/u2/qualification.mjs:21:15
+
+Node.js v22.23.2

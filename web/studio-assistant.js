@@ -149,7 +149,7 @@ export function createStudioAssistant({root,client,editor,notify,openCandidate,r
     if(results[0].status==='fulfilled'){discussion=results[0].value;}else{discussion=null;$('assistant-qualification').textContent='讨论服务暂未接通；历史与未确认请求保留。'+results[0].reason.message;}
     if(results[1].status==='fulfilled')writing=results[1].value;else writing=null;
     accounts=writing?.accounts??discussion?.accounts??[];renderConfiguration();
-    if(discussion){const synthetic=discussion.mode==='synthetic'||discussion.mode==='mock';$('assistant-qualification').textContent=(synthetic?'合成验收环境':'真实接入资格待本轮验证')+' · '+(typeof discussion.qualification==='string'?discussion.qualification:discussion.qualification?JSON.stringify(discussion.qualification):'不代表真人创作质量验收');}
+    if(discussion){const synthetic=discussion.mode==='synthetic'||discussion.mode==='mock';$('assistant-qualification').textContent=synthetic?'合成验收环境；未调用真实模型。':'真实讨论与写作待你亲自验收。发送将使用下方所选账号与配置。';}
     renderThreads();renderWriting();await loadTranscript(ticket);if(ticket===epoch)control();
   }
   function preserveInstruction(){

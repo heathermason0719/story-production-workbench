@@ -1,0 +1,120 @@
+TAP version 13
+# (node:84635) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: empty library provisioning preserves human idea and an empty first target; same name is not identity
+ok 1 - empty library provisioning preserves human idea and an empty first target; same name is not identity
+  ---
+  duration_ms: 114.925652
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at intent-recorded resumes original commands without duplicates
+ok 2 - provisioning interruption at intent-recorded resumes original commands without duplicates
+  ---
+  duration_ms: 48.158756
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at project-created resumes original commands without duplicates
+ok 3 - provisioning interruption at project-created resumes original commands without duplicates
+  ---
+  duration_ms: 46.005403
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at branch-created resumes original commands without duplicates
+ok 4 - provisioning interruption at branch-created resumes original commands without duplicates
+  ---
+  duration_ms: 45.246484
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at intent-created resumes original commands without duplicates
+ok 5 - provisioning interruption at intent-created resumes original commands without duplicates
+  ---
+  duration_ms: 48.281847
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at idea-saved resumes original commands without duplicates
+ok 6 - provisioning interruption at idea-saved resumes original commands without duplicates
+  ---
+  duration_ms: 56.610869
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at target-created resumes original commands without duplicates
+ok 7 - provisioning interruption at target-created resumes original commands without duplicates
+  ---
+  duration_ms: 54.272413
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at before-connect resumes original commands without duplicates
+ok 8 - provisioning interruption at before-connect resumes original commands without duplicates
+  ---
+  duration_ms: 61.947665
+  type: 'test'
+  ...
+# Subtest: provisioning interruption at connected resumes original commands without duplicates
+ok 9 - provisioning interruption at connected resumes original commands without duplicates
+  ---
+  duration_ms: 59.214959
+  type: 'test'
+  ...
+# (node:84636) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: direct v1 contract: drafts, immutable versions, exact forks and independent review share authority
+ok 10 - direct v1 contract: drafts, immutable versions, exact forks and independent review share authority
+  ---
+  duration_ms: 175.324611
+  type: 'test'
+  ...
+# Subtest: direct v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+ok 11 - direct v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+  ---
+  duration_ms: 40.705341
+  type: 'test'
+  ...
+# Subtest: http v1 contract: drafts, immutable versions, exact forks and independent review share authority
+ok 12 - http v1 contract: drafts, immutable versions, exact forks and independent review share authority
+  ---
+  duration_ms: 235.661607
+  type: 'test'
+  ...
+# Subtest: http v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+ok 13 - http v1 contract: forged identity, stale review and scope escalation fail without blocking other writes
+  ---
+  duration_ms: 69.110716
+  type: 'test'
+  ...
+# (node:84637) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: operator empty-library path, explicit creation permission and fresh launcher reentry share the original facts
+ok 14 - operator empty-library path, explicit creation permission and fresh launcher reentry share the original facts
+  ---
+  duration_ms: 670.11241
+  type: 'test'
+  ...
+# (node:84638) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: native reentry renews expired open pages while old pending challenges stay invalid; restart preserves origin and facts only
+ok 15 - native reentry renews expired open pages while old pending challenges stay invalid; restart preserves origin and facts only
+  ---
+  duration_ms: 401.150531
+  type: 'test'
+  ...
+# Subtest: native startup refuses a live owner and reclaims a killed launcher lock without signalling any process
+ok 16 - native startup refuses a live owner and reclaims a killed launcher lock without signalling any process
+  ---
+  duration_ms: 4.674585
+  type: 'test'
+  ...
+# Subtest: studio launch shares the trusted native host and library without changing the default or starting AI
+ok 17 - studio launch shares the trusted native host and library without changing the default or starting AI
+  ---
+  duration_ms: 147.830945
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 846.748761

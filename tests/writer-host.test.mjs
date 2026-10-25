@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {startWriterHost} from '../src/writer-host.mjs';
-import {nativeRequest,acquireStartupLock} from '../src/writer-launcher.mjs';
+import {nativeRequest,acquireStartupLock,launchWriter} from '../src/writer-launcher.mjs';
 import {newId} from '../src/core.mjs';
 import {client} from './collaboration-fixture.mjs';
 function root(t){const p=mkdtempSync(join(tmpdir(),'ar-w-'));t.after(()=>rmSync(p,{recursive:true,force:true}));return p;}
@@ -33,4 +33,24 @@ test('native startup refuses a live owner and reclaims a killed launcher lock wi
   const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{stdio:'ignore'});const done=once(child,'exit');child.kill('SIGKILL');await done;
   const lock=join(directory,'startup.lock');mkdirSync(lock,{mode:0o700});writeFileSync(join(lock,'owner.json'),JSON.stringify({pid:child.pid,nonce:'killed'}),{mode:0o600});
   const again=acquireStartupLock(directory);assert.equal(JSON.parse(readFileSync(join(lock,'owner.json'))).pid,process.pid);again();
+});
+test('studio launch shares the trusted native host and library without changing the default or starting AI',async t=>{
+  const directory=root(t),externalCalls=[];
+  const forbidden=name=>async()=>{externalCalls.push(name);throw Error('Unexpected external action: '+name);};
+  const writingRuntime={mode:'synthetic',catalog:forbidden('catalog'),resolve:forbidden('resolve')};
+  const host=await startWriterHost({directory,writingRuntime,writingStart:forbidden('writing'),discussionStart:forbidden('discussion'),discussionRecover:forbidden('recover')});t.after(()=>host.close());
+  const original=await launchWriter({directory,open:false}),originalURL=new URL(original.url);assert.equal(originalURL.pathname,'/write');
+  const originalClient=call(await client(original.url));
+  const project=(await originalClient('createProject',{commandId:newId(),name:'双入口合成作品',format:'short',episodeName:null,idea:'本机合成材料',targetName:'文稿',purpose:'script'})).result;
+  const scope={projectId:project.projectId,objectId:project.targetId},revision=(await originalClient('saveRevision',{...scope,commandId:newId(),expectedHead:null,text:'旧入口保存的准确正文'})).result;
+  const studio=await launchWriter({directory,open:false,studio:true}),studioURL=new URL(studio.url);
+  assert.equal(studioURL.pathname,'/studio');assert.equal(studioURL.origin,originalURL.origin);assert.ok(studioURL.hash);
+  const studioClient=call(await client(studio.url)),document=(await studioClient('readDocument',scope)).result;
+  assert.equal(document.state.head,revision.revisionId);assert.equal(document.revisions[0].content.text,'旧入口保存的准确正文');
+  const draft=(await studioClient('saveDraft',{...scope,commandId:newId(),branchId:project.branchId,baseRevisionId:revision.revisionId,expectedDraftVersion:0,text:'新版入口的人工草稿'})).result;
+  assert.equal(draft.version,1);assert.equal((await originalClient('readDocument',scope)).result.directions[0].draft.text,'新版入口的人工草稿');
+  const again=await launchWriter({directory,open:false});assert.equal(new URL(again.url).pathname,'/write');assert.equal(new URL(again.url).origin,originalURL.origin);
+  assert.equal((await call(await client(again.url))('readDocument',scope)).result.directions[0].draft.text,'新版入口的人工草稿');
+  assert.deepEqual(externalCalls,[]);
+  assert.deepEqual(await launchWriter({directory,stop:true,open:false,studio:true}),{stopped:true});await host.closed;
 });

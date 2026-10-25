@@ -1,0 +1,21 @@
+{
+  "schema": "u2-handoff-independent-review/v1",
+  "base": "6fa3c830edc5974e3b994ed9329d0eda72e8bbf7",
+  "target": "review-target.json",
+  "targetMatches": true,
+  "scope": [
+    "explicit Studio launch preserves trusted URL identity and /write default",
+    "cancelled Agent real probe rejects before external interaction or output creation",
+    "native backup before schema upgrade and aggregate-only public evidence",
+    "engineering completion versus pending_user acceptance contract",
+    "source-bound current checks and explicit reuse of prior 778/AR01 evidence"
+  ],
+  "productFindings": [],
+  "contractOrPermissionFindings": [],
+  "evidenceFindings": [],
+  "closeoutItem": {
+    "finding": "results.json referenced review.json before final reviewer response was recorded",
+    "resolution": "This review record and its exact target are now present; no product or source change was required."
+  },
+  "method": "Independent read-only review of the 16-file stable target and current results. No test reruns, native-library operations, catalog refresh or model calls by the reviewer. Main independently verified native picker visuals and current source bindings."
+}

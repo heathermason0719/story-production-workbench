@@ -1,0 +1,40 @@
+{
+  "schema": "u2-native-handoff-public/v1",
+  "ok": true,
+  "projectCount": 8,
+  "preUpgradeSchemaVersions": [
+    18
+  ],
+  "currentSchemaVersion": 19,
+  "gates": {
+    "preUpgradeBackupAndRestoration": true,
+    "newHostLoaded": true,
+    "currentNativeAssets": true,
+    "nativePickerShowsExistingLibrary": true,
+    "legacyDefaultAndPickerPreserved": true,
+    "existingBusinessFactsAndBlobsPreserved": true,
+    "noCatalogOrModelActivity": true,
+    "accountAndHostConfigurationPreserved": true
+  },
+  "sourceSha256": {
+    "src/writer-launcher.mjs": "c405f55003a9985ed15f7fd9835ec0d05ef233a5018e496f8e9ec0aeefac5ab6",
+    "src/writer-host.mjs": "2c85f1393b78a85752a1c77febd2ba3532fd64f9f1310497649e493f67893494",
+    "src/core.mjs": "305bffb8d214a301b9b5314b9a486ba8cf5f2dec5c87590ca1261b381da5a0e2",
+    "src/backup.mjs": "14dcf39e45a77c44cfa1a3feb4d58ad25b3a838373c7f7a71839022ccc1d69c7",
+    "web/studio.js": "57145a30cb3e43de8ce48d79dc3674e507decee24d1aee009ac0f44d080c7212",
+    "web/studio.html": "64a1181a6d72f3e2da8525de4b56acb5568e8774253d4ea65eb23a0b05849d6a",
+    "web/studio-assistant.js": "a2bd02aab5d18aebc0acc98f72bab763861f727c3412864cf13129c0a1ade6ac",
+    "web/studio-editor.js": "91e87d1968fd790af70838a39eaff8e93972f898bb8f11070eeb819a9cae70c1",
+    "web/writing-client.js": "a6a5bd7f5f8ddfadd3da89b8a0bcebb8d3295e95ad5890fb46f26c681b6af0ba",
+    "docs/evidence/u2/native-entry.mjs": "3fbeef9b0ade0dea4c12fb7594c846a378d35135a71d383dd2b1e24669f74063",
+    "打开统一工作台.command": "4bc7ea4691cfdbc63e3f5867b2d8169abc1310f12460258128331da6ecbadb2f"
+  },
+  "targetUnchanged": true,
+  "entry": "/studio",
+  "defaultEntry": "/write",
+  "newModelCalls": 0,
+  "catalogRefreshes": 0,
+  "humanAcceptance": "pending_user",
+  "privateEvidenceSha256": "4a1cb801fa9e26ff59924bcb44b8d953c9600475ba4299239d59a06eca177e9c",
+  "privateDataPolicy": "Full project identifiers, backup paths, table digests, and native screenshots stay in ignored tmp/u2 and workspace-data/backups. This public summary contains aggregate outcomes only."
+}

@@ -27,7 +27,7 @@ export function acquireStartupLock(privateRoot){
   writeFileSync(join(lock,'owner.json'),JSON.stringify({pid:process.pid,nonce}),{flag:'wx',mode:0o600});
   return ()=>{if(existsSync(lock)&&readPrivate(join(lock,'owner.json')).nonce===nonce){unlinkSync(join(lock,'owner.json'));rmdirSync(lock);}};
 }
-export async function launchWriter({directory,stop=false,open=true}={}){
+export async function launchWriter({directory,stop=false,open=true,studio=false}={}){
   directory=resolve(directory);privateDirectory(directory);const privateRoot=join(directory,'private');privateDirectory(privateRoot);
   const socket=join(privateRoot,'control.sock');let response;
   try{response=await nativeRequest(socket,stop?'stop':'open');}
@@ -45,11 +45,12 @@ export async function launchWriter({directory,stop=false,open=true}={}){
     }finally{release();}
   }
   if(stop)return {stopped:true};
+  if(studio){const url=new URL(response.url);url.pathname='/studio';response={...response,url:url.href};}
   if(open){const child=spawn('/usr/bin/open',['-a','Google Chrome',response.url],{stdio:'ignore'});await new Promise((res,rej)=>{child.on('error',rej);child.on('exit',code=>code===0?res():rej(Error('BROWSER_OPEN_FAILED')));});}
   return response;
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const repository=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-  try{await launchWriter({directory:join(repository,'workspace-data'),stop:process.argv.includes('--stop')});console.log(process.argv.includes('--stop')?'写作间已停止。作品保留在本机。':'写作间已在 Chrome 打开。此窗口可以关闭。');}
+  try{await launchWriter({directory:join(repository,'workspace-data'),stop:process.argv.includes('--stop'),studio:process.argv.includes('--studio')});console.log(process.argv.includes('--stop')?'写作间已停止。作品保留在本机。':process.argv.includes('--studio')?'统一工作台已在 Chrome 打开。此窗口可以关闭。':'写作间已在 Chrome 打开。此窗口可以关闭。');}
   catch(e){console.error('无法打开写作间：'+(e.code??e.message));process.exitCode=1;}
 }
