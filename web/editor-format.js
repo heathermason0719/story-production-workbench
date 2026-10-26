@@ -1,5 +1,5 @@
 import MarkdownIt from 'markdown-it';
-import {MarkdownParser,MarkdownSerializer,defaultMarkdownSerializer} from 'prosemirror-markdown';
+import {MarkdownParser,MarkdownSerializer,MarkdownSerializerState,defaultMarkdownSerializer} from 'prosemirror-markdown';
 import StarterKit from '@tiptap/starter-kit';
 
 export const editorExtensions=()=>[StarterKit.configure({underline:false,trailingNode:false,link:{openOnClick:false,autolink:false}})];
@@ -11,6 +11,13 @@ const serializer=new MarkdownSerializer({...base.nodes,hardBreak:base.nodes.hard
 tokens.softbreak={node:'hardBreak'};
 serializer.nodes.hardBreak=s=>s.write('\n');
 serializer.nodes.text=(s,n)=>{s.atBlockStart=s.atBlockStart||s.atBlank();base.nodes.text(s,n);};
+function serializeBlock(node,schema){
+  const s=new MarkdownSerializerState(serializer.nodes,serializer.marks,{...serializer.options,tightLists:true}),text=s.text.bind(s);
+  // Literal edge spaces/tabs must not become indentation or be trimmed by
+  // Markdown parsing. This includes whitespace expelled from format marks.
+  s.text=(value,escape=true)=>{if(!escape)return text(value,false);for(const part of value.split(/(^ +| +$|\t)/g)){if(!part)continue;if(/^ +$/.test(part))s.write('&#32;'.repeat(part.length));else if(part==='\t')s.write('&#9;');else text(part);}};
+  s.renderContent(schema.nodes.doc.create(null,[node]));return s.out;
+}
 serializer.nodes.codeBlock=(s,n)=>base.nodes.code_block(s,{...n,attrs:{params:n.attrs.language},textContent:n.textContent});
 
 // Markdown-it owns grammar and source ranges. Empty paragraphs account for
@@ -41,7 +48,7 @@ export function openMarkdown(text,schema){
     return {editable:true,doc,serialize(next){
       if(next.eq(doc))return text;
       let output='',previous=null;
-      next.forEach(node=>{if(previous)output+=previous.type.name==='paragraph'&&!previous.content.size?'\n':'\n\n';output+=originals.get(node)??serializer.serialize(schema.nodes.doc.create(null,[node]),{tightLists:true});previous=node;});
+      next.forEach(node=>{if(previous)output+=previous.type.name==='paragraph'&&!previous.content.size?'\n':'\n\n';output+=originals.get(node)??serializeBlock(node,schema);previous=node;});
       return output+(previous?.content.size?suffix:'');
     }};
   }catch{return {editable:false,text,reason:'这份文稿含有暂时无法安全编辑的格式。原文已保留，可复制、查看历史或下载。'};}

@@ -1,0 +1,29 @@
+{
+  "gates": {
+    "previewCancelCreatesNothing": true,
+    "exportDraftAndAccurateSavedVersionNoWrites": true,
+    "txtImportCreatesIndependentDraft": true,
+    "docxPreviewImportAndDownload": true,
+    "readonlyImportAndLosslessExport": true
+  },
+  "modelCalls": 0,
+  "realAccountReads": 0,
+  "pending": [
+    "真人中文输入法与连续试写",
+    "原生 Word 打开外观核验"
+  ],
+  "sourceSha256": {
+    "web/studio.js": "4013d6aa483c59d72a374977e66f2e546deec90c5f7778fd729bff4b0670d2ce",
+    "web/studio.html": "dc9ca4d2f28fdc97844b7dc674e131daa2bc817557b63ccd8c7ddb79456b65da",
+    "web/studio.css": "87530609b4ebe6ef7e1dd27b77af3a50f6b4db4598d527e7a66412b0b9d970f8",
+    "web/studio-editor.js": "57696e72e74b804ab2e2e0033887040a6e0c0490e3b6215c4f52047afa769ad3",
+    "web/editor.bundle.js": "d7eac7f1c1aa4d72d1df7cfcc06b7dd12732e8078635b99cd90f26e05e98437a",
+    "web/document-files.js": "13f3c186da4722b0c9f89629b2c2b510f00590c3d2ddf3787cd3c873eca6ace1",
+    "web/document-files-client.js": "d34417522e8f4f9ec6b98d7dd6d2c27ad805a6c21bca974c08345eddf7170307",
+    "web/document-files-ui.js": "908c654e496204f866776d3e228b2a65f096913c59d7d0694e054c9348a17ed1",
+    "web/editor-format.js": "4cdbb2269e286c5f2a2cc3b6a36f9ca16b20519b6c412e271169f6d6fe0345fa",
+    "package-lock.json": "5852d5047201647ddf18e68b7167125ebe4d18796dbefb06c1cd83250f0c35d7"
+  },
+  "passed": true,
+  "unchangedSource": true
+}

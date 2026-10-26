@@ -8,8 +8,8 @@ import {syntheticRuntime,richExecutors} from './ux-fixtures.mjs';
 
 const out=resolve(process.argv[2]??'');
 assert.ok(out.startsWith(resolve('tmp/u2/editor')+'/')&&!existsSync(out),'fresh directory under tmp/u2/editor required');mkdirSync(out,{recursive:true});
-const link='/tmp/ed-'+process.pid;symlinkSync(out,link,'dir');
-const report={schema:'u2-editor-browser/v1',newModelCalls:0,realAccountReads:0,gates:{},pending:['真人中文输入法','用户连续试写','MD/TXT/DOCX完整进出'],screenshots:[]};
+const link=resolve('tmp/u2/ed-'+process.pid);symlinkSync(out,link,'dir');
+const report={schema:'u2-editor-browser/v1',newModelCalls:0,realAccountReads:0,gates:{},pending:['真人中文输入法','用户连续试写','Word 原样排版不在范围内'],screenshots:[]};
 report.sourceSha256=Object.fromEntries(['web/editor-format.js','web/rich-editor.js','web/editor.bundle.js','web/studio-editor.js','web/studio.js','web/studio.css','src/workspace.mjs','package-lock.json'].map(f=>[f,createHash('sha256').update(readFileSync(f)).digest('hex')]));
 let host,chrome,page,cookie,origin,stage='setup';const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const text='# 雨夜\n\n甲：门开了。\n乙：等一下。\n丙：我在这里。\n\n\n## 下一场\n\n1. 门口\n   - 钥匙\n   - 雨伞\n2. 屋内\n\n> **小心**：*别走*。';
@@ -27,7 +27,7 @@ try{
  await call('saveDraft',{...scope,branchId,commandId:randomUUID(),baseRevisionId:doc.directions[0].head,expectedDraftVersion:doc.directions[0].draft?.version??0,text});
  doc=await call('readDocument',scope);const initial=await call('retainVersion',{...scope,branchId,commandId:randomUUID(),expectedDraftVersion:doc.directions[0].draft.version,versionName:'初稿'});
  const baseline=await call('readDocument',scope),saved=async()=>{const d=await call('readDocument',scope);return d.directions.find(b=>b.branchId===branchId).draft.text;};
- chrome=await browser();page=await chrome.page('about:blank');
+ chrome=await browser({profileRoot:out});page=await chrome.page('about:blank');
  const guard=`window.__edCalls=[];window.__edExternal=[];const fetchOriginal=window.fetch;window.fetch=async(input,options)=>{const u=new URL(typeof input==='string'?input:input.url,location.href);if(u.origin!==location.origin){window.__edExternal.push(u.href);throw Error('external request forbidden');}if(u.pathname==='/api/v1'){const b=JSON.parse(options.body);window.__edCalls.push(b.method);}return fetchOriginal(input,options);};`;await page.cdp('Page.addScriptToEvaluateOnNewDocument',{source:guard});
  const url=new URL(host.host.reenterConnected(host.owner.actorId).url);url.pathname='/studio';url.search=new URLSearchParams({project:scope.projectId,object:scope.objectId,panel:'script'});
  await page.cdp('Page.navigate',{url:url.href});await wait("document.body.dataset.status==='ready' && !!document.querySelector('#studio-editor .tiptap')");await click('#studio-mode-edit');

@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os';
 import { once } from 'node:events';
 
 // Isolated real Chrome, no npm/browser package and no user's browser profile.
-export async function browser() {
-  const profile=mkdtempSync(join(tmpdir(),'p1b-chrome-'));
+export async function browser({profileRoot=tmpdir()}={}) {
+  const profile=mkdtempSync(join(profileRoot,'p1b-chrome-'));
   const executable=process.env.WORKBENCH_CHROME??'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const child=spawn(executable,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-component-update','--disable-sync','--disable-extensions','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
   const done=once(child,'exit');let stderr='';

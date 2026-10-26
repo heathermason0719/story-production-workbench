@@ -4,6 +4,12 @@ import {getSchema} from '@tiptap/core';
 import {EditorState} from '@tiptap/pm/state';
 import {editorExtensions,openMarkdown} from '../web/editor-format.js';
 const schema=getSchema(editorExtensions());
+test('spaces and tabs survive serialization including whitespace around bold text',()=>{
+ for(const value of ['  留白  ','\t留白\t'])for(const marks of [[],[schema.marks.bold.create()]]){
+   const doc=schema.nodes.doc.create(null,schema.nodes.paragraph.create(null,schema.text(value,marks))),text=openMarkdown('',schema).serialize(doc),opened=openMarkdown(text,schema);
+   assert.equal(opened.editable,true);assert.equal(opened.doc.textContent,value);if(marks.length)assert.ok(opened.doc.firstChild.content.content.some(n=>n.marks.some(m=>m.type.name==='bold')));
+ }
+});
 function replace(open,from,to,text){return EditorState.create({doc:open.doc}).tr.insertText(text,from,to).doc;}
 function lines(doc){return doc.textBetween(0,doc.content.size,'\n\n','\n');}
 

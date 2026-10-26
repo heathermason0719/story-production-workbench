@@ -19,7 +19,7 @@ function scan(dir){for(const d of readdirSync(dir,{withFileTypes:true})){const f
 scan('src');scan('web');files.push('docs/evidence/u2/ux-browser.mjs','docs/evidence/u2/ux-fixtures.mjs','tests/browser-driver.mjs');
 const sourceSha256=Object.fromEntries(files.map(f=>[relative('.',f),hash(readFileSync(f))]));
 const report={schema:'u2-ux-browser/v1',oracle:{source:'docs/product-design.md#u2-真人创作体验重构',brief:'tmp/u2/ux-rebuild/tasks/ux-browser-brief.md'},newModelCalls:0,accountReads:0,catalogSource:'in-memory syntheticRuntime only',sourceSha256,gates:{},screenshots:[],restrictions:['synthetic works only','independent Chrome profile','localhost only; remote requests rejected','no real account/cache/catalog/model','no production repair'],startedAt:new Date().toISOString()};
-const shortLink='/private/tmp/uxb-'+process.pid+'-'+randomUUID().slice(0,6);symlinkSync(out,shortLink,'dir');
+const shortLink=resolve('tmp/u2/uxb-'+process.pid);symlinkSync(out,shortLink,'dir');
 const runtime=syntheticRuntime(),executors=await richExecutors(resolve('.'));
 let host,chrome,page,origin,cookie='',stage='setup';
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
@@ -41,7 +41,7 @@ const guardScript=`window.__uxCalls=[];window.__uxExternal=[];window.__uxDrop={}
 try{
  host=await startWriterHost({directory:join(shortLink,'runtime'),writingRuntime:runtime,...executors});await connect();
  report.fixture=await seedFixture({call,runtime,versionNames:true});const f=report.fixture;
- chrome=await browser();page=await chrome.page('about:blank');await page.cdp('Page.addScriptToEvaluateOnNewDocument',{source:guardScript});
+ chrome=await browser({profileRoot:out});page=await chrome.page('about:blank');await page.cdp('Page.addScriptToEvaluateOnNewDocument',{source:guardScript});
  await page.cdp('Network.enable');await page.cdp('Network.setBlockedURLs',{urls:['*example.invalid*']});
  await dimensions(1440,1000);await openWork(f.short);await choose('main','fixture-luna');
  const core=new Core(host.root),projectId=f.short.projectId,objectId=f.short.targetId,branchId=core.query({projectId,type:'branches'})[0].branchId,scope={objectId,branchId};

@@ -9,7 +9,7 @@ for(const dir of Object.keys(lock.packages).filter(p=>p&&existsSync(join(p,'pack
  if(packages.has(key))continue;
  const license=readdirSync(dir).find(n=>/^licen[cs]e([.-]|$)/i.test(n));
  // Platform esbuild binaries carry the same license as their parent package.
- const file=license?join(dir,license):p.name.startsWith('@esbuild/')?'node_modules/esbuild/LICENSE.md':null;
+ const file=license?join(dir,license):p.name.startsWith('@esbuild/')?'node_modules/esbuild/LICENSE.md':['hash.js','isarray'].includes(p.name)?join(dir,'README.md'):null;
  if(!file)throw Error('Missing license: '+key);
  packages.set(key,{license:p.license,text:readFileSync(file,'utf8')});
 }

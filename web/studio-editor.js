@@ -8,7 +8,7 @@ const button=(id,text,action)=>{const b=el('button',text,{id,class:'btn btn-sm b
 const option=(value,text)=>el('option',text,{value});
 const error=code=>Object.assign(Error(code),{code});
 
-export function createStudioEditor({client,notify,navigate,createRichEditor,renderDocument,renderComparison}){
+export function createStudioEditor({client,notify,navigate,createRichEditor,renderDocument,renderComparison,openExportDialog}){
   let view=null,generation=0,timer,busy=false,review=null,mode='read',nodes={},nextMode=null,naming=new AbortController();
   const nameDialog=options=>askName({...options,signal:naming.signal});
   const draft=createDraftController({client,onChange:renderStatus});
@@ -128,6 +128,13 @@ export function createStudioEditor({client,notify,navigate,createRichEditor,rend
     const wrap=document.querySelector('#wb-center .studio-vmod'),area=wrap.querySelector('.vmod-reader-area');
     const tabs=el('div',undefined,{class:'studio-editor-tabs',role:'tablist','aria-label':'文稿视图'}),modeButtons=[];
     for(const [id,label]of [['edit','编辑'],['read','查看版本'],['compare','比较 / 审阅']]){const b=button('studio-mode-'+id,label,()=>act(()=>switchMode(id)));b.dataset.mode=id;b.setAttribute('role','tab');tabs.append(b);modeButtons.push(b);}
+    tabs.append(button('studio-export-document','导出',()=>{
+      if(nodes.rich?.composing){notify('请完成当前输入后再导出。');return;}
+      const sources=[{id:'draft',label:'当前工作草稿',text:draft.current.text,name:doc.document.name}];
+      const selected=doc.revisions.find(r=>r.revisionId===(mode==='compare'?nodes.right.value:view.position.revisionId));
+      if(selected)sources.push({id:'version',label:'已保存版本 · '+versionName(selected),text:selected.content.text,name:doc.document.name+' · '+versionName(selected)});
+      openExportDialog?.({sources,initial:mode==='edit'?'draft':'version'});
+    }));
     wrap.querySelector('.module-header').after(tabs);
     const status=el('span',undefined,{id:'studio-save-state',role:'status'}),count=el('span'),edit=el('section',undefined,{class:'studio-edit-pane',id:'studio-edit-pane'}),tools=el('div',undefined,{class:'studio-edit-tools'});
     const save=button('studio-save-draft','保存草稿',()=>act(()=>draft.save())),retainButton=button('studio-retain-version','保存版本',()=>act(retainVersion));

@@ -2,6 +2,8 @@ import {Editor,getSchema} from '@tiptap/core';
 import {DOMSerializer,Slice,Fragment} from '@tiptap/pm/model';
 import MarkdownIt from 'markdown-it';
 import {editorExtensions,openMarkdown} from './editor-format.js';
+export {importDocumentFile,exportDocumentFile} from './document-files.js';
+export {openImportDialog,openExportDialog} from './document-files-ui.js';
 
 const readSchema=getSchema(editorExtensions());
 const safeMarkdown=new MarkdownIt({html:false,linkify:false,breaks:true});

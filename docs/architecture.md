@@ -75,9 +75,10 @@ DOCX 导入沿 Mammoth `convertToHtml`、DOMPurify 清洗和支持结构映射�
 | `mammoth` | 本地 DOCX 结构导入 | [BSD-2-Clause](https://github.com/mwilliamson/mammoth.js)；输出本身不提供安全清洗 |
 | `docx` | 本地 DOCX 生成 | [MIT](https://github.com/dolanmiu/docx) |
 | `dompurify` | 导入/粘贴 HTML 清洗 | [Apache-2.0 OR MPL-2.0](https://github.com/cure53/DOMPurify/blob/main/LICENSE)，本包选择 Apache-2.0 条款保留声明 |
+| `jszip` | DOCX 包结构与有界展开检查 | [MIT OR GPL-3.0-or-later](https://github.com/Stuk/jszip/blob/main/LICENSE.markdown)，本包选择 MIT |
 | `esbuild`（开发依赖） | 局部前端打包 | [MIT](https://github.com/evanw/esbuild/blob/main/LICENSE.md) |
 
-实际安装清单见[编辑器依赖记录](evidence/u2/editor-20261026/dependencies.json)，完整已安装依赖许可见[许可证汇总](../web/editor.LICENSE.txt)；表中的文件转换候选尚未全部接入。接入组件时选择兼容 Node 的稳定包、锁定实际使用版本并核实开源许可，保留相应声明；随着后续文件转换依赖接入补齐清单，不把尚未使用依赖的整包审计作为首次试写前置。最终交付记录全部实际直接/传递许可证，不能推定顶层 MIT 覆盖全部依赖。转换实现或依赖调整时同步清单与声明，不另起选型阶段。目录、文件限制提示、保存状态等本包缺口可做薄层适配，不以“自研开源之外能力”为由扩建商业功能全集。
+实际安装清单见[当前编辑与文件转换依赖](evidence/u2/editor-files-20261026/dependencies.json)，完整已安装依赖许可见[许可证汇总](../web/editor.LICENSE.txt)。文件转换由 `document-files.js` 本地处理，`document-files-client.js` 沿成员隔离缓冲保留同一次创建/保存请求，`document-files-ui.js` 提供确认前预览与准确来源导出；没有新后端接口或正文 schema。接入组件时选择兼容 Node 的稳定包、锁定实际使用版本并核实开源许可，保留相应声明；随着后续文件转换依赖接入补齐清单，不把尚未使用依赖的整包审计作为首次试写前置。最终交付记录全部实际直接/传递许可证，不能推定顶层 MIT 覆盖全部依赖。转换实现或依赖调整时同步清单与声明，不另起选型阶段。目录、文件限制提示、保存状态等本包缺口可做薄层适配，不以“自研开源之外能力”为由扩建商业功能全集。
 
 ### U2 讨论装配
 

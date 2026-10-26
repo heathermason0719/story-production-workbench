@@ -1,0 +1,39 @@
+{
+  "schema": "u2-editor-browser/v1",
+  "newModelCalls": 0,
+  "realAccountReads": 0,
+  "gates": {
+    "openSelectZoomAndViewsZeroWrites": true,
+    "realDomInputSelectionFormatUndoRedoAndAutosave": true,
+    "syntheticCompositionNoSave": true,
+    "savedVersionComparisonReviewReadableAndIndependent": true,
+    "closeReopenContinue": true,
+    "themeAndNarrowScreenshots": true,
+    "unsupportedOriginalPreservedReadonly": true,
+    "markdownShortcutBackspaceAndPlainPaste": true,
+    "noBrowserExceptionsOrExternalFetch": true
+  },
+  "pending": [
+    "真人中文输入法",
+    "用户连续试写",
+    "Word 原样排版不在范围内"
+  ],
+  "screenshots": [
+    "review.png",
+    "light-editor.png",
+    "dark-editor.png",
+    "narrow-editor.png",
+    "unsupported-readonly.png"
+  ],
+  "sourceSha256": {
+    "web/editor-format.js": "4cdbb2269e286c5f2a2cc3b6a36f9ca16b20519b6c412e271169f6d6fe0345fa",
+    "web/rich-editor.js": "54b876c29daff500df3bbcb0ef4db8823eb83917756078547b1a87a96a262583",
+    "web/editor.bundle.js": "b550101bb8bbb9139eb01feddd9f42773cf71521b044c54e6f8b020ba5a6e488",
+    "web/studio-editor.js": "57696e72e74b804ab2e2e0033887040a6e0c0490e3b6215c4f52047afa769ad3",
+    "web/studio.js": "13bfc2be47f90ce5c09d3d2f9f02f0e4c292c770ebbe1a6805f788df66817df4",
+    "web/studio.css": "ebfeac5cc6dec8327409f34208fe1f4c84153bf12b104c641a3b13c471347898",
+    "src/workspace.mjs": "b7b415c682e0cab95f002b5d8b583fc116e2f6bed4e76005fa0e84c3f3caed11",
+    "package-lock.json": "5852d5047201647ddf18e68b7167125ebe4d18796dbefb06c1cd83250f0c35d7"
+  },
+  "passed": true
+}

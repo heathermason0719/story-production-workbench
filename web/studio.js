@@ -1,4 +1,4 @@
-import {createRichEditor,renderDocument,renderComparison} from './editor.bundle.js';
+import {createRichEditor,renderDocument,renderComparison,openImportDialog,openExportDialog} from './editor.bundle.js';
 // Layout, theme, project cards, reader composition and splitter motion adapted
 // from Screenwriter Workbench 1.8.8 (Leo + Claude, package-declared MIT).
 // See docs/evidence/u1/reuse.json. Donor API/controllers are never loaded.
@@ -62,7 +62,7 @@ function attachSplitter(target){
   };
   node.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();set(e.key==='Home'?min:e.key==='End'?max:preferences[field]+(e.key==='ArrowRight'?20:-20)*sign);savePreferences();};
 }
-function notice(text,bad=false){$('studio-notice').textContent=messages[text]??text;$('studio-notice').hidden=!text;$('studio-notice').classList.toggle('error',bad);}
+function notice(text,bad=false){$('studio-notice').textContent=messages[text]??(/^[A-Z][A-Z0-9_]+$/.test(text)?'操作暂未完成。请保留当前文字，再重新读取或重试。':text);$('studio-notice').hidden=!text;$('studio-notice').classList.toggle('error',bad);}
 const messages={
   CONNECTION_UNCERTAIN:'连接已中断。请确认本机工作台仍在运行，再重新读取。',
   FORBIDDEN:'本次进入已失效。请重新双击「打开统一工作台」，再继续核对原请求。',
@@ -92,7 +92,7 @@ function showError(error,position=requestPosition){
   editor?.preserve();assistant?.preserve();
   $('studio-shell').hidden=true;$('project-picker').hidden=true;$('studio-error').hidden=false;
   $('error-text').textContent=messages[error.code]??'暂时无法读取此位置。请重新进入或选择作品。';
-  $('error-target').textContent=[position.projectId&&'作品 '+shortId(position.projectId),position.objectId&&'文档 '+shortId(position.objectId),position.revisionId&&'版本 '+shortId(position.revisionId),error.code??error.message].filter(Boolean).join(' · ');
+  $('error-target').textContent='可以重新读取，或选择其他作品。未确认保存的文字请先下载保留。';
   notice('读取未完成');document.body.dataset.status='error';
 }
 function picker(){
@@ -174,7 +174,7 @@ function renderState(s){
   for(const b of $('studio-tabs').children){b.classList.toggle('active',b.dataset.panel===p.panel);b.setAttribute('aria-current',b.dataset.panel===p.panel?'page':'false');}
   renderTree(view);renderRuns(c);renderCenter(view);notice('');layout();
   editor?.mount(view);assistant?.mount(view).catch(e=>notice(e.message,true));
-  $('studio-new-document').disabled=!c.actions.includes('createWriting');$('studio-new-episode').disabled=!c.actions.includes('createWriting');$('studio-organize').disabled=!c.actions.includes('organize');
+  $('studio-import-document').disabled=!c.actions.includes('createWriting');$('studio-new-document').disabled=!c.actions.includes('createWriting');$('studio-new-episode').disabled=!c.actions.includes('createWriting');$('studio-organize').disabled=!c.actions.includes('organize');
 }
 function cards(rows){const grid=el('div',null,{class:'studio-document-grid'});for(const d of rows){const b=button('',()=>openDocument(d),'studio-doc-card');b.dataset.documentId=d.objectId;b.append(el('strong',d.name),el('small',d.state.selection?'有正式采用':'尚未采用'));grid.append(b);}return grid;}
 function legacyLink(path,text,p){return el('a',text,{class:'btn btn-secondary',href:locationURL({path,projectId:p.projectId,episode:p.episode})});}
@@ -234,7 +234,7 @@ async function boot({restore=true}={}){
     const [identity,items]=await Promise.all([api.session(),api.projects()]);if(ticket!==bootEpoch)return;
     session=identity;projects=items;preferences=readPreferences(localStorage,identity.actorId);routes=new Map();layout();
     client=createWritingClient({actorId:identity.actorId,storage:localStorage,invoke:(method,input)=>api.action(method,input),onStorageError:()=>notice('浏览器暂时无法保留未确认输入，请下载本页文字。',true)});
-    editor=createStudioEditor({client,createRichEditor,renderDocument,renderComparison,notify:notice,navigate:position=>go(position,{historyMode:'replaceState'})});
+    editor=createStudioEditor({client,createRichEditor,renderDocument,renderComparison,openExportDialog,notify:notice,navigate:position=>go(position,{historyMode:'replaceState'})});
     assistant=createStudioAssistant({root:$('studio-assistant'),client,editor,notify:notice,readCatalog:api.catalog,openCandidate:async revisionId=>{await editor.flush();editor.compareNext();await go({...state.current.position,revisionId},{historyMode:'replaceState'});}});
     $('studio-expired').hidden=true;
     $('member-name').textContent=items[0]?.member.name??'本机成员';
@@ -277,6 +277,14 @@ async function openDocumentForm(){
     finish(async f=>{const input={projectId:p.projectId,commandId:client.uid(),name:f.get('name'),purpose:f.get('purpose'),episodeId:f.get('episodeId')||null},r=await client.operation('document/'+p.projectId,'createDocument',input);return {projectId:p.projectId,episode:input.episodeId??'project',objectId:r.objectId,panel:documentPanel({...input,type:'story'})};});
   }catch(e){notice(e.message,true);}
 }
+async function importFile(){
+  try{await guard();const view=state.current.view,p=view.position,ticket=bootEpoch;
+    if(!view.catalog.actions.includes('createWriting'))return;
+    openImportDialog({client,projectId:p.projectId,episodeId:['all','project'].includes(p.episode)?null:p.episode,episodes:view.listing.episodes,purposes,renderDocument,
+      isCurrent:()=>ticket===bootEpoch&&state.current.position.projectId===p.projectId,
+      onImported:r=>go({projectId:r.projectId,objectId:r.objectId,episode:r.episodeId??'project',panel:documentPanel({...r,type:'story'})},{historyMode:'replaceState'})});
+  }catch{notice('暂时无法导入。请先保存当前文稿，再重试。',true);}
+}
 async function openEpisodeForm(){
   try{await guard();const view=state.current.view,p=view.position,pending=client.get('request/episode/'+p.projectId)?.input??{}, {form,finish}=formDialog('studio-episode-dialog','添加分集');
     formField(form,'分集名称','name',{value:pending.name});formField(form,'显示顺序','position',{type:'number',value:pending.position??Math.max(0,...view.listing.episodes.map(e=>e.position??0))+1});
@@ -307,10 +315,10 @@ window.addEventListener('popstate',()=>{if(location.hash){boot();return;}try{go(
 window.addEventListener('hashchange',()=>{if(location.hash)boot();});
 window.addEventListener('resize',layout);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){mobileTree=mobileAgent=false;layout();}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'&&editor?.current){e.preventDefault();editor.saveVersion();}});
-document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||link.target==='_blank')return;e.preventDefault();guard().then(()=>{location.href=link.href;}).catch(error=>notice(error.message,true));});
+document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(!link||link.hasAttribute('download')||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||link.target==='_blank')return;e.preventDefault();guard().then(()=>{location.href=link.href;}).catch(error=>notice(error.message,true));});
 window.addEventListener('beforeunload',e=>{editor?.preserve();assistant?.preserve();if(editor?.unsettled||editor?.busy||assistant?.busy||formBusy){e.preventDefault();e.returnValue='';}});
 $('studio-export-buffer').onclick=()=>editor?.download();$('studio-reconnect').onclick=()=>boot();
-$('studio-new-project').onclick=()=>openProjectForm();$('studio-new-document').onclick=openDocumentForm;$('studio-new-episode').onclick=openEpisodeForm;$('studio-organize').onclick=openOrganization;
+$('studio-new-project').onclick=()=>openProjectForm();$('studio-new-document').onclick=openDocumentForm;$('studio-import-document').onclick=importFile;$('studio-new-episode').onclick=openEpisodeForm;$('studio-organize').onclick=openOrganization;
 // Session checks do not read model catalogs or dispatch work. Keep the reader
 // DOM and scroll position while observing access changes.
 setInterval(async()=>{

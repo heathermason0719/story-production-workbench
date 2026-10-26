@@ -1,0 +1,10 @@
+{
+  "gates": {
+    "exportReimportBasicStructure": true,
+    "independentWordParagraphsAndBlankLines": true,
+    "unsupportedContentExplicitlyRejected": true,
+    "trailingDialogueBreak": true
+  },
+  "modelCalls": 0,
+  "passed": true
+}

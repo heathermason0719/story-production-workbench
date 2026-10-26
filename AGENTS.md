@@ -28,7 +28,12 @@ browser使用临时合成Core和独立Chrome，故障注入覆盖慢响应、会
 npm run build:editor
 node --test tests/editor-format.test.mjs tests/studio-editor.test.mjs tests/writing-client.test.mjs
 node docs/evidence/u2/editor-browser.mjs <tmp/u2/editor/内的新结果目录>
+node --test tests/document-files.test.mjs tests/document-files-client.test.mjs
+node docs/evidence/u2/file-conversion.mjs <tmp/u2/editor/内的新结果目录>
+node docs/evidence/u2/file-browser.mjs <tmp/u2/内的新短路径结果目录>
 ```
+
+文件转换源码在 `web/document-files*.js`，同样纳入 `build:editor`。`file-conversion` 检查合成 OOXML 与独立构造的 Word 结构，`file-browser` 实际选择合成文件、取消/确认导入和下载准确草稿/历史版本；只用临时库与内存执行器。短路径用于 macOS Unix socket 长度限制，仍全部位于仓库 `tmp/u2/`。自动测试结束关闭自建服务和 Chrome，不新增持久体验包、预览入口或启动器；用户统一从原工作台验收。`check` 增查三个转换模块语法，仍不代替构建和浏览器验证。
 
 ## U2 编剧与双模式助手的验证
 
