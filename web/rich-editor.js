@@ -4,6 +4,7 @@ import MarkdownIt from 'markdown-it';
 import {editorExtensions,openMarkdown} from './editor-format.js';
 export {importDocumentFile,exportDocumentFile} from './document-files.js';
 export {openImportDialog,openExportDialog} from './document-files-ui.js';
+export {createStudioNotes,noteSelection} from './studio-notes.js';
 
 const readSchema=getSchema(editorExtensions());
 const safeMarkdown=new MarkdownIt({html:false,linkify:false,breaks:true});
@@ -21,10 +22,10 @@ export function renderComparison(target,text,other){
  for(const [i,block]of [...target.children].entries())if(block.outerHTML!==reference.children[i]?.outerHTML)block.classList.add('different');
 }
 
-export function createRichEditor({element:host,toolbar,text,onChange,onCount,onZoom,fontSize=16,notify,position,onPosition=()=>{}}){
+export function createRichEditor({element:host,toolbar,text,onChange,onCount,onZoom,fontSize=16,notify,position,onPosition=()=>{},idPrefix='studio',label='文稿正文'}){
  let opened,alive=true,editable=true,compositionTimer,ready=false;
  const instance=new Editor({element:host,extensions:editorExtensions(),injectCSS:false,content:'',
-   editorProps:{attributes:{'aria-label':'文稿正文',role:'textbox','aria-multiline':'true',spellcheck:'false'},
+   editorProps:{attributes:{'aria-label':label,role:'textbox','aria-multiline':'true',spellcheck:'false'},
      clipboardTextParser:(text,_context,_plain,view)=>{const parsed=openMarkdown(text,view.state.schema);if(parsed.editable)return Slice.maxOpen(parsed.doc.content);const content=[];for(const [i,line]of text.replace(/\r\n?/g,'\n').split('\n').entries()){if(i)content.push(view.state.schema.nodes.hardBreak.create());if(line)content.push(view.state.schema.text(line));}return Slice.maxOpen(Fragment.from(view.state.schema.nodes.paragraph.create(null,content)));},
      // The schema limits pasted HTML to supported nodes; never fetch media.
      transformPastedHTML:html=>{const d=new DOMParser().parseFromString(html,'text/html');if(d.querySelector('img,table,iframe,object,video,audio')){notify('粘贴内容中的图片或表格暂不支持；请保留原文件。这里只粘贴可编辑文字。',true);}for(const n of d.querySelectorAll('script,style,iframe,object,img,video,audio'))n.remove();return d.body.innerHTML;},
@@ -32,14 +33,15 @@ export function createRichEditor({element:host,toolbar,text,onChange,onCount,onZ
    onUpdate:()=>publish(),onSelectionUpdate:()=>refresh(false)});
  opened=openMarkdown(text,instance.schema);
  if(!opened.editable){instance.destroy();host.append(element('p',opened.reason,{class:'studio-inline-notice'}),element('pre',text,{class:'studio-preserved-text',tabindex:'0'}));onCount(Array.from(text).length,0);return {editable:false,setEditable(){},focus(){host.focus();},get composing(){return false;},destroy(){alive=false;}};}
- instance.commands.setContent(opened.doc,{emitUpdate:false});
- const buttons=[],format=element('select',undefined,{'aria-label':'正文或标题',id:'studio-text-style'});
+ // Loading the saved document is the undo baseline, never a user edit.
+ instance.chain().setContent(opened.doc,{emitUpdate:false}).command(({tr})=>{tr.setMeta('addToHistory',false);return true;}).run();
+ const buttons=[],format=element('select',undefined,{'aria-label':'正文或标题',id:idPrefix+'-text-style'});
  for(const [value,label]of [['0','正文'],...Array.from({length:6},(_,i)=>[String(i+1),'标题 '+(i+1)])])format.append(element('option',label,{value}));
  format.onchange=()=>{const chain=instance.chain().focus();Number(format.value)?chain.setHeading({level:Number(format.value)}).run():chain.setParagraph().run();};toolbar.append(format);
- function tool(name,label,command,active){const b=element('button',label,{type:'button',class:'btn btn-sm btn-secondary',id:'studio-format-'+name,title:label,'aria-label':label});b.onmousedown=e=>e.preventDefault();b.onclick=()=>command(instance.chain().focus()).run();toolbar.append(b);buttons.push({b,active});}
+ function tool(name,label,command,active){const b=element('button',label,{type:'button',class:'btn btn-sm btn-secondary',id:idPrefix+'-format-'+name,title:label,'aria-label':label});b.onmousedown=e=>e.preventDefault();b.onclick=()=>command(instance.chain().focus()).run();toolbar.append(b);buttons.push({b,active});}
  tool('bold','粗体',c=>c.toggleBold(),'bold');tool('italic','斜体',c=>c.toggleItalic(),'italic');tool('strike','删除线',c=>c.toggleStrike(),'strike');
  tool('bullet','无序列表',c=>c.toggleBulletList(),'bulletList');tool('ordered','有序列表',c=>c.toggleOrderedList(),'orderedList');tool('quote','引用',c=>c.toggleBlockquote(),'blockquote');tool('undo','撤销',c=>c.undo());tool('redo','重做',c=>c.redo());
- const zoom=element('select',undefined,{'aria-label':'显示字号',id:'studio-editor-zoom'});
+ const zoom=element('select',undefined,{'aria-label':'显示字号',id:idPrefix+'-editor-zoom'});
  for(const size of [14,16,18,20,24])zoom.append(element('option',size+' px',{value:String(size)}));zoom.value=String(fontSize);host.style.fontSize=fontSize+'px';
  zoom.onchange=()=>{host.style.fontSize=zoom.value+'px';onZoom(Number(zoom.value));};toolbar.append(zoom);
  const outline=element('details',undefined,{class:'studio-editor-outline'}),menu=element('nav',undefined,{'aria-label':'当前草稿目录'});outline.append(element('summary','目录'),menu);toolbar.append(outline);

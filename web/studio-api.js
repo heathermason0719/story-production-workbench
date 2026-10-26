@@ -5,12 +5,13 @@ const fail=code=>{throw Object.assign(Error(code),{code});};
 const actions=new Set(['inspectSession','listProjects','listDocuments','readDocument','readReading','createProject','createEpisode','createDocument','orderEpisode','organizeDocument','saveDraft','retainVersion','renameRevision','forkFromRevision','prepareReview','answerReview','reviewOutcome','readWritingState','refreshWritingConfiguration','prepareWriting','startWriting','readWritingOutcome','takeoverWriting','recoverWriting','readDiscussionState','refreshDiscussionConfiguration','readDiscussion','prepareDiscussion','startDiscussion','recoverDiscussion','cancelDiscussion']);
 export function createStudioAdapter({fetchImpl=globalThis.fetch.bind(globalThis)}={}) {
   const writing=createWritingAdapter({fetchImpl});
+  const notes=async(action,input={})=>{if(!['status','pick','bind','list','read','capture','save','source','locate'].includes(action))fail('ACTION_NOT_ALLOWED');let data;try{data=await(await fetchImpl('/api/notes/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)})).json();}catch{fail('CONNECTION_UNCERTAIN');}if(!data.ok)fail(data.error.code);return data.result;};
   const navigation=async input=>{
     let data;try{data=await(await fetchImpl('/api/navigation',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)})).json();}
     catch{fail('CONNECTION_UNCERTAIN');}
     if(!data.ok)fail(data.error.code);return data.result;
   };
-  return Object.freeze({connect:writing.connect,session:()=>writing.invoke('inspectSession'),projects:()=>writing.invoke('listProjects'),catalog:navigation,action(method,input={}){if(!actions.has(method))fail('ACTION_NOT_ALLOWED');return writing.invoke(method,input);},async read(position){
+  return Object.freeze({notes,connect:writing.connect,session:()=>writing.invoke('inspectSession'),projects:()=>writing.invoke('listProjects'),catalog:navigation,action(method,input={}){if(!actions.has(method))fail('ACTION_NOT_ALLOWED');return writing.invoke(method,input);},async read(position){
     const {projectId,objectId,revisionId,directionId,episode}=position;
     const input={projectId};for(const [k,v]of Object.entries({objectId,revisionId,directionId,episode}))if(v)input[k]=v;
     const [catalog,listing]=await Promise.all([navigation(input),writing.invoke('listDocuments',{projectId})]);

@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-10-26T09:32:34.371Z",
+  "newModelCalls": 0,
+  "privateVaultReads": 0,
+  "oldPid": 77388,
+  "gates": {
+    "noActiveOrUncertainTasks": true,
+    "notesBackendAvailableWithoutVaultBinding": true,
+    "originalAddressIdentityFactsAndBlobsPreserved": true,
+    "currentResourcesLoaded": true
+  },
+  "projectCount": 9,
+  "origin": "http://127.0.0.1:49529",
+  "stopRequestedAt": "2026-10-26T09:32:34.525Z",
+  "newPid": 12826,
+  "assets": {
+    "web/studio.html": "67ca869db0820c5e83147379f70392a5a77e75b7662c9a768d29b19a75337584",
+    "web/studio.js": "a601e03af6729e727857c05d06bd63cb5fdecb73cf0b85c4559efd26d76d18a6",
+    "web/studio-assistant.js": "0ff099a4d5f4b0001c212226634b2071b93141330bf85e329161cc4a8240fcfa",
+    "web/studio.css": "a8f498dca2e73bb21a36a570d173cbbe43abc69429ef4bc4cbf58909c35dd109",
+    "web/editor.bundle.js": "d7b1bebec54a9a930072c82621831547a1f17c58d61c5255991aeec6b5ce832a"
+  },
+  "passed": true,
+  "finishedAt": "2026-10-26T09:32:35.241Z"
+}

@@ -67,6 +67,17 @@ UX重构的版本名由同库v20 `revision_names`持久保存，人工改名不�
 
 `打开统一工作台.command` / `studio:start` 只选择`/studio`，原`开始写作.command`仍进入`/write`；默认入口切换须单独明确授权。native-entry须本轮明确的本机交付准备授权，先检查无活跃任务，停旧宿主，为每个原作品创建并还原核验备份，再启动当前代码，只查看新旧作品选择页。v20核验原事实/字节保全和完整合法的名称元数据。它不打开文稿、不刷新账号目录、不发起模型；私有截图/详情留`tmp/u2/`，正式备份留`workspace-data/backups/`，公开只保存聚合结果。失败不覆盖备份或自动重跑未知副作用。
 
+## U2 创作笔记验证
+
+笔记通过同一受信宿主读取用户明确绑定的“工作台笔记”目录，仅访问成员关联文件；不扫描私人 Vault、不自动迁移原型笔记、不发起模型或把笔记自动加入材料。当前正文只有 Markdown 文件，本机私有元数据和未确认输入缓冲不构成第二份正文权威。按项目与随手灵感分目录，保存前核对外部修改；不承诺双端实时协作。测试新建文件仅在仓库 `tmp/u2/notes/`，用完关闭测试宿主与独立 Chrome，不提供持久测试入口。
+
+```sh
+node --test tests/notes.test.mjs tests/note-source.test.mjs tests/workspace-notes.test.mjs
+node docs/evidence/u2/notes-browser.mjs <tmp/u2/notes/内的新结果目录>
+```
+
+`notes-browser` 使用内存合成账号、持久合成讨论及独立合成 Vault，目录选择返回值在该自动测试中注入取消/失败/合成路径；不能据此宣称原生系统弹窗、真人输入法或实际 Obsidian 应用已验收。原生弹窗与真人体验另记结果。`check` 包含笔记模块语法检查，仍不是 lint 或行为验证。相关编辑/助手/权限与轻量核心 smoke 按本次改动选择，不重复无关历史压力。
+
 ## AR-01 写作入口与验证
 
 日常入口为根目录 `开始写作.command` / `停止写作.command`，启动既有 Node v22.23.2，动态发现已安装兼容 Codex CLI，Chrome 打开 `/write`；创作者在界面选择主/副账号、实际模型目录及推理档位。持久作品库在忽略的 `workspace-data/library/`；本机成员、启动 socket、账户绑定与客户端状态在 `workspace-data/private/`，备份在 `workspace-data/backups/`。不把这些私有配置或内容提交到 Git。合成验收运行物统一在 `tmp/ar01/`，可共享的脚本、结果及截图在 `docs/evidence/ar01/s0/`～`s4/`，失败记录不覆盖。

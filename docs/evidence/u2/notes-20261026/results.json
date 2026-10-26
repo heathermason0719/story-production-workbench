@@ -1,0 +1,36 @@
+{
+  "gates": {
+    "cancelAndPickerFailureNoFiles": true,
+    "freeNoteRealFile": true,
+    "openZoomAndSyntheticCompositionNoWrites": true,
+    "externalChangePreservesBoth": true,
+    "searchAndThemes": true,
+    "exactFormattedExcerptAndInspirationSource": true,
+    "wholeReplyKeepsMarkdown": true,
+    "duplicateAndReturnToSource": true,
+    "unconfirmedReopenAndUndoRedo": true,
+    "explicitFileRelocation": true
+  },
+  "realModelCalls": 0,
+  "privateVaultReads": 0,
+  "pending": [
+    "真人中文输入法及连续写作",
+    "用户实际 Vault 目录选择与 Obsidian 应用往返"
+  ],
+  "sourceSha256": {
+    "src/note-files.mjs": "b3ef2e70f10b4dd431e5df12c2147ca19abcaddc01d74adc46cbb636cf1ccb52",
+    "src/note-picker.mjs": "e297360d98fc9110d35b382b9d916eabb4c9b78d3b76e758b6eb2a23845f8e66",
+    "src/note-source.mjs": "6813cc1f36cd94e25d070fa4574be8c592aa352db752d3e1cf56593408bcb4d4",
+    "src/workspace-notes.mjs": "4ddd4eff815e12648011642c390ee7d5ef8d4659f96303a9b0deb95431f4e1ee",
+    "src/workspace.mjs": "096312a244e71f460cc2bbdba2e4750d93f0d78302711c195a69a0e0b6bbac01",
+    "src/writer-host.mjs": "190db1dd2a19325df5c6184f8815538e462987406d6edd2be7803b3666340936",
+    "web/studio-notes.js": "2965646c237ad188833d49d5a96f43e1df62ae3c2822916d32304c2b1d47abcd",
+    "web/rich-editor.js": "ce952e8b10b278b0e1feabd543366c6393415ab0d3b697aa5039f9d1df4f3897",
+    "web/studio-assistant.js": "0ff099a4d5f4b0001c212226634b2071b93141330bf85e329161cc4a8240fcfa",
+    "web/studio.js": "a601e03af6729e727857c05d06bd63cb5fdecb73cf0b85c4559efd26d76d18a6",
+    "web/studio.css": "a8f498dca2e73bb21a36a570d173cbbe43abc69429ef4bc4cbf58909c35dd109",
+    "web/editor.bundle.js": "d7b1bebec54a9a930072c82621831547a1f17c58d61c5255991aeec6b5ce832a"
+  },
+  "passed": true,
+  "unchangedSource": true
+}

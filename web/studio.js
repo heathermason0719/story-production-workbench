@@ -1,4 +1,4 @@
-import {createRichEditor,renderDocument,renderComparison,openImportDialog,openExportDialog} from './editor.bundle.js';
+import {createRichEditor,renderDocument,renderComparison,openImportDialog,openExportDialog,createStudioNotes} from './editor.bundle.js';
 // Layout, theme, project cards, reader composition and splitter motion adapted
 // from Screenwriter Workbench 1.8.8 (Leo + Claude, package-declared MIT).
 // See docs/evidence/u1/reuse.json. Donor API/controllers are never loaded.
@@ -18,7 +18,7 @@ const md=window.markdownit({html:false,linkify:false,breaks:false});
 // Viewing local prose never fetches remote media embedded in Markdown.
 md.renderer.rules.image=(tokens,i)=>md.utils.escapeHtml('[图片：'+tokens[i].content+']');
 let session,projects=[],preferences,bootEpoch=0,requestPosition={},routes=new Map();
-let client,editor,assistant,formBusy=false;
+let client,editor,assistant,notes,formBusy=false;
 let outlineEvents;
 let mobileTree=false,mobileAgent=false,rawMode=false,fontSize=16;
 const narrow=()=>matchMedia('(max-width:760px)').matches;
@@ -233,9 +233,11 @@ async function boot({restore=true}={}){
     if(location.hash){const access=location.hash.slice(1);history.replaceState(null,'',location.pathname+location.search);await api.connect(access);}
     const [identity,items]=await Promise.all([api.session(),api.projects()]);if(ticket!==bootEpoch)return;
     session=identity;projects=items;preferences=readPreferences(localStorage,identity.actorId);routes=new Map();layout();
-    client=createWritingClient({actorId:identity.actorId,storage:localStorage,invoke:(method,input)=>api.action(method,input),onStorageError:()=>notice('浏览器暂时无法保留未确认输入，请下载本页文字。',true)});
+    notes?.destroy();
+    client=createWritingClient({actorId:identity.actorId,storage:localStorage,invoke:(method,input)=>method.startsWith('notes:')?api.notes(method.slice(6),input):api.action(method,input),onStorageError:()=>notice('浏览器暂时无法保留未确认输入，请下载本页文字。',true)});
     editor=createStudioEditor({client,createRichEditor,renderDocument,renderComparison,openExportDialog,notify:notice,navigate:position=>go(position,{historyMode:'replaceState'})});
-    assistant=createStudioAssistant({root:$('studio-assistant'),client,editor,notify:notice,readCatalog:api.catalog,openCandidate:async revisionId=>{await editor.flush();editor.compareNext();await go({...state.current.position,revisionId},{historyMode:'replaceState'});}});
+    notes=createStudioNotes({client,request:api.notes,getProject:()=>state.current.view?.catalog.project??null,createRichEditor,renderDocument,notify:notice,onSource:async source=>{await go({projectId:source.projectId,objectId:source.objectId??undefined,panel:'overview'},{historyMode:'replaceState'});await assistant.openNoteSource(source);}});
+    assistant=createStudioAssistant({root:$('studio-assistant'),client,editor,notify:notice,readCatalog:api.catalog,onNote:source=>notes.capture(source),openCandidate:async revisionId=>{await editor.flush();editor.compareNext();await go({...state.current.position,revisionId},{historyMode:'replaceState'});}});
     $('studio-expired').hidden=true;
     $('member-name').textContent=items[0]?.member.name??'本机成员';
     const position=initial.projectId?initial:restore&&preferences.last?preferences.last:initial;
@@ -316,7 +318,8 @@ window.addEventListener('hashchange',()=>{if(location.hash)boot();});
 window.addEventListener('resize',layout);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){mobileTree=mobileAgent=false;layout();}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'&&editor?.current){e.preventDefault();editor.saveVersion();}});
 document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(!link||link.hasAttribute('download')||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||link.target==='_blank')return;e.preventDefault();guard().then(()=>{location.href=link.href;}).catch(error=>notice(error.message,true));});
-window.addEventListener('beforeunload',e=>{editor?.preserve();assistant?.preserve();if(editor?.unsettled||editor?.busy||assistant?.busy||formBusy){e.preventDefault();e.returnValue='';}});
+window.addEventListener('beforeunload',e=>{editor?.preserve();assistant?.preserve();notes?.preserve();if(notes?.unsettled||editor?.unsettled||editor?.busy||assistant?.busy||formBusy){e.preventDefault();e.returnValue='';}});
+$('studio-notes-open').onclick=()=>notes?.open();
 $('studio-export-buffer').onclick=()=>editor?.download();$('studio-reconnect').onclick=()=>boot();
 $('studio-new-project').onclick=()=>openProjectForm();$('studio-new-document').onclick=openDocumentForm;$('studio-import-document').onclick=importFile;$('studio-new-episode').onclick=openEpisodeForm;$('studio-organize').onclick=openOrganization;
 // Session checks do not read model catalogs or dispatch work. Keep the reader

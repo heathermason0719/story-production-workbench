@@ -14,6 +14,8 @@ import { workspaceNavigation } from './workspace-navigation.mjs';
 import { workspaceMaterials } from './workspace-materials.mjs';
 import { createWritingService } from './writing-service.mjs';
 import { createDiscussionService } from './discussion-service.mjs';
+import {workspaceNotes} from './workspace-notes.mjs';
+import {join} from 'node:path';
 
 export { readWorkspacePolicy } from './workspace-policy.mjs';
 import { validatePolicy } from './workspace-policy.mjs';
@@ -28,6 +30,7 @@ const resources={
   '/studio.css':['../web/studio.css','text/css; charset=utf-8'],
   '/studio-editor.js':['../web/studio-editor.js','text/javascript; charset=utf-8'],
   '/studio-assistant.js':['../web/studio-assistant.js','text/javascript; charset=utf-8'],
+  '/studio-notes.js':['../web/studio-notes.js','text/javascript; charset=utf-8'],
   '/studio-presentation.js':['../web/studio-presentation.js','text/javascript; charset=utf-8'],
   '/writing-client.js':['../web/writing-client.js','text/javascript; charset=utf-8'],
   '/write':['../web/writing.html','text/html; charset=utf-8'],
@@ -67,7 +70,7 @@ for(const file of ['reset.css','layout.css','project-picker.css','workbench.css'
 
 // Operator-launched local member-capability host. No arbitrary command, actor,
 // filesystem, SQL, session-minting or approval-token route is exposed.
-export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reentryLifetimeMs=5*60*1000,provisioning,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,discussionQualification,listenPort=0}) {
+export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reentryLifetimeMs=5*60*1000,provisioning,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,discussionQualification,listenPort=0,notesDirectory=join(root,'.workbench-notes'),notePicker}) {
   if(!Number.isSafeInteger(listenPort)||listenPort<0||listenPort>65535)fail('INVALID_WORKSPACE_PORT');
   if(!Number.isSafeInteger(reentryLifetimeMs)||reentryLifetimeMs<1||reentryLifetimeMs>5*60*1000)fail('INVALID_WORKSPACE_POLICY');
   const actorIds=validatePolicy(policy,{provisioningActorId:provisioning?.owner.actorId});policy=structuredClone(policy);
@@ -96,6 +99,7 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reen
   const materials=workspaceMaterials(core);
   const writingService=createWritingService({core,runtime:writingRuntime,...(writingStart?{start:writingStart}:{})});
   const discussionService=createDiscussionService({core,runtime:discussionRuntime,...(discussionStart?{start:discussionStart}:{}),...(discussionRecover?{recover:discussionRecover}:{}),...(discussionQualification?{qualification:discussionQualification}:{})});
+  const notes=workspaceNotes({core,directory:notesDirectory,...(notePicker?{picker:notePicker}:{})});
   const application=createWorkspaceApplication({core,writingService,discussionService,reviewHost:(e,confirm)=>new Core(root,{members:e.members,confirm}),
     ...(provisioning?{provisionProject:(request,actorId)=>{
       const result=provisioning.create(request,actorId),project=provisioning.projects().find(p=>p.projectId===result.projectId);
@@ -120,6 +124,7 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reen
     if(path==='/api/v1')return application.invoke(identity.context,p);
     if(Object.hasOwn(writingRoutes,path))return invoke(writingRoutes[path],p);
     const entry=()=>application.authorizedEntry(identity.context,p.projectId);
+    if(path.startsWith('/api/notes/'))return notes.api(path.slice('/api/notes/'.length),p,identity,projectId=>application.authorizedEntry(identity.context,projectId));
     if(path==='/api/navigation')return navigation.api(path,p,entry());
     if(path.startsWith('/api/material-'))return materials.api(path,p,entry(),input=>invoke('reviewOutcome',input));
     if(path.startsWith('/api/reuse-'))return reuse.api(path,p,entry());

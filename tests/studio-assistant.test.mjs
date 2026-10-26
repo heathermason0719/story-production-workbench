@@ -149,3 +149,18 @@ test('reentry restores usable presentation controls while preserving execution p
   for(const id of ['assistant-history-toggle','assistant-configuration-toggle','assistant-materials-toggle'])assert.equal(dom.get(id).disabled,false);
   assert.equal(dom.get('assistant-send').disabled,true);assert.equal(dom.get('assistant-account').disabled,true);
 });
+
+test('returning from a note preserves unsent writing and restores the source discussion account without sending',async t=>{
+  const alternate={...account,id:'alt',accountHash:'alternate-account'},selection={...input.selection,accountId:'alt',accountHash:'alternate-account'},thread={threadId:'source-thread',selection,title:'原讨论'};
+  const {dom,client,assistant,calls}=mountedAssistant(t,{invoke:async method=>{
+    if(method==='readDiscussionState')return {enabled:true,mode:'synthetic',accounts:[account,alternate],threads:[thread],activeTurnIds:[]};
+    if(method==='readWritingState')return {enabled:true,mode:'mock',accounts:[account,alternate],control:{version:1},runs:[],activeRunIds:[]};
+    if(method==='readDiscussion')return {thread,turns:[]};
+  }});
+  await assistant.mount(assistantView());dom.get('assistant-mode-writing').onclick();dom.get('assistant-instruction').value='尚未发送的写作想法';
+  await assistant.openNoteSource({projectId:'project-a',objectId:'document-a',threadId:'source-thread',turnId:'source-turn'});
+  assert.equal(client.get('assistant-instruction/writing/project-a/document-a'),'尚未发送的写作想法');
+  assert.equal(client.get('codex-selection').accountHash,'alternate-account');
+  assert.equal(client.get('discussion-thread/project-a/document-a/alternate-account'),'source-thread');
+  assert.equal(calls.filter(c=>/^(prepare|start)/.test(c.method)).length,0);
+});

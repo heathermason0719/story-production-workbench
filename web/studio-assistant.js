@@ -1,5 +1,6 @@
 import {createMaterialSelection,uncertain} from './writing-client.js';
 import {versionName,orderedVersions,configurationLabel,accountName,effortName,isSendShortcut,previewText,renderProse} from './studio-presentation.js';
+import {noteSelection} from './editor.bundle.js';
 
 const terminal=status=>['completed','failed','interrupted'].includes(status);
 const discussionKey=p=>'discussion/'+p.projectId+'/'+(p.objectId??'project');
@@ -51,7 +52,7 @@ const knownWritingOutcome=outcome=>!!outcome.run.workItems.length&&outcome.run.w
 const sameChoice=(a,b)=>!!a&&!!b&&['accountId','accountHash','cliVersion','executableHash','codeModeHostHash','model','reasoningEffort'].every(k=>a[k]===b[k]);
 const dateLabel=value=>value?new Date(value).toLocaleDateString('zh-CN',{month:'short',day:'numeric'}):'';
 
-export function createStudioAssistant({root,client,editor,notify,openCandidate,readCatalog}){
+export function createStudioAssistant({root,client,editor,notify,openCandidate,readCatalog,onNote=()=>{}}){
   let view=null,epoch=0,busy=false,writing=null,discussion=null,transcript=null,selectedThread=null,mode='discussion',accounts=[],materials=[],materialChoice=null,renderedAccounts='';
   let activeRunId=null,refreshSequence=0,transcriptSignature='',writingSignature='',threadSignature='',scrollToLatest=false,pendingScroll=null,openPanel=null;
   const requests=createAssistantRequests(client),invoke=client.invoke;
@@ -187,7 +188,10 @@ export function createStudioAssistant({root,client,editor,notify,openCandidate,r
       const item=el('article',undefined,{class:'studio-discussion-turn','data-turn-id':turn.turnId,'data-turn-status':turn.status,'aria-label':'第 '+turn.sequence+' 轮讨论'});
       item.append(el('div',turn.instruction,{class:'studio-user-message'}));
       const reply=el('div',undefined,{class:'studio-assistant-message'});reply.append(el('span','✦ 创作助手',{class:'studio-message-author'}));
-      if(turn.assistantText){const prose=el('div',undefined,{class:'studio-prose markdown-body','data-assistant-text':turn.turnId});renderProse(prose,turn.assistantText);reply.append(prose);}
+      if(turn.assistantText){const prose=el('div',undefined,{class:'studio-prose markdown-body','data-assistant-text':turn.turnId});renderProse(prose,turn.assistantText);reply.append(prose);
+        if(turn.status==='completed'){const source={...scope(),threadId:selectedThread,turnId:turn.turnId},tools=el('div',undefined,{class:'studio-message-note-tools'}),whole=el('button','存为笔记',{type:'button',class:'btn btn-sm btn-secondary','data-save-note':turn.turnId}),part=el('button','选段存为笔记',{type:'button',class:'btn btn-sm btn-secondary','data-save-note-selection':turn.turnId});part.hidden=true;let selection;
+          whole.onclick=()=>onNote(source);part.onmousedown=e=>e.preventDefault();part.onclick=()=>{if(selection)onNote({...source,selection});};const selected=()=>{selection=noteSelection(prose);part.hidden=!selection;};prose.onpointerup=selected;prose.onkeyup=selected;tools.append(whole,part);reply.append(tools);}
+      }
       if(turn.status!=='completed')reply.append(el('p',statusLabels[turn.status]??'回复待核对',{class:'studio-response-status','data-turn-status':turn.status}));
       const refs=turn.snapshot?.materials??turn.materials??[],evidence=el('details',undefined,{class:'studio-message-details'});evidence.append(el('summary',refs.length?'参考资料 · '+refs.length+'份':'本轮信息'),el('p',configurationLabel(transcript.thread.selection)));
       for(const m of refs){const doc=materials.find(d=>d.document.objectId===m.documentId),rev=doc?.revisions.find(r=>r.revisionId===m.revisionId);evidence.append(el('p',(m.documentName??doc?.document.name??'参考文稿')+' · '+versionName(rev)));}
@@ -333,5 +337,5 @@ export function createStudioAssistant({root,client,editor,notify,openCandidate,r
       return Promise.all(next.listing.documents.filter(d=>ids.has(d.objectId)).map(d=>invoke('readDocument',{projectId:next.position.projectId,objectId:d.objectId})));
     }).then(result=>{if(ticket===epoch){materials=result;renderMaterials();}});
     const results=await Promise.allSettled([refresh(),materialTask]);if(ticket===epoch&&results[1].status==='rejected')$('assistant-materials').append(el('p','资料暂时读取不完整，请重新读取作品。',{class:'studio-help'}));
-  },refresh,get busy(){return busy;},clear(){preserveInstruction();epoch++;view=null;writing=discussion=transcript=null;busy=false;closePanel();control();},preserve:preserveInstruction};
+  },async openNoteSource(source){if(!view||scope().projectId!==source.projectId||scope().objectId!==source.objectId)return;setMode('discussion');await chooseThread(source.threadId);root.querySelector('[data-turn-id="'+source.turnId+'"]')?.scrollIntoView({block:'center'});},refresh,get busy(){return busy;},clear(){preserveInstruction();epoch++;view=null;writing=discussion=transcript=null;busy=false;closePanel();control();},preserve:preserveInstruction};
 }
