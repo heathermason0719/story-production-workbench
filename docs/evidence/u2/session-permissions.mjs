@@ -1,3 +1,4 @@
+import {fillStudioEditor} from './ui-actions.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync,writeFileSync,readFileSync,symlinkSync,unlinkSync,existsSync,readdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
@@ -32,7 +33,7 @@ try{
  chrome=await browser();const u=new URL(host.host.reenterConnected(host.owner.actorId).url);u.pathname='/studio';u.search=new URLSearchParams({project:work.projectId,object:work.targetId,panel:'script'});
  page=await chrome.page(u.href);await wait("document.body?.dataset.status==='ready' && !!document.querySelector('#studio-editor')");
  Date.now=()=>now()+31*60000;stage='past-original-deadline';
- await page.fill('#studio-editor','# 合成文稿\n\n超过原三十分钟后继续编辑并保存。');await page.click('#studio-save-draft');await wait("document.querySelector('#studio-save-state').dataset.state==='saved'");
+ await fillStudioEditor(page,'# 合成文稿\n\n超过原三十分钟后继续编辑并保存。');await page.click('#studio-save-draft');await wait("document.querySelector('#studio-save-state').dataset.state==='saved'");
  await saveVersion(page,'持续会话保存稿');await wait("!!document.querySelector('#studio-retain-version') && !document.querySelector('#studio-retain-version').disabled");
  await page.click('#studio-mode-compare');
  for(const action of ['approveRevision','adoptRevision']){await page.click('#studio-'+action);await wait("!!document.querySelector('#studio-review-dialog')?.open");await page.click('#studio-confirm-review');await wait("!document.querySelector('#studio-review-dialog')");}

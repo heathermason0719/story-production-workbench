@@ -1,0 +1,48 @@
+import MarkdownIt from 'markdown-it';
+import {MarkdownParser,MarkdownSerializer,defaultMarkdownSerializer} from 'prosemirror-markdown';
+import StarterKit from '@tiptap/starter-kit';
+
+export const editorExtensions=()=>[StarterKit.configure({underline:false,trailingNode:false,link:{openOnClick:false,autolink:false}})];
+const markdown=new MarkdownIt({html:true,linkify:false});
+const tokens={paragraph:{block:'paragraph'},heading:{block:'heading',getAttrs:t=>({level:Number(t.tag.slice(1))})},blockquote:{block:'blockquote'},bullet_list:{block:'bulletList'},ordered_list:{block:'orderedList',getAttrs:t=>({start:Number(t.attrGet('start'))||1})},list_item:{block:'listItem'},hardbreak:{node:'hardBreak'},em:{mark:'italic'},strong:{mark:'bold'},s:{mark:'strike'},link:{mark:'link',getAttrs:t=>({href:t.attrGet('href'),title:t.attrGet('title')})},code_inline:{mark:'code'},code_block:{block:'codeBlock'},fence:{block:'codeBlock',getAttrs:t=>({language:t.info||null})},hr:{node:'horizontalRule'}};
+const base=defaultMarkdownSerializer;
+const serializer=new MarkdownSerializer({...base.nodes,hardBreak:base.nodes.hard_break,codeBlock:base.nodes.code_block,horizontalRule:base.nodes.horizontal_rule,bulletList:base.nodes.bullet_list,orderedList:(s,n)=>{const start=n.attrs.start??1;s.renderList(n,' '.repeat(String(start+n.childCount-1).length+2),i=>(start+i)+'. ');},listItem:base.nodes.list_item},{bold:base.marks.strong,italic:base.marks.em,strike:{open:'~~',close:'~~',mixable:true,expelEnclosingWhitespace:true},link:base.marks.link,code:base.marks.code},{hardBreakNodeName:'hardBreak',escapeExtraCharacters:/~/g});
+
+tokens.softbreak={node:'hardBreak'};
+serializer.nodes.hardBreak=s=>s.write('\n');
+serializer.nodes.text=(s,n)=>{s.atBlockStart=s.atBlockStart||s.atBlank();base.nodes.text(s,n);};
+serializer.nodes.codeBlock=(s,n)=>base.nodes.code_block(s,{...n,attrs:{params:n.attrs.language},textContent:n.textContent});
+
+// Markdown-it owns grammar and source ranges. Empty paragraphs account for
+// extra blank lines; ProseMirror owns all editing. Retain unchanged block
+// source so editing one paragraph does not normalize its neighbours.
+export function openMarkdown(text,schema){
+  try{
+    const normalized=text.replace(/\r\n?/g,'\n'),lines=normalized.split('\n'),all=markdown.parse(normalized,{});
+    const parser=new MarkdownParser(schema,{parse:(_,env)=>env.tokens},tokens),nodes=[],originals=new WeakMap();
+    let end=0,suffix='';
+    const blanks=n=>{for(let i=0;i<n;i++)nodes.push(schema.nodes.paragraph.create());};
+    for(let i=0;i<all.length;){
+      const first=all[i];if(first.level!==0||!first.map)throw Error('unmapped content');
+      const [from,mappedEnd]=first.map;let to=mappedEnd;
+      while(to>from&&!lines[to-1].trim())to--;
+      const gap=lines.slice(end,from);
+      if(gap.some(line=>line.trim()))throw Error('unrepresented source');
+      blanks(Math.max(0,gap.length-(nodes.length?1:0)));
+      let j=i+1;if(first.nesting===1)while(j<all.length&&!(all[j].level===0&&all[j].nesting===-1))j++;
+      if(first.nesting===1)j++;
+      const block=parser.parse('',{tokens:all.slice(i,j)}).firstChild;
+      nodes.push(block);originals.set(block,lines.slice(from,to).join('\n'));end=to;i=j;
+    }
+    const rest=lines.slice(end);if(rest.some(line=>line.trim()))throw Error('unrepresented source');
+    if(!nodes.length)blanks(lines.length);
+    else {blanks(Math.max(0,rest.length-1));if(rest.length===1)suffix='\n';}
+    const doc=schema.nodes.doc.create(null,nodes);
+    return {editable:true,doc,serialize(next){
+      if(next.eq(doc))return text;
+      let output='',previous=null;
+      next.forEach(node=>{if(previous)output+=previous.type.name==='paragraph'&&!previous.content.size?'\n':'\n\n';output+=originals.get(node)??serializer.serialize(schema.nodes.doc.create(null,[node]),{tightLists:true});previous=node;});
+      return output+(previous?.content.size?suffix:'');
+    }};
+  }catch{return {editable:false,text,reason:'这份文稿含有暂时无法安全编辑的格式。原文已保留，可复制、查看历史或下载。'};}
+}

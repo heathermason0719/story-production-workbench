@@ -49,7 +49,7 @@ async function mountedConflict(t,{loseFirstForkReply=false}={}){
   const client=createWritingClient({actorId:s.members[0].actorId,storage:storage(),invoke});
   const mount=async position=>{const current=await calls[0]('readDocument',scope);dom.reset();editor.mount({position,catalog:{project:current.project,actions},document:current,listing:{documents:[current.document]}});};
   const navigate=async position=>{await editor.flush();editor.unmount();await mount(position);};
-  editor=createStudioEditor({client,notify:(text)=>messages.push(text),navigate});t.after(()=>editor.unmount());
+  editor=createStudioEditor({client,createRichEditor:()=>({editable:true,setEditable(){},focus(){},destroy(){}}),renderDocument:(node,text)=>{node.textContent=text;},renderComparison:(node,text)=>{node.textContent=text;},notify:(text)=>messages.push(text),navigate});t.after(()=>editor.unmount());
   await mount({...scope,directionId:s.branch,revisionId:other.revisionId});
   return {...s,scope,first,other,ownText,conflict,dom,editor,client,calls,messages,forkCalls,navigate,get createdFork(){return createdFork;}};
 }
@@ -66,7 +66,7 @@ test('mounted conflict recovery saves its full text in the new direction and can
 
 test('replaying an accepted conflict fork cannot overwrite a newer human draft in that direction',async t=>{
   const s=await mountedConflict(t,{loseFirstForkReply:true});await s.dom.get('studio-conflict-fork-'+s.conflict.recoveryId).onclick();
-  assert.ok(s.messages.includes('lost accepted fork response'));const branchId=s.createdFork.branchId,laterText='同一成员随后亲自写下的新草稿，必须保留。';
+  assert.ok(s.messages.some(text=>text.includes('重试核对原结果')));const branchId=s.createdFork.branchId,laterText='同一成员随后亲自写下的新草稿，必须保留。';
   const created=await s.calls[0]('readDocument',s.scope),draft=created.directions.find(d=>d.branchId===branchId).draft;
   await s.calls[0]('saveDraft',{...s.scope,commandId:newId(),branchId,baseRevisionId:draft.baseRevisionId,expectedDraftVersion:draft.version,text:laterText});
   await s.dom.get('studio-conflict-fork-'+s.conflict.recoveryId).onclick();assert.deepEqual(s.forkCalls[1],s.forkCalls[0]);assert.equal(s.editor.current.branchId,branchId);

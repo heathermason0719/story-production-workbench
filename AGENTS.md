@@ -20,6 +20,16 @@ node docs/evidence/u1/native.mjs <tmp/u1/内的新私有结果目录> --native [
 
 browser使用临时合成Core和独立Chrome，故障注入覆盖慢响应、会话重入与隔离，不调用模型；reference-server只复制已隔离模拟器和原版前端到新目录，不启动供体后端。native须当前授权，读取本机既有作品、正文和运行状态并核对事实/字节不变；截图与明细仅写忽略的`tmp/u1/`，`--open`另在真实Chrome打开已有工作台并保留服务。新增script不授权真实调用、新建作品或将私有明细提交。Chrome宿主权限要求同既有验收；check仅增加三份新客户端模块语法检查。相关回归与smoke依U1合同，不重复无关旧组合压力。
 
+## U2 富文本编辑器局部构建与验收
+
+编辑器源码在 `web/rich-editor.js`、`web/editor-format.js`，本地 Tiptap/ProseMirror 依赖由 `package-lock.json` 锁定。修改这两份源码后运行构建；`web/editor.bundle.js` 与完整 `web/editor.LICENSE.txt` 一起交付，运行不使用 CDN。供体 vendor 不改。下列浏览器验收只用隔离合成作品与内存执行器，运行目录必须是 `tmp/u2/editor/` 下的新目录；Chrome/localhost 需要宿主权限。粘贴及 composition 事件回归不等于真人输入法验收。
+
+```sh
+npm run build:editor
+node --test tests/editor-format.test.mjs tests/studio-editor.test.mjs tests/writing-client.test.mjs
+node docs/evidence/u2/editor-browser.mjs <tmp/u2/editor/内的新结果目录>
+```
+
 ## U2 编剧与双模式助手的验证
 
 本机权限现按[持续会话合同](docs/domain.md#u2-本机持续会话与操作权限)执行：可信会话无固定到期，人工人审不领取短期批准凭据；明确生成冻结本次范围和额度，不因成员有权限就允许Agent自行消费。`setMemberPermissions`只由受信宿主维护，撤销持久保存，不能暴露为HTTP/Agent工具。旧期限/重入证据保留历史结论，当前持续会话gate取代原定时踢出要求。 原`browser/lifecycle`及其他历史验收器的固定到期专项不是当前持续会话gate，复验本次权限改动使用`session-permissions.mjs`，不把旧定时踢出预期强加给新模型。

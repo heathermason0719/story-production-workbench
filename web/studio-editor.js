@@ -8,7 +8,7 @@ const button=(id,text,action)=>{const b=el('button',text,{id,class:'btn btn-sm b
 const option=(value,text)=>el('option',text,{value});
 const error=code=>Object.assign(Error(code),{code});
 
-export function createStudioEditor({client,notify,navigate}){
+export function createStudioEditor({client,notify,navigate,createRichEditor,renderDocument,renderComparison}){
   let view=null,generation=0,timer,busy=false,review=null,mode='read',nodes={},nextMode=null,naming=new AbortController();
   const nameDialog=options=>askName({...options,signal:naming.signal});
   const draft=createDraftController({client,onChange:renderStatus});
@@ -18,21 +18,22 @@ export function createStudioEditor({client,notify,navigate}){
   const current=ticket=>ticket===generation;
   function renderStatus(s=draft.current){
     if(!s||!nodes.status)return;
-    nodes.status.textContent=({saved:'已自动保存',saving:'正在保存…',unconfirmed:'正在编辑',conflict:'有另一份修改待核对'})[s.status];
-    nodes.status.dataset.state=s.status;nodes.count.textContent=Array.from(s.text).length+' 字';
-    if(nodes.editor&&nodes.editor.value!==s.text)nodes.editor.value=s.text;
     if(nodes.recovery)nodes.recovery.hidden=!s.needsReload;
+    if(nodes.rich?.editable===false){nodes.status.textContent='原文保留 · 只读';return;}
+    nodes.status.textContent=({saved:'已自动保存',saving:'正在保存…',unconfirmed:'正在编辑',conflict:'有另一份修改待核对'})[s.status];
+    nodes.status.dataset.state=s.status;
   }
   async function act(fn){
     if(busy)return;busy=true;controls();const ticket=generation;let destination;
-    try{destination=await fn();}catch(e){if(current(ticket))notify(e.message,true);}
+    try{destination=await fn();}catch(e){if(current(ticket))notify(['DRAFT_CONFLICT','HEAD_CONFLICT','DRAFT_BASE_CONFLICT'].includes(e.code)?'保存遇到另一份修改。本页文字已保留，请核对冲突全文，或下载本页文字。':'这次操作暂未完成。请重试核对原结果，或下载本页文字保留。',true);}
     finally{busy=false;controls();}
     if(destination&&current(ticket))await navigate(destination);
   }
   function controls(){
     if(!view)return;
     for(const b of nodes.actions??[])b.disabled=busy||!allowed(b.dataset.permission??'edit')||(b.dataset.needsRevision==='true'&&!nodes.right?.value);
-    if(nodes.editor)nodes.editor.readOnly=!allowed('edit');
+    nodes.rich?.setEditable(allowed('edit'));
+    for(const b of nodes.draftActions??[])b.disabled=busy||!allowed('edit')||!nodes.rich?.editable;
     for(const b of nodes.modeButtons??[])b.disabled=busy;
   }
   function showMode(which){
@@ -40,19 +41,19 @@ export function createStudioEditor({client,notify,navigate}){
     nodes.edit.hidden=which!=='edit';nodes.compare.hidden=which!=='compare';
     for(const n of nodes.reader)n.hidden=which!=='read'||(n.id==='studio-raw'?!nodes.sourceMode:n.id==='studio-reader'?nodes.sourceMode:n.classList.contains('studio-outline'));
     for(const b of nodes.modeButtons)b.setAttribute('aria-selected',String(b.dataset.mode===which));
-    if(which==='edit')nodes.editor.focus();
+    if(which==='edit')nodes.rich?.focus();
   }
   async function switchMode(which){if(draft.current.needsReload)draft.preserve();else await draft.flush();showMode(which);}
   function revisionLabel(r){return versionName(r)+(r.revisionId===view.document.state.selection?' · 已采用':'');}
   function comparison(){
     const left=view.document.revisions.find(r=>r.revisionId===nodes.left.value),right=view.document.revisions.find(r=>r.revisionId===nodes.right.value);
-    for(const [node,r,other]of [[nodes.leftText,left,right],[nodes.rightText,right,left]]){node.replaceChildren();const otherLines=other?.content.text.split('\n')??[];
-      for(const [i,line]of (r?.content.text.split('\n')??[]).entries())node.append(el('span',line||' ',{class:'studio-diff-line'+(line!==otherLines[i]?' different':'')}));}
+    for(const [node,r,other]of [[nodes.leftText,left,right],[nodes.rightText,right,left]])renderComparison(node,r?.content.text??'',other?.content.text??'');
+    nodes.diff.replaceChildren();const oldLines=left?.content.text.split('\n')??[];for(const [i,line]of (right?.content.text.split('\n')??[]).entries())nodes.diff.append(el('span',line||' ',{class:'studio-diff-line'+(line!==oldLines[i]?' different':'')}));
     nodes.sources.replaceChildren();if(right){nodes.sources.append(el('p',versionName(right)+' · '+(right.author?.name??(right.author?.kind==='human'?'人工保存':'助手来稿'))));
       for(const source of right.inputs??[])nodes.sources.append(el('p',(view.listing.documents.find(d=>d.objectId===source.objectId)?.name??'来源文稿')+' · '+versionName(view.document.revisions.find(r=>r.revisionId===source.revisionId)??view.document.revisionSources?.find(r=>r.revisionId===source.revisionId))));
       if(!right.inputs?.length)nodes.sources.append(el('p','这稿没有上游文字引用。'));}
     for(const decision of (view.document.reviews??[]).filter(d=>d.revisionId===right?.revisionId))nodes.sources.append(el('p',(labels[decision.action]??decision.action)+' · '+versionName(right)+' · '+decision.reason));
-    if(right){const technical=el('details');technical.append(el('summary','版本标识与来源明细'),el('pre',JSON.stringify({revisionId:right.revisionId,parents:right.parents,inputs:right.inputs},null,2),{class:'studio-technical'}));nodes.sources.append(technical);}
+
   }
   async function reconcileReview(){
     const ticket=generation,pending=client.get('review');if(!pending)return;
@@ -69,9 +70,10 @@ export function createStudioEditor({client,notify,navigate}){
     const confirm=button('studio-confirm-review','确认'+labels[action],()=>act(()=>answerReview(true))),cancel=button('studio-cancel-review','取消',()=>act(()=>answerReview(false)));
     const name=versionName(view.document.revisions.find(r=>r.revisionId===input.revisionId));
     const explanation={approveRevision:'批准表示你已审阅这稿。正式采用仍需另行确认。',adoptRevision:'采用后，这稿将用于正式阅读与后续制作。其他版本和工作草稿继续保留。',rejectRevision:'记录暂不使用的决定。这份稿件仍会保留。'};
-    content.append(el('h2',labels[action]+' · '+name),el('p',view.catalog.project.name+' / '+view.document.document.name),el('p',explanation[action]),el('pre',result.view.target.content.text,{id:'studio-review-text',class:'studio-full-text'}));
+    const reviewText=el('article',undefined,{id:'studio-review-text',class:'studio-full-text markdown-body'});renderDocument(reviewText,result.view.target.content.text);
+    content.append(el('h2',labels[action]+' · '+name),el('p',view.catalog.project.name+' / '+view.document.document.name),el('p',explanation[action]),reviewText);
     if(result.view.staleInputs.length)content.append(el('p','来源已变化；本次保留这稿当时使用的资料。'));
-    const evidence=el('details');evidence.append(el('summary','查看版本与来源标识'),el('pre',JSON.stringify({revisionId:input.revisionId,inputs:result.view.target.inputs},null,2),{class:'studio-technical'}));const actions=el('div',undefined,{class:'studio-dialog-actions'});actions.append(cancel,confirm);content.append(evidence,actions);dialog.append(content);document.body.append(dialog);
+    const actions=el('div',undefined,{class:'studio-dialog-actions'});actions.append(cancel,confirm);content.append(actions);dialog.append(content);document.body.append(dialog);
     review={...result,input,dialog,ticket};dialog.oncancel=e=>{e.preventDefault();act(()=>answerReview(false));};dialog.showModal();
   }
   async function answerReview(accept){
@@ -82,7 +84,7 @@ export function createStudioEditor({client,notify,navigate}){
     }catch(e){if(accept&&!uncertain(e))client.removeIf('review',pending);if(!accept&&['HUMAN_CONFIRMATION_DENIED','REVIEW_DECLINED'].includes(e.code))return;throw e;}
   }
   function download(text,name){const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),link=el('a');link.href=url;link.download=name+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  async function retainVersion(){await draft.flush();const s=draft.current,ticket=generation,pending=client.get('request/retain/'+s.key);
+  async function retainVersion(){if(nodes.rich?.editable===false)return;await draft.flush();const s=draft.current,ticket=generation,pending=client.get('request/retain/'+s.key);
     const versionName=pending?.input.versionName??await nameDialog({id:'studio-version-name-dialog',title:'保存一个版本',label:'版本名称',initial:'版本 '+(Math.max(0,...view.document.revisions.map(r=>r.versionNumber??0))+1),submitLabel:'保存版本',help:'给这一稿起个容易辨认的名字，例如“雨夜重逢 · 情绪收紧版”。工作草稿会继续保留。'});
     if(versionName===null||!current(ticket))return;
     const result=await client.operation('retain/'+s.key,'retainVersion',{projectId:s.projectId,objectId:s.objectId,commandId:client.uid(),branchId:s.branchId,expectedDraftVersion:s.version,versionName});
@@ -110,7 +112,7 @@ export function createStudioEditor({client,notify,navigate}){
     if(text!==null)draft.clear();nextMode='edit';notify('已从准确历史另开写法；原稿与正式采用保留。');return {...target,directionId:result.branchId,revisionId:buffer?.sourceRevisionId??sourceRevisionId};
   }
   function renderConflicts(){
-    nodes.conflicts.replaceChildren();for(const c of view.document.conflicts??[]){const conflict=el('details',undefined,{class:'studio-conflict','data-conflict':c.recoveryId});conflict.append(el('summary','保留的冲突全文 · '+c.code),el('pre',c.text,{class:'studio-full-text'}),button('studio-conflict-download-'+c.recoveryId,'下载冲突正文',()=>download(c.text,view.document.document.name+'-冲突')));
+    nodes.conflicts.replaceChildren();for(const c of view.document.conflicts??[]){const conflict=el('details',undefined,{class:'studio-conflict','data-conflict':c.recoveryId});conflict.append(el('summary','保留的另一份修改'),el('pre',c.text,{class:'studio-full-text'}),button('studio-conflict-download-'+c.recoveryId,'下载冲突正文',()=>download(c.text,view.document.document.name+'-冲突')));
       const source=c.baseRevisionId??c.observedHead;if(source&&allowed('edit'))conflict.append(button('studio-conflict-fork-'+c.recoveryId,'用这段正文另写',()=>act(()=>fork(source,c.text))));nodes.conflicts.append(conflict);}
   }
   async function inspectConflict(){
@@ -119,37 +121,38 @@ export function createStudioEditor({client,notify,navigate}){
     comparison();renderConflicts();controls();notify('已读取后台版本与冲突全文；本页原文字仍保留，未覆盖任何草稿。');
   }
   function mount(next){
-    clearTimeout(timer);naming.abort();naming=new AbortController();generation++;view=next;nodes={};
+    clearTimeout(timer);nodes.rich?.destroy();naming.abort();naming=new AbortController();generation++;view=next;nodes={};
     if(!next.document){draft.clear();return;}
     const doc=next.document,path=doc.directions.find(d=>d.branchId===next.position.directionId);
     draft.open(doc,path.branchId);
     const wrap=document.querySelector('#wb-center .studio-vmod'),area=wrap.querySelector('.vmod-reader-area');
     const tabs=el('div',undefined,{class:'studio-editor-tabs',role:'tablist','aria-label':'文稿视图'}),modeButtons=[];
-    for(const [id,label]of [['edit','编辑'],['read','阅读'],['compare','比较 / 审阅']]){const b=button('studio-mode-'+id,label,()=>act(()=>switchMode(id)));b.dataset.mode=id;b.setAttribute('role','tab');tabs.append(b);modeButtons.push(b);}
+    for(const [id,label]of [['edit','编辑'],['read','查看版本'],['compare','比较 / 审阅']]){const b=button('studio-mode-'+id,label,()=>act(()=>switchMode(id)));b.dataset.mode=id;b.setAttribute('role','tab');tabs.append(b);modeButtons.push(b);}
     wrap.querySelector('.module-header').after(tabs);
     const status=el('span',undefined,{id:'studio-save-state',role:'status'}),count=el('span'),edit=el('section',undefined,{class:'studio-edit-pane',id:'studio-edit-pane'}),tools=el('div',undefined,{class:'studio-edit-tools'});
     const save=button('studio-save-draft','保存草稿',()=>act(()=>draft.save())),retainButton=button('studio-retain-version','保存版本',()=>act(retainVersion));
-    const editor=el('textarea',undefined,{id:'studio-editor','aria-label':'文稿正文',spellcheck:'false'});editor.value=draft.current.text;
-    editor.oninput=()=>{draft.edit(editor.value,editor.scrollTop);clearTimeout(timer);timer=setTimeout(()=>{if(!busy)draft.save().catch(e=>notify(e.message,true));},500);};
-    editor.onscroll=()=>{if(draft.current)draft.current.scroll=editor.scrollTop;if(draft.unsettled)draft.preserve();};
-    retainButton.className='btn btn-sm btn-primary';tools.append(status,count,save,retainButton);edit.append(tools);if(path.draft&&path.draft.baseRevisionId!==path.head)edit.append(el('p','共同版本有新稿。你的文字保留在原起点，可比较后另开写法。',{class:'studio-help studio-inline-notice'}));edit.append(editor);const more=el('details',undefined,{class:'studio-editor-more'});more.append(el('summary','更多'),button('studio-download-buffer','下载本页文字',()=>download(editor.value,doc.document.name)));edit.append(more);
-    const compare=el('section',undefined,{id:'studio-compare-pane',class:'studio-compare-pane'}),columns=el('div',undefined,{class:'studio-comparison'}),left=el('select',undefined,{id:'studio-left-revision','aria-label':'参照稿'}),right=el('select',undefined,{id:'studio-right-revision','aria-label':'本次审阅的稿件'}),leftText=el('pre',undefined,{id:'studio-left-content',class:'studio-full-text'}),rightText=el('pre',undefined,{id:'studio-right-content',class:'studio-full-text'});
+    const editor=el('div',undefined,{id:'studio-editor',tabindex:'-1'}),formatTools=el('div',undefined,{class:'studio-format-tools',role:'toolbar','aria-label':'正文格式'});
+    editor.onscroll=()=>{if(!draft.current)return;draft.current.scroll=editor.scrollTop;const key='editor-position/'+draft.current.key;client.put(key,{...client.get(key),scroll:editor.scrollTop});if(draft.unsettled)draft.preserve();};
+    retainButton.className='btn btn-sm btn-primary';tools.append(status,count,save,retainButton);edit.append(tools);if(path.draft&&path.draft.baseRevisionId!==path.head)edit.append(el('p','共同版本有新稿。你的文字保留在原起点，可比较后另开写法。',{class:'studio-help studio-inline-notice'}));edit.append(formatTools,editor);const more=el('details',undefined,{class:'studio-editor-more'});more.append(el('summary','更多'),button('studio-download-buffer','下载本页文字',()=>download(draft.current.text,doc.document.name)));edit.append(more);
+    const compare=el('section',undefined,{id:'studio-compare-pane',class:'studio-compare-pane'}),columns=el('div',undefined,{class:'studio-comparison'}),left=el('select',undefined,{id:'studio-left-revision','aria-label':'参照稿'}),right=el('select',undefined,{id:'studio-right-revision','aria-label':'本次审阅的稿件'}),leftText=el('article',undefined,{id:'studio-left-content',class:'studio-full-text markdown-body'}),rightText=el('article',undefined,{id:'studio-right-content',class:'studio-full-text markdown-body'});
     for(const [select,text,label]of [[left,leftText,'参照稿'],[right,rightText,'本次审阅的稿件']]){for(const r of orderedVersions(doc.revisions))select.append(option(r.revisionId,revisionLabel(r)));const article=el('article');article.append(el('label',label,{for:select.id}),select,text);columns.append(article);}
     right.value=next.position.revisionId??'';left.value=doc.state.selection??doc.revisions.find(r=>r.revisionId!==right.value)?.revisionId??right.value;left.onchange=comparison;right.onchange=comparison;
     const reviewTools=el('div',undefined,{class:'studio-edit-tools'}),forkButton=button('studio-fork-version','从这稿另写',()=>act(()=>fork())),reviewButtons=[];forkButton.dataset.needsRevision='true';reviewTools.append(forkButton);const rename=button('studio-rename-version','重命名',()=>act(()=>renameRevision(nodes.right.value)));rename.dataset.needsRevision='true';reviewTools.append(rename);
     for(const action of ['rejectRevision','approveRevision','adoptRevision']){const b=button('studio-'+action,labels[action],()=>act(()=>prepareReview(action)));b.dataset.permission=action==='rejectRevision'?'approveRevision':action;b.dataset.needsRevision='true';reviewButtons.push(b);reviewTools.append(b);}
     const baseline=el('label',undefined,{class:'studio-help'}),retain=el('input',undefined,{type:'checkbox',id:'studio-retain-inputs'});baseline.append(retain,document.createTextNode(' 我已核对来源，保留这稿当时使用的输入版本'));
-    const sources=el('div',undefined,{id:'studio-provenance'}),details=el('details');details.append(el('summary','来源与审阅记录'),sources);compare.append(columns,el('p','逐行比较；高亮表示该行与参照稿不同。',{class:'studio-help'}),reviewTools,baseline,details);
+    const sources=el('div',undefined,{id:'studio-provenance'}),details=el('details');details.append(el('summary','来源与审阅记录'),sources);const diff=el('pre',undefined,{class:'studio-full-text'}),rawDiff=el('details');rawDiff.append(el('summary','查看逐行文字变化'),diff);compare.append(columns,el('p','高亮标出内容或格式不同的段落；可展开逐行变化核对原文。',{class:'studio-help'}),rawDiff,reviewTools,baseline,details);
     const recovery=el('div',undefined,{class:'studio-conflict',id:'studio-draft-recovery'}),conflicts=el('div',undefined,{id:'studio-conflicts'});recovery.append(el('p','本页原文仍完整保留。可以下载、核对后台，或放入从准确版本新建的写法。'),button('studio-inspect-conflict','核对后台与冲突全文',()=>act(inspectConflict)),button('studio-buffer-fork','保留本页全文另写',()=>act(()=>fork(nodes.right.value||view.document.state.head,draft.current.text))));
-    const reader=[...area.children];nodes={editor,edit,compare,status,count,modeButtons,left,right,leftText,rightText,retain,sources,reader,recovery,conflicts,sourceMode:document.getElementById('studio-raw').hidden===false,actions:[save,retainButton,forkButton,rename,...reviewButtons]};
+    const reader=[...area.children];nodes={editor,edit,compare,status,count,diff,draftActions:[save,retainButton],modeButtons,left,right,leftText,rightText,retain,sources,reader,recovery,conflicts,sourceMode:document.getElementById('studio-raw').hidden===false,actions:[save,retainButton,forkButton,rename,...reviewButtons]};
     const sourceButton=document.getElementById('toggle-source'),oldSource=sourceButton.onclick;sourceButton.onclick=()=>{oldSource();nodes.sourceMode=document.getElementById('studio-raw').hidden===false;};
     area.append(edit,compare);edit.append(recovery,conflicts);renderConflicts();
-    const initial=nextMode??(next.position.revisionId&&next.position.revisionId!==path.head?'read':client.get('studio-mode/'+draft.current.key)??(allowed('edit')?'edit':'read'));nextMode=null;comparison();renderStatus();showMode(initial);editor.scrollTop=draft.current.scroll;controls();
-    const ticket=generation;reconcileReview().catch(e=>{if(current(ticket))notify(e.message,true);});
+    const ticket=generation,position=client.get('editor-position/'+draft.current.key);nodes.rich=createRichEditor({position,onPosition:selection=>client.put('editor-position/'+draft.current.key,{...selection,scroll:editor.scrollTop}),element:editor,toolbar:formatTools,text:draft.current.text,fontSize:client.get('editor-font')??16,onZoom:size=>client.put('editor-font',size),notify,onCount:(total,selection)=>{count.textContent=total+' 字'+(selection?' · 已选 '+selection+' 字':'');},onChange:(text,composing)=>{if(!current(ticket))return;clearTimeout(timer);if(composing)return;draft.edit(text,editor.scrollTop);if(!composing)timer=setTimeout(()=>{if(current(ticket)&&!busy&&!nodes.rich?.composing)draft.save().catch(()=>notify('暂时未保存，请点击“保存草稿”重试，或下载本页文字保留。',true));},500);}});
+    if(!nodes.rich.editable){status.textContent='原文保留 · 只读';const copy=button('studio-copy-original','复制原文',async()=>{try{await navigator.clipboard.writeText(draft.current.text);notify('已复制完整原文。');}catch{notify('复制未成功，可以选择正文复制，或下载本页文字。',true);}});more.append(copy);}
+    const initial=nextMode??(next.position.revisionId&&next.position.revisionId!==path.head?'read':client.get('studio-mode/'+draft.current.key)??(allowed('edit')?'edit':'read'));nextMode=null;comparison();renderStatus();showMode(initial);editor.scrollTop=position?.scroll??draft.current.scroll;controls();
+    reconcileReview().catch(e=>{if(current(ticket))notify(e.message,true);});
   }
   return {mount,get current(){return draft.current;},get unsettled(){return draft.unsettled;},get busy(){return busy||!!review;},
-    preserve(){clearTimeout(timer);draft.preserve();},async flush(){if(busy||review)throw error('请先完成当前保存或审阅，再切换位置');clearTimeout(timer);await draft.flush();},
-    unmount(){clearTimeout(timer);generation++;naming.abort();if(review){const r=review;review=null;r.dialog.close();r.dialog.remove();invoke('answerReview',{reviewId:r.reviewId,answer:''}).catch(()=>{});}draft.clear();view=null;nodes={};},
+    preserve(){clearTimeout(timer);draft.preserve();},async flush(){if(nodes.rich?.composing)throw error('请先完成正在输入的文字，再切换文稿');if(busy||review)throw error('请先完成当前保存或审阅，再切换位置');clearTimeout(timer);await draft.flush();},
+    unmount(){clearTimeout(timer);nodes.rich?.destroy();generation++;naming.abort();if(review){const r=review;review=null;r.dialog.close();r.dialog.remove();invoke('answerReview',{reviewId:r.reviewId,answer:''}).catch(()=>{});}draft.clear();view=null;nodes={};},
     compareNext(){nextMode='compare';},readNext(){nextMode='read';},saveVersion:()=>act(retainVersion),renameVersion:revisionId=>act(()=>renameRevision(revisionId)),download:()=>draft.current&&download(draft.current.text,view?.document.document.name??'未确认文字')
   };
 }

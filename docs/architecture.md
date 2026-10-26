@@ -56,6 +56,29 @@ U1/U2分包与唯一验收合同见[delivery](delivery.md#统一工作台-u-施�
 
 `revision-names.mjs`提供同项目schema v20的最小显示元数据；创建Revision时登记稳定编号，人工留存/重命名沿原命令事务及成员许可，应用读取加性投影名称。名称变化不更新不可变Revision或人审来源。迁移、并发改名和备份校验详见[名称合同](domain.md#u2-版本名称与稳定显示编号)。讨论列表标题/轮数与写作要求分别由现有service读取原事实后投影，不新增另一套任务或会话存储。
 
+### U2 富文本编辑技术设计
+
+以下为[A30](DECISIONS.md#a30-富文本编辑采用开源组件与本地文稿转换)批准路线的技术边界。Tiptap/ProseMirror 只持当前编辑内存状态；持久化仍是现有字符串草稿与 `text/v1`，不把 HTML/编辑器 JSON 塞入 text 字段，不改数据库 schema、版本身份、会话权限或 Agent 接口。`studio-editor.js` 通过小型编辑器适配器接 `writing-client.js` 原缓冲、保存与同键核对；异步保存回执不得重新 setContent、清撤销栈或覆盖新输入。挂载/载入用非用户编辑事务，只有真实内容变更才序列化并进入草稿链；输入法组合期间不得重建编辑器或用保存回执替换文档。
+
+Markdown 转换优先复用成熟 parser/serializer，`prosemirror-markdown` 与 `markdown-it` 是起始接法；若无法可靠保全本轮支持内容，施工者可调整转换实现，不必死守预指定序列化方案，也不自研完整编辑内核。解析不能被当作用户修改；未经真实内容编辑，继续使用原始字符串，旧稿兼容性按[产品设计](product-design.md#u2-富文本编辑与文稿文件进出)处理。必须验证局部编辑后的其他对白、段落、行序与换行保全，而不只是未编辑零写入或转换器自身往返稳定。用户编辑后不要求 Markdown 字节完全不变，但文字、换行语义和支持结构不能丢失；正常对白、空行及基础 Markdown 不能用只读降级逃避支持。保持 `text/v1` 和原数据库 schema，具体模块划分、内部函数及转换细节由施工者决定。
+
+同一内容的正常阅读、版本比较与批准/拒用/正式采用预览需适配清晰排版；保留现有准确文本比较、修订来源和人审机制，以可读内容与可辨差异呈现，不新增完整富文本差异编辑器。展示转换不得改变保存版本原文或混入当前草稿。准确引用始终绑定保存版本，编辑器坐标不能充当原文码点偏移。无法安全编辑的旧稿保留原文只读，并支持复制、历史查看及无损导出；不提供额外兼容编辑器或引导旧页面编辑。
+
+DOCX 导入沿 Mammoth `convertToHtml`、DOMPurify 清洗和支持结构映射的本地路线；禁远端资源获取及默认图片内嵌，不使用 `extractRawText` 冒充结构导入。在清洗/丢弃前检测超范围内容，将转换限制表达为可理解的提示；无法可靠转换时不能假装完整导入，不新增降级副本流程。导出沿 `docx` 生成标准包，从文档结构映射，不经 HTML 改扩展名或付费云服务。转换只读用户明确选择的文件，不上传、不原地改文件；失败不提交文稿写入。文件大小/解压资源及现有正文上限做有界检查，超限拒绝且原文件保留。MD/TXT/DOCX 接入继续属于本轮范围，安排在基础编辑器可试写后，不作为第一次试写交付前置。
+
+前端继续原生 ES 模块；局部构建服务编辑器和转换依赖，沿现有固定资源边界交付，具体文件拆分由施工者决定。运行时不依赖 CDN、npm 安装或联网转换。新 CSS 放适配层，供体 vendor 原样保留；实测当前 CSP，不全局放宽策略。沿 Node v22.23.2 保留依赖锁定、包完整性、许可证及必要构建验证；不把多环境或两份干净目录的字节级复建设为关卡，也不让这类工作推迟基础编辑器试写。原 `check` 仍只检查语法，不能代替必要构建与实际运行验证。
+
+| 拟用直接依赖 | 用途 | 上游许可与边界（2026-10-26 核对） |
+|---|---|---|
+| `@tiptap/core`、`@tiptap/pm`、`@tiptap/starter-kit`，按需基础扩展 | 编辑事务、格式/列表、输入快捷、撤销与计数 | [MIT 开源基础](https://tiptap.dev/docs/editor/getting-started/overview)；不使用收费 Import/Export、AI、协作或闭源扩展 |
+| `prosemirror-markdown`、`markdown-it`（起始候选，可按保全验证调整） | 字符串与文档结构转换 | [前者 MIT](https://github.com/ProseMirror/prosemirror-markdown)、[后者 MIT](https://github.com/markdown-it/markdown-it/blob/master/LICENSE)；无需依赖 Beta Markdown 扩展；已有只读 vendor 不改 |
+| `mammoth` | 本地 DOCX 结构导入 | [BSD-2-Clause](https://github.com/mwilliamson/mammoth.js)；输出本身不提供安全清洗 |
+| `docx` | 本地 DOCX 生成 | [MIT](https://github.com/dolanmiu/docx) |
+| `dompurify` | 导入/粘贴 HTML 清洗 | [Apache-2.0 OR MPL-2.0](https://github.com/cure53/DOMPurify/blob/main/LICENSE)，本包选择 Apache-2.0 条款保留声明 |
+| `esbuild`（开发依赖） | 局部前端打包 | [MIT](https://github.com/evanw/esbuild/blob/main/LICENSE.md) |
+
+实际安装清单见[编辑器依赖记录](evidence/u2/editor-20261026/dependencies.json)，完整已安装依赖许可见[许可证汇总](../web/editor.LICENSE.txt)；表中的文件转换候选尚未全部接入。接入组件时选择兼容 Node 的稳定包、锁定实际使用版本并核实开源许可，保留相应声明；随着后续文件转换依赖接入补齐清单，不把尚未使用依赖的整包审计作为首次试写前置。最终交付记录全部实际直接/传递许可证，不能推定顶层 MIT 覆盖全部依赖。转换实现或依赖调整时同步清单与声明，不另起选型阶段。目录、文件限制提示、保存状态等本包缺口可做薄层适配，不以“自研开源之外能力”为由扩建商业功能全集。
+
 ### U2 讨论装配
 
 `discussion.mjs`由Core持有同库v19线程/轮次，负责成员/scope、固定输入、原子claim、观测状态及备份语义；`discussion-service.mjs`装配现有账号目录，复核当前会话和原配置后调度一次发送。内存active表只是当前进程的句柄索引，持久claim才是单次提交依据，重启不靠内存猜测成功或补发。

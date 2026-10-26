@@ -1,0 +1,602 @@
+{
+  "schema": "u2-editor-dependencies/v1",
+  "lockSha256": "eb492e2025cf159c79f51b48445bf3171540098fae7a4ee017c0d97e7f84743c",
+  "registry": "https://registry.npmjs.org/",
+  "packages": [
+    {
+      "path": "node_modules/@esbuild/aix-ppc64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/android-arm",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/android-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/android-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/darwin-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/darwin-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/freebsd-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/freebsd-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/linux-arm",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/linux-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/linux-ia32",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/linux-loong64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/linux-mips64el",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/linux-ppc64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/linux-riscv64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/linux-s390x",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/linux-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/netbsd-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/netbsd-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/openbsd-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/openbsd-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/openharmony-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/sunos-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/win32-arm64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/win32-ia32",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@esbuild/win32-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@tiptap/core",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-blockquote",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-bold",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-bullet-list",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-code",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-code-block",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-document",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-dropcursor",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-gapcursor",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-hard-break",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-heading",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-horizontal-rule",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-italic",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-link",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-list",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-list-item",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-list-keymap",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-ordered-list",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-paragraph",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-strike",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-text",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extension-underline",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/extensions",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/pm",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@tiptap/starter-kit",
+      "version": "3.32.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@types/linkify-it",
+      "version": "5.0.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@types/markdown-it",
+      "version": "14.2.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@types/mdurl",
+      "version": "2.0.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/argparse",
+      "version": "3.0.4",
+      "license": "PSF-2.0",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/entities",
+      "version": "8.1.0",
+      "license": "BSD-2-Clause",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/esbuild",
+      "version": "0.28.2",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/linkify-it",
+      "version": "6.1.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/linkifyjs",
+      "version": "4.4.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/markdown-it",
+      "version": "15.0.3",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/mdurl",
+      "version": "2.1.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/orderedmap",
+      "version": "2.1.1",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-changeset",
+      "version": "2.4.4",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-commands",
+      "version": "1.7.2",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-dropcursor",
+      "version": "1.8.4",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-gapcursor",
+      "version": "1.4.1",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-history",
+      "version": "1.5.1",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-inputrules",
+      "version": "1.5.1",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-keymap",
+      "version": "1.2.3",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-markdown",
+      "version": "1.13.9",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-markdown/node_modules/argparse",
+      "version": "2.0.1",
+      "license": "Python-2.0",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-markdown/node_modules/entities",
+      "version": "4.5.0",
+      "license": "BSD-2-Clause",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-markdown/node_modules/linkify-it",
+      "version": "5.0.2",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-markdown/node_modules/markdown-it",
+      "version": "14.3.3",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-markdown/node_modules/uc.micro",
+      "version": "2.1.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-model",
+      "version": "1.25.12",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-schema-list",
+      "version": "1.5.1",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-state",
+      "version": "1.4.4",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-tables",
+      "version": "1.8.5",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-transform",
+      "version": "1.12.4",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prosemirror-view",
+      "version": "1.42.8",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/punycode.js",
+      "version": "2.3.1",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/rope-sequence",
+      "version": "1.3.4",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/uc.micro",
+      "version": "3.0.0",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/w3c-keyname",
+      "version": "2.2.8",
+      "license": "MIT",
+      "installed": true,
+      "optional": false
+    }
+  ]
+}

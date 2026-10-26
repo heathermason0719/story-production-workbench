@@ -1,3 +1,4 @@
+import {createRichEditor,renderDocument,renderComparison} from './editor.bundle.js';
 // Layout, theme, project cards, reader composition and splitter motion adapted
 // from Screenwriter Workbench 1.8.8 (Leo + Claude, package-declared MIT).
 // See docs/evidence/u1/reuse.json. Donor API/controllers are never loaded.
@@ -208,7 +209,7 @@ function renderReader(view){
   }
   const area=el('div',null,{class:'vmod-reader-area'}),toolbar=el('div',null,{class:'reader-toolbar'}),text=revision?.content?.schema==='text/v1'?revision.content.text:'';
   const reader=el('article',null,{class:'reader-body markdown-body',id:'studio-reader',tabindex:'0'}),raw=el('textarea',null,{class:'reader-raw',id:'studio-raw','aria-label':'准确版本原文',readonly:''});
-  reader.dataset.revisionId=p.revisionId??'';reader.innerHTML=md.render(text);reader.style.fontSize=fontSize+'px';raw.value=text;raw.hidden=!rawMode;reader.hidden=rawMode;
+  reader.dataset.revisionId=p.revisionId??'';renderDocument(reader,text);reader.style.fontSize=fontSize+'px';raw.value=text;raw.hidden=!rawMode;reader.hidden=rawMode;
   const actions=el('div',null,{class:'reader-actions'}),rawButton=button(rawMode?'📖 阅读':'📝 看原文',()=>{rawMode=!rawMode;raw.hidden=!rawMode;reader.hidden=rawMode;rawButton.textContent=rawMode?'📖 阅读':'📝 看原文';},'btn btn-sm btn-secondary');rawButton.id='toggle-source';
   actions.append(button('A−',()=>{fontSize=Math.max(12,fontSize-1);reader.style.fontSize=fontSize+'px';},'btn btn-sm'),button('A+',()=>{fontSize=Math.min(24,fontSize+1);reader.style.fontSize=fontSize+'px';},'btn btn-sm'),rawButton);
   const outlineWrap=el('div',null,{class:'studio-outline-anchor'}),outline=el('nav',null,{id:'studio-outline',class:'studio-outline','aria-label':'正文目录'});outline.hidden=true;let headings=0;
@@ -233,7 +234,7 @@ async function boot({restore=true}={}){
     const [identity,items]=await Promise.all([api.session(),api.projects()]);if(ticket!==bootEpoch)return;
     session=identity;projects=items;preferences=readPreferences(localStorage,identity.actorId);routes=new Map();layout();
     client=createWritingClient({actorId:identity.actorId,storage:localStorage,invoke:(method,input)=>api.action(method,input),onStorageError:()=>notice('浏览器暂时无法保留未确认输入，请下载本页文字。',true)});
-    editor=createStudioEditor({client,notify:notice,navigate:position=>go(position,{historyMode:'replaceState'})});
+    editor=createStudioEditor({client,createRichEditor,renderDocument,renderComparison,notify:notice,navigate:position=>go(position,{historyMode:'replaceState'})});
     assistant=createStudioAssistant({root:$('studio-assistant'),client,editor,notify:notice,readCatalog:api.catalog,openCandidate:async revisionId=>{await editor.flush();editor.compareNext();await go({...state.current.position,revisionId},{historyMode:'replaceState'});}});
     $('studio-expired').hidden=true;
     $('member-name').textContent=items[0]?.member.name??'本机成员';

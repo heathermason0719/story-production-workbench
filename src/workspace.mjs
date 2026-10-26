@@ -21,6 +21,7 @@ import { createWorkspaceApplication, WRITING_API_VERSION } from './workspace-app
 const allActions=['edit','organize','approveRevision','adoptRevision'];
 const resources={
   '/studio':['../web/studio.html','text/html; charset=utf-8'],
+  '/editor.bundle.js':['../web/editor.bundle.js','text/javascript; charset=utf-8'],
   '/studio.js':['../web/studio.js','text/javascript; charset=utf-8'],
   '/studio-state.js':['../web/studio-state.js','text/javascript; charset=utf-8'],
   '/studio-api.js':['../web/studio-api.js','text/javascript; charset=utf-8'],

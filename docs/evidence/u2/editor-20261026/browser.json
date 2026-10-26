@@ -1,0 +1,39 @@
+{
+  "schema": "u2-editor-browser/v1",
+  "newModelCalls": 0,
+  "realAccountReads": 0,
+  "gates": {
+    "openSelectZoomAndViewsZeroWrites": true,
+    "realDomInputSelectionFormatUndoRedoAndAutosave": true,
+    "syntheticCompositionNoSave": true,
+    "savedVersionComparisonReviewReadableAndIndependent": true,
+    "closeReopenContinue": true,
+    "themeAndNarrowScreenshots": true,
+    "unsupportedOriginalPreservedReadonly": true,
+    "markdownShortcutBackspaceAndPlainPaste": true,
+    "noBrowserExceptionsOrExternalFetch": true
+  },
+  "pending": [
+    "真人中文输入法",
+    "用户连续试写",
+    "MD/TXT/DOCX完整进出"
+  ],
+  "screenshots": [
+    "review.png",
+    "light-editor.png",
+    "dark-editor.png",
+    "narrow-editor.png",
+    "unsupported-readonly.png"
+  ],
+  "sourceSha256": {
+    "web/editor-format.js": "19f91a99e3b6ca493bd3841b6e7b564e30b5124f48e2ac577a564be8733bb4d0",
+    "web/rich-editor.js": "184729a9febcf6d169ab605e0a02ed161d39bd0069dc371f0700acdf9391f94d",
+    "web/editor.bundle.js": "13cd213627fd4aa0689525e0e15ec8c99b485d2d384b418fb587f6706fa5bf03",
+    "web/studio-editor.js": "5b3b4c3f1146fd275ac99027c52c0038e87ad39d51c90d406ec89102d6f652d7",
+    "web/studio.js": "d567448bc6a44a1767b0f98c31477bd6514302051c4896d873a4dcb32e944b2c",
+    "web/studio.css": "d361aa198c3247841810c03224d29ce2b24afdcb039a78b7167009d237f5a38a",
+    "src/workspace.mjs": "b7b415c682e0cab95f002b5d8b583fc116e2f6bed4e76005fa0e84c3f3caed11",
+    "package-lock.json": "eb492e2025cf159c79f51b48445bf3171540098fae7a4ee017c0d97e7f84743c"
+  },
+  "passed": true
+}
