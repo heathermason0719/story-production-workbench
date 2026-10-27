@@ -102,6 +102,20 @@ node docs/evidence/p2k/recovery.mjs <本轮成功continuous-creation结果.json>
 
 browser只用合成初始作品、内存账号及受控执行器，在原页面组织目标、生成/接手/另写再委派/重开，不预搭目标图。manual只证明人工链，不代替连续执行恢复。recovery核源绑定，在禁原库、私有配置与账号缓存、完全断网或仅localhost四场景核所有事实/字节后继续人工保存/挂稿/人审；不会自动生成。Chrome/localhost和sandbox-exec须宿主权限，自建资源结束关闭；运行物全在忽略目录。check新增创作模块及页面语法，不代替行为、并发、迁移或恢复。
 
+## P2m 上下文、连续性与编剧交接验证
+
+“生成有来源摘要、人物时间与伏笔资料，检查并局部返修后复查”沿原创作安排显式选择。`creation-sequence`只组织同库文稿/关系，`creation-text`校验准确码点引文、结构化检查与局部补丁；原Run/Attempt保留原返回，显式Candidate v2关联确定性可读Revision及散列，旧Candidate不重解释。摘要/片段只在v3计划许可内实际执行，目标完整起点、原文/摘要双引用、共享调用和真实撤权守卫保留。机器复查不签人审；未解决问题和额度/上下文阻断诚实交回。
+
+```sh
+node --test tests/creation-text.test.mjs tests/creation-continuity.test.mjs tests/screenplay-output.test.mjs
+node docs/evidence/p2m/browser.mjs <tmp/u2/p2m/内的新短路径目录> [--auto-only|--partial-organize|--partial-attach]
+node docs/evidence/p2m/recovery.mjs <本轮成功完整M浏览器结果.json> <tmp/u2/p2m/内的新短路径目录>
+```
+
+默认browser验证完整合成自动/人工改事实后再委派、实际来源回查与问题处理；auto-only只证明自动子链，两个partial模式分别注入组织/另写挂稿普通部分失败，不能冒充完整M恢复。受控执行器从实际snapshot构造返回，所有摘要、资料、检查、返修和复查真实占原共享额度。recovery独立核原始返回、可读稿、原文/摘要/片段、非空问题/处理/复查及交接查询，禁原根、私有配置和账号缓存，分别完全断网/仅localhost；恢复本身不生成。新增素材及源关系负例不借生产realizer作为独立oracle。脚本仅合成内容，自建宿主与Chrome结束关闭；不触发真实模型/付费媒体或原库，不新增体验入口。
+
+`readScreenplayOutput`/`readScreenplaySource`是原应用内只读投影，按准确绑定读取原文、冻结范围、输入与独立人审；限定源闭包和码点范围，不建立交接库或授予制作权。旧绑定/旧范围在换稿、改名和重组织后保持可读。check仅增加四个当前模块语法，不替代行为/迁移/故障/浏览器与恢复；工程与真人质量分别判断。
+
 ## R2 素材语义与有限装配验证
 
 六类已支持素材的解释由所属领域声明端口，`material-reader`组合准确来源、当前head/Selection、审阅与用途；AV/素材/导航/EditPlan读取共用。`material-sources`、`media-dispatch`、`revision-guards`只做受信固定装配，缺装/重复失败关闭。共享读取不授予生产权，媒体任务选用仍明确未支持，旧写入、人审及独立备份守卫保留。

@@ -131,13 +131,13 @@ export function fresh(db,b,allowTargetConflict=false) {
   if(!allowTargetConflict&&state(db,b.branchId,b.documentId).head!==b.expectedHead)fail('STALE_EXECUTION_INPUT',{documentId:b.documentId});
 }
 function planSupported(s,b,spec) {
-  if(s.materials.some(m=>m.status!=='included'||m.representation.type!=='full')||new Set(s.materials.map(m=>m.reference.documentId)).size!==s.materials.length)fail('UNSUPPORTED_EXECUTION_CONTEXT');
+  if(s.materials.some(m=>m.status!=='included'||!(s.request.schema==='context-request/v3'?['full','excerpt','summary']:['full']).includes(m.representation.type))||new Set(s.materials.map(m=>m.reference.documentId)).size!==s.materials.length)fail('UNSUPPORTED_EXECUTION_CONTEXT');
   const target=s.materials.find(m=>m.reference.documentId===b.documentId);
   // A first draft has no target Revision to include. It is a bounded single
   // work item under the same persistent control/material checks. Its output
   // cannot silently enter a continuous plan's previously authorized sources.
   if(b.expectedHead===null&&!target&&spec.maxIterations===1)return;
-  if(!target||target.baseline!=='exploration'||target.reference.revisionId!==b.expectedHead)fail('UNSUPPORTED_EXECUTION_CONTEXT');
+  if(!target||target.representation.type!=='full'||target.baseline!=='exploration'||target.reference.revisionId!==b.expectedHead)fail('UNSUPPORTED_EXECUTION_CONTEXT');
 }
 function workReceipt(w,a) {return {runId:w.run_id,workId:w.id,attemptId:a?.id??null,workerId:a?.worker_id??null,
   leaseUntil:a?.lease_until??null,status:w.status,candidateId:w.candidate_id,executionPermission:'none'};}
@@ -231,7 +231,7 @@ export function executeExecution(db,c,host,auth,dispatch) {
       const candidate=dispatch(command(c.projectId,'submitAgentCandidate',{output,sources:JSON.parse(artifact.sources)}),auth.agent);
       if(candidate.status==='accepted') {
         const r=revision(db,candidate.revisionId);
-        if(r.contentHash!==artifact.content_hash)fail('EXECUTION_RESULT_MISMATCH');
+        const accepted=JSON.parse(db.prepare('SELECT payload FROM agent_candidates WHERE id=?').get(candidate.candidateId).payload);if(accepted.outputHash!==artifact.content_hash||r.contentHash!==(accepted.revisionOutputHash??artifact.content_hash))fail('EXECUTION_RESULT_MISMATCH');
       }
       // Validation and the P2b receipt are in this same transaction. Neither a
       // process exit code nor an executor's claimed status reaches this branch.

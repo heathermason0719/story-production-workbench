@@ -5,7 +5,7 @@ import { currentMemberActions } from './workspace-policy.mjs';
 
 export const WRITING_API_VERSION='workbench/writing/v1';
 export const writingCapabilities=Object.freeze({
-  startCreation:'controlAgent+executeAgent',takeoverCreation:'controlAgent',recoverCreation:'executeAgent',listCreationPlans:'read',readCreationPlan:'read',previewCreationSource:'read-selected-source',transferCreationSource:'createWriting+edit',organizeCreation:'createWriting+edit',attachCreationResult:'edit',answerCreationIssue:'edit',
+  startCreation:'controlAgent+executeAgent',takeoverCreation:'controlAgent',recoverCreation:'executeAgent',readScreenplayOutput:'read',readScreenplaySource:'read',readCreationOperation:'read',listCreationPlans:'read',readCreationPlan:'read',previewCreationSource:'read-selected-source',transferCreationSource:'createWriting+edit',organizeCreation:'createWriting+edit',attachCreationResult:'edit',answerCreationIssue:'edit',
   listProjects:'read',listDocuments:'read',readDocument:'read',readOverview:'read',readReading:'read',
   saveDraft:'edit',retainVersion:'edit',renameRevision:'edit',saveRevision:'edit',forkFromRevision:'edit',
   orderEpisode:'organize',organizeDocument:'organize',prepareReview:'requested-review-action',
@@ -74,7 +74,7 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
       return writingService.invoke(method,p,scope(context,p));
     }
     if(['startCreation','takeoverCreation','recoverCreation'].includes(method)){if(!writingService)fail('WRITING_RUNTIME_NOT_CONFIGURED');return writingService.invoke(method,p,entry(context,p.projectId));}
-    if(['listCreationPlans','readCreationPlan','previewCreationSource','transferCreationSource','organizeCreation','attachCreationResult','answerCreationIssue'].includes(method))return creation.invoke(method,p,entry(context,p.projectId));
+    if(['readScreenplayOutput','readScreenplaySource','readCreationOperation','listCreationPlans','readCreationPlan','previewCreationSource','transferCreationSource','organizeCreation','attachCreationResult','answerCreationIssue'].includes(method))return creation.invoke(method,p,entry(context,p.projectId));
     if(method==='listDocuments'){
       keys(p,['projectId'],['projectId']);entry(context,p.projectId);return {documents:core.query({...p,type:'documents'}),episodes:core.query({...p,type:'episodes'})};
     }

@@ -17,7 +17,7 @@ export function createWritingClient({actorId,storage,invoke,uid=()=>crypto.rando
     if(inflight.has(name))return inflight.get(name);
     const pending=get('request/'+name)??clone({method,input});put('request/'+name,pending);
     const work=(async()=>{try{const result=await invoke(pending.method,clone(pending.input));removeIf('request/'+name,pending);return result;}
-      catch(error){if(!uncertain(error))removeIf('request/'+name,pending);throw error;}})();inflight.set(name,work);
+      catch(error){if(!uncertain(error)&&!['organizeCreation','transferCreationSource','attachCreationResult','startCreation','takeoverCreation'].includes(pending.method))removeIf('request/'+name,pending);throw error;}})();inflight.set(name,work);
     work.then(()=>inflight.delete(name),()=>inflight.delete(name));return work;
   }});
 }

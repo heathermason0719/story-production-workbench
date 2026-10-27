@@ -17,7 +17,7 @@ function setup(t){
  const client={get:k=>saved.get(k),put:(k,v)=>saved.set(k,v),uid:()=> 'request-a',invoke:async(method,p)=>{if(method==='listCreationPlans')return [{planId:current.planId,title:current.title}];if(method==='readCreationPlan')return structuredClone(current);throw Error(method);},operation:async(k,method,p)=>{calls.push({method,input:p});return {};}};
  const creation=createStudioCreation({root,client,editor:{flush:async()=>{}},notify:m=>messages.push(m),getConfiguration:()=>({accountId:'main',model:'fixture',reasoningEffort:'medium'}),openResult:async()=>{}});
  t.after(()=>creation.clear());
- return {creation,nodes,calls,messages,tick:()=>tick(),setPlan:p=>{current={...current,...p};},view:{position:{projectId:'project-a',objectId:'basis-a'},catalog:{actions:['read','edit','createWriting','executeAgent','controlAgent']}}};
+ return {creation,nodes,calls,messages,setPending:(name,request)=>saved.set('request/'+name,request),tick:()=>tick(),setPlan:p=>{current={...current,...p};},view:{position:{projectId:'project-a',objectId:'basis-a'},catalog:{actions:['read','edit','createWriting','executeAgent','controlAgent']}}};
 }
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 test('unchanged background creation refresh preserves live buttons and keyboard focus targets',async t=>{
@@ -29,3 +29,7 @@ test('an open creation authorization submits the displayed plan version rather t
 test('leaving a project makes a previously opened creation authorization inert',async t=>{
  const s=setup(t);await s.creation.mount(s.view);await s.nodes.get('creation-run').onclick();s.creation.clear();await s.nodes.get('creation-run-confirm').onclick();assert.equal(s.calls.length,0);
 });
+
+test('a changed creation refresh cannot replace the pressed target before pointer release and click',async t=>{const s=setup(t);await s.creation.mount(s.view);await s.nodes.get('creation-toggle').onclick();const old=s.nodes.get('creation-run'),panel=s.nodes.get('studio-creation-panel');panel.onpointerdown();s.setPlan({version:2,title:'Updated progress'});await s.tick();await settle();assert.equal(s.nodes.get('creation-run'),old);panel.onpointerup();await new Promise(r=>setTimeout(r,5));assert.notEqual(s.nodes.get('creation-run'),old);});
+
+test('a partial request becomes visible even when the saved plan list has not changed',async t=>{const s=setup(t);await s.creation.mount(s.view);await s.nodes.get('creation-toggle').onclick();assert.equal(s.nodes.has('creation-retry-organizeCreation'),false);s.setPending('creation-organize/project-a',{method:'organizeCreation',input:{projectId:'project-a',commandId:'original-request',title:'Partially created plan'}});await s.tick();await settle();assert.equal(s.nodes.has('creation-retry-organizeCreation'),true);});

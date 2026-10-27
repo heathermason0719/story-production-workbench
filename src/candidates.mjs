@@ -1,3 +1,4 @@
+import {creationCandidateOutput,validateCreationCandidateOutput} from './creation-text.mjs';
 import {validateTypedRevision} from './revision-guards.mjs';
 import { fail, keys, id, name, newId, canonical, hash } from './contracts.mjs';
 import { authorizePersistentAgent, validatePersistentBasis } from './control.mjs';
@@ -125,16 +126,17 @@ export function executeCandidate(db,c,agent,authorization) {
   // Validate pinned inputs even on the conflict path; malformed output must not
   // turn into a durable conflict record that appears legitimate.
   for(const r of sources)revision(db,r.revisionId,r.documentId);
-  validateTypedRevision(db,{branchId:b.branchId,objectId:b.documentId,content:c.payload.output,inputs},{kind:'tool',toolId:b.toolId});
+  const realized=creationCandidateOutput(db,s,c.payload.output),output=realized?.output??c.payload.output;if(realized&&agent.policy){const allowance=JSON.parse(db.prepare('SELECT payload FROM production_authorizations WHERE id=?').get(agent.policy.authorizationId).payload);if(Buffer.byteLength(output.text)>allowance.limits.maxOutputBytes)fail('AUTHORIZATION_OUTPUT_LIMIT');}
+  validateTypedRevision(db,{branchId:b.branchId,objectId:b.documentId,content:output,inputs},{kind:'tool',toolId:b.toolId});
   const conflict=current.head!==b.expectedHead;
   let created=null;
   if(!conflict) {
     const rc={...c,type:'createRevision',payload:{branchId:b.branchId,objectId:b.documentId,
-      expectedHead:b.expectedHead,parentRevisionIds:b.expectedHead?[b.expectedHead]:[],content:c.payload.output,inputs}};
+      expectedHead:b.expectedHead,parentRevisionIds:b.expectedHead?[b.expectedHead]:[],content:output,inputs}};
     validateRevisionCommand(rc);
     created=executeRevision(db,rc,{kind:'tool',toolId:b.toolId});
   }
-  const p={schema:'agent-candidate/v1',candidateId:newId(),requestId:c.commandId,projectId:c.projectId,
+  const p={schema:realized?'agent-candidate/v2':'agent-candidate/v1',...(realized?{revisionOutput:output,revisionOutputHash:hash(canonical(output)),creationResult:realized.result}:{}),candidateId:newId(),requestId:c.commandId,projectId:c.projectId,
     binding:structuredClone(b),basis:authorization.basis,sources,output:c.payload.output,outputHash:hash(canonical(c.payload.output)),
     status:conflict?'conflict':'accepted',revisionId:created?.revisionId??null,
     diagnostics:conflict?[{code:'HEAD_CONFLICT',locator:'expectedHead',expectedHead:b.expectedHead,currentHead:current.head}]:[],
@@ -151,10 +153,10 @@ function decodeCandidate(row,projectId) {
   if(hash(row.payload)!==row.payload_hash)fail('CORRUPT_CANDIDATE');
   try {
     const p=JSON.parse(row.payload),b=p.binding;
-    exact(p,['schema','candidateId','requestId','projectId','binding','basis','sources','output','outputHash','status','revisionId','diagnostics','executionPermission'],'CORRUPT_CANDIDATE');
+    exact(p,['schema','candidateId','requestId','projectId','binding','basis','sources','output','outputHash','status','revisionId','diagnostics','executionPermission',...(p.schema==='agent-candidate/v2'?['revisionOutput','revisionOutputHash','creationResult']:[])],'CORRUPT_CANDIDATE');
     validateAgentBinding(b);
-    if(p.schema!=='agent-candidate/v1'||p.projectId!==projectId||b.projectId!==projectId||p.candidateId!==row.id||p.requestId!==row.command_id||b.snapshotId!==row.snapshot_id||b.documentId!==row.object_id||b.branchId!==row.branch_id||p.revisionId!==row.revision_id||p.executionPermission!=='none'||hash(canonical(p.output))!==p.outputHash)fail('CORRUPT_CANDIDATE');
-    validateAgentCall({tool:'submitCandidate',arguments:{requestId:p.requestId,output:p.output,sources:p.sources}},b);
+    if(!['agent-candidate/v1','agent-candidate/v2'].includes(p.schema)||p.projectId!==projectId||b.projectId!==projectId||p.candidateId!==row.id||p.requestId!==row.command_id||b.snapshotId!==row.snapshot_id||b.documentId!==row.object_id||b.branchId!==row.branch_id||p.revisionId!==row.revision_id||p.executionPermission!=='none'||hash(canonical(p.output))!==p.outputHash)fail('CORRUPT_CANDIDATE');
+    validateAgentCall({tool:'submitCandidate',arguments:{requestId:p.requestId,output:p.output,sources:p.sources}},b);if(p.schema==='agent-candidate/v2'){validateAgentCall({tool:'submitCandidate',arguments:{requestId:p.requestId,output:p.revisionOutput,sources:p.sources}},b);if(hash(canonical(p.revisionOutput))!==p.revisionOutputHash)fail('CORRUPT_CANDIDATE');}
     if(p.status==='accepted') {id(p.revisionId,'CORRUPT_CANDIDATE');if(canonical(p.diagnostics)!=='[]')fail('CORRUPT_CANDIDATE');}
     else if(p.status==='conflict') {
       if(p.revisionId!==null||p.diagnostics.length!==1)fail('CORRUPT_CANDIDATE');
@@ -179,13 +181,13 @@ export function validateCandidateFacts(rows,projectId) {
     const p=decodeCandidate(row,projectId),b=p.binding;
     const sr=rows.context_snapshots?.find(s=>s.id===b.snapshotId);
     if(!sr)fail('CANDIDATE_RELATION_MISMATCH');
-    const s=decodeContext(sr,projectId);validateScope(s,b);validateBasis(p.basis,b,s);
+    const s=decodeContext(sr,projectId);validateScope(s,b);validateBasis(p.basis,b,s);if(p.schema==='agent-candidate/v2')validateCreationCandidateOutput(rows,s,p);
     if(!rows.objects.some(o=>o.id===b.documentId&&o.kind==='Document')||!sameSources(p.sources,contextSources(s)))fail('CANDIDATE_RELATION_MISMATCH');
     const rr=rid=>rows.revisions.find(r=>r.id===rid&&r.object_id===b.documentId);
     if(b.expectedHead&&!rr(b.expectedHead))fail('CANDIDATE_RELATION_MISMATCH');
     if(p.status==='accepted') {
       const r=rr(p.revisionId),inputs=inputsFor(s,b).map(i=>({...i,contentHash:rows.revisions.find(r=>r.id===i.revisionId)?.content_hash}));
-      if(!r||r.branch_id!==b.branchId||r.content_hash!==p.outputHash||canonical(JSON.parse(r.parents))!==canonical(b.expectedHead?[b.expectedHead]:[])||canonical(JSON.parse(r.author))!==canonical({kind:'tool',toolId:b.toolId})||canonical(JSON.parse(r.inputs))!==canonical(inputs))fail('CANDIDATE_RELATION_MISMATCH');
+      if(!r||r.branch_id!==b.branchId||r.content_hash!==(p.revisionOutputHash??p.outputHash)||canonical(JSON.parse(r.parents))!==canonical(b.expectedHead?[b.expectedHead]:[])||canonical(JSON.parse(r.author))!==canonical({kind:'tool',toolId:b.toolId})||canonical(JSON.parse(r.inputs))!==canonical(inputs))fail('CANDIDATE_RELATION_MISMATCH');
     } else if(p.diagnostics[0].currentHead&&!rr(p.diagnostics[0].currentHead))fail('CANDIDATE_RELATION_MISMATCH');
     const receipt=rows.receipts.find(r=>r.command_id===p.requestId);
     if(!receipt||canonical(JSON.parse(receipt.result))!==canonical(candidateReceipt(p)))fail('CANDIDATE_RELATION_MISMATCH');

@@ -201,7 +201,7 @@ export function createStudioAssistant({root,client,editor,notify,openCandidate,r
       if(turn.diagnostic){const detail=el('details');detail.append(el('summary','连接诊断'),el('pre',typeof turn.diagnostic==='string'?turn.diagnostic:JSON.stringify(turn.diagnostic),{class:'studio-technical'}));evidence.append(detail);}
       reply.append(evidence);item.append(reply);box.append(item);
     }
-    if(pendingScroll!==null&&(!selectedThread||transcript)){scroll.scrollTop=pendingScroll;pendingScroll=null;}else if(pinned)jumpLatest();else scroll.scrollTop=top;scrollToLatest=false;
+    if(!$('studio-creation-panel').hidden){pendingScroll=null;}else if(pendingScroll!==null&&(!selectedThread||transcript)){scroll.scrollTop=pendingScroll;pendingScroll=null;}else if(pinned)jumpLatest();else scroll.scrollTop=top;scrollToLatest=false;
   }
   function writingState(run){const work=run?.workItems.at(-1),attempt=work?.attempts.at(-1),status=attempt?.runtime?.status??work?.status??run?.status;
     if(work?.candidateId)return {label:'新稿已送达',kind:'ready',description:'先读一读，再决定是否采用。'};
@@ -262,7 +262,7 @@ export function createStudioAssistant({root,client,editor,notify,openCandidate,r
     $('assistant-instruction').value=client.get('assistant-instruction/'+mode+'/'+scopeKey())??(mode==='writing'?client.get('instruction/'+scopeKey()):'')??'';
     $('assistant-instruction-label').textContent=mode==='writing'?'这次想让助手写什么？':'和创作助手讨论';$('assistant-instruction').placeholder=mode==='writing'?'例如：重写重逢这场戏，把没说出口的话留在动作里…':'聊聊人物、情节，或一个还没成形的想法…';
     $('assistant-send-note').textContent=mode==='writing'?'来稿由你审阅采用':'讨论不会改动文稿';renderMaterials();renderThreads();control();
-    pendingScroll=client.get(scrollKey());if(mode==='writing'||transcript||!selectedThread){$('studio-assistant-content').scrollTop=pendingScroll??0;pendingScroll=null;}
+    pendingScroll=client.get(scrollKey());if((mode==='writing'||transcript||!selectedThread)&&$('studio-creation-panel').hidden){$('studio-assistant-content').scrollTop=pendingScroll??0;pendingScroll=null;}
   }
   function setMode(next){preserveInstruction();closePanel();loadMode(next);}
   async function sendDiscussion(ticket){

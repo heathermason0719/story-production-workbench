@@ -424,13 +424,25 @@ v21在working_drafts/edit_conflicts增加可空source_inputs。null是旧继承�
 
 ### P2k/l 当前增量合同
 
-同库v22的`creation_requests`先保存完整操作意图，再以稳定子命令执行跨命令组织/激活；部分失败核原键，不自动换条件。`creation_plan_versions`为不可变计划版本；目标引用真实Document、方向、当时Episode范围、用途和后继。`creation_plan_bindings`保存准确Revision/hash、自动或人工身份、选择理由、替换及原Candidate/授权；正文不进入关系表，人工挂稿不制造Run，也不移动Selection。`creation_transfers`保存明确交接的原消息/笔记身份、范围及内容依据，原文仍是Revision。`creation_plan_executions`只关联原Run，不复制任务终态。问题/处理历史保留准确码点引用；实际机器复查和局部返修由P2m承接。
+同库v22的`creation_requests`先保存完整操作意图，再以稳定子命令执行跨命令组织/激活；部分失败核原键，不自动换条件。`creation_plan_versions`为不可变计划版本；目标引用真实Document、方向、当时Episode范围、用途和后继。`creation_plan_bindings`保存准确Revision/hash、自动或人工身份、选择理由、替换及原Candidate/授权；正文不进入关系表，人工挂稿不制造Run，也不移动Selection。`creation_transfers`保存明确交接的原消息/笔记身份、范围及内容依据，原文仍是Revision。`creation_plan_executions`只关联原Run，不复制任务终态。问题/处理历史保留准确码点引用；实际机器复查和局部返修按下节P2m当前合同执行。
 
 `creation-authorization/v1`是原ProductionAuthorization的显式扩展：冻结计划版本、目标、准确起点和已有binding许可；全目标共用原maxCalls/maxConcurrent与输入输出限制。`context-request/v3`固定本项计划/授权/目标及实际绑定，只允许该计划声明的先祖既有成果或同次授权接受的未来成果。新子快照、原Candidate和Revision.inputs使用相同准确来源，自动选用不伪造人工认可。原v1/v2、descendants与旧指纹不扩义。
 
 接手在原控制记录中立即围住本项目标和实际后继，晚到结果保留但不得覆盖人工head。更换人工稿或方向产生明确替换关系，续委派从准确保存起点核当前权限与新总额度。对尚未出稿、因上游接手暂停的后继，`resume-plan-empty/v1`只接受新明确创作请求所冻结的空起点和目标；已有接管/取消或非空head不能借此复活。已成功不重发，unknown只能沿原执行核对；关页不改变任务，只有显式宿主启动恢复仍有效授权，独立备份恢复不派发。
 
-v21→v22事务升级及多开并发保全旧事实；备份独立核计划、绑定、许可、子快照、执行、交接和问题引用，并从事件反查漏关系。所有原事实/字节及新表纳入闭包，旧会话/执行凭据排除。当前工程证据不代签真人创作质量、摘要/连续性实际执行或制作转换能力。
+v21→v22事务升级及多开并发保全旧事实；备份独立核计划、绑定、许可、子快照、执行、交接和问题引用，并从事件反查漏关系。所有原事实/字节及新表纳入闭包，旧会话/执行凭据排除。当前工程证据不代签真人创作质量或制作转换能力；摘要/连续性实际执行见下节当前合同与证据。
+
+### P2m 当前执行与编剧交接合同
+
+原计划目标可显式声明`creation-text/v1`操作、上下文选择与必要复查。summary/continuity/check/repair/recheck均创建原Run，使用同一次ProductionAuthorization和占额，不另建推理队列。v3子快照允许full/excerpt/summary；summary实际送入摘要正文、同时保全原文与摘要准确引用，excerpt按码点声明范围和选择原因。改写目标仍须完整准确保存起点，原v1/v2执行不因新模式放宽。固定旧版是明确引用；改选任务绑定则撤回旧消费者资格，不能把尚可读取的旧Revision当成新的生产许可。
+
+结构化返回在原Attempt/Artifact/Delivery保全。显式`agent-candidate/v2`另记录`creationResult`、可读`revisionOutput`及其hash：摘要/人物时间伏笔/检查按固定规则呈现文字，局部返修仅应用本次检查明确指出的非重叠码点补丁；未选范围由程序逐字保全，空补丁不改原文。原始outputHash仍对应外部返回，可读Revision hash单独核验，不能把两者偷换。接收和独立备份验证原返回、快照、计划操作、来源及实现后正文；v1不变。事实/推断/未定分开，subjectKey只区分本次资料身份，同名不自动合并成角色注册表。
+
+机器问题只能来自对应原检查Candidate中确切的范围/证据；复查关联原问题、准确新稿和原检查，不允许借另一成功Candidate伪造通过。问题与处理保留旧版本，搁置不会删除或自动解除阻断；机器未再指出问题不等于人的批准/正式采用。人工修改已交付剧本后，明确挂接/再委派保留此稿，只重新执行必要复查、资料及实际后继；不把旧自动返修重新覆盖人工事实。新调用仍核准确起点/当前控制及新共享上限。
+
+停止原因保存在同库不可变`creation_requests`中，显式`creation-block/v1`关联原授权/计划/目标及原Run/上下文诊断，仅为解释事实，不是第二任务状态。当前可用性从原执行、控制、额度、准确绑定及必需复查投影。普通多步错误保留完整原请求；续办读稳定子收据，只有核实未记录且无副作用时才可放下请求。控制接手的意图日志走仅限recordCreationRequest的受信控制接缝，不隐含编辑权，也不能借该接缝编辑文稿。
+
+`screenplay-output/v1`投影准确文稿/Revision/hash/原文、绑定时方向/Episode/用途、当前组织观察、输入、原许可依据与独立人审；当前输出另外呈现delivery与问题。历史planVersion/指定bindingIds按原范围读取，不伪造某历史时点全库快照。`screenplay-source/v1`只读该绑定准确inputs闭包，码点范围/引文严格校验，不按最新head或名字补源。它没有制作/人审写权，不创建Shot、AV或第二交接正文库；后续P3c仍须实现转换和覆盖。
 
 ## P2a 准确上下文与输入快照
 

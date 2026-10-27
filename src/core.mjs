@@ -364,6 +364,8 @@ export class Core {
     if (answer !== challenge) fail('REVIEW_DECLINED');
     return this.#reviewTransaction(frozen.projectId, db => grantReview(db, frozen, sessionToken, viewHash));
   }
+  // Trusted controller intent only; this cannot edit manuscript facts.
+  executeCreationControlIntent(command,sessionToken){if(command?.type!=='recordCreationRequest')fail('INVALID_CONTROL_COMMAND');return this.#execute(structuredClone(command),sessionToken,undefined,undefined,undefined,undefined,undefined,true);}
   execute(command) {
     return this.#execute(command);
   }
@@ -493,7 +495,7 @@ export class Core {
     checkLocalBytes(command,bytes);
     return this.#execute(structuredClone(command),sessionToken,undefined,undefined,undefined,Buffer.from(bytes));
   }
-  #execute(command, sessionToken, agent, executionHost, controlHost, localBytes, humanReview) {
+  #execute(command, sessionToken, agent, executionHost, controlHost, localBytes, humanReview, creationControlIntent=false) {
     let fingerprint = validateCommand(command);
     const { projectId, commandId, type, expectedVersion, payload: p } = command;
     if(revisionNameCommands.includes(type)&&sessionToken===undefined)fail('TRUSTED_HUMAN_EDIT_REQUIRED');
@@ -523,8 +525,8 @@ export class Core {
         // Authenticate even cached human edits. Bind replay to the member, not a
         // renewable credential; never store the session token in an event/receipt.
         const author = sessionToken === undefined ? null : memberAuthor(db,sessionToken);
-        if(author)authorizeMemberAction(db,author.actorId,['orderEpisode','organizeDocument'].includes(type)?'organize':['createDocument','createEpisode'].includes(type)?'createWriting':'edit');
-        if (author) fingerprint = hash(canonical({fingerprint,actorId:author.actorId,mode:'human-edit'}));
+        if(author)authorizeMemberAction(db,author.actorId,creationControlIntent?'controlAgent':['orderEpisode','organizeDocument'].includes(type)?'organize':['createDocument','createEpisode'].includes(type)?'createWriting':'edit');
+        if (author) fingerprint = hash(canonical({fingerprint,actorId:author.actorId,mode:creationControlIntent?'human-control-intent':'human-edit'}));
         const receipt = db.prepare('SELECT fingerprint, result FROM receipts WHERE command_id=?').get(commandId);
         if (receipt) {
           if (receipt.fingerprint !== fingerprint) fail('IDEMPOTENCY_CONFLICT');
