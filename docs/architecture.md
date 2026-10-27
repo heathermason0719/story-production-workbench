@@ -60,7 +60,7 @@ U1/U2分包与唯一验收合同见[delivery](delivery.md#统一工作台-u-施�
 
 当前实现以`creation-plan`维护同库v22不可变关系，`creation-service`组织成员明确目标及准确作品交接，`creation-coordinator`把有界计划逐项冻结为原Context/Run并接收原Candidate。协调器只持有进程内等待句柄；持久恢复以原执行/授权和计划关联重建，没有第二任务队列。`creation-authorization`核旧许可之外的显式未来成果范围；人工/自动选用同一绑定，状态由原任务和控制投影。原`writer-host`显式启动后恢复仍有效的创作授权；备份及应用构造不启动worker。原助手内`studio-creation`组织目标、复用已有稿、接手与另写再委派，未改变默认启动入口。
 
-`creation-sequence`按显式连续性选项组织摘要/连续性资料与局部检查链；`creation-text`核结构化原返回、准确引文和补丁，Candidate v2单独保全raw outputHash与可读Revision hash，旧Candidate不扩义。上下文v3保留原文/摘要双引用与声明片段，原目标完整保存起点继续必需。`creation-impact`按准确inputs及未完项关系传播改选影响，控制先围住实际消费者再写绑定，Core核最新绑定及原生产者；自己的明确改写父稿不被误当作新上游材料。阻断为原请求中的不可变解释记录，原Run/控制/额度仍是状态权威。`screenplay-output`只读投影及其受限来源闭包进入原应用，不增加制作写权。机器问题和新版复查逐项绑定实际Candidate，恢复独立核raw/realized关系，不调用模型重建历史。
+`creation-sequence`按显式连续性选项组织摘要/连续性资料与局部检查链；`creation-text`核结构化原返回、准确引文和补丁，Candidate v2单独保全raw outputHash与可读Revision hash，旧Candidate不扩义。上下文v3保留原文/摘要双引用与声明片段，原目标完整保存起点继续必需。`creation-impact`按准确inputs及未完项关系传播改选影响，控制先围住实际消费者再写绑定，Core核最新绑定及原生产者；自己的明确改写父稿不被误当作新上游材料。阻断为原请求中的不可变解释记录，原Run/控制/额度仍是状态权威。挂稿请求另捕获原前任及方向payload，接手日志捕获原目标定义，重试读取原控制/方向收据，不以新版本或新binding重造子意图；独立备份validator用事件序重核这些冻结引用。页面默认调用数与调度共用`creationGeneration`；停因按当前待完成目标的相关授权投影，历史blocks另列，计数满但仍在途不冒充停止。`screenplay-output`只读投影及其受限来源闭包进入原应用，不增加制作写权。机器问题和新版复查逐项绑定实际Candidate，恢复独立核raw/realized关系，不调用模型重建历史。
 
 **已复现的控制接缝。** `writing-service`空目标prepare通过重写项目合同登记规则，`control`把contractId计入各目标委派身份；新增B即使保留A规则，也可能使A的ready资格失效、reserved取消、submitted进入取消意图，B准备失败仍可能留下该影响。证据见[独立复核](evidence/pro-revisions-independent-review-20261027.md)第三节。当前P2j以空目标局部委派及准备意图落账修复无关A/B串扰，P2l在同一控制上增加计划空后继的显式再委派。不删当前委派/撤权/起点检查，不自动续权，不造首稿；原全局合同更替与局部覆盖的历史语义须分别保全。
 
