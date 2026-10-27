@@ -11,7 +11,7 @@ import { createBackup,restoreBackup } from '../src/backup.mjs';
 import { reconcileAudio } from '../src/audio-runner.mjs';
 import { newId } from '../src/core.mjs';
 import { videoLegacyFixture } from './video-legacy-fixture.mjs';
-const dropAudio='DROP TABLE revision_names; DROP TABLE discussion_turns; DROP TABLE discussion_threads; DROP TABLE reused_media_receipts; DROP TABLE reused_media_targets; DROP TABLE edit_documents; DROP TABLE local_audio_receipts; DROP TABLE local_audio_targets; DROP TABLE audio_receipts; DROP TABLE audio_targets; DROP TABLE audio_batches; ';
+const dropAudio='ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs; DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; DROP TABLE revision_names; DROP TABLE discussion_turns; DROP TABLE discussion_threads; DROP TABLE reused_media_receipts; DROP TABLE reused_media_targets; DROP TABLE edit_documents; DROP TABLE local_audio_receipts; DROP TABLE local_audio_targets; DROP TABLE audio_receipts; DROP TABLE audio_targets; DROP TABLE audio_batches; ';
 const worker=p=>new Promise((resolve,reject)=>{const child=spawn(process.execPath,[new URL('./audio-worker.mjs',import.meta.url).pathname],{env:{PATH:process.env.PATH}});let out='';child.stdout.on('data',b=>out+=b);child.stderr.resume();child.on('error',reject);child.on('close',(status,signal)=>resolve({status,signal,result:out?JSON.parse(out):null}));child.stdin.end(JSON.stringify(p));});
 
 test('audio two workers and eight concurrent result replays commit one submission and one candidate',async t=>{

@@ -1,6 +1,5 @@
-import { validateAudioBinding,audioSubmission,receiveAudio,validateAudioRevision,validateAudioReview } from './audio.mjs';
+import {materialSourcePort} from './material-source.mjs';
 import { validateGeneratedBinding,receiveGeneratedMedia,validateGeneratedRevision,validateGeneratedReview } from './media-reception.mjs';
-import { validateVideoBinding,videoSubmission,receiveVideo,validateVideoRevision,validateVideoReview } from './video.mjs';
 import { inputStatus } from './revisions.mjs';
 import { fail,keys,id,name,newId,canonical,hash } from './contracts.mjs';
 import { readContent,readBytes,writeBytes } from './content-store.mjs';
@@ -48,12 +47,12 @@ export function executeMedia(db,c,author,save){
   }
   return {batchId:c.commandId,targets,expectedCalls:targets.length,executionPermission:'none'};
 }
-export function validateMediaBinding(db,b,policy,s){const row=registered(db,b.documentId);if(!row){validateVideoBinding(db,b,policy,s);return validateAudioBinding(db,b,policy,s);}return validateGeneratedBinding(db,b,policy,s,{row,responsibility:'image',currentInputs});}
-export function mediaSubmission(db,b){const r=registered(db,b.documentId);return r?{request:JSON.parse(r.request),requestHash:r.request_hash}:videoSubmission(db,b)??audioSubmission(db,b);}
+export function validateImageBinding(db,b,policy,s){const row=registered(db,b.documentId);if(!row)return;return validateGeneratedBinding(db,b,policy,s,{row,responsibility:'image',currentInputs});}
+export function imageSubmission(db,b){const r=registered(db,b.documentId);return r?{request:JSON.parse(r.request),requestHash:r.request_hash}:null;}
 function manifestValue(output){let m;try{m=JSON.parse(output.text);}catch{fail('INVALID_MEDIA_MANIFEST');}exact(m,['schema','requestHash','requestId','remoteId','contentHash','mimeType','byteLength','width','height','provider','model','adapterVersion']);if(m.schema!=='image-result/v1'||m.mimeType!=='image/png')fail('INVALID_MEDIA_MANIFEST');id(m.requestId);if(typeof m.remoteId!=='string'||!/^[a-zA-Z0-9._-]{1,160}$/.test(m.remoteId))fail('INVALID_MEDIA_MANIFEST');digest(m.contentHash);digest(m.requestHash);return m;}
-export function receiveMedia(db,c,host,request){const target=registered(db,request.binding.documentId);if(!target)return audioSubmission(db,request.binding)?receiveAudio(db,c,host,request):receiveVideo(db,c,host,request);return receiveGeneratedMedia(db,c,host,{target,receiptTable:'media_receipts',reconcileCommand:'reconcileImageSubmission',manifestValue,inspect:(bytes,config)=>inspectPNG(bytes,{maxBytes:config.maxBytes}),validateRequested:(m,r)=>{if(m.width!==r.config.parameters.width||m.height!==r.config.parameters.height)fail('MEDIA_CONTENT_MISMATCH');}});}
-export function validateMediaRevision(db,p,actor){const target=registered(db,p.objectId);if(!target){validateVideoRevision(db,p,actor);return validateAudioRevision(db,p,actor);}return validateGeneratedRevision(db,p,actor,{target,receiptTable:'media_receipts',toolId:'image-production',manifestValue,inspect:(bytes,config)=>inspectPNG(bytes,{maxBytes:config.maxBytes})});}
-export function validateMediaReview(db,p){if(!registered(db,p.objectId)){validateVideoReview(db,p);return validateAudioReview(db,p);}return validateGeneratedReview(db,p,{manifestValue,inspect:inspectPNG});}
+export function receiveImage(db,c,host,request){const target=registered(db,request.binding.documentId);if(!target)fail('MEDIA_NOT_FOUND');return receiveGeneratedMedia(db,c,host,{target,receiptTable:'media_receipts',reconcileCommand:'reconcileImageSubmission',manifestValue,inspect:(bytes,config)=>inspectPNG(bytes,{maxBytes:config.maxBytes}),validateRequested:(m,r)=>{if(m.width!==r.config.parameters.width||m.height!==r.config.parameters.height)fail('MEDIA_CONTENT_MISMATCH');}});}
+export function validateImageRevision(db,p,actor){const target=registered(db,p.objectId);if(!target)return;return validateGeneratedRevision(db,p,actor,{target,receiptTable:'media_receipts',toolId:'image-production',manifestValue,inspect:(bytes,config)=>inspectPNG(bytes,{maxBytes:config.maxBytes})});}
+export function validateImageReview(db,p){if(!registered(db,p.objectId))return;return validateGeneratedReview(db,p,{manifestValue,inspect:inspectPNG});}
 export function queryMedia(db,q){
   if(q.type==='imageBytes'){const r=db.prepare('SELECT * FROM media_receipts WHERE attempt_id=?').get(q.attemptId);if(!r)fail('MEDIA_NOT_FOUND');const bytes=readBytes(db,r.content_hash);inspectPNG(bytes);return {manifest:JSON.parse(r.manifest),base64:bytes.toString('base64')};}
   if(q.type==='imageTarget'){
@@ -75,3 +74,11 @@ export function validateMediaFacts(rows,projectId,bytesForHash){
   for(const t of rows.image_targets??[]){if(!rows.objects.some(o=>o.id===t.object_id&&o.kind==='Document'&&o.project_id===projectId))bad();for(const r of rows.revisions.filter(r=>r.object_id===t.object_id&&r.id!==t.initial_revision_id))if(!(rows.agent_candidates??[]).some(c=>c.revision_id===r.id&&c.object_id===t.object_id))bad();}
   for(const t of rows.image_targets??[])for(const c of (rows.agent_candidates??[]).filter(c=>c.object_id===t.object_id)){const m=manifestValue(JSON.parse(c.payload).output);if(!(rows.media_receipts??[]).some(r=>r.object_id===t.object_id&&r.attempt_id===m.requestId&&r.manifest===canonical(m))||!rows.execution_attempts.some(a=>a.id===m.requestId&&a.candidate_id===c.id))bad();}
 }
+
+// This domain owns its registration/receipt interpretation and byte reader.
+export function imageMaterialSource(){return materialSourcePort({id:'generated-image',source:'generated',schemas:['image-result/v1'],tables:['image_targets','media_receipts'],targets:'image_targets',receipts:'media_receipts',receiptMode:'attempt',medium:'image',list:(q,branchId)=>q('imageBatches',{branchId}).flatMap(b=>b.targets),read:(q,m)=>q('imageBytes',{attemptId:m.manifest.requestId}),inspect:(_kind,bytes)=>inspectPNG(bytes)});}
+
+// Compatibility names remain available to historical callers; dispatch belongs
+// to the trusted assembly, so this image domain never knows another medium.
+export {validateMediaBinding,mediaSubmission,receiveMedia,validateMediaRevision,validateMediaReview} from './media-dispatch.mjs';
+export function imageProductionPort(){return {id:'image',owns:(db,objectId)=>!!registered(db,objectId),binding:validateImageBinding,submission:imageSubmission,receive:receiveImage,revision:validateImageRevision,review:validateImageReview};}

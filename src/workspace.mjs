@@ -29,6 +29,7 @@ const resources={
   '/studio-api.js':['../web/studio-api.js','text/javascript; charset=utf-8'],
   '/studio.css':['../web/studio.css','text/css; charset=utf-8'],
   '/studio-editor.js':['../web/studio-editor.js','text/javascript; charset=utf-8'],
+  '/studio-creation.js':['../web/studio-creation.js','text/javascript; charset=utf-8'],
   '/studio-assistant.js':['../web/studio-assistant.js','text/javascript; charset=utf-8'],
   '/studio-notes.js':['../web/studio-notes.js','text/javascript; charset=utf-8'],
   '/studio-presentation.js':['../web/studio-presentation.js','text/javascript; charset=utf-8'],
@@ -100,7 +101,7 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reen
   const writingService=createWritingService({core,runtime:writingRuntime,...(writingStart?{start:writingStart}:{})});
   const discussionService=createDiscussionService({core,runtime:discussionRuntime,...(discussionStart?{start:discussionStart}:{}),...(discussionRecover?{recover:discussionRecover}:{}),...(discussionQualification?{qualification:discussionQualification}:{})});
   const notes=workspaceNotes({core,directory:notesDirectory,...(notePicker?{picker:notePicker}:{})});
-  const application=createWorkspaceApplication({core,writingService,discussionService,reviewHost:(e,confirm)=>new Core(root,{members:e.members,confirm}),
+  const application=createWorkspaceApplication({core,writingService,discussionService,notes,reviewHost:(e,confirm)=>new Core(root,{members:e.members,confirm}),
     ...(provisioning?{provisionProject:(request,actorId)=>{
       const result=provisioning.create(request,actorId),project=provisioning.projects().find(p=>p.projectId===result.projectId);
       if(!project)fail('PROJECT_CONNECTION_PENDING');
@@ -220,7 +221,7 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reen
     for(const [key,i] of identities)if(i.actorId===actorId&&i.reentry)identities.delete(key);
     const key=token(),expiresAt=Date.now()+reentryLifetimeMs;identities.set(key,{actorId,entries:known.entries,operator:known.operator,reentry:true,expiresAt});
     return {actorId,url:origin+'/edit#'+key,expiresAt};
-  },close:async()=>{
+  },resumeCreations:()=>writingService.resumeCreations([...new Map([...identities.values(),...accesses.values()].flatMap(i=>[...i.entries.values()].map(e=>[e.projectId+'/'+e.actorId,e]))).values()]),close:async()=>{
     await Promise.all([writingService.close(),discussionService.close()]);
     await images.close();
     await videos.close();

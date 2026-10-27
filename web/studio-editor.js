@@ -51,7 +51,7 @@ export function createStudioEditor({client,notify,navigate,createRichEditor,rend
     nodes.diff.replaceChildren();const oldLines=left?.content.text.split('\n')??[];for(const [i,line]of (right?.content.text.split('\n')??[]).entries())nodes.diff.append(el('span',line||' ',{class:'studio-diff-line'+(line!==oldLines[i]?' different':'')}));
     nodes.sources.replaceChildren();if(right){nodes.sources.append(el('p',versionName(right)+' · '+(right.author?.name??(right.author?.kind==='human'?'人工保存':'助手来稿'))));
       for(const source of right.inputs??[])nodes.sources.append(el('p',(view.listing.documents.find(d=>d.objectId===source.objectId)?.name??'来源文稿')+' · '+versionName(view.document.revisions.find(r=>r.revisionId===source.revisionId)??view.document.revisionSources?.find(r=>r.revisionId===source.revisionId))));
-      if(!right.inputs?.length)nodes.sources.append(el('p','这稿没有上游文字引用。'));}
+      if(!right.inputs?.length)nodes.sources.append(el('p','未记录来源。'));}
     for(const decision of (view.document.reviews??[]).filter(d=>d.revisionId===right?.revisionId))nodes.sources.append(el('p',(labels[decision.action]??decision.action)+' · '+versionName(right)+' · '+decision.reason));
 
   }
@@ -95,11 +95,11 @@ export function createStudioEditor({client,notify,navigate,createRichEditor,rend
     await client.operation(key,'renameRevision',{...scope(),revisionId,commandId:client.uid(),expectedNameVersion:r.nameVersion,versionName:name});
     if(!current(ticket))return;nextMode=mode;notify('版本已命名为「'+name+'」。');return {...view.position};
   }
-  async function fork(sourceRevisionId=nodes.right.value,text=null){
+  async function fork(sourceRevisionId=nodes.right.value,text=null,inputs=null){
     if(!sourceRevisionId)return;
     if(text===null)await draft.flush();else draft.preserve();
     const ticket=generation,target={...view.position},key=draft.current.key,bufferKey='fork-buffer/'+key;
-    const buffer=text===null?null:client.get(bufferKey)??{text,sourceRevisionId};if(buffer)client.put(bufferKey,buffer);
+    const buffer=text===null?null:client.get(bufferKey)??{text,sourceRevisionId,inputs:inputs??draft.current.inputs};if(buffer)client.put(bufferKey,buffer);
     const operationKey='fork/'+key+(text===null?'':'/conflict'),pending=client.get('request/'+operationKey);
     const name=pending?.input.name??(text===null?await nameDialog({id:'studio-fork-dialog',title:'从这稿开始另一种写法',label:'写法名称',initial:'另一种写法',submitLabel:'开始另写',help:'从「'+versionName(view.document.revisions.find(r=>r.revisionId===sourceRevisionId))+'」继续，原写法和采用稿都会保留。'}):'保留的另一种写法');
     if(name===null||!current(ticket))return;
@@ -107,18 +107,34 @@ export function createStudioEditor({client,notify,navigate,createRichEditor,rend
     if(!current(ticket))return;
     // createDirection creates the member's draft at version 1. Keep that exact
     // baseline on replay so later human edits still cause a conflict.
-    if(buffer){client.put(`draft/${target.projectId}/${target.objectId}/${result.branchId}`,{text:buffer.text,baseRevisionId:buffer.sourceRevisionId,expectedDraftVersion:1,scroll:0});client.removeIf(bufferKey,buffer);}
+    if(buffer){client.put(`draft/${target.projectId}/${target.objectId}/${result.branchId}`,{text:buffer.text,inputs:buffer.inputs,sourcesChanged:true,baseRevisionId:buffer.sourceRevisionId,expectedDraftVersion:1,scroll:0});client.removeIf(bufferKey,buffer);}
     // Original conflicting buffer remains under its original direction key.
     if(text!==null)draft.clear();nextMode='edit';notify('已从准确历史另开写法；原稿与正式采用保留。');return {...target,directionId:result.branchId,revisionId:buffer?.sourceRevisionId??sourceRevisionId};
   }
   function renderConflicts(){
     nodes.conflicts.replaceChildren();for(const c of view.document.conflicts??[]){const conflict=el('details',undefined,{class:'studio-conflict','data-conflict':c.recoveryId});conflict.append(el('summary','保留的另一份修改'),el('pre',c.text,{class:'studio-full-text'}),button('studio-conflict-download-'+c.recoveryId,'下载冲突正文',()=>download(c.text,view.document.document.name+'-冲突')));
-      const source=c.baseRevisionId??c.observedHead;if(source&&allowed('edit'))conflict.append(button('studio-conflict-fork-'+c.recoveryId,'用这段正文另写',()=>act(()=>fork(source,c.text))));nodes.conflicts.append(conflict);}
+      const source=c.baseRevisionId??c.observedHead;if(source&&allowed('edit'))conflict.append(button('studio-conflict-fork-'+c.recoveryId,'用这段正文另写',()=>act(()=>fork(source,c.text,c.inputs))));nodes.conflicts.append(conflict);}
   }
   async function inspectConflict(){
     draft.preserve();const ticket=generation,data=await invoke('readDocument',scope());if(!current(ticket))return;view.document=data;
     for(const select of [nodes.left,nodes.right]){const selected=select.value;select.replaceChildren();for(const r of data.revisions)select.append(option(r.revisionId,revisionLabel(r)));if(selected)select.value=selected;}
     comparison();renderConflicts();controls();notify('已读取后台版本与冲突全文；本页原文字仍保留，未覆盖任何草稿。');
+  }
+  async function chooseSources(){
+    const ticket=generation,target=draft.current,selection=new Map(target.inputs.map(x=>[x.objectId,x]));
+    const dialog=el('dialog',undefined,{id:'studio-source-dialog',class:'studio-dialog'}),body=el('div',undefined,{class:'studio-dialog-content'}),rows=el('div');
+    const cancel=button('studio-source-cancel','取消',()=>{dialog.close();dialog.remove();});
+    const apply=button('studio-source-apply','保存来源选择',()=>{if(!current(ticket))return;draft.chooseInputs([...selection.values()]);dialog.close();dialog.remove();draft.save().catch(()=>notify('来源选择尚未保存，原选择已保留，可重试。',true));});
+    apply.disabled=true;body.append(el('h2','这份人工稿的来源'),el('p','只记录你明确使用的保存版本。不选来源时如实保留为未记录；正文相同也可以保存新的来源版本。'),rows,cancel,apply);dialog.append(body);document.body.append(dialog);dialog.oncancel=()=>dialog.remove();dialog.showModal();
+    try{
+      const documents=await Promise.all(view.listing.documents.filter(d=>d.objectId!==target.objectId).map(d=>invoke('readDocument',{projectId:target.projectId,objectId:d.objectId})));
+      if(!current(ticket)||!dialog.isConnected){dialog.remove();return;}
+      for(const d of documents){if(!d.revisions.length)continue;const oid=d.document.objectId,row=el('label',undefined,{class:'studio-material'}),check=el('input',undefined,{type:'checkbox','data-source-document':oid}),select=el('select',undefined,{'aria-label':d.document.name+'的来源版本','data-source-revision':oid});
+        for(const r of orderedVersions(d.revisions))select.append(option(r.revisionId,versionName(r)));select.value=selection.get(oid)?.revisionId??d.state.head??d.revisions[0].revisionId;check.checked=selection.has(oid);
+        const update=()=>{check.checked?selection.set(oid,{objectId:oid,revisionId:select.value,role:selection.get(oid)?.role??'reference'}):selection.delete(oid);};check.onchange=select.onchange=update;row.append(check,el('span',d.document.name),select);rows.append(row);
+      }
+      apply.disabled=false;
+    }catch{rows.append(el('p','来源未完整读取，请关闭后重试；原选择保留。'));}
   }
   function mount(next){
     clearTimeout(timer);nodes.rich?.destroy();naming.abort();naming=new AbortController();generation++;view=next;nodes={};
@@ -140,7 +156,7 @@ export function createStudioEditor({client,notify,navigate,createRichEditor,rend
     const save=button('studio-save-draft','保存草稿',()=>act(()=>draft.save())),retainButton=button('studio-retain-version','保存版本',()=>act(retainVersion));
     const editor=el('div',undefined,{id:'studio-editor',tabindex:'-1'}),formatTools=el('div',undefined,{class:'studio-format-tools',role:'toolbar','aria-label':'正文格式'});
     editor.onscroll=()=>{if(!draft.current)return;draft.current.scroll=editor.scrollTop;const key='editor-position/'+draft.current.key;client.put(key,{...client.get(key),scroll:editor.scrollTop});if(draft.unsettled)draft.preserve();};
-    retainButton.className='btn btn-sm btn-primary';tools.append(status,count,save,retainButton);edit.append(tools);if(path.draft&&path.draft.baseRevisionId!==path.head)edit.append(el('p','共同版本有新稿。你的文字保留在原起点，可比较后另开写法。',{class:'studio-help studio-inline-notice'}));edit.append(formatTools,editor);const more=el('details',undefined,{class:'studio-editor-more'});more.append(el('summary','更多'),button('studio-download-buffer','下载本页文字',()=>download(draft.current.text,doc.document.name)));edit.append(more);
+    retainButton.className='btn btn-sm btn-primary';tools.append(status,count,save,retainButton);edit.append(tools);if(path.draft&&path.draft.baseRevisionId!==path.head)edit.append(el('p','共同版本有新稿。你的文字保留在原起点，可比较后另开写法。',{class:'studio-help studio-inline-notice'}));edit.append(formatTools,editor);const more=el('details',undefined,{class:'studio-editor-more'});more.append(el('summary','更多'),button('studio-choose-sources','记录 / 修改来源',()=>act(chooseSources)),button('studio-download-buffer','下载本页文字',()=>download(draft.current.text,doc.document.name)));edit.append(more);
     const compare=el('section',undefined,{id:'studio-compare-pane',class:'studio-compare-pane'}),columns=el('div',undefined,{class:'studio-comparison'}),left=el('select',undefined,{id:'studio-left-revision','aria-label':'参照稿'}),right=el('select',undefined,{id:'studio-right-revision','aria-label':'本次审阅的稿件'}),leftText=el('article',undefined,{id:'studio-left-content',class:'studio-full-text markdown-body'}),rightText=el('article',undefined,{id:'studio-right-content',class:'studio-full-text markdown-body'});
     for(const [select,text,label]of [[left,leftText,'参照稿'],[right,rightText,'本次审阅的稿件']]){for(const r of orderedVersions(doc.revisions))select.append(option(r.revisionId,revisionLabel(r)));const article=el('article');article.append(el('label',label,{for:select.id}),select,text);columns.append(article);}
     right.value=next.position.revisionId??'';left.value=doc.state.selection??doc.revisions.find(r=>r.revisionId!==right.value)?.revisionId??right.value;left.onchange=comparison;right.onchange=comparison;
@@ -148,7 +164,7 @@ export function createStudioEditor({client,notify,navigate,createRichEditor,rend
     for(const action of ['rejectRevision','approveRevision','adoptRevision']){const b=button('studio-'+action,labels[action],()=>act(()=>prepareReview(action)));b.dataset.permission=action==='rejectRevision'?'approveRevision':action;b.dataset.needsRevision='true';reviewButtons.push(b);reviewTools.append(b);}
     const baseline=el('label',undefined,{class:'studio-help'}),retain=el('input',undefined,{type:'checkbox',id:'studio-retain-inputs'});baseline.append(retain,document.createTextNode(' 我已核对来源，保留这稿当时使用的输入版本'));
     const sources=el('div',undefined,{id:'studio-provenance'}),details=el('details');details.append(el('summary','来源与审阅记录'),sources);const diff=el('pre',undefined,{class:'studio-full-text'}),rawDiff=el('details');rawDiff.append(el('summary','查看逐行文字变化'),diff);compare.append(columns,el('p','高亮标出内容或格式不同的段落；可展开逐行变化核对原文。',{class:'studio-help'}),rawDiff,reviewTools,baseline,details);
-    const recovery=el('div',undefined,{class:'studio-conflict',id:'studio-draft-recovery'}),conflicts=el('div',undefined,{id:'studio-conflicts'});recovery.append(el('p','本页原文仍完整保留。可以下载、核对后台，或放入从准确版本新建的写法。'),button('studio-inspect-conflict','核对后台与冲突全文',()=>act(inspectConflict)),button('studio-buffer-fork','保留本页全文另写',()=>act(()=>fork(nodes.right.value||view.document.state.head,draft.current.text))));
+    const recovery=el('div',undefined,{class:'studio-conflict',id:'studio-draft-recovery'}),conflicts=el('div',undefined,{id:'studio-conflicts'});recovery.append(el('p','本页原文仍完整保留。可以下载、核对后台，或放入从准确版本新建的写法。'),button('studio-inspect-conflict','核对后台与冲突全文',()=>act(inspectConflict)),button('studio-buffer-fork','保留本页全文另写',()=>act(()=>fork(nodes.right.value||view.document.state.head,draft.current.text,draft.current.inputs))));
     const reader=[...area.children];nodes={editor,edit,compare,status,count,diff,draftActions:[save,retainButton],modeButtons,left,right,leftText,rightText,retain,sources,reader,recovery,conflicts,sourceMode:document.getElementById('studio-raw').hidden===false,actions:[save,retainButton,forkButton,rename,...reviewButtons]};
     const sourceButton=document.getElementById('toggle-source'),oldSource=sourceButton.onclick;sourceButton.onclick=()=>{oldSource();nodes.sourceMode=document.getElementById('studio-raw').hidden===false;};
     area.append(edit,compare);edit.append(recovery,conflicts);renderConflicts();
@@ -160,6 +176,6 @@ export function createStudioEditor({client,notify,navigate,createRichEditor,rend
   return {mount,get current(){return draft.current;},get unsettled(){return draft.unsettled;},get busy(){return busy||!!review;},
     preserve(){clearTimeout(timer);draft.preserve();},async flush(){if(nodes.rich?.composing)throw error('请先完成正在输入的文字，再切换文稿');if(busy||review)throw error('请先完成当前保存或审阅，再切换位置');clearTimeout(timer);await draft.flush();},
     unmount(){clearTimeout(timer);nodes.rich?.destroy();generation++;naming.abort();if(review){const r=review;review=null;r.dialog.close();r.dialog.remove();invoke('answerReview',{reviewId:r.reviewId,answer:''}).catch(()=>{});}draft.clear();view=null;nodes={};},
-    compareNext(){nextMode='compare';},readNext(){nextMode='read';},saveVersion:()=>act(retainVersion),renameVersion:revisionId=>act(()=>renameRevision(revisionId)),download:()=>draft.current&&download(draft.current.text,view?.document.document.name??'未确认文字')
+    compareNext(){nextMode='compare';},readNext(){nextMode='read';},editNext(){nextMode='edit';},saveVersion:()=>act(retainVersion),renameVersion:revisionId=>act(()=>renameRevision(revisionId)),download:()=>draft.current&&download(draft.current.text,view?.document.document.name??'未确认文字')
   };
 }

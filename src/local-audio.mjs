@@ -1,3 +1,4 @@
+import {materialSourcePort} from './material-source.mjs';
 import { fail,keys,id,name,newId,canonical,hash } from './contracts.mjs';
 import { inspectAudio } from './audio-codec.mjs';
 import { audioBasis,requireCurrentAudioBasis,audioBasisStatus,audioPlacement,verifyAudioBasis,validateAudioTiming } from './audio-basis.mjs';
@@ -66,3 +67,8 @@ export function validateLocalAudioFacts(rows,projectId,bytesForHash){
   if(bytesForHash){if(JSON.parse(bytesForHash(v.content_hash)).text!==r.manifest)bad();const bytes=bytesForHash(r.content_hash),actual=inspectAudio(bytes);if(hash(bytes)!==m.contentHash||Object.entries(actual).some(([k,v])=>canonical(m[k])!==canonical(v))||canonical(m.placement)!==canonical(audioPlacement(b,actual)))bad();}
  }
 }
+
+// This domain owns its registration/receipt interpretation and byte reader.
+export function localAudioMaterialSource(){return materialSourcePort({id:'local-audio',source:'local',schemas:['local-audio/v1'],tables:['local_audio_targets','local_audio_receipts'],targets:'local_audio_targets',receipts:'local_audio_receipts',receiptMode:'revision',medium:'audio',list:(q,branchId)=>q('localAudioTargets',{branchId}),read:(q,m)=>q('localAudioBytes',{objectId:m.reference.objectId,revisionId:m.reference.revisionId}),inspect:(_kind,bytes)=>inspectAudio(bytes)});}
+
+export function localAudioRevisionPort(){return {id:'local-audio',revision:validateLocalAudioRevision,review:validateLocalAudioReview};}

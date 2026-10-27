@@ -168,7 +168,7 @@ async function refreshWriting(){
   $('show-result').hidden=!work?.candidateId&&!attempt?.runtime?.delivery;$('recover-writing').hidden=!attempt||!!work?.candidateId||state.activeRunIds.includes(last?.runId);
   $('writing-results').replaceChildren();for(const r of state.runs){const ex=r.events.find(e=>e.kind==='createExecutionRun')?.payload.basis.candidateBasis.policy.executor,c=ex?.configuration;const item=node('button','查看一次创作 · '+r.workItems.at(-1).status+(ex?' · '+(c?c.accountId+' / '+c.accountHash.slice(0,10)+' · ':'')+ex.model+' / '+(c?.reasoningEffort??'历史档位')+' · CLI '+ex.version:''),'text-button');item.dataset.run=r.runId;item.onclick=()=>run(()=>showResult(r.runId));$('writing-results').append(item);}
   const pending=get('writing/'+current.projectId+'/'+current.objectId),prepared=state.runs.find(r=>r.runId===pending?.commandId);
-  $('discard-writing-request').hidden=!prepared||prepared.workItems.some(w=>w.status!=='ready'||w.attempts.length);
+  $('discard-writing-request').hidden=!pending||prepared?.workItems.some(w=>w.status!=='ready'||w.attempts.length);
   controls();
 }
 async function showResult(runId=activeRunId){const outcome=await invoke('readWritingOutcome',{...scope(),runId}),candidate=outcome.candidates.at(-1);
@@ -185,14 +185,14 @@ async function startWriting(){
     const instruction=$('writing-instruction').value.trim();if(!instruction)throw Error('请先写下本次创作要求');
     pending={...scope(),commandId:uid(),expectedHead:documentData.state.head,expectedControlVersion:writingState.control.version,instruction,materials,...(writingState.accounts?{selection:configurationChoice()}:{}),maxCalls:1,expiresAt:null};put(requestKey,pending);
   }
-  let prepared;try{prepared=await invoke('prepareWriting',pending);}catch(e){if(!uncertain(e))put(requestKey,null);throw e;}
+  let prepared;try{prepared=await invoke('prepareWriting',pending);}catch(e){throw e;}
   activeRunId=prepared.runId;
   try{await invoke('startWriting',{projectId:pending.projectId,objectId:pending.objectId,runId:prepared.runId});put(requestKey,null);}finally{await refreshWriting();}
 }
 async function discardWritingRequest(){
   const requestKey='writing/'+project.project.projectId+'/'+documentData.document.objectId,pending=get(requestKey);if(!pending)return;
-  const outcome=await invoke('readWritingOutcome',{projectId:pending.projectId,objectId:pending.objectId,runId:pending.commandId});
-  if(outcome.run.workItems.some(w=>w.status!=='ready'||w.attempts.length))throw Object.assign(Error('WRITING_RESULT_MUST_BE_RECONCILED'),{code:'WRITING_RESULT_MUST_BE_RECONCILED'});
+  const original=await invoke('readWritingPreparation',{projectId:pending.projectId,objectId:pending.objectId,commandId:pending.commandId}),outcome=original.runId?await invoke('readWritingOutcome',{projectId:pending.projectId,objectId:pending.objectId,runId:pending.commandId}):null;
+  if(outcome?.run.workItems.some(w=>w.status!=='ready'||w.attempts.length))throw Object.assign(Error('WRITING_RESULT_MUST_BE_RECONCILED'),{code:'WRITING_RESULT_MUST_BE_RECONCILED'});
   put(requestKey,null);await refreshWriting();message('原准备任务与授权仍保留，尚未启动。下次点击将按你当前的选择新建一次创作。');
 }
 async function checkReviewOutcome(){

@@ -70,3 +70,5 @@ export function executeAV(db,c,author,save){
  const source=p.sourceRevisionId??p.expectedHead;if(source!==null&&access(db).revision(source)?.object_id!==p.objectId)fail('AV_REFERENCE_MISMATCH');
  return save(db,{...c,type:'createRevision',payload:{objectId:p.objectId,branchId:p.branchId,expectedHead:p.expectedHead,parentRevisionIds:[...new Set([p.expectedHead,source].filter(Boolean))],content,inputs}},author);
 }
+
+export function avRevisionPort(){return {id:'av',revision:validateAVRevision,review:null};}

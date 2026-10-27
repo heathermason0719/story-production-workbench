@@ -1,3 +1,4 @@
+import {validateSourceInputs,resolveSourceInputs,rawSourceInputs} from './writing-sources.mjs';
 import { fail, keys, id, name, newId, hash, canonical } from './contracts.mjs';
 import { branch, state, revision, objectExists, executeRevision } from './revisions.mjs';
 import { validateVersionName, revisionName, renameRevisionName } from './revision-names.mjs';
@@ -11,13 +12,14 @@ export function validateDraftCommand(c) {
   keys(c,['projectId','commandId','type','expectedVersion','payload'],['projectId','commandId','type','expectedVersion','payload']);
   id(c.projectId);id(c.commandId);if(c.expectedVersion!==null)fail('INVALID_COMMAND');
   const fields={saveDraft:['homeBranchId','branchId','objectId','baseRevisionId','expectedDraftVersion','text'],saveDraftVersion:['homeBranchId','branchId','objectId','expectedDraftVersion'],createDirection:['homeBranchId','objectId','sourceRevisionId','name']}[c.type];
-  keys(c.payload,[...fields,...(c.type==='saveDraftVersion'?['versionName']:[])],fields);const p=c.payload;
+  keys(c.payload,[...fields,...(c.type==='saveDraftVersion'?['versionName']:[]),...(c.type==='saveDraft'?['inputs']:[])],fields);const p=c.payload;
   for(const f of ['homeBranchId','branchId','objectId','sourceRevisionId'])if(f in p)id(p[f]);
   if('baseRevisionId' in p&&p.baseRevisionId!==null)id(p.baseRevisionId);
   if('expectedDraftVersion' in p&&(!Number.isSafeInteger(p.expectedDraftVersion)||p.expectedDraftVersion<0))fail('INVALID_COMMAND');
   if('text' in p&&(typeof p.text!=='string'||Buffer.byteLength(p.text)>512*1024))fail('INVALID_DRAFT');
   if('name' in p)name(p.name);
   if('versionName' in p)validateVersionName(p.versionName);
+  if('inputs' in p)validateSourceInputs(p.inputs);
   return hash(canonical(c));
 }
 export function directionScope(db,homeBranchId,branchId,objectId) {
@@ -26,8 +28,9 @@ export function directionScope(db,homeBranchId,branchId,objectId) {
   if(branchId!==homeBranchId&&!db.prepare('SELECT 1 FROM creative_directions WHERE branch_id=? AND home_branch_id=? AND object_id=?').get(branchId,homeBranchId,objectId))fail('DIRECTION_NOT_FOUND');
 }
 function draft(db,branchId,objectId,actorId) {
-  const r=db.prepare('SELECT branch_id AS branchId,object_id AS objectId,base_revision_id AS baseRevisionId,text,version,author FROM working_drafts WHERE branch_id=? AND object_id=? AND actor_id=?').get(branchId,objectId,actorId);
-  return r?{...r,author:JSON.parse(r.author)}:null;
+  const r=db.prepare('SELECT branch_id AS branchId,object_id AS objectId,base_revision_id AS baseRevisionId,text,version,author,source_inputs FROM working_drafts WHERE branch_id=? AND object_id=? AND actor_id=?').get(branchId,objectId,actorId);
+  if(!r)return null;const {source_inputs,...fields}=r;
+  return {...fields,author:JSON.parse(r.author),inputs:source_inputs===null?(r.baseRevisionId?revision(db,r.baseRevisionId,objectId).inputs:[]):JSON.parse(source_inputs),sourcesDeclared:source_inputs!==null};
 }
 export function queryDirections(db,homeBranchId,objectId,actorId) {
   directionScope(db,homeBranchId,homeBranchId,objectId);
@@ -47,9 +50,10 @@ export function executeDraft(db,c,author) {
     db.prepare('INSERT INTO branches VALUES (?,?,?,\'[]\',1)').run(branchId,p.name,p.homeBranchId);
     db.prepare('INSERT INTO creative_directions VALUES (?,?,?,?,?)').run(branchId,p.homeBranchId,p.objectId,source.revisionId,JSON.stringify(author));
     db.prepare('INSERT INTO branch_objects VALUES (?,?,?,NULL,0,0,NULL,NULL)').run(branchId,p.objectId,source.revisionId);
-    db.prepare('INSERT INTO working_drafts VALUES (?,?,?,?,1,?,?)').run(branchId,p.objectId,source.revisionId,source.content.text,JSON.stringify(author),author.actorId);
+    db.prepare('INSERT INTO working_drafts(branch_id,object_id,base_revision_id,text,version,author,actor_id) VALUES (?,?,?,?,1,?,?)').run(branchId,p.objectId,source.revisionId,source.content.text,JSON.stringify(author),author.actorId);
     return {objectId:p.objectId,branchId,sourceRevisionId:source.revisionId,author};
   }
+  const supplied=Object.hasOwn(p,'inputs')?resolveSourceInputs(db,p.objectId,p.inputs):null;
   const current=draft(db,p.branchId,p.objectId,author.actorId);
   if((current?.version??0)!==p.expectedDraftVersion)fail('DRAFT_CONFLICT');
   if(current&&current.author.actorId!==author.actorId)fail('DRAFT_OWNER_MISMATCH');
@@ -58,17 +62,17 @@ export function executeDraft(db,c,author) {
     if((current?current.baseRevisionId:head)!==p.baseRevisionId)fail('DRAFT_BASE_CONFLICT');
     if(p.baseRevisionId)revision(db,p.baseRevisionId,p.objectId);
     const version=(current?.version??0)+1;
-    db.prepare('INSERT INTO working_drafts VALUES (?,?,?,?,?,?,?) ON CONFLICT(branch_id,object_id,actor_id) DO UPDATE SET text=excluded.text,version=excluded.version,author=excluded.author').run(p.branchId,p.objectId,p.baseRevisionId,p.text,version,JSON.stringify(author),author.actorId);
+    db.prepare('INSERT INTO working_drafts(branch_id,object_id,base_revision_id,text,version,author,actor_id,source_inputs) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(branch_id,object_id,actor_id) DO UPDATE SET text=excluded.text,version=excluded.version,author=excluded.author,source_inputs=excluded.source_inputs').run(p.branchId,p.objectId,p.baseRevisionId,p.text,version,JSON.stringify(author),author.actorId,supplied!==null?canonical(supplied):current?.sourcesDeclared?canonical(current.inputs):null);
     // Acknowledgements contain no body: autosave does not accumulate historical text.
-    return {objectId:p.objectId,branchId:p.branchId,version,baseRevisionId:p.baseRevisionId,author};
+    return {objectId:p.objectId,branchId:p.branchId,version,baseRevisionId:p.baseRevisionId,author,...(supplied!==null||current?.sourcesDeclared?{sourceInputsHash:hash(canonical(supplied??current.inputs))}:{})};
   }
   if(!current)fail('DRAFT_NOT_FOUND');
   if(head!==current.baseRevisionId)fail('HEAD_CONFLICT');
   if(!current.text.trim())fail('INVALID_CONTENT');
   const base=current.baseRevisionId?revision(db,current.baseRevisionId,p.objectId):null;
-  if(base?.content.text===current.text)fail('DRAFT_UNCHANGED');
-  const result=executeRevision(db,{...c,type:'createRevision',payload:{branchId:p.branchId,objectId:p.objectId,expectedHead:current.baseRevisionId,parentRevisionIds:base?[base.revisionId]:[],content:{schema:'text/v1',text:current.text},inputs:base?.inputs.map(({objectId,revisionId,role})=>({objectId,revisionId,role}))??[]}},author);
+  if(base?.content.text===current.text&&canonical(base.inputs)===canonical(current.inputs))fail('DRAFT_UNCHANGED');
+  const result=executeRevision(db,{...c,type:'createRevision',payload:{branchId:p.branchId,objectId:p.objectId,expectedHead:current.baseRevisionId,parentRevisionIds:base?[base.revisionId]:[],content:{schema:'text/v1',text:current.text},inputs:rawSourceInputs(current.inputs)}},author);
   db.prepare('UPDATE working_drafts SET base_revision_id=?,version=version+1 WHERE branch_id=? AND object_id=? AND actor_id=?').run(result.revisionId,p.branchId,p.objectId,author.actorId);
   const named=Object.hasOwn(p,'versionName')?renameRevisionName(db,c.projectId,{objectId:p.objectId,revisionId:result.revisionId,expectedNameVersion:0,versionName:p.versionName},author):revisionName(db,c.projectId,p.objectId,result.revisionId);
-  return {...result,...named};
+  return {...result,...named,...(current.sourcesDeclared?{sourceInputsHash:hash(canonical(current.inputs)),draftVersion:current.version+1}:{})};
 }

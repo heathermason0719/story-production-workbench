@@ -1,0 +1,26 @@
+import {keys,id,name,fail,canonical} from './contracts.mjs';
+const exact=(x,fs)=>keys(x,fs,fs,'INVALID_CREATION_AUTHORIZATION');
+export function validateCreationAllowance(c){
+ exact(c,['schema','planVersionId','targetIds','starts','bindingIds']);if(c.schema!=='creation-authorization/v1')fail('INVALID_CREATION_AUTHORIZATION');id(c.planVersionId);
+ for(const key of ['targetIds','bindingIds'])if(!Array.isArray(c[key])||new Set(c[key]).size!==c[key].length||c[key].length>100)fail('INVALID_CREATION_AUTHORIZATION');c.targetIds.forEach(x=>name(x));c.bindingIds.forEach(x=>id(x));if(!c.targetIds.length||!Array.isArray(c.starts)||c.starts.length!==c.targetIds.length)fail('INVALID_CREATION_AUTHORIZATION');
+ for(const s of c.starts){exact(s,['targetId','revisionId']);name(s.targetId);if(!c.targetIds.includes(s.targetId))fail('INVALID_CREATION_AUTHORIZATION');if(s.revisionId!==null)id(s.revisionId);}if(new Set(c.starts.map(s=>s.targetId)).size!==c.starts.length)fail('INVALID_CREATION_AUTHORIZATION');
+}
+export function creationTarget(db,authorization,documentId){
+ const c=authorization.creation;validateCreationAllowance(c);const v=db.prepare('SELECT * FROM creation_plan_versions WHERE id=?').get(c.planVersionId);if(!v)fail('CREATION_PLAN_NOT_FOUND');const plan=JSON.parse(v.payload),targets=plan.targets.filter(t=>c.targetIds.includes(t.id)),t=targets.find(t=>t.objectId===documentId);
+ if(!t||new Set(targets.map(t=>t.objectId)).size!==targets.length||targets.length!==c.targetIds.length||plan.branchId!==authorization.scope.branchId||canonical(targets.map(t=>t.objectId).sort())!==canonical([...authorization.scope.documentIds].sort()))fail('CREATION_SCOPE_MISMATCH');
+ return {version:v,plan,target:t};
+}
+export function checkCreationAllowance(db,a){
+ for(const documentId of a.scope.documentIds){const {target:t}=creationTarget(db,a,documentId),start=a.creation.starts.find(s=>s.targetId===t.id);const st=db.prepare('SELECT head FROM branch_objects WHERE branch_id=? AND object_id=?').get(t.branchId,t.objectId);if((st?.head??null)!==start.revisionId)fail('REDELEGATION_START_REQUIRED');}
+ const ids=a.creation.bindingIds;for(const bindingId of ids){const b=db.prepare('SELECT * FROM creation_plan_bindings WHERE id=?').get(bindingId),v=db.prepare('SELECT plan_id FROM creation_plan_versions WHERE id=?').get(a.creation.planVersionId);if(!b||b.plan_id!==v.plan_id)fail('CREATION_BINDING_NOT_AUTHORIZED');const p=JSON.parse(b.payload);if(!a.materials.some(m=>m.documentId===p.objectId&&m.revisionId===p.revisionId))fail('AUTHORIZATION_MATERIAL_SCOPE');}
+}
+export function validateCreationContextSpec(x){exact(x,['authorizationId','planVersionId','targetId','bindingIds']);id(x.authorizationId);id(x.planVersionId);name(x.targetId);if(!Array.isArray(x.bindingIds)||new Set(x.bindingIds).size!==x.bindingIds.length)fail('CREATION_BINDING_NOT_AUTHORIZED');x.bindingIds.forEach(x=>id(x));
+}
+export function checkCreationContext(db,a,b,s){
+ const x=s.request.creation;validateCreationContextSpec(x);
+ const {version,plan,target}=creationTarget(db,a,b.documentId);if(x.planVersionId!==version.id||x.targetId!==target.id||b.branchId!==target.branchId||b.expectedHead!==a.creation.starts.find(s=>s.targetId===target.id).revisionId)fail('CREATION_SCOPE_MISMATCH');
+ const allowed=new Set(),visit=id=>{const t=plan.targets.find(t=>t.id===id);if(!t)fail('CREATION_TARGET_NOT_FOUND');for(const dep of t.dependsOn)if(!allowed.has(dep)){allowed.add(dep);visit(dep);}};visit(target.id);allowed.add(target.id);
+ const bindings=x.bindingIds.map(bindingId=>{const r=db.prepare('SELECT * FROM creation_plan_bindings WHERE id=?').get(bindingId);if(!r||r.plan_id!==version.plan_id||!allowed.has(r.target_id))fail('CREATION_BINDING_NOT_AUTHORIZED');const p=JSON.parse(r.payload);if(!a.creation.bindingIds.includes(bindingId)&&!(p.origin==='automatic'&&p.authorizationId===x.authorizationId))fail('CREATION_BINDING_NOT_AUTHORIZED');return p;});
+ for(const m of s.materials.filter(m=>m.status==='included'))for(const source of [m.source,m.summarySource].filter(Boolean))if(!bindings.some(p=>p.objectId===source.documentId&&p.revisionId===source.revisionId&&p.contentHash===source.contentHash))fail('CREATION_BINDING_NOT_AUTHORIZED');
+ return {target,bindings};
+}

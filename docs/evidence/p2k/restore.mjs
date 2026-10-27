@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync,existsSync} from 'node:fs';
+import {join} from 'node:path';
+import {createConnection,createServer} from 'node:net';
+import {Core,newId} from '../../../src/core.mjs';
+import {restoreBackup} from '../../../src/backup.mjs';
+import {startWorkspace} from '../../../src/workspace.mjs';
+import {createWorkspaceApplication} from '../../../src/workspace-application.mjs';
+import {createWritingService} from '../../../src/writing-service.mjs';
+import {facts,contentBytes} from '../../../tests/p0d-support.mjs';
+const [backup,destination,source,file,mode]=process.argv.slice(2),e=JSON.parse(readFileSync(file)),plain=x=>JSON.parse(JSON.stringify(x));
+assert.throws(()=>readFileSync(join(source,'metadata.sqlite')),x=>['EPERM','EACCES'].includes(x.code));for(const path of [...e.deniedDirectories,'/Users/xiaobaimac/.codex','/Users/xiaobaimac/.codex-alt'])assert.throws(()=>readdirSync(path),x=>['EPERM','EACCES'].includes(x.code));
+assert.equal(await new Promise(resolve=>{const s=createConnection({host:'192.0.2.1',port:9});s.setTimeout(1000,()=>{s.destroy();resolve(false);});s.once('error',x=>resolve(['EPERM','EACCES'].includes(x.code)));s.once('connect',()=>{s.destroy();resolve(false);});}),true);
+if(mode==='offline')assert.equal(await new Promise(resolve=>{const s=createServer();s.once('error',x=>resolve(['EPERM','EACCES'].includes(x.code)));s.listen(0,'127.0.0.1',()=>s.close(()=>resolve(false)));}),true);
+const restored=restoreBackup({backup,destination});assert.deepEqual(facts(restored.projectDirectory),e.tables);assert.deepEqual(contentBytes(restored.projectDirectory),e.blobs);assert.equal(existsSync(join(destination,'private')),false);
+const core=new Core(destination,{members:[e.member],confirm:async(_v,c)=>c}),projectId=e.projectId,query=(type,p={})=>core.query({projectId,type,...p});assert.throws(()=>core.queryForMember({projectId,type:'project'},e.oldSession),/INVALID_MEMBER_SESSION/);const session=core.openReviewSession(projectId,e.member.actorId);
+const entry={projectId,branchId:e.branchId,actorId:e.member.actorId,members:[e.member],session,actions:['edit','organize','createWriting','approveRevision','adoptRevision','controlAgent','executeAgent']};
+const initial=query('creationPlan',{planId:e.planId});assert.deepEqual(plain(initial),e.plan);assert.ok(initial.bindings.some(b=>b.origin==='human'));assert.ok(initial.bindings.some(b=>b.origin==='automatic'));assert.equal(initial.executions.length,e.plan.executions.length);
+for(const b of initial.bindings){const r=query('revision',{revisionId:b.revisionId});assert.equal(r.contentHash,b.contentHash);assert.equal(r.objectId,b.objectId);}
+const target=initial.targets.find(t=>t.id===e.targetId),binding=initial.bindings.filter(b=>b.targetId===target.id&&b.branchId===target.branchId).at(-1),revision=query('revision',{revisionId:binding.revisionId}),state=query('branchObject',{branchId:target.branchId,objectId:target.objectId});assert.equal(state.head,revision.revisionId);
+let server,writing,application,continued;
+try{
+ if(mode==='offline'){
+  writing=createWritingService({core});application=createWorkspaceApplication({core,writingService:writing,reviewHost:(member,confirm)=>new Core(destination,{members:member.members,confirm})});const context=application.createContext({actorId:e.member.actorId,entries:new Map([[projectId,entry]])}),call=(method,input)=>application.invoke(context,{version:'workbench/writing/v1',method,input:method==='answerReview'?input:{projectId,...input}}),document=await call('readDocument',{objectId:target.objectId}),draft=document.directions.find(d=>d.branchId===target.branchId).draft;
+  assert.ok(!draft||draft.baseRevisionId===revision.revisionId,'source fixture must provide a current saved target for explicit manual continuation');
+  const text=revision.content.text+'\n\n完全断网恢复后的人工续稿，仍引用原准确依据。',saved=await call('saveDraft',{commandId:newId(),objectId:target.objectId,branchId:target.branchId,baseRevisionId:revision.revisionId,expectedDraftVersion:draft?.version??0,text,inputs:revision.inputs.map(({objectId,revisionId,role})=>({objectId,revisionId,role}))}),retained=await call('retainVersion',{commandId:newId(),objectId:target.objectId,branchId:target.branchId,expectedDraftVersion:saved.version,versionName:'断网恢复后人工续稿'});
+  await call('attachCreationResult',{commandId:newId(),planId:e.planId,expectedPlanVersion:initial.version,targetId:target.id,reference:{objectId:target.objectId,revisionId:retained.revisionId,branchId:target.branchId}});
+  const before=query('branchObject',{branchId:e.branchId,objectId:target.objectId});for(const action of ['approveRevision','adoptRevision']){const r=await call('prepareReview',{commandId:newId(),objectId:target.objectId,revisionId:retained.revisionId,expectedSelection:before.selectionVersion,action,baseline:'retain',reason:'隔离恢复后明确人工审阅'});await call('answerReview',{reviewId:r.reviewId,answer:r.challenge});}
+  continued={revisionId:retained.revisionId,directionId:target.branchId,text,targetId:target.id,humanRetainAttachAndSeparateReview:true};
+ }else{
+  server=await startWorkspace({root:destination,policy:{actorIds:[e.member.actorId],projects:[{projectId,branchId:e.branchId,members:[e.member],access:[{actorId:e.member.actorId,actions:entry.actions}]}]}});
+  process.send({type:'ready',url:server.url,projectId,branchId:e.branchId,planId:e.planId,format:e.format,target:{...target,binding,revision},targetCount:initial.targets.length});const message=await new Promise(resolve=>process.once('message',resolve));assert.equal(message.error,undefined,message.error);continued=message.result;
+ }
+ const retained=query('revision',{revisionId:continued.revisionId}),afterPlan=query('creationPlan',{planId:e.planId}),latest=afterPlan.bindings.filter(b=>b.targetId===target.id).at(-1);assert.equal(retained.content.text,continued.text);assert.equal(latest.revisionId,continued.revisionId);assert.equal(latest.origin,'human');assert.equal(query('branchObject',{branchId:e.branchId,objectId:target.objectId}).selection,continued.revisionId);assert.deepEqual(retained.inputs,revision.inputs);
+ const after=facts(restored.projectDirectory);for(const table of ['context_snapshots','execution_runs','execution_work_items','execution_attempts','execution_dispatches','execution_dispatch_events','execution_deliveries','agent_candidates','production_authorizations','creation_plan_executions','creation_transfers','creation_issues','creation_issue_actions'])assert.deepEqual(after[table],e.tables[table],table+' must not be recreated or redispatched during restoration');
+ for(const table of ['control_records','creation_plan_versions','creation_plan_bindings'])for(const row of e.tables[table])assert.ok(after[table].some(x=>JSON.stringify(x)===JSON.stringify(row)),table+' old row retained');for(const [name,bytes]of Object.entries(e.blobs))assert.equal(contentBytes(restored.projectDirectory)[name],bytes);
+ console.log(JSON.stringify({ok:true,mode,format:e.format,allInitialFactsAndBytesEqual:true,originalReadDenied:true,privateDirectoriesDenied:e.deniedDirectories.length,externalNetworkDenied:true,oldSessionRejected:true,plans:initial.versions.length,bindings:initial.bindings.length,automaticBindings:initial.bindings.filter(b=>b.origin==='automatic').length,transfers:e.tables.creation_transfers.length,issues:e.tables.creation_issues.length,executionReferences:initial.executions.length,continuedHumanRetainAttachReview:true,originalExecutionFactsUnchanged:true,automaticModelStarts:0,browser:mode==='localhost'}));
+}finally{application?.close();await writing?.close();await server?.close();process.disconnect?.();}

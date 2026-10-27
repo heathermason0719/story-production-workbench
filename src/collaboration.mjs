@@ -1,3 +1,5 @@
+import {resolveSourceInputs} from './writing-sources.mjs';
+import {canonical,hash} from './contracts.mjs';
 import { fail, newId } from './contracts.mjs';
 import { state, revision, objectExists } from './revisions.mjs';
 
@@ -25,13 +27,14 @@ export function preserveConflict(db,c,author,error) {
   const base=c.type==='saveDraft'?p.baseRevisionId:c.type==='createRevision'?p.expectedHead:draft.base_revision_id;
   if(base)revision(db,base,p.objectId);
   const recoveryId=newId(),head=state(db,p.branchId,p.objectId).head;
-  db.prepare('INSERT INTO edit_conflicts VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').run(recoveryId,c.commandId,p.branchId,p.objectId,author.actorId,JSON.stringify(author),base,head,p.expectedDraftVersion??null,draft?.version??null,error.code,text);
-  return {objectId:p.objectId,branchId:p.branchId,conflict:{code:error.code,recoveryId},author};
+  db.prepare('INSERT INTO edit_conflicts(id,command_id,branch_id,object_id,actor_id,author,base_revision_id,observed_head,expected_draft_version,observed_draft_version,code,text,source_inputs) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)').run(recoveryId,c.commandId,p.branchId,p.objectId,author.actorId,JSON.stringify(author),base,head,p.expectedDraftVersion??null,draft?.version??null,error.code,text,c.type==='saveDraft'&&Object.hasOwn(p,'inputs')?canonical(resolveSourceInputs(db,p.objectId,p.inputs)):c.type==='createRevision'?canonical(resolveSourceInputs(db,p.objectId,p.inputs)):draft?.source_inputs??null);
+  const retained=db.prepare('SELECT source_inputs FROM edit_conflicts WHERE id=?').get(recoveryId).source_inputs;
+  return {objectId:p.objectId,branchId:p.branchId,conflict:{code:error.code,recoveryId},author,...(retained!==null?{sourceInputsHash:hash(retained)}:{})};
 }
 export function conflictResult(result) {
   if(result.conflict)fail(result.conflict.code,{recoveryId:result.conflict.recoveryId});
   return result;
 }
 export function queryConflicts(db,objectId,actorId) {
-  return db.prepare('SELECT id AS recoveryId,command_id AS commandId,branch_id AS branchId,object_id AS objectId,actor_id AS actorId,author,base_revision_id AS baseRevisionId,observed_head AS observedHead,expected_draft_version AS expectedDraftVersion,observed_draft_version AS observedDraftVersion,code,text FROM edit_conflicts WHERE object_id=? AND (? IS NULL OR actor_id=?) ORDER BY id').all(objectId,actorId??null,actorId??null).map(r=>({...r,author:JSON.parse(r.author)}));
+  return db.prepare('SELECT id AS recoveryId,command_id AS commandId,branch_id AS branchId,object_id AS objectId,actor_id AS actorId,author,base_revision_id AS baseRevisionId,observed_head AS observedHead,expected_draft_version AS expectedDraftVersion,observed_draft_version AS observedDraftVersion,code,text,source_inputs FROM edit_conflicts WHERE object_id=? AND (? IS NULL OR actor_id=?) ORDER BY id').all(objectId,actorId??null,actorId??null).map(({source_inputs,...r})=>({...r,author:JSON.parse(r.author),inputs:source_inputs===null?(r.baseRevisionId?revision(db,r.baseRevisionId,r.objectId).inputs:[]):JSON.parse(source_inputs)}));
 }

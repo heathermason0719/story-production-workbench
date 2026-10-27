@@ -24,7 +24,7 @@ test('writing application prepares first empty target through persistent contrac
   assert.equal(snapshot.request.materials[0].reference.revisionId,s.idea.revisionId);
   assert.deepEqual(await s.service.invoke('prepareWriting',s.request,s.e),{...r,replayed:true});
   await assert.rejects(()=>s.service.invoke('prepareWriting',{...s.request,instruction:'同键改指令'},s.e),/IDEMPOTENCY_CONFLICT/);
-  assert.equal(s.query('projectControl').history.length,2);
+  assert.equal(s.query('projectControl').history.length,4);
   await s.service.invoke('startWriting',{projectId:s.projectId,objectId:s.target.objectId,runId:r.runId},s.e);assert.equal(s.launches(),1);
 });
 test('writing application rejects old edit authority, arbitrary executor, source changes and empty redelegation bypass',async t=>{
@@ -42,11 +42,10 @@ test('writing application rejects old edit authority, arbitrary executor, source
 test('another first target preserves prior default rules and partial preparation replays original control records',async t=>{
   const s=fixture(t);await s.service.invoke('prepareWriting',s.request,s.e);
   const d=s.core.execute(s.command('createDocument',{name:'人物设定',purpose:'setting',episodeId:null}));
-  const p={...s.request,commandId:newId(),objectId:d.objectId,expectedControlVersion:2,instruction:'创建人物设定'};
+  const p={...s.request,commandId:newId(),objectId:d.objectId,expectedControlVersion:s.query('projectControl').version,instruction:'创建人物设定'};
   await s.service.invoke('prepareWriting',p,s.e);
-  const rules=s.query('projectControl').contract.payload.rules;
-  assert.deepEqual(rules.map(r=>r.documentIds[0]).sort(),[s.target.objectId,d.objectId].sort());
-  assert.equal(s.query('projectControl').history.length,4);
+  for(const documentId of [s.target.objectId,d.objectId])assert.equal(s.query('effectiveControl',{branchId:s.branch,documentId,responsibility:'writing'}).allowed,true);
+  assert.equal(s.query('projectControl').history.filter(r=>r.kind==='setCreationContract').length,1);
   assert.equal(s.query('branchObject',{branchId:s.branch,objectId:d.objectId}).head,null);
 });
 test('human first draft can receive its first persistent delegation without an earlier AI contract',async t=>{

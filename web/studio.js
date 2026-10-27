@@ -64,6 +64,7 @@ function attachSplitter(target){
 }
 function notice(text,bad=false){$('studio-notice').textContent=messages[text]??(/^[A-Z][A-Z0-9_]+$/.test(text)?'操作暂未完成。请保留当前文字，再重新读取或重试。':text);$('studio-notice').hidden=!text;$('studio-notice').classList.toggle('error',bad);}
 const messages={
+  CREATION_SOURCE_CHANGED:'来源内容已经变化。请取消本次转交，重新读取并预览后再确认。',CREATION_PLAN_CONFLICT:'本次创作安排已被修改。请重新读取，再核对要继续的范围。',CREATION_BINDING_CONFLICT:'本次选用已有另一份修改，原稿都已保留。请重新读取后选择。',REDELEGATION_START_REQUIRED:'请先保存并挂接要继续的准确稿件或另写方向，再明确委派。',EXECUTION_RECONCILIATION_REQUIRED:'原任务结果尚未确认。请先核对，系统不会重复派发。',
   CONNECTION_UNCERTAIN:'连接已中断。请确认本机工作台仍在运行，再重新读取。',
   FORBIDDEN:'本次进入已失效。请重新双击「打开统一工作台」，再继续核对原请求。',
   SESSION_EXPIRED:'本机连接已断开。请重新双击「打开统一工作台」，再继续核对原请求。',
@@ -236,8 +237,8 @@ async function boot({restore=true}={}){
     notes?.destroy();
     client=createWritingClient({actorId:identity.actorId,storage:localStorage,invoke:(method,input)=>method.startsWith('notes:')?api.notes(method.slice(6),input):api.action(method,input),onStorageError:()=>notice('浏览器暂时无法保留未确认输入，请下载本页文字。',true)});
     editor=createStudioEditor({client,createRichEditor,renderDocument,renderComparison,openExportDialog,notify:notice,navigate:position=>go(position,{historyMode:'replaceState'})});
-    notes=createStudioNotes({client,request:api.notes,getProject:()=>state.current.view?.catalog.project??null,createRichEditor,renderDocument,notify:notice,onSource:async source=>{await go({projectId:source.projectId,objectId:source.objectId??undefined,panel:'overview'},{historyMode:'replaceState'});await assistant.openNoteSource(source);}});
-    assistant=createStudioAssistant({root:$('studio-assistant'),client,editor,notify:notice,readCatalog:api.catalog,onNote:source=>notes.capture(source),openCandidate:async revisionId=>{await editor.flush();editor.compareNext();await go({...state.current.position,revisionId},{historyMode:'replaceState'});}});
+    notes=createStudioNotes({client,request:api.notes,getProject:()=>state.current.view?.catalog.project??null,createRichEditor,renderDocument,notify:notice,onCreateSource:source=>assistant.captureCreationSource(source),onSource:async source=>{await go({projectId:source.projectId,objectId:source.objectId??undefined,panel:'overview'},{historyMode:'replaceState'});await assistant.openNoteSource(source);}});
+    assistant=createStudioAssistant({root:$('studio-assistant'),client,editor,notify:notice,readCatalog:api.catalog,onNote:source=>notes.capture(source),openCreationResult:async ref=>{await editor.flush();ref.editing?editor.editNext():editor.readNext();await go({...state.current.position,objectId:ref.objectId,directionId:ref.branchId,revisionId:ref.revisionId,panel:ref.role==='script'?'script':ref.role==='basis'?'creative':'outline'},{historyMode:'replaceState'});},openCandidate:async revisionId=>{await editor.flush();editor.compareNext();await go({...state.current.position,revisionId},{historyMode:'replaceState'});}});
     $('studio-expired').hidden=true;
     $('member-name').textContent=items[0]?.member.name??'本机成员';
     const position=initial.projectId?initial:restore&&preferences.last?preferences.last:initial;

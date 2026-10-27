@@ -1,3 +1,4 @@
+import {materialSourcePort} from './material-source.mjs';
 import { audioBasis,requireCurrentAudioBasis,audioBasisStatus,audioPlacement,verifyAudioBasis,validateAudioTiming } from './audio-basis.mjs';
 import { validateGeneratedBinding,receiveGeneratedMedia,validateGeneratedRevision,validateGeneratedReview } from './media-reception.mjs';
 import { inputStatus } from './revisions.mjs';
@@ -133,3 +134,8 @@ export function validateAudioFacts(rows,projectId,bytesForHash){
   for(const c of (rows.agent_candidates??[]).filter(c=>c.object_id===t.object_id)){const m=manifestValue(JSON.parse(c.payload).output);if(!receipts.some(r=>r.object_id===t.object_id&&r.attempt_id===m.requestId&&r.manifest===canonical(m))||!rows.execution_attempts.some(a=>a.id===m.requestId&&a.candidate_id===c.id))bad();}
  }
 }
+
+// This domain owns its registration/receipt interpretation and byte reader.
+export function audioMaterialSource(){return materialSourcePort({id:'generated-audio',source:'generated',schemas:['audio-result/v1'],tables:['audio_targets','audio_receipts'],targets:'audio_targets',receipts:'audio_receipts',receiptMode:'attempt',medium:'audio',list:(q,branchId)=>q('audioBatches',{branchId}).flatMap(b=>b.targets),read:(q,m)=>q('audioBytes',{attemptId:m.manifest.requestId}),inspect:(_kind,bytes)=>inspectAudio(bytes),validateBytes:(m,bytes)=>{if(m.manifest.packaging&&!bytes(m.manifest.packaging.originalContentHash).equals(originalPackagedWav(m.manifest,bytes(m.manifest.contentHash))))fail('MEDIA_CONTENT_MISMATCH');}});}
+
+export function audioProductionPort(){return {id:'audio',owns:(db,objectId)=>!!registered(db,objectId),binding:validateAudioBinding,submission:audioSubmission,receive:receiveAudio,revision:validateAudioRevision,review:validateAudioReview};}

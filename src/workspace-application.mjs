@@ -1,22 +1,25 @@
+import {createCreationService} from './creation-service.mjs';
+import {validateSourceInputs} from './writing-sources.mjs';
 import { keys, id, fail, newId, canonical, hash } from './contracts.mjs';
 import { currentMemberActions } from './workspace-policy.mjs';
 
 export const WRITING_API_VERSION='workbench/writing/v1';
 export const writingCapabilities=Object.freeze({
+  startCreation:'controlAgent+executeAgent',takeoverCreation:'controlAgent',recoverCreation:'executeAgent',listCreationPlans:'read',readCreationPlan:'read',previewCreationSource:'read-selected-source',transferCreationSource:'createWriting+edit',organizeCreation:'createWriting+edit',attachCreationResult:'edit',answerCreationIssue:'edit',
   listProjects:'read',listDocuments:'read',readDocument:'read',readOverview:'read',readReading:'read',
   saveDraft:'edit',retainVersion:'edit',renameRevision:'edit',saveRevision:'edit',forkFromRevision:'edit',
   orderEpisode:'organize',organizeDocument:'organize',prepareReview:'requested-review-action',
   answerReview:'original-context',reviewOutcome:'read-own-decision',inspectSession:'read',
   createProject:'local-operator',createDocument:'createWriting',createEpisode:'createWriting',
-  refreshWritingConfiguration:'controlAgent+executeAgent',readWritingState:'read',readWritingOutcome:'read',prepareWriting:'controlAgent+executeAgent',startWriting:'executeAgent',takeoverWriting:'controlAgent',recoverWriting:'executeAgent',
+  refreshWritingConfiguration:'controlAgent+executeAgent',readWritingState:'read',readWritingOutcome:'read',readWritingPreparation:'read-own-preparation',prepareWriting:'controlAgent+executeAgent',startWriting:'executeAgent',takeoverWriting:'controlAgent',recoverWriting:'executeAgent',
   readDiscussionState:'read-own-discussion',readDiscussion:'read-own-discussion',refreshDiscussionConfiguration:'controlAgent+executeAgent',prepareDiscussion:'controlAgent+executeAgent',startDiscussion:'controlAgent+executeAgent',recoverDiscussion:'controlAgent+executeAgent',cancelDiscussion:'controlAgent+executeAgent'
 });
 
 // The assembly supplies one Core and a trusted human-confirmation factory.
 // Constructing this application neither opens a DB nor starts any worker.
 // Contexts are unforgeable object capabilities, not client-supplied actor DTOs.
-export function createWorkspaceApplication({core,reviewHost,provisionProject,writingService,discussionService}) {
-  const contexts=new Map(),pending=new Map();
+export function createWorkspaceApplication({core,reviewHost,provisionProject,writingService,discussionService,notes}) {
+  const contexts=new Map(),pending=new Map(),creation=createCreationService({core,notes,beforeReplace:writingService?.beforeReplaceCreation});
   function requireContext(context){const identity=contexts.get(context);if(!identity)fail('TRUSTED_CONTEXT_REQUIRED');return identity;}
   function entry(context,projectId){id(projectId);const e=requireContext(context).entries.get(projectId);if(!e)fail('PROJECT_NOT_ALLOWED');core.queryForMember({projectId,type:'project'},e.session);e.actions=currentMemberActions(core,e);return e;}
   function scope(context,p){const e=entry(context,p.projectId);id(p.objectId);core.query({projectId:p.projectId,type:'document',objectId:p.objectId});return e;}
@@ -66,10 +69,12 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
       if(!discussionService)fail('DISCUSSION_RUNTIME_NOT_CONFIGURED');
       return discussionService.invoke(method,p,entry(context,p.projectId));
     }
-    if(['refreshWritingConfiguration','readWritingState','readWritingOutcome','prepareWriting','startWriting','takeoverWriting','recoverWriting'].includes(method)){
+    if(['refreshWritingConfiguration','readWritingState','readWritingOutcome','readWritingPreparation','prepareWriting','startWriting','takeoverWriting','recoverWriting'].includes(method)){
       if(!writingService)fail('WRITING_RUNTIME_NOT_CONFIGURED');
       return writingService.invoke(method,p,scope(context,p));
     }
+    if(['startCreation','takeoverCreation','recoverCreation'].includes(method)){if(!writingService)fail('WRITING_RUNTIME_NOT_CONFIGURED');return writingService.invoke(method,p,entry(context,p.projectId));}
+    if(['listCreationPlans','readCreationPlan','previewCreationSource','transferCreationSource','organizeCreation','attachCreationResult','answerCreationIssue'].includes(method))return creation.invoke(method,p,entry(context,p.projectId));
     if(method==='listDocuments'){
       keys(p,['projectId'],['projectId']);entry(context,p.projectId);return {documents:core.query({...p,type:'documents'}),episodes:core.query({...p,type:'episodes'})};
     }
@@ -90,7 +95,7 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
     if(['saveDraft','retainVersion','forkFromRevision'].includes(method)){
       const type={saveDraft:'saveDraft',retainVersion:'saveDraftVersion',forkFromRevision:'createDirection'}[method];
       const fields=['projectId','objectId','commandId',...(type==='createDirection'?['sourceRevisionId','name']:['branchId','expectedDraftVersion',...(type==='saveDraft'?['baseRevisionId','text']:[])])];
-      keys(p,[...fields,...(method==='retainVersion'?['versionName']:[])],fields);const e=scope(context,p);allow(e,'edit');const {projectId,commandId,...payload}=p;
+      keys(p,[...fields,...(method==='retainVersion'?['versionName']:[]),...(method==='saveDraft'?['inputs']:[])],fields);const e=scope(context,p);allow(e,'edit');const {projectId,commandId,...payload}=p;
       return core.executeHumanRevision(command(e,type,{...payload,homeBranchId:e.branchId},commandId),e.session);
     }
     if(method==='renameRevision'){
@@ -99,11 +104,12 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
       return core.executeHumanRevision(command(e,'renameRevision',payload,commandId),e.session);
     }
     if(method==='saveRevision'){
-      keys(p,['projectId','objectId','commandId','expectedHead','text'],['projectId','objectId','commandId','expectedHead','text']);const e=scope(context,p);allow(e,'edit');id(p.commandId);
+      keys(p,['projectId','objectId','commandId','expectedHead','text','inputs'],['projectId','objectId','commandId','expectedHead','text']);const e=scope(context,p);allow(e,'edit');id(p.commandId);
       if(p.expectedHead!==null)id(p.expectedHead);
       const base=p.expectedHead?core.query({projectId:e.projectId,type:'revision',revisionId:p.expectedHead}):null;
       if(base&&base.objectId!==p.objectId)fail('REVISION_OBJECT_MISMATCH');
-      const inputs=base?.inputs.map(({objectId,revisionId,role})=>({objectId,revisionId,role}))??[];
+      if(Object.hasOwn(p,'inputs')){validateSourceInputs(p.inputs);if(p.inputs.some(x=>x.objectId===p.objectId))fail('SELF_REFERENCE');for(const input of p.inputs){const r=core.query({projectId:e.projectId,type:'revision',revisionId:input.revisionId});if(r.objectId!==input.objectId)fail('REVISION_OBJECT_MISMATCH');if(r.content.schema!=='text/v1')fail('UNKNOWN_CONTENT_SCHEMA');}}
+      const inputs=Object.hasOwn(p,'inputs')?p.inputs:base?.inputs.map(({objectId,revisionId,role})=>({objectId,revisionId,role}))??[];
       return core.executeHumanRevision(command(e,'createRevision',{objectId:p.objectId,branchId:e.branchId,expectedHead:p.expectedHead,parentRevisionIds:p.expectedHead?[p.expectedHead]:[],content:{schema:'text/v1',text:p.text},inputs},p.commandId),e.session);
     }
     if(method==='reviewOutcome')return reviewOutcome(context,p);

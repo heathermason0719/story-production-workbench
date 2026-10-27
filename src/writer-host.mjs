@@ -32,6 +32,9 @@ export async function startWriterHost({directory,writingRuntime,writingStart,dis
   try{await new Promise((resolve,reject)=>{native.once('error',reject);native.listen(path,resolve);});chmodSync(path,0o600);}catch(error){await host.close();throw error;}
   let resolveClosed;const closed=new Promise(r=>resolveClosed=r);
   async function close(){if(closing)return closed;closing=true;await host.close();await new Promise(r=>native.close(r));if(existsSync(path))unlinkSync(path);resolveClosed();}
+  // Explicit native host startup resumes only the durable, still-authorized
+  // plans. Building an application or restoring a backup never dispatches.
+  host.resumeCreations();
   return {host,owner,root,path,closed,close};
 }
 

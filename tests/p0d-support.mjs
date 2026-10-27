@@ -10,6 +10,10 @@ export function facts(directory) {
     return Object.fromEntries(db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(({name})=>{
       const rows=db.prepare(`SELECT * FROM "${name}"`).all().map(row=>{
         const r={...row};
+        // v21 null is the exact legacy inheritance sentinel, not a source fact.
+        // Keep non-null source metadata in every comparison; dedicated migration
+        // tests separately verify the installed columns and null backfill.
+        if(['working_drafts','edit_conflicts'].includes(name)&&r.source_inputs===null)delete r.source_inputs;
         if(name==='review_sessions') delete r.token_hash;
         if(name==='approval_grants') {delete r.token_hash;delete r.session_hash;}
         if(name==='execution_attempts') delete r.lease_key_hash;

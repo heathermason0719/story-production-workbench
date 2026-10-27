@@ -1,3 +1,4 @@
+import {materialSourcePort} from './material-source.mjs';
 import { keys,id,name,newId,canonical,hash,fail } from './contracts.mjs';
 import { readBytes,writeBytes } from './content-store.mjs';
 import { state,inputStatus } from './revisions.mjs';
@@ -82,3 +83,8 @@ export function validateReuseFacts(rows,projectId,bytesForHash){
   if(bytesForHash){if(JSON.parse(bytesForHash(v.content_hash)).text!==r.manifest)bad();const origin=JSON.parse(JSON.parse(bytesForHash(r.origin_hash)).text);validateOrigin(origin,bytesForHash);const basis=JSON.parse(t.basis);if(basis.requirement.medium!==m.kind)bad();if(m.kind==='audio'){const originalRows=JSON.parse(JSON.parse(bytesForHash(origin.sourceRowsHash)).text),originalRevision=originalRows.revisions.find(v=>v.id===origin.sourceRevisionId),originalBasis=JSON.parse(originalRows.audio_targets.find(t=>t.object_id===originalRevision.object_id).request);if(basis.cue.source.text!==originalBasis.cue.source.text||JSON.parse(bytesForHash(basis.cue.voice.contentHash)).text!==JSON.parse(bytesForHash(originalBasis.cue.voice.contentHash)).text)bad();}if(origin.sourceManifest.contentHash!==m.contentHash||origin.kind!==m.kind||Object.entries(inspect(m.kind,bytesForHash(m.contentHash))).some(([k,v])=>canonical(v)!==canonical(m[k])))bad();if(!JSON.parse(r.retained_hashes).includes(r.origin_hash)||[origin.sourceRowsHash,...origin.archiveHashes].some(h=>!JSON.parse(r.retained_hashes).includes(h)))bad();}
  }
 }
+
+// This domain owns its registration/receipt interpretation and byte reader.
+export function reusedMaterialSource(){return materialSourcePort({id:'reused-media',source:'reuse',schemas:['reused-media/v1'],tables:['reused_media_targets','reused_media_receipts'],targets:'reused_media_targets',receipts:'reused_media_receipts',receiptMode:'revision',medium:b=>b.requirement.medium,list:(q,branchId)=>q('reusedMediaTargets',{branchId}),read:(q,m)=>q('reusedMediaBytes',{objectId:m.reference.objectId,revisionId:m.reference.revisionId}),inspect:(kind,bytes)=>inspectReusedMedia(kind,bytes),validateMaterial:(m,b)=>{if(m.kind!==b.requirement.medium)fail('EDIT_MEDIA_RECEIPT_REQUIRED');},validateBytes:(m,bytes)=>validateOrigin(JSON.parse(JSON.parse(bytes(m.manifest.originHash)).text),bytes)});}
+
+export function reuseRevisionPort(){return {id:'reuse',revision:validateReuseRevision,review:validateReuseReview};}

@@ -1,10 +1,10 @@
 import {createNoteStore} from './note-files.mjs';
 import {pickNoteLocation} from './note-picker.mjs';
 import {captureNoteSource} from './note-source.mjs';
-import {keys,id,fail} from './contracts.mjs';
+import {keys,id,fail,hash} from './contracts.mjs';
 export function workspaceNotes({core,directory,picker=pickNoteLocation}){
  const store=createNoteStore(directory),picking=new Set();
- return {async api(action,p,identity,authorize){
+ return {captureForCreation(e,input){const n=store.read(e.actorId,input.id);if(n.projectId!==null&&n.projectId!==e.projectId)fail('NOTE_SCOPE_MISMATCH');if(n.revision!==input.revision)fail('CREATION_SOURCE_CHANGED');const points=Array.from(n.text);if(!Number.isSafeInteger(input.start)||!Number.isSafeInteger(input.length)||input.start<0||input.length<1||input.start+input.length>points.length)fail('INVALID_CREATION_SOURCE');const text=points.slice(input.start,input.start+input.length).join('');return {text,source:{kind:'note',identity:n.id,originHash:n.revision,start:input.start,length:input.length,selectedHash:hash(text),rangeUnit:'unicode-code-point'}};},async api(action,p,identity,authorize){
   const actor=identity.actorId;
   const permission=(projectId,write=false)=>{if(projectId!==null){const e=authorize(projectId);if(write&&!e.actions.includes('edit'))fail('ACTION_NOT_ALLOWED');return e;}if(write&&!identity.operator&&![...identity.entries.keys()].some(k=>{try{return authorize(k).actions.includes('edit');}catch{return false;}}))fail('ACTION_NOT_ALLOWED');return null;};
   const read=id=>{permission(store.metadata(actor,id).projectId);return store.read(actor,id);};

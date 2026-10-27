@@ -78,6 +78,43 @@ node docs/evidence/u2/notes-browser.mjs <tmp/u2/notes/内的新结果目录>
 
 `notes-browser` 使用内存合成账号、持久合成讨论及独立合成 Vault，目录选择返回值在该自动测试中注入取消/失败/合成路径；不能据此宣称原生系统弹窗、真人输入法或实际 Obsidian 应用已验收。原生弹窗与真人体验另记结果。`check` 包含笔记模块语法检查，仍不是 lint 或行为验证。相关编辑/助手/权限与轻量核心 smoke 按本次改动选择，不重复无关历史压力。
 
+## P2j 准确材料与人工来源
+
+新写作请求显式 `writing-request/v2` / `context-request/v2`，材料分别核当前采用、探索 head 和固定旧稿；旧请求原解释不变。空白目标沿 `delegate-empty/v1` 局部委派，完整准备意图先按原键记录；部分失败先核对，不自动改键/改配置或复活撤权。人工来源在同库 v21 草稿/冲突中与正文共用 CAS，最终仍落原 Revision.inputs；旧客户端省略字段保留继承/已确认选择。来源及独立备份闭包在 `src/writing-sources.mjs`，不改供体。
+
+```sh
+node --test tests/writing-materials.test.mjs tests/draft-sources.test.mjs tests/writing-sources-reliability.test.mjs
+node docs/evidence/p2j/browser.mjs <tmp/u2/p2j/内的新短路径结果目录>
+node docs/evidence/p2j/recovery.mjs <本轮成功browser结果.json> <tmp/u2/p2j/内的新短路径结果目录>
+```
+
+browser只建合成作品、用内存账号和受控合成执行器，在原 `/studio` 验证双形态来源选择/同文改源/准确来稿/人审和重开；recovery按源码绑定，在禁原库/私有配置/账号缓存及完全断网、仅localhost下核全部事实/字节并继续人工留版/人审。不真实调用，不启动原用户服务；结果与截图留忽略目录，公开证据仅明确合成内容。自建宿主与Chrome均关闭；不另提供体验入口。check增查来源模块语法，仍不代替行为/迁移/恢复 gate。
+
+## P2k/l 创作安排与有界连续写作
+
+原 `/studio` 助手内“本次创作”组织已有依据、可选集、已有稿复用和交付终点；明确选取的想法/讨论/笔记先预览再保存为原文稿。v22同库保存不可变计划、准确选用、交接、原执行关联与问题记录，正文仍在Revision，执行仍用原Run/WorkItem/Attempt。一次明确生成冻结计划版本、模型和共享总调用上限；自动选用不是人工批准/采用。另写及接手只处理实际后继，unknown先核对。宿主显式启动才恢复仍有效的授权，备份恢复自身不生成。
+
+```sh
+node --test tests/creation-plan.test.mjs tests/creation-service.test.mjs tests/creation-coordinator.test.mjs tests/studio-creation.test.mjs
+node docs/evidence/p2k/browser.mjs <tmp/u2/p2k/内的新短路径结果目录> [--manual]
+node docs/evidence/p2k/recovery.mjs <本轮成功continuous-creation结果.json> <tmp/u2/p2k/内的新短路径结果目录>
+```
+
+browser只用合成初始作品、内存账号及受控执行器，在原页面组织目标、生成/接手/另写再委派/重开，不预搭目标图。manual只证明人工链，不代替连续执行恢复。recovery核源绑定，在禁原库、私有配置与账号缓存、完全断网或仅localhost四场景核所有事实/字节后继续人工保存/挂稿/人审；不会自动生成。Chrome/localhost和sandbox-exec须宿主权限，自建资源结束关闭；运行物全在忽略目录。check新增创作模块及页面语法，不代替行为、并发、迁移或恢复。
+
+## R2 素材语义与有限装配验证
+
+六类已支持素材的解释由所属领域声明端口，`material-reader`组合准确来源、当前head/Selection、审阅与用途；AV/素材/导航/EditPlan读取共用。`material-sources`、`media-dispatch`、`revision-guards`只做受信固定装配，缺装/重复失败关闭。共享读取不授予生产权，媒体任务选用仍明确未支持，旧写入、人审及独立备份守卫保留。
+
+```sh
+node --test tests/material-semantics.test.mjs
+node docs/evidence/r2/browser.mjs <tmp/u2/r2/内的新结果目录>
+node docs/evidence/r2/playback.mjs <tmp/u2/r2/内的新结果目录>
+node docs/evidence/r2/recovery.mjs <tmp/u2/r2/内的新结果目录>
+```
+
+上述脚本仅合成作品/fake媒体及必要真实文件字节，浏览器使用原页面，恢复禁原根/账号缓存并区分断网和仅localhost。关闭自建宿主及Chrome，无新体验入口、真实调用或原资产改动。源码语法已纳入check；MAT工程结果与整阶段最终组合分别核验。
+
 ## AR-01 写作入口与验证
 
 日常入口为根目录 `开始写作.command` / `停止写作.command`，启动既有 Node v22.23.2，动态发现已安装兼容 Codex CLI，Chrome 打开 `/write`；创作者在界面选择主/副账号、实际模型目录及推理档位。持久作品库在忽略的 `workspace-data/library/`；本机成员、启动 socket、账户绑定与客户端状态在 `workspace-data/private/`，备份在 `workspace-data/backups/`。不把这些私有配置或内容提交到 Git。合成验收运行物统一在 `tmp/ar01/`，可共享的脚本、结果及截图在 `docs/evidence/ar01/s0/`～`s4/`，失败记录不覆盖。

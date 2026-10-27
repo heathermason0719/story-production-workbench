@@ -124,6 +124,7 @@ export function fresh(db,b,allowTargetConflict=false) {
   // Adopted references follow selection; exploration references follow head.
   for(const m of s.materials) {
     if(allowTargetConflict&&m.reference.documentId===b.documentId)continue;
+    if(['context-request/v2','context-request/v3'].includes(s.request.schema)&&m.baseline==='fixed'&&m.reference.documentId!==b.documentId)continue;
     const st=state(db,b.branchId,m.reference.documentId),actual=m.baseline==='adopted'?st.selection:st.head;
     if(actual!==m.reference.revisionId)fail('STALE_EXECUTION_INPUT',{documentId:m.reference.documentId,expected:m.reference.revisionId,actual});
   }

@@ -1,3 +1,4 @@
+import {createMaterialReader} from './material-reader.mjs';
 import { keys, id, fail } from './contracts.mjs';
 
 const routes={story:'/',av:'/av',image:'/images',video:'/videos',audio:'/audio',edit:'/edit',reuse:'/reuse',shot:'/av',reference:'/av'};
@@ -11,7 +12,7 @@ const link=o=>({objectId:o.objectId,name:o.name,label:o.label,type:o.type,path:o
 
 // Each existing query is a read-time observation. This aggregate neither saves
 // an overview nor claims a transaction spanning these independent Core reads.
-export function workspaceNavigation(core) {
+export function workspaceNavigation(core,{reader=createMaterialReader(core)}={}) {
   function api(path,p,e) {
     if(path!=='/api/navigation')fail('NOT_FOUND');
     keys(p,['projectId','episode','path','objectId','revisionId','directionId'],['projectId']);
@@ -37,17 +38,11 @@ export function workspaceNavigation(core) {
       Object.assign(object,{type,path:routes[type]},extra);
     };
     for(const row of q('avPlans',{branchId:e.branchId}))register(row,'av',{planId:row.objectId});
-    for(const [query,type] of [['imageBatches','image'],['videoBatches','video'],['audioBatches','audio']]) {
-      for(const batch of q(query,{branchId:e.branchId}))for(const row of batch.targets) {
-        register(row,type,{batchId:batch.batchId,planId:row.request.planId,materialLocation:{planId:row.request.planId,planRevisionId:row.request.planRevisionId,requirementId:row.request.requirement.requirementId}});
-        requestRevisions.add(row.initialRevisionId);
-      }
-    }
-    for(const [query,type,source] of [['localImageTargets','image','local-image'],['localAudioTargets','audio','local-audio'],['reusedMediaTargets','reuse','reuse']]) {
-      for(const row of q(query,{branchId:e.branchId})) {
-        register(row,type,{planId:row.basis.planId,materialLocation:{planId:row.basis.planId,planRevisionId:row.basis.planRevisionId,requirementId:row.basis.requirement.requirementId}});
-        for(const candidate of row.candidates)candidateRecords.set(candidate.revisionId,{candidateId:null,source});
-      }
+    for(const row of reader.registrations(e)){
+      const type=row.source==='reuse'?'reuse':row.medium,basis=row.basis;
+      register(row,type,{...(row.batchId?{batchId:row.batchId}:{}),planId:basis.planId,materialLocation:{planId:basis.planId,planRevisionId:basis.planRevisionId,requirementId:basis.requirement.requirementId}});
+      if(row.initialRevisionId)requestRevisions.add(row.initialRevisionId);
+      if(row.source!=='generated')for(const candidate of row.candidates)candidateRecords.set(candidate.revisionId,{candidateId:null,source:row.source==='reuse'?'reuse':row.sourceId});
     }
     for(const row of q('editPlans',{branchId:e.branchId}))register(row,'edit',{planId:row.planId});
     // Media registrations belong to their creation work line. The generic
@@ -56,10 +51,8 @@ export function workspaceNavigation(core) {
     const foreignMedia=new Set();
     for(const branch of q('branches')) {
       if(branch.branchId===e.branchId)continue;
-      for(const query of ['imageBatches','videoBatches','audioBatches','localImageTargets','localAudioTargets','reusedMediaTargets']) {
-        for(const row of q(query,{branchId:branch.branchId}))for(const target of row.targets??[row]) {
-          if(all.get(target.objectId)?.type==='story') {foreignMedia.add(target.objectId);all.delete(target.objectId);}
-        }
+      for(const target of reader.registrations({...e,branchId:branch.branchId})){
+        if(all.get(target.objectId)?.type==='story'){foreignMedia.add(target.objectId);all.delete(target.objectId);}
       }
     }
     for(const scope of [null,...episodes.map(x=>x.objectId)])for(const shot of q('shots',{episodeId:scope})) {

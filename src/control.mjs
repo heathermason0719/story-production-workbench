@@ -1,3 +1,4 @@
+import {validateCreationAllowance,creationTarget,checkCreationAllowance,checkCreationContext} from './creation-authorization.mjs';
 import { fail, keys, id, name, canonical, hash } from './contracts.mjs';
 import { validateExecutor } from './executor-identity.mjs';
 import { memberAuthor,authorizeMemberAction } from './review.mjs';
@@ -14,9 +15,9 @@ CREATE TRIGGER retain_execution_dispatches BEFORE DELETE ON execution_dispatches
 ${['execution_dispatch_events','execution_deliveries'].flatMap(t=>['UPDATE','DELETE'].map(op=>`CREATE TRIGGER retain_${t}_${op.toLowerCase()} BEFORE ${op} ON ${t} BEGIN SELECT RAISE(ABORT,'immutable execution fact'); END;`)).join('\n')}
 ${['control_records','control_conflicts','production_authorizations'].flatMap(t=>['UPDATE','DELETE'].map(op=>`CREATE TRIGGER retain_${t}_${op.toLowerCase()} BEFORE ${op} ON ${t} BEGIN SELECT RAISE(ABORT,'immutable control fact'); END;`)).join('\n')}
 PRAGMA user_version=10;`;
-export const controlCommands=['setCreationContract','setUserOverride','authorizeProduction','revokeProductionAuthorization','setMemberPermissions'];
+export const controlCommands=['setCreationContract','setUserOverride','authorizeProduction','revokeProductionAuthorization','setMemberPermissions','recordWritingPreparation'];
 export const controlQueries=['projectControl','effectiveControl'];
-const actions={setCreationContract:'contract',setUserOverride:'override',authorizeProduction:'authorize',revokeProductionAuthorization:'revoke',setMemberPermissions:'permissions'};
+const actions={setCreationContract:'contract',setUserOverride:'override',authorizeProduction:'authorize',revokeProductionAuthorization:'revoke',recordWritingPreparation:'override',setMemberPermissions:'permissions'};
 export const memberActions=['edit','organize','approveRevision','adoptRevision','controlAgent','executeAgent','createWriting'];
 const exact=(x,fs)=>keys(x,fs,fs,'INVALID_CONTROL_COMMAND');
 const integer=(n,min,max)=>{if(!Number.isSafeInteger(n)||n<min||n>max)fail('INVALID_CONTROL_COMMAND');};
@@ -35,22 +36,28 @@ export function validateRule(r) {
 export function validateControlCommand(c) {
   exact(c,['projectId','commandId','type','expectedVersion','payload']);id(c.projectId);id(c.commandId);integer(c.expectedVersion,0,Number.MAX_SAFE_INTEGER);
   const p=c.payload;
-  if(c.type==='setCreationContract') {
+  if(c.type==='recordWritingPreparation') {
+    exact(p,['scope','request','executor']);scope(p.scope);validateExecutor(p.executor);
+    if(typeof p.request!=='string'||Buffer.byteLength(p.request)>131072)fail('INVALID_CONTROL_COMMAND');
+    const intent=JSON.parse(p.request);if(canonical(intent)!==p.request||intent.projectId!==c.projectId||intent.objectId!==p.scope.documentIds[0]||p.scope.documentIds.length!==1)fail('CONTROL_SCOPE_MISMATCH');
+  } else if(c.type==='setCreationContract') {
     exact(p,['text','rules','restoredFrom']);text(p.text);
     if(!Array.isArray(p.rules)||p.rules.length>100)fail('INVALID_CONTROL_COMMAND');p.rules.forEach(validateRule);if(p.restoredFrom!==null)id(p.restoredFrom);
     const targets=p.rules.flatMap(r=>r.documentIds.map(d=>canonical([r.branchId,r.responsibility,d])));
     if(new Set(targets).size!==targets.length)fail('AMBIGUOUS_CONTROL_RULE');
   } else if(c.type==='setUserOverride') {
-    exact(p,['text','scope','mode','rule','expiresAt','supersedes','startRevisionId']);text(p.text);scope(p.scope);
-    if(!['takeover','pause','cancel','delegate','narrow'].includes(p.mode))fail('INVALID_CONTROL_COMMAND');
+    exact(p,['text','scope','mode','rule','expiresAt','supersedes','startRevisionId',...(p.mode==='resume-plan-empty/v1'?['creationRequestId']:[])]);text(p.text);scope(p.scope);
+    if(!['takeover','pause','cancel','delegate','narrow','delegate-empty/v1','resume-plan-empty/v1'].includes(p.mode))fail('INVALID_CONTROL_COMMAND');
     if(p.expiresAt!==null)integer(p.expiresAt,1,Number.MAX_SAFE_INTEGER);
     if(!Array.isArray(p.supersedes)||p.supersedes.length>100||new Set(p.supersedes).size!==p.supersedes.length)fail('INVALID_CONTROL_COMMAND');p.supersedes.forEach(x=>id(x));
-    if(['delegate','narrow'].includes(p.mode)) {validateRule(p.rule);if(canonical({branchId:p.rule.branchId,documentIds:p.rule.documentIds,responsibility:p.rule.responsibility})!==canonical(p.scope))fail('CONTROL_SCOPE_MISMATCH');}
+    if(['delegate','narrow','delegate-empty/v1','resume-plan-empty/v1'].includes(p.mode)) {validateRule(p.rule);if(canonical({branchId:p.rule.branchId,documentIds:p.rule.documentIds,responsibility:p.rule.responsibility})!==canonical(p.scope))fail('CONTROL_SCOPE_MISMATCH');}
     else if(p.rule!==null)fail('INVALID_CONTROL_COMMAND');
     if(p.mode==='delegate'&&(p.scope.documentIds.length!==1||p.startRevisionId===null))fail('REDELEGATION_START_REQUIRED');
+    if(p.mode==='resume-plan-empty/v1')id(p.creationRequestId);
+    if(['delegate-empty/v1','resume-plan-empty/v1'].includes(p.mode)&&(p.scope.documentIds.length!==1||p.startRevisionId!==null))fail('REDELEGATION_START_REQUIRED');
     if(p.startRevisionId!==null)id(p.startRevisionId);
   } else if(c.type==='authorizeProduction') {
-    exact(p,['text','scope','controlHashes','executor','materials','expiresAt','limits','derivation']);text(p.text);scope(p.scope);
+    keys(p,['text','scope','controlHashes','executor','materials','expiresAt','limits','derivation','creation'],['text','scope','controlHashes','executor','materials','expiresAt','limits','derivation'],'INVALID_CONTROL_COMMAND');if(p.creation)validateCreationAllowance(p.creation);text(p.text);scope(p.scope);
     validateExecutor(p.executor);
     if(!['none','within-scope'].includes(p.derivation))fail('INVALID_CONTROL_COMMAND');
     if(p.expiresAt!==null)integer(p.expiresAt,1,Number.MAX_SAFE_INTEGER);
@@ -95,7 +102,7 @@ export function effectiveControl(db,q,now=Date.now()) {
   const override=live.filter(r=>!superseded.has(r.id)).at(-1)??null;
   const mode=override?.payload.mode??(base?'delegate':'unassigned');
   const rule=override?override.payload.rule:base;
-  const allowed=['delegate','narrow'].includes(mode)&&rule!==null;
+  const allowed=['delegate','narrow','delegate-empty/v1','resume-plan-empty/v1'].includes(mode)&&rule!==null;
   const basis={schema:'project-control/v1',projectId:q.projectId,branchId:q.branchId,documentId:q.documentId,responsibility:q.responsibility,
     contractId:contract?.id??null,overrideIds:relevant.map(r=>r.id)};
   const controlHash=hash(canonical({basis,mode,rule,live:live.map(r=>r.id)}));
@@ -123,11 +130,20 @@ export function executeControl(db,c,actor) {
     db.prepare('INSERT INTO control_conflicts VALUES (?,?,?,?,?,?,?)').run(c.commandId,c.type,canonical(actor),canonical(p),c.expectedVersion,actual,now);
     return {status:'conflict',conflictId:c.commandId,expectedVersion:c.expectedVersion,actualVersion:actual,executionPermission:'none'};
   }
-  if(c.type==='setCreationContract') {
+  if(c.type==='recordWritingPreparation') {checkScope(db,p.scope);}
+  else if(c.type==='setCreationContract') {
     p.rules.forEach(r=>checkRule(db,r));
     if(p.restoredFrom!==null&&!db.prepare("SELECT id FROM control_records WHERE id=? AND kind='setCreationContract'").get(p.restoredFrom))fail('CONTROL_RECORD_NOT_FOUND');
   } else if(c.type==='setUserOverride') {
     checkScope(db,p.scope);if(p.rule)checkRule(db,p.rule);
+    if(p.mode==='resume-plan-empty/v1'){
+      const d=p.scope.documentIds[0],request=db.prepare('SELECT * FROM creation_requests WHERE id=?').get(p.creationRequestId),intent=request&&JSON.parse(request.intent),target=intent?.prepared?.targets.find(t=>t.objectId===d&&t.branchId===p.scope.branchId);
+      if(!request||request.actor_id!==actor.actorId||!target||intent.prepared.starts.find(s=>s.targetId===target.id)?.revisionId!==null||db.prepare('SELECT head FROM branch_objects WHERE branch_id=? AND object_id=?').get(p.scope.branchId,d)?.head||records(db).some(r=>r.kind==='setUserOverride'&&applies(r.payload.scope,{...p.scope,documentId:d})&&!['delegate-empty/v1','resume-plan-empty/v1','pause'].includes(r.payload.mode)))fail('REDELEGATION_START_REQUIRED');
+    }
+    if(p.mode==='delegate-empty/v1') {
+      const documentId=p.scope.documentIds[0];
+      if(db.prepare('SELECT head FROM branch_objects WHERE branch_id=? AND object_id=?').get(p.scope.branchId,documentId)?.head||records(db).some(r=>r.kind==='setUserOverride'&&r.payload.mode!=='delegate-empty/v1'&&applies(r.payload.scope,{...p.scope,documentId})))fail('REDELEGATION_START_REQUIRED');
+    }
     if(p.mode==='narrow')for(const documentId of p.scope.documentIds) {
       const current=effectiveControl(db,{...p.scope,documentId,projectId:c.projectId},now),old=current.rule;
       if(!current.allowed||p.rule.maxIterations>old.maxIterations||p.rule.actions.some(a=>!old.actions.includes(a))||p.rule.materials.some(m=>!old.materials.some(x=>x.documentId===m.documentId&&x.revisionId===m.revisionId&&(!m.descendants||x.descendants))))fail('CONTROL_NARROWING_REQUIRED');
@@ -144,8 +160,10 @@ export function executeControl(db,c,actor) {
   } else if(c.type==='authorizeProduction') {
     checkScope(db,p.scope);if(p.expiresAt!==null&&p.expiresAt<=now)fail('AUTHORIZATION_EXPIRED');
     checkRule(db,{...p.scope,materials:p.materials});
+    if(p.creation)checkCreationAllowance(db,p);
     for(const h of p.controlHashes) {
-      const current=effectiveControl(db,{...p.scope,documentId:h.documentId,projectId:c.projectId},now);
+      const target=p.creation?creationTarget(db,p,h.documentId).target:null;
+      const current=effectiveControl(db,{...p.scope,branchId:target?.branchId??p.scope.branchId,documentId:h.documentId,projectId:c.projectId},now);
       if(!current.allowed||current.controlHash!==h.controlHash||!current.rule.actions.includes('execute'))fail('CONTROL_NOT_CURRENT');
       for(const m of p.materials)if(!current.rule.materials.some(x=>canonical(x)===canonical(m)))fail('AUTHORIZATION_MATERIAL_SCOPE');
       if(p.derivation==='within-scope'&&!current.rule.actions.includes('derive'))fail('CONTROL_ACTION_DENIED');
@@ -197,6 +215,7 @@ export function validateControlFacts(rows,projectId) {
     const receipt=commands.get(r.id);
     if(receipt?.status!=='applied'||receipt.id!==r.id||receipt.version!==r.sequence)bad();
     if(!rows.events.some(e=>e.command_id===r.id&&e.type===r.kind))bad();
+    if(r.kind==='recordWritingPreparation') {checkRule({...p.scope,materials:[]});}
     if(r.kind==='setCreationContract') {p.rules.forEach(checkRule);if(p.restoredFrom!==null&&!all.some(x=>x.id===p.restoredFrom&&x.kind===r.kind&&x.sequence<r.sequence))bad();}
     if(r.kind==='setUserOverride') {
       checkRule({...p.scope,materials:[]});
@@ -272,12 +291,16 @@ export function authorizePersistentAgent(db,policy,b,s,tool) {
   if((permissions&&['controlAgent','executeAgent'].some(a=>!permissions.payload.actions.includes(a)))||permissionHistory.some(r=>r.version>issuedAt&&['controlAgent','executeAgent'].some(a=>!r.payload.actions.includes(a))))fail('AUTHORIZATION_REVOKED');
   if(!db.prepare('SELECT actor_id FROM review_members WHERE actor_id=? AND active=1').get(owner))fail('AUTHORIZATION_REVOKED');
   if(a.expiresAt!==null&&a.expiresAt<=Date.now())fail('AUTHORIZATION_EXPIRED');
-  if(!applies(a.scope,d)||a.controlHashes.find(h=>h.documentId===b.documentId)?.controlHash!==d.controlHash)fail('AUTHORIZATION_SCOPE_MISMATCH');
+  if(s.request.schema==='context-request/v3'&&!a.creation)fail('CREATION_BINDING_NOT_AUTHORIZED');
+  if(a.creation&&s.request.creation?.authorizationId!==policy.authorizationId)fail('CREATION_BINDING_NOT_AUTHORIZED');
+  const planContext=a.creation?checkCreationContext(db,a,b,s):null;
+  if(!(planContext?(a.scope.documentIds.includes(b.documentId)&&planContext.target.branchId===d.branchId):applies(a.scope,d))||a.controlHashes.find(h=>h.documentId===b.documentId)?.controlHash!==d.controlHash)fail('AUTHORIZATION_SCOPE_MISMATCH');
   if(canonical(a.executor)!==canonical(policy.executor))fail('AUTHORIZATION_EXECUTOR_MISMATCH');
   if(s.inputBytes>a.limits.maxInputBytes)fail('AUTHORIZATION_INPUT_LIMIT');
   for(const m of s.materials.filter(m=>m.status==='included'))for(const source of [m.source,m.summarySource].filter(Boolean)) {
     for(const rules of [a.materials,current.rule.materials]) {
       const permit=rules.find(x=>x.documentId===source.documentId);
+      if(a.creation&&source.projectId===b.projectId&&planContext.bindings.some(p=>p.objectId===source.documentId&&p.revisionId===source.revisionId&&p.contentHash===source.contentHash))continue;
       if(!permit||source.projectId!==b.projectId||!(permit.revisionId===source.revisionId||(permit.descendants&&a.derivation==='within-scope'&&descendant(db,source.revisionId,permit.revisionId,source.documentId))))fail('AUTHORIZATION_MATERIAL_SCOPE');
     }
   }

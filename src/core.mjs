@@ -1,3 +1,5 @@
+import {creationPlanSchema,creationPlanCommands,creationPlanQueries,validateCreationPlanCommand,validateCreationPlanQuery,executeCreationPlan,queryCreationPlan} from './creation-plan.mjs';
+import {writingSourceSchema} from './writing-sources.mjs';
 import { discussionSchema, validateDiscussionRequest, discussionOperation } from './discussion.mjs';
 import { revisionNameSchema, revisionNameCommands, validateRevisionNameCommand, migrateRevisionNames, revisionName, renameRevisionName } from './revision-names.mjs';
 import { reuseSchema,reuseQueries,validateReuseCommand,checkReuseSource,executeReuse,validateReuseQuery,queryReuse,restoredReuseSources } from './media-reuse.mjs';
@@ -37,6 +39,7 @@ const parents = {
 const kinds = Object.keys(parents);
 const commands = ['createProject', 'renameProject', 'createObject', 'renameObject'];
 function validateCommand(c) {
+  if (plain(c) && creationPlanCommands.includes(c.type))return validateCreationPlanCommand(c);
   if (plain(c) && revisionNameCommands.includes(c.type)) return validateRevisionNameCommand(c);
   if (plain(c) && editCommands.includes(c.type)) return validateEditCommand(c);
   if (plain(c) && c.type==='receiveReusedMedia') return validateReuseCommand(c);
@@ -91,6 +94,7 @@ function validateQuery(q) {
   if (plain(q) && controlQueries.includes(q.type)) return validateControlQuery(q);
   if (plain(q) && executionQueries.includes(q.type)) return validateExecutionQuery(q);
   if (plain(q) && candidateQueries.includes(q.type)) return validateCandidateQuery(q);
+  if (plain(q) && creationPlanQueries.includes(q.type))return validateCreationPlanQuery(q);
   if (plain(q) && contextQueries.includes(q.type)) return validateContextQuery(q);
   if (plain(q) && creationQueries.includes(q.type)) return validateCreationQuery(q);
   if (plain(q) && importQueries.includes(q.type)) return validateImportQuery(q);
@@ -175,12 +179,12 @@ export class Core {
             if (db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n) {
               fail('UNSUPPORTED_SCHEMA');
             }
-            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema + executionSchema + controlSchema + shotSchema + avSchema + mediaSchema + localImageSchema + videoSchema + audioSchema + localAudioSchema + editSchema + reuseSchema + discussionSchema + revisionNameSchema);
-          } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].includes(version)) fail('UNSUPPORTED_SCHEMA');
+            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema + executionSchema + controlSchema + shotSchema + avSchema + mediaSchema + localImageSchema + videoSchema + audioSchema + localAudioSchema + editSchema + reuseSchema + discussionSchema + revisionNameSchema + writingSourceSchema + creationPlanSchema);
+          } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22].includes(version)) fail('UNSUPPORTED_SCHEMA');
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
         db.exec('PRAGMA journal_mode=WAL');
-      } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].includes(version)) fail('UNSUPPORTED_SCHEMA');
+      } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22].includes(version)) fail('UNSUPPORTED_SCHEMA');
       // Additive local schema upgrade; never import donor data or rewrite P0a receipts.
       if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 1) {
         db.exec('BEGIN IMMEDIATE');
@@ -303,6 +307,12 @@ export class Core {
           if(db.prepare('PRAGMA user_version').get().user_version===19){db.exec(revisionNameSchema);migrateRevisionNames(db,projectId);}
           db.exec('COMMIT');
         }catch(e){db.exec('ROLLBACK');throw e;}
+      }
+      if(!readOnly && db.prepare('PRAGMA user_version').get().user_version===20){
+        db.exec('BEGIN IMMEDIATE');try{const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();if(owner&&owner.id!==projectId)fail('PROJECT_MISMATCH');if(db.prepare('PRAGMA user_version').get().user_version===20)db.exec(writingSourceSchema);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
+      }
+      if(!readOnly && db.prepare('PRAGMA user_version').get().user_version===21){
+        db.exec('BEGIN IMMEDIATE');try{const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();if(owner&&owner.id!==projectId)fail('PROJECT_MISMATCH');if(db.prepare('PRAGMA user_version').get().user_version===21)db.exec(creationPlanSchema);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
       }
       bindStore(db, join(directory, 'blobs'));
       return db;
@@ -461,7 +471,7 @@ export class Core {
     return this.#execute(command,sessionToken);
   }
   executeHumanRevision(command, sessionToken) {
-    if (!plain(command) || !['createRevision',...revisionNameCommands,...draftCommands,...avCommands,...mediaCommands,...videoCommands,...audioCommands,...editCommands].includes(command.type)) fail('INVALID_HUMAN_EDIT');
+    if (!plain(command) || !['createRevision',...creationPlanCommands,...revisionNameCommands,...draftCommands,...avCommands,...mediaCommands,...videoCommands,...audioCommands,...editCommands].includes(command.type)) fail('INVALID_HUMAN_EDIT');
     if (typeof sessionToken !== 'string' || !/^[a-f0-9]{64}$/.test(sessionToken)) fail('INVALID_MEMBER_SESSION');
     return this.#execute(command, sessionToken);
   }
@@ -594,6 +604,8 @@ export class Core {
           result = executeCandidate(db,command,agent,authorization);
         } else if (type === 'createContextSnapshot') {
           result = executeContext(db, command);
+        } else if(creationPlanCommands.includes(type)){
+          result=executeCreationPlan(db,command,author);
         } else if (revisionNameCommands.includes(type)) {
           result=renameRevisionName(db,projectId,p,author);
         } else if (draftCommands.includes(type)) {
@@ -633,6 +645,7 @@ export class Core {
       const project = this.#project(db, projectId);
       if(agent)authorizeAgent(db,agent,tool);
       const author=sessionToken===undefined?null:memberAuthor(db,sessionToken);
+      if(creationPlanQueries.includes(type))return queryCreationPlan(db,query);
       if (editQueries.includes(type)) return queryEdit(db,query);
       if (localAudioQueries.includes(type)) return queryLocalAudio(db,query);
       if (audioQueries.includes(type)) return queryAudio(db,query);

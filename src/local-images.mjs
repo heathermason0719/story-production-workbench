@@ -1,3 +1,4 @@
+import {materialSourcePort} from './material-source.mjs';
 import { fail,keys,id,name,newId,canonical,hash } from './contracts.mjs';
 import { inspectPNG } from './image-codec.mjs';
 import { readBytes,writeBytes } from './content-store.mjs';
@@ -64,3 +65,8 @@ export function validateLocalImageFacts(rows,projectId,bytesForHash){
   if(bytesForHash){if(JSON.parse(bytesForHash(v.content_hash)).text!==r.manifest)bad();const bytes=bytesForHash(r.content_hash),actual=inspectPNG(bytes);if(hash(bytes)!==m.contentHash||Object.entries(actual).some(([k,v])=>m[k]!==v))bad();}
  }
 }
+
+// This domain owns its registration/receipt interpretation and byte reader.
+export function localImageMaterialSource(){return materialSourcePort({id:'local-image',source:'local',schemas:['local-image/v1'],tables:['local_image_targets','local_image_receipts'],targets:'local_image_targets',receipts:'local_image_receipts',receiptMode:'revision',medium:'image',list:(q,branchId)=>q('localImageTargets',{branchId}),read:(q,m)=>q('localImageBytes',{objectId:m.reference.objectId,revisionId:m.reference.revisionId}),inspect:(_kind,bytes)=>inspectPNG(bytes)});}
+
+export function localImageRevisionPort(){return {id:'local-image',revision:validateLocalRevision,review:validateLocalReview};}

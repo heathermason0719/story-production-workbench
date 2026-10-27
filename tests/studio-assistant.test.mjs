@@ -34,7 +34,9 @@ function assistantDOM(t){
   const nodes=new Map();
   class Element {
     constructor(tag){this.tagName=tag.toUpperCase();this.value='';this.children=[];this.hidden=false;this.disabled=false;this.attributes={};this.textContent='';}
-    setAttribute(k,v){this.attributes[k]=String(v);if(k==='id')this.id=v;if(k==='value')this.value=v;}
+    setAttribute(k,v){this.attributes[k]=String(v);if(k==='id'){this.id=v;nodes.set(v,this);}if(k==='value')this.value=v;}
+    prepend(...children){this.children.unshift(...children);}
+    after(...children){this.children.push(...children);}
     append(...children){this.children.push(...children);}
     replaceChildren(...children){this.children=[...children];}
     querySelector(selector){return nodes.get(selector.slice(1))??null;}
@@ -50,13 +52,14 @@ const assistantView=(projectId='project-a',objectId='document-a')=>({position:{p
 function mountedAssistant(t,{invoke:override}={}){
   const dom=assistantDOM(t),messages=[],calls=[];let sequence=0;
   const invoke=async(method,p)=>{calls.push({method,input:structuredClone(p)});if(override){const value=await override(method,p);if(value!==undefined)return value;}
+    if(method==='listCreationPlans')return [];
     if(method==='readDiscussionState')return {enabled:true,mode:'synthetic',qualification:'synthetic',accounts:[account],threads:[],activeTurnIds:[]};
     if(method==='readWritingState')return {enabled:true,mode:'mock',executor:null,accountLabel:null,accounts:[account],control:{version:1},effective:null,runs:[],activeRunIds:[]};
     throw Error('Unexpected method '+method);
   };
   const client=createWritingClient({actorId:'member-a',storage:storage(),invoke,uid:()=>`command-${++sequence}`});client.put('codex-selection',input.selection);
   const assistant=createStudioAssistant({root:dom.root,client,editor:{flush:async()=>{}},notify:text=>messages.push(text),openCandidate:async()=>{},readCatalog:async()=>({objects:[]})});
-  return {dom,client,assistant,messages,calls};
+  t.after(()=>assistant.clear());return {dom,client,assistant,messages,calls};
 }
 
 test('mount restores unsent assistant text without overwriting it from an empty DOM',async t=>{

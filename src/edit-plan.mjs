@@ -1,10 +1,8 @@
-import { validateOrigin,inspectReusedMedia } from './media-reuse.mjs';
+import {materialSources} from './material-sources.mjs';
+import {materialStatus} from './material-source.mjs';
 import { keys,id,name,newId,canonical,hash,fail } from './contracts.mjs';
-import { readContent,readBytes } from './content-store.mjs';
+import { readContent } from './content-store.mjs';
 import { state,inputStatus } from './revisions.mjs';
-import { inspectVideo } from './video-codec.mjs';
-import { inspectAudio } from './audio-codec.mjs';
-import { inspectPNG } from './image-codec.mjs';
 
 export const editSchema=`
 CREATE TABLE edit_documents(object_id TEXT PRIMARY KEY REFERENCES objects(id),plan_id TEXT NOT NULL REFERENCES av_documents(object_id),episode_id TEXT REFERENCES objects(id),shot_ids TEXT NOT NULL,command_id TEXT NOT NULL UNIQUE REFERENCES receipts(command_id) DEFERRABLE INITIALLY DEFERRED) STRICT;
@@ -19,25 +17,15 @@ const integer=(x,min=0,max=3600000000)=>{if(!Number.isSafeInteger(x)||x<min||x>m
 const list=(x,min=0)=>{if(!Array.isArray(x)||x.length<min||x.length>100)fail('INVALID_EDIT_PLAN');};
 const ref=r=>{exact(r,['objectId','revisionId','contentHash']);id(r.objectId);id(r.revisionId);if(!/^[a-f0-9]{64}$/.test(r.contentHash))fail('INVALID_EDIT_REFERENCE');};
 const bodyFor=(a,r)=>{try{return JSON.parse(a.content(r.content_hash).text);}catch(e){if(e.code)throw e;fail('INVALID_EDIT_PLAN');}};
-const tableNames=['objects','branches','revisions','av_documents','shot_sources','edit_documents','image_targets','media_receipts','video_targets','video_receipts','audio_targets','audio_receipts','local_image_targets','local_image_receipts','local_audio_targets','local_audio_receipts','agent_candidates','reused_media_targets','reused_media_receipts'];
-function rowsFor(db){return Object.fromEntries(tableNames.map(t=>[t,db.prepare("SELECT 1 FROM sqlite_master WHERE name=?").get(t)?db.prepare(t==='revisions'?`SELECT r.* FROM revisions r ORDER BY (SELECT MIN(e.sequence) FROM events e WHERE json_extract(e.result,'$.revisionId')=r.id),r.id`:`SELECT * FROM ${t}`).all():[]]));}
-function access(rows,content){return {rows,content,object:x=>rows.objects.find(o=>o.id===x),revision:x=>rows.revisions.find(r=>r.id===x)};}
+const tableNames=['objects','branches','revisions','av_documents','shot_sources','edit_documents','agent_candidates'];
+function rowsFor(db,sources=materialSources()){return Object.fromEntries([...tableNames,...sources.tables].map(t=>[t,db.prepare("SELECT 1 FROM sqlite_master WHERE name=?").get(t)?db.prepare(t==='revisions'?`SELECT r.* FROM revisions r ORDER BY (SELECT MIN(e.sequence) FROM events e WHERE json_extract(e.result,'$.revisionId')=r.id),r.id`:`SELECT * FROM ${t}`).all():[]]));}
+function access(rows,content,sources=materialSources()){return {rows,content,sources,object:x=>rows.objects.find(o=>o.id===x),revision:x=>rows.revisions.find(r=>r.id===x)};}
 function exactRevision(a,r,projectId){ref(r);const v=a.revision(r.revisionId);if(!v||v.object_id!==r.objectId||v.content_hash!==r.contentHash||a.object(r.objectId)?.project_id!==projectId)fail('EDIT_REFERENCE_MISMATCH');return v;}
 
 // Resolve only a proven P4 receipt for this exact Revision. Neither head nor
 // preview is a material resolver; an initial request is never playable media.
-function material(a,r,projectId){
- const revision=exactRevision(a,r,projectId),m=bodyFor(a,revision);
- const profiles={ 'video-result/v1':['video','video_targets','video_receipts'], 'image-result/v1':['still','image_targets','media_receipts'], 'audio-result/v1':['audio','audio_targets','audio_receipts'], 'local-image/v1':['still','local_image_targets','local_image_receipts'], 'local-audio/v1':['audio','local_audio_targets','local_audio_receipts'] };
- const profile=m.schema==='reused-media/v1'?[m.kind,'reused_media_targets','reused_media_receipts']:profiles[m.schema];if(!profile)fail('EDIT_MEDIA_RECEIPT_REQUIRED');
- const [kind,targets,receipts]=profile,t=a.rows[targets].find(t=>t.object_id===r.objectId);
- const local=m.schema.startsWith('local-')||m.schema==='reused-media/v1';
- const receipt=a.rows[receipts].find(x=>x.object_id===r.objectId&&(local?x.revision_id===r.revisionId:x.attempt_id===m.requestId)&&x.manifest===canonical(m));
- if(!t||!receipt||receipt.content_hash!==m.contentHash||(!local&&!a.rows.agent_candidates.some(c=>c.object_id===r.objectId&&c.revision_id===r.revisionId)))fail('EDIT_MEDIA_RECEIPT_REQUIRED');
- const basis=JSON.parse(t.request??t.basis);
- return {kind,reference:r,manifest:m,basis,revisionId:r.revisionId,sourceTimeBase:kind==='video'?{numerator:1,denominator:m.fps}:kind==='audio'?m.timeBase:null,sourceLength:kind==='video'?m.frameCount:kind==='audio'?m.sampleFrames:1};
-}
-function readable(db,m){if(m.manifest.originHash)validateOrigin(JSON.parse(JSON.parse(readBytes(db,m.manifest.originHash)).text),h=>readBytes(db,h));if(m.manifest.packaging?.originalContentHash)readBytes(db,m.manifest.packaging.originalContentHash);const bytes=readBytes(db,m.manifest.contentHash),actual=m.manifest.originHash?inspectReusedMedia(m.kind,bytes):({video:inspectVideo,audio:inspectAudio,still:inspectPNG})[m.kind](bytes);if(Object.entries(actual).some(([k,v])=>canonical(v)!==canonical(m.manifest[k])))fail('MEDIA_CONTENT_MISMATCH');return bytes;}
+function material(a,r,projectId){return a.sources.resolve(a,r,projectId);}
+function readable(db,m){return materialSources().read(db,m);}
 function registry(db,id){return db.prepare("SELECT 1 FROM sqlite_master WHERE name='edit_documents'").get()?db.prepare('SELECT * FROM edit_documents WHERE object_id=?').get(id):null;}
 function duration(m,start,end){return Math.round((end-start)*m.sourceTimeBase.numerator*1000000/m.sourceTimeBase.denominator);}
 
@@ -95,13 +83,7 @@ export function executeEdit(db,c,author,save){
  const head=p.expectedHead??null,source=p.sourceRevisionId??head;if(source&&db.prepare('SELECT object_id FROM revisions WHERE id=?').get(source)?.object_id!==objectId)fail('EDIT_REFERENCE_MISMATCH');
  return save(db,{...c,type:'createRevision',payload:{objectId,branchId:p.branchId,expectedHead:head,parentRevisionIds:[...new Set([head,source].filter(Boolean))],content:{schema:'text/v1',text:canonical(p.proposal)},inputs:v.inputs}},author);
 }
-function inspectStatus(db,m,branchId){
- const current=state(db,branchId,m.reference.objectId),issues=[];
- if(current.selection!==m.reference.revisionId)issues.push({code:current.selection?'EDIT_MATERIAL_NOT_CURRENT':'EDIT_MATERIAL_UNADOPTED',currentSelection:current.selection});
- try{if(inputStatus(db,branchId,m.reference.revisionId).length)issues.push({code:'EDIT_STALE_INPUTS'});}catch(e){issues.push({code:e.code??'EDIT_UNREADABLE'});}
- try{readable(db,m);}catch(e){issues.push({code:e.code??'EDIT_UNREADABLE'});}
- return {issues,readable:!issues.some(i=>!['EDIT_MATERIAL_NOT_CURRENT','EDIT_MATERIAL_UNADOPTED','EDIT_STALE_INPUTS'].includes(i.code)),adopted:current.selection===m.reference.revisionId};
-}
+function inspectStatus(db,m,branchId,sources=materialSources()){return materialStatus(m,{state:objectId=>state(db,branchId,objectId),revision:revisionId=>{const r=db.prepare('SELECT inputs FROM revisions WHERE id=?').get(revisionId);if(!r)fail('REVISION_NOT_FOUND');return {inputs:JSON.parse(r.inputs)};},bytes:()=>sources.read(db,m)});}
 function playback(db,q){
  const reg=registry(db,q.objectId);if(!reg)fail('EDIT_PLAN_NOT_FOUND');const rows=rowsFor(db),a=access(rows,h=>readContent(db,h)),r=a.revision(q.revisionId);if(r?.object_id!==q.objectId)fail('EDIT_REFERENCE_MISMATCH');
  const proposal=bodyFor(a,r),v=validateEditProposal(a,reg,q.projectId,proposal),issues=[];
@@ -113,21 +95,23 @@ function playback(db,q){
  return {objectId:q.objectId,revisionId:q.revisionId,mode:q.mode,proposal,clips,sounds,issues,ready,durationTicks:v.durationTicks,sources:JSON.parse(reg.shot_ids).map(shotId=>({shotId,...JSON.parse(rows.shot_sources.find(s=>s.object_id===shotId).payload)}))};
 }
 export function validateEditReview(db,p){if(!registry(db,p.objectId))return;const v=playback(db,{projectId:db.prepare('SELECT id FROM projects').get().id,branchId:p.branchId,objectId:p.objectId,revisionId:p.revisionId,mode:'preview'});if(!v.ready)fail('EDIT_NOT_PLAYABLE',{issues:v.issues});for(const m of [...v.clips,...v.sounds]){const s=state(db,p.branchId,m.material.objectId);if(s.selection!==m.material.revisionId&&(p.baseline!=='retain'||!db.prepare('SELECT 1 FROM selection_history WHERE branch_id=? AND object_id=? AND revision_id=?').get(p.branchId,m.material.objectId,m.material.revisionId)))fail('EDIT_MATERIAL_UNADOPTED');}}
-export function queryEdit(db,q){
+export function queryEdit(db,q,{sources=materialSources()}={}){
  if(q.type==='editPlayback')return playback(db,q);
  if(q.type==='editMediaBytes'){const p=playback(db,q);if(!p.ready)fail('EDIT_NOT_PLAYABLE',{issues:p.issues});const m=[...p.clips,...p.sounds].find(c=>c.material?.revisionId===q.materialRevisionId)?.media;if(!m)fail('EDIT_MEDIA_SCOPE');return {manifest:m.manifest,base64:readable(db,m).toString('base64')};}
- const a=access(rowsFor(db),h=>readContent(db,h));
+ const a=access(rowsFor(db,sources),h=>readContent(db,h),sources);
  if(q.type==='editMaterials'){
   const r=a.revision(q.planRevisionId);if(r?.object_id!==q.planId||!a.rows.av_documents.some(p=>p.object_id===q.planId))fail('EDIT_SCOPE_MISMATCH');
-  const out=[];for(const r of a.rows.revisions){try{const m=material(a,{objectId:r.object_id,revisionId:r.id,contentHash:r.content_hash},q.projectId);if(m.basis.branchId===q.branchId&&m.basis.planId===q.planId&&m.basis.planRevisionId===q.planRevisionId)out.push({...m,...inspectStatus(db,m,q.branchId)});}catch(e){if(!['EDIT_MEDIA_RECEIPT_REQUIRED','INVALID_EDIT_PLAN','MISSING_CONTENT','CORRUPT_CONTENT'].includes(e.code))throw e;}}return out;
+  const out=[];for(const r of a.rows.revisions){try{const m=material(a,{objectId:r.object_id,revisionId:r.id,contentHash:r.content_hash},q.projectId);if(m.basis.branchId===q.branchId&&m.basis.planId===q.planId&&m.basis.planRevisionId===q.planRevisionId)out.push({...m,...inspectStatus(db,m,q.branchId,sources)});}catch(e){if(!['EDIT_MEDIA_RECEIPT_REQUIRED','INVALID_EDIT_PLAN','MISSING_CONTENT','CORRUPT_CONTENT'].includes(e.code))throw e;}}return out;
  }
  const detail=reg=>({objectId:reg.object_id,name:a.object(reg.object_id).name,planId:reg.plan_id,episodeId:reg.episode_id,shotIds:JSON.parse(reg.shot_ids),state:state(db,q.branchId,reg.object_id),versions:a.rows.revisions.filter(r=>r.object_id===reg.object_id).map(r=>({revisionId:r.id,contentHash:r.content_hash,parents:JSON.parse(r.parents),author:JSON.parse(r.author),proposal:bodyFor(a,r)}))});
  if(q.type==='editPlans')return a.rows.edit_documents.map(detail);const reg=registry(db,q.objectId);if(!reg)fail('EDIT_PLAN_NOT_FOUND');return detail(reg);
 }
 export function validateEditFacts(rows,projectId,bytesForHash){
- const bad=()=>fail('EDIT_RELATION_MISMATCH'),a=access(Object.fromEntries(tableNames.map(t=>[t,rows[t]??[]])),h=>JSON.parse(bytesForHash(h)));
+ const bad=()=>fail('EDIT_RELATION_MISMATCH'),a=access(Object.fromEntries([...tableNames,...materialSources().tables].map(t=>[t,rows[t]??[]])),h=>JSON.parse(bytesForHash(h)));
  for(const e of rows.events.filter(e=>e.type==='createEditPlan'))if(!(rows.edit_documents??[]).some(r=>r.command_id===e.command_id))bad();
  for(const reg of rows.edit_documents??[]){const o=a.object(reg.object_id),receipt=rows.receipts.find(r=>r.command_id===reg.command_id),created=JSON.parse(receipt?.result??'null');if(o?.kind!=='Document'||o.project_id!==projectId||o.parent_id!==reg.episode_id||created?.objectId!==o.id||!a.rows.av_documents.some(p=>p.object_id===reg.plan_id&&p.episode_id===reg.episode_id)||!rows.events.some(e=>e.type==='createEditPlan'&&e.command_id===reg.command_id)||!a.revision(created.revisionId))bad();
   if(bytesForHash)for(const r of a.rows.revisions.filter(r=>r.object_id===o.id)){const b=bodyFor(a,r),v=validateEditProposal(a,reg,projectId,b);if(canonical(JSON.parse(r.inputs).map(({objectId,revisionId,role})=>({objectId,revisionId,role})))!==canonical(v.inputs))bad();}
  }
 }
+
+export function editRevisionPort(){return {id:'edit',revision:validateEditRevision,review:validateEditReview};}

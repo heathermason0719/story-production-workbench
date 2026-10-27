@@ -1,3 +1,5 @@
+import {creationPlanSchema,validateCreationPlanFacts} from './creation-plan.mjs';
+import {writingSourceSchema,validateWritingSourceFacts} from './writing-sources.mjs';
 import { discussionSchema,validateDiscussionFacts } from './discussion.mjs';
 import { revisionNameSchema,validateRevisionNameFacts,validateRevisionNameDatabase } from './revision-names.mjs';
 import { reuseSchema,validateReuseFacts } from './media-reuse.mjs';
@@ -30,7 +32,7 @@ const digestPattern=/^[a-f0-9]{64}$/;
 const pendingPattern=/^\.pending-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const disabled='backup-disabled:';
 const credentialPolicy=version=>version>=9?'disabled-session-approval-and-execution-key-hashes/v2':'disabled-session-and-approval-token-hashes/v1';
-const sqlFor=v=>schema+(v>=2?revisionSchema:'')+(v>=3?importSchema:'')+(v>=4?creationSchema:'')+(v>=5?draftSchema:'')+(v>=6?collaborationSchema:'')+(v>=7?contextSchema:'')+(v>=8?candidateSchema:'')+(v>=9?executionSchema:'')+(v>=10?controlSchema:'')+(v>=11?shotSchema:'')+(v>=12?avSchema:'')+(v>=13?mediaSchema:'')+(v>=14?localImageSchema:'')+(v>=15?videoSchema:'')+(v>=16?audioSchema+localAudioSchema:'')+(v>=17?editSchema:'')+(v>=18?reuseSchema:'')+(v>=19?discussionSchema:'')+(v>=20?revisionNameSchema:'');
+const sqlFor=v=>schema+(v>=2?revisionSchema:'')+(v>=3?importSchema:'')+(v>=4?creationSchema:'')+(v>=5?draftSchema:'')+(v>=6?collaborationSchema:'')+(v>=7?contextSchema:'')+(v>=8?candidateSchema:'')+(v>=9?executionSchema:'')+(v>=10?controlSchema:'')+(v>=11?shotSchema:'')+(v>=12?avSchema:'')+(v>=13?mediaSchema:'')+(v>=14?localImageSchema:'')+(v>=15?videoSchema:'')+(v>=16?audioSchema+localAudioSchema:'')+(v>=17?editSchema:'')+(v>=18?reuseSchema:'')+(v>=19?discussionSchema:'')+(v>=20?revisionNameSchema:'')+(v>=21?writingSourceSchema:'')+(v>=22?creationPlanSchema:'');
 const quote=s=>'"'+s.replaceAll('"','""')+'"';
 const stableRows=rows=>rows.map(r=>({...r})).sort((a,b)=>canonical(a).localeCompare(canonical(b),'en'));
 function exists(path) { try { lstatSync(path); return true; } catch(e) { if(e.code==='ENOENT') return false; throw e; } }
@@ -61,7 +63,7 @@ function schemaInfo(db) {
     objects:db.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name").all().map(r=>({...r}))};
 }
 function expectedSchema(version) {
-  if(![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].includes(version)) fail('UNSUPPORTED_BACKUP_SCHEMA');
+  if(![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22].includes(version)) fail('UNSUPPORTED_BACKUP_SCHEMA');
   const db=new DatabaseSync(':memory:');
   try {db.exec(sqlFor(version));return schemaInfo(db);} finally {db.close();}
 }
@@ -141,6 +143,7 @@ function validateFacts(rows,projectId) {
   validateAVFacts(rows,projectId);
   validateShotFacts(rows,projectId);
   validateContextFacts(rows,projectId);
+  validateCreationPlanFacts(rows,projectId);
   validateCandidateFacts(rows,projectId);
   validateExecutionFacts(rows,projectId);
   validateControlFacts(rows,projectId);
@@ -180,6 +183,7 @@ function validateFacts(rows,projectId) {
       if(objects.get(d.object_id)?.kind!=='Document'||!branches.has(d.home_branch_id))fail('BACKUP_RELATION_MISMATCH');
       revisionRef(d.source_revision_id,d.object_id);
     }
+    validateWritingSourceFacts(rows);
     for(const d of [...(rows.working_drafts??[]),...(rows.edit_conflicts??[])]) {
       if(objects.get(d.object_id)?.kind!=='Document'||typeof d.text!=='string'||Buffer.byteLength(d.text)>512*1024)fail('BACKUP_RELATION_MISMATCH');
       if(d.base_revision_id)revisionRef(d.base_revision_id,d.object_id);
@@ -263,6 +267,7 @@ function contentInventory(directory,rows) {
   validateLocalImageFacts(rows,rows.projects[0].id,digest=>readFileSync(join(directory,digest)));
   validateShotFacts(rows, rows.projects[0].id, digest => JSON.parse(readFileSync(join(directory,digest),'utf8')));
   validateAVFacts(rows,rows.projects[0].id,digest=>JSON.parse(readFileSync(join(directory,digest),'utf8')));
+  validateCreationPlanFacts(rows,rows.projects[0].id,digest=>JSON.parse(readFileSync(join(directory,digest),'utf8')));
   validateContextContents(rows, digest => JSON.parse(readFileSync(join(directory,digest),'utf8')));
   validateDiscussionFacts(rows,rows.projects[0].id,digest=>JSON.parse(readFileSync(join(directory,digest),'utf8')));
   validateExecutionContents(rows, digest => JSON.parse(readFileSync(join(directory,digest),'utf8')));

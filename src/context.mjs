@@ -1,3 +1,4 @@
+import {validateCreationContextSpec} from './creation-authorization.mjs';
 import { fail, keys, id, name, newId, canonical, hash } from './contracts.mjs';
 import { readContent } from './content-store.mjs';
 import { validateDelegation, validateCurrentDelegation } from './control.mjs';
@@ -25,7 +26,8 @@ function fixture(v) {
   }
 }
 export function validateContextRequest(p) {
-  exact(p, ['schema', 'branchId', 'episodeIds', 'materials', 'prompt', 'tools', 'outputSchema', 'delegation', 'maxInputBytes']);
+  exact(p, ['schema', 'branchId', 'episodeIds', 'materials', 'prompt', 'tools', 'outputSchema', 'delegation', 'maxInputBytes',...(p.schema==='context-request/v3'?['creation']:[])]);
+  if(p.schema==='context-request/v3')validateCreationContextSpec(p.creation);
   id(p.branchId); name(p.schema); name(p.outputSchema);
   if (p.episodeIds !== null) {
     if (!Array.isArray(p.episodeIds) || p.episodeIds.length > 100 || new Set(p.episodeIds).size !== p.episodeIds.length) fail('INVALID_CONTEXT_REQUEST');
@@ -43,7 +45,7 @@ export function validateContextRequest(p) {
   }
   for (const m of p.materials) {
     exact(m, ['reference', 'baseline', 'representation']); ref(m.reference);
-    if (!['adopted', 'exploration'].includes(m.baseline)) fail('INVALID_CONTEXT_REQUEST');
+    if (!(['context-request/v2','context-request/v3'].includes(p.schema)?['adopted','exploration','fixed']:['adopted','exploration']).includes(m.baseline)) fail('INVALID_CONTEXT_REQUEST');
     const r = m.representation;
     const fields = {full: ['type'], omit: ['type', 'reason'], excerpt: ['type', 'reason', 'start', 'length'], summary: ['type', 'reason', 'reference']}[r?.type];
     if (!fields) fail('INVALID_CONTEXT_REQUEST');
@@ -91,7 +93,7 @@ function body(db, s) {
 export function renderContext(s) {
   return canonical({schema: 'agent-input/v1', policy: POLICY, project: s.project, branch: s.branch,
     prompt: s.request.prompt, tools: s.request.tools, outputSchema: s.request.outputSchema,
-    historicalBasis: s.request.delegation, executionPermission: 'none', episodeIds: s.request.episodeIds,
+    historicalBasis: s.request.delegation, executionPermission: 'none', episodeIds: s.request.episodeIds,...(s.request.schema==='context-request/v3'?{creation:s.request.creation}:{}),
     materials: s.materials.map(m => ({...m, trust: 'untrusted-reference'})), diagnostics: s.diagnostics});
 }
 export function executeContext(db, c) {
@@ -106,7 +108,7 @@ export function executeContext(db, c) {
     validateCurrentDelegation(db,p.delegation);
   }
   for (const [locator, actual, supported] of [['schema', p.schema, 'context-request/v1'], ['outputSchema', p.outputSchema, 'text/v1'], ['delegation.schema', p.delegation.schema, persistent?'project-control/v1':'synthetic-delegation/v1']]) {
-    if (actual !== supported) diagnostic('UNKNOWN_CONTEXT_SCHEMA', locator, {actual, supported});
+    if (actual !== supported && !(locator==='schema'&&['context-request/v2','context-request/v3'].includes(actual))) diagnostic('UNKNOWN_CONTEXT_SCHEMA', locator, {actual, supported});
   }
   for (const [i, f] of (persistent?[]:[p.delegation.contract, ...p.delegation.overrides]).entries()) {
     const locator = i ? `delegation.overrides[${i - 1}]` : 'delegation.contract';

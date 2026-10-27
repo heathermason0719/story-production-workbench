@@ -247,3 +247,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .studio-message-note-tools { margin-top:8px; }.studio-message-note-tools button { font-size:12px; }.note-source-dialog { width:min(800px,92vw); max-height:85vh; overflow:auto; }.note-source-dialog pre { max-height:50vh; overflow:auto; white-space:pre-wrap; }
 .dark .note-row.selected,.dark .note-row:hover { background:#303039; }.dark .note-main input,.dark .note-sidebar input,.dark .note-header select { color:#eee; background:#25252d; border-color:#454550; }
 @media(max-width:760px){.studio-notes-dialog { padding:12px; height:94vh; max-height:94vh; width:96vw; max-width:96vw; }.note-grid { grid-template-columns:1fr; grid-template-rows:110px minmax(0,1fr); gap:10px; height:calc(100% - 125px); }.note-sidebar { border:0; padding:0; display:grid; grid-template-columns:140px 1fr; gap:8px; }.note-sidebar input { margin:0; }.note-sidebar nav { grid-column:1/-1; display:flex; overflow:auto; }.note-row { min-width:160px; }.note-row span,.note-row small { display:none; }.note-main #note-rich { padding:10px; min-height:90px; }.note-header select { max-width:160px; }.note-footer { gap:5px; }.note-main #note-toolbar button { font-size:11px; padding:3px 5px; }}
+
+/* Creation stays in the assistant's existing scroll area; the composer stays visible. */
+.studio-creation-panel { padding:0 0 18px;border-bottom:1px solid var(--border);margin-bottom:16px;min-width:0; }
+.studio-creation-panel h3 { margin:14px 0 6px;font-size:15px; }
+.studio-creation-target { padding:10px 0;border-bottom:1px solid var(--border);font-size:12px; }
+.studio-creation-target .btn { margin:3px 4px 3px 0; }
+#creation-episodes { display:flex;flex-wrap:wrap;gap:10px;padding:8px 0; }
+#creation-reuse label { display:block;margin:8px 0; }

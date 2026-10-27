@@ -1,3 +1,4 @@
+import {materialSourcePort} from './material-source.mjs';
 import { validateGeneratedBinding,receiveGeneratedMedia,validateGeneratedRevision,validateGeneratedReview } from './media-reception.mjs';
 import { inputStatus } from './revisions.mjs';
 import { fail,keys,id,name,newId,canonical,hash } from './contracts.mjs';
@@ -79,3 +80,8 @@ export function validateVideoFacts(rows,projectId,bytesForHash){
   for(const t of rows.video_targets??[]){if(!rows.objects.some(o=>o.id===t.object_id&&o.kind==='Document'&&o.project_id===projectId))bad();for(const r of rows.revisions.filter(r=>r.object_id===t.object_id&&r.id!==t.initial_revision_id))if(!(rows.agent_candidates??[]).some(c=>c.revision_id===r.id&&c.object_id===t.object_id))bad();}
   for(const t of rows.video_targets??[])for(const c of (rows.agent_candidates??[]).filter(c=>c.object_id===t.object_id)){const m=manifestValue(JSON.parse(c.payload).output);if(!(rows.video_receipts??[]).some(r=>r.object_id===t.object_id&&r.attempt_id===m.requestId&&r.manifest===canonical(m))||!rows.execution_attempts.some(a=>a.id===m.requestId&&a.candidate_id===c.id))bad();}
 }
+
+// This domain owns its registration/receipt interpretation and byte reader.
+export function videoMaterialSource(){return materialSourcePort({id:'generated-video',source:'generated',schemas:['video-result/v1'],tables:['video_targets','video_receipts'],targets:'video_targets',receipts:'video_receipts',receiptMode:'attempt',medium:'video',list:(q,branchId)=>q('videoBatches',{branchId}).flatMap(b=>b.targets),read:(q,m)=>q('videoBytes',{attemptId:m.manifest.requestId}),inspect:(_kind,bytes)=>inspectVideo(bytes)});}
+
+export function videoProductionPort(){return {id:'video',owns:(db,objectId)=>!!registered(db,objectId),binding:validateVideoBinding,submission:videoSubmission,receive:receiveVideo,revision:validateVideoRevision,review:validateVideoReview};}

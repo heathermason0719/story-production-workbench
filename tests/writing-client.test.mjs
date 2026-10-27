@@ -74,3 +74,9 @@ test('a completed save preserves another surface newer unsent buffer',async()=>{
   const newer={text:'other tab unsent text',baseRevisionId:'revision-1',expectedDraftVersion:0,scroll:10};client.put('draft/project-a/document-a/main',newer);
   resolve({baseRevisionId:'revision-1',version:1});await save;assert.deepEqual(client.get('draft/project-a/document-a/main'),newer);
 });
+
+test('source-only edits survive lost save and later choices without pairing old text with new sources',async()=>{
+ const calls=[];const client=createWritingClient({actorId:'source-actor',storage:memory(),invoke:async(method,input)=>{calls.push(input);if(calls.length===1)throw Object.assign(Error('lost'),{network:true});return {baseRevisionId:'revision-1',version:calls.length-1};}});
+ const draft=createDraftController({client});draft.open(view(),'main');draft.chooseInputs([{objectId:'source',revisionId:'A',role:'reference'}]);await assert.rejects(draft.save(),/lost/);draft.chooseInputs([{objectId:'source',revisionId:'B',role:'reference'}]);draft.edit('second text');await draft.save();
+ assert.equal(calls[1].inputs[0].revisionId,'A');assert.equal(calls[1].text,'saved text');assert.equal(calls[1].commandId,calls[0].commandId);assert.equal(calls[2].inputs[0].revisionId,'B');assert.equal(calls[2].text,'second text');assert.equal(draft.current.dirty,false);
+});

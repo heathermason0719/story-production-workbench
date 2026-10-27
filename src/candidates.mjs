@@ -1,5 +1,4 @@
-import { validateMediaRevision } from './media.mjs';
-import { validateAVRevision } from './audiovisual.mjs';
+import {validateTypedRevision} from './revision-guards.mjs';
 import { fail, keys, id, name, newId, canonical, hash } from './contracts.mjs';
 import { authorizePersistentAgent, validatePersistentBasis } from './control.mjs';
 import { queryContext, decodeContext } from './context.mjs';
@@ -126,8 +125,7 @@ export function executeCandidate(db,c,agent,authorization) {
   // Validate pinned inputs even on the conflict path; malformed output must not
   // turn into a durable conflict record that appears legitimate.
   for(const r of sources)revision(db,r.revisionId,r.documentId);
-  validateAVRevision(db,{objectId:b.documentId,content:c.payload.output,inputs});
-  validateMediaRevision(db,{objectId:b.documentId,content:c.payload.output,inputs},{kind:'tool',toolId:b.toolId});
+  validateTypedRevision(db,{branchId:b.branchId,objectId:b.documentId,content:c.payload.output,inputs},{kind:'tool',toolId:b.toolId});
   const conflict=current.head!==b.expectedHead;
   let created=null;
   if(!conflict) {
