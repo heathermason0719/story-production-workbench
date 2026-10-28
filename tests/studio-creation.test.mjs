@@ -13,11 +13,11 @@ function setup(t){
  globalThis.document={createElement:tag=>new Element(tag),createTextNode:text=>text,body:new Element('body')};globalThis.setInterval=fn=>{tick=fn;return 1;};globalThis.clearInterval=()=>{};
  t.after(()=>Object.assign(globalThis,old));
  const root=new Element('main');for(const id of ['assistant-main-toolbar','studio-assistant-content']){const e=new Element('div');e.setAttribute('id',id);root.append(e);}
- let current={planId:'plan-a',version:1,title:'First shown scope',instruction:'A',generationTargetIds:['1-script'],generationScopeIds:['1-script'],targets:[{id:'1-script',name:'Script',objectId:'script-a',branchId:'main',role:'script',dependsOn:[],needs:[],output:true,currentHead:null}],issues:[]};const calls=[],messages=[],saved=new Map();
+ let current={planId:'plan-a',version:1,title:'First shown scope',instruction:'A',generationTargetIds:['1-script'],generationScopeIds:['1-script'],targets:[{id:'1-script',name:'Script',objectId:'script-a',branchId:'main',role:'script',dependsOn:[],needs:[],output:true,currentHead:null}],issues:[]};const calls=[],messages=[],openings=[],saved=new Map();
  const client={get:k=>saved.get(k),put:(k,v)=>saved.set(k,v),uid:()=> 'request-a',invoke:async(method,p)=>{if(method==='listCreationPlans')return [{planId:current.planId,title:current.title}];if(method==='readCreationPlan')return structuredClone(current);throw Error(method);},operation:async(k,method,p)=>{calls.push({method,input:p});return {};}};
- const creation=createStudioCreation({root,client,editor:{flush:async()=>{}},notify:m=>messages.push(m),getConfiguration:()=>({accountId:'main',model:'fixture',reasoningEffort:'medium'}),openResult:async()=>{}});
+ const creation=createStudioCreation({root,client,editor:{flush:async()=>{}},notify:m=>messages.push(m),getConfiguration:()=>({accountId:'main',model:'fixture',reasoningEffort:'medium'}),openResult:async ref=>openings.push(ref)});
  t.after(()=>creation.clear());
- return {creation,nodes,calls,messages,setPending:(name,request)=>saved.set('request/'+name,request),tick:()=>tick(),setPlan:p=>{current={...current,...p};},view:{position:{projectId:'project-a',objectId:'basis-a'},catalog:{actions:['read','edit','createWriting','executeAgent','controlAgent']}}};
+ return {creation,nodes,calls,messages,openings,client,setPending:(name,request)=>saved.set('request/'+name,request),tick:()=>tick(),setPlan:p=>{current={...current,...p};},view:{position:{projectId:'project-a',objectId:'basis-a'},catalog:{actions:['read','edit','createWriting','executeAgent','controlAgent']}}};
 }
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 test('unchanged background creation refresh preserves live buttons and keyboard focus targets',async t=>{
@@ -48,9 +48,35 @@ test('default call count uses generation targets while backend scope may retain 
 
 test('an exhausted old pool is labeled as history while the current pool remains active',async t=>{
  const s=setup(t);s.setPlan({usage:[{authorizationId:'old',used:2,maxCalls:2,current:false},{authorizationId:'new',used:1,maxCalls:4,current:true}],delivery:{ready:false,reason:'正在按本次范围推进'}});await s.creation.mount(s.view);
- const text=e=>[e.textContent??'',...(e.children??[]).map(c=>typeof c==='string'?c:text(c))].join(' '),visible=text(s.nodes.get('studio-creation-panel'));assert.match(visible,/历史调用 2 \/ 2/);assert.match(visible,/本次总调用 1 \/ 4/);assert.doesNotMatch(visible,/本次总调用 2 \/ 2/);
+ const text=e=>[e.textContent??'',...(e.children??[]).map(c=>typeof c==='string'?c:text(c))].join(' '),visible=text(s.nodes.get('studio-creation-panel'));assert.match(visible,/历史已用次数 2 \/ 2/);assert.match(visible,/本次已用次数 1 \/ 4/);assert.doesNotMatch(visible,/本次已用次数 2 \/ 2/);
 });
 
 test('successful creation authorization replaces the older not-started notice',async t=>{
- const s=setup(t);s.messages.push('本次安排已保存，尚未启动生成。');await s.creation.mount(s.view);await s.nodes.get('creation-run').onclick();await s.nodes.get('creation-run-confirm').onclick();assert.doesNotMatch(s.messages.at(-1),/尚未启动/);assert.match(s.messages.at(-1),/明确委派/);
+ const s=setup(t);s.messages.push('本次安排已保存，尚未启动生成。');await s.creation.mount(s.view);await s.nodes.get('creation-run').onclick();await s.nodes.get('creation-run-confirm').onclick();assert.doesNotMatch(s.messages.at(-1),/尚未启动/);assert.match(s.messages.at(-1),/写作已确认/);
+});
+
+const treeText=e=>[e?.textContent??'',...(e?.children??[]).map(c=>typeof c==='string'?c:treeText(c))].join(' ');
+test('an unstarted arrangement puts a start action next to its goal and never offers empty results',async t=>{
+ const s=setup(t);s.setPlan({delivery:{phase:'not_started',outputCount:1,readyOutputCount:0,reason:'安排已保存，尚未开始。'},targets:[{id:'1-script',name:'待写剧本',role:'script',objectId:'s',branchId:'main',dependsOn:[],needs:[],output:true,binding:{origin:'human'},revision:{content:{text:''}}},{id:'summary',name:'摘要',role:'summary',objectId:'sum',branchId:'main',dependsOn:[],needs:[],operation:{kind:'summary'}}]});await s.creation.mount(s.view);
+ const panel=s.nodes.get('studio-creation-panel'),start=s.nodes.get('creation-run'),targets=s.nodes.get('creation-targets');assert.ok(panel.children.indexOf(start)<panel.children.indexOf(targets));assert.match(treeText(start),/开始/);assert.match(treeText(panel),/尚未开始/);assert.equal(s.nodes.has('creation-read-1-script'),false);
+ const row=targets.children[0];assert.equal(row.children.some(c=>c.id==='creation-attach-1-script'),false);assert.ok(row.children.some(c=>c.tagName==='details'));
+});
+test('new ideas and exact selected excerpts have different labeled source forms and cancellation writes nothing',async t=>{
+ const s=setup(t);await s.creation.mount(s.view);await s.creation.captureSource({kind:'idea',text:''});assert.match(treeText(s.nodes.get('creation-source-dialog')),/写下.*想法/);assert.equal(s.nodes.get('creation-source-text').hidden,false);assert.match(treeText(s.nodes.get('creation-source-dialog')),/想法内容/);await s.nodes.get('creation-source-cancel').onclick();assert.equal(s.calls.length,0);
+ s.client.invoke=async(method)=>{if(method==='previewCreationSource')return {text:'明确选中的原文',previewHash:'h'};throw Error(method);};await s.creation.captureSource({kind:'discussion',threadId:'t',turnId:'u',start:0,length:8});assert.equal(s.nodes.get('creation-source-text').hidden,true);assert.match(treeText(s.nodes.get('creation-source-dialog')),/选中.*讨论/);assert.match(treeText(s.nodes.get('creation-source-dialog')),/明确选中的原文/);await s.nodes.get('creation-source-cancel').onclick();assert.equal(s.calls.length,0);
+});
+test('whole-film arrangement labels inputs and reuses the selected outline without an empty episode selector',async t=>{
+ const s=setup(t);s.client.invoke=async(method)=>{if(method==='listCreationPlans')return [];if(method==='listDocuments')return {episodes:[],documents:[{objectId:'basis-a'}]};if(method==='readDocument')return {document:{objectId:'basis-a',name:'现成人工大纲',purpose:'outline',episodeId:null},revisions:[{revisionId:'r',branchId:'main',versionName:'人工版'}]};throw Error(method);};s.view.document={state:{head:'r'}};await s.creation.mount(s.view);await s.nodes.get('creation-new').onclick();const dialog=s.nodes.get('creation-organize-dialog');assert.match(treeText(dialog),/安排名称/);assert.match(treeText(dialog),/整部短片/);assert.match(treeText(dialog),/保存.*不会.*开始/);assert.equal(s.nodes.has('creation-episodes'),false);const reuse=s.nodes.get('creation-reuse').children[0].children.at(-1);assert.equal(reuse.value,'0');assert.match(treeText(reuse),/重新写/);
+});
+
+test('confirmation shows an in-flight state then a persistent readable failure without leaking server codes',async t=>{
+ const s=setup(t);let reject;s.client.operation=()=>new Promise((_,r)=>{reject=r;});await s.creation.mount(s.view);await s.nodes.get('creation-run').onclick();const work=s.nodes.get('creation-run-confirm').onclick();await settle();assert.equal(s.nodes.get('creation-run-confirm').disabled,true);assert.match(treeText(s.nodes.get('creation-run-dialog')),/正在提交/);reject(Object.assign(Error('CREATION_BINDING_CONFLICT'),{code:'CREATION_BINDING_CONFLICT'}));await work;assert.equal(s.nodes.get('creation-run-dialog').open,true);assert.equal(s.nodes.get('creation-run-confirm').disabled,false);assert.match(treeText(s.nodes.get('creation-run-dialog')),/已保留/);assert.doesNotMatch(treeText(s.nodes.get('creation-run-dialog')),/CREATION_BINDING_CONFLICT/);await s.nodes.get('creation-run-cancel').onclick();await s.tick();await settle();assert.match(treeText(s.nodes.get('studio-creation-panel')),/已保留/);assert.match(s.client.get('creation-error/request-a'),/已保留/);
+});
+
+test('reading a result during a slow progress refresh waits and opens the exact result instead of swallowing the click',async t=>{
+ const s=setup(t);s.setPlan({targets:[{id:'1-script',name:'完整剧本',objectId:'script-a',branchId:'main',role:'script',output:true,dependsOn:[],needs:[],binding:{objectId:'script-a',revisionId:'exact-r',branchId:'main',origin:'automatic'},revision:{content:{text:'准确成果'}}}]});await s.creation.mount(s.view);const invoke=s.client.invoke;let release;s.client.invoke=(method,p)=>method==='listCreationPlans'?new Promise(resolve=>{release=async()=>resolve(await invoke(method,p));}):invoke(method,p);const refreshing=s.nodes.get('creation-refresh').onclick(),opening=s.nodes.get('creation-read-1-script').onclick();assert.equal(s.openings.length,0);await release();await refreshing;await opening;assert.equal(s.openings.length,1);assert.equal(s.openings[0].revisionId,'exact-r');
+});
+
+test('start opens its confirmation after a slow refresh but never after leaving that project',async t=>{
+ for(const leave of [false,true]){const s=setup(t);await s.creation.mount(s.view);const invoke=s.client.invoke;let release;s.client.invoke=(method,p)=>method==='listCreationPlans'?new Promise(resolve=>{release=async()=>resolve(await invoke(method,p));}):invoke(method,p);const refreshing=s.nodes.get('creation-refresh').onclick(),opening=s.nodes.get('creation-run').onclick();if(leave)s.creation.clear();await release();await refreshing;await opening;assert.equal(s.nodes.get('creation-run-dialog')?.open,leave?undefined:true);assert.equal(s.calls.length,0);}
 });

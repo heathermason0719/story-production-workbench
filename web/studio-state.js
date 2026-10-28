@@ -42,3 +42,8 @@ function clean(value={}) {
 }
 export function readPreferences(storage,actorId) {try{return clean(JSON.parse(storage.getItem('studio:v1:'+actorId)??'{}'));}catch{return {...defaults};}}
 export function writePreferences(storage,actorId,value) {try{storage.setItem('studio:v1:'+actorId,JSON.stringify(clean(value)));}catch{/* Layout preferences are optional. */}}
+
+export function groupCreationDocuments(rows,plans=[]) {
+ const processIds=new Set(),primaryIds=new Set();for(const plan of plans)for(const t of plan.targets??[])((t.operation||t.role==='draft')&&!t.output&&t.binding?.origin!=='human'&&!(plan.bindings??[]).some(b=>b.objectId===t.objectId&&b.origin==='human')?processIds:primaryIds).add(t.objectId);
+ return {main:rows.filter(d=>!processIds.has(d.objectId)||primaryIds.has(d.objectId)),process:rows.filter(d=>processIds.has(d.objectId)&&!primaryIds.has(d.objectId))};
+}

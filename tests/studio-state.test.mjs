@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newId} from '../src/contracts.mjs';
-import {createStudioState,createStudioTransition,readStudioLocation,studioURL,readPreferences,writePreferences} from '../web/studio-state.js';
+import {groupCreationDocuments,createStudioState,createStudioTransition,readStudioLocation,studioURL,readPreferences,writePreferences} from '../web/studio-state.js';
 
 test('studio ignores late content and errors after changing work, including A to B to A',async()=>{
   const pending=[],updates=[];
@@ -47,3 +47,10 @@ test('only the latest navigation can commit after delayed flush and session reen
   pending[1]();await b;pending[0]();await a;assert.deepEqual(commits,['b']);
   const old=transition.run(()=>commits.push('expired member'));transition.invalidate();pending[2]();await old;assert.deepEqual(commits,['b']);
 });
+
+test('process grouping uses exact plan target identity and keeps same-name human manuscripts and selected process accessible',()=>{
+ const rows=[{objectId:'human',name:'有来源摘要'},{objectId:'generated',name:'普通名字'},{objectId:'output',name:'有来源摘要'}];
+ const groups=groupCreationDocuments(rows,[{planId:'p',targets:[{objectId:'generated',operation:{kind:'summary'},output:false},{objectId:'output',operation:{kind:'repair'},output:true}]}]);assert.deepEqual(groups.main.map(d=>d.objectId),['human','output']);assert.deepEqual(groups.process.map(d=>d.objectId),['generated']);
+});
+
+test('generated draft is grouped but reused human draft and another plan output remain in the main tree',()=>{const rows=['draft','human','shared'].map(objectId=>({objectId,name:'同名剧本'}));const p={targets:[{objectId:'draft',role:'draft',output:false},{objectId:'human',role:'draft',output:false,binding:{origin:'human'}},{objectId:'shared',role:'draft',output:false}]};const g=groupCreationDocuments(rows,[p,{targets:[{objectId:'shared',role:'script',output:true}]}]);assert.deepEqual(g.main.map(d=>d.objectId),['human','shared']);assert.deepEqual(g.process.map(d=>d.objectId),['draft']);});

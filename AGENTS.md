@@ -112,11 +112,14 @@ node docs/evidence/p2m/browser.mjs <tmp/u2/p2m/内的新短路径目录> [--auto
 node docs/evidence/p2m/recovery.mjs <本轮成功完整M浏览器结果.json> <tmp/u2/p2m/内的新短路径目录>
 node docs/evidence/p2m/audit-browser.mjs <tmp/u2/p2m/内的新短路径目录>
 node docs/evidence/p2m/audit-recovery.mjs <tmp/u2/p2m/内的新短路径目录>
+node docs/evidence/p2m/feedback-browser.mjs <tmp/u2/p2m/内的新短路径目录>
 ```
 
 默认browser验证完整合成自动/人工改事实后再委派、实际来源回查与问题处理；auto-only只证明自动子链，两个partial模式分别注入组织/另写挂稿普通部分失败，不能冒充完整M恢复。受控执行器从实际snapshot构造返回，所有摘要、资料、检查、返修和复查真实占原共享额度。recovery独立核原始返回、可读稿、原文/摘要/片段、非空问题/处理/复查及交接查询，禁原根、私有配置和账号缓存，分别完全断网/仅localhost；恢复本身不生成。新增素材及源关系负例不借生产realizer作为独立oracle。脚本仅合成内容，自建宿主与Chrome结束关闭；不触发真实模型/付费媒体或原库，不新增体验入口。
 
 `audit-browser`仅复验生成后部分挂稿续办、并发改选、affected主按钮重委派及新旧额度显示；`audit-recovery`将生成后部分失败、空/非空前任CAS、新池首/末调用在途分别完全断网和仅localhost恢复，独立核冻结前任/方向/控制范围并拒绝三类损坏。两者仍只用合成作品/执行器，不替代完整M链或真人资格，自建资源结束关闭。
+
+`feedback-browser`只用合成短片复刻真人反馈：保存安排但未开始、清楚的开始/确认/取消、提交中禁重复、开始前普通错误及原键续办、完整7步受控生成与准确正文阅读、过程资料折叠及同名人工稿保全；不代替真实模型试写。失败运行保留，自建服务与Chrome结束关闭。
 
 `readScreenplayOutput`/`readScreenplaySource`是原应用内只读投影，按准确绑定读取原文、冻结范围、输入与独立人审；限定源闭包和码点范围，不建立交接库或授予制作权。旧绑定/旧范围在换稿、改名和重组织后保持可读。check仅增加四个当前模块语法，不替代行为/迁移/故障/浏览器与恢复；工程与真人质量分别判断。
 

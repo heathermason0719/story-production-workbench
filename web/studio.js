@@ -3,7 +3,7 @@ import {createRichEditor,renderDocument,renderComparison,openImportDialog,openEx
 // from Screenwriter Workbench 1.8.8 (Leo + Claude, package-declared MIT).
 // See docs/evidence/u1/reuse.json. Donor API/controllers are never loaded.
 import {createStudioAdapter} from './studio-api.js';
-import {createStudioState,createStudioTransition,panels,readStudioLocation,studioURL,readPreferences,writePreferences} from './studio-state.js';
+import {groupCreationDocuments,createStudioState,createStudioTransition,panels,readStudioLocation,studioURL,readPreferences,writePreferences} from './studio-state.js';
 import {locationURL,shortId} from './navigation-state.js';
 import {createWritingClient} from './writing-client.js';
 import {createStudioEditor,purposes} from './studio-editor.js';
@@ -131,10 +131,10 @@ function switchPanel(panel){
 }
 function documentPanel(d){if(d.type!=='story')return 'production';if(['reference','intent'].includes(d.purpose))return 'creative';if(d.purpose==='outline'&&d.episodeId)return 'episodes';if(['setting','outline'].includes(d.purpose))return 'outline';return d.purpose==='script'?'script':'overview';}
 function openDocument(d){go({projectId:state.current.position.projectId,episode:state.current.position.episode,objectId:d.objectId,panel:documentPanel(d)});}
-function visibleDocuments(view,panel){return view.catalog.objects.filter(d=>d.kind==='Document'&&(panel==='overview'||documentPanel(d)===panel));}
+function visibleDocuments(view,panel){return groupCreationDocuments(view.catalog.objects.filter(d=>d.kind==='Document'),view.creationPlans).main.filter(d=>panel==='overview'||documentPanel(d)===panel);}
 function renderTree(view){
   const find=$('find-document').value.trim().toLocaleLowerCase(),tree=$('document-tree');tree.replaceChildren();
-  const rows=view.catalog.objects.filter(d=>d.kind==='Document'&&(!find||(d.name+' '+d.objectId).toLocaleLowerCase().includes(find)));
+  const all=view.catalog.objects.filter(d=>d.kind==='Document'&&(!find||(d.name+' '+d.objectId).toLocaleLowerCase().includes(find))),{main:rows,process}=groupCreationDocuments(all,view.creationPlans);
   for(const [id,icon,label]of [...panels,['unclassified','📄','未分类']]){
     if(['overview','materials','screening'].includes(id))continue;
     const items=rows.filter(d=>id==='unclassified'?documentPanel(d)==='overview':documentPanel(d)===id);if(!items.length)continue;
@@ -142,7 +142,8 @@ function renderTree(view){
     for(const d of items){const b=button('',()=>openDocument(d),'tree-row file md'+(d.objectId===view.position.objectId?' selected':''));b.dataset.objectId=d.objectId;
       b.title=d.name;b.append(el('span','',{class:'icon'}),el('span',d.name,{class:'name'}));tree.append(b);}
   }
-  if(!rows.length)tree.append(el('p',find?'没有匹配的文档':'这个范围还没有文档',{class:'empty-msg'}));
+  if(process.length){const details=el('details',null,{id:'studio-process-documents'});details.open=process.some(d=>d.objectId===view.position.objectId);details.append(el('summary','创作过程材料 · '+process.length));for(const d of process){const b=button(d.name,()=>openDocument(d),'tree-row file md'+(d.objectId===view.position.objectId?' selected':''));b.dataset.objectId=d.objectId;details.append(b);}tree.append(details);}
+  if(!rows.length&&!process.length)tree.append(el('p',find?'没有匹配的文档':'这个范围还没有文档',{class:'empty-msg'}));
 }
 function runNodes(catalog){
   return catalog.runs.map(run=>{const box=el('div',null,{class:'studio-run'});box.append(el('strong',run.name??run.label??'创作任务'),el('small','任务 '+shortId(run.runId)));

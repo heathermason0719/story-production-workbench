@@ -255,3 +255,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .studio-creation-target .btn { margin:3px 4px 3px 0; }
 #creation-episodes { display:flex;flex-wrap:wrap;gap:10px;padding:8px 0; }
 #creation-reuse label { display:block;margin:8px 0; }
+
+.studio-dialog label.creation-continuity-choice { display:flex;align-items:center;gap:8px; }
+.studio-dialog .creation-continuity-choice input { width:auto;flex:none; }

@@ -15,6 +15,7 @@ export function createStudioAdapter({fetchImpl=globalThis.fetch.bind(globalThis)
     const {projectId,objectId,revisionId,directionId,episode}=position;
     const input={projectId};for(const [k,v]of Object.entries({objectId,revisionId,directionId,episode}))if(v)input[k]=v;
     const [catalog,listing]=await Promise.all([navigation(input),writing.invoke('listDocuments',{projectId})]);
+    const planList=await writing.invoke('listCreationPlans',{projectId}),creationPlans=await Promise.all(planList.map(p=>writing.invoke('readCreationPlan',{projectId,planId:p.planId})));
     let document=null,revision=null;const canonical={...position,episode:catalog.episode};
     if(objectId&&catalog.target?.type==='story') {
       document=await writing.invoke('readDocument',{projectId,objectId});
@@ -24,6 +25,6 @@ export function createStudioAdapter({fetchImpl=globalThis.fetch.bind(globalThis)
       canonical.directionId=direction.branchId;canonical.revisionId=revisionId??direction.head??null;
       if(canonical.revisionId){revision=document.revisions.find(r=>r.revisionId===canonical.revisionId);if(!revision)fail('NAV_REVISION_MISMATCH');}
     }
-    return {position:canonical,catalog,listing,document,revision};
+    return {position:canonical,catalog,listing,document,revision,creationPlans};
   }});
 }

@@ -1,0 +1,123 @@
+{
+  "schema": "screenwriting-human-feedback-fix/v1",
+  "baseCommit": "0e1ef2ec896ccaaa75b0374bac647f70dad95675",
+  "scope": "2026-10-28 first human trial: empty result/confusing plan and reference dialogs",
+  "sourceAndTestsSha256": {
+    "src/creation-service.mjs": "50f6fb88782f39028bbf78d388b5a2740822f7b51ba58940d74cb3f33750217d",
+    "tests/creation-continuity.test.mjs": "c96ce9adb70f90ee126f73c8c8134db4e3c77d1ce4cb6a2ded2cd1ac9a72008c",
+    "tests/creation-coordinator.test.mjs": "d5d079c3402084c0dd98c7a65dce1f6b21654b9509afca6d482e2e0ad998ec63",
+    "tests/creation-service.test.mjs": "fbc06e0f68481f8f4558f699331d528dfa01e6b066777dc21dc9941386fbcee2",
+    "tests/studio-api.test.mjs": "50bd61a97cd07217806ed0e17c97eec58173791315bdc3d5433ba14be3597227",
+    "tests/studio-creation.test.mjs": "5b009935b2f6eeb7a27e6b6bc18820a55b9f9bf3e9880be0791f3870245bd569",
+    "tests/studio-state.test.mjs": "b55027fe16828a6114d6aeebaec1b4b8a89895c7b0a65ce1ea1b521e9fc00259",
+    "web/studio-api.js": "cf1f81e38c2263b0fbcbee102b774cdbcd2bc41e87c294be093d6e06c0a1730e",
+    "web/studio-creation.js": "0952da12a86cf5fbe420fb30e979efa2b9e1fef4a4b821eaed530ea50cd901ec",
+    "web/studio-state.js": "10d1d4387b25d17eecdd2eec62c35a8bdb4e4c08da51a43343bd636cd2f578ab",
+    "web/studio.css": "e99b0b71da2bc58494b9e1f4d7dd33f005fca8546bf25e574582f897917c284f",
+    "web/studio.js": "ba7b8fa03e46bf640937097d271aac004dbb0c4b141569be6a8ce44c62a65a06",
+    "docs/evidence/p2m/feedback-browser.mjs": "cc7fc9c817624ce86574f3defbb1b846a394ace276eeea5e7d9a1eb06e7090be",
+    "docs/evidence/p2m/audit-browser.mjs": "ca63a7341c47e70eb52a5c0393a3feb3158ca3aee94bb5a26f68d96e2b970cb5"
+  },
+  "actualObservation": {
+    "readOnly": true,
+    "planVersions": 1,
+    "bindings": {
+      "humanBasisAndOutline": 2
+    },
+    "productionAuthorizations": 0,
+    "executionRuns": 0,
+    "attempts": 0,
+    "modelCandidates": 0,
+    "existingRevisionsHuman": 3,
+    "conclusion": "The saved arrangement had not entered durable generation; empty process documents are not produced screenplay text. Historical button clicks cannot be reconstructed from these records. No real user generation was repeated.",
+    "privateEvidence": "tmp/u2/feedback-20261028/private-observation.json",
+    "privateEvidenceSha256": "15eec11369b03ae2ccf9827f412ea33980d23c4cd99a8dc55c752b973921461d"
+  },
+  "confirmedDefects": [
+    "No authorization/output yet incorrectly described as readable text awaiting recheck",
+    "Pre-created process documents visually mixed with main drafts",
+    "Global busy flag silently dropped a start/read click during slow refresh, reproduced on original /studio with a synthetic work",
+    "Start error only shown transiently; changed to inline and persisted original-operation feedback",
+    "Idea/selected-source and arrange dialogs lacked clear labels/scope and save-versus-start explanation"
+  ],
+  "relatedRegression": {
+    "command": "node --test --test-concurrency=2 tests/studio-*.test.mjs tests/writing-client.test.mjs tests/creation-*.test.mjs tests/screenplay-output.test.mjs tests/core.test.mjs tests/revisions.test.mjs tests/workspace-application.test.mjs",
+    "result": "tmp/u2/feedback-20261028/related-delivery.tap",
+    "sha256": "3eaace8858819de873c5f0f2141a2e86a68af5a4d199907f37835fa56ab00521",
+    "exitCode": 0,
+    "tests": 121,
+    "pass": 121,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "syntax": {
+    "command": "npm run check",
+    "exitCode": 0,
+    "sha256": "030898f948936cc8f6ceed6a73bc9826286bf29a3fe1f4662e65ba7b47bd0684"
+  },
+  "browser": {
+    "command": "node docs/evidence/p2m/feedback-browser.mjs tmp/u2/p2m/fb5",
+    "result": "tmp/u2/p2m/fb5/results.json",
+    "sha256": "65e36e76668894a680b12f08c0d651ca78dd6f464d528e913b0a6b7e55119c0b",
+    "gates": {
+      "newIdeaIsLabeledAndCancelCreatesNothing": true,
+      "savingAnArrangementReusesOutlineButCreatesNoAuthorizationOrExecution": true,
+      "unstartedStatusHasVisibleStartAndNoFalseReadableOutput": true,
+      "processDocumentsGroupedByExactIdentityAndSameNameHumanPreserved": true,
+      "startClickWaitsForSlowRefreshAndOpensConfirmationWithoutConsumption": true,
+      "failedStartShowsInlineChineseAndRetainsOriginalRequestAcrossReopen": true,
+      "cancelingConfirmationDoesNotStartAndOneExplicitConfirmRunsSevenSharedCalls": true,
+      "finalScreenplayAndSelectedProcessReadExactSavedText": true
+    },
+    "stableTarget": true,
+    "sourceFilesChecked": 178,
+    "controlledSyntheticCalls": 7,
+    "realModelCalls": 0,
+    "realAccountReads": 0,
+    "resourcesClosed": true
+  },
+  "failureHistory": {
+    "notOverwritten": true,
+    "initialStateRegression": "tmp/u2/feedback-20261028/state-red.tap",
+    "emptyBodyRegression": "tmp/u2/feedback-20261028/empty-red.tap",
+    "actualDroppedReadClick": "tmp/u2/p2m/fb2/results.json",
+    "initialSmokeSandboxDeniedLocalhost": "tmp/u2/feedback-20261028/smoke.tap",
+    "sameSmokeOnHost": {
+      "result": "tmp/u2/feedback-20261028/smoke-host.tap",
+      "tests": 19,
+      "passed": 19
+    }
+  },
+  "originalDelivery": {
+    "serviceUpdatedUsingOriginalLauncher": true,
+    "checkedNoActiveOrUncertainTasks": true,
+    "automaticCreationResumeScopes": 0,
+    "originalPortPreserved": true,
+    "readbackPhase": "not_started",
+    "readyOutputCount": 0,
+    "normalOriginalEntryReopenedAndVisuallyChecked": true,
+    "checkedBusinessTablesUnchanged": 11,
+    "realGenerationRequested": false,
+    "metadataNote": "Opening the normal original entry uses its existing account/model catalogue; no separate real qualification or inference probe was run."
+  },
+  "validationScope": "Pure status/read navigation and UI fixes: targeted integration suite + original page fault/slow-refresh interactions and actual original-service readback. No schema/control/budget weakening; old 901/910 full suites and independent audits remain their original fixed targets, not rerun or relabeled.",
+  "pending": [
+    "Human review of the revised interface",
+    "User-authorized real model writing confirmation; no inference qualification claimed"
+  ],
+  "screenshots": {
+    "05-readable-final-screenplay.png": "6149cf85f7676703b1846e06815bd6a5bd9f7af3eb8952417b6902cf9235a5f6",
+    "01-new-idea-preview.png": "e39d5c784a42250f71953a63d36b14ffa4512145c47a0c54ca55390f79f1ea3b",
+    "04b-inline-failure.png": "3c102f69a6abfb8c1f66e0ad39427b744fc51aed701ae32ee2a6ba4198b5c6e5",
+    "02-organize-whole-film.png": "e35ca97793f6ea6ae82843b46a713687da088994f431ea4a25a29f7418678f02",
+    "03-saved-not-started.png": "5fc91acf4a2b4663ba695f10d5f4ee46fb9e9fb9410c3d0bb8baf84eff3325ff"
+  },
+  "documentation": {
+    "command": "python3 -B docs/evidence/verify.py",
+    "exitCode": 1,
+    "existingErrors": 142,
+    "newErrors": 0,
+    "qualification": "136 pre-existing donor snapshot differences and six historical local links; donor files untouched"
+  }
+}

@@ -35,7 +35,7 @@ test('studio reads exact saved text and adoption from real Core without mutating
   await assert.rejects(()=>adapter.read({projectId:s.projectId,objectId,revisionId:newId()}),/NAV_REVISION_MISMATCH/);
   await assert.rejects(()=>adapter.read({projectId:newId(),objectId}),/PROJECT_NOT_ALLOWED/);
   assert.deepEqual({facts:facts(join(s.root,s.projectId)),bytes:contentBytes(join(s.root,s.projectId))},before);
-  assert.ok(calls.every(c=>['/api/connect','inspectSession','listProjects','listDocuments','readDocument','/api/navigation'].includes(c)));
+  assert.ok(calls.every(c=>['/api/connect','inspectSession','listProjects','listDocuments','readDocument','listCreationPlans','readCreationPlan','/api/navigation'].includes(c)));
   assert.equal(adapter.invoke,undefined);
 });
 
@@ -67,4 +67,12 @@ test('studio explicit editing uses the original Core and lost retain response re
   const view=await adapter.read({projectId:s.projectId,objectId,revisionId:result.revisionId,panel:'script'});
   assert.equal(view.revision.content.text,'手工新稿');assert.equal(view.document.revisions.length,2);assert.equal(view.document.state.selection,null);assert.equal(view.document.reviews.length,0);
   assert.throws(()=>adapter.action('executeArbitraryCommand',{}),/ACTION_NOT_ALLOWED/);
+});
+
+test('studio reads exact plan process identities without generating or mutating the arranged work',async t=>{
+ const s=setup(t),objectId=s.core.execute(s.command('createDocument',{name:'人工大纲',purpose:'outline',episodeId:null})).objectId,r=s.revision(objectId,'明确人工故事依据。');
+ const host=await startWorkspace({root:s.root,policy:{actorIds:[s.members[0].actorId],projects:[{projectId:s.projectId,branchId:s.branch,members:s.members,access:[{actorId:s.members[0].actorId,actions:['edit','createWriting']}]}]}});t.after(()=>host.close());const url=new URL(host.sessions[0].url);let cookie='';const calls=[];
+ const adapter=createStudioAdapter({fetchImpl:async(path,options)=>{calls.push(JSON.parse(options.body).method??path);const response=await fetch(url.origin+path,{...options,headers:{...options.headers,Origin:url.origin,Cookie:cookie}});if(response.headers.has('set-cookie'))cookie=response.headers.get('set-cookie').split(';')[0];return response;}});await adapter.connect(url.hash.slice(1));
+ const plan=await adapter.action('organizeCreation',{projectId:s.projectId,commandId:newId(),title:'本次短片',instruction:'依据人工稿完成短片。',basis:{objectId,revisionId:r.revisionId,branchId:s.branch},episodeIds:[],output:'script',existing:[{episodeId:null,role:'outline',objectId,revisionId:r.revisionId,branchId:s.branch}],continuity:'continuity/v1'}),before={facts:facts(join(s.root,s.projectId)),bytes:contentBytes(join(s.root,s.projectId))};calls.length=0;
+ const view=await adapter.read({projectId:s.projectId,objectId,panel:'outline'});assert.equal(view.creationPlans.length,1);assert.equal(view.creationPlans[0].planId,plan.planId);assert.equal(view.creationPlans[0].targets.find(t=>t.role==='basis').objectId,objectId);assert.ok(view.creationPlans[0].targets.some(t=>t.role==='draft'&&!t.output));assert.ok(calls.includes('readCreationPlan'));assert.ok(!calls.includes('startCreation'));assert.deepEqual({facts:facts(join(s.root,s.projectId)),bytes:contentBytes(join(s.root,s.projectId))},before);
 });
