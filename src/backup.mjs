@@ -1,3 +1,4 @@
+import {validateDocumentTrashFacts} from './document-trash.mjs';
 import {creationPlanSchema,validateCreationPlanFacts} from './creation-plan.mjs';
 import {writingSourceSchema,validateWritingSourceFacts} from './writing-sources.mjs';
 import { discussionSchema,validateDiscussionFacts } from './discussion.mjs';
@@ -144,6 +145,7 @@ function validateFacts(rows,projectId) {
   validateShotFacts(rows,projectId);
   validateContextFacts(rows,projectId);
   validateCreationPlanFacts(rows,projectId);
+  validateDocumentTrashFacts(rows);
   validateCandidateFacts(rows,projectId);
   validateExecutionFacts(rows,projectId);
   validateControlFacts(rows,projectId);

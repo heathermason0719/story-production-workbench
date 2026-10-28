@@ -67,6 +67,19 @@ UX重构的版本名由同库v20 `revision_names`持久保存，人工改名不�
 
 `打开统一工作台.command` / `studio:start` 只选择`/studio`，原`开始写作.command`仍进入`/write`；默认入口切换须单独明确授权。native-entry须本轮明确的本机交付准备授权，先检查无活跃任务，停旧宿主，为每个原作品创建并还原核验备份，再启动当前代码，只查看新旧作品选择页。v20核验原事实/字节保全和完整合法的名称元数据。它不打开文稿、不刷新账号目录、不发起模型；私有截图/详情留`tmp/u2/`，正式备份留`workspace-data/backups/`，公开只保存聚合结果。失败不覆盖备份或自动重跑未知副作用。
 
+## U2 文稿回收站与切稿性能
+
+文稿标题旁“移到回收站”与项目文件区“回收站”只处理普通文字文稿，保留全部身份、正文、草稿、版本与引用，无永久删除。原同库事件/收据保存生命周期，确认以完整相关状态做事务内核对；活动/未知生成拒绝移入，恢复不复活旧授权。原计划引用回收稿时须明确恢复，不能补建同名空壳。正常导航按轻量状态过滤，准确旧链接仍可读。
+
+```sh
+node --test tests/document-trash.test.mjs tests/studio-trash.test.mjs tests/studio-state.test.mjs tests/studio-api.test.mjs tests/studio-editor.test.mjs tests/studio-assistant.test.mjs
+node docs/evidence/u2/trash-browser.mjs <tmp/u2/内的新短路径目录>
+node docs/evidence/u2/document-trash-recovery.mjs <tmp/u2/内的新短路径目录>
+node docs/evidence/u2/navigation-browser.mjs <tmp/u2/内的新短路径目录> [--baseline]
+```
+
+两个浏览器脚本只建合成作品和内存账号，不生成、不读真实账号。回收站检查取消/确认、计划关联、恢复、预览后新增草稿冲突、原键核对与旧链接只读；恢复脚本在禁原根和私有配置的完全断网/仅localhost环境中核全部事实与正文，再继续恢复、编辑和回收；不会生成。导航按原侧栏点击测时，保留API延迟与请求数量、树/正文空白帧，并验证快速连点、保存、输入法组合事件及失败重试。基线须在改前代码运行，不以改后结果伪造前测；合成IME事件不替代真人输入法验收。自建服务与独立Chrome结束关闭，不新建体验入口。新增两个模块语法已纳入check。
+
 ## U2 创作笔记验证
 
 笔记通过同一受信宿主读取用户明确绑定的“工作台笔记”目录，仅访问成员关联文件；不扫描私人 Vault、不自动迁移原型笔记、不发起模型或把笔记自动加入材料。当前正文只有 Markdown 文件，本机私有元数据和未确认输入缓冲不构成第二份正文权威。按项目与随手灵感分目录，保存前核对外部修改；不承诺双端实时协作。测试新建文件仅在仓库 `tmp/u2/notes/`，用完关闭测试宿主与独立 Chrome，不提供持久测试入口。

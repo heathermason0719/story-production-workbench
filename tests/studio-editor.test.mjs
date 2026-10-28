@@ -43,15 +43,15 @@ async function mountedConflict(t,{loseFirstForkReply=false}={}){
   await calls[1]('saveDraft',{...scope,commandId:newId(),branchId:s.branch,baseRevisionId:first.revisionId,expectedDraftVersion:0,text:'乙先保存的新历史'});
   const other=await calls[1]('retainVersion',{...scope,commandId:newId(),branchId:s.branch,expectedDraftVersion:1});
   await assert.rejects(calls[0]('retainVersion',{...scope,commandId:newId(),branchId:s.branch,expectedDraftVersion:1}),{code:'HEAD_CONFLICT'});
-  const doc=await calls[0]('readDocument',scope),conflict=doc.conflicts.find(c=>c.text===ownText),dom=editorDOM(t),messages=[],forkCalls=[];let createdFork=null,editor;
+  const doc=await calls[0]('readDocument',scope),conflict=doc.conflicts.find(c=>c.text===ownText),dom=editorDOM(t),messages=[],forkCalls=[];let createdFork=null,editor,rich;
   assert.ok(conflict);
   const invoke=async(method,input)=>{const result=await calls[0](method,input);if(method==='forkFromRevision'){createdFork=result;forkCalls.push(structuredClone(input));if(loseFirstForkReply&&forkCalls.length===1)throw Object.assign(Error('lost accepted fork response'),{network:true});}return result;};
   const client=createWritingClient({actorId:s.members[0].actorId,storage:storage(),invoke});
   const mount=async position=>{const current=await calls[0]('readDocument',scope);dom.reset();editor.mount({position,catalog:{project:current.project,actions},document:current,listing:{documents:[current.document]}});};
   const navigate=async position=>{await editor.flush();editor.unmount();await mount(position);};
-  editor=createStudioEditor({client,createRichEditor:()=>({editable:true,setEditable(){},focus(){},destroy(){}}),renderDocument:(node,text)=>{node.textContent=text;},renderComparison:(node,text)=>{node.textContent=text;},notify:(text)=>messages.push(text),navigate});t.after(()=>editor.unmount());
+  editor=createStudioEditor({client,createRichEditor:()=>rich={editable:true,setEditable(value){this.inputEnabled=value;},focus(){},destroy(){}},renderDocument:(node,text)=>{node.textContent=text;},renderComparison:(node,text)=>{node.textContent=text;},notify:(text)=>messages.push(text),navigate});t.after(()=>editor.unmount());
   await mount({...scope,directionId:s.branch,revisionId:other.revisionId});
-  return {...s,scope,first,other,ownText,conflict,dom,editor,client,calls,messages,forkCalls,navigate,get createdFork(){return createdFork;}};
+  return {...s,scope,first,other,ownText,conflict,dom,editor,client,calls,messages,forkCalls,navigate,get rich(){return rich;},get createdFork(){return createdFork;}};
 }
 
 test('mounted conflict recovery saves its full text in the new direction and can leave it',async t=>{
@@ -99,4 +99,18 @@ test('cancelling an actual prepared review closes quietly and leaves review fact
   await s.dom.get('studio-approveRevision').onclick();assert.equal(document.querySelector('#studio-review-dialog').open,true);
   await s.dom.get('studio-cancel-review').onclick();assert.equal(document.querySelector('#studio-review-dialog'),null);
   assert.deepEqual(s.messages,[]);assert.deepEqual(s.query('reviewHistory',{branchId:s.branch,objectId:s.scope.objectId}),before);
+});
+
+test('pending navigation keeps the current text but freezes editing and respects composition before suspension',async t=>{const s=await mountedConflict(t),before=s.editor.current.text;s.rich.composing=true;assert.throws(()=>s.editor.setNavigationPending(true),/完成正在输入/);assert.equal(s.editor.current.text,before);s.rich.composing=false;s.editor.setNavigationPending(true);assert.equal(s.rich.inputEnabled,false);assert.equal(s.dom.get('studio-save-draft').disabled,true);assert.equal(s.editor.current.text,before);s.editor.setNavigationPending(false);assert.equal(s.rich.inputEnabled,true);});
+test('an exact link into a trashed document is readable while saving and human decisions stay disabled',async t=>{const s=await mountedConflict(t),doc=await s.calls[0]('readDocument',s.scope);doc.document.trashed=true;s.editor.unmount();s.dom.reset();s.editor.mount({position:{...s.scope,directionId:s.branch,revisionId:s.other.revisionId},catalog:{project:doc.project,actions:['edit','approveRevision','adoptRevision']},document:doc,listing:{documents:[]}});assert.equal(s.rich.inputEnabled,false);assert.equal(s.dom.get('studio-save-draft').disabled,true);assert.equal(s.dom.get('studio-approveRevision').disabled,true);});
+
+test('a trashed document preserves local unconfirmed buffers through leaving and restore, including existing conflicts',async t=>{
+ for(const needsReload of [false,true]){
+  const s=await mountedConflict(t),fork=await s.calls[0]('forkFromRevision',{...s.scope,commandId:newId(),sourceRevisionId:s.first.revisionId,name:'回收站恢复起点'}),key='draft/'+s.projectId+'/'+s.scope.objectId+'/'+fork.branchId,text='本机尚未确认的完整稿\n必须保留这一段与🙂。';
+  s.editor.unmount();s.client.put(key,{text,inputs:[],sourcesChanged:false,baseRevisionId:s.first.revisionId,expectedDraftVersion:1,scroll:7,needsReload});const preview=await s.calls[0]('readDocumentTrash',s.scope);await s.calls[0]('trashDocument',{...s.scope,commandId:newId(),expectedToken:preview.token});const trashed=await s.calls[0]('readDocument',s.scope),position={...s.scope,directionId:fork.branchId,revisionId:s.first.revisionId};s.dom.reset();s.editor.mount({position,catalog:{project:trashed.project,actions:['edit','organize']},document:trashed,listing:{documents:[]}});
+  const before=trashed.directions.find(d=>d.branchId===fork.branchId).draft;await assert.doesNotReject(()=>s.editor.flush());assert.equal(s.editor.current.text,text);assert.equal(s.client.get(key).text,text);assert.equal(s.client.get(key).needsReload,needsReload);assert.deepEqual((await s.calls[0]('readDocument',s.scope)).directions.find(d=>d.branchId===fork.branchId).draft,before);s.editor.unmount();assert.equal(s.client.get(key).text,text);
+  const restore=await s.calls[0]('readDocumentTrash',s.scope);await s.calls[0]('restoreDocument',{...s.scope,commandId:newId(),expectedToken:restore.token});const restored=await s.calls[0]('readDocument',s.scope);s.dom.reset();s.editor.mount({position,catalog:{project:restored.project,actions:['edit','organize']},document:restored,listing:{documents:[restored.document]}});assert.equal(s.editor.current.text,text);
+  if(needsReload){await assert.rejects(()=>s.editor.flush(),{code:'DRAFT_CONFLICT'});assert.equal(s.editor.current.text,text);await s.dom.get('studio-buffer-fork').onclick();assert.notEqual(s.editor.current.branchId,fork.branchId);}
+  await s.editor.flush();const saved=await s.calls[0]('readDocument',s.scope);assert.equal(saved.directions.find(d=>d.branchId===s.editor.current.branchId).draft.text,text);
+ }
 });

@@ -1,3 +1,4 @@
+import {assertDocumentWritable} from './document-trash.mjs';
 import {keys,id,name,fail,canonical} from './contracts.mjs';
 const exact=(x,fs)=>keys(x,fs,fs,'INVALID_CREATION_AUTHORIZATION');
 export function validateCreationAllowance(c){
@@ -11,6 +12,7 @@ export function creationTarget(db,authorization,documentId){
  return {version:v,plan,target:t};
 }
 export function checkCreationAllowance(db,a){
+ const frozen=db.prepare('SELECT payload FROM creation_plan_versions WHERE id=?').get(a.creation.planVersionId);if(frozen)for(const t of JSON.parse(frozen.payload).targets)assertDocumentWritable(db,t.objectId);
  for(const documentId of a.scope.documentIds){const {target:t}=creationTarget(db,a,documentId),start=a.creation.starts.find(s=>s.targetId===t.id);const st=db.prepare('SELECT head FROM branch_objects WHERE branch_id=? AND object_id=?').get(t.branchId,t.objectId);if((st?.head??null)!==start.revisionId)fail('REDELEGATION_START_REQUIRED');}
  const ids=a.creation.bindingIds;for(const bindingId of ids){const b=db.prepare('SELECT * FROM creation_plan_bindings WHERE id=?').get(bindingId),v=db.prepare('SELECT plan_id FROM creation_plan_versions WHERE id=?').get(a.creation.planVersionId);if(!b||b.plan_id!==v.plan_id)fail('CREATION_BINDING_NOT_AUTHORIZED');const p=JSON.parse(b.payload);if(!a.materials.some(m=>m.documentId===p.objectId&&m.revisionId===p.revisionId))fail('AUTHORIZATION_MATERIAL_SCOPE');}
 }

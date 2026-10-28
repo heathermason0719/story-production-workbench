@@ -26,7 +26,7 @@ export function workspaceNavigation(core,{reader=createMaterialReader(core)}={})
     const episodes=overview.episodes.map(x=>({objectId:x.objectId,name:x.name,label:label(x.name,x.objectId),position:x.position,version:x.version}));
     const episode=Object.hasOwn(p,'episode')?p.episode:(episodes.length?'all':'project');
     if(!['all','project'].includes(episode)&&!episodes.some(x=>x.objectId===episode))fail('NAV_SCOPE_MISMATCH');
-    const included=o=>episode==='all'||o.episodeId===(episode==='project'?null:episode);
+    const trashed=new Set(q('documentTrashIds')),inScope=o=>episode==='all'||o.episodeId===(episode==='project'?null:episode),included=o=>inScope(o)&&!trashed.has(o.objectId);
     const all=new Map(overview.documents.map(d=>[d.objectId,{
       objectId:d.objectId,name:d.name,label:label(d.name,d.objectId),type:'story',path:'/',episodeId:d.episodeId,
       state:d.state,kind:'Document',purpose:d.purpose
@@ -82,7 +82,7 @@ export function workspaceNavigation(core,{reader=createMaterialReader(core)}={})
     if(foreignMedia.has(targetObjectId))fail('NAV_SCOPE_MISMATCH');
     const requestedObject=targetObjectId?all.get(targetObjectId):null;
     if(targetObjectId&&!requestedObject)fail('NAV_TARGET_NOT_FOUND');
-    if(requestedObject&&!included(requestedObject))fail('NAV_SCOPE_MISMATCH');
+    if(requestedObject&&!inScope(requestedObject))fail('NAV_SCOPE_MISMATCH');
     if(requestedObject&&p.path&&requestedObject.path!==p.path&&!(p.path==='/materials'&&requestedObject.materialLocation))fail('NAV_ROUTE_MISMATCH');
 
     const objects=[...all.values()].filter(included);
@@ -141,6 +141,7 @@ export function workspaceNavigation(core,{reader=createMaterialReader(core)}={})
       }
     }
 
+    if(requestedObject&&trashed.has(requestedObject.objectId)){const history=q('reviewHistory',{branchId:e.branchId,objectId:requestedObject.objectId}),reviews=new Map(history.filter(r=>['approveRevision','rejectRevision'].includes(r.action)).map(r=>[r.revisionId,r.action==='approveRevision'?'approved':'rejected']));requestedObject.trashed=true;requestedObject.revisions=q('revisions',{objectId:requestedObject.objectId}).map(r=>({revisionId:r.revisionId,branchId:r.branchId,contentHash:r.contentHash,parentRevisionIds:r.parentRevisionIds,author:author(r.author),reviewStatus:reviews.get(r.revisionId)??'unreviewed',isAdopted:requestedObject.state.selection===r.revisionId}));}
     let target=null;
     if(requestedObject) {
       const revision=p.revisionId?requestedObject.revisions.find(r=>r.revisionId===p.revisionId):null;

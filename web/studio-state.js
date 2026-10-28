@@ -18,9 +18,9 @@ export function createStudioState(read,onChange=()=>{}) {
   let epoch=0,current={status:'idle',position:{},view:null,error:null};
   const publish=value=>{current=value;onChange(value);};
   return {get current(){return current;},async navigate(position){
-    const ticket=++epoch;publish({status:'loading',position,view:null,error:null});
+    const ticket=++epoch,previous=current.view?.position.projectId===position.projectId?current.view:null;publish({status:'loading',position,view:previous,error:null});
     try {const view=await read(position);if(ticket===epoch)publish({status:'ready',position:view.position,view,error:null});}
-    catch(error){if(ticket===epoch)publish({status:'error',position,view:null,error});}
+    catch(error){if(ticket===epoch)publish({status:'error',position,view:previous,error});}
   },clear(){epoch++;publish({status:'idle',position:{},view:null,error:null});}};
 }
 // Every route change enters here before changing the URL or replacing content.

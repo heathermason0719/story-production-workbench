@@ -1,3 +1,4 @@
+import {assertDocumentWritable} from './document-trash.mjs';
 import {validateSourceInputs,resolveSourceInputs,rawSourceInputs} from './writing-sources.mjs';
 import { fail, keys, id, name, newId, hash, canonical } from './contracts.mjs';
 import { branch, state, revision, objectExists, executeRevision } from './revisions.mjs';
@@ -42,6 +43,7 @@ export function queryDirections(db,homeBranchId,objectId,actorId) {
   });
 }
 export function executeDraft(db,c,author) {
+ assertDocumentWritable(db,c.payload.objectId);
   if(!author)fail('TRUSTED_HUMAN_EDIT_REQUIRED');
   const p=c.payload;
   directionScope(db,p.homeBranchId,p.branchId??p.homeBranchId,p.objectId);

@@ -7,6 +7,7 @@ import {groupCreationDocuments,createStudioState,createStudioTransition,panels,r
 import {locationURL,shortId} from './navigation-state.js';
 import {createWritingClient} from './writing-client.js';
 import {createStudioEditor,purposes} from './studio-editor.js';
+import {createStudioTrash} from './studio-trash.js';
 import {createStudioAssistant} from './studio-assistant.js';
 import {versionName,orderedVersions} from './studio-presentation.js';
 
@@ -18,14 +19,15 @@ const md=window.markdownit({html:false,linkify:false,breaks:false});
 // Viewing local prose never fetches remote media embedded in Markdown.
 md.renderer.rules.image=(tokens,i)=>md.utils.escapeHtml('[图片：'+tokens[i].content+']');
 let session,projects=[],preferences,bootEpoch=0,requestPosition={},routes=new Map();
-let client,editor,assistant,notes,formBusy=false;
-let outlineEvents;
+let client,editor,assistant,notes,trash,formBusy=false;
+let outlineEvents,treeScope=null;
 let mobileTree=false,mobileAgent=false,rawMode=false,fontSize=16;
 const narrow=()=>matchMedia('(max-width:760px)').matches;
+const shownPosition=()=>state.current.view?.position??state.current.position;
 const key=p=>[p.projectId,p.episode,p.panel].join('|');
 const state=createStudioState(async p=>{
   if(!projects.some(item=>item.project.projectId===p.projectId))throw Object.assign(Error('PROJECT_NOT_ALLOWED'),{code:'PROJECT_NOT_ALLOWED'});
-  return api.read(p);
+  return api.read(p,{deferCreationPlans:true});
 },renderState);
 const transition=createStudioTransition(guard,e=>{notice(e.message,true);restoreLocation();});
 function savePreferences(){if(session&&preferences)writePreferences(localStorage,session.actorId,preferences);}
@@ -87,6 +89,7 @@ const messages={
   APPROVAL_REQUIRED:'请先批准这份准确版本，再正式采用。',
   REVISION_NAME_CONFLICT:'这个版本的名称已在另一页面更新。请重新读取后再命名。',
   INVALID_REVISION_NAME:'版本名称需要1至120字，不能含换行或控制字符。',
+  DOCUMENT_TRASHED:'这篇稿已在回收站。未保存文字仍保留；先恢复文稿，再继续保存。',
   ACTION_NOT_ALLOWED:'当前成员没有此操作权限。'
 };
 function showError(error,position=requestPosition){
@@ -118,21 +121,22 @@ async function go(next,{historyMode='pushState'}={}){
     history[historyMode](null,'',studioURL(position));
     mobileTree=mobileAgent=false;layout();$('find-document').value='';
     if(!position.projectId){picker();return true;}
-    editor?.unmount();assistant?.clear();await state.navigate(position);return state.current.status==='ready';
-  }catch(e){showError(e,next);}
+    editor?.setNavigationPending(true);assistant?.setNavigationPending(true);trash?.clear();await state.navigate(position);return state.current.status==='ready'&&state.current.position.objectId===position.objectId;
+  }catch(e){if(state.current.view){editor?.setNavigationPending(false);assistant?.setNavigationPending(false);notice(e.message,true);restoreLocation();}else showError(e,next);}
   });
 }
-async function guard(){if(formBusy||assistant?.busy)throw Error('请等当前请求完成或核对后再切换位置');await editor?.flush();assistant?.preserve();}
-function restoreLocation(){const p=state.current.position.projectId?state.current.position:requestPosition;history.replaceState(null,'',studioURL(p));if(p.episode)$('episode-select').value=p.episode;if(p.directionId&&$('studio-direction'))$('studio-direction').value=p.directionId;}
+async function guard(){if(formBusy||assistant?.busy||trash?.busy)throw Error('请等当前请求完成或核对后再切换位置');await editor?.flush();assistant?.preserve();}
+function restoreLocation(){const p=state.current.view?.position??(state.current.position.projectId?state.current.position:requestPosition);history.replaceState(null,'',studioURL(p));if(p.episode)$('episode-select').value=p.episode;if(p.directionId&&$('studio-direction'))$('studio-direction').value=p.directionId;}
 async function choose(){if(!session||!preferences){await boot({restore:false});return;}if(await go({panel:'overview'})){preferences.last=null;savePreferences();}}
 function switchPanel(panel){
-  const p=state.current.position,remembered=routes.get(key({...p,panel}));
+  const p=shownPosition(),remembered=routes.get(key({...p,panel}));
   go(remembered??{projectId:p.projectId,episode:p.episode,panel});
 }
 function documentPanel(d){if(d.type!=='story')return 'production';if(['reference','intent'].includes(d.purpose))return 'creative';if(d.purpose==='outline'&&d.episodeId)return 'episodes';if(['setting','outline'].includes(d.purpose))return 'outline';return d.purpose==='script'?'script':'overview';}
-function openDocument(d){go({projectId:state.current.position.projectId,episode:state.current.position.episode,objectId:d.objectId,panel:documentPanel(d)});}
+function openDocument(d){go({projectId:shownPosition().projectId,episode:shownPosition().episode,objectId:d.objectId,panel:documentPanel(d)});}
 function visibleDocuments(view,panel){return groupCreationDocuments(view.catalog.objects.filter(d=>d.kind==='Document'),view.creationPlans).main.filter(d=>panel==='overview'||documentPanel(d)===panel);}
 function renderTree(view){
+  treeScope=view.position.projectId+'|'+view.catalog.episode;
   const find=$('find-document').value.trim().toLocaleLowerCase(),tree=$('document-tree');tree.replaceChildren();
   const all=view.catalog.objects.filter(d=>d.kind==='Document'&&(!find||(d.name+' '+d.objectId).toLocaleLowerCase().includes(find))),{main:rows,process}=groupCreationDocuments(all,view.creationPlans);
   for(const [id,icon,label]of [...panels,['unclassified','📄','未分类']]){
@@ -157,12 +161,14 @@ function renderState(s){
   if(s.status==='idle')return;
   document.body.dataset.status=s.status;
   if(s.status==='loading'){
+    if(s.view){$('wb-center').setAttribute('aria-busy','true');notice('正在打开文稿…');return;}
+    editor?.unmount();assistant?.clear();
     $('studio-error').hidden=true;$('project-picker').hidden=true;$('studio-shell').hidden=false;
-    $('wb-center').replaceChildren(el('p','正在读取作品…',{class:'empty-msg'}));$('document-tree').replaceChildren();
+    $('wb-center').replaceChildren(el('p','正在读取作品…',{class:'empty-msg'}));$('document-tree').replaceChildren();treeScope=null;
     $('assistant-project').textContent='正在读取…';$('assistant-document').textContent='';$('assistant-version').textContent='';$('assistant-runs').replaceChildren();$('run-list').replaceChildren();$('run-stats').textContent='';
     $('topbar-project-name').textContent=projects.find(p=>p.project.projectId===s.position.projectId)?.project.name??'';return;
   }
-  if(s.status==='error'){showError(s.error,s.position);return;}
+  if(s.status==='error'){if(s.view){editor?.setNavigationPending(false);assistant?.setNavigationPending(false);$('wb-center').setAttribute('aria-busy','false');history.replaceState(null,'',studioURL(s.view.position));notice('未能打开这份稿，当前文稿和文字已保留。',true);const retry=button('重试打开',()=>go(s.position,{historyMode:'replaceState'}));retry.id='retry-navigation';$('studio-notice').append(retry);}else showError(s.error,s.position);return;}
   const view=s.view,p=view.position,c=view.catalog;requestPosition=p;
   history.replaceState(null,'',studioURL(p));routes.set(key(p),p);preferences.last=p;savePreferences();
   $('studio-error').hidden=true;$('project-picker').hidden=true;$('studio-shell').hidden=false;
@@ -174,15 +180,15 @@ function renderState(s){
   episodes.append(option('project','作品级 · 不分集'));for(const episode of c.episodes)episodes.append(option(episode.objectId,episode.name));episodes.value=c.episode;
   $('scope-label').textContent=episodes.selectedOptions[0]?.textContent??'';
   for(const b of $('studio-tabs').children){b.classList.toggle('active',b.dataset.panel===p.panel);b.setAttribute('aria-current',b.dataset.panel===p.panel?'page':'false');}
-  renderTree(view);renderRuns(c);renderCenter(view);notice('');layout();
+  editor?.unmount();assistant?.clear();$('wb-center').setAttribute('aria-busy','false');if(view.creationPlansTask){if(treeScope!==p.projectId+'|'+c.episode){$('document-tree').replaceChildren(el('p','正在更新文稿列表…',{class:'empty-msg'}));treeScope=null;}else for(const b of $('document-tree').querySelectorAll('[data-object-id]'))b.classList.toggle('selected',b.dataset.objectId===p.objectId);view.creationPlansTask.then(plans=>{if(state.current.status!=='ready'||state.current.view!==view)return;view.creationPlans=plans;renderTree(view);if(!view.document)renderCenter(view);}).catch(()=>{if(state.current.view===view)notice('文稿列表尚未更新完成，当前正文已保留。可点击重新读取重试。',true);});}else renderTree(view);renderRuns(c);renderCenter(view);notice('');layout();
   editor?.mount(view);assistant?.mount(view).catch(e=>notice(e.message,true));
-  $('studio-import-document').disabled=!c.actions.includes('createWriting');$('studio-new-document').disabled=!c.actions.includes('createWriting');$('studio-new-episode').disabled=!c.actions.includes('createWriting');$('studio-organize').disabled=!c.actions.includes('organize');
+  $('studio-import-document').disabled=!c.actions.includes('createWriting');$('studio-new-document').disabled=!c.actions.includes('createWriting');$('studio-new-episode').disabled=!c.actions.includes('createWriting');$('studio-organize').disabled=!c.actions.includes('organize');$('studio-trash-open').disabled=!c.actions.includes('organize');
 }
 function cards(rows){const grid=el('div',null,{class:'studio-document-grid'});for(const d of rows){const b=button('',()=>openDocument(d),'studio-doc-card');b.dataset.documentId=d.objectId;b.append(el('strong',d.name),el('small',d.state.selection?'有正式采用':'尚未采用'));grid.append(b);}return grid;}
 function legacyLink(path,text,p){return el('a',text,{class:'btn btn-secondary',href:locationURL({path,projectId:p.projectId,episode:p.episode})});}
 function renderCenter(view){
   outlineEvents?.abort();outlineEvents=null;
-  const center=$('wb-center'),p=view.position;center.replaceChildren();
+  const center=$('wb-center'),p=view.position;center.replaceChildren();if(!view.document&&view.creationPlansTask&&!view.creationPlans&&!['production','materials','screening'].includes(p.panel)){center.append(el('p','正在更新文稿列表…',{class:'empty-msg'}));return;}
   if(['production','materials','screening'].includes(p.panel)){
     const box=el('div',null,{class:'studio-overview'}),title=panels.find(([id])=>id===p.panel);
     box.append(el('h1',title[1]+' '+title[2]),el('span','同一作品 · 外壳内操作尚未接入',{class:'project-tag'}),el('p','沿用当前作品与分集范围。现有功能可在原页面继续；制作、素材审阅与看片操作会逐项接入此处。'));
@@ -202,7 +208,7 @@ function renderCenter(view){
 function renderReader(view){
   const {document:doc,revision,position:p}=view,wrap=el('div',null,{class:'module-area vmod-area studio-vmod'+(innerWidth<1180?' versions-hidden':'')});
   const header=el('div',null,{class:'module-header'}),title=el('div');title.append(el('h2','📝 '+doc.document.name),el('div',(doc.episode?.name??'作品级')+' · '+(purposes[doc.document.purpose]??'文稿'),{class:'module-subtitle'}));
-  const toggle=button('版本',()=>{wrap.classList.toggle('versions-hidden');toggle.setAttribute('aria-expanded',String(!wrap.classList.contains('versions-hidden')));},'icon-btn');toggle.id='toggle-versions';toggle.setAttribute('aria-expanded',String(innerWidth>=1180));header.append(title,toggle);wrap.append(header);
+  const toggle=button('版本',()=>{wrap.classList.toggle('versions-hidden');toggle.setAttribute('aria-expanded',String(!wrap.classList.contains('versions-hidden')));},'icon-btn');toggle.id='toggle-versions';toggle.setAttribute('aria-expanded',String(innerWidth>=1180));header.append(title,toggle);if(doc.document.trashed)header.append(el('span','已在回收站',{class:'studio-help'}));else if(view.catalog.actions.includes('organize')){const remove=button('移到回收站',()=>trash.remove(doc.document),'btn btn-sm btn-secondary');remove.id='studio-trash-document';header.append(remove);}wrap.append(header);
   const body=el('div',null,{class:'vmod-body'}),versions=el('aside',null,{class:'vmod-versions'}),select=el('select',null,{class:'studio-select','aria-label':'选择写法',id:'studio-direction'});
   for(const d of doc.directions)select.append(option(d.branchId,d.name));select.value=p.directionId;select.onchange=()=>go({...p,directionId:select.value,revisionId:null});versions.append(select,el('div','全部已保存版本',{class:'vmod-versions-header'}));
   for(const r of orderedVersions(doc.revisions)){
@@ -228,7 +234,7 @@ function renderReader(view){
   body.append(versions,area);wrap.append(body);$('wb-center').append(wrap);
 }
 async function boot({restore=true}={}){
-  const ticket=++bootEpoch;transition.invalidate();editor?.unmount();assistant?.preserve();assistant?.clear();state.clear();notice('正在打开本机作品库…');
+  const ticket=++bootEpoch;transition.invalidate();trash?.clear();editor?.unmount();assistant?.preserve();assistant?.clear();state.clear();notice('正在打开本机作品库…');
   formBusy=false;for(const dialog of document.querySelectorAll('.studio-form-dialog'))dialog.remove();
   try{
     const initial=readStudioLocation(location.search);
@@ -238,8 +244,10 @@ async function boot({restore=true}={}){
     notes?.destroy();
     client=createWritingClient({actorId:identity.actorId,storage:localStorage,invoke:(method,input)=>method.startsWith('notes:')?api.notes(method.slice(6),input):api.action(method,input),onStorageError:()=>notice('浏览器暂时无法保留未确认输入，请下载本页文字。',true)});
     editor=createStudioEditor({client,createRichEditor,renderDocument,renderComparison,openExportDialog,notify:notice,navigate:position=>go(position,{historyMode:'replaceState'})});
+    trash=createStudioTrash({client,guard,getPosition:shownPosition,notify:notice,onChanged:async change=>{const p=shownPosition();await go(change.restored?{projectId:change.projectId,objectId:change.objectId,panel:'overview'}:{projectId:change.projectId,episode:p.episode,panel:'overview'},{historyMode:'replaceState'});}});
+    if(!$('studio-trash-open')){const b=button('回收站',()=>trash.open());b.id='studio-trash-open';$('studio-organize').after(b);}
     notes=createStudioNotes({client,request:api.notes,getProject:()=>state.current.view?.catalog.project??null,createRichEditor,renderDocument,notify:notice,onCreateSource:source=>assistant.captureCreationSource(source),onSource:async source=>{await go({projectId:source.projectId,objectId:source.objectId??undefined,panel:'overview'},{historyMode:'replaceState'});await assistant.openNoteSource(source);}});
-    assistant=createStudioAssistant({root:$('studio-assistant'),client,editor,notify:notice,readCatalog:api.catalog,onNote:source=>notes.capture(source),openCreationResult:async ref=>{await editor.flush();ref.editing?editor.editNext():editor.readNext();await go({...state.current.position,objectId:ref.objectId,directionId:ref.branchId,revisionId:ref.revisionId,panel:ref.role==='script'?'script':ref.role==='basis'?'creative':'outline'},{historyMode:'replaceState'});},openCandidate:async revisionId=>{await editor.flush();editor.compareNext();await go({...state.current.position,revisionId},{historyMode:'replaceState'});}});
+    assistant=createStudioAssistant({root:$('studio-assistant'),client,editor,notify:notice,readCatalog:api.catalog,onNote:source=>notes.capture(source),openCreationResult:async ref=>{await editor.flush();ref.editing?editor.editNext():editor.readNext();await go({...shownPosition(),objectId:ref.objectId,directionId:ref.branchId,revisionId:ref.revisionId,panel:ref.role==='script'?'script':ref.role==='basis'?'creative':'outline'},{historyMode:'replaceState'});},openCandidate:async revisionId=>{await editor.flush();editor.compareNext();await go({...shownPosition(),revisionId},{historyMode:'replaceState'});}});
     $('studio-expired').hidden=true;
     $('member-name').textContent=items[0]?.member.name??'本机成员';
     const position=initial.projectId?initial:restore&&preferences.last?preferences.last:initial;
@@ -313,7 +321,7 @@ $('btn-switch-project').onclick=choose;$('logo-link').onclick=choose;$('choose-p
 $('refresh-studio').onclick=()=>go(state.current.position,{historyMode:'replaceState'});
 $('retry-studio').onclick=()=>boot();
 $('find-document').oninput=()=>{if(state.current.view)renderTree(state.current.view);};
-$('episode-select').onchange=()=>go({projectId:state.current.position.projectId,episode:$('episode-select').value,panel:state.current.position.panel});
+$('episode-select').onchange=()=>go({projectId:shownPosition().projectId,episode:$('episode-select').value,panel:shownPosition().panel});
 $('toggle-runs').onclick=()=>{preferences.drawerOpen=!preferences.drawerOpen;layout();savePreferences();};
 window.addEventListener('popstate',()=>{if(location.hash){boot();return;}try{go(readStudioLocation(location.search),{historyMode:'replaceState'});}catch(error){notice(error.message,true);restoreLocation();}});
 window.addEventListener('hashchange',()=>{if(location.hash)boot();});

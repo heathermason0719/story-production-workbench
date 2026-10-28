@@ -30,6 +30,7 @@ const resources={
   '/studio.css':['../web/studio.css','text/css; charset=utf-8'],
   '/studio-editor.js':['../web/studio-editor.js','text/javascript; charset=utf-8'],
   '/studio-creation.js':['../web/studio-creation.js','text/javascript; charset=utf-8'],
+  '/studio-trash.js':['../web/studio-trash.js','text/javascript; charset=utf-8'],
   '/studio-assistant.js':['../web/studio-assistant.js','text/javascript; charset=utf-8'],
   '/studio-notes.js':['../web/studio-notes.js','text/javascript; charset=utf-8'],
   '/studio-presentation.js':['../web/studio-presentation.js','text/javascript; charset=utf-8'],

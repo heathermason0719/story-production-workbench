@@ -1,3 +1,4 @@
+import {assertDocumentGeneration,assertCreationGenerationScope} from './document-trash.mjs';
 import { validateMediaBinding } from './media.mjs';
 import { fail, keys, id, name, newId, canonical, hash } from './contracts.mjs';
 import { validateAgentBinding, validateAgentCall, authorizeAgent, contextSources, queryCandidate } from './candidates.mjs';
@@ -98,6 +99,8 @@ export function authorizeExecution(db,c,host) {
     if(c.type==='advanceExecutionRun')work=db.prepare('SELECT * FROM execution_work_items WHERE run_id=? ORDER BY ordinal DESC LIMIT 1').get(run.runId);
   }
   const binding=work?JSON.parse(work.binding):run.spec.binding;
+  assertDocumentGeneration(db,binding.documentId,host.control?.authorizationId);
+  if(['createExecutionRun','claimExecutionWork','advanceExecutionRun','admitControlledSubmission','launchControlledSubmission'].includes(c.type))assertCreationGenerationScope(db,host.control?.authorizationId);
   if(binding.projectId!==c.projectId)fail('CROSS_PROJECT_REFERENCE');
   if(attempt&&(typeof host.leaseKey!=='string'||!/^[a-f0-9]{64}$/.test(host.leaseKey)||hash(host.leaseKey)!==attempt.lease_key_hash||attempt.worker_id!==c.payload.workerId))fail('INVALID_EXECUTION_OWNERSHIP');
   if(typeof host.control==='object'&&work) {

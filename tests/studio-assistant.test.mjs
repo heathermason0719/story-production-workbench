@@ -49,7 +49,7 @@ function assistantDOM(t){
 }
 const account={id:'main',label:'Main',available:true,accountHash:'old-account',cliVersion:'1',executableHash:'cli',codeModeHostHash:'host',models:[{model:'selected-model',label:'Selected',defaultEffort:'high',efforts:[{value:'high'}]}]};
 const assistantView=(projectId='project-a',objectId='document-a')=>({position:{projectId,objectId,directionId:'main',revisionId:'saved-a'},catalog:{project:{projectId,name:projectId},actions:['read','edit','controlAgent','executeAgent'],objects:[]},document:{document:{objectId,name:objectId},branch:{branchId:'main'},state:{head:'saved-a'}},listing:{documents:[]}});
-function mountedAssistant(t,{invoke:override}={}){
+function mountedAssistant(t,{invoke:override,catalog={objects:[]}}={}){
   const dom=assistantDOM(t),messages=[],calls=[];let sequence=0;
   const invoke=async(method,p)=>{calls.push({method,input:structuredClone(p)});if(override){const value=await override(method,p);if(value!==undefined)return value;}
     if(method==='listCreationPlans')return [];
@@ -58,7 +58,7 @@ function mountedAssistant(t,{invoke:override}={}){
     throw Error('Unexpected method '+method);
   };
   const client=createWritingClient({actorId:'member-a',storage:storage(),invoke,uid:()=>`command-${++sequence}`});client.put('codex-selection',input.selection);
-  const assistant=createStudioAssistant({root:dom.root,client,editor:{flush:async()=>{}},notify:text=>messages.push(text),openCandidate:async()=>{},readCatalog:async()=>({objects:[]})});
+  const assistant=createStudioAssistant({root:dom.root,client,editor:{flush:async()=>{}},notify:text=>messages.push(text),openCandidate:async()=>{},readCatalog:async input=>{calls.push({method:'catalog',input});return catalog;}});
   t.after(()=>assistant.clear());return {dom,client,assistant,messages,calls};
 }
 
@@ -167,3 +167,14 @@ test('returning from a note preserves unsent writing and restores the source dis
   assert.equal(client.get('discussion-thread/project-a/document-a/alternate-account'),'source-thread');
   assert.equal(calls.filter(c=>/^(prepare|start)/.test(c.method)).length,0);
 });
+
+test('switching manuscript does not read every reference body; opening the reference sheet loads them on demand',async t=>{
+ const source={document:{objectId:'reference-a',name:'参考稿'},revisions:[{revisionId:'saved-r',content:{text:'准确参考正文'}}],state:{head:'saved-r',selection:null}};const s=mountedAssistant(t,{catalog:{objects:[{kind:'Document',type:'story',objectId:'reference-a'}]},invoke:async(method)=>method==='readDocument'?source:undefined}),view=assistantView();view.listing.documents=[source.document];await s.assistant.mount(view);assert.equal(s.calls.filter(c=>c.method==='catalog'||c.method==='readDocument').length,0);await s.dom.get('assistant-materials-toggle').onclick();assert.equal(s.calls.filter(c=>c.method==='readDocument').length,1);assert.ok(s.dom.get('assistant-materials').children.length>0);
+});
+
+test('late reference bodies and creation-plan failures cannot change the next manuscript or its notices',async t=>{
+ let release,rejectPlan;const blocked=new Promise(resolve=>{release=resolve;}),planFailure=new Promise((_,reject)=>{rejectPlan=reject;}),source={document:{objectId:'reference-a',name:'只能属于旧稿A的参考'},revisions:[],state:{head:null,selection:null}};
+ const s=mountedAssistant(t,{catalog:{objects:[{kind:'Document',type:'story',objectId:'reference-a'}]},invoke:async method=>{if(method==='readDocument'){await blocked;return source;}}}),a=assistantView();a.listing.documents=[source.document];a.creationPlansTask=planFailure;await s.assistant.mount(a);const loading=s.dom.get('assistant-materials-toggle').onclick();await new Promise(r=>setImmediate(r));await s.assistant.mount({...assistantView('project-b','document-b'),creationPlans:[]});s.dom.get('assistant-instruction').value='B的未发送内容';s.dom.get('assistant-instruction').oninput();release();rejectPlan(Error('旧A计划失败不得显示到B'));await loading;await new Promise(r=>setImmediate(r));assert.equal(s.dom.get('assistant-instruction').value,'B的未发送内容');assert.ok(!s.messages.some(m=>m.includes('旧A计划失败')));assert.ok(!s.dom.get('assistant-materials').children.some(row=>row.children?.some(c=>c.textContent==='只能属于旧稿A的参考')));
+});
+
+test('a failed reference-sheet read from the previous manuscript cannot notify over the next one',async t=>{let reject;const failure=new Promise((_,r)=>{reject=r;}),s=mountedAssistant(t,{catalog:{objects:[{kind:'Document',type:'story',objectId:'reference-a'}]},invoke:async method=>method==='readDocument'?failure:undefined}),view=assistantView();view.listing.documents=[{objectId:'reference-a'}];await s.assistant.mount(view);const opening=s.dom.get('assistant-materials-toggle').onclick();await new Promise(r=>setImmediate(r));await s.assistant.mount(assistantView('project-b','document-b'));const count=s.messages.length;reject(Error('old reference read failed'));await opening;assert.equal(s.messages.length,count);});

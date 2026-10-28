@@ -54,3 +54,7 @@ test('process grouping uses exact plan target identity and keeps same-name human
 });
 
 test('generated draft is grouped but reused human draft and another plan output remain in the main tree',()=>{const rows=['draft','human','shared'].map(objectId=>({objectId,name:'同名剧本'}));const p={targets:[{objectId:'draft',role:'draft',output:false},{objectId:'human',role:'draft',output:false,binding:{origin:'human'}},{objectId:'shared',role:'draft',output:false}]};const g=groupCreationDocuments(rows,[p,{targets:[{objectId:'shared',role:'script',output:true}]}]);assert.deepEqual(g.main.map(d=>d.objectId),['human','shared']);assert.deepEqual(g.process.map(d=>d.objectId),['draft']);});
+
+test('same-project navigation keeps the committed view through loading and failure, but never across projects',async()=>{
+ const projectId=newId(),a={projectId,objectId:newId()},b={projectId,objectId:newId()},other={projectId:newId(),objectId:newId()},pending=[];const state=createStudioState(p=>new Promise((resolve,reject)=>pending.push({p,resolve,reject})));let task=state.navigate(a);pending[0].resolve({position:a,text:'kept A'});await task;const original=state.current.view;task=state.navigate(b);assert.equal(state.current.view,original);pending[1].reject(Error('temporary unavailable'));await task;assert.equal(state.current.status,'error');assert.equal(state.current.view,original);task=state.navigate(other);assert.equal(state.current.view,null);pending[2].resolve({position:other,text:'other'});await task;assert.equal(state.current.view.text,'other');
+});

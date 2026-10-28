@@ -1,3 +1,4 @@
+import {documentTrashCommands,documentTrashQueries,validateDocumentTrashCommand,validateDocumentTrashQuery,executeDocumentTrash,queryDocumentTrash,assertDocumentWritable,assertDocumentGeneration} from './document-trash.mjs';
 import {creationPlanSchema,creationPlanCommands,creationPlanQueries,validateCreationPlanCommand,validateCreationPlanQuery,executeCreationPlan,queryCreationPlan} from './creation-plan.mjs';
 import {writingSourceSchema} from './writing-sources.mjs';
 import { discussionSchema, validateDiscussionRequest, discussionOperation } from './discussion.mjs';
@@ -39,6 +40,7 @@ const parents = {
 const kinds = Object.keys(parents);
 const commands = ['createProject', 'renameProject', 'createObject', 'renameObject'];
 function validateCommand(c) {
+  if(plain(c)&&documentTrashCommands.includes(c.type))return validateDocumentTrashCommand(c);
   if (plain(c) && creationPlanCommands.includes(c.type))return validateCreationPlanCommand(c);
   if (plain(c) && revisionNameCommands.includes(c.type)) return validateRevisionNameCommand(c);
   if (plain(c) && editCommands.includes(c.type)) return validateEditCommand(c);
@@ -82,6 +84,7 @@ function validateCommand(c) {
   return hash(canonical(c));
 }
 function validateQuery(q) {
+  if(plain(q)&&documentTrashQueries.includes(q.type))return validateDocumentTrashQuery(q);
   if (plain(q) && editQueries.includes(q.type)) return validateEditQuery(q);
   if (plain(q) && localAudioQueries.includes(q.type)) return validateLocalAudioQuery(q);
   if (plain(q) && audioQueries.includes(q.type)) return validateAudioQuery(q);
@@ -468,7 +471,7 @@ export class Core {
     try{this.#project(db,binding.projectId);const agent={binding,policy},authorization=authorizeAgent(db,agent,'readContext'),checked=authorizePersistentAgent(db,policy,binding,authorization.snapshot,'readContext'),used=db.prepare('SELECT payload FROM agent_candidates WHERE object_id=?').all(binding.documentId).filter(r=>{const p=JSON.parse(r.payload);return p.binding.toolId===binding.toolId&&p.basis.policy?.authorizationId===policy.authorizationId;}).length;return {used,limit:checked.current.rule.maxIterations,remaining:Math.max(0,checked.current.rule.maxIterations-used),writeBlocked:used>=checked.current.rule.maxIterations?'CONTROL_ITERATION_LIMIT':null};}finally{db.close();}
   }
   executeHumanOrganization(command, sessionToken) {
-    if(!plain(command)||!['orderEpisode','organizeDocument','createDocument','createEpisode'].includes(command.type))fail('INVALID_HUMAN_EDIT');
+    if(!plain(command)||!['orderEpisode','organizeDocument','createDocument','createEpisode',...documentTrashCommands].includes(command.type))fail('INVALID_HUMAN_EDIT');
     if(typeof sessionToken!=='string'||!/^[a-f0-9]{64}$/.test(sessionToken))fail('INVALID_MEMBER_SESSION');
     return this.#execute(command,sessionToken);
   }
@@ -498,6 +501,7 @@ export class Core {
   #execute(command, sessionToken, agent, executionHost, controlHost, localBytes, humanReview, creationControlIntent=false) {
     let fingerprint = validateCommand(command);
     const { projectId, commandId, type, expectedVersion, payload: p } = command;
+    if(documentTrashCommands.includes(type)&&sessionToken===undefined)fail('TRUSTED_HUMAN_EDIT_REQUIRED');
     if(revisionNameCommands.includes(type)&&sessionToken===undefined)fail('TRUSTED_HUMAN_EDIT_REQUIRED');
     if(type==='receiveReusedMedia'&&localBytes===undefined)fail('TRUSTED_REUSE_HOST_REQUIRED');
     if(type==='receiveLocalAudio'&&localBytes===undefined)fail('TRUSTED_LOCAL_AUDIO_HOST_REQUIRED');
@@ -525,7 +529,7 @@ export class Core {
         // Authenticate even cached human edits. Bind replay to the member, not a
         // renewable credential; never store the session token in an event/receipt.
         const author = sessionToken === undefined ? null : memberAuthor(db,sessionToken);
-        if(author)authorizeMemberAction(db,author.actorId,creationControlIntent?'controlAgent':['orderEpisode','organizeDocument'].includes(type)?'organize':['createDocument','createEpisode'].includes(type)?'createWriting':'edit');
+        if(author)authorizeMemberAction(db,author.actorId,creationControlIntent?'controlAgent':['orderEpisode','organizeDocument',...documentTrashCommands].includes(type)?'organize':['createDocument','createEpisode'].includes(type)?'createWriting':'edit');
         if (author) fingerprint = hash(canonical({fingerprint,actorId:author.actorId,mode:creationControlIntent?'human-control-intent':'human-edit'}));
         const receipt = db.prepare('SELECT fingerprint, result FROM receipts WHERE command_id=?').get(commandId);
         if (receipt) {
@@ -538,9 +542,11 @@ export class Core {
           if(type==='admitControlledSubmission')return {...result,replayed:true};
           return executionHost?executionResponse(db,command,executionHost,result):result;
         }
+        if(p.objectId&&!documentTrashCommands.includes(type))assertDocumentWritable(db,p.objectId);
         const actor = reviewCommands.includes(type) ? (humanReview?recordHumanReview(db,command,humanReview,reviewer):consumeGrant(db,command)) : null;
         let result;
-        if (type === 'createProject') {
+        if(documentTrashCommands.includes(type)){result=executeDocumentTrash(db,command,author);}
+        else if (type === 'createProject') {
           if (exists) fail('PROJECT_EXISTS');
           db.prepare('INSERT INTO projects VALUES (1, ?, ?, 1)').run(projectId, p.name);
           result = this.#project(db, projectId);
@@ -647,6 +653,7 @@ export class Core {
       const project = this.#project(db, projectId);
       if(agent)authorizeAgent(db,agent,tool);
       const author=sessionToken===undefined?null:memberAuthor(db,sessionToken);
+      if(documentTrashQueries.includes(type))return queryDocumentTrash(db,query);
       if(creationPlanQueries.includes(type))return queryCreationPlan(db,query);
       if (editQueries.includes(type)) return queryEdit(db,query);
       if (localAudioQueries.includes(type)) return queryLocalAudio(db,query);

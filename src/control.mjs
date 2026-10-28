@@ -1,3 +1,4 @@
+import {assertDocumentGeneration} from './document-trash.mjs';
 import {validateCreationAllowance,creationTarget,checkCreationAllowance,checkCreationContext} from './creation-authorization.mjs';
 import { fail, keys, id, name, canonical, hash } from './contracts.mjs';
 import { validateExecutor } from './executor-identity.mjs';
@@ -278,6 +279,7 @@ function descendant(db,revisionId,rootId,documentId,seen=new Set()) {
   return !!r&&JSON.parse(r.parents).some(p=>descendant(db,p,rootId,documentId,seen));
 }
 export function authorizePersistentAgent(db,policy,b,s,tool) {
+  assertDocumentGeneration(db,b.documentId,policy.authorizationId);
   validateExecutionPolicy(policy);
   const current=validateCurrentDelegation(db,s.request.delegation),d=s.request.delegation;
   if(d.projectId!==b.projectId||d.branchId!==b.branchId||d.documentId!==b.documentId||d.responsibility!==policy.responsibility)fail('CONTROL_SCOPE_MISMATCH');

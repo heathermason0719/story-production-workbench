@@ -55,7 +55,7 @@ const dateLabel=value=>value?new Date(value).toLocaleDateString('zh-CN',{month:'
 
 export function createStudioAssistant({root,client,editor,notify,openCandidate,readCatalog,openCreationResult,onNote=()=>{}}){
   let view=null,epoch=0,busy=false,writing=null,discussion=null,transcript=null,selectedThread=null,mode='discussion',accounts=[],materials=[],materialChoice=null,renderedAccounts='';
-  let activeRunId=null,refreshSequence=0,transcriptSignature='',writingSignature='',threadSignature='',scrollToLatest=false,pendingScroll=null,openPanel=null;
+  let activeRunId=null,refreshSequence=0,transcriptSignature='',writingSignature='',threadSignature='',scrollToLatest=false,pendingScroll=null,openPanel=null,materialsLoaded=false,materialTask=null,navigationPending=false;
   const requests=createAssistantRequests(client),invoke=client.invoke;
   const scope=()=>({projectId:view.position.projectId,objectId:view.document?.document.objectId??null});
   const scopeKey=()=>view.position.projectId+'/'+(scope().objectId??'project');
@@ -165,7 +165,13 @@ export function createStudioAssistant({root,client,editor,notify,openCandidate,r
       select.value=d.revisionId;const update=()=>{materialChoice.choose(d.documentId,select.value,check.checked,mode==='writing'?baseline.value:undefined);materialCount();};check.onchange=update;select.onchange=()=>{baseline.value=select.value===d.state.selection?'adopted':select.value===d.state.head?'exploration':'fixed';update();};baseline.onchange=update;
       row.append(check,el('span',d.revisions.length?d.document.name:'暂不可读的已选资料'),select);if(mode==='writing')row.append(baseline);box.append(row);
     }
-    if(!materials.length)box.append(el('p','还没有已保存的版本。先在文稿区保存一个版本，就能在这里选择它。',{class:'studio-help'}));materialCount();
+    if(!materials.length)box.append(el('p',!materialsLoaded?'打开参考资料时读取已保存的稿件。':'还没有已保存的版本。先在文稿区保存一个版本，就能在这里选择它。',{class:'studio-help'}));materialCount();
+  }
+  async function loadMaterials(){
+    if(materialsLoaded||!view)return;if(materialTask)return materialTask;const ticket=epoch,next=view;
+    $('assistant-materials').replaceChildren(el('p','正在读取参考资料…',{class:'studio-help'}));
+    const task=(async()=>{const catalog=await readCatalog({projectId:next.position.projectId,episode:'all'});if(ticket!==epoch)return;const ids=new Set(catalog.objects.filter(d=>d.kind==='Document'&&d.type==='story').map(d=>d.objectId));const result=await Promise.all(next.listing.documents.filter(d=>ids.has(d.objectId)).map(d=>next.document?.document.objectId===d.objectId?next.document:invoke('readDocument',{projectId:next.position.projectId,objectId:d.objectId})));if(ticket===epoch){materials=result;materialsLoaded=true;renderMaterials();}})();materialTask=task;
+    try{await task;}catch(error){if(ticket===epoch)$('assistant-materials').replaceChildren(el('p','参考资料暂时未读全，请关闭后再打开重试。',{class:'studio-help'}));throw error;}finally{if(ticket===epoch)materialTask=null;}
   }
   function renderThreads(){
     const selectedAccount=$('assistant-account').value,all=discussion?.threads??[],rows=all.filter(t=>t.selection?.accountId===selectedAccount).sort((a,b)=>(b.updatedAt??0)-(a.updatedAt??0));
@@ -242,9 +248,9 @@ export function createStudioAssistant({root,client,editor,notify,openCandidate,r
     transcript=result;requests.reconcile(scope(),result.turns);renderTranscript();control();
   }
   async function refresh(){
-    if(!view)return;const ticket=epoch,sequence=++refreshSequence,p=scope();
+    if(!view||navigationPending)return;const ticket=epoch,sequence=++refreshSequence,p=scope();
     const results=await Promise.allSettled([invoke('readDiscussionState',p),p.objectId?invoke('readWritingState',p):Promise.resolve(null)]);
-    if(ticket!==epoch||sequence!==refreshSequence)return;
+    if(ticket!==epoch||sequence!==refreshSequence||navigationPending)return;
     if(results[0].status==='fulfilled')discussion=results[0].value;else discussion=null;
     writing=results[1].status==='fulfilled'?results[1].value:null;accounts=writing?.accounts??discussion?.accounts??[];renderConfiguration();
     const synthetic=['synthetic','mock'].includes(discussion?.mode??writing?.mode);$('assistant-qualification').hidden=!synthetic&&!!discussion;
@@ -275,6 +281,7 @@ export function createStudioAssistant({root,client,editor,notify,openCandidate,r
   }
   async function sendWriting(ticket){
     await editor.flush();const p=scope();if(!p.objectId||view.position.directionId!==view.document.branch.branchId)throw Error('请切回原写法后明确委派');
+    const selected=materialChoice.selected().filter(m=>!m.baseline&&!materials.some(d=>d.document.objectId===m.documentId)&&view.listing.documents.some(d=>d.objectId===m.documentId));if(selected.length){const loaded=await Promise.all(selected.map(m=>invoke('readDocument',{projectId:p.projectId,objectId:m.documentId})));if(ticket!==epoch)return;materials=[...materials,...loaded];}
     const state=await invoke('readWritingState',p);if(ticket!==epoch)return;
     const key='writing/'+scopeKey();let pending=client.get(key);
     if(pending){
@@ -326,20 +333,16 @@ export function createStudioAssistant({root,client,editor,notify,openCandidate,r
   $('assistant-takeover').onclick=()=>act(async()=>{await editor.flush();const p=scope(),state=await invoke('readWritingState',p);await client.operation('takeover/'+editor.current.key,'takeoverWriting',{...p,commandId:client.uid(),expectedControlVersion:state.control.version,text:'创作者从统一工作台明确接管本稿，停止后续读取和提交。'});await refresh();notify('你已接手。正在提交的请求会尽力停止，晚到来稿仍保留。');});
   $('assistant-recover-writing').onclick=()=>act(async ticket=>{const pending=client.get('writing/'+scopeKey());if(pending?.commandId===activeRunId)await reconcileWriting(pending);else await invoke('recoverWriting',{...scope(),runId:activeRunId});if(ticket===epoch)await refresh();});
   $('assistant-discard-writing').onclick=()=>act(async()=>{const key='writing/'+scopeKey(),pending=client.get(key);if(!pending)return;const original=await invoke('readWritingPreparation',{projectId:pending.projectId,objectId:pending.objectId,commandId:pending.commandId});const outcome=original.runId?await invoke('readWritingOutcome',{projectId:pending.projectId,objectId:pending.objectId,runId:pending.commandId}):null;if(outcome?.run.workItems.some(w=>w.status!=='ready'||w.attempts.length))throw Error('这次写作已有执行记录，请先核对结果');client.put(key,null);await refresh();notify('原准备记录保留。现在可以填写新的写作要求。');});
-  $('assistant-history-toggle').onclick=()=>panel('history');$('assistant-configuration-toggle').onclick=()=>panel('configuration');$('assistant-materials-toggle').onclick=()=>panel('materials');
+  $('assistant-history-toggle').onclick=()=>panel('history');$('assistant-configuration-toggle').onclick=()=>panel('configuration');$('assistant-materials-toggle').onclick=async()=>{const ticket=epoch;panel('materials');if(openPanel==='materials')try{await loadMaterials();}catch{if(ticket===epoch)notify('参考资料暂时未读全，您的选择仍保留。请关闭后再打开重试。',true);}};
   root.onclick=event=>{if(event.target.closest?.('[data-close-panel]'))closePanel();};
   root.onkeydown=event=>{if(event.key==='Escape'&&openPanel){event.preventDefault();event.stopPropagation();closePanel();$('assistant-instruction').focus?.();}};
   root.onpointerdown=event=>{if(openPanel&&!event.target.closest?.('.studio-assistant-sheet,.studio-composer-chip,#assistant-history-toggle'))closePanel();};
   $('studio-assistant-content').onscroll=()=>{$('assistant-jump-latest').hidden=mode!=='discussion'||nearBottom();if(view&&(mode==='writing'||transcript||!selectedThread))client.put(scrollKey(),$('studio-assistant-content').scrollTop);};$('assistant-jump-latest').onclick=jumpLatest;
   return {async mount(next){
-    preserveInstruction();view=next;const ticket=++epoch;refreshSequence++;busy=false;writing=discussion=transcript=null;accounts=[];renderedAccounts='';materials=[];activeRunId=null;transcriptSignature=writingSignature=threadSignature='';closePanel();
+    preserveInstruction();view=next;materialsLoaded=false;materialTask=null;navigationPending=false;root.inert=false;const ticket=++epoch;refreshSequence++;busy=false;writing=discussion=transcript=null;accounts=[];renderedAccounts='';materials=[];activeRunId=null;transcriptSignature=writingSignature=threadSignature='';closePanel();
     $('assistant-project').textContent=next.catalog.project.name;$('assistant-document').textContent=next.document?'当前文稿 · '+next.document.document.name:'围绕「'+next.catalog.project.name+'」讨论';$('assistant-version').textContent=next.revision?versionName(next.revision):'';
     selectedThread=client.get(threadKey())??client.get(discussionKey(scope()))?.threadId??null;scrollToLatest=true;loadMode(client.get('assistant-mode')??'discussion');renderThreads();renderTranscript();renderWriting();
-    const materialTask=readCatalog({projectId:next.position.projectId,episode:'all'}).then(catalog=>{
-      if(ticket!==epoch)return [];const ids=new Set(catalog.objects.filter(d=>d.kind==='Document'&&d.type==='story').map(d=>d.objectId));
-      return Promise.all(next.listing.documents.filter(d=>ids.has(d.objectId)).map(d=>invoke('readDocument',{projectId:next.position.projectId,objectId:d.objectId})));
-    }).then(result=>{if(ticket===epoch){materials=result;renderMaterials();}});
-    creation.mount(next).catch(e=>notify(e.message,true));
-    const results=await Promise.allSettled([refresh(),materialTask]);if(ticket===epoch&&results[1].status==='rejected')$('assistant-materials').append(el('p','资料暂时读取不完整，请重新读取作品。',{class:'studio-help'}));
-  },async openNoteSource(source){if(!view||scope().projectId!==source.projectId||scope().objectId!==source.objectId)return;setMode('discussion');await chooseThread(source.threadId);root.querySelector('[data-turn-id="'+source.turnId+'"]')?.scrollIntoView({block:'center'});},refresh,get busy(){return busy;},captureCreationSource:source=>creation.captureSource(source),clear(){creation.clear();preserveInstruction();epoch++;view=null;writing=discussion=transcript=null;busy=false;closePanel();control();},preserve:preserveInstruction};
+    creation.mount(next).catch(e=>{if(ticket===epoch)notify(e.message,true);});
+    await refresh();
+  },setNavigationPending(value){navigationPending=value;root.inert=value;},async openNoteSource(source){if(!view||scope().projectId!==source.projectId||scope().objectId!==source.objectId)return;setMode('discussion');await chooseThread(source.threadId);root.querySelector('[data-turn-id="'+source.turnId+'"]')?.scrollIntoView({block:'center'});},refresh,get busy(){return busy;},captureCreationSource:source=>creation.captureSource(source),clear(){creation.clear();preserveInstruction();epoch++;view=null;writing=discussion=transcript=null;busy=false;closePanel();control();},preserve:preserveInstruction};
 }

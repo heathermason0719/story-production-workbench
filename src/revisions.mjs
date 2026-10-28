@@ -1,3 +1,4 @@
+import {assertDocumentWritable} from './document-trash.mjs';
 import {validateTypedRevision,validateTypedReview} from './revision-guards.mjs';
 import { readContent, writeContent } from './content-store.mjs';
 import { registerRevisionName } from './revision-names.mjs';
@@ -126,6 +127,7 @@ export function reviewView(db,c) {
   return { projectId:c.projectId, commandId:c.commandId, action:c.type, object:objectExists(db,p.objectId), branch: { branchId:p.branchId,name:branch(db,p.branchId).name }, current, target, staleInputs, baseline:p.baseline ?? null, reason:p.reason, locked:p.locked ?? null };
 }
 export function executeRevision(db,c,actor) {
+  assertDocumentWritable(db,c.payload.objectId);
   const p=c.payload;
   if (c.type === 'createBranch') {
     let baseline=[];

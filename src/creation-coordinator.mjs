@@ -13,16 +13,17 @@ export function createCreationCoordinator({core,runtime,startAndWait,recoverAndR
  const control=(e,type,payload,key,version)=>{const r=core.controlHost([{actorId:e.actorId,actions:['contract','override','authorize','revoke']}]).execute(cmd(e,type,payload,key,version),e.session);if(r.status!=='applied')fail('CONTROL_CONFLICT',r);return r;};
  const effective=(e,t)=>query(e,'effectiveControl',{branchId:t.branchId,documentId:t.objectId,responsibility});
  const plan=(e,planId)=>{const p=query(e,'creationPlan',{planId});if(p.branchId!==e.branchId)fail('CREATION_SCOPE_MISMATCH');return p;};
+ const assertPlanLive=(e,p)=>{const hidden=new Set(query(e,'documentTrashIds')),missing=p.targets.find(t=>hidden.has(t.objectId));if(missing)fail('DOCUMENT_TRASHED',{objectId:missing.objectId});};
  const isUnresolved=run=>run.workItems.some(w=>w.attempts.some(a=>['submitted','unknown','cancel_requested'].includes(a.runtime?.status)));
 
  function records(e,planId){const p=plan(e,planId);return query(e,'projectControl').authorizations.filter(a=>a.payload.creation&&p.versions.some(v=>v.id===a.payload.creation.planVersionId));}
  async function prepare(p,e){
-  allow(e);if(!runtime)fail('WRITING_RUNTIME_NOT_CONFIGURED');const fields=['projectId','commandId','planId','expectedPlanVersion','selection','maxCalls','expiresAt'];keys(p,[...fields,'targetIds'],fields,'INVALID_CREATION_REQUEST');id(p.commandId);id(p.planId);if(!Number.isSafeInteger(p.maxCalls)||p.maxCalls<1||p.maxCalls>1000||!Number.isSafeInteger(p.expectedPlanVersion)||p.expectedPlanVersion<1||p.expiresAt!==null&&(!Number.isSafeInteger(p.expiresAt)||p.expiresAt<=Date.now()||p.expiresAt>Date.now()+7*86400000))fail('INVALID_CREATION_REQUEST');
+  allow(e);assertPlanLive(e,plan(e,p.planId));if(!runtime)fail('WRITING_RUNTIME_NOT_CONFIGURED');const fields=['projectId','commandId','planId','expectedPlanVersion','selection','maxCalls','expiresAt'];keys(p,[...fields,'targetIds'],fields,'INVALID_CREATION_REQUEST');id(p.commandId);id(p.planId);if(!Number.isSafeInteger(p.maxCalls)||p.maxCalls<1||p.maxCalls>1000||!Number.isSafeInteger(p.expectedPlanVersion)||p.expectedPlanVersion<1||p.expiresAt!==null&&(!Number.isSafeInteger(p.expiresAt)||p.expiresAt<=Date.now()||p.expiresAt>Date.now()+7*86400000))fail('INVALID_CREATION_REQUEST');
   const journal=query(e,'creationRequest',{commandId:p.commandId});if(journal&&(journal.actorId!==e.actorId||canonical(journal.intent.request)!==canonical(p)))fail('IDEMPOTENCY_CONFLICT');
   const authorizationId=creatorCommandId(p.commandId,'authorization'),existing=query(e,'projectControl').authorizations.find(a=>a.id===authorizationId);if(existing)return existing;
   let prepared=journal?.intent.prepared;
   if(!prepared){
-   const original=plan(e,p.planId);if(original.version!==p.expectedPlanVersion)fail('CREATION_PLAN_CONFLICT');const selectedRuntime=runtime.resolve?await runtime.resolve(p.selection):runtime;allow(e);
+   const original=plan(e,p.planId);assertPlanLive(e,original);if(original.version!==p.expectedPlanVersion)fail('CREATION_PLAN_CONFLICT');const selectedRuntime=runtime.resolve?await runtime.resolve(p.selection):runtime;allow(e);
    if(p.targetIds!==undefined&&(!Array.isArray(p.targetIds)||!p.targetIds.length||new Set(p.targetIds).size!==p.targetIds.length||p.targetIds.some(id=>!original.targets.some(t=>t.id===id&&t.role!=='basis'))))fail('INVALID_CREATION_REQUEST');
    const generated=creationGeneration(original,revisionId=>query(e,'revision',{revisionId}),p.targetIds),ids=p.targetIds??generated.scopeIds;if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!original.targets.some(t=>t.id===id&&t.role!=='basis')))fail('INVALID_CREATION_REQUEST');
    const targets=original.targets.filter(t=>generated.targetIds.includes(t.id)),bindings=original.targets.map(t=>original.bindings.filter(b=>b.targetId===t.id&&b.objectId===t.objectId&&b.branchId===t.branchId).at(-1)).filter(Boolean);if(!targets.length)fail('CREATION_NOTHING_TO_GENERATE');if(new Set(targets.map(t=>t.objectId)).size!==targets.length)fail('AMBIGUOUS_CREATION_TARGET');
@@ -53,9 +54,9 @@ export function createCreationCoordinator({core,runtime,startAndWait,recoverAndR
  async function progress(e,a){
   const policy={authorizationId:a.id,responsibility,executor:a.payload.executor},saved=query(e,'creationPlanVersion',{planVersionId:a.payload.creation.planVersionId}),frozen=plan(e,saved.plan_id);
   const v=frozen.versions.find(v=>v.id===a.payload.creation.planVersionId),definition=v.payload;let advanced=true;
-  while(!closed&&advanced){advanced=false;allow(e);
+  while(!closed&&advanced){advanced=false;allow(e);assertPlanLive(e,plan(e,frozen.planId));
    for(const target of definition.targets.filter(t=>a.payload.creation.targetIds.includes(t.id))){
-    if(closed)return;const current=plan(e,frozen.planId),actual=current.targets.find(t=>t.id===target.id);if(!actual||canonical(actual)!==canonical(target))continue;
+    if(closed)return;assertPlanLive(e,plan(e,frozen.planId));const current=plan(e,frozen.planId),actual=current.targets.find(t=>t.id===target.id);if(!actual||canonical(actual)!==canonical(target))continue;
     const completed=current.bindings.find(b=>b.targetId===target.id&&b.authorizationId===a.id&&b.origin==='automatic');if(completed){recordMachineIssues(e,a,target,selectedCandidate(e,completed),current);continue;}
     const chosen=selectionFor(current,a,target.id);if(target.dependsOn.some(id=>!chosen.has(id)))continue;if(target.dependsOn.some(id=>{const dep=definition.targets.find(t=>t.id===id);return dep?.operation?.kind==='recheck'&&selectedCandidate(e,chosen.get(id))?.creationResult?.findings.some(f=>f.blocking);}))continue;
     const originalRunId=creatorCommandId(a.id,'run-'+target.id),linked=current.executions.find(x=>x.run_id===originalRunId);let run=linked?query(e,'executionRun',{runId:linked.run_id}):null;

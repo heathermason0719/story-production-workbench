@@ -6,6 +6,7 @@ import { currentMemberActions } from './workspace-policy.mjs';
 export const WRITING_API_VERSION='workbench/writing/v1';
 export const writingCapabilities=Object.freeze({
   startCreation:'controlAgent+executeAgent',takeoverCreation:'controlAgent',recoverCreation:'executeAgent',readScreenplayOutput:'read',readScreenplaySource:'read',readCreationOperation:'read',listCreationPlans:'read',readCreationPlan:'read',previewCreationSource:'read-selected-source',transferCreationSource:'createWriting+edit',organizeCreation:'createWriting+edit',attachCreationResult:'edit',answerCreationIssue:'edit',
+  readDocumentTrash:'read',listTrashedDocuments:'read',trashDocument:'organize',restoreDocument:'organize',
   listProjects:'read',listDocuments:'read',readDocument:'read',readOverview:'read',readReading:'read',
   saveDraft:'edit',retainVersion:'edit',renameRevision:'edit',saveRevision:'edit',forkFromRevision:'edit',
   orderEpisode:'organize',organizeDocument:'organize',prepareReview:'requested-review-action',
@@ -75,12 +76,18 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
     }
     if(['startCreation','takeoverCreation','recoverCreation'].includes(method)){if(!writingService)fail('WRITING_RUNTIME_NOT_CONFIGURED');return writingService.invoke(method,p,entry(context,p.projectId));}
     if(['readScreenplayOutput','readScreenplaySource','readCreationOperation','listCreationPlans','readCreationPlan','previewCreationSource','transferCreationSource','organizeCreation','attachCreationResult','answerCreationIssue'].includes(method))return creation.invoke(method,p,entry(context,p.projectId));
+    if(['readDocumentTrash','listTrashedDocuments'].includes(method)){
+      const fields=['projectId',...(method==='readDocumentTrash'?['objectId']:[])];keys(p,fields,fields);const e=entry(context,p.projectId);return core.queryForMember({...p,type:method},e.session);
+    }
+    if(['trashDocument','restoreDocument'].includes(method)){
+      keys(p,['projectId','objectId','commandId','expectedToken'],['projectId','objectId','commandId','expectedToken']);const e=entry(context,p.projectId);allow(e,'organize');return core.executeHumanOrganization(command(e,method,{objectId:p.objectId,expectedToken:p.expectedToken},p.commandId),e.session);
+    }
     if(method==='listDocuments'){
-      keys(p,['projectId'],['projectId']);entry(context,p.projectId);return {documents:core.query({...p,type:'documents'}),episodes:core.query({...p,type:'episodes'})};
+      keys(p,['projectId'],['projectId']);entry(context,p.projectId);const trashed=new Set(core.query({...p,type:'documentTrashIds'}));return {documents:core.query({...p,type:'documents'}).filter(d=>!trashed.has(d.objectId)),episodes:core.query({...p,type:'episodes'})};
     }
     if(['readOverview','readReading'].includes(method)){
       keys(p,['projectId'],['projectId']);const e=entry(context,p.projectId);
-      return core.query({...p,type:method==='readOverview'?'workspaceOverview':'workspaceReading',branchId:e.branchId});
+      const result=core.query({...p,type:method==='readOverview'?'workspaceOverview':'workspaceReading',branchId:e.branchId}),trashed=new Set(core.query({...p,type:'documentTrashIds'}));return {...result,documents:result.documents.filter(d=>!trashed.has(d.objectId)),episodes:result.episodes.map(e=>({...e,scriptIds:e.scriptIds.filter(id=>!trashed.has(id))})),...(result.groups?{groups:result.groups.map(g=>({...g,segments:g.segments.filter(s=>!trashed.has(s.document.objectId))}))}:{})};
     }
     if(['orderEpisode','organizeDocument'].includes(method)){
       const ordering=method==='orderEpisode',fields=['projectId','objectId','commandId','expectedVersion',...(ordering?['position']:['purpose','episodeId'])];
@@ -90,7 +97,7 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
     }
     if(method==='readDocument'){
       keys(p,['projectId','objectId'],['projectId','objectId']);const e=scope(context,p);
-      return core.queryForMember({...p,type:'workspaceDocument',branchId:e.branchId},e.session);
+      const result=core.queryForMember({...p,type:'workspaceDocument',branchId:e.branchId},e.session);if(core.queryForMember({...p,type:'documentTrashState'},e.session).trashed)result.document={...result.document,trashed:true};return result;
     }
     if(['saveDraft','retainVersion','forkFromRevision'].includes(method)){
       const type={saveDraft:'saveDraft',retainVersion:'saveDraftVersion',forkFromRevision:'createDirection'}[method];
