@@ -134,9 +134,24 @@ function switchPanel(panel){
 }
 function documentPanel(d){if(d.type!=='story')return 'production';if(['reference','intent'].includes(d.purpose))return 'creative';if(d.purpose==='outline'&&d.episodeId)return 'episodes';if(['setting','outline'].includes(d.purpose))return 'outline';return d.purpose==='script'?'script':'overview';}
 function openDocument(d){go({projectId:shownPosition().projectId,episode:shownPosition().episode,objectId:d.objectId,panel:documentPanel(d)});}
+async function afterDocumentTrash(change){
+  const p=shownPosition();if(p.projectId!==change.projectId)return;
+  let next={projectId:change.projectId,episode:p.episode,panel:'overview'};
+  if(change.restored)next.objectId=change.objectId;
+  else {
+    const rows=[...$('document-tree').querySelectorAll('[data-object-id]')],removed=rows.find(b=>b.dataset.objectId===change.objectId),siblings=removed?rows.filter(b=>b.parentElement===removed.parentElement):rows,index=siblings.indexOf(removed);
+    const neighbor=siblings[index+1]??siblings[index-1]??rows.find(b=>b.dataset.objectId!==change.objectId),doc=state.current.view?.catalog.objects.find(d=>d.objectId===neighbor?.dataset.objectId);
+    if(doc)next={...next,objectId:doc.objectId,panel:documentPanel(doc)};
+  }
+  if(!await go(next,{historyMode:'replaceState'}))return;
+  const view=state.current.view;await view?.creationPlansTask?.catch(()=>{});
+  if(state.current.view!==view||!next.objectId)return;
+  const row=[...$('document-tree').querySelectorAll('[data-object-id]')].find(b=>b.dataset.objectId===next.objectId);row?.focus({preventScroll:true});row?.scrollIntoView({block:'nearest'});
+}
 function visibleDocuments(view,panel){return groupCreationDocuments(view.catalog.objects.filter(d=>d.kind==='Document'),view.creationPlans).main.filter(d=>panel==='overview'||documentPanel(d)===panel);}
 function renderTree(view){
-  treeScope=view.position.projectId+'|'+view.catalog.episode;
+  const scope=view.position.projectId+'|'+view.catalog.episode,processOpen=treeScope===scope&&$('studio-process-documents')?.open,focusedId=treeScope===scope&&$('document-tree').contains(document.activeElement)?document.activeElement.dataset.objectId:null;
+  treeScope=scope;
   const find=$('find-document').value.trim().toLocaleLowerCase(),tree=$('document-tree');tree.replaceChildren();
   const all=view.catalog.objects.filter(d=>d.kind==='Document'&&(!find||(d.name+' '+d.objectId).toLocaleLowerCase().includes(find))),{main:rows,process}=groupCreationDocuments(all,view.creationPlans);
   for(const [id,icon,label]of [...panels,['unclassified','📄','未分类']]){
@@ -146,8 +161,9 @@ function renderTree(view){
     for(const d of items){const b=button('',()=>openDocument(d),'tree-row file md'+(d.objectId===view.position.objectId?' selected':''));b.dataset.objectId=d.objectId;
       b.title=d.name;b.append(el('span','',{class:'icon'}),el('span',d.name,{class:'name'}));tree.append(b);}
   }
-  if(process.length){const details=el('details',null,{id:'studio-process-documents'});details.open=process.some(d=>d.objectId===view.position.objectId);details.append(el('summary','创作过程材料 · '+process.length));for(const d of process){const b=button(d.name,()=>openDocument(d),'tree-row file md'+(d.objectId===view.position.objectId?' selected':''));b.dataset.objectId=d.objectId;details.append(b);}tree.append(details);}
+  if(process.length){const details=el('details',null,{id:'studio-process-documents'});details.open=processOpen||process.some(d=>d.objectId===view.position.objectId);details.append(el('summary','创作过程材料 · '+process.length));for(const d of process){const b=button(d.name,()=>openDocument(d),'tree-row file md'+(d.objectId===view.position.objectId?' selected':''));b.dataset.objectId=d.objectId;details.append(b);}tree.append(details);}
   if(!rows.length&&!process.length)tree.append(el('p',find?'没有匹配的文档':'这个范围还没有文档',{class:'empty-msg'}));
+  if(focusedId)[...tree.querySelectorAll('[data-object-id]')].find(b=>b.dataset.objectId===focusedId)?.focus({preventScroll:true});
 }
 function runNodes(catalog){
   return catalog.runs.map(run=>{const box=el('div',null,{class:'studio-run'});box.append(el('strong',run.name??run.label??'创作任务'),el('small','任务 '+shortId(run.runId)));
@@ -244,7 +260,7 @@ async function boot({restore=true}={}){
     notes?.destroy();
     client=createWritingClient({actorId:identity.actorId,storage:localStorage,invoke:(method,input)=>method.startsWith('notes:')?api.notes(method.slice(6),input):api.action(method,input),onStorageError:()=>notice('浏览器暂时无法保留未确认输入，请下载本页文字。',true)});
     editor=createStudioEditor({client,createRichEditor,renderDocument,renderComparison,openExportDialog,notify:notice,navigate:position=>go(position,{historyMode:'replaceState'})});
-    trash=createStudioTrash({client,guard,getPosition:shownPosition,notify:notice,onChanged:async change=>{const p=shownPosition();await go(change.restored?{projectId:change.projectId,objectId:change.objectId,panel:'overview'}:{projectId:change.projectId,episode:p.episode,panel:'overview'},{historyMode:'replaceState'});}});
+    trash=createStudioTrash({client,guard,getPosition:shownPosition,notify:notice,onChanged:afterDocumentTrash});
     if(!$('studio-trash-open')){const b=button('回收站',()=>trash.open());b.id='studio-trash-open';$('studio-organize').after(b);}
     notes=createStudioNotes({client,request:api.notes,getProject:()=>state.current.view?.catalog.project??null,createRichEditor,renderDocument,notify:notice,onCreateSource:source=>assistant.captureCreationSource(source),onSource:async source=>{await go({projectId:source.projectId,objectId:source.objectId??undefined,panel:'overview'},{historyMode:'replaceState'});await assistant.openNoteSource(source);}});
     assistant=createStudioAssistant({root:$('studio-assistant'),client,editor,notify:notice,readCatalog:api.catalog,onNote:source=>notes.capture(source),openCreationResult:async ref=>{await editor.flush();ref.editing?editor.editNext():editor.readNext();await go({...shownPosition(),objectId:ref.objectId,directionId:ref.branchId,revisionId:ref.revisionId,panel:ref.role==='script'?'script':ref.role==='basis'?'creative':'outline'},{historyMode:'replaceState'});},openCandidate:async revisionId=>{await editor.flush();editor.compareNext();await go({...shownPosition(),revisionId},{historyMode:'replaceState'});}});

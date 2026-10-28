@@ -2305,5 +2305,60 @@
       "userContentWrites": 0
     },
     "realModelCalls": 0
+  },
+  "trashNeighborFollowup": {
+    "browser": {
+      "schema": "studio-trash-browser/v1",
+      "sourceSha256": {
+        "src/document-trash.mjs": "832f515f3b4136eda47b505054ed72d155ad31499d42ff92eac3d21bc07d979f",
+        "src/core.mjs": "dc4ff84d6147d694bd1a534af92b2322759cfef5b314a02bed09584f23cf9e88",
+        "src/workspace-application.mjs": "dc536a1ce90180aae1458b4d434bb208dba76173c4d5933bae340813194794cc",
+        "src/creation-service.mjs": "3c4774281ece50c28e32ceb3aa5d91c0c0043c0febc73ab9064cb96e8094a57a",
+        "src/creation-coordinator.mjs": "5b4e54669bfa287524114c4163e0a3444a481dac30c4b37c563773d676f7df4e",
+        "src/control.mjs": "3391563ed44aec8172905e12efc89c53506b776e6aa302e976d7b0b897707891",
+        "src/revisions.mjs": "7c66c399bcc1c173028737ec1b594cdeeb157cbfa60d1115f7fe166654064c20",
+        "src/workspace-navigation.mjs": "28634732ba7c7a7d3b5835a9b6f6f62ba784ad24ecea0be7af960fee95a644e3",
+        "src/workspace.mjs": "10fe742bf48e4f8c191ca42d79b5eebf42c1745747dc66459f3afd95994c8d05",
+        "web/studio-creation.js": "394a0fe607c4a617e37ba6726936b00a3ccd073bb2e5a3bcdc9e245c47491666",
+        "web/studio-trash.js": "b370a6d16ebfd61cc570ff117c22fe79caf1d9564b8543b5c6243a43ec78e155",
+        "web/studio.js": "faf8d615831e78fe95a487c6aa72fc07cdd41e5c6d457127600481534b28d54d",
+        "web/studio-api.js": "3c448c35247cc95711a2391cab90074c84986e298ae42c20f6366a5daad97eb1",
+        "web/studio-state.js": "3c0bf9d8cab9c06cdc7202d38049a995122dbd20de8a70d72721be3a010a5aa9",
+        "web/studio-editor.js": "00e0af5997397d9f692e2d210e11e1b6cbfe750fd1c4d5fab123f3349bce4428",
+        "web/writing-client.js": "82662621de7556a95c54a499af8e0f2089ecc834f12a7de9afa3e7e43f19de69",
+        "docs/evidence/u2/trash-browser.mjs": "e547fbc514e46694d07b2dccd8d78f60398dc9a469523574a07bf6c6ab5fcc33"
+      },
+      "gates": {
+        "cancelNoWriteAndExactPlanTargetTrashedWithSameNamePreserved": true,
+        "trashedPlanCannotOfferGenerationAndExplainsRecovery": true,
+        "restoreUsesOriginalIdentityAndNeverStartsWriting": true,
+        "concurrentNewDraftCannotBeTrashedUsingOldPreview": true,
+        "editorFlushAndOriginalRetryPreserveDraftAndHistory": true,
+        "archivedDeepLinkReadOnlyAndRecoverable": true,
+        "archivedLocalBufferCanReachRestoreAndContinueSaving": true,
+        "processDeletionSelectsNextThenPreviousAndPreservesExpansionAndFocus": true,
+        "emptyProcessGroupFallsBackToRemainingManuscript": true
+      },
+      "realModelCalls": 0,
+      "realAccountReads": 0,
+      "ok": true,
+      "changedSources": [],
+      "stableTarget": true
+    },
+    "relatedTests": {
+      "passed": 44,
+      "command": "node --test tests/studio-trash.test.mjs tests/studio-state.test.mjs tests/studio-editor.test.mjs tests/writing-client.test.mjs tests/core.test.mjs tests/revisions.test.mjs"
+    },
+    "retainedResults": {
+      "tn1": "46081c925227a754bbd843d7fbe37749bc2d922b9ac94ff6a41c0ebf89a46ab3",
+      "tn2": "bb485bb5273b022e640773237da414292e273cb3c7f2c6faeed10173fb355dd2",
+      "tn3": "9d301db92306a33b84f6d89cd7fd5035648393f8d27ea397af7430c3fdfe199a"
+    },
+    "originalEntry": {
+      "port": 49529,
+      "servedCurrentSource": true,
+      "hostRestarted": false,
+      "userContentWrites": 0
+    }
   }
 }
