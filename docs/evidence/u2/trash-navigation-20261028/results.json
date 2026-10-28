@@ -2086,5 +2086,175 @@
       "ok": true
     },
     "relatedTests": 40
+  },
+  "mainPathSelfCheck": {
+    "date": "2026-10-28",
+    "sourceSha256": {
+      "web/studio-creation.js": "394a0fe607c4a617e37ba6726936b00a3ccd073bb2e5a3bcdc9e245c47491666",
+      "web/studio.css": "344bc4c77fde1cd1d58e77fa656a96eea1dc2ee3c36dea74797093d8f2994008",
+      "src/creation-service.mjs": "3c4774281ece50c28e32ceb3aa5d91c0c0043c0febc73ab9064cb96e8094a57a",
+      "tests/studio-creation.test.mjs": "6628a67d1f5e2cebf6cfbf58055d24602ca784894007623f2e2abd3a0fd37a46",
+      "tests/document-trash.test.mjs": "db61c88fb0baa27564274f4ff04f5b1c4053a4031e5cc685600ae21f5b0eaa69",
+      "docs/evidence/p2m/browser.mjs": "edeb0a158dda04fdb9c266d83065121aab21733db31b90e5486e05c18baad1ab",
+      "docs/evidence/u2/trash-browser.mjs": "28d9dff13ee7fd36534a99fb864c5cef8cfd8a5decc970cb368f454d19ed7cc1",
+      "docs/evidence/u2/ux-browser.mjs": "9094d6bb9bab2a094388209bcabe1033af136ecdda24ab72c25522a26e8712f8"
+    },
+    "relatedTests": {
+      "path": "tmp/u2/notice-20261028/selfcheck-delivery-related.tap",
+      "passed": 93,
+      "failed": 0,
+      "sha256": "ca7c9625e51a1f41738c1920f4f07d39e7717b59e7a03fd2e5d0a5a40e01c564"
+    },
+    "runs": {
+      "mainPaths": {
+        "path": "tmp/u2/ux-rebuild/browser/selfcheck2-20261028/results.json",
+        "sha256": "4bebec351aca6750ef795d1c32938917e15077d01f7c4b63d9b1317ccccfb569",
+        "ok": true,
+        "gates": {
+          "outlineAnchoredCloseEscapeOutsideHeading": true,
+          "namedSaveRenameAcrossListCompareReviewMaterialsAndLegacyWrite": true,
+          "namedForkPreservesOriginal": true,
+          "unsentInputModeObjectAndPollPreserved": true,
+          "enterNewlineCmdCtrlSendImeGuardBusySingleDispatch": true,
+          "safeMarkdownIndependentScrollComposerAndStablePollDom": true,
+          "historyConfigImmutableAccountIsolationMismatchAndDiscussionNoWorkMutation": true,
+          "uncertainWritingStartNoAutomaticRedispatch": true,
+          "controlledWritingExactHeadFrozenAccountDraftPreservedIndependentApproveAdopt": true,
+          "responsivePickerAndSerialNavigation": true
+        },
+        "maxShift": null,
+        "scenarios": [],
+        "sourceSha256": {
+          "src/creation-service.mjs": "3c4774281ece50c28e32ceb3aa5d91c0c0043c0febc73ab9064cb96e8094a57a",
+          "web/studio-creation.js": "e83d62b74fe6dc0a130e68d3d02028db91c761c483af057ef4c1947938b06a7d",
+          "web/studio.css": "0e567fc19112c12a3a737d75dde19f59e0cb2e0a48ae4174ad59be6d75cf1572"
+        },
+        "changedSources": []
+      },
+      "continuous": {
+        "path": "tmp/u2/p2m/ui4/results.json",
+        "sha256": "7b13172da9c5f3b89023ebb32575fec6c7bcfadde2f2c92f59aaa6ed8e7fce49",
+        "ok": true,
+        "gates": {
+          "emptyIdeaGuidanceIsLocalFocusedAndLayoutStable": true,
+          "shortOriginalPageOwnsFullContinuityGraphAndHumanSkip": true,
+          "confirmationNamesFrozenConfigurationAndActualScope": true,
+          "invalidLimitIsExplainedBeforeAnySubmission": true,
+          "shortRealSummaryExcerptCheckPatchRecheckInOneSharedBudget": true,
+          "shortSourceFactsIdentityAmbiguityAndUnselectedTextPreserved": true,
+          "shortOriginalReaderReportsAreProseAndEveryFinalRevisionIsExact": true,
+          "shortOriginalPageRecallsExactDraftSummaryAndUnderlyingOriginal": true,
+          "shortCreatorKeepsExactOldIssueAndUnresolvedAmbiguity": true,
+          "shortReopenPreservesAllBindingsAndNeverRedispatchesSuccess": true,
+          "serialOriginalPageOwnsFullContinuityGraphAndHumanSkip": true,
+          "serialRealSummaryExcerptCheckPatchRecheckInOneSharedBudget": true,
+          "serialSourceFactsIdentityAmbiguityAndUnselectedTextPreserved": true,
+          "serialOriginalReaderReportsAreProseAndEveryFinalRevisionIsExact": true,
+          "serialOriginalPageRecallsExactDraftSummaryAndUnderlyingOriginal": true,
+          "serialCreatorKeepsExactOldIssueAndUnresolvedAmbiguity": true,
+          "serialReopenPreservesAllBindingsAndNeverRedispatchesSuccess": true,
+          "serialManualFactAndAlternateDirectionKeepAccurateSourcesAndOriginalDrafts": true,
+          "serialNewSummariesPreserveTheHumanChangedFactAndExactThirdFinalSource": true,
+          "serialManualFactPropagatesOnlyToActualTenSuccessorsInOneNewPool": true,
+          "serialHumanContinuationReopensWithoutRedispatch": true
+        },
+        "maxShift": null,
+        "scenarios": [],
+        "sourceSha256": {
+          "src/creation-service.mjs": "3c4774281ece50c28e32ceb3aa5d91c0c0043c0febc73ab9064cb96e8094a57a",
+          "web/studio-creation.js": "01cdf1782dcf7a2f140b9c8a460deead222b2edb623fe8cb9f88c0e0d9c53c90",
+          "web/studio.css": "0e567fc19112c12a3a737d75dde19f59e0cb2e0a48ae4174ad59be6d75cf1572"
+        },
+        "changedSources": []
+      },
+      "trash": {
+        "path": "tmp/u2/trui1/results.json",
+        "sha256": "ab9aeaeac05dc929e46226c2dfd8b121caa430765b5180bb2fea0f45f8a83367",
+        "ok": true,
+        "gates": {
+          "cancelNoWriteAndExactPlanTargetTrashedWithSameNamePreserved": true,
+          "trashedPlanCannotOfferGenerationAndExplainsRecovery": true,
+          "restoreUsesOriginalIdentityAndNeverStartsWriting": true,
+          "concurrentNewDraftCannotBeTrashedUsingOldPreview": true,
+          "editorFlushAndOriginalRetryPreserveDraftAndHistory": true,
+          "archivedDeepLinkReadOnlyAndRecoverable": true,
+          "archivedLocalBufferCanReachRestoreAndContinueSaving": true
+        },
+        "maxShift": null,
+        "scenarios": [],
+        "sourceSha256": {
+          "src/creation-service.mjs": "3c4774281ece50c28e32ceb3aa5d91c0c0043c0febc73ab9064cb96e8094a57a",
+          "web/studio-creation.js": "e83d62b74fe6dc0a130e68d3d02028db91c761c483af057ef4c1947938b06a7d"
+        },
+        "changedSources": []
+      },
+      "layout": {
+        "path": "tmp/u2/nl6/results.json",
+        "sha256": "f2ffd31c064bcfd27160e0e0e62fcbdac6171725a41ff06c9c546747c299295a",
+        "ok": true,
+        "gates": null,
+        "maxShift": 0,
+        "scenarios": [
+          "slow navigation notice appears and disappears",
+          "failed read stays readable then explicit retry",
+          "rapid clicks retain stable shell and last document",
+          "save pending error and recovery at width 1200",
+          "save pending error and recovery at width 640",
+          "narrow read failure and retry remain accessible",
+          "saved version success notice and following refresh"
+        ],
+        "sourceSha256": {
+          "web/studio.css": "0e567fc19112c12a3a737d75dde19f59e0cb2e0a48ae4174ad59be6d75cf1572"
+        },
+        "changedSources": []
+      },
+      "partialFailure": {
+        "path": "tmp/u2/p2m/ui6/results.json",
+        "sha256": "b5136a0bea2f5152bae39559cca6d9a181990d6aef6fd9b1727303065d58a13f",
+        "ok": true,
+        "gates": {
+          "emptyIdeaGuidanceIsLocalFocusedAndLayoutStable": true,
+          "partialOriginalPageRetryKeepsCommandIntentAndEightChildrenWithoutDuplicates": true,
+          "shortOriginalPageOwnsFullContinuityGraphAndHumanSkip": true
+        },
+        "maxShift": null,
+        "scenarios": [],
+        "sourceSha256": {
+          "src/creation-service.mjs": "3c4774281ece50c28e32ceb3aa5d91c0c0043c0febc73ab9064cb96e8094a57a",
+          "web/studio-creation.js": "394a0fe607c4a617e37ba6726936b00a3ccd073bb2e5a3bcdc9e245c47491666",
+          "web/studio.css": "344bc4c77fde1cd1d58e77fa656a96eea1dc2ee3c36dea74797093d8f2994008"
+        },
+        "changedSources": []
+      }
+    },
+    "scopeNote": "Full continuous ui4 precedes final generic error copy and sticky dialog feedback; final ui6 rechecks that changed failure path. Layout nl6 covers global state slot; no new global layout changes after it. Other runs retain their own source bindings. No full-repository test claim.",
+    "redEvidence": [
+      "tmp/u2/notice-20261028/creation-selfcheck-red.tap",
+      "tmp/u2/notice-20261028/limit-red.tap",
+      "tmp/u2/notice-20261028/human-scope-red.tap",
+      "tmp/u2/p2m/ui5/results.json"
+    ],
+    "originalService": {
+      "at": "2026-10-28T03:59:27.327Z",
+      "url": "http://127.0.0.1:49529/studio",
+      "pid": 23132,
+      "httpStatus": 200,
+      "servedBytesMatch": true,
+      "initialStopStartRace": true
+    },
+    "preservation": {
+      "projects": 9,
+      "allBusinessTablesAndBlobBytesEqual": true,
+      "activeBefore": 0,
+      "activeAfter": 0
+    },
+    "realModelCalls": 0,
+    "realAccountRefresh": 0,
+    "limits": [
+      "No story-quality judgment",
+      "No real-model generation",
+      "Synthetic composition events do not prove human IME",
+      "Not every OS file dialog or long-duration session revalidated"
+    ]
   }
 }

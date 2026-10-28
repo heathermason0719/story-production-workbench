@@ -82,3 +82,23 @@ test('start opens its confirmation after a slow refresh but never after leaving 
 });
 
 test('creation first frame reuses the fresh navigation projection without duplicating its plan reads',async t=>{const s=setup(t),shown={planId:'plan-a',version:1,title:'Already read with navigation',instruction:'A',generationTargetIds:[],targets:[],issues:[]};s.client.invoke=async method=>{throw Error('duplicate '+method);};await s.creation.mount({...s.view,creationPlans:[shown]});assert.match(treeText(s.nodes.get('studio-creation-panel')),/Already read with navigation/);});
+
+test('authorization names the frozen account, model and actual pending manuscripts before consumption',async t=>{
+ const s=setup(t);await s.creation.mount(s.view);await s.nodes.get('creation-run').onclick();const text=treeText(s.nodes.get('creation-run-dialog'));assert.match(text,/主账号.*fixture.*标准/);assert.match(text,/Script/);assert.match(text,/A/);assert.equal(s.calls.length,0);
+});
+test('trash blocked plan explains recovery and cannot open a generation confirmation',async t=>{
+ const s=setup(t);s.setPlan({delivery:{phase:'blocked',trashedTargetIds:['1-script'],reason:'引用稿件在回收站'}});await s.creation.mount(s.view);assert.equal(s.nodes.get('creation-run').disabled,true);assert.match(treeText(s.nodes.get('studio-creation-panel')),/项目文件.*回收站/);await s.nodes.get('creation-run').onclick();assert.equal(s.nodes.has('creation-run-dialog'),false);assert.equal(s.calls.length,0);
+});
+test('empty idea preview gives a local corrective instruction without any request or misleading progress failure',async t=>{
+ const s=setup(t);await s.creation.mount(s.view);s.client.invoke=async()=>{assert.fail('blank ideas must not reach API');};await s.creation.captureSource({kind:'idea',text:''});await s.nodes.get('creation-source-preview-button').onclick();assert.match(treeText(s.nodes.get('creation-source-dialog')),/先写.*想法/);assert.doesNotMatch(treeText(s.nodes.get('creation-source-dialog')),/查看写作进度/);assert.equal(s.nodes.get('creation-source-confirm').disabled,true);assert.equal(s.messages.length,0);
+});
+test('loading references gives immediate feedback and empty arrangement goal stays in the form',async t=>{
+ const s=setup(t);await s.creation.mount(s.view);let release;s.client.invoke=async method=>{if(method==='listDocuments')return new Promise(r=>release=()=>r({episodes:[],documents:[{objectId:'basis-a'}]}));if(method==='readDocument')return {document:{objectId:'basis-a',name:'已保存大纲',purpose:'outline',episodeId:null},revisions:[{revisionId:'r',branchId:'main'}]};throw Error(method);};const opening=s.nodes.get('creation-new').onclick();await settle();assert.match(s.messages.at(-1),/正在读取.*参考稿/);release();await opening;s.nodes.get('creation-basis').value='0';await s.nodes.get('creation-organize-save').onclick();assert.match(treeText(s.nodes.get('creation-organize-dialog')),/先.*想写成什么/);assert.equal(s.calls.length,0);
+});
+
+test('invalid generation limit stays local and does not submit a paid task',async t=>{
+ const s=setup(t);await s.creation.mount(s.view);await s.nodes.get('creation-run').onclick();for(const value of ['', '0', '1.5', '1001']){s.nodes.get('creation-max-calls').value=value;await s.nodes.get('creation-run-confirm').onclick();assert.match(treeText(s.nodes.get('creation-run-dialog')),/1.*1000.*整数/);assert.equal(s.calls.length,0);}
+});
+test('continue after human repair describes only generated successors, keeping the selected human manuscript out of the rewrite list',async t=>{
+ const s=setup(t),target=(id,dependsOn=[])=>({id,role:id==='script'?'script':'summary',objectId:id,branchId:'main',name:id,dependsOn,needs:[],binding:{origin:'human'},revision:{versionName:'人工稿'},output:id==='script'});s.setPlan({targets:[{...target('script'),operation:{kind:'repair'}},target('recheck',['script']),target('summary',['script','recheck'])]});await s.creation.mount(s.view);await s.nodes.get('creation-rewrite-script').onclick();assert.equal(s.nodes.get('creation-max-calls').value,'2');assert.doesNotMatch(treeText(s.nodes.get('creation-run-targets')),/script/);assert.match(treeText(s.nodes.get('creation-run-targets')),/recheck/);
+});

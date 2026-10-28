@@ -263,3 +263,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 
 .studio-dialog label.creation-continuity-choice { display:flex;align-items:center;gap:8px; }
 .studio-dialog .creation-continuity-choice input { width:auto;flex:none; }
+
+/* Keep creation-dialog feedback readable without shifting its fields and actions. */
+.studio-creation-dialog-status { position:sticky;top:0;z-index:1;height:42px;overflow:auto;margin:0;background:var(--bg-card); }
