@@ -64,7 +64,7 @@ function attachSplitter(target){
   };
   node.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();set(e.key==='Home'?min:e.key==='End'?max:preferences[field]+(e.key==='ArrowRight'?20:-20)*sign);savePreferences();};
 }
-function notice(text,bad=false){$('studio-notice').textContent=messages[text]??(/^[A-Z][A-Z0-9_]+$/.test(text)?'操作暂未完成。请保留当前文字，再重新读取或重试。':text);$('studio-notice').hidden=!text;$('studio-notice').classList.toggle('error',bad);}
+function notice(text,bad=false){const box=$('studio-notice'),host=document.querySelector($('studio-shell').hidden?'#topbar .topbar-left':'.studio-run-bar'),message=messages[text]??(/^[A-Z][A-Z0-9_]+$/.test(text)?'操作暂未完成。请保留当前文字，再重新读取或重试。':text);if(box.parentElement!==host)host.append(box);box.replaceChildren(el('span',message,{class:'studio-notice-text',tabindex:'0',title:message}));box.hidden=!text;box.classList.toggle('error',bad);}
 const messages={
   CREATION_SOURCE_CHANGED:'来源内容已经变化。请取消本次转交，重新读取并预览后再确认。',CREATION_PLAN_CONFLICT:'本次创作安排已被修改。请重新读取，再核对要继续的范围。',CREATION_BINDING_CONFLICT:'本次选用已有另一份修改，原稿都已保留。请重新读取后选择。',REDELEGATION_START_REQUIRED:'请先保存并挂接要继续的准确稿件或另写方向，再明确委派。',EXECUTION_RECONCILIATION_REQUIRED:'原任务结果尚未确认。请先核对，系统不会重复派发。',
   CONNECTION_UNCERTAIN:'连接已中断。请确认本机工作台仍在运行，再重新读取。',

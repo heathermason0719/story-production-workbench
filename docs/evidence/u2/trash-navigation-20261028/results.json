@@ -2256,5 +2256,54 @@
       "Synthetic composition events do not prove human IME",
       "Not every OS file dialog or long-duration session revalidated"
     ]
+  },
+  "bottomBarFollowup": {
+    "sourceSha256": {
+      "web/studio.html": "a5134713352b281b5560b80b88dcae9a4cbb6d680b2dba3f0d7c2b639fc08a61",
+      "web/studio.css": "711a6fc53222df417c56230d92ffb342903ec478f67121693acfa387a3ab11d3",
+      "web/studio.js": "580c59ca9435072502a161e04bc50f5a90f807e94bbb4b0d10c596d86a2fa047",
+      "web/studio-editor.js": "00e0af5997397d9f692e2d210e11e1b6cbfe750fd1c4d5fab123f3349bce4428",
+      "web/studio-state.js": "3c0bf9d8cab9c06cdc7202d38049a995122dbd20de8a70d72721be3a010a5aa9",
+      "web/studio-api.js": "3c448c35247cc95711a2391cab90074c84986e298ae42c20f6366a5daad97eb1",
+      "web/writing-client.js": "82662621de7556a95c54a499af8e0f2089ecc834f12a7de9afa3e7e43f19de69",
+      "web/editor.bundle.js": "dad0a5c044ee27d47d7e8de75ba8de39e4118833a72ffec26e5107c5addcf4ad",
+      "docs/evidence/u2/notice-layout-browser.mjs": "e90aafa1a881d4157b3c0233025085e6eeb747cb4a513f0fcb4cab7444727cd2"
+    },
+    "browser": {
+      "ok": true,
+      "scenarios": [
+        "slow navigation notice appears and disappears",
+        "failed read stays readable then explicit retry",
+        "rapid clicks retain stable shell and last document",
+        "save pending error and recovery at width 1200",
+        "save pending error and recovery at width 640",
+        "save pending error and recovery at width 390",
+        "narrow read failure and retry remain accessible",
+        "saved version success notice and following refresh"
+      ],
+      "maxShift": 0,
+      "topGap": 0,
+      "drawerToggleWorks": true,
+      "bottomBarHeight": 36
+    },
+    "relatedTests": {
+      "passed": 40,
+      "command": "node --test tests/studio-state.test.mjs tests/studio-editor.test.mjs tests/writing-client.test.mjs tests/core.test.mjs tests/revisions.test.mjs"
+    },
+    "retainedResults": {
+      "nl7": "e2166e7eb35ea6adb886fd562edd8dab6884e51432daef996ab70d8754f48bd2",
+      "nl8": "32c8990eeda7388e898e53c07cd6852fa759f0885fab15e1096dc3aad5fa91bc",
+      "nl9": "201ce92dc426927f773935d0d8596cefb65ee2dfc5ad89cf1a64a36373860962",
+      "nl10": "30e64254c3ca8b3fd16fde32ff6bca9ef60026e234091f03a5d49b182fed6f0c"
+    },
+    "originalEntry": {
+      "port": 49529,
+      "topGap": 0,
+      "bottomBarHeight": 35.99431610107422,
+      "reloaded": true,
+      "hostRestarted": false,
+      "userContentWrites": 0
+    },
+    "realModelCalls": 0
   }
 }
