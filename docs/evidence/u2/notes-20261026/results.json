@@ -92,6 +92,24 @@
       "unconsumedAuthorizations": 0
     },
     "realModelCalls": 0,
-    "userContentWrites": 0
+    "userContentWrites": 0,
+    "nativeUpdateAfterUserAuthorization": {
+      "projects": 9,
+      "authorizations": 11,
+      "active": 0,
+      "unconsumed": 0,
+      "realModelCalls": 0,
+      "backupsCreated": 0,
+      "businessFactsAndBlobsUnchanged": true,
+      "origin": "http://127.0.0.1:49529",
+      "pid": 87874,
+      "ui": {
+        "originalEntryReentered": true,
+        "noteCheckboxes": 2,
+        "batchButtonPresent": true,
+        "singleButtonPresent": true,
+        "realNotesTransferred": 0
+      }
+    }
   }
 }
