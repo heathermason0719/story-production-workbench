@@ -649,5 +649,1442 @@
       "runtimePath": "tmp/u2/trash-review/stable-final.tap",
       "sha256": "a693d671367fe620e6ff5f1bdca47939b293ecae99cafd2abd57c0c7dcb89dcc"
     }
+  },
+  "noticeFollowup": {
+    "before": {
+      "path": "tmp/u2/nl1/results.json",
+      "sha256": "bc08ae6149d137a616bdd950c07d28024388031dbd5054a929dfdbe4b7a46385",
+      "sourceSha256": {
+        "web/studio.html": "67ca869db0820c5e83147379f70392a5a77e75b7662c9a768d29b19a75337584",
+        "web/studio.css": "e99b0b71da2bc58494b9e1f4d7dd33f005fca8546bf25e574582f897917c284f",
+        "web/studio.js": "9f4137c41c1bf1793381d621fefcec48cc5270b0a7fef5e9b552fe3aecb46577",
+        "web/studio-editor.js": "a8e84a85f42f1fb344b575eb7124ff27fb7fdb396eb8725ec7ee64e3877f6210",
+        "web/studio-state.js": "3c0bf9d8cab9c06cdc7202d38049a995122dbd20de8a70d72721be3a010a5aa9",
+        "web/studio-api.js": "3c448c35247cc95711a2391cab90074c84986e298ae42c20f6366a5daad97eb1",
+        "web/writing-client.js": "82662621de7556a95c54a499af8e0f2089ecc834f12a7de9afa3e7e43f19de69",
+        "web/editor.bundle.js": "dad0a5c044ee27d47d7e8de75ba8de39e4118833a72ffec26e5107c5addcf4ad",
+        "docs/evidence/u2/notice-layout-browser.mjs": "2f45040f8eac35f5e27eb40cef3566a8a5f03d87374924773be12d8c9041612e"
+      },
+      "scenarios": [
+        {
+          "name": "slow navigation notice appears and disappears",
+          "frames": 62,
+          "before": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 44,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 92,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 129,
+              "width": 240,
+              "height": 834
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 129,
+              "width": 548,
+              "height": 834
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 129,
+              "width": 400,
+              "height": 834
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 241,
+              "width": 403,
+              "height": 722
+            }
+          },
+          "after": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 44,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 92,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 129,
+              "width": 240,
+              "height": 834
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 129,
+              "width": 548,
+              "height": 834
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 129,
+              "width": 400,
+              "height": 834
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 241,
+              "width": 403,
+              "height": 722
+            }
+          },
+          "shifts": [
+            {
+              "selector": "#studio-tabs",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": ".studio-view-tools",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-tree-pane",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-tree-pane",
+              "axis": "height",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-center",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-center",
+              "axis": "height",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-agent-pane",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-agent-pane",
+              "axis": "height",
+              "delta": 29
+            },
+            {
+              "selector": "#studio-edit-pane",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": "#studio-edit-pane",
+              "axis": "height",
+              "delta": 29
+            }
+          ]
+        },
+        {
+          "name": "failed read stays readable then explicit retry",
+          "frames": 190,
+          "before": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 44,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 92,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 129,
+              "width": 240,
+              "height": 834
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 129,
+              "width": 548,
+              "height": 834
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 129,
+              "width": 400,
+              "height": 834
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 241,
+              "width": 403,
+              "height": 722
+            }
+          },
+          "after": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 44,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 92,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 129,
+              "width": 240,
+              "height": 834
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 129,
+              "width": 548,
+              "height": 834
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 129,
+              "width": 400,
+              "height": 834
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 241,
+              "width": 403,
+              "height": 722
+            }
+          },
+          "shifts": [
+            {
+              "selector": "#studio-tabs",
+              "axis": "y",
+              "delta": 46
+            },
+            {
+              "selector": ".studio-view-tools",
+              "axis": "y",
+              "delta": 46
+            },
+            {
+              "selector": "#wb-tree-pane",
+              "axis": "y",
+              "delta": 46
+            },
+            {
+              "selector": "#wb-tree-pane",
+              "axis": "height",
+              "delta": 46
+            },
+            {
+              "selector": "#wb-center",
+              "axis": "y",
+              "delta": 46
+            },
+            {
+              "selector": "#wb-center",
+              "axis": "height",
+              "delta": 46
+            },
+            {
+              "selector": "#wb-agent-pane",
+              "axis": "y",
+              "delta": 46
+            },
+            {
+              "selector": "#wb-agent-pane",
+              "axis": "height",
+              "delta": 46
+            },
+            {
+              "selector": "#studio-edit-pane",
+              "axis": "y",
+              "delta": 46
+            },
+            {
+              "selector": "#studio-edit-pane",
+              "axis": "height",
+              "delta": 46
+            }
+          ]
+        },
+        {
+          "name": "rapid clicks retain stable shell and last document",
+          "frames": 125,
+          "before": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 44,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 92,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 129,
+              "width": 240,
+              "height": 834
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 129,
+              "width": 548,
+              "height": 834
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 129,
+              "width": 400,
+              "height": 834
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 241,
+              "width": 403,
+              "height": 722
+            }
+          },
+          "after": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 44,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 92,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 129,
+              "width": 240,
+              "height": 834
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 129,
+              "width": 548,
+              "height": 834
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 129,
+              "width": 400,
+              "height": 834
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 241,
+              "width": 403,
+              "height": 722
+            }
+          },
+          "shifts": [
+            {
+              "selector": "#studio-tabs",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": ".studio-view-tools",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-tree-pane",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-tree-pane",
+              "axis": "height",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-center",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-center",
+              "axis": "height",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-agent-pane",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-agent-pane",
+              "axis": "height",
+              "delta": 29
+            },
+            {
+              "selector": "#studio-edit-pane",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": "#studio-edit-pane",
+              "axis": "height",
+              "delta": 29
+            }
+          ]
+        },
+        {
+          "name": "save pending error and recovery at width 1200",
+          "frames": 144,
+          "before": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 44,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 92,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 129,
+              "width": 240,
+              "height": 834
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 129,
+              "width": 548,
+              "height": 834
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 129,
+              "width": 400,
+              "height": 834
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 241,
+              "width": 403,
+              "height": 722
+            }
+          },
+          "after": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 73,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 121,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 158,
+              "width": 240,
+              "height": 805
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 158,
+              "width": 548,
+              "height": 805
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 158,
+              "width": 400,
+              "height": 805
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 270,
+              "width": 403,
+              "height": 693
+            }
+          },
+          "shifts": [
+            {
+              "selector": "#studio-tabs",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": ".studio-view-tools",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-tree-pane",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-tree-pane",
+              "axis": "height",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-center",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-center",
+              "axis": "height",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-agent-pane",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": "#wb-agent-pane",
+              "axis": "height",
+              "delta": 29
+            },
+            {
+              "selector": "#studio-edit-pane",
+              "axis": "y",
+              "delta": 29
+            },
+            {
+              "selector": "#studio-edit-pane",
+              "axis": "height",
+              "delta": 29
+            }
+          ]
+        },
+        {
+          "name": "save pending error and recovery at width 640",
+          "frames": 144,
+          "before": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 73,
+              "width": 640,
+              "height": 43
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 116,
+              "width": 640,
+              "height": 35
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#wb-center": {
+              "x": 0,
+              "y": 151,
+              "width": 640,
+              "height": 812
+            },
+            "#wb-agent-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#studio-edit-pane": {
+              "x": 0,
+              "y": 257,
+              "width": 640,
+              "height": 706
+            }
+          },
+          "after": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 73,
+              "width": 640,
+              "height": 43
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 116,
+              "width": 640,
+              "height": 35
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#wb-center": {
+              "x": 0,
+              "y": 151,
+              "width": 640,
+              "height": 812
+            },
+            "#wb-agent-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#studio-edit-pane": {
+              "x": 0,
+              "y": 257,
+              "width": 640,
+              "height": 706
+            }
+          },
+          "shifts": []
+        }
+      ],
+      "maxShift": 46,
+      "changedSources": [],
+      "ok": true
+    },
+    "final": {
+      "path": "tmp/u2/nl5/results.json",
+      "sha256": "b3be1648d9d0ac2df8dc89fd8fde7b933b921c0d4634a5e1595d0695dcb971ba",
+      "sourceSha256": {
+        "web/studio.html": "45a0eb2084d1cfb024111cc4dda589c3a000d3b6ff7a4ef56f9bfe6788a8703c",
+        "web/studio.css": "1bbfe8834ea16a1ae5fda66e2fcd7eda50c02062e23d1a31b4c5fd0d905c04ff",
+        "web/studio.js": "9f4137c41c1bf1793381d621fefcec48cc5270b0a7fef5e9b552fe3aecb46577",
+        "web/studio-editor.js": "00e0af5997397d9f692e2d210e11e1b6cbfe750fd1c4d5fab123f3349bce4428",
+        "web/studio-state.js": "3c0bf9d8cab9c06cdc7202d38049a995122dbd20de8a70d72721be3a010a5aa9",
+        "web/studio-api.js": "3c448c35247cc95711a2391cab90074c84986e298ae42c20f6366a5daad97eb1",
+        "web/writing-client.js": "82662621de7556a95c54a499af8e0f2089ecc834f12a7de9afa3e7e43f19de69",
+        "web/editor.bundle.js": "dad0a5c044ee27d47d7e8de75ba8de39e4118833a72ffec26e5107c5addcf4ad",
+        "docs/evidence/u2/notice-layout-browser.mjs": "d3ac1af22860bf954c5f6ebff92cf071409120e373978396cad2f010cc4c3e04"
+      },
+      "scenarios": [
+        {
+          "name": "slow navigation notice appears and disappears",
+          "frames": 61,
+          "before": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 84,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 132,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 169,
+              "width": 240,
+              "height": 794
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 169,
+              "width": 548,
+              "height": 794
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 169,
+              "width": 400,
+              "height": 794
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 281,
+              "width": 403,
+              "height": 682
+            }
+          },
+          "after": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 84,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 132,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 169,
+              "width": 240,
+              "height": 794
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 169,
+              "width": 548,
+              "height": 794
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 169,
+              "width": 400,
+              "height": 794
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 281,
+              "width": 403,
+              "height": 682
+            }
+          },
+          "shifts": []
+        },
+        {
+          "name": "failed read stays readable then explicit retry",
+          "frames": 188,
+          "before": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 84,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 132,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 169,
+              "width": 240,
+              "height": 794
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 169,
+              "width": 548,
+              "height": 794
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 169,
+              "width": 400,
+              "height": 794
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 281,
+              "width": 403,
+              "height": 682
+            }
+          },
+          "after": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 84,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 132,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 169,
+              "width": 240,
+              "height": 794
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 169,
+              "width": 548,
+              "height": 794
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 169,
+              "width": 400,
+              "height": 794
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 281,
+              "width": 403,
+              "height": 682
+            }
+          },
+          "shifts": []
+        },
+        {
+          "name": "rapid clicks retain stable shell and last document",
+          "frames": 125,
+          "before": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 84,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 132,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 169,
+              "width": 240,
+              "height": 794
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 169,
+              "width": 548,
+              "height": 794
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 169,
+              "width": 400,
+              "height": 794
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 281,
+              "width": 403,
+              "height": 682
+            }
+          },
+          "after": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 84,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 132,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 169,
+              "width": 240,
+              "height": 794
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 169,
+              "width": 548,
+              "height": 794
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 169,
+              "width": 400,
+              "height": 794
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 281,
+              "width": 403,
+              "height": 682
+            }
+          },
+          "shifts": []
+        },
+        {
+          "name": "save pending error and recovery at width 1200",
+          "frames": 148,
+          "before": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 84,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 132,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 169,
+              "width": 240,
+              "height": 794
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 169,
+              "width": 548,
+              "height": 794
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 169,
+              "width": 400,
+              "height": 794
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 281,
+              "width": 403,
+              "height": 682
+            }
+          },
+          "after": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 84,
+              "width": 1200,
+              "height": 48
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 132,
+              "width": 1200,
+              "height": 37
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 169,
+              "width": 240,
+              "height": 794
+            },
+            "#wb-center": {
+              "x": 246,
+              "y": 169,
+              "width": 548,
+              "height": 794
+            },
+            "#wb-agent-pane": {
+              "x": 800,
+              "y": 169,
+              "width": 400,
+              "height": 794
+            },
+            "#studio-edit-pane": {
+              "x": 391,
+              "y": 281,
+              "width": 403,
+              "height": 682
+            }
+          },
+          "shifts": []
+        },
+        {
+          "name": "save pending error and recovery at width 640",
+          "frames": 146,
+          "before": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 108,
+              "width": 640,
+              "height": 43
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 151,
+              "width": 640,
+              "height": 35
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#wb-center": {
+              "x": 0,
+              "y": 186,
+              "width": 640,
+              "height": 777
+            },
+            "#wb-agent-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#studio-edit-pane": {
+              "x": 0,
+              "y": 292,
+              "width": 640,
+              "height": 671
+            }
+          },
+          "after": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 108,
+              "width": 640,
+              "height": 43
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 151,
+              "width": 640,
+              "height": 35
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#wb-center": {
+              "x": 0,
+              "y": 186,
+              "width": 640,
+              "height": 777
+            },
+            "#wb-agent-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#studio-edit-pane": {
+              "x": 0,
+              "y": 292,
+              "width": 640,
+              "height": 671
+            }
+          },
+          "shifts": []
+        },
+        {
+          "name": "narrow read failure and retry remain accessible",
+          "frames": 16,
+          "before": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 108,
+              "width": 640,
+              "height": 43
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 151,
+              "width": 640,
+              "height": 35
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#wb-center": {
+              "x": 0,
+              "y": 186,
+              "width": 640,
+              "height": 777
+            },
+            "#wb-agent-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#studio-edit-pane": {
+              "x": 0,
+              "y": 292,
+              "width": 640,
+              "height": 671
+            }
+          },
+          "after": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 108,
+              "width": 640,
+              "height": 43
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 151,
+              "width": 640,
+              "height": 35
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#wb-center": {
+              "x": 0,
+              "y": 186,
+              "width": 640,
+              "height": 777
+            },
+            "#wb-agent-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#studio-edit-pane": {
+              "x": 0,
+              "y": 292,
+              "width": 640,
+              "height": 671
+            }
+          },
+          "shifts": []
+        },
+        {
+          "name": "saved version success notice and following refresh",
+          "frames": 9,
+          "before": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 108,
+              "width": 640,
+              "height": 43
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 151,
+              "width": 640,
+              "height": 35
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#wb-center": {
+              "x": 0,
+              "y": 186,
+              "width": 640,
+              "height": 777
+            },
+            "#wb-agent-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#studio-edit-pane": {
+              "x": 0,
+              "y": 292,
+              "width": 640,
+              "height": 671
+            }
+          },
+          "after": {
+            "#studio-tabs": {
+              "x": 0,
+              "y": 108,
+              "width": 640,
+              "height": 43
+            },
+            ".studio-view-tools": {
+              "x": 0,
+              "y": 151,
+              "width": 640,
+              "height": 35
+            },
+            ".studio-columns": null,
+            "#wb-tree-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#wb-center": {
+              "x": 0,
+              "y": 186,
+              "width": 640,
+              "height": 777
+            },
+            "#wb-agent-pane": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "#studio-edit-pane": {
+              "x": 0,
+              "y": 292,
+              "width": 640,
+              "height": 671
+            }
+          },
+          "shifts": []
+        }
+      ],
+      "maxShift": 0,
+      "changedSources": [],
+      "ok": true
+    },
+    "navigation": {
+      "path": "tmp/u2/np7/results.json",
+      "sha256": "9ec23e5f712742f41608ec6badd3815f91b55d0cec3943fa7c5a4bffb223cad9",
+      "sourceSha256": {
+        "web/studio.js": "9f4137c41c1bf1793381d621fefcec48cc5270b0a7fef5e9b552fe3aecb46577",
+        "web/studio-api.js": "3c448c35247cc95711a2391cab90074c84986e298ae42c20f6366a5daad97eb1",
+        "web/studio-state.js": "3c0bf9d8cab9c06cdc7202d38049a995122dbd20de8a70d72721be3a010a5aa9",
+        "web/studio-editor.js": "00e0af5997397d9f692e2d210e11e1b6cbfe750fd1c4d5fab123f3349bce4428",
+        "web/studio-assistant.js": "9da7046267d2a96bfb35f9068b6e4fe16fa68ac3b2d2470f967bbee1f0022dfc",
+        "web/studio-creation.js": "07ae7bbd1fb751b2a9109ab9b4ce0906812e76953537c69c7bd6ca20cd64e1e3",
+        "web/studio-trash.js": "b370a6d16ebfd61cc570ff117c22fe79caf1d9564b8543b5c6243a43ec78e155",
+        "web/writing-client.js": "82662621de7556a95c54a499af8e0f2089ecc834f12a7de9afa3e7e43f19de69",
+        "web/editor.bundle.js": "dad0a5c044ee27d47d7e8de75ba8de39e4118833a72ffec26e5107c5addcf4ad",
+        "docs/evidence/u2/navigation-browser.mjs": "30cffd31f6c14f086b87d8c58be2ffe063f3c6428f36cd7038d45c05e4ab857c",
+        "docs/evidence/p2k/fixtures.mjs": "0895abe263e01f712efa676278eb9a3db6cf355d5c55045cc37eb0d51bfbb1e2",
+        "docs/evidence/u2/ux-fixtures.mjs": "d28eff2d8916c047ed1fa2645403fafef7b525a332744130adf8d5d3479db720",
+        "docs/evidence/u2/ui-actions.mjs": "a7ca24eae9135e88768329b591478868026d4fd6e375f0c8a080a45fcdc1b72b",
+        "tests/browser-driver.mjs": "3e73163ab68da8901e7db70584376b84af7ff515148d7455c690e4df85d71bc8",
+        "src/audio-basis.mjs": "b5001f3187c85603d0a1b7c816f45b701cb66676caec82cd75ee7d6f3a09845a",
+        "src/audio-codec.mjs": "ba013b864fc1917dafbd26f2be32dee57dc706325d66ef0158322cf29b7ed09a",
+        "src/audio-runner.mjs": "05851cfe6c8a508000446bdf0d53e8044a431736cfe45646c8f1edb4b6cd2d98",
+        "src/audio.mjs": "f9b935d986874158d111462e2389d5db408007b97a81646e8a5983e4e0cde2be",
+        "src/audiovisual.mjs": "261e3b7fdf8dd90caff0c0a1bf2a3c16fc0701b6affb237a33bba04a200867b4",
+        "src/backup-cli.mjs": "14c27f72b6392d39620f230bd34d56c28bfefca6d9d9a8b45a459559c595ffcf",
+        "src/backup.mjs": "a1810f27d02346238d83e6dc3c9c03f871039dd0e3715cd437e3f1ed704702fd",
+        "src/bailian-contract.mjs": "a1e9e72dde56efd2a2a60aee9dfd52b31426b65dfc27dfd943a049399275d85d",
+        "src/bailian-cosy-adapter.mjs": "7fe1aaa4b6b2282a65dd0e273ddd638507e21a41bb40aa2849fba2580af96b07",
+        "src/bailian-qwen-speech.mjs": "0e6b2d3561f852474304a672e5ce12bab1e3bd156fd949ab3a52b6428322cb31",
+        "src/bailian-transport.mjs": "883e8c2728d8c7d1695ccd07f8e76dbc7d3426d2bbaec7656b203143ea6d1811",
+        "src/bailian-voice-design.mjs": "62575d1295779fa72faa53aa69595aa13d97859fea6de6562ae884456419e1a1",
+        "src/bailian-wan-adapter.mjs": "a1dbcc2ebc578ac24db637750b6e4a6bcafa1ac353b4371f8652b70f7029271c",
+        "src/candidates.mjs": "adab7c50523fd290b619118daf1a0fb5a68321c94fd9a6a0b849a8209798e0ad",
+        "src/cli.mjs": "3813cb52cc5f299f92d955e5e627505550cf8da91fd651618eb777e000b680b2",
+        "src/codex-executor.mjs": "24e8bf44811d283c26119cac1319488c36c0d430d4f4664fa3c07c4fb6276da3",
+        "src/codex-protocol.mjs": "265343c109d9dfb42716cfb0ca4f7b9d1d4045d571a842c47678c46742f7708f",
+        "src/collaboration.mjs": "bdbc8da9a5f854aae3a8a3e384a8695b8ec2b7c864356000cb94b3ee45bab2c5",
+        "src/content-store.mjs": "2704ef34be1a399a08646fe0708d8150e49d0a314d59c06cf343876cbaf76791",
+        "src/context.mjs": "79105ab7e6d1380bea7b2e863eaddb98a4621b222fc5f058f3b056c451701042",
+        "src/contracts.mjs": "fc24e5a26e7ad97a09cf87599ae7675992b7227f5b13490ce9877b36b718f264",
+        "src/control.mjs": "3391563ed44aec8172905e12efc89c53506b776e6aa302e976d7b0b897707891",
+        "src/controlled-creator.mjs": "9a4ecbe208536e6ad87f14e8c972efb1cb537cbf6181b45c8879f0e36f3d253f",
+        "src/controlled-runner.mjs": "50774a8a83791d6552bb3539f14657f54399953a3f30cc582dcd849cb8b0fe02",
+        "src/core.mjs": "dc4ff84d6147d694bd1a534af92b2322759cfef5b314a02bed09584f23cf9e88",
+        "src/cosy-design-contract.mjs": "d5ac681c6aa28d018f55816a3f1c942c6e2347a322aaa5aa863003c0ceaa61ad",
+        "src/cosy-wav.mjs": "718f32c8d84f0d262eebf372f0e90d466af5efab9a09a3b080c81e4bf917c49d",
+        "src/creation-authorization.mjs": "4631c318dd3fc8a4944ba92709e1b2b0c9453a979418dfe4b039cc3c0ca97302",
+        "src/creation-coordinator.mjs": "5b4e54669bfa287524114c4163e0a3444a481dac30c4b37c563773d676f7df4e",
+        "src/creation-impact.mjs": "111c183b4c878310b5f939b516e3bff7538fe08314e781b95baf50448984ddc2",
+        "src/creation-plan.mjs": "1e7a1020c417d83e1c9bcb20cbbdc05ea688828fc287450057abbf7ab556ba55",
+        "src/creation-sequence.mjs": "8b142e578b90e11c5bbc361ad623723c96aa685f280f0594f49f5c7b3804456e",
+        "src/creation-service.mjs": "f49b072c590cf2eb5116d9f70f84f3792d737b2fbb8859cd70d07ccfe7b57e74",
+        "src/creation-text.mjs": "16228225f48b2dfaee77c67fa29b5aa6df85afcb7ca98d6d00c8253066230fe0",
+        "src/creation.mjs": "4079ef24d249874afc944930220bdd036fc49ff44a6bb1f34016b2f441702bf0",
+        "src/creator-bridge.mjs": "23797864a4fba644ac2dc933fd86ce6cfae1e34921fbc8bb363c7b79f3ca41a5",
+        "src/creator-tools-cli.mjs": "7e08a70a5acecad5b7e27568ecabec66cb4e76b8c5a4e4f6f65e23f6ac5fef61",
+        "src/creator-tools.mjs": "b65c556595f3b5f4b24afb0910d1af2cc86e14843c115d823e96c5798c828e91",
+        "src/discussion-codex.mjs": "ab9dc3d5a7a829a9bde27de5ab1f146965b96cd88d52cecbb21535cd60046350",
+        "src/discussion-service.mjs": "cfabfd7b5f2bcc6db61c44907b48a0ed36bc76376479b01209f4d89e5761fca1",
+        "src/discussion.mjs": "fb4a2b7c687418a5372282408d7592fb75686eea10d2055e534cbb6064912926",
+        "src/document-trash.mjs": "832f515f3b4136eda47b505054ed72d155ad31499d42ff92eac3d21bc07d979f",
+        "src/drafts.mjs": "1eface3005e47db55187acc3541e24c8b988a0b5a542ddc4e334ef57d630bfaa",
+        "src/edit-adjust.mjs": "22fb71676daf643889e2f37d3d4f559b25cf4c71f0f42f8efec029383f901dec",
+        "src/edit-compose.mjs": "8494a41fd6949a7f6707bd53f5e90e1aa2355c1931d92c90004a6e44f384cc8e",
+        "src/edit-plan.mjs": "55abef1193ef9c638c8591dbfd010a9bceb7ce92a0b09823b3c5ba8dca2b5b45",
+        "src/execution-control.mjs": "7cfe322ba8c45da002904536719c27186aec13e74eac4e3487f36fefd6545717",
+        "src/execution.mjs": "0a6a7ec17f6e505a7483ecd9a2fe3a3e2d4adec220d700bf500ebd4cb27c7ce4",
+        "src/executor-identity.mjs": "abe4ee6bc9bb3ddcd494a42405444c9f15e2a262c399aebb697a17ff7d3c2a75",
+        "src/fake-audio-provider.mjs": "efc52373765a9a7d5fe5dda7175cb9361ff672d8559e4e7696c49070ae75fcc7",
+        "src/fake-image-provider.mjs": "57e70c3cc8ef77beca4d0d610cd05b400c3ffa99262b184906e3ae36a7772172",
+        "src/fake-video-provider.mjs": "8cea7e0ddb79f84871c9913d69fa388595266153ddf610ff20102b2af73721f2",
+        "src/image-codec.mjs": "be4585fe9eea408abb3a0b2f8731486da91ab89d98a3a22c3a60e2578971e355",
+        "src/image-runner.mjs": "23ddc1a38cfc9df91f4a88f1dc1a69645062157d4ad34a10ce96b264b08a2a79",
+        "src/imports.mjs": "7b37de10042b928e4856755b8bf3abe4ff6b89ed89859c2a4a83964955fff825",
+        "src/legacy-parser.mjs": "51f69368a6e135c177c7380662256d5cac4a668b302d51b3bde71a301ecbb5a6",
+        "src/local-audio.mjs": "041d42a57e1d7af33e15e6bc45c42ecce9b8cabf56cbb1b78e32e13d2a3bcf1f",
+        "src/local-images.mjs": "fca23b5423b57696362fcc830421cde96f11bfdc2088a819f3c2b3c229d67f46",
+        "src/material-reader.mjs": "fc89a7999422b797466929382595764c8116fd5e21055a92098bc2fe4488dac8",
+        "src/material-source.mjs": "ae5d593423e44416cbe2eb838d589769a7824c90a058f68e215181516400bddd",
+        "src/material-sources.mjs": "bde03b4efe8ea01a63f48b1e072620abc16d0135a6db4829e83d04c18410789c",
+        "src/media-dispatch.mjs": "8da22aa431b2a6fae93174c9ad4ae9e8c75240d1dbceae710e0d0863a73aaa81",
+        "src/media-reception.mjs": "b119fafca6dec51c84cde70cfa07cb3e00934dd88991416c27ad944fe371ffff",
+        "src/media-reuse-source.mjs": "95c85c4713d7b460506bcd47af55ba2f94f714cf97ad2aa6a3792875fb476f74",
+        "src/media-reuse.mjs": "88028bc832269dacd9f6fc4c65e8f811eade66b8ce763c37bcea9364e55b5204",
+        "src/media-runner.mjs": "b11734c1a31921582e80f17b122c7b20724013d5df1cf3587c7b39fb3c7d1fc5",
+        "src/media.mjs": "3a2c852b69c1832e2e26a7a77a85dc1c7b98d6bf3b70a9aea3867d74c0fb635e",
+        "src/mock-executor.mjs": "8af66f635f2a564723a86157b20ddd6d52bcd762119cfc88860fbfe2623fa780",
+        "src/note-files.mjs": "b3ef2e70f10b4dd431e5df12c2147ca19abcaddc01d74adc46cbb636cf1ccb52",
+        "src/note-picker.mjs": "e297360d98fc9110d35b382b9d916eabb4c9b78d3b76e758b6eb2a23845f8e66",
+        "src/note-source.mjs": "6813cc1f36cd94e25d070fa4574be8c592aa352db752d3e1cf56593408bcb4d4",
+        "src/openai-image-adapter.mjs": "d3872b5b882d14f965e62ecefd94f70ff4f06a42b199fac643031cc895698abd",
+        "src/organization.mjs": "136f354597fae28d7ebe2e5fe00d76b5e012422bc65fcab5878f4375f699272d",
+        "src/project-provisioning.mjs": "4746f6f1f1120ce133bc7a9d82499332dc9ed29c0d8a947098568966acc9293b",
+        "src/qwen-speech-contract.mjs": "efe1a4c7bb9645bcccefb097accdd2a8a507ea8dea6091080a5def5142790b59",
+        "src/qwen-wav.mjs": "076a2328a3965b3b55104f646e3b67931c56f06fff83c2fdee72a8dc4dac1014",
+        "src/review-cli.mjs": "ebb93ff4285c62a949f8909474100795d66a57db93ddce0dc5d1934b0cca82a1",
+        "src/review.mjs": "12256d28d8e12a2598f87c48ef6d0c6c6e509ad3450cb779da043ce866c09edf",
+        "src/revision-guards.mjs": "4ef6ea07d5d53bb86efd4cb272ef173babda0953ac31ea98221878638ad211c6",
+        "src/revision-names.mjs": "75a6bc1e7c5f158154f7a4b2a9453eeb22ad5b90e350a244a50f585cdd025e13",
+        "src/revisions.mjs": "7c66c399bcc1c173028737ec1b594cdeeb157cbfa60d1115f7fe166654064c20",
+        "src/screenplay-output.mjs": "b6dee3dcad34fd7ce70a8f31ce4876f0d113196bdcbf54587c1a5a8ed60ca134",
+        "src/shots.mjs": "40a37c8d6344de932a3922e1f3c16a5eaa1d97fbee342ffff81183b08debcef8",
+        "src/video-codec.mjs": "f407913ca3601c74c95e7be59b574fa131449b8cb8dc27b87b080993fdd77f7a",
+        "src/video-runner.mjs": "7fc088e626800a0ac6cfb991d7349c4cbf2a66f93f20b476f468c21671af762e",
+        "src/video.mjs": "948f14f16b79005bb25912fd0cdef1481c411b4eff9cbacd2e0f274d5d840e40",
+        "src/wav-lengths.mjs": "63b071eedea57515e83a36c751ebb3c568b24eccee2d01acd66a89982dc8bf20",
+        "src/workspace-agent.mjs": "5bade087c3f828208210efc93bf007a18c42aadccab35b1bd3aa8086915b9f70",
+        "src/workspace-application.mjs": "dc536a1ce90180aae1458b4d434bb208dba76173c4d5933bae340813194794cc",
+        "src/workspace-audio.mjs": "cf3068ace710f344380fd6784d35afb8da137553fdbc72ee03a28868dc8123fe",
+        "src/workspace-av-browse.mjs": "9ac7c1b24c0178496cf9df9333b943481ef72a3881985315b82afe4bb5348ad2",
+        "src/workspace-av.mjs": "a8442e79009d3d2984c6de43ceb1ef1178c7bf460ed8806f1f0b365f3a1d1e38",
+        "src/workspace-cli.mjs": "533c28b430bd445ba84128cdc807e0c9010cee1f1fbdfcce4c0b683255e72b36",
+        "src/workspace-edit.mjs": "f27e7aee0df8f14a3d382255cffd8749bcb834974e0c4bf85c23fbfdf0be9191",
+        "src/workspace-images.mjs": "174aa1264549adb322cc448e6fa672caf84db2d57a50c21dc3ddd5c77335a56a",
+        "src/workspace-materials.mjs": "6d5d3e98e3bde486346bb1d754e20ea06916f4d20c48c2a024d4681ad91431b9",
+        "src/workspace-navigation.mjs": "28634732ba7c7a7d3b5835a9b6f6f62ba784ad24ecea0be7af960fee95a644e3",
+        "src/workspace-notes.mjs": "794d40ec0901f31ae12ebdd06077a98b7549a697f8e94b84dcbc7b289a191e28",
+        "src/workspace-policy.mjs": "8508ef8197bb5b89a38aa4fbae75b8a79a6c3109cd2e5a8cf9e9aa69cd336d0d",
+        "src/workspace-reuse.mjs": "8b3b0dd5c1b86a94ecaa10097ed9078ea1a0a1276a97028af066a093f07b06eb",
+        "src/workspace-videos.mjs": "ce00edf2e99b53f47738e4886f71caf68bc536fae0c58fbfcf9df99ea5395407",
+        "src/workspace.mjs": "10fe742bf48e4f8c191ca42d79b5eebf42c1745747dc66459f3afd95994c8d05",
+        "src/writer-host.mjs": "c07c730223ad147ec7d73d982def87c64ce2ca73db910c714da3d84b62ff8138",
+        "src/writer-launcher.mjs": "c405f55003a9985ed15f7fd9835ec0d05ef233a5018e496f8e9ec0aeefac5ab6",
+        "src/writing-codex.mjs": "f3e5e95abd5a5fd1ea8119e20a038c0c3eb9e591ea161027fc59895b14cb2bb8",
+        "src/writing-configuration.mjs": "0e0499cbad8ee2fea81f5a706b2a6aeda5bb55e4a7208139a3e7f4dd9cb3b8b4",
+        "src/writing-runner.mjs": "3882831a0f19b070846850750b3fdca20530cb1ab9830b8a4992de314c4c9905",
+        "src/writing-service.mjs": "4031f17c3afee3313d54afdf4ef379161ea4cb24bc57b16c3d6c8ed133aa9a8c",
+        "src/writing-sources.mjs": "2b948d601ee344a382e2cba73dbde42bda1e6e07ed268299b5c6f75912dc140b"
+      },
+      "gates": {
+        "exactBodyAfterEverySidebarClick": true,
+        "noBlankFramesOrEagerReferenceBodyStorm": true,
+        "lastRapidClickWinsAfterLateOldResponse": true,
+        "flushIncludesEditsMadeDuringSavingAndFinishesBeforeTargetRead": true,
+        "syntheticCompositionDoesNotUnmountOrNavigate": true,
+        "failedFlushKeepsRouteAndTextThenRetriesExactOriginalRequest": true,
+        "failedReadKeepsPriorViewAndExplicitRetryOpensRequestedExactDocument": true,
+        "deferredPlanMetadataUpdatesOverviewWithoutProcessCardFlood": true
+      },
+      "summary": {
+        "medianClickToBodyMs": 320.80000001192093,
+        "maxClickToBodyMs": 321.7999999821186,
+        "treeEmptyFrames": 0,
+        "centerEmptyFrames": 0,
+        "requestCounts": [
+          {
+            "/api/navigation": 1,
+            "listDocuments": 1,
+            "readDocument": 1,
+            "listCreationPlans": 1,
+            "readDiscussionState": 1,
+            "readWritingState": 1,
+            "readCreationPlan": 2
+          },
+          {
+            "/api/navigation": 1,
+            "listDocuments": 1,
+            "readDocument": 1,
+            "listCreationPlans": 1,
+            "readDiscussionState": 1,
+            "readWritingState": 1,
+            "readCreationPlan": 2
+          },
+          {
+            "/api/navigation": 1,
+            "listDocuments": 1,
+            "readDocument": 1,
+            "listCreationPlans": 1,
+            "readDiscussionState": 1,
+            "readWritingState": 1,
+            "readCreationPlan": 2
+          },
+          {
+            "/api/navigation": 1,
+            "listDocuments": 1,
+            "readDocument": 1,
+            "listCreationPlans": 1,
+            "readDiscussionState": 2,
+            "readWritingState": 2,
+            "readCreationPlan": 2
+          },
+          {
+            "/api/navigation": 1,
+            "listDocuments": 1,
+            "readDocument": 1,
+            "listCreationPlans": 1,
+            "readDiscussionState": 1,
+            "readWritingState": 1,
+            "readCreationPlan": 2
+          }
+        ]
+      },
+      "changedSources": [],
+      "ok": true
+    },
+    "relatedTests": 40
   }
 }

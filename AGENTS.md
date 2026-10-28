@@ -69,6 +69,8 @@ UX重构的版本名由同库v20 `revision_names`持久保存，人工改名不�
 
 ## U2 文稿回收站与切稿性能
 
+前端设计与实现须同时考虑普通创作者看得懂、操作顺畅；代码可运行、数据安全和测试要求保持不变。`notice-layout-browser` 使用合成作品/故障，逐帧核区域坐标、选区/焦点/滚动及错误重试，关闭自建资源，不调用真实模型。
+
 文稿标题旁“移到回收站”与项目文件区“回收站”只处理普通文字文稿，保留全部身份、正文、草稿、版本与引用，无永久删除。原同库事件/收据保存生命周期，确认以完整相关状态做事务内核对；活动/未知生成拒绝移入，恢复不复活旧授权。原计划引用回收稿时须明确恢复，不能补建同名空壳。正常导航按轻量状态过滤，准确旧链接仍可读。
 
 ```sh
@@ -76,6 +78,7 @@ node --test tests/document-trash.test.mjs tests/studio-trash.test.mjs tests/stud
 node docs/evidence/u2/trash-browser.mjs <tmp/u2/内的新短路径目录>
 node docs/evidence/u2/document-trash-recovery.mjs <tmp/u2/内的新短路径目录>
 node docs/evidence/u2/navigation-browser.mjs <tmp/u2/内的新短路径目录> [--baseline]
+node docs/evidence/u2/notice-layout-browser.mjs <tmp/u2/内的新短路径目录> [--baseline]
 ```
 
 两个浏览器脚本只建合成作品和内存账号，不生成、不读真实账号。回收站检查取消/确认、计划关联、恢复、预览后新增草稿冲突、原键核对与旧链接只读；恢复脚本在禁原根和私有配置的完全断网/仅localhost环境中核全部事实与正文，再继续恢复、编辑和回收；不会生成。导航按原侧栏点击测时，保留API延迟与请求数量、树/正文空白帧，并验证快速连点、保存、输入法组合事件及失败重试。基线须在改前代码运行，不以改后结果伪造前测；合成IME事件不替代真人输入法验收。自建服务与独立Chrome结束关闭，不新建体验入口。新增两个模块语法已纳入check。

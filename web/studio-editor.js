@@ -9,7 +9,7 @@ const option=(value,text)=>el('option',text,{value});
 const error=code=>Object.assign(Error(code),{code});
 
 export function createStudioEditor({client,notify,navigate,createRichEditor,renderDocument,renderComparison,openExportDialog}){
-  let view=null,generation=0,timer,busy=false,review=null,mode='read',nodes={},nextMode=null,naming=new AbortController(),navigationPending=false;
+  let view=null,generation=0,timer,busy=false,review=null,mode='read',nodes={},nextMode=null,naming=new AbortController(),navigationPending=false,saveFailed=false;
   const nameDialog=options=>askName({...options,signal:naming.signal});
   const draft=createDraftController({client,onChange:renderStatus});
   const invoke=(method,input)=>client.invoke(method,input);
@@ -22,6 +22,11 @@ export function createStudioEditor({client,notify,navigate,createRichEditor,rend
     if(nodes.rich?.editable===false){nodes.status.textContent='原文保留 · 只读';return;}
     nodes.status.textContent=({saved:'已自动保存',saving:'正在保存…',unconfirmed:'正在编辑',conflict:'有另一份修改待核对'})[s.status];
     nodes.status.dataset.state=s.status;
+  }
+  async function saveDraft(){
+    const ticket=generation;
+    try{const result=await draft.save();if(current(ticket)&&saveFailed){saveFailed=false;notify('草稿已保存。');}return result;}
+    catch(error){if(current(ticket))saveFailed=true;throw error;}
   }
   async function act(fn){
     if(busy)return;busy=true;controls();const ticket=generation;let destination;
@@ -124,7 +129,7 @@ export function createStudioEditor({client,notify,navigate,createRichEditor,rend
     const ticket=generation,target=draft.current,selection=new Map(target.inputs.map(x=>[x.objectId,x]));
     const dialog=el('dialog',undefined,{id:'studio-source-dialog',class:'studio-dialog'}),body=el('div',undefined,{class:'studio-dialog-content'}),rows=el('div');
     const cancel=button('studio-source-cancel','取消',()=>{dialog.close();dialog.remove();});
-    const apply=button('studio-source-apply','保存来源选择',()=>{if(!current(ticket))return;draft.chooseInputs([...selection.values()]);dialog.close();dialog.remove();draft.save().catch(()=>notify('来源选择尚未保存，原选择已保留，可重试。',true));});
+    const apply=button('studio-source-apply','保存来源选择',()=>{if(!current(ticket))return;draft.chooseInputs([...selection.values()]);dialog.close();dialog.remove();saveDraft().catch(()=>notify('来源选择尚未保存，原选择已保留，可重试。',true));});
     apply.disabled=true;body.append(el('h2','这份人工稿的来源'),el('p','只记录你明确使用的保存版本。不选来源时如实保留为未记录；正文相同也可以保存新的来源版本。'),rows,cancel,apply);dialog.append(body);document.body.append(dialog);dialog.oncancel=()=>dialog.remove();dialog.showModal();
     try{
       const documents=await Promise.all(view.listing.documents.filter(d=>d.objectId!==target.objectId).map(d=>invoke('readDocument',{projectId:target.projectId,objectId:d.objectId})));
@@ -137,7 +142,7 @@ export function createStudioEditor({client,notify,navigate,createRichEditor,rend
     }catch{rows.append(el('p','来源未完整读取，请关闭后重试；原选择保留。'));}
   }
   function mount(next){
-    clearTimeout(timer);nodes.rich?.destroy();naming.abort();naming=new AbortController();generation++;view=next;navigationPending=false;nodes={};
+    clearTimeout(timer);nodes.rich?.destroy();naming.abort();naming=new AbortController();generation++;view=next;navigationPending=false;saveFailed=false;nodes={};
     if(!next.document){draft.clear();return;}
     const doc=next.document,path=doc.directions.find(d=>d.branchId===next.position.directionId);
     draft.open(doc,path.branchId);
@@ -153,7 +158,7 @@ export function createStudioEditor({client,notify,navigate,createRichEditor,rend
     }));
     wrap.querySelector('.module-header').after(tabs);
     const status=el('span',undefined,{id:'studio-save-state',role:'status'}),count=el('span'),edit=el('section',undefined,{class:'studio-edit-pane',id:'studio-edit-pane'}),tools=el('div',undefined,{class:'studio-edit-tools'});
-    const save=button('studio-save-draft','保存草稿',()=>act(()=>draft.save())),retainButton=button('studio-retain-version','保存版本',()=>act(retainVersion));
+    const save=button('studio-save-draft','保存草稿',()=>act(saveDraft)),retainButton=button('studio-retain-version','保存版本',()=>act(retainVersion));
     const editor=el('div',undefined,{id:'studio-editor',tabindex:'-1'}),formatTools=el('div',undefined,{class:'studio-format-tools',role:'toolbar','aria-label':'正文格式'});
     editor.onscroll=()=>{if(!draft.current)return;draft.current.scroll=editor.scrollTop;const key='editor-position/'+draft.current.key;client.put(key,{...client.get(key),scroll:editor.scrollTop});if(draft.unsettled)draft.preserve();};
     retainButton.className='btn btn-sm btn-primary';tools.append(status,count,save,retainButton);edit.append(tools);if(doc.document.trashed)edit.append(el('p','这篇稿已在回收站。正文和版本可阅读，恢复后才能继续编辑。',{class:'studio-help'}));if(path.draft&&path.draft.baseRevisionId!==path.head)edit.append(el('p','共同版本有新稿。你的文字保留在原起点，可比较后另开写法。',{class:'studio-help studio-inline-notice'}));edit.append(formatTools,editor);const more=el('details',undefined,{class:'studio-editor-more'});more.append(el('summary','更多'),button('studio-choose-sources','记录 / 修改来源',()=>act(chooseSources)),button('studio-download-buffer','下载本页文字',()=>download(draft.current.text,doc.document.name)));edit.append(more);
@@ -168,7 +173,7 @@ export function createStudioEditor({client,notify,navigate,createRichEditor,rend
     const reader=[...area.children];nodes={editor,edit,compare,status,count,diff,draftActions:[save,retainButton],modeButtons,left,right,leftText,rightText,retain,sources,reader,recovery,conflicts,sourceMode:document.getElementById('studio-raw').hidden===false,actions:[save,retainButton,forkButton,rename,...reviewButtons]};
     const sourceButton=document.getElementById('toggle-source'),oldSource=sourceButton.onclick;sourceButton.onclick=()=>{oldSource();nodes.sourceMode=document.getElementById('studio-raw').hidden===false;};
     area.append(edit,compare);edit.append(recovery,conflicts);renderConflicts();
-    const ticket=generation,position=client.get('editor-position/'+draft.current.key);nodes.rich=createRichEditor({position,onPosition:selection=>client.put('editor-position/'+draft.current.key,{...selection,scroll:editor.scrollTop}),element:editor,toolbar:formatTools,text:draft.current.text,fontSize:client.get('editor-font')??16,onZoom:size=>client.put('editor-font',size),notify,onCount:(total,selection)=>{count.textContent=total+' 字'+(selection?' · 已选 '+selection+' 字':'');},onChange:(text,composing)=>{if(!current(ticket))return;clearTimeout(timer);if(composing)return;draft.edit(text,editor.scrollTop);if(!composing)timer=setTimeout(()=>{if(current(ticket)&&!busy&&!nodes.rich?.composing)draft.save().catch(e=>notify(e.code==='DOCUMENT_TRASHED'?'这篇稿已在回收站。未保存文字仍保留；先恢复文稿，再继续保存。':'暂时未保存，请点击“保存草稿”重试，或下载本页文字保留。',true));},500);}});
+    const ticket=generation,position=client.get('editor-position/'+draft.current.key);nodes.rich=createRichEditor({position,onPosition:selection=>client.put('editor-position/'+draft.current.key,{...selection,scroll:editor.scrollTop}),element:editor,toolbar:formatTools,text:draft.current.text,fontSize:client.get('editor-font')??16,onZoom:size=>client.put('editor-font',size),notify,onCount:(total,selection)=>{count.textContent=total+' 字'+(selection?' · 已选 '+selection+' 字':'');},onChange:(text,composing)=>{if(!current(ticket))return;clearTimeout(timer);if(composing)return;draft.edit(text,editor.scrollTop);if(!composing)timer=setTimeout(()=>{if(current(ticket)&&!busy&&!nodes.rich?.composing)saveDraft().catch(e=>notify(e.code==='DOCUMENT_TRASHED'?'这篇稿已在回收站。未保存文字仍保留；先恢复文稿，再继续保存。':'暂时未保存，请点击“保存草稿”重试，或下载本页文字保留。',true));},500);}});
     if(!nodes.rich.editable){status.textContent='原文保留 · 只读';const copy=button('studio-copy-original','复制原文',async()=>{try{await navigator.clipboard.writeText(draft.current.text);notify('已复制完整原文。');}catch{notify('复制未成功，可以选择正文复制，或下载本页文字。',true);}});more.append(copy);}
     const initial=nextMode??(next.position.revisionId&&next.position.revisionId!==path.head?'read':client.get('studio-mode/'+draft.current.key)??(allowed('edit')?'edit':'read'));nextMode=null;comparison();renderStatus();showMode(initial);editor.scrollTop=position?.scroll??draft.current.scroll;controls();
     reconcileReview().catch(e=>{if(current(ticket))notify(e.message,true);});

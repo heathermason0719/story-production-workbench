@@ -6,7 +6,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .sr-only { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%); }
 .studio-spacer { flex:1; }
 .studio-view-tools { display:flex;align-items:center;gap:8px;min-height:30px;padding:3px 8px;background:var(--bg-soft);border-bottom:1px solid var(--border);font-size:11px;color:var(--text-3); }
-#studio-notice { padding:6px 16px;background:var(--bg-soft2);color:var(--text-2);font-size:12px; }
+/* Status is a permanent slot: showing text or retry controls must not move the
+   manuscript, selection or scroll viewport. Long errors remain scrollable. */
+#studio-notice { flex:0 0 40px;height:40px;box-sizing:border-box;overflow:auto;padding:4px 16px;line-height:30px;background:var(--bg-soft2);color:var(--text-2);font-size:12px;overflow-wrap:anywhere; }
+#studio-notice[hidden] { display:block !important;visibility:hidden; }
+#studio-notice button { margin-left:8px;padding:3px 8px;font-size:12px;line-height:20px;vertical-align:middle; }
+@media(max-width:760px) { #studio-notice { flex-basis:64px;height:64px;line-height:24px; } }
 .studio-tree-tools { padding:10px;display:grid;gap:7px;font-size:11px;color:var(--text-3); }
 .studio-tree-tools input,.studio-tree-tools select,.studio-select { width:100%;min-width:0;padding:5px 7px;border:1px solid var(--border);border-radius:4px;background:var(--bg-card);color:var(--text-1); }
 .tree-row { width:100%;text-align:left;min-height:29px; }
