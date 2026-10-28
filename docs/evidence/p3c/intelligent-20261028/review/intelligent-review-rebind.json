@@ -1,0 +1,10 @@
+{
+  "beforeBackup": "pass",
+  "planListed": true,
+  "attachedOrigin": "human",
+  "afterBackup": "PRODUCTION_RELATION_MISMATCH",
+  "stack": "Error: PRODUCTION_RELATION_MISMATCH\n    at fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)\n    at bad (file:///Users/xiaobaimac/Developer/story-production-workbench/src/production.mjs:19:15)\n    at generationOutput (file:///Users/xiaobaimac/Developer/story-production-workbench/src/production.mjs:168:649)\n    at validateGenerationOutputFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/production.mjs:179:84)\n    at validateProductionFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/production.mjs:131:270)\n    at validateFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:149:3)\n    at createBackup (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:334:53)\n    at file:///Users/xiaobaimac/Developer/story-production-workbench/tmp/u2/p3c/control/intelligent-review-rebind.mjs:17:6",
+  "generationState": "complete",
+  "externalCalls": 0,
+  "syntheticModelCalls": 1
+}

@@ -1,0 +1,124 @@
+{
+  "browserHistory": [
+    {
+      "path": "tmp/u2/p3c/b1/results.json",
+      "sha256": "41a19fb5cea2f5ed44979ae295b99ac9214ab593e9725fb3820f48d8378e5f78",
+      "ok": false,
+      "stableTarget": false,
+      "gates": 13,
+      "stage": null
+    },
+    {
+      "path": "tmp/u2/p3c/b2/results.json",
+      "sha256": "a74a3baea8105f43c6ab38b850b9583ce1fbaceb8e87e982f460de6224e15741",
+      "ok": false,
+      "stableTarget": true,
+      "gates": 10,
+      "stage": "two-episode local repair"
+    },
+    {
+      "path": "tmp/u2/p3c/b3/results.json",
+      "sha256": "0301c98abdc19475cf11ae028fb019f55d61da458b0a587e8d80fe1d3ab366d6",
+      "ok": true,
+      "stableTarget": true,
+      "gates": 15,
+      "stage": null
+    },
+    {
+      "path": "tmp/u2/p3c/b4/results.json",
+      "sha256": "d9bcfa2653aa34fd8084358b819e10bbe6bc8c461cb7a96ef271e8b502991b2e",
+      "ok": false,
+      "stableTarget": true,
+      "gates": 4,
+      "stage": "independent human review cancel then confirm"
+    },
+    {
+      "path": "tmp/u2/p3c/b5/results.json",
+      "sha256": "9d91dd398cd1a70ca0d6d77f9c816532e20567b8b496d2419526995579a06788",
+      "ok": false,
+      "stableTarget": true,
+      "gates": 16,
+      "stage": "older running host keeps writing available when new production module is unavailable"
+    },
+    {
+      "path": "tmp/u2/p3c/b6/results.json",
+      "sha256": "64aa7de7d1329cd6d38dd436530320e4e6f246665595eb9e74fbaafe6373b321",
+      "ok": true,
+      "stableTarget": true,
+      "gates": 18,
+      "stage": null
+    },
+    {
+      "path": "tmp/u2/p3c/b7/results.json",
+      "sha256": "976997ce52991a1f5cd7b8122c0556e0d4b5e1129f472f64c2f815a9b2608942",
+      "ok": true,
+      "stableTarget": true,
+      "gates": 18,
+      "stage": null
+    },
+    {
+      "path": "tmp/u2/p3c/b8/results.json",
+      "sha256": "2c11a05ef2c757f2ee6d56814cbb1ca5574bf0ca3796c849a4787a8c4cfb0782",
+      "ok": false,
+      "stableTarget": true,
+      "gates": 9,
+      "stage": "request never accepted can be stopped without blocking further editing"
+    },
+    {
+      "path": "tmp/u2/p3c/b9/results.json",
+      "sha256": "1869c2368799ea856718560f911b769ffe0a7aa2f16360a846626cb0a07ae234",
+      "ok": true,
+      "stableTarget": true,
+      "gates": 19,
+      "stage": null
+    },
+    {
+      "path": "tmp/u2/p3c/b10/results.json",
+      "sha256": "119c0c3ed94bbef9911b2260a7a40688182952ad6fa07b2ae072093fbe528f00",
+      "ok": false,
+      "stableTarget": true,
+      "gates": 9,
+      "stage": "request never accepted can be stopped without blocking further editing"
+    },
+    {
+      "path": "tmp/u2/p3c/b11/results.json",
+      "sha256": "dce50218633fe39e630d745be1d686b0d654aabcb2a072abca59bdfac63a7a2a",
+      "ok": true,
+      "stableTarget": true,
+      "gates": 19,
+      "stage": null
+    }
+  ],
+  "restores": [
+    {
+      "path": "tmp/u2/p3c/r1/results.json",
+      "sha256": "51da49ef693aadd79f6502e597079fcbbe7854559d45687488b0c73ee671c3c3",
+      "ok": false,
+      "scenarios": 0
+    },
+    {
+      "path": "tmp/u2/p3c/r2/results.json",
+      "sha256": "e0f6115d80d336d8d33556c0cc6a7d6c186d4507486414d15d6c1aa9eea1affd",
+      "ok": true,
+      "scenarios": 4
+    },
+    {
+      "path": "tmp/u2/p3c/r3/results.json",
+      "sha256": "f499ee957dab88f31109a50591b9b2b792785abc2a016fc29ca24a8179252426",
+      "ok": true,
+      "scenarios": 4
+    },
+    {
+      "path": "tmp/u2/p3c/r4/results.json",
+      "sha256": "f1a3ef6d489f899107924215d3b8a7d7bf1b5d3e6f5fe763c745785fb3eea6d9",
+      "ok": true,
+      "scenarios": 4
+    },
+    {
+      "path": "tmp/u2/p3c/r5/results.json",
+      "sha256": "349af4605f8f81a02ad0c9680c412f9c30b7e462420512b3798fd448585fec58",
+      "ok": true,
+      "scenarios": 4
+    }
+  ]
+}

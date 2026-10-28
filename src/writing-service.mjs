@@ -16,8 +16,8 @@ function policyFor(run){return run.events.find(e=>e.kind==='createExecutionRun')
 // Member application service. Transport supplies a trusted member entry;
 // only the composition root can install a runtime. No worker starts on construct.
 export function createWritingService({core,runtime,start=startControlledWriting}){
-  const active=new Map();let closed=false;
-  const coordinator=createCreationCoordinator({core,runtime,recoverAndRead:(e,objectId,runId)=>invoke('recoverWriting',{projectId:e.projectId,objectId,runId},e),startAndWait:async(e,objectId,runId)=>{await invoke('startWriting',{projectId:e.projectId,objectId,runId},e);await active.get(runId)?.completion;}});
+  const active=new Map();let closed=false;let creationProgress=async()=>{};
+  const coordinator=createCreationCoordinator({core,runtime,onProgress:(e,planId,a)=>creationProgress(e,planId,a),recoverAndRead:(e,objectId,runId)=>invoke('recoverWriting',{projectId:e.projectId,objectId,runId},e),startAndWait:async(e,objectId,runId)=>{await invoke('startWriting',{projectId:e.projectId,objectId,runId},e);await active.get(runId)?.completion;}});
   const query=(projectId,type,p={})=>core.query({projectId,type,...p});
   const control=(e,type,payload,key,version)=>{
     const r=core.controlHost([{actorId:e.actorId,actions:['contract','override','authorize','revoke']}]).execute(command(e.projectId,type,payload,key,version),e.session);
@@ -139,5 +139,5 @@ export function createWritingService({core,runtime,start=startControlledWriting}
     }
     fail('NOT_FOUND');
   }
-  return Object.freeze({invoke,resumeCreations:coordinator.resume,beforeReplaceCreation:coordinator.beforeReplace,close:async()=>{closed=true;coordinator.stop();const handles=await Promise.all([...active.values()].map(h=>h.pending??h));handles.forEach(h=>h.cancel?.());await Promise.allSettled(handles.map(h=>h.completion));await coordinator.close();}});
+  return Object.freeze({invoke,onCreationProgress(listener){creationProgress=listener;},configuration:async()=>({accounts:runtime?.catalog?await runtime.catalog():null,executor:runtime?.executor??null,enabled:!!runtime}),resumeCreations:coordinator.resume,beforeReplaceCreation:coordinator.beforeReplace,close:async()=>{closed=true;coordinator.stop();const handles=await Promise.all([...active.values()].map(h=>h.pending??h));handles.forEach(h=>h.cancel?.());await Promise.allSettled(handles.map(h=>h.completion));await coordinator.close();}});
 }

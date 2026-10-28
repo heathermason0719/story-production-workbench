@@ -1,0 +1,15 @@
+{
+  "command": "python3 -B docs/evidence/verify.py",
+  "exitCode": 1,
+  "passed": false,
+  "errorCount": 142,
+  "errorKinds": {
+    "source_changed": 7,
+    "source_inventory_mismatch": 129,
+    "broken_link": 6
+  },
+  "sourceFiles": 249,
+  "localMarkdownLinksChecked": 1755,
+  "rawResultSha256": "ace54f316e09e8c5f185dd78d349e291f08a3cf25db1599afb298bdfb5b4072c",
+  "scope": "136 historical donor snapshot/inventory differences and 6 known historical local links; no new broken links. No donor or historical cleanup."
+}

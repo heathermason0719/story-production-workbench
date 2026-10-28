@@ -1,0 +1,11 @@
+{
+  "statusAfterExecutorFinished": "running",
+  "reason": "正在为选定剧本设计镜头与声音，完成后会自动保存。",
+  "code": null,
+  "blocks": [],
+  "syntheticCalls": 1,
+  "avPlans": 0,
+  "attemptStatus": "submitted",
+  "hasObservedReturn": true,
+  "externalCalls": 0
+}

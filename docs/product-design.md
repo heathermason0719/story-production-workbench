@@ -16,6 +16,22 @@
 
 ## 统一工作台功能接入地图
 
+### P3c 制作区与参考产品的对应
+
+本阶段按2026-10-28用户裁决执行：后端保留映间现有合理架构；前端以参考产品的布局、按钮、功能组织和完整操作流程为主要依据，能直接复用的保留，不能直接复用的重新实现并尽量体验一致。实现成本不作为简化必要产品能力的理由。这个原则只约束当前已授权页面，不把未接入的全部媒体生产扩为本包；短片、人工/自动推进、准确来源和独立人审仍按本项目合同提供。
+
+| 参考实现与产品行为 | P3c 原工作台中的对应 | 必须重新实现的边界 |
+|---|---|---|
+| W `views/workbench.js` 的常驻外壳、中心模块和侧栏；`versioned-module.js` 的版本操作 | 现有 `/studio` 的制作页签；保留左侧项目文件、右侧助手和折叠状态，选稿与方案历史有可读名称 | 状态更新不能销毁输入与焦点；正文不放浏览器持久偏好；历史按准确修订读取 |
+| V `renderEpisodeDetail` 的分集工具栏、场次与镜头清单 | 先选准确版本及场次范围；短片显示全片、连载按真实集显示，列表按场次组织 | 不以固定第1集代替零Episode短片；选范围不扩大生成授权；旧稿和旧素材不因再次整理被清空 |
+| V `_renderSceneBlock`、`renderShotRow` 与 `renderShotDetail` 的镜头行和展开编辑 | 镜头多选、展开查看原文、画面/声音/素材需求局部编辑、所选范围修复、明确保存 | 按镜头准确码点定位；重复台词逐次核对；未改镜头、方案和人工采用保留 |
+| V 人物/地点卡片及角色关联 | 同页人物地点、别名、声音身份与现有准确引用选择，来源和歧义可查看 | 同名不自动合并，不把名字变成身份；变体和具体素材仍是不同引用 |
+| W/V 的检查、版本与批量处理入口 | 覆盖检查、改编理由、准确历史、独立人工审阅；本地整理与模型生成明确区分 | 自动选用仅为本次依据；工程编号和内部状态只进入专门日志；不发未获许可的真实调用 |
+
+“生成分镜方案”放在原分集工具栏，沿选稿、范围、创作要求和模型额度确认进入；“本地整理”独立标明不调用模型。选中镜头的工具栏提供“重做选中镜头”，生成记录在同页可查看进度、停止或打开准确方案。离开页面不停止有效授权；结果返回不覆盖正在编辑的内容，机器自动选用与人的认可在页面上明确分开。
+
+制作运行栏占稳定位置，错误/加载/长提示在栏内显示，更多详情用侧面或浮层阅读。长内容、窄窗、浏览器缩放、明暗主题、侧栏开关、取消返回和反复操作属于本包验收，不能用静态截图或按钮存在替代。实际对应与证据在 `docs/evidence/p3c/` 保存，当前完成状态仍只由CURRENT和有效结果说明。
+
 ### 文稿切换与回收
 
 侧栏切稿先保存当前缓冲；新稿读取期间保留原正文和文件树，暂停旧稿输入，读完后一次替换。快速连点以最后一次选择为准；旧请求不得覆盖新稿，中文输入法组合中不切换，失败保留原稿并允许重试。助手资料全文按需读取，不为每次切稿重读整个作品的全部正文。
@@ -104,7 +120,7 @@
 | 主Agent指令、上下文选择、配置与模板（W11、W12、W13、W14、W20） | [writing-service](../src/writing-service.mjs)：`readWritingState/prepareWriting/startWriting/takeoverWriting/readWritingOutcome/recoverWriting`；[configuration](../src/writing-configuration.mjs)、[creator-bridge](../src/creator-bridge.mjs) | U2在常驻面板接已有受控写作与账号/模型选择，并按A27新增同库单助手连续讨论；人格/提示模板管理未产品化。保留Codex原生工具循环，不搬Claude/Gemini spawn、tmux或旧会话存储 |
 | AI评审、报告、多轮讨论/评审会、参考学习（W08、W09） | [W评审](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/review-engine.js)、[W讨论](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/deliberation-team.js)；主仓[候选](../src/candidates.mjs)与[人审](../src/review.mjs)仅为基础 | U2讨论与生成分离；当前可按明确工作安排执行准确检查、局部返修及复查，问题可回查原稿或人工保留待处理。固定多Agent会议、参考学习和CRR不作前置。AI意见不签人审，参考重复评审不冒称交叉质询 |
 | 自动流程、按集分段、运行反馈（W06、W07、W10、W19） | [execution](../src/execution.mjs)、[control](../src/control.mjs)、[navigation](../src/workspace-navigation.mjs)；W的[workflow](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/workflow-engine.js) | 当前由原助手及受信协调器组织有界计划，从简报/总纲到新分集大纲和对应剧本，准确交接并支持接手再委派。范围内可自动选用中间候选，人的认可独立；不能以前端循环或maxIterations代替此项 |
-| 剧本行/场、拆镜、原文覆盖、转换保真（W17、W18；V07） | [shots](../src/shots.mjs)、[audiovisual](../src/audiovisual.mjs)、[AV browse](../src/workspace-av-browse.mjs)：`/api/av-browse`；参考有注册表/切集/逐集JSON及局部修复实做 | P3c承接准确剧本到注册/场次/Shot/AV提案、严格覆盖及局部修复；人工现成稿可直接输入。P3c/P4须接通获准未人审成果的制作输入，当前采用前置不能冒称已支持；跨稿同镜等按用例补合同，不以JSON或文字分镜冒充可制作镜头 |
+| 剧本行/场、拆镜、原文覆盖、转换保真（W17、W18；V07） | [production-draft](../src/production-draft.mjs)、[production-service](../src/production-service.mjs)、[制作页](../web/studio-production.js)组合原Shot/AV；原`/api/av-browse`继续读取准确关系 | 统一制作页提供准确剧本/片段选择、场次镜头与声音、覆盖/改编、局部修改、历史及独立人审。人工稿与当前自动成果均可智能生成或本地整理，模型结果自动保存为可编辑方案；可只重做选中镜头，保留其他内容。动作人物与视听质量仍需创作者核对。P4另接获准未人审输入的生产资格，当前不以文字或JSON冒充媒体生成 |
 | 人物、地点、道具、造型、主图/图库、引用与缺素材（V09、V10） | [audiovisual](../src/audiovisual.mjs)、[workspace-av](../src/workspace-av.mjs)、[materials](../src/workspace-materials.mjs) | Character/Location/Variant/VoiceProfile及准确引用有基础；完整Prop、别名、设定册/通用图库和自动关联待建。U后续制作/素材面；同名不自动合并 |
 | 镜头prompt、参考拼装、omni/FCFE首尾帧及转场批次（V08、V11、V18） | [AV](../src/audiovisual.mjs)、[image](../src/media.mjs)、[video](../src/video.mjs)；V `renderFcfeSlot/renderBatchMenu` | 已有版本化需求、冻结目标和局部批次；FCFE/多策略/转场依赖编排待建。U后续按需接，不由现有普通text-to-video冒充全策略 |
 | 图片上传/生成、多候选、挑选与局部替换（V12、V16） | [workspace-images](../src/workspace-images.mjs)：`/api/image-state`、`/api/image-import`；[OpenAI adapter](../src/openai-image-adapter.mjs) | 现有PNG接收与真实图片作品链成立；普通生成固定fake，原P4a-08 provider资格pending。U后续同屏比较/人审；通用格式和图像编辑待补 |

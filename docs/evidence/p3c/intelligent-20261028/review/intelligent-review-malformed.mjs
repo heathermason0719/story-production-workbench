@@ -1,0 +1,12 @@
+import {writeFileSync} from 'node:fs';
+import {setup} from '../../../../tests/p0b-support.mjs';
+import {newId} from '../../../../src/contracts.mjs';
+import {createWorkspaceApplication} from '../../../../src/workspace-application.mjs';
+import {createWritingService} from '../../../../src/writing-service.mjs';
+import {naturalScript,syntheticExecutor,syntheticStart,cinematicProposal} from '../../../../tests/production-generation-support.mjs';
+const cleanups=[],s=setup({after:f=>cleanups.push(f)},'tmp/u2/p3c/control'),session=s.core.openReviewSession(s.projectId,s.members[0].actorId),entry={actorId:s.members[0].actorId,projectId:s.projectId,branchId:s.branch,session,members:s.members,actions:['edit','organize','createWriting','controlAgent','executeAgent','approveRevision','adoptRevision']},records=[];
+const writing=createWritingService({core:s.core,runtime:{executor:syntheticExecutor},start:syntheticStart({records,holds:new Map(),proposal:(source,text)=>({...cinematicProposal(source,text),shots:[null]})})}),app=createWorkspaceApplication({core:s.core,writingService:writing,reviewHost:()=>s.core}),context=app.createContext({actorId:entry.actorId,entries:new Map([[s.projectId,entry]])}),call=(method,input={})=>app.invoke(context,{version:'workbench/writing/v1',method,input:{projectId:s.projectId,...input}}),report={};
+try{
+ const d=s.core.execute(s.command('createDocument',{name:'合成短片',purpose:'script',episodeId:null})).objectId,r=s.revision(d,naturalScript),request={commandId:newId(),title:'合成镜头',instruction:'保留所有对白并设计镜头',sources:[{objectId:d,revisionId:r.revisionId}],selection:null,maxCalls:1,expiresAt:null};
+ await call('startProductionGeneration',request);await writing.close();const read=await call('readProductionGeneration',{commandId:request.commandId});report.statusAfterExecutorFinished=read.status;report.reason=read.reason;report.code=read.code??null;const plan=await call('readCreationPlan',{planId:read.planId});report.blocks=plan.delivery.blocks;report.syntheticCalls=records.length;report.avPlans=s.query('avPlans',{branchId:s.branch}).length;const run=s.query('executionRun',{runId:s.query('executionRuns')[0].runId});report.attemptStatus=run.workItems[0].attempts[0].runtime.status;report.hasObservedReturn=!!run.workItems[0].attempts[0].runtime.observation;report.externalCalls=0;
+}finally{await writing.close();app.close();for(const f of cleanups.reverse())f();writeFileSync('tmp/u2/p3c/control/intelligent-review-malformed.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));}

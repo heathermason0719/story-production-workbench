@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "realModelCalls": 0,
+  "reason": "Checks frozen start before candidate binding, covering completed, stopped and invalid returns independently of random row order",
+  "cases": [
+    {
+      "format": "short",
+      "requestId": "47e138c8-26ad-45d0-89d3-650dbe6be069",
+      "changedFrozenAllowanceRejected": true
+    },
+    {
+      "format": "short",
+      "requestId": "506bb503-f92f-4c08-b1eb-01756af2b5ac",
+      "changedFrozenAllowanceRejected": true
+    },
+    {
+      "format": "short",
+      "requestId": "6988dcf5-15a6-4d55-aae5-6c1ba0f64f25",
+      "changedFrozenAllowanceRejected": true
+    },
+    {
+      "format": "short",
+      "requestId": "e9db5d14-ea43-4f87-a285-d801427a20a0",
+      "changedFrozenAllowanceRejected": true
+    },
+    {
+      "format": "serial",
+      "requestId": "79738fdc-85c3-435f-82b0-e8487beb4f4a",
+      "changedFrozenAllowanceRejected": true
+    },
+    {
+      "format": "serial",
+      "requestId": "7f0fdd4e-fbcb-49bb-9b51-a8bf02b6d842",
+      "changedFrozenAllowanceRejected": true
+    }
+  ]
+}

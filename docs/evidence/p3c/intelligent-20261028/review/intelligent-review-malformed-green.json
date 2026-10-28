@@ -1,0 +1,22 @@
+{
+  "statusAfterExecutorFinished": "blocked",
+  "reason": "模型返回的方案结构不完整，未登记为完成方案。请查看生成记录。",
+  "code": "PRODUCTION_MODEL_INVALID",
+  "blocks": [
+    {
+      "authorizationId": "b5fd76e5-1968-4a8d-8243-f03534d03fa7",
+      "code": "PRODUCTION_MODEL_INVALID",
+      "details": {},
+      "planVersionId": "ce01cde9-c57c-41a1-810c-841da3d5267f",
+      "runId": "713c627f-5c61-462b-8d73-4d7bc382b26d",
+      "schema": "creation-block/v1",
+      "targetId": "piece-1"
+    }
+  ],
+  "syntheticCalls": 1,
+  "avPlans": 0,
+  "attemptStatus": "submitted",
+  "hasObservedReturn": true,
+  "externalCalls": 0,
+  "ok": true
+}

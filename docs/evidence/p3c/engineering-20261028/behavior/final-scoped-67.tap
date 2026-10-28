@@ -1,0 +1,414 @@
+TAP version 13
+# Subtest: local preparation preserves exact Unicode dialogue occurrences, sound and zero-Episode scope
+ok 1 - local preparation preserves exact Unicode dialogue occurrences, sound and zero-Episode scope
+  ---
+  duration_ms: 6.508479
+  type: 'test'
+  ...
+# Subtest: two episodes retain distinct same-name identities and original automatic selection metadata
+ok 2 - two episodes retain distinct same-name identities and original automatic selection metadata
+  ---
+  duration_ms: 1.989091
+  type: 'test'
+  ...
+# Subtest: explicit aliases in one source join speaker references without guessing identities across sources
+ok 3 - explicit aliases in one source join speaker references without guessing identities across sources
+  ---
+  duration_ms: 0.795607
+  type: 'test'
+  ...
+# Subtest: scene selection stays inside the selected exact range and carries complete scoped sources
+ok 4 - scene selection stays inside the selected exact range and carries complete scoped sources
+  ---
+  duration_ms: 0.442354
+  type: 'test'
+  ...
+# Subtest: independent inspection detects omitted action even when draft diagnostics falsely claim success
+ok 5 - independent inspection detects omitted action even when draft diagnostics falsely claim success
+  ---
+  duration_ms: 1.044845
+  type: 'test'
+  ...
+# Subtest: duplicate or reordered source coverage cannot pass by concatenating normalized dialogue
+ok 6 - duplicate or reordered source coverage cannot pass by concatenating normalized dialogue
+  ---
+  duration_ms: 0.924775
+  type: 'test'
+  ...
+# Subtest: repeated dialogue requires each source occurrence and the correct speaker
+ok 7 - repeated dialogue requires each source occurrence and the correct speaker
+  ---
+  duration_ms: 1.662874
+  type: 'test'
+  ...
+# Subtest: forged source identity, quote and cross-scope ranges are diagnosed separately
+ok 8 - forged source identity, quote and cross-scope ranges are diagnosed separately
+  ---
+  duration_ms: 1.051485
+  type: 'test'
+  ...
+# Subtest: wrong or mixed episode headings block conversion rather than assigning another episode
+ok 9 - wrong or mixed episode headings block conversion rather than assigning another episode
+  ---
+  duration_ms: 0.574559
+  type: 'test'
+  ...
+# Subtest: changed visual description requires a bounded adaptation reason and remains visible
+ok 10 - changed visual description requires a bounded adaptation reason and remains visible
+  ---
+  duration_ms: 0.621257
+  type: 'test'
+  ...
+# Subtest: an explicitly omitted source span is reported as adapted, not silently counted as covered
+ok 11 - an explicitly omitted source span is reported as adapted, not silently counted as covered
+  ---
+  duration_ms: 0.429958
+  type: 'test'
+  ...
+# Subtest: empty adaptation reasons and unused or invalid entity references fail without losing source diagnostics
+ok 12 - empty adaptation reasons and unused or invalid entity references fail without losing source diagnostics
+  ---
+  duration_ms: 1.00787
+  type: 'test'
+  ...
+# Subtest: known narrative and nonverbal sound labels are not mistaken for character names
+ok 13 - known narrative and nonverbal sound labels are not mistaken for character names
+  ---
+  duration_ms: 0.258416
+  type: 'test'
+  ...
+# Subtest: preparation is deterministic and does not truncate a source exceeding AV limits
+ok 14 - preparation is deterministic and does not truncate a source exceeding AV limits
+  ---
+  duration_ms: 2.518504
+  type: 'test'
+  ...
+# Subtest: malformed source or draft returns structured diagnostic and cannot crash the inspector
+ok 15 - malformed source or draft returns structured diagnostic and cannot crash the inspector
+  ---
+  duration_ms: 0.47215
+  type: 'test'
+  ...
+# Subtest: a shared alias does not silently choose the last declared character
+ok 16 - a shared alias does not silently choose the last declared character
+  ---
+  duration_ms: 0.291297
+  type: 'test'
+  ...
+# Subtest: plain declared cast and repeated alias declarations preserve every explicit identity
+ok 17 - plain declared cast and repeated alias declarations preserve every explicit identity
+  ---
+  duration_ms: 0.253725
+  type: 'test'
+  ...
+# Subtest: exact adapted speaker reassignment is visible while the original dialogue quote remains immutable
+ok 18 - exact adapted speaker reassignment is visible while the original dialogue quote remains immutable
+  ---
+  duration_ms: 0.252775
+  type: 'test'
+  ...
+# Subtest: merged shots and an explicitly reordered scene retain complete original occurrence coverage
+ok 19 - merged shots and an explicitly reordered scene retain complete original occurrence coverage
+  ---
+  duration_ms: 0.393301
+  type: 'test'
+  ...
+# Subtest: Markdown whole-line emphasis is not spoken aloud but source offsets still select exact words
+ok 20 - Markdown whole-line emphasis is not spoken aloud but source offsets still select exact words
+  ---
+  duration_ms: 0.281709
+  type: 'test'
+  ...
+# Subtest: opening title and cast remain source metadata, not scenes or media demands
+ok 21 - opening title and cast remain source metadata, not scenes or media demands
+  ---
+  duration_ms: 0.353157
+  type: 'test'
+  ...
+# Subtest: nested malformed scene, entity, cue and reference shapes produce diagnostics without throwing
+ok 22 - nested malformed scene, entity, cue and reference shapes produce diagnostics without throwing
+  ---
+  duration_ms: 10.937591
+  type: 'test'
+  ...
+# Subtest: audio demands explicitly target one sound cue and cannot pass as a silent shot-level demand
+ok 23 - audio demands explicitly target one sound cue and cannot pass as a silent shot-level demand
+  ---
+  duration_ms: 1.364318
+  type: 'test'
+  ...
+# Subtest: dropping or merging a source scene boundary requires an explicit bounded adaptation
+ok 24 - dropping or merging a source scene boundary requires an explicit bounded adaptation
+  ---
+  duration_ms: 0.432055
+  type: 'test'
+  ...
+# (node:38221) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: preview is read-only and save registers original Shot/AV with exact repeated dialogue and independent review
+ok 25 - preview is read-only and save registers original Shot/AV with exact repeated dialogue and independent review
+  ---
+  duration_ms: 191.511261
+  type: 'test'
+  ...
+# Subtest: two-episode local repair retains untouched plan and its exact revision, rejects stale version
+ok 26 - two-episode local repair retains untouched plan and its exact revision, rejects stale version
+  ---
+  duration_ms: 313.762967
+  type: 'test'
+  ...
+# Subtest: partial save resumes the original key after reopening, without duplicated objects or forged human review
+ok 27 - partial save resumes the original key after reopening, without duplicated objects or forged human review
+  ---
+  duration_ms: 134.239877
+  type: 'test'
+  ...
+# Subtest: backup restores the same production facts and bytes then permits a new local repair
+ok 28 - backup restores the same production facts and bytes then permits a new local repair
+  ---
+  duration_ms: 298.601025
+  type: 'test'
+  ...
+# Subtest: source labels preserve accurate renamed versions and selection preview detects reorganization before writing
+ok 29 - source labels preserve accurate renamed versions and selection preview detects reorganization before writing
+  ---
+  duration_ms: 77.548246
+  type: 'test'
+  ...
+# Subtest: accepted partial conversion continues exact frozen old scope after source reorganization; ordinary Shot stays strict
+ok 30 - accepted partial conversion continues exact frozen old scope after source reorganization; ordinary Shot stays strict
+  ---
+  duration_ms: 315.925956
+  type: 'test'
+  ...
+# Subtest: pending conversion cannot expand scope, switch key or continue after permission revocation
+ok 31 - pending conversion cannot expand scope, switch key or continue after permission revocation
+  ---
+  duration_ms: 134.401647
+  type: 'test'
+  ...
+# Subtest: current human task binding is frozen, later replacement does not rewrite handoff and stale preview is rejected
+ok 32 - current human task binding is frozen, later replacement does not rewrite handoff and stale preview is rejected
+  ---
+  duration_ms: 174.248423
+  type: 'test'
+  ...
+# Subtest: same-name characters across sources stay separate until explicitly mapped to one accurate reference
+ok 33 - same-name characters across sources stay separate until explicitly mapped to one accurate reference
+  ---
+  duration_ms: 280.951435
+  type: 'test'
+  ...
+# Subtest: typed namespace, exact Shot origin and backup closure reject fabricated, missing and tampered links
+ok 34 - typed namespace, exact Shot origin and backup closure reject fabricated, missing and tampered links
+  ---
+  duration_ms: 111.788959
+  type: 'test'
+  ...
+# Subtest: authorized automatic script output enters complete local production flow without fabricated adoption or a new model call
+ok 35 - authorized automatic script output enters complete local production flow without fabricated adoption or a new model call
+  ---
+  duration_ms: 556.775831
+  type: 'test'
+  ...
+# Subtest: explicit manual audio links survive shot splitting and prepare through original adopted audio basis
+ok 36 - explicit manual audio links survive shot splitting and prepare through original adopted audio basis
+  ---
+  duration_ms: 681.246812
+  type: 'test'
+  ...
+# Subtest: audio links to absent or another shot cue fail before request recording
+ok 37 - audio links to absent or another shot cue fail before request recording
+  ---
+  duration_ms: 60.321692
+  type: 'test'
+  ...
+# Subtest: explicitly stopping a conflicted partial revision preserves outside AV edits and permits a fresh separate plan
+ok 38 - explicitly stopping a conflicted partial revision preserves outside AV edits and permits a fresh separate plan
+  ---
+  duration_ms: 887.396356
+  type: 'test'
+  ...
+# Subtest: only the original currently permitted editor can stop an unfinished production request
+ok 39 - only the original currently permitted editor can stop an unfinished production request
+  ---
+  duration_ms: 66.365409
+  type: 'test'
+  ...
+# Subtest: a legitimate AV draft version is frozen as the outside head and remains independently restorable
+ok 40 - a legitimate AV draft version is frozen as the outside head and remains independently restorable
+  ---
+  duration_ms: 466.894721
+  type: 'test'
+  ...
+# Subtest: source lines keep Unicode codepoint boundaries and do not mutate source text
+ok 41 - source lines keep Unicode codepoint boundaries and do not mutate source text
+  ---
+  duration_ms: 1.551326
+  type: 'test'
+  ...
+# Subtest: explicit source selection replaces only the same document and retains separate episodes
+ok 42 - explicit source selection replaces only the same document and retains separate episodes
+  ---
+  duration_ms: 0.27552
+  type: 'test'
+  ...
+# Subtest: remapping a character clears only its dependent voices and leaves the original draft intact
+ok 43 - remapping a character clears only its dependent voices and leaves the original draft intact
+  ---
+  duration_ms: 0.221171
+  type: 'test'
+  ...
+# Subtest: late loads never overwrite local editing and stale tickets cannot replace an opened version
+ok 44 - late loads never overwrite local editing and stale tickets cannot replace an opened version
+  ---
+  duration_ms: 0.213184
+  type: 'test'
+  ...
+# Subtest: uncertain save freezes the original request and successful acknowledgement keeps edits made later
+ok 45 - uncertain save freezes the original request and successful acknowledgement keeps edits made later
+  ---
+  duration_ms: 0.247997
+  type: 'test'
+  ...
+# Subtest: a split partitions exact source and dialogue without splitting a spoken occurrence
+ok 46 - a split partitions exact source and dialogue without splitting a spoken occurrence
+  ---
+  duration_ms: 0.560601
+  type: 'test'
+  ...
+# Subtest: merge refuses cross-scene or noncontiguous scope and restores exact consecutive original text
+ok 47 - merge refuses cross-scene or noncontiguous scope and restores exact consecutive original text
+  ---
+  duration_ms: 0.365791
+  type: 'test'
+  ...
+# Subtest: merge accepts real parser newline gaps but rejects omitted substantive text
+ok 48 - merge accepts real parser newline gaps but rejects omitted substantive text
+  ---
+  duration_ms: 0.154452
+  type: 'test'
+  ...
+# Subtest: split and merge keep human visual descriptions instead of restoring over them
+ok 49 - split and merge keep human visual descriptions instead of restoring over them
+  ---
+  duration_ms: 0.24412
+  type: 'test'
+  ...
+# Subtest: reordering records explicit adaptation and stays inside one scene
+ok 50 - reordering records explicit adaptation and stays inside one scene
+  ---
+  duration_ms: 0.320425
+  type: 'test'
+  ...
+# Subtest: merge and split retain each repeated dialogue audio requirement on exactly its intended cue
+ok 51 - merge and split retain each repeated dialogue audio requirement on exactly its intended cue
+  ---
+  duration_ms: 0.446455
+  type: 'test'
+  ...
+# Subtest: final review renders only the decoded exact AV target, including real shot cue and requirement text
+ok 52 - final review renders only the decoded exact AV target, including real shot cue and requirement text
+  ---
+  duration_ms: 0.284839
+  type: 'test'
+  ...
+# Subtest: wrong-version malformed or unrelated review bodies fail closed without draft fallback
+ok 53 - wrong-version malformed or unrelated review bodies fail closed without draft fallback
+  ---
+  duration_ms: 0.176894
+  type: 'test'
+  ...
+# Subtest: splitting refuses unassigned audio without dropping unfinished human demands
+ok 54 - splitting refuses unassigned audio without dropping unfinished human demands
+  ---
+  duration_ms: 0.149947
+  type: 'test'
+  ...
+# Subtest: confirmed cancellation clears only the frozen request and preserves edits for an explicitly new save
+ok 55 - confirmed cancellation clears only the frozen request and preserves edits for an explicitly new save
+  ---
+  duration_ms: 0.121266
+  type: 'test'
+  ...
+# Subtest: two tabs retain their own pending request and never apply another request cancellation
+ok 56 - two tabs retain their own pending request and never apply another request cancellation
+  ---
+  duration_ms: 0.267092
+  type: 'test'
+  ...
+# Subtest: clearing a completed production request uses the shared client conditional replacement
+ok 57 - clearing a completed production request uses the shared client conditional replacement
+  ---
+  duration_ms: 0.087181
+  type: 'test'
+  ...
+# Subtest: a second tab stopping its request cannot erase another not-yet-sent cancellation intent
+ok 58 - a second tab stopping its request cannot erase another not-yet-sent cancellation intent
+  ---
+  duration_ms: 0.152888
+  type: 'test'
+  ...
+# Subtest: lost retain reply replays original command and input across remount, isolated by actor
+ok 59 - lost retain reply replays original command and input across remount, isolated by actor
+  ---
+  duration_ms: 1.856379
+  type: 'test'
+  ...
+# Subtest: draft buffer shares the existing actor project object direction key and failed navigation preserves text
+ok 60 - draft buffer shares the existing actor project object direction key and failed navigation preserves text
+  ---
+  duration_ms: 2.601319
+  type: 'test'
+  ...
+# Subtest: late save completion cannot replace a new object or clear later human edits
+ok 61 - late save completion cannot replace a new object or clear later human edits
+  ---
+  duration_ms: 0.166371
+  type: 'test'
+  ...
+# Subtest: an uncertain draft request is reconciled before sending newer text
+ok 62 - an uncertain draft request is reconciled before sending newer text
+  ---
+  duration_ms: 0.234142
+  type: 'test'
+  ...
+# Subtest: explicit material revisions and exclusions survive catalog changes and remounts
+ok 63 - explicit material revisions and exclusions survive catalog changes and remounts
+  ---
+  duration_ms: 0.226769
+  type: 'test'
+  ...
+# Subtest: an older client response cannot erase a newer pending request after session reentry
+ok 64 - an older client response cannot erase a newer pending request after session reentry
+  ---
+  duration_ms: 0.155159
+  type: 'test'
+  ...
+# Subtest: leaving a clean draft does not manufacture a recovery buffer that shadows later server edits
+ok 65 - leaving a clean draft does not manufacture a recovery buffer that shadows later server edits
+  ---
+  duration_ms: 0.179346
+  type: 'test'
+  ...
+# Subtest: a completed save preserves another surface newer unsent buffer
+ok 66 - a completed save preserves another surface newer unsent buffer
+  ---
+  duration_ms: 0.163603
+  type: 'test'
+  ...
+# Subtest: source-only edits survive lost save and later choices without pairing old text with new sources
+ok 67 - source-only edits survive lost save and later choices without pairing old text with new sources
+  ---
+  duration_ms: 0.507959
+  type: 'test'
+  ...
+1..67
+# tests 67
+# suites 0
+# pass 67
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4970.962509

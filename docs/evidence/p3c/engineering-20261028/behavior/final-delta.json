@@ -1,0 +1,21 @@
+{
+  "fullSuitePassed": 1010,
+  "delta": [
+    {
+      "path": "web/studio-production.js",
+      "before": "10b93587113b3b6b3beb2c739598a12cf046dc905edcad9a198fd75b83a69e90",
+      "after": "a74e5ad9832a03b045b0a5ebf6c78e93b40b335e0c6ecf3aa58b9c937c31068e"
+    },
+    {
+      "path": "tests/studio-production.test.mjs",
+      "before": "5e7643ed6a4298bea8b5c243da897a941e074cfae9742b71f0717c0b0cfba06e",
+      "after": "e3927bdc2bdc57e31d1d0507c5ecc58020820c0e944c4d32ef7fb155a6f1d834"
+    }
+  ],
+  "finalVerification": {
+    "scopedPassed": 67,
+    "browserPassed": 19,
+    "isolatedRestoresPassed": 4
+  },
+  "interpretation": "The 1010-test run remains bound to full-target.json. Only these two files changed afterward; current affected behavior and complete stage browser/recovery have fresh evidence."
+}

@@ -1,0 +1,19 @@
+{
+  "base": "490ec0b96f65179fb03190e5dedc478734ed2a41",
+  "files": {
+    "src/production-draft.mjs": "6ebcf18832da35bf03caa1c7b725f5e579dafa9dee2b27943432b7377c1f7f9d",
+    "src/production-service.mjs": "b5843a9c9d03658ad25e1d4bb82169c8ee3c503cd140bbf6bd425073a3059990",
+    "src/production.mjs": "1d4938b8423b1775e4a16fc625a5204e6d04c4a4b4a4343b0cc032262a988058",
+    "src/core.mjs": "f9e0bee9f312c703d627fd0db76917aef8e3346fbf08f73be9ef48acbf8a66d8",
+    "src/backup.mjs": "b73ed5472b7e9b024938150d6fbd45a3f9f63f5d67e6ed181d4633e6a1d067ed",
+    "src/creation-plan.mjs": "d1f40009aea481907d3c508b020c5049dcb035256da09e7b144078564887fd44",
+    "src/shots.mjs": "c707c2da7e82f7ff995ce8a423e006d1a30e172f5e43e42bcbeb5f9cba622ec6",
+    "src/workspace-application.mjs": "75670cbafcfcc8198a1883558c6cd7560ad0ca9f1d00abe1f900632153340ee9",
+    "web/studio-production.js": "a74e5ad9832a03b045b0a5ebf6c78e93b40b335e0c6ecf3aa58b9c937c31068e",
+    "web/studio-production.css": "721695ee927dd0e7a441743fde2cfa78016d1f7af5d1b3b61bdd9189b4d5caba",
+    "web/studio.js": "035e7afd31cc0a2a30f7006844cf886396c3cba21ec90bba0583b4c8c57dc1ab",
+    "tests/production-draft.test.mjs": "7b57a8b0767a8ff4e949926e45b1e836f4e8c316be42ab4a5a2948357526bfbf",
+    "tests/production-service.test.mjs": "ff650df39c9dfe1d147f870c4e176578d547d8f85f332f803298745cb447524e",
+    "tests/studio-production.test.mjs": "e3927bdc2bdc57e31d1d0507c5ecc58020820c0e944c4d32ef7fb155a6f1d834"
+  }
+}

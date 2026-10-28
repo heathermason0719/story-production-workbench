@@ -1,0 +1,16 @@
+{
+  "command": "python3 -B docs/evidence/verify.py",
+  "exitCode": 1,
+  "passed": false,
+  "errorCount": 142,
+  "errorKinds": {
+    "source_changed": 7,
+    "source_inventory_mismatch": 129,
+    "broken_link": 6
+  },
+  "sameErrorsAsPreFinalDocs": true,
+  "sourceFiles": 249,
+  "localMarkdownLinksChecked": 1731,
+  "rawResultSha256": "299dad39ad4830a9deb26f914ae8436b397f0d99389d9f4e80e470fbd0118825",
+  "scope": "Historical donor inventory/metadata differences and six external historical links retained. No donor or old prototype cleanup."
+}

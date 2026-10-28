@@ -1,0 +1,10 @@
+{
+  "beforeBackup": "pass",
+  "planListed": true,
+  "attachedOrigin": "human",
+  "afterBackup": "pass",
+  "generationState": "complete",
+  "externalCalls": 0,
+  "syntheticModelCalls": 1,
+  "ok": true
+}

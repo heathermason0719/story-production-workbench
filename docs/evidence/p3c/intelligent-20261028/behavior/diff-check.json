@@ -1,0 +1,12 @@
+{
+  "stagedSourceAndDocsPassed": true,
+  "command": "git diff --cached --check -- . ':(exclude)docs/evidence/**/*.tap' ':(exclude)docs/evidence/**/*.log'",
+  "rawAllFilesExitCode": 2,
+  "rawLogOnlyExceptions": [
+    "engineering-20261028/behavior/syntax.log",
+    "engineering-20261028/review/source-red.tap",
+    "intelligent-20261028/behavior/intelligent-final-check.log",
+    "intelligent-20261028/behavior/target-state-red.tap"
+  ],
+  "reason": "Preserve original TAP and npm stdout exactly; only their trailing whitespace/EOF is excluded, not source or documents."
+}

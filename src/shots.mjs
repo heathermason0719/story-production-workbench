@@ -1,3 +1,4 @@
+import {creatorCommandId} from './controlled-creator.mjs';
 import { fail, keys, id, name, number, newId, canonical, hash } from './contracts.mjs';
 import { revision } from './revisions.mjs';
 
@@ -25,7 +26,8 @@ export function validateShotCommand(c) {
   id(c.projectId); id(c.commandId);
   if(c.type==='createShot') { if(c.expectedVersion!==null) fail('INVALID_COMMAND'); } else positive(c.expectedVersion);
   const f={createShot:['name','displayNumber','episodeId','position','source'],bindShotSource:['objectId','source'],orderShot:['objectId','position']}[c.type];
-  keys(c.payload,f,f); const p=c.payload;
+  keys(c.payload,[...f,...(c.type==='createShot'?['productionOrigin']:[])],f); const p=c.payload;
+  if(p.productionOrigin!==undefined){keys(p.productionOrigin,['requestId','shotKey'],['requestId','shotKey'],'INVALID_SHOT_SOURCE');id(p.productionOrigin.requestId);if(typeof p.productionOrigin.shotKey!=='string'||!p.productionOrigin.shotKey||p.productionOrigin.shotKey.length>500)fail('INVALID_SHOT_SOURCE');}
   if('objectId' in p) id(p.objectId);
   if('name' in p) name(p.name);
   if('displayNumber' in p) number(p.displayNumber,'INVALID_SHOT');
@@ -52,11 +54,17 @@ function checkContent(s,r) {
   if(s.end>text.length) fail('INVALID_SOURCE_RANGE');
   if(text.slice(s.start,s.end).join('')!==s.text) fail('SHOT_SOURCE_TEXT_MISMATCH');
 }
-function resolveSource(db,c,episodeId) {
+function resolveSource(db,c,episodeId,author) {
   const s=c.payload.source,d=object(db,c.projectId,s.documentId,'Document');
-  if(d.version!==s.documentVersion) fail('VERSION_CONFLICT',{currentVersion:d.version});
-  if(d.parentId!==episodeId) fail('SHOT_SOURCE_SCOPE_MISMATCH');
-  if(db.prepare('SELECT purpose FROM document_purposes WHERE object_id=?').get(s.documentId)?.purpose!=='script') fail('SHOT_SCRIPT_REQUIRED');
+  if(c.payload.productionOrigin){
+    const row=db.prepare('SELECT * FROM creation_requests WHERE id=?').get(c.payload.productionOrigin.requestId),request=row&&JSON.parse(row.intent);if(!author||row?.actor_id!==author.actorId||request?.branchId!==row.branch_id)fail('TRUSTED_PRODUCTION_ORIGIN_REQUIRED');
+    if(db.prepare("SELECT 1 FROM creation_requests WHERE json_extract(intent,'$.schema')='production-cancellation/v1' AND json_extract(intent,'$.requestId')=?").get(c.payload.productionOrigin.requestId))fail('PRODUCTION_OPERATION_CANCELLED');
+    validateProductionShotOrigin(c.payload.productionOrigin,s,episodeId,c.commandId,request);
+  }else{
+    if(d.version!==s.documentVersion) fail('VERSION_CONFLICT',{currentVersion:d.version});
+    if(d.parentId!==episodeId) fail('SHOT_SOURCE_SCOPE_MISMATCH');
+    if(db.prepare('SELECT purpose FROM document_purposes WHERE object_id=?').get(s.documentId)?.purpose!=='script') fail('SHOT_SCRIPT_REQUIRED');
+  }
   const r=revision(db,s.revisionId,s.documentId); checkContent(s,r);
   return {schema:'shot-source/v1',projectId:c.projectId,episodeId,...s};
 }
@@ -78,7 +86,7 @@ export function queryShot(db,q) {
     .filter(row=>{const s=JSON.parse(row.payload);return !q.range||(s.start<q.range.end&&q.range.start<s.end);})
     .map(row=>({objectId:row.object_id,source:JSON.parse(row.payload)}));
 }
-export function executeShot(db,c) {
+export function executeShot(db,c,author) {
   const p=c.payload; let objectId=p.objectId,episodeId;
   if(c.type==='createShot') {
     episodeId=p.episodeId;
@@ -90,13 +98,21 @@ export function executeShot(db,c) {
   }
   if(c.type!=='orderShot') {
     if(db.prepare('SELECT 1 FROM shot_sources WHERE object_id=?').get(objectId)) fail('SHOT_SOURCE_ALREADY_BOUND');
-    const source=resolveSource(db,c,episodeId);
+    const source=resolveSource(db,c,episodeId,author);
     if(c.type==='createShot') db.prepare("INSERT INTO objects VALUES (?,?,'Shot',?,?,?,1)").run(objectId,c.projectId,p.name,p.displayNumber,episodeId);
     db.prepare('INSERT INTO shot_sources VALUES (?,?,?,?)').run(objectId,source.revisionId,c.commandId,canonical(source));
   }
   if(c.type!=='createShot') db.prepare('UPDATE objects SET version=version+1 WHERE id=?').run(objectId);
   if('position' in p) db.prepare('INSERT INTO shot_positions VALUES (?,?) ON CONFLICT(object_id) DO UPDATE SET position=excluded.position').run(objectId,p.position);
-  return queryShot(db,{projectId:c.projectId,type:'shot',objectId});
+  return {...queryShot(db,{projectId:c.projectId,type:'shot',objectId}),...(p.productionOrigin?{productionOrigin:p.productionOrigin}:{})};
+}
+
+// Only the exact prepared member request can continue across later organization.
+// The receipt key pins the one source shot; ordinary/historical Shot writes keep
+// their existing current-scope checks.
+function validateProductionShotOrigin(origin,source,episodeId,commandId,request){
+  const shot=request?.draft?.shots?.find(s=>s.key===origin.shotKey),scope=request?.draft?.sources?.find(s=>s.key===shot?.sourceKey);
+  if(!['production-request/v1','production-request/v2'].includes(request?.schema)||!shot||!scope||commandId!==creatorCommandId(origin.requestId,`production:shot:${origin.shotKey}`)||scope.episodeId!==episodeId||['documentId','documentVersion','revisionId','contentHash'].some(k=>scope[k]!==source[k])||shot.start!==source.start||shot.end!==source.end)fail('PRODUCTION_SHOT_ORIGIN_MISMATCH');
 }
 
 // Historical source scope is frozen at binding time. Later document organization
@@ -125,6 +141,7 @@ export function validateShotFacts(rows,projectId,readContent) {
     if(schema!=='shot-source/v1'||sourceProject!==projectId||o?.kind!=='Shot'||o.project_id!==projectId||d?.kind!=='Document'||d.project_id!==projectId||o.parent_id!==episodeId||
       (episodeId!==null&&objects.get(episodeId)?.kind!=='Episode')||r?.object_id!==d.id||r.id!==s.revisionId||r.content_hash!==s.contentHash||
       result?.objectId!==o.id||canonical(result.source)!==canonical(s)||!['createShot','bindShotSource'].includes(event?.type)||event?.result!==receipt.result) fail('BACKUP_RELATION_MISMATCH');
+    if(result?.productionOrigin){const request=rows.creation_requests?.find(r=>r.id===result.productionOrigin.requestId);if(!request)fail('PRODUCTION_SHOT_ORIGIN_MISMATCH');validateProductionShotOrigin(result.productionOrigin,s,episodeId,row.command_id,JSON.parse(request.intent));if((rows.events.find(e=>e.command_id===request.id)?.sequence??Infinity)>=event.sequence||(rows.creation_requests??[]).some(r=>{const intent=JSON.parse(r.intent);return intent.schema==='production-cancellation/v1'&&intent.requestId===request.id&&(rows.events.find(e=>e.command_id===r.id)?.sequence??Infinity)<event.sequence;}))fail('PRODUCTION_SHOT_ORIGIN_MISMATCH');}
     if(readContent) checkContent(s,{contentHash:r.content_hash,content:readContent(r.content_hash)});
   }
 }

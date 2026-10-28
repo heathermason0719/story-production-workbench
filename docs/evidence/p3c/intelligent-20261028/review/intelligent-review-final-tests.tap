@@ -1,0 +1,384 @@
+TAP version 13
+# (node:68897) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ordinary script uses original controlled creation to generate readable cinematic proposals and automatically save Shot/AV without review
+ok 1 - ordinary script uses original controlled creation to generate readable cinematic proposals and automatically save Shot/AV without review
+  ---
+  duration_ms: 752.434524
+  type: 'test'
+  ...
+# Subtest: two selected episodes share one total allowance and selected-shot redo preserves the other episode byte for byte
+ok 2 - two selected episodes share one total allowance and selected-shot redo preserves the other episode byte for byte
+  ---
+  duration_ms: 1520.550839
+  type: 'test'
+  ...
+# Subtest: stale human edits during intelligent redo are not overwritten by late registration
+ok 3 - stale human edits during intelligent redo are not overwritten by late registration
+  ---
+  duration_ms: 1009.576672
+  type: 'test'
+  ...
+# Subtest: rejected omission never becomes a local fallback or successful production plan
+ok 4 - rejected omission never becomes a local fallback or successful production plan
+  ---
+  duration_ms: 602.179962
+  type: 'test'
+  ...
+# Subtest: request acceptance precedes deferred model resolution and stopping prevents later dispatch
+ok 5 - request acceptance precedes deferred model resolution and stopping prevents later dispatch
+  ---
+  duration_ms: 257.848095
+  type: 'test'
+  ...
+# Subtest: explicit stop rejects an in-flight result and recovery does not resend it
+ok 6 - explicit stop rejects an in-flight result and recovery does not resend it
+  ---
+  duration_ms: 670.872057
+  type: 'test'
+  ...
+# Subtest: revoked generation permission fences late output but a member retaining control can still stop
+ok 7 - revoked generation permission fences late output but a member retaining control can still stop
+  ---
+  duration_ms: 494.553465
+  type: 'test'
+  ...
+# Subtest: partial automatic registration resumes the original receipt without a new model call after reopening
+ok 8 - partial automatic registration resumes the original receipt without a new model call after reopening
+  ---
+  duration_ms: 696.052396
+  type: 'test'
+  ...
+# Subtest: generation records are member-private and read/configuration do not start model inference
+ok 9 - generation records are member-private and read/configuration do not start model inference
+  ---
+  duration_ms: 464.010584
+  type: 'test'
+  ...
+# Subtest: independent backup retains model provenance, readable proposal, Shot/AV and permits offline manual continuation
+ok 10 - independent backup retains model provenance, readable proposal, Shot/AV and permits offline manual continuation
+  ---
+  duration_ms: 903.564202
+  type: 'test'
+  ...
+# Subtest: a lost acceptance reply is queryable and original-key recovery finishes partially prepared work
+ok 11 - a lost acceptance reply is queryable and original-key recovery finishes partially prepared work
+  ---
+  duration_ms: 509.374313
+  type: 'test'
+  ...
+# Subtest: unknown submission is shown for reconciliation and never dispatches a replacement call on repeated recover
+ok 12 - unknown submission is shown for reconciliation and never dispatches a replacement call on repeated recover
+  ---
+  duration_ms: 1020.532634
+  type: 'test'
+  ...
+# Subtest: stopping after a partial repair save frees the original plan for manual continuation and survives independent backup
+ok 13 - stopping after a partial repair save frees the original plan for manual continuation and survives independent backup
+  ---
+  duration_ms: 1820.779488
+  type: 'test'
+  ...
+# Subtest: an ordinary preparation failure clears from active presentation once original settings resume real progress
+ok 14 - an ordinary preparation failure clears from active presentation once original settings resume real progress
+  ---
+  duration_ms: 690.815927
+  type: 'test'
+  ...
+# Subtest: completed generation keeps its original provenance after assistant human re-selection, a new direction and later basis selection
+ok 15 - completed generation keeps its original provenance after assistant human re-selection, a new direction and later basis selection
+  ---
+  duration_ms: 1997.543076
+  type: 'test'
+  ...
+# Subtest: later manual selection preserves a partial generation backup while fencing all remaining automatic registration
+ok 16 - later manual selection preserves a partial generation backup while fencing all remaining automatic registration
+  ---
+  duration_ms: 1242.976244
+  type: 'test'
+  ...
+# Subtest: malformed shots elements become a visible blocked model result rather than endless running
+ok 17 - malformed shots elements become a visible blocked model result rather than endless running
+  ---
+  duration_ms: 732.054037
+  type: 'test'
+  ...
+# Subtest: malformed entities elements become a visible blocked model result rather than endless running
+ok 18 - malformed entities elements become a visible blocked model result rather than endless running
+  ---
+  duration_ms: 719.735892
+  type: 'test'
+  ...
+# Subtest: ordinary prose produces a cinematic editable plan with natural quoted speech and a readable Revision
+ok 19 - ordinary prose produces a cinematic editable plan with natural quoted speech and a readable Revision
+  ---
+  duration_ms: 8.769998
+  type: 'test'
+  ...
+# Subtest: model cannot turn a whole-range adaptation reason into permission to drop actions, duplicate text or misquote speech
+ok 20 - model cannot turn a whole-range adaptation reason into permission to drop actions, duplicate text or misquote speech
+  ---
+  duration_ms: 4.266873
+  type: 'test'
+  ...
+# Subtest: accurate loaded excerpt and selected binding must match frozen operation before model output is accepted
+ok 21 - accurate loaded excerpt and selected binding must match frozen operation before model output is accepted
+  ---
+  duration_ms: 0.325896
+  type: 'test'
+  ...
+# Subtest: combination namespaces model keys and preserves unselected repair shots and exact source metadata
+ok 22 - combination namespaces model keys and preserves unselected repair shots and exact source metadata
+  ---
+  duration_ms: 2.512421
+  type: 'test'
+  ...
+# Subtest: natural speech attribution distinguishes modifiers, consecutive speakers and repeated alias occurrences
+ok 23 - natural speech attribution distinguishes modifiers, consecutive speakers and repeated alias occurrences
+  ---
+  duration_ms: 0.324422
+  type: 'test'
+  ...
+# Subtest: malformed model collection elements fail with a domain error before property access
+ok 24 - malformed model collection elements fail with a domain error before property access
+  ---
+  duration_ms: 1.293762
+  type: 'test'
+  ...
+# Subtest: a double click sends one frozen generation request and a changed caller cannot replace it
+ok 25 - a double click sends one frozen generation request and a changed caller cannot replace it
+  ---
+  duration_ms: 1.900514
+  type: 'test'
+  ...
+# Subtest: unknown start is only read until an explicit same-key retry after confirmed absence
+ok 26 - unknown start is only read until an explicit same-key retry after confirmed absence
+  ---
+  duration_ms: 1.977011
+  type: 'test'
+  ...
+# Subtest: failed reconciliation never resends or invents another command
+ok 27 - failed reconciliation never resends or invents another command
+  ---
+  duration_ms: 0.48083
+  type: 'test'
+  ...
+# Subtest: accepted completion clears only its own uncertain request in shared member storage
+ok 28 - accepted completion clears only its own uncertain request in shared member storage
+  ---
+  duration_ms: 0.545795
+  type: 'test'
+  ...
+# Subtest: a lost stop is replayed by its own key and another tab cannot erase it
+ok 29 - a lost stop is replayed by its own key and another tab cannot erase it
+  ---
+  duration_ms: 0.594336
+  type: 'test'
+  ...
+# Subtest: confirmed absent requests stop locally without sending durable cancellation
+ok 30 - confirmed absent requests stop locally without sending durable cancellation
+  ---
+  duration_ms: 0.316882
+  type: 'test'
+  ...
+# Subtest: forgetting an unsent request is read-only even if it was accepted after the dialog was drawn
+ok 31 - forgetting an unsent request is read-only even if it was accepted after the dialog was drawn
+  ---
+  duration_ms: 0.632738
+  type: 'test'
+  ...
+# Subtest: revoking generation permissions still permits authorized stopping and harmless local forgetting
+ok 32 - revoking generation permissions still permits authorized stopping and harmless local forgetting
+  ---
+  duration_ms: 0.152617
+  type: 'test'
+  ...
+# Subtest: newest accepted generation and unaccepted local intent remain first without mutating server order
+ok 33 - newest accepted generation and unaccepted local intent remain first without mutating server order
+  ---
+  duration_ms: 0.395392
+  type: 'test'
+  ...
+# Subtest: record updates move the existing newest card to the front and leave stable card order untouched
+ok 34 - record updates move the existing newest card to the front and leave stable card order untouched
+  ---
+  duration_ms: 0.404154
+  type: 'test'
+  ...
+# Subtest: a list refresh publishes one complete newest-first view instead of incrementally rebuilding old records
+ok 35 - a list refresh publishes one complete newest-first view instead of incrementally rebuilding old records
+  ---
+  duration_ms: 1.252976
+  type: 'test'
+  ...
+# Subtest: completion can only replace the untouched active editing baseline
+ok 36 - completion can only replace the untouched active editing baseline
+  ---
+  duration_ms: 0.168739
+  type: 'test'
+  ...
+# Subtest: explicitly opening a generated result still protects edits made while the exact version loads
+ok 37 - explicitly opening a generated result still protects edits made while the exact version loads
+  ---
+  duration_ms: 0.088332
+  type: 'test'
+  ...
+# Subtest: normal generation messages never expose internal statuses or error codes
+ok 38 - normal generation messages never expose internal statuses or error codes
+  ---
+  duration_ms: 0.21971
+  type: 'test'
+  ...
+# Subtest: observed allowance exhaustion replaces stale running feedback once without changing editing state
+ok 39 - observed allowance exhaustion replaces stale running feedback once without changing editing state
+  ---
+  duration_ms: 0.497362
+  type: 'test'
+  ...
+# Subtest: watched stopped and completed requests update feedback while historic terminal rows stay quiet
+ok 40 - watched stopped and completed requests update feedback while historic terminal rows stay quiet
+  ---
+  duration_ms: 0.749566
+  type: 'test'
+  ...
+# Subtest: a malformed or unrelated response cannot release the original frozen request
+ok 41 - a malformed or unrelated response cannot release the original frozen request
+  ---
+  duration_ms: 0.303288
+  type: 'test'
+  ...
+# Subtest: all generation operations use the original versioned studio application transport
+ok 42 - all generation operations use the original versioned studio application transport
+  ---
+  duration_ms: 0.503282
+  type: 'test'
+  ...
+# Subtest: source lines keep Unicode codepoint boundaries and do not mutate source text
+ok 43 - source lines keep Unicode codepoint boundaries and do not mutate source text
+  ---
+  duration_ms: 2.422425
+  type: 'test'
+  ...
+# Subtest: explicit source selection replaces only the same document and retains separate episodes
+ok 44 - explicit source selection replaces only the same document and retains separate episodes
+  ---
+  duration_ms: 0.372666
+  type: 'test'
+  ...
+# Subtest: remapping a character clears only its dependent voices and leaves the original draft intact
+ok 45 - remapping a character clears only its dependent voices and leaves the original draft intact
+  ---
+  duration_ms: 0.329339
+  type: 'test'
+  ...
+# Subtest: stored identity name and aliases are readable in both reference choices and exact-source details
+ok 46 - stored identity name and aliases are readable in both reference choices and exact-source details
+  ---
+  duration_ms: 0.406635
+  type: 'test'
+  ...
+# Subtest: human-written reference prose and saved descriptions remain readable without changing the underlying content
+ok 47 - human-written reference prose and saved descriptions remain readable without changing the underlying content
+  ---
+  duration_ms: 0.246336
+  type: 'test'
+  ...
+# Subtest: late loads never overwrite local editing and stale tickets cannot replace an opened version
+ok 48 - late loads never overwrite local editing and stale tickets cannot replace an opened version
+  ---
+  duration_ms: 0.353237
+  type: 'test'
+  ...
+# Subtest: uncertain save freezes the original request and successful acknowledgement keeps edits made later
+ok 49 - uncertain save freezes the original request and successful acknowledgement keeps edits made later
+  ---
+  duration_ms: 0.413225
+  type: 'test'
+  ...
+# Subtest: a split partitions exact source and dialogue without splitting a spoken occurrence
+ok 50 - a split partitions exact source and dialogue without splitting a spoken occurrence
+  ---
+  duration_ms: 0.727073
+  type: 'test'
+  ...
+# Subtest: merge refuses cross-scene or noncontiguous scope and restores exact consecutive original text
+ok 51 - merge refuses cross-scene or noncontiguous scope and restores exact consecutive original text
+  ---
+  duration_ms: 0.62966
+  type: 'test'
+  ...
+# Subtest: merge accepts real parser newline gaps but rejects omitted substantive text
+ok 52 - merge accepts real parser newline gaps but rejects omitted substantive text
+  ---
+  duration_ms: 0.502091
+  type: 'test'
+  ...
+# Subtest: split and merge keep human visual descriptions instead of restoring over them
+ok 53 - split and merge keep human visual descriptions instead of restoring over them
+  ---
+  duration_ms: 0.265526
+  type: 'test'
+  ...
+# Subtest: reordering records explicit adaptation and stays inside one scene
+ok 54 - reordering records explicit adaptation and stays inside one scene
+  ---
+  duration_ms: 0.291734
+  type: 'test'
+  ...
+# Subtest: merge and split retain each repeated dialogue audio requirement on exactly its intended cue
+ok 55 - merge and split retain each repeated dialogue audio requirement on exactly its intended cue
+  ---
+  duration_ms: 0.680296
+  type: 'test'
+  ...
+# Subtest: final review renders only the decoded exact AV target, including real shot cue and requirement text
+ok 56 - final review renders only the decoded exact AV target, including real shot cue and requirement text
+  ---
+  duration_ms: 0.36552
+  type: 'test'
+  ...
+# Subtest: wrong-version malformed or unrelated review bodies fail closed without draft fallback
+ok 57 - wrong-version malformed or unrelated review bodies fail closed without draft fallback
+  ---
+  duration_ms: 0.292051
+  type: 'test'
+  ...
+# Subtest: splitting refuses unassigned audio without dropping unfinished human demands
+ok 58 - splitting refuses unassigned audio without dropping unfinished human demands
+  ---
+  duration_ms: 0.230674
+  type: 'test'
+  ...
+# Subtest: confirmed cancellation clears only the frozen request and preserves edits for an explicitly new save
+ok 59 - confirmed cancellation clears only the frozen request and preserves edits for an explicitly new save
+  ---
+  duration_ms: 0.200806
+  type: 'test'
+  ...
+# Subtest: two tabs retain their own pending request and never apply another request cancellation
+ok 60 - two tabs retain their own pending request and never apply another request cancellation
+  ---
+  duration_ms: 0.481196
+  type: 'test'
+  ...
+# Subtest: clearing a completed production request uses the shared client conditional replacement
+ok 61 - clearing a completed production request uses the shared client conditional replacement
+  ---
+  duration_ms: 0.21005
+  type: 'test'
+  ...
+# Subtest: a second tab stopping its request cannot erase another not-yet-sent cancellation intent
+ok 62 - a second tab stopping its request cannot erase another not-yet-sent cancellation intent
+  ---
+  duration_ms: 0.244884
+  type: 'test'
+  ...
+1..62
+# tests 62
+# suites 0
+# pass 62
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16336.824021

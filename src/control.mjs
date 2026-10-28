@@ -1,3 +1,4 @@
+import {assertProductionGenerationActive} from './production.mjs';
 import {assertDocumentGeneration} from './document-trash.mjs';
 import {validateCreationAllowance,creationTarget,checkCreationAllowance,checkCreationContext} from './creation-authorization.mjs';
 import { fail, keys, id, name, canonical, hash } from './contracts.mjs';
@@ -85,7 +86,7 @@ export function authorizeControl(db,c,host) {
   const actor=memberAuthor(db,host.sessionToken);
   if(!host.permissions.some(p=>p.actorId===actor.actorId&&p.actions.includes(actions[c.type])))fail('CONTROL_ACTION_DENIED');
   if(['contract','override','authorize'].includes(actions[c.type]))authorizeMemberAction(db,actor.actorId,'controlAgent');
-  if(c.type==='authorizeProduction')authorizeMemberAction(db,actor.actorId,'executeAgent');
+  if(c.type==='authorizeProduction'){authorizeMemberAction(db,actor.actorId,'executeAgent');if(c.payload.creation)assertProductionGenerationActive(db,c.payload.creation.planVersionId);}
   return actor;
 }
 const decode=r=>({id:r.id,version:r.sequence,kind:r.kind,actor:JSON.parse(r.actor),payload:JSON.parse(r.payload),createdAt:r.created_at});
@@ -285,7 +286,7 @@ export function authorizePersistentAgent(db,policy,b,s,tool) {
   if(d.projectId!==b.projectId||d.branchId!==b.branchId||d.documentId!==b.documentId||d.responsibility!==policy.responsibility)fail('CONTROL_SCOPE_MISMATCH');
   if(!current.rule.actions.includes(tool))fail('CONTROL_ACTION_DENIED');
   const row=db.prepare('SELECT * FROM production_authorizations WHERE id=?').get(policy.authorizationId);
-  if(!row)fail('AUTHORIZATION_NOT_FOUND');const a=JSON.parse(row.payload);
+  if(!row)fail('AUTHORIZATION_NOT_FOUND');const a=JSON.parse(row.payload);if(a.creation)assertProductionGenerationActive(db,a.creation.planVersionId);
   if(records(db).some(r=>r.kind==='revokeProductionAuthorization'&&r.payload.authorizationId===row.id))fail('AUTHORIZATION_REVOKED');
   const owner=JSON.parse(db.prepare('SELECT actor FROM control_records WHERE id=?').get(row.id).actor).actorId;
   const permissionHistory=records(db).filter(r=>r.kind==='setMemberPermissions'&&r.payload.actorId===owner);

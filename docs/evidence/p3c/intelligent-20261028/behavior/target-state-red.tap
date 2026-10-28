@@ -1,0 +1,87 @@
+TAP version 13
+# (node:75249) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shared allowance exhaustion shows the unfinished episode as blocked while retaining the completed episode
+not ok 1 - shared allowance exhaustion shows the unfinished episode as blocked while retaining the completed episode
+  ---
+  duration_ms: 638.334443
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/production-generation.test.mjs:42:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'complete',
+    +   'running'
+    -   'blocked'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'complete'
+    1: 'blocked'
+  actual:
+    0: 'complete'
+    1: 'running'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/production-generation.test.mjs:43:221)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: malformed shots elements become a visible blocked model result rather than endless running
+not ok 2 - malformed shots elements become a visible blocked model result rather than endless running
+  ---
+  duration_ms: 476.253582
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/production-generation.test.mjs:103:41'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(blocked.targets.every(t=>t.status==='blocked'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/production-generation.test.mjs:105:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: malformed entities elements become a visible blocked model result rather than endless running
+not ok 3 - malformed entities elements become a visible blocked model result rather than endless running
+  ---
+  duration_ms: 436.823426
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/production-generation.test.mjs:103:41'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(blocked.targets.every(t=>t.status==='blocked'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/production-generation.test.mjs:105:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1740.155887

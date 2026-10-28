@@ -1,0 +1,30 @@
+import {join} from 'node:path';
+import {writeFileSync,readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {queryControl} from '../../../../src/control.mjs';
+import {trashedDocumentIds} from '../../../../src/document-trash.mjs';
+const nativeSource=readFileSync('docs/evidence/p3c/native-entry.mjs','utf8');
+const quiescent=new Function('DatabaseSync','join','queryControl','trashedDocumentIds','assert',nativeSource.slice(nativeSource.indexOf('function quiescent('),nativeSource.indexOf('const protectedFiles='))+'; return quiescent;')(DatabaseSync,join,queryControl,trashedDocumentIds,assert);
+import {setup} from '../../../../tests/p0b-support.mjs';
+import {newId} from '../../../../src/contracts.mjs';
+import {createWorkspaceApplication} from '../../../../src/workspace-application.mjs';
+import {createWritingService} from '../../../../src/writing-service.mjs';
+import {syntheticExecutor} from '../../../../tests/production-generation-support.mjs';
+import {facts} from '../../../../tests/p0d-support.mjs';
+const cleanups=[],s=setup({after:f=>cleanups.push(f)},'tmp/u2/p3c/control'),session=s.core.openReviewSession(s.projectId,s.members[0].actorId),entry={actorId:s.members[0].actorId,projectId:s.projectId,branchId:s.branch,session,members:s.members,actions:['edit','organize','createWriting','controlAgent','executeAgent','approveRevision','adoptRevision']};
+let externalStarts=0,writing,app,report={};
+const proxy=new Proxy(s.core,{get(t,k){const v=t[k];if(k==='execute')return c=>{if(c.type==='createContextSnapshot')throw Object.assign(Error('synthetic crash before snapshot'),{code:'SYNTHETIC_INTERRUPTION'});return v.call(t,c);};return typeof v==='function'?v.bind(t):v;}});
+const start=async()=>{externalStarts++;throw Error('must never reach executor');};
+try{
+ writing=createWritingService({core:proxy,runtime:{executor:syntheticExecutor},start});app=createWorkspaceApplication({core:proxy,writingService:writing,reviewHost:()=>s.core});const context=app.createContext({actorId:entry.actorId,entries:new Map([[s.projectId,entry]])}),call=(method,input={})=>app.invoke(context,{version:'workbench/writing/v1',method,input:{projectId:s.projectId,...input}});
+ const d=s.core.execute(s.command('createDocument',{name:'合成依据',purpose:'reference',episodeId:null})).objectId,r=s.revision(d,'一段合成想法'),organized=await call('organizeCreation',{commandId:newId(),title:'原先尚未完成的创作',instruction:'整理成一份大纲',basis:{objectId:d,revisionId:r.revisionId,branchId:s.branch},episodeIds:[],output:'outline',existing:[]});
+ const launched=await call('startCreation',{commandId:newId(),planId:organized.planId,expectedPlanVersion:1,selection:null,maxCalls:1,expiresAt:null});await new Promise(r=>setTimeout(r,100));
+ s.core.controlHost([{actorId:entry.actorId,actions:['revoke']}]).execute({...s.command('revokeProductionAuthorization',{authorizationId:launched.authorizationId,text:'明确撤销此旧创作许可'}),expectedVersion:s.query('projectControl').version},session);
+ await writing.close();app.close();
+ assert.throws(()=>quiescent(join(s.root,s.projectId)),/could write recovery facts/);report.revokedUnfinishedPlanRejected=true;
+ app=createWorkspaceApplication({core:s.core,reviewHost:()=>s.core});const currentContext=app.createContext({actorId:entry.actorId,entries:new Map([[s.projectId,entry]])}),readTrash=await app.invoke(currentContext,{version:'workbench/writing/v1',method:'readDocumentTrash',input:{projectId:s.projectId,objectId:d}});await app.invoke(currentContext,{version:'workbench/writing/v1',method:'trashDocument',input:{projectId:s.projectId,objectId:d,commandId:newId(),expectedToken:readTrash.token}});
+ report.trashedPlanPreflight=quiescent(join(s.root,s.projectId));const before=facts(join(s.root,s.projectId));
+ writing=createWritingService({core:s.core,runtime:{executor:syntheticExecutor},start});writing.resumeCreations([entry]);await writing.close();
+ const after=facts(join(s.root,s.projectId));report.changedTables=Object.keys(before).filter(k=>JSON.stringify(before[k])!==JSON.stringify(after[k]));report.contextSnapshotsBefore=before.context_snapshots.length;report.contextSnapshotsAfter=after.context_snapshots.length;report.newEvents=after.events.filter(e=>!before.events.some(b=>b.command_id===e.command_id)).map(e=>e.type);report.externalStarts=externalStarts;assert.deepEqual(report.changedTables,[]);assert.equal(externalStarts,0);report.ok=true;
+}finally{await writing?.close();app?.close();for(const f of cleanups.reverse())f();writeFileSync('tmp/u2/p3c/control/intelligent-review-native-green.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));}

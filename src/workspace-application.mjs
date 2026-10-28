@@ -1,3 +1,5 @@
+import {createProductionService,productionMethods} from './production-service.mjs';
+import {createProductionGenerationService,productionGenerationMethods} from './production-generation.mjs';
 import {createCreationService} from './creation-service.mjs';
 import {validateSourceInputs} from './writing-sources.mjs';
 import { keys, id, fail, newId, canonical, hash } from './contracts.mjs';
@@ -5,6 +7,8 @@ import { currentMemberActions } from './workspace-policy.mjs';
 
 export const WRITING_API_VERSION='workbench/writing/v1';
 export const writingCapabilities=Object.freeze({
+  ...Object.fromEntries(productionGenerationMethods.map(m=>[m,m==='startProductionGeneration'?'edit+createWriting+controlAgent+executeAgent':m==='takeoverProductionGeneration'?'controlAgent':m==='recoverProductionGeneration'?'original-authority':'read'])),
+  ...Object.fromEntries(productionMethods.map(m=>[m,['saveProduction','reviseProduction','cancelProduction'].includes(m)?'edit':'read'])),
   startCreation:'controlAgent+executeAgent',takeoverCreation:'controlAgent',recoverCreation:'executeAgent',readScreenplayOutput:'read',readScreenplaySource:'read',readCreationOperation:'read',listCreationPlans:'read',readCreationPlan:'read',previewCreationSource:'read-selected-source',transferCreationSource:'createWriting+edit',organizeCreation:'createWriting+edit',attachCreationResult:'edit',answerCreationIssue:'edit',
   readDocumentTrash:'read',listTrashedDocuments:'read',trashDocument:'organize',restoreDocument:'organize',
   listProjects:'read',listDocuments:'read',readDocument:'read',readOverview:'read',readReading:'read',
@@ -20,7 +24,8 @@ export const writingCapabilities=Object.freeze({
 // Constructing this application neither opens a DB nor starts any worker.
 // Contexts are unforgeable object capabilities, not client-supplied actor DTOs.
 export function createWorkspaceApplication({core,reviewHost,provisionProject,writingService,discussionService,notes}) {
-  const contexts=new Map(),pending=new Map(),creation=createCreationService({core,notes,beforeReplace:writingService?.beforeReplaceCreation});
+  const contexts=new Map(),pending=new Map(),production=createProductionService({core}),creation=createCreationService({core,notes,beforeReplace:writingService?.beforeReplaceCreation});
+  const generation=createProductionGenerationService({core,production,creation,writing:writingService});writingService?.onCreationProgress?.(generation.progress);
   function requireContext(context){const identity=contexts.get(context);if(!identity)fail('TRUSTED_CONTEXT_REQUIRED');return identity;}
   function entry(context,projectId){id(projectId);const e=requireContext(context).entries.get(projectId);if(!e)fail('PROJECT_NOT_ALLOWED');core.queryForMember({projectId,type:'project'},e.session);e.actions=currentMemberActions(core,e);return e;}
   function scope(context,p){const e=entry(context,p.projectId);id(p.objectId);core.query({projectId:p.projectId,type:'document',objectId:p.objectId});return e;}
@@ -75,6 +80,9 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
       return writingService.invoke(method,p,scope(context,p));
     }
     if(['startCreation','takeoverCreation','recoverCreation'].includes(method)){if(!writingService)fail('WRITING_RUNTIME_NOT_CONFIGURED');return writingService.invoke(method,p,entry(context,p.projectId));}
+    if(productionGenerationMethods.includes(method))return generation.invoke(method,p,entry(context,p.projectId));
+    if(method==='readProductionLog'){const e=entry(context,p.projectId),result=production.invoke(method,p,e);return {...result,entries:[...result.entries,...generation.logs(e,p.handoffId)]};}
+    if(productionMethods.includes(method))return production.invoke(method,p,entry(context,p.projectId));
     if(['readScreenplayOutput','readScreenplaySource','readCreationOperation','listCreationPlans','readCreationPlan','previewCreationSource','transferCreationSource','organizeCreation','attachCreationResult','answerCreationIssue'].includes(method))return creation.invoke(method,p,entry(context,p.projectId));
     if(['readDocumentTrash','listTrashedDocuments'].includes(method)){
       const fields=['projectId',...(method==='readDocumentTrash'?['objectId']:[])];keys(p,fields,fields);const e=entry(context,p.projectId);return core.queryForMember({...p,type:method},e.session);

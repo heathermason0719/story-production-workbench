@@ -1,0 +1,22 @@
+{
+  "reason": "Read-only blocked target projection and corresponding tests",
+  "changes": [
+    {
+      "file": "docs/evidence/p3c/generation-browser.mjs",
+      "before": "7831e60026a0ba3fa42fabd4de6c88246f655d76ffc8a0090ee38d1c73d4084a",
+      "after": "f871916674cd1963c5ef3ccd475ce578f6bcd5a45768f7b011145b2e526038b5"
+    },
+    {
+      "file": "src/production-generation.mjs",
+      "before": "65f9bc6b398131fb15a674174d1019d2ce1627d7ce106f769be87fabe56d10b0",
+      "after": "3817d23aa7cdea7bf4962ef1daf3d7281a16225a3f211c1a2a6c5d8da6beeb78"
+    },
+    {
+      "file": "tests/production-generation.test.mjs",
+      "before": "ecf7b19da860cc000059567ea79efd0647cbe79c72ab42a172fbf697eacdc673",
+      "after": "669b8feab32e3740f691bfcdefc70351b5ab20aa0e98ce5922aaf398f1e4d0ba"
+    }
+  ],
+  "relatedTestLog": "intelligent-final-delta.tap",
+  "relatedTestSha256": "85fbb5ed088e226c249e644249d128bddc229f0c01859631d852cf9558f718e9"
+}

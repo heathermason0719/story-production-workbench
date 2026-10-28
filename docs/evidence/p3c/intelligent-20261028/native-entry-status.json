@@ -1,0 +1,12 @@
+{
+  "schema": "p3c-native-entry-status/v1",
+  "status": "denied_before_execution",
+  "command": "node docs/evidence/p3c/native-entry.mjs tmp/u2/p3c/n1 --native --open",
+  "scriptSha256": "9bd5e62bc572bfc903eb567f91dfba1c30de1354623ed71e5af80aa544c0edbb",
+  "attemptDirectoryCreated": false,
+  "originalHostChanged": false,
+  "originalBackupsCreated": false,
+  "originalChromeOpened": false,
+  "reason": "Automatic approval review did not recognize current explicit authorization to stop/update the original workbench, read and back up original works, start the original entry, and open real Chrome. No retry or workaround.",
+  "needed": "Explicit current authorization for the original-entry handoff, including backup/restore verification and opening the original picker; no inference or model-directory refresh."
+}

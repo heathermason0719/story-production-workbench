@@ -1,0 +1,23 @@
+{
+  "preflight": {
+    "runningAttempts": 0,
+    "unresolvedDispatches": 0,
+    "unresolvedDiscussions": 0,
+    "typedProductionGeneration": 0,
+    "revoked": true,
+    "unboundTargets": 1,
+    "acceptedByNativeQuiescentRule": true
+  },
+  "changedTables": [
+    "context_snapshots",
+    "events",
+    "receipts",
+    "sqlite_sequence"
+  ],
+  "contextSnapshotsBefore": 0,
+  "contextSnapshotsAfter": 1,
+  "newEvents": [
+    "createContextSnapshot"
+  ],
+  "externalStarts": 0
+}

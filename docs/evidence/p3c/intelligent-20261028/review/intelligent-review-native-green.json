@@ -1,0 +1,12 @@
+{
+  "revokedUnfinishedPlanRejected": true,
+  "trashedPlanPreflight": {
+    "blockedRemaining": 1
+  },
+  "changedTables": [],
+  "contextSnapshotsBefore": 0,
+  "contextSnapshotsAfter": 0,
+  "newEvents": [],
+  "externalStarts": 0,
+  "ok": true
+}

@@ -1,0 +1,32 @@
+TAP version 13
+# (node:25558) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a legitimate AV draft version is frozen as the outside head and remains independently restorable
+not ok 1 - a legitimate AV draft version is frozen as the outside head and remains independently restorable
+  ---
+  duration_ms: 250.506672
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/production-service.test.mjs:107:1'
+  failureType: 'testCodeFailure'
+  error: 'PRODUCTION_RELATION_MISMATCH'
+  code: 'PRODUCTION_RELATION_MISMATCH'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    bad (file:///Users/xiaobaimac/Developer/story-production-workbench/src/production.mjs:12:15)
+    validateCapture (file:///Users/xiaobaimac/Developer/story-production-workbench/src/production.mjs:52:74)
+    validateProductionFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/production.mjs:116:465)
+    validateFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:149:3)
+    createBackup (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:334:53)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/production-service.test.mjs:111:134)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 484.04195

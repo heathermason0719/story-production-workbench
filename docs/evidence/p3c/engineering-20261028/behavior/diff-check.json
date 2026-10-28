@@ -1,0 +1,30 @@
+{
+  "fullStagedDiff": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exitCode": 2,
+    "diagnostics": "docs/evidence/p3c/engineering-20261028/behavior/syntax.log:4: new blank line at EOF.\ndocs/evidence/p3c/engineering-20261028/review/source-red.tap:144: trailing whitespace.\n+    \ndocs/evidence/p3c/engineering-20261028/review/source-red.tap:147: trailing whitespace.\n+    \ndocs/evidence/p3c/engineering-20261028/review/source-red.tap:170: trailing whitespace.\n+    \ndocs/evidence/p3c/engineering-20261028/review/source-red.tap:172: trailing whitespace.\n+    \n"
+  },
+  "codeDocsAndOtherEvidence": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      ".",
+      ":(exclude)docs/evidence/p3c/engineering-20261028/behavior/syntax.log",
+      ":(exclude)docs/evidence/p3c/engineering-20261028/review/source-red.tap"
+    ],
+    "exitCode": 0
+  },
+  "excludedVerbatimEvidence": [
+    "docs/evidence/p3c/engineering-20261028/behavior/syntax.log",
+    "docs/evidence/p3c/engineering-20261028/review/source-red.tap"
+  ],
+  "interpretation": "Only the two original command-output logs contain diagnostic whitespace. Raw results are retained byte-for-byte; product code, tests, scripts, docs and other evidence pass the check."
+}

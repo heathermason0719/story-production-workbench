@@ -139,6 +139,28 @@ node docs/evidence/p2m/feedback-browser.mjs <tmp/u2/p2m/内的新短路径目录
 
 `readScreenplayOutput`/`readScreenplaySource`是原应用内只读投影，按准确绑定读取原文、冻结范围、输入与独立人审；限定源闭包和码点范围，不建立交接库或授予制作权。旧绑定/旧范围在换稿、改名和重组织后保持可读。check仅增加四个当前模块语法，不替代行为/迁移/故障/浏览器与恢复；工程与真人质量分别判断。
 
+## P3c 剧本到镜头与声音的交接验证
+
+制作页沿原 `/studio`，以参考工作台的场次/镜头清单、展开编辑和来源查看组织操作。`production-draft`仅做明确标注的本地整理及独立覆盖检查，不调用模型；人工保存稿与当前获准自动成果均按准确版本/码点范围输入。`production-service`登记原Shot、AV、Revision及独立人审，来源称呼/别名是本稿映射，不隐式改写共享人物资料。新增类型关系复用同库v22不可变请求日志，无第二正文/任务库。
+
+```sh
+node --test tests/production-draft.test.mjs tests/production-service.test.mjs tests/studio-production.test.mjs
+node docs/evidence/p3c/browser.mjs <tmp/u2/p3c/内的新短路径目录>
+node docs/evidence/p3c/recovery.mjs <本轮成功browser结果.json> <tmp/u2/p3c/内的新短路径目录>
+node --test tests/production-model.test.mjs tests/production-generation.test.mjs tests/studio-production-generation.test.mjs
+node docs/evidence/p3c/generation-browser.mjs <tmp/u2/p3c/内的新短路径目录>
+node docs/evidence/p3c/generation-recovery.mjs <本轮成功generation-browser结果.json> <tmp/u2/p3c/内的新短路径目录>
+node docs/evidence/p3c/native-entry.mjs <tmp/u2/p3c/内的新私有目录> --native [--open]
+```
+
+browser使用合成零Episode短片和两集剧本、内存账号及原受控执行器的合成返回，从真实页面验证选稿/片段、自动成果、本地整理、镜头/声音、检查改编、局部修改、历史、人审、重复/丢回执/部分失败后重开与布局。只写隔离目录，原用户服务与作品不动，不读取真实账号或调用模型。recovery按成功浏览器的源码绑定备份全部事实和字节，在操作系统禁原根、私有配置及账号缓存下分别完全断网/仅localhost恢复，再继续局部修改和独立人审；恢复不续发模型。Chrome/localhost与sandbox-exec使用宿主条件，自建资源结束关闭，无持久测试入口或验收包。工程与真人创作质量分开，不能以合成通过替代真人体验。
+
+智能转换沿`production-generation`组合原创作安排和执行链，`production-model`校验真实返回并产生可读Candidate v2，受信协调器自动登记原Shot/AV。普通制作页只读状态；模型配置仅用户明确进入设置时沿原配置机制读取，原catalog可能初始化并联网读取目录，不能称为离线缓存。Agent验收仍只注入内存合成runtime。`generation-browser`使用普通叙述短片与两集受控合成剧本，核无页面自动保存、原键、局部重做、拒绝坏输出、停止迟到、人工缓冲、人审和共享额度；`generation-recovery`独立核模型原始返回/可读稿/准确源/方案及停止事实，在断网和仅localhost四场景继续人工修改、人审，不启动模型。
+
+`native-entry`只限当前明确的原入口交付授权：只读预检活动/未知执行与可恢复授权，存在可能写入恢复记录的旧安排即停止该项；当前仅允许逐个安排都在任何恢复写入前由回收状态阻断，不能把撤权/额度耗尽等同于无写入。通过原启动器停止空闲旧宿主，为每个原作品备份并还原核对，在原端口启动当前后端，仅查看作品选择页及空生成记录。原业务事实、正文与私有配置必须相同；结果和截图仅留忽略目录。`--open`通过原入口在真实Chrome重新进入，不打开正文或刷新模型目录。未知启动/停止结果不自动重试；不得用该脚本另获真实调用或改写旧授权。
+
+P3c的`createShot.productionOrigin`只允许同成员已受理的准确请求/镜头在来源后来改名或重新组织后续办，仍使用原冻结范围与旧字节；普通Shot原守卫不变，撤销编辑权仍阻断。涉及此来源分支、请求CAS/幂等和独立备份的修改，须复验相关Shot/AV/创建计划/权限与备份负例。声音需求显式绑定cue，拆镜不能按名称猜测；已受理保存的停止使用同库类型记录，保全部分结果。新请求捕获原AV head，冲突后另建AV而不覆盖外部修改；停止、原键及冻结head纳入浏览器/备份复验。`check`包含七个生产模块的语法检查，不能代替上述行为gate。P4当前新输入资格尚未接通时继续明确阻断真实生产，不删旧采用守卫。
+
 ## R2 素材语义与有限装配验证
 
 六类已支持素材的解释由所属领域声明端口，`material-reader`组合准确来源、当前head/Selection、审阅与用途；AV/素材/导航/EditPlan读取共用。`material-sources`、`media-dispatch`、`revision-guards`只做受信固定装配，缺装/重复失败关闭。共享读取不授予生产权，媒体任务选用仍明确未支持，旧写入、人审及独立备份守卫保留。

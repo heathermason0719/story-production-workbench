@@ -1,0 +1,195 @@
+TAP version 13
+# Subtest: local preparation preserves exact Unicode dialogue occurrences, sound and zero-Episode scope
+ok 1 - local preparation preserves exact Unicode dialogue occurrences, sound and zero-Episode scope
+  ---
+  duration_ms: 4.896734
+  type: 'test'
+  ...
+# Subtest: two episodes retain distinct same-name identities and original automatic selection metadata
+ok 2 - two episodes retain distinct same-name identities and original automatic selection metadata
+  ---
+  duration_ms: 1.412358
+  type: 'test'
+  ...
+# Subtest: explicit aliases in one source join speaker references without guessing identities across sources
+ok 3 - explicit aliases in one source join speaker references without guessing identities across sources
+  ---
+  duration_ms: 0.583035
+  type: 'test'
+  ...
+# Subtest: scene selection stays inside the selected exact range and carries complete scoped sources
+ok 4 - scene selection stays inside the selected exact range and carries complete scoped sources
+  ---
+  duration_ms: 0.241116
+  type: 'test'
+  ...
+# Subtest: independent inspection detects omitted action even when draft diagnostics falsely claim success
+ok 5 - independent inspection detects omitted action even when draft diagnostics falsely claim success
+  ---
+  duration_ms: 0.743097
+  type: 'test'
+  ...
+# Subtest: duplicate or reordered source coverage cannot pass by concatenating normalized dialogue
+ok 6 - duplicate or reordered source coverage cannot pass by concatenating normalized dialogue
+  ---
+  duration_ms: 0.678165
+  type: 'test'
+  ...
+# Subtest: repeated dialogue requires each source occurrence and the correct speaker
+ok 7 - repeated dialogue requires each source occurrence and the correct speaker
+  ---
+  duration_ms: 1.155017
+  type: 'test'
+  ...
+# Subtest: forged source identity, quote and cross-scope ranges are diagnosed separately
+ok 8 - forged source identity, quote and cross-scope ranges are diagnosed separately
+  ---
+  duration_ms: 0.780933
+  type: 'test'
+  ...
+# Subtest: wrong or mixed episode headings block conversion rather than assigning another episode
+ok 9 - wrong or mixed episode headings block conversion rather than assigning another episode
+  ---
+  duration_ms: 0.698417
+  type: 'test'
+  ...
+# Subtest: changed visual description requires a bounded adaptation reason and remains visible
+ok 10 - changed visual description requires a bounded adaptation reason and remains visible
+  ---
+  duration_ms: 0.80372
+  type: 'test'
+  ...
+# Subtest: an explicitly omitted source span is reported as adapted, not silently counted as covered
+ok 11 - an explicitly omitted source span is reported as adapted, not silently counted as covered
+  ---
+  duration_ms: 0.390544
+  type: 'test'
+  ...
+# Subtest: empty adaptation reasons and unused or invalid entity references fail without losing source diagnostics
+ok 12 - empty adaptation reasons and unused or invalid entity references fail without losing source diagnostics
+  ---
+  duration_ms: 1.037483
+  type: 'test'
+  ...
+# Subtest: known narrative and nonverbal sound labels are not mistaken for character names
+ok 13 - known narrative and nonverbal sound labels are not mistaken for character names
+  ---
+  duration_ms: 0.233889
+  type: 'test'
+  ...
+# Subtest: preparation is deterministic and does not truncate a source exceeding AV limits
+ok 14 - preparation is deterministic and does not truncate a source exceeding AV limits
+  ---
+  duration_ms: 2.490539
+  type: 'test'
+  ...
+# Subtest: malformed source or draft returns structured diagnostic and cannot crash the inspector
+ok 15 - malformed source or draft returns structured diagnostic and cannot crash the inspector
+  ---
+  duration_ms: 0.469868
+  type: 'test'
+  ...
+# Subtest: a shared alias does not silently choose the last declared character
+ok 16 - a shared alias does not silently choose the last declared character
+  ---
+  duration_ms: 0.302183
+  type: 'test'
+  ...
+# Subtest: plain declared cast and repeated alias declarations preserve every explicit identity
+ok 17 - plain declared cast and repeated alias declarations preserve every explicit identity
+  ---
+  duration_ms: 0.251764
+  type: 'test'
+  ...
+# Subtest: exact adapted speaker reassignment is visible while the original dialogue quote remains immutable
+ok 18 - exact adapted speaker reassignment is visible while the original dialogue quote remains immutable
+  ---
+  duration_ms: 0.346665
+  type: 'test'
+  ...
+# Subtest: merged shots and an explicitly reordered scene retain complete original occurrence coverage
+ok 19 - merged shots and an explicitly reordered scene retain complete original occurrence coverage
+  ---
+  duration_ms: 0.412757
+  type: 'test'
+  ...
+# Subtest: Markdown whole-line emphasis is not spoken aloud but source offsets still select exact words
+ok 20 - Markdown whole-line emphasis is not spoken aloud but source offsets still select exact words
+  ---
+  duration_ms: 0.288889
+  type: 'test'
+  ...
+# Subtest: opening title and cast remain source metadata, not scenes or media demands
+ok 21 - opening title and cast remain source metadata, not scenes or media demands
+  ---
+  duration_ms: 0.354329
+  type: 'test'
+  ...
+# Subtest: nested malformed scene, entity, cue and reference shapes produce diagnostics without throwing
+ok 22 - nested malformed scene, entity, cue and reference shapes produce diagnostics without throwing
+  ---
+  duration_ms: 7.958291
+  type: 'test'
+  ...
+# Subtest: audio demands explicitly target one sound cue and cannot pass as a silent shot-level demand
+not ok 23 - audio demands explicitly target one sound cue and cannot pass as a silent shot-level demand
+  ---
+  duration_ms: 1.031932
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/production-draft.test.mjs:142:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'source-1-shot-2-cue-1'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'source-1-shot-2-cue-1'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/production-draft.test.mjs:144:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: dropping or merging a source scene boundary requires an explicit bounded adaptation
+not ok 24 - dropping or merging a source scene boundary requires an explicit bounded adaptation
+  ---
+  duration_ms: 4.863315
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/production-draft.test.mjs:150:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(codes([s],d).includes('SCENE_BOUNDARY_CHANGED'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/production-draft.test.mjs:153:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 22
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 164.328201
