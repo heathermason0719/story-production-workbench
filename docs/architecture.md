@@ -130,7 +130,7 @@ DOCX 导入沿 Mammoth `convertToHtml`、DOMPurify 清洗和支持结构映射�
 
 ### U2 笔记文件接入
 
-对应[笔记产品设计](product-design.md#u2-创作笔记与-obsidian-目录)，已接入原工作台；验证范围见 CURRENT。复用原型 `story-workbench-prototype/lib/note-files.mjs`、`vault-picker.mjs` 的有界文件服务和本机选择机制，接当前受信宿主与成员权限；不整体搬入原型 store、迁移、笔记版本历史或原生 Codex 历史读取。浏览器不能通过笔记接口任意读写路径；笔记动作不初始化账号目录、不启动模型，不改变文稿 `text/v1`、草稿/版本/人审、数据库 schema 或持续会话合同。
+对应[笔记产品设计](product-design.md#u2-创作笔记与-obsidian-目录)，已接入原工作台；验证范围见 CURRENT。复用原型 `story-workbench-prototype/lib/note-files.mjs`、`vault-picker.mjs` 的有界文件服务和本机选择机制，接当前受信宿主与成员权限；不整体搬入原型 store、迁移、笔记版本历史或原生 Codex 历史读取。笔记向创意资料汇入复用`previewCreationSource`/`transferCreationSource`和原Draft/Revision；collection来源范围在写入及备份还原时校验，未新增文稿库或笔记版本库。浏览器不能通过笔记接口任意读写路径；笔记动作不初始化账号目录、不启动模型，不改变文稿 `text/v1`、草稿/版本/人审、数据库 schema 或持续会话合同。
 
 当前标题与正文只从关联 Markdown 文件读取；成员私有本机元数据仅存 Vault/总目录绑定、项目/笔记身份与相对路径、时间、来源及幂等核对信息，不保存另一份当前正文。随手灵感归当前成员、独立于项目；项目笔记另校验项目访问，同一路径不能被另一成员的绑定自动接管。历史摘录只保留必要片段和准确来源，不复制整段聊天。轻量文件标记或关联元数据负责身份，未知 Markdown 元信息须保全，不能要求用户管理技术字段。未提交缓冲及短暂写入恢复材料按成员隔离，完成后清理本次暂存。Core 项目备份不自动包含外部 Vault，笔记位置须明确可见。
 

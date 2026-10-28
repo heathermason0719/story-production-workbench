@@ -430,7 +430,7 @@ v21在working_drafts/edit_conflicts增加可空source_inputs。null是旧继承�
 
 ### P2k/l 当前增量合同
 
-同库v22的`creation_requests`先保存完整操作意图，再以稳定子命令执行跨命令组织/激活；部分失败核原键，不自动换条件。`creation_plan_versions`为不可变计划版本；目标引用真实Document、方向、当时Episode范围、用途和后继。`creation_plan_bindings`保存准确Revision/hash、自动或人工身份、选择理由、替换及原Candidate/授权；正文不进入关系表，人工挂稿不制造Run，也不移动Selection。`creation_transfers`保存明确交接的原消息/笔记身份、范围及内容依据，原文仍是Revision。`creation_plan_executions`只关联原Run，不复制任务终态。问题/处理历史保留准确码点引用；实际机器复查和局部返修按下节P2m当前合同执行。
+同库v22的`creation_requests`先保存完整操作意图，再以稳定子命令执行跨命令组织/激活；部分失败核原键，不自动换条件。`creation_plan_versions`为不可变计划版本；目标引用真实Document、方向、当时Episode范围、用途和后继。`creation_plan_bindings`保存准确Revision/hash、自动或人工身份、选择理由、替换及原Candidate/授权；正文不进入关系表，人工挂稿不制造Run，也不移动Selection。`creation_transfers`保存明确交接的原消息/笔记身份、范围及内容依据，原文仍是Revision。多份来源可保存为同一文稿；collection记录逐项原来源及其在新Revision中的码点位置/长度，旧单源记录原义保留。向已有创意资料追加须冻结目标方向、head及成员草稿版本，保全草稿全文和inputs，原CAS拒绝并发覆盖；重试沿原操作及子命令收据，不重新拼接或重复追加。`creation_plan_executions`只关联原Run，不复制任务终态。问题/处理历史保留准确码点引用；实际机器复查和局部返修按下节P2m当前合同执行。
 
 `creation-authorization/v1`是原ProductionAuthorization的显式扩展：冻结计划版本、目标、准确起点和已有binding许可；全目标共用原maxCalls/maxConcurrent与输入输出限制。`context-request/v3`固定本项计划/授权/目标及实际绑定，只允许该计划声明的先祖既有成果或同次授权接受的未来成果。新子快照、原Candidate和Revision.inputs使用相同准确来源，自动选用不伪造人工认可。原v1/v2、descendants与旧指纹不扩义。
 

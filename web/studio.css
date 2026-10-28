@@ -268,3 +268,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 
 /* Keep creation-dialog feedback readable without shifting its fields and actions. */
 .studio-creation-dialog-status { position:sticky;top:0;z-index:1;height:42px;overflow:auto;margin:0;background:var(--bg-card); }
+
+.note-select-row { display:flex;align-items:flex-start;gap:6px; }.studio-notes-dialog .note-select-row > input { flex:none;width:16px;height:16px;margin:12px 0 0; }.note-select-row .note-row { flex:1;min-width:0; }

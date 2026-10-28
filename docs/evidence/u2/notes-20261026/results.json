@@ -32,5 +32,66 @@
     "web/editor.bundle.js": "d7b1bebec54a9a930072c82621831547a1f17c58d61c5255991aeec6b5ce832a"
   },
   "passed": true,
-  "unchangedSource": true
+  "unchangedSource": true,
+  "briefCollection20261028": {
+    "browser": {
+      "gates": {
+        "cancelAndPickerFailureNoFiles": true,
+        "freeNoteRealFile": true,
+        "openZoomAndSyntheticCompositionNoWrites": true,
+        "externalChangePreservesBoth": true,
+        "searchAndThemes": true,
+        "exactFormattedExcerptAndInspirationSource": true,
+        "wholeReplyKeepsMarkdown": true,
+        "duplicateAndReturnToSource": true,
+        "unconfirmedReopenAndUndoRedo": true,
+        "explicitFileRelocation": true,
+        "multipleNotesCreateExactlyOneBrief": true,
+        "singleNoteAppendKeepsDraftAndVersionsAndRepreviewsConflict": true,
+        "everySelectedNoteRetainsExactSourceAndRange": true
+      },
+      "realModelCalls": 0,
+      "privateVaultReads": 0,
+      "pending": [
+        "真人中文输入法及连续写作",
+        "用户实际 Vault 目录选择与 Obsidian 应用往返"
+      ],
+      "sourceSha256": {
+        "src/note-files.mjs": "b3ef2e70f10b4dd431e5df12c2147ca19abcaddc01d74adc46cbb636cf1ccb52",
+        "src/note-picker.mjs": "e297360d98fc9110d35b382b9d916eabb4c9b78d3b76e758b6eb2a23845f8e66",
+        "src/note-source.mjs": "6813cc1f36cd94e25d070fa4574be8c592aa352db752d3e1cf56593408bcb4d4",
+        "src/workspace-notes.mjs": "794d40ec0901f31ae12ebdd06077a98b7549a697f8e94b84dcbc7b289a191e28",
+        "src/workspace.mjs": "10fe742bf48e4f8c191ca42d79b5eebf42c1745747dc66459f3afd95994c8d05",
+        "src/writer-host.mjs": "c07c730223ad147ec7d73d982def87c64ce2ca73db910c714da3d84b62ff8138",
+        "web/studio-notes.js": "d4762a0bc73bc151d4cf7c9e1d36a63ffdb70cc1bf63b24a48b4a3daa362124d",
+        "web/rich-editor.js": "ce952e8b10b278b0e1feabd543366c6393415ab0d3b697aa5039f9d1df4f3897",
+        "web/studio-assistant.js": "9da7046267d2a96bfb35f9068b6e4fe16fa68ac3b2d2470f967bbee1f0022dfc",
+        "web/studio.js": "faf8d615831e78fe95a487c6aa72fc07cdd41e5c6d457127600481534b28d54d",
+        "web/studio.css": "c2b5e104a5abef7033a594429a802d0061e2c93603707626fa698a2ef29215cf",
+        "web/editor.bundle.js": "26f990634277e82dcbcdc454de93713b781d873fc1a3258c9745b28c04f44cd5",
+        "web/studio-creation.js": "ebb67f183406b05060eb957b9b9dbadd780ca2e4322e07a6e8019a6cab2ce1ba",
+        "src/creation-service.mjs": "8a63c48a45c946fe068950fca25fead312b636d8ae3b9454f381bdf973d6f654",
+        "src/creation-plan.mjs": "1b7453bf3dfae5b580f1d6679b918727a50900cd8dc673971ceefc1d1061783d",
+        "docs/evidence/u2/notes-browser.mjs": "795c4b2b019fe65b4497ac2527e9cb10db57dd4038c61ae98961490147857dd7"
+      },
+      "passed": true,
+      "unchangedSource": true
+    },
+    "relatedTests": {
+      "passed": 88,
+      "failed": 0,
+      "tapSha256": "ac03293ac591834128278d391db9542ea19c37279d35f8b099cfe7e529e71de8"
+    },
+    "build": true,
+    "syntaxCheck": true,
+    "nativeUpdate": {
+      "state": "approval_denied_not_executed",
+      "reason": "Requires current explicit native delivery authorization for live restart and nine private-work backups",
+      "projectsReadOnlyChecked": 9,
+      "active": 0,
+      "unconsumedAuthorizations": 0
+    },
+    "realModelCalls": 0,
+    "userContentWrites": 0
+  }
 }

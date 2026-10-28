@@ -31,6 +31,11 @@ export function createCreationService({core,notes,beforeReplace}){
  const resultFor=(e,key)=>{let after=0;for(;;){const es=query(e,'events',{after,limit:200}),found=es.find(x=>x.commandId===key);if(found)return found.result;if(es.length<200)return null;after=es.at(-1).sequence;}};
  const exactRevision=(e,r)=>{keys(r,['objectId','revisionId','branchId'],['objectId','revisionId','branchId'],'INVALID_CREATION_SOURCE');id(r.objectId);id(r.revisionId);id(r.branchId);const revision=query(e,'revision',{revisionId:r.revisionId});if(revision.objectId!==r.objectId||revision.content.schema!=='text/v1')fail('CREATION_SOURCE_MISMATCH');const d=core.queryForMember({projectId:e.projectId,type:'workspaceDocument',branchId:e.branchId,objectId:r.objectId},e.session);if(!d.directions.some(d=>d.branchId===r.branchId))fail('CREATION_DIRECTION_MISMATCH');return revision;};
  async function preview(e,source){
+  if(source.kind==='collection'){
+   keys(source,['kind','items'],['kind','items']);if(!Array.isArray(source.items)||!source.items.length||source.items.length>30)fail('INVALID_CREATION_SOURCE');let text='',entries=[];
+   for(const item of source.items){keys(item,['title','source'],['title','source']);name(item.title);if(item.source.kind==='collection')fail('INVALID_CREATION_SOURCE');const part=await preview(e,item.source);text+=(text?'\n\n':'')+'## '+item.title+'\n\n';entries.push({source:part.source,targetStart:Array.from(text).length,targetLength:Array.from(part.text).length});text+=part.text;}
+   return {text,source:{kind:'collection',entries}};
+  }
   if(source.kind==='idea'){
    keys(source,['kind','text'],['kind','text']);if(typeof source.text!=='string'||!source.text.trim()||Buffer.byteLength(source.text)>65536)fail('INVALID_CREATION_SOURCE');return {text:source.text,source:{kind:'idea',identity:'creator-input',originHash:hash(source.text),start:0,length:Array.from(source.text).length,selectedHash:hash(source.text),rangeUnit:'unicode-code-point'}};
   }
@@ -41,6 +46,17 @@ export function createCreationService({core,notes,beforeReplace}){
    keys(source,['kind','id','revision','start','length'],['kind','id','revision','start','length']);if(!notes?.captureForCreation)fail('NOTES_NOT_AVAILABLE');return notes.captureForCreation(e,source);
   }
   fail('INVALID_CREATION_SOURCE');
+ }
+ function targetDraft(e,target){
+  keys(target,['objectId','branchId','revisionId','expectedDraftVersion'],['objectId','branchId','revisionId','expectedDraftVersion']);id(target.objectId);id(target.branchId);if(target.revisionId!==null)id(target.revisionId);if(!Number.isSafeInteger(target.expectedDraftVersion)||target.expectedDraftVersion<0)fail('INVALID_CREATION_SOURCE');
+  const d=core.queryForMember({projectId:e.projectId,type:'workspaceDocument',branchId:e.branchId,objectId:target.objectId},e.session),direction=d.directions.find(x=>x.branchId===target.branchId);
+  if(!['intent','reference'].includes(d.document.purpose)||query(e,'documentTrashIds').includes(target.objectId))fail('CREATION_TARGET_UNAVAILABLE');
+  if(!direction||direction.head!==target.revisionId||(direction.draft?.version??0)!==target.expectedDraftVersion||direction.draft&&direction.draft.baseRevisionId!==target.revisionId)fail('CREATION_TARGET_CHANGED');
+  const revision=target.revisionId?query(e,'revision',{revisionId:target.revisionId}):null;return {text:direction.draft?.text??revision?.content.text??'',inputs:rawInputs(direction.draft?.inputs??revision?.inputs??[])};
+ }
+ async function previewTransfer(e,p){
+  const value=await preview(e,p.source);if(!p.target)return value;const base=targetDraft(e,p.target),prefix=base.text+(base.text?'\n\n':'');
+  return {text:prefix+value.text,source:{kind:'collection',entries:(value.source.kind==='collection'?value.source.entries:[{source:value.source,targetStart:0,targetLength:Array.from(value.text).length}]).map(x=>({...x,targetStart:x.targetStart+Array.from(prefix).length}))},inputs:base.inputs};
  }
  function read(e,planId){
   const p=query(e,'creationPlan',{planId});if(p.branchId!==e.branchId)fail('CREATION_SCOPE_MISMATCH');
@@ -60,16 +76,17 @@ export function createCreationService({core,notes,beforeReplace}){
   if(method==='readScreenplaySource'){keys(p,['projectId','planId','bindingId','reference','range'],['projectId','planId','bindingId','reference']);const {projectId,...input}=p;return readScreenplaySource({core,entry:e,...input});}
   if(method==='readCreationOperation'){keys(p,['projectId','commandId'],['projectId','commandId']);const r=query(e,'creationRequest',{commandId:p.commandId});if(r&&r.actorId!==e.actorId)fail('CREATION_REQUEST_NOT_ALLOWED');const request=r?.intent.request??r?.intent,ids=new Set(['plan','document','version','transfer','direction','binding','authorization','basis-summary',...Array.from({length:40},(_,i)=>['outline','script','draft','check','recheck','summary','continuity'].map(role=>String(i+1)+'-'+role)).flat()].map(part=>creatorCommandId(p.commandId,part)));let after=0,steps=[];for(;;){const events=query(e,'events',{after,limit:200});steps.push(...events.filter(x=>ids.has(x.commandId)).map(x=>({type:x.type,result:x.result})));if(events.length<200)break;after=events.at(-1).sequence;}return {recorded:!!r,requestId:p.commandId,title:request?.title??null,createdDocuments:steps.filter(s=>s.type==='createDocument').length,savedPlan:steps.find(s=>s.type==='saveCreationPlan')?.result??null,savedBinding:steps.find(s=>s.type==='bindCreationResult')?.result??null,authorized:steps.some(s=>s.type==='authorizeProduction'),canForget:!r&&steps.length===0};}
   if(method==='readCreationPlan'){keys(p,['projectId','planId'],['projectId','planId']);return read(e,p.planId);}
-  if(method==='previewCreationSource'){allow(e,'edit');keys(p,['projectId','source'],['projectId','source']);const value=await preview(e,p.source);return {...value,previewHash:hash(canonical(value))};}
+  if(method==='previewCreationSource'){allow(e,'edit');keys(p,['projectId','source','target'],['projectId','source']);const value=await previewTransfer(e,p);return {...value,previewHash:hash(canonical(value))};}
   if(method==='transferCreationSource'){
-   allow(e,'createWriting');allow(e,'edit');keys(p,['projectId','commandId','source','previewHash','name','purpose','episodeId'],['projectId','commandId','source','previewHash','name','purpose','episodeId']);id(p.commandId);name(p.name);const original=journal(e,p);
+   allow(e,'createWriting');allow(e,'edit');keys(p,['projectId','commandId','source','previewHash','name','purpose','episodeId','target'],['projectId','commandId','source','previewHash','name','purpose','episodeId']);id(p.commandId);name(p.name);const original=journal(e,p);
    const transferredId=creatorCommandId(p.commandId,'transfer');let after=0;for(;;){const events=query(e,'events',{after,limit:200}),found=events.find(x=>x.commandId===transferredId);if(found)return found.result;if(events.length<200)break;after=events.at(-1).sequence;}
-   const captured=original?.intent.capture??await preview(e,p.source);if(hash(canonical(captured))!==p.previewHash)fail('CREATION_SOURCE_CHANGED');
+   const captured=original?.intent.capture??await previewTransfer(e,p);if(hash(canonical(captured))!==p.previewHash)fail('CREATION_SOURCE_CHANGED');
    // Complete intent is frozen before child writes; each completed child keeps
    // its receipt. A partial transfer never changes request identity or content.
-   begin(e,p,captured);const key=part=>creatorCommandId(p.commandId,part),document=core.executeHumanOrganization(command(e,'createDocument',{name:p.name,purpose:p.purpose,episodeId:p.episodeId},key('document')),e.session);
-   edit(e,'saveDraft',{homeBranchId:e.branchId,branchId:e.branchId,objectId:document.objectId,baseRevisionId:null,expectedDraftVersion:0,text:captured.text,inputs:[]},key('draft'));
-   const retained=edit(e,'saveDraftVersion',{homeBranchId:e.branchId,branchId:e.branchId,objectId:document.objectId,expectedDraftVersion:1},key('version'));
+   const key=part=>creatorCommandId(p.commandId,part);if(p.target&&!resultFor(e,key('draft')))targetDraft(e,p.target);
+   begin(e,p,captured);const document=p.target??core.executeHumanOrganization(command(e,'createDocument',{name:p.name,purpose:p.purpose,episodeId:p.episodeId},key('document')),e.session),branchId=p.target?.branchId??e.branchId,draftVersion=p.target?.expectedDraftVersion??0;
+   edit(e,'saveDraft',{homeBranchId:e.branchId,branchId,objectId:document.objectId,baseRevisionId:p.target?.revisionId??null,expectedDraftVersion:draftVersion,text:captured.text,inputs:captured.inputs??[]},key('draft'));
+   const retained=edit(e,'saveDraftVersion',{homeBranchId:e.branchId,branchId,objectId:document.objectId,expectedDraftVersion:draftVersion+1},key('version'));
    return edit(e,'recordCreationTransfer',{revisionId:retained.revisionId,source:captured.source},transferredId);
   }
   if(method==='organizeCreation'){
