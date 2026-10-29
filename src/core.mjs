@@ -1,3 +1,4 @@
+import {mediaInputCommands,mediaInputQueries,validateMediaInputCommand,validateMediaInputQuery,executeMediaInput,queryMediaInput} from './media-input.mjs';
 import {productionCommands,productionQueries,validateProductionCommand,validateProductionQuery,executeProduction,queryProduction,productionGenerationAuthority} from './production.mjs';
 import {documentTrashCommands,documentTrashQueries,validateDocumentTrashCommand,validateDocumentTrashQuery,executeDocumentTrash,queryDocumentTrash,assertDocumentWritable,assertDocumentGeneration} from './document-trash.mjs';
 import {creationPlanSchema,creationPlanCommands,creationPlanQueries,validateCreationPlanCommand,validateCreationPlanQuery,executeCreationPlan,queryCreationPlan} from './creation-plan.mjs';
@@ -42,6 +43,7 @@ const kinds = Object.keys(parents);
 const commands = ['createProject', 'renameProject', 'createObject', 'renameObject'];
 function validateCommand(c) {
   if(plain(c)&&documentTrashCommands.includes(c.type))return validateDocumentTrashCommand(c);
+  if (plain(c) && mediaInputCommands.includes(c.type))return validateMediaInputCommand(c);
   if (plain(c) && productionCommands.includes(c.type))return validateProductionCommand(c);
   if (plain(c) && creationPlanCommands.includes(c.type))return validateCreationPlanCommand(c);
   if (plain(c) && revisionNameCommands.includes(c.type)) return validateRevisionNameCommand(c);
@@ -99,6 +101,7 @@ function validateQuery(q) {
   if (plain(q) && controlQueries.includes(q.type)) return validateControlQuery(q);
   if (plain(q) && executionQueries.includes(q.type)) return validateExecutionQuery(q);
   if (plain(q) && candidateQueries.includes(q.type)) return validateCandidateQuery(q);
+  if (plain(q) && mediaInputQueries.includes(q.type))return validateMediaInputQuery(q);
   if (plain(q) && productionQueries.includes(q.type))return validateProductionQuery(q);
   if (plain(q) && creationPlanQueries.includes(q.type))return validateCreationPlanQuery(q);
   if (plain(q) && contextQueries.includes(q.type)) return validateContextQuery(q);
@@ -479,7 +482,7 @@ export class Core {
     return this.#execute(command,sessionToken);
   }
   executeHumanRevision(command, sessionToken) {
-    if (!plain(command) || !['createRevision','createShot',...productionCommands,...creationPlanCommands,...revisionNameCommands,...draftCommands,...avCommands,...mediaCommands,...videoCommands,...audioCommands,...editCommands].includes(command.type)) fail('INVALID_HUMAN_EDIT');
+    if (!plain(command) || !['createRevision','createShot',...productionCommands,...mediaInputCommands,...creationPlanCommands,...revisionNameCommands,...draftCommands,...avCommands,...mediaCommands,...videoCommands,...audioCommands,...editCommands].includes(command.type)) fail('INVALID_HUMAN_EDIT');
     if (typeof sessionToken !== 'string' || !/^[a-f0-9]{64}$/.test(sessionToken)) fail('INVALID_MEMBER_SESSION');
     return this.#execute(command, sessionToken);
   }
@@ -510,6 +513,7 @@ export class Core {
     const { projectId, commandId, type, expectedVersion, payload: p } = command;
     if(type==='recordProductionGenerationStop'&&!creationControlIntent)fail('TRUSTED_CONTROL_ONLY');
     if(type==='recordProductionRequest'&&p.generationId!==undefined&&p.generationId!==generationId)fail('GENERATED_PRODUCTION_CAPABILITY_REQUIRED');
+    if(mediaInputCommands.includes(type)&&sessionToken===undefined)fail('TRUSTED_HUMAN_EDIT_REQUIRED');
     if(productionCommands.includes(type)&&sessionToken===undefined)fail('TRUSTED_HUMAN_EDIT_REQUIRED');
     if(documentTrashCommands.includes(type)&&sessionToken===undefined)fail('TRUSTED_HUMAN_EDIT_REQUIRED');
     if(revisionNameCommands.includes(type)&&sessionToken===undefined)fail('TRUSTED_HUMAN_EDIT_REQUIRED');
@@ -625,6 +629,8 @@ export class Core {
           result = executeCandidate(db,command,agent,authorization);
         } else if (type === 'createContextSnapshot') {
           result = executeContext(db, command);
+        } else if(mediaInputCommands.includes(type)){
+          result=executeMediaInput(db,command,author);
         } else if(productionCommands.includes(type)){
           result=executeProduction(db,command,author);
         } else if(creationPlanCommands.includes(type)){
@@ -669,6 +675,7 @@ export class Core {
       if(agent)authorizeAgent(db,agent,tool);
       const author=sessionToken===undefined?null:memberAuthor(db,sessionToken);
       if(documentTrashQueries.includes(type))return queryDocumentTrash(db,query);
+      if(mediaInputQueries.includes(type))return queryMediaInput(db,query);
       if(productionQueries.includes(type))return queryProduction(db,query);
       if(creationPlanQueries.includes(type))return queryCreationPlan(db,query);
       if (editQueries.includes(type)) return queryEdit(db,query);

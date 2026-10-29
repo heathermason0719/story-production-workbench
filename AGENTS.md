@@ -161,6 +161,25 @@ browser使用合成零Episode短片和两集剧本、内存账号及原受控执
 
 P3c的`createShot.productionOrigin`只允许同成员已受理的准确请求/镜头在来源后来改名或重新组织后续办，仍使用原冻结范围与旧字节；普通Shot原守卫不变，撤销编辑权仍阻断。涉及此来源分支、请求CAS/幂等和独立备份的修改，须复验相关Shot/AV/创建计划/权限与备份负例。声音需求显式绑定cue，拆镜不能按名称猜测；已受理保存的停止使用同库类型记录，保全部分结果。新请求捕获原AV head，冲突后另建AV而不覆盖外部修改；停止、原键及冻结head纳入浏览器/备份复验。`check`包含七个生产模块的语法检查，不能代替上述行为gate。P4当前新输入资格尚未接通时继续明确阻断真实生产，不删旧采用守卫。
 
+## P4 媒体制作与统一素材审阅验证
+
+原 `/studio` 的影视制作和素材页通过 `studio-media` 接入同一媒体应用，按准确方案/镜头或分集批次准备、执行、导入、比较、选用和独立人审。`media-input` 的显式新模式只在原同库不可变请求表登记准确范围、分组、停止和本次选用；原 Run/WorkItem/Attempt、控制与内容库不变。旧请求仍按原采用合同解释。自动选用不写人的 ReviewDecision/Selection；图像、视频、人声、本地 PNG/非人声 PCM WAV 和受信复用共用准确输入与来源校验。
+
+`media-service` 由原应用和宿主装配，普通读取不派发、不读取密钥或联网。宿主默认没有真实供应商能力，也不启动旧合成媒体轮询器。实际启动可按受信宿主显式配置启用现有 OpenAI/Wan/Qwen 适配；网页不能注入执行器、URL 或密钥。OpenAI 配置和合成 transport 测试不证明真实调用、账户/API 赠额或供应商资格。Agent 不因本地启动或代码中存在开关就获得凭据读取、外发作品或付费调用许可。
+
+```sh
+node --test tests/media-input.test.mjs tests/media-input-modalities.test.mjs tests/media-input-groups.test.mjs
+node --test tests/media-runtime.test.mjs tests/media-service.test.mjs tests/media-host.test.mjs tests/studio-media.test.mjs tests/studio-media-recovery.test.mjs
+node --test tests/openai-image-config.test.mjs tests/openai-image-adapter.test.mjs tests/image-adapter.test.mjs
+node --test tests/media-evidence-oracle.test.mjs
+node docs/evidence/p4-media/browser.mjs <tmp/u2/p4-media/内的新短路径目录>
+node docs/evidence/p4-media/recovery.mjs <本轮成功browser结果.json> <tmp/u2/p4-media/内的新兄弟目录>
+```
+
+browser 只用合成短片/两集作品、内存写作账号和注入的合成媒体供应商；生成及导入均检查实际 PNG/MP4/WAV 字节，不能冒充创作质量或真实云端资格。原 `/studio` 验证原键、关页后台执行、候选比较、独立人审、文件选择/取消/追加、失败续办、停止迟到、明暗主题与窄窗布局。输入法和原生文件弹窗仍须真人体验，CDP 选择合成文件不代签。运行结束关闭自建宿主与 Chrome，不新增持久测试入口。
+
+recovery 要求成功且当前源码绑定的完整 browser 结果；恢复目录与源运行目录分开。独立 oracle 从原表和字节重建关系，不调用生产校验器充当真值；损坏副本重算外层封装后再核语义拒绝。短片/连载分别在操作系统禁原根、私有配置及账号目录、完全断网或仅 localhost 的四场景核全部事实/字节，再继续人工选用和独立人审；禁用媒体 runtime，恢复自身不续发。运行物留忽略的 `tmp/u2/p4-media/`，公开证据只保留明确合成内容。涉及新输入、原授权领取、CAS 或备份的改动须复验对应旧模式、并发/故障及恢复，不把单元通过当组合交付。
+
 ## R2 素材语义与有限装配验证
 
 六类已支持素材的解释由所属领域声明端口，`material-reader`组合准确来源、当前head/Selection、审阅与用途；AV/素材/导航/EditPlan读取共用。`material-sources`、`media-dispatch`、`revision-guards`只做受信固定装配，缺装/重复失败关闭。共享读取不授予生产权，媒体任务选用仍明确未支持，旧写入、人审及独立备份守卫保留。

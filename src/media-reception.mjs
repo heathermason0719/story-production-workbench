@@ -1,3 +1,4 @@
+import {requireMediaInputs} from './media-input.mjs';
 import { fail,canonical,hash } from './contracts.mjs';
 import { readBytes,writeBytes,readContent } from './content-store.mjs';
 // Trusted callers provide fixed table names and modality-specific codecs.
@@ -7,8 +8,8 @@ export function validateGeneratedBinding(db,b,policy,s,{row,responsibility,curre
  if(!policy||policy.responsibility!==responsibility||canonical(policy.executor)!==canonical({id:config.provider,version:config.adapterVersion,model:config.model}))fail('MEDIA_EXECUTOR_MISMATCH');
  if(b.branchId!==r.branchId||b.projectId!==r.projectId||b.toolId!==responsibility+'-production'||s.request.tools.text!==row.request)fail('MEDIA_INPUT_MISMATCH');
  const wanted=[{objectId:b.documentId,revisionId:b.expectedHead},...r.inputs];
- if(s.materials.length!==wanted.length||s.materials.some(m=>m.status!=='included'||m.representation.type!=='full'||!wanted.some(i=>i.objectId===m.reference.documentId&&i.revisionId===m.reference.revisionId)||m.baseline!==(m.reference.documentId===b.documentId?'exploration':'adopted')))fail('MEDIA_INPUT_MISMATCH');
- currentInputs(db,r);
+ if(s.materials.length!==wanted.length||s.materials.some(m=>m.status!=='included'||m.representation.type!=='full'||!wanted.some(i=>i.objectId===m.reference.documentId&&i.revisionId===m.reference.revisionId)||m.baseline!==(m.reference.documentId===b.documentId?'exploration':r.inputMode?'fixed':'adopted')))fail('MEDIA_INPUT_MISMATCH');
+ if(r.inputMode)requireMediaInputs(db,r,{objectId:b.documentId});else currentInputs(db,r);
 }
 export function receiveGeneratedMedia(db,c,host,{target,receiptTable,reconcileCommand,manifestValue,inspect,validateRequested}){
  const m=manifestValue(c.payload.output),r=JSON.parse(target.request),config=r.config;

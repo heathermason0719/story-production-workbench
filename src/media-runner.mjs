@@ -15,8 +15,8 @@ export function mediaRunner({responsibility,targetQuery,promptText,reconcileComm
   const old=core.query({projectId,type:'executionRuns'}).find(r=>r.runId===commandId);
   if(old){const run=core.query({projectId,type:'executionRun',runId:commandId});if(old.spec.binding.documentId!==objectId||canonical(run.events.find(e=>e.kind==='createExecutionRun').payload.basis.candidateBasis.policy)!==canonical(policy))fail('IDEMPOTENCY_CONFLICT');return {runId:commandId,workId:run.workItems[0].workId};}
   const current=core.query({projectId,type:'effectiveControl',branchId,documentId:objectId,responsibility});
-  const snap=core.execute(command(projectId,'createContextSnapshot',{schema:'context-request/v1',branchId,episodeIds:null,
-   materials:materials(core,projectId,objectId).map(m=>({reference:{projectId,documentId:m.documentId,revisionId:m.revisionId},baseline:m.documentId===objectId?'exploration':'adopted',representation:{type:'full'}})),
+  const snap=core.execute(command(projectId,'createContextSnapshot',{schema:t.request.inputMode?'context-request/v2':'context-request/v1',branchId,episodeIds:null,
+   materials:materials(core,projectId,objectId).map(m=>({reference:{projectId,documentId:m.documentId,revisionId:m.revisionId},baseline:m.documentId===objectId?'exploration':t.request.inputMode?'fixed':'adopted',representation:{type:'full'}})),
    prompt:{id:responsibility,version:'1',text:promptText},tools:{id:responsibility,version:'1',text:canonical(t.request)},outputSchema:'text/v1',delegation:delegationFor(current),maxInputBytes:2*1024*1024}));
   const binding={projectId,branchId,documentId:objectId,snapshotId:snap.snapshotId,inputHash:snap.inputHash,expectedHead:t.state.head,toolId:responsibility+'-production',allowedTools:['readContext','candidateResult','submitCandidate']};
   return core.controlledExecutionHost(policy).execute(command(projectId,'createExecutionRun',{responsibility,binding,maxIterations:1,maxAttempts:2},commandId));

@@ -1,3 +1,4 @@
+import {requireMediaInputs} from './media-input.mjs';
 import { keys,id,fail,canonical } from './contracts.mjs';
 import { inputStatus,state } from './revisions.mjs';
 const exact=(x,f)=>keys(x,f,f,'INVALID_AUDIO_REQUEST');
@@ -25,8 +26,8 @@ export function audioBasis({projectId,branchId,planId,planRevisionId},plan,versi
  const inputs=[{objectId:planId,revisionId:planRevisionId,role:'audio-plan'},...directDependencies.map(r=>({objectId:r.objectId,revisionId:r.revisionId,role:'audio-source'}))];
  return {projectId,branchId,planId,planRevisionId,requirement,cue,directDependencies,inputs,timing};
 }
-export function requireCurrentAudioBasis(db,b){for(const i of b.inputs)if(state(db,b.branchId,i.objectId).selection!==i.revisionId||inputStatus(db,b.branchId,i.revisionId).length)fail('STALE_EXECUTION_INPUT',{objectId:i.objectId});}
-export function audioBasisStatus(db,b){return {planBaseline:{revisionId:b.planRevisionId,currentSelection:state(db,b.branchId,b.planId).selection},affected:b.directDependencies.filter(i=>state(db,b.branchId,i.objectId).selection!==i.revisionId||inputStatus(db,b.branchId,i.revisionId).length).map(i=>({...i,currentSelection:state(db,b.branchId,i.objectId).selection})),productionBlockers:b.inputs.flatMap(i=>{const direct=state(db,b.branchId,i.objectId).selection!==i.revisionId?[{...i,currentSelection:state(db,b.branchId,i.objectId).selection}]:[];return [...direct,...inputStatus(db,b.branchId,i.revisionId)];})};}
+export function requireCurrentAudioBasis(db,b){if(b.inputMode){requireMediaInputs(db,b);return;}for(const i of b.inputs)if(state(db,b.branchId,i.objectId).selection!==i.revisionId||inputStatus(db,b.branchId,i.revisionId).length)fail('STALE_EXECUTION_INPUT',{objectId:i.objectId});}
+export function audioBasisStatus(db,b){if(b.inputMode){let productionBlockers=[];try{requireMediaInputs(db,b);}catch(e){productionBlockers=[{code:e.code}];}return {planBaseline:{revisionId:b.planRevisionId,inputMode:b.inputMode},affected:productionBlockers,productionBlockers};}return {planBaseline:{revisionId:b.planRevisionId,currentSelection:state(db,b.branchId,b.planId).selection},affected:b.directDependencies.filter(i=>state(db,b.branchId,i.objectId).selection!==i.revisionId||inputStatus(db,b.branchId,i.revisionId).length).map(i=>({...i,currentSelection:state(db,b.branchId,i.objectId).selection})),productionBlockers:b.inputs.flatMap(i=>{const direct=state(db,b.branchId,i.objectId).selection!==i.revisionId?[{...i,currentSelection:state(db,b.branchId,i.objectId).selection}]:[];return [...direct,...inputStatus(db,b.branchId,i.revisionId)];})};}
 export function audioPlacement(b,media){return {anchorShotId:b.timing.anchorShotId,startMs:b.timing.startMs,endMs:b.timing.startMs+media.durationMs,intendedDurationMs:b.timing.intendedDurationMs,durationDeltaMs:media.durationMs-b.timing.intendedDurationMs,sourceInSample:0,sourceOutSample:media.sampleFrames,timeBase:media.timeBase};}
 // Rebuild from immutable backup contents, including original Shot spans and
 // exact VoiceProfile references. Never consult the current head or Selection.

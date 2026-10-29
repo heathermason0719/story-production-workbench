@@ -11,7 +11,7 @@ test('one semantic reader keeps exact use, human adoption and unreadable bytes i
  const s=await ux02bFixture(t),w=s.short,e={projectId:w.projectId,branchId:w.branch,actions:[]},reader=createMaterialReader(s.core);
  const req=w.body.requirements.find(r=>r.medium==='image'),scope={planId:w.current.objectId,planRevisionId:w.current.revisionId,requirement:req};
  const view=reader.requirement(e,scope),candidate=view.candidates.find(c=>c.revisionId===w.generatedImage.revisionId);
- assert.equal(candidate.source,'generated');assert.equal(candidate.medium,'image');assert.equal(candidate.review,'approved');assert.equal(candidate.adopted,false);assert.equal(candidate.exactPlan,true);assert.equal(candidate.taskSelection.status,'unsupported');assert.equal(candidate.readable,true);
+ assert.equal(candidate.source,'generated');assert.equal(candidate.medium,'image');assert.equal(candidate.review,'approved');assert.equal(candidate.adopted,false);assert.equal(candidate.exactPlan,true);assert.equal(candidate.taskSelection.status,'supported');assert.deepEqual(candidate.taskSelection.uses,[]);assert.equal(candidate.readable,true);
  assert.ok(view.candidates.some(c=>!c.exactPlan&&c.revisionId===w.image.revisionId));
  const api=workspaceMaterials(s.core).api('/api/material-state',{projectId:w.projectId,planId:scope.planId,planRevisionId:scope.planRevisionId,requirementId:req.requirementId},e);
  assert.deepEqual(api.candidates.map(c=>[c.objectId,c.revisionId,c.readable,c.review,c.adopted]),view.candidates.map(c=>[c.objectId,c.revisionId,c.readable,c.review,c.adopted]));
@@ -56,6 +56,14 @@ test('generated-media finite dispatch refuses missing ownership guards and ambig
  test('typed revision assembly refuses omitted or duplicate guards before ordinary text can bypass them',async()=>{const {assembleRevisionGuards,productionRevisionPorts}=await import('../src/revision-guards.mjs');const ports=productionRevisionPorts();assert.throws(()=>assembleRevisionGuards(ports.slice(1)),{code:'REVISION_GUARD_MISSING'});assert.throws(()=>assembleRevisionGuards([...ports,ports[0]]),{code:'REVISION_GUARD_DUPLICATE'});assert.throws(()=>assembleRevisionGuards([{id:'only',revision:()=>{}}],{required:['only']}),{code:'INVALID_REVISION_GUARD'});});
 
 test('material interpretation preserves a valid historical manifest with noncanonical JSON spacing',async()=>{const {materialSourcePort}=await import('../src/material-source.mjs');const manifest={schema:'isolated-history/v1',contentHash:'1'.repeat(64)},port=materialSourcePort({id:'history',source:'local',schemas:['isolated-history/v1'],tables:[],targets:'unused',receipts:'unused',receiptMode:'revision',medium:'image',list:()=>[],read:()=>{},inspect:()=>({})}),candidate={revisionId:'known',manifest},target={basis:{},target:{candidates:[candidate]}},revision={revisionId:'known',content:{schema:'text/v1',text:JSON.stringify(manifest,null,2)}};assert.deepEqual(port.manifest(target,candidate,revision),manifest);assert.throws(()=>port.manifest(target,candidate,{...revision,content:{schema:'text/v1',text:JSON.stringify({...manifest,contentHash:'2'.repeat(64)})}}),{code:'EDIT_MEDIA_RECEIPT_REQUIRED'});});
+
+test('typed review input assembly preserves generic fallback and refuses competing or malformed owners',async()=>{
+ const {assembleRevisionGuards}=await import('../src/revision-guards.mjs'),port={id:'one',revision:()=>{},review:()=>{},reviewInputs:()=>null};
+ assert.equal(assembleRevisionGuards([port],{required:['one']}).reviewInputs({},{}),null);
+ const issue={objectId:'source',revisionId:'exact',reason:'MEDIA_INPUT_REJECTED'},owner={...port,reviewInputs:()=>[issue]};assert.deepEqual(assembleRevisionGuards([owner],{required:['one']}).reviewInputs({},{}),[issue]);
+ assert.throws(()=>assembleRevisionGuards([owner,{...owner,id:'two'}],{required:['one','two']}).reviewInputs({},{}),{code:'REVISION_GUARD_AMBIGUOUS'});
+ assert.throws(()=>assembleRevisionGuards([{...port,reviewInputs:true}],{required:['one']}),{code:'INVALID_REVISION_GUARD'});
+});
 
 test('unsupported material medium fails before a consumer can receive an empty route or a text fallback',async()=>{const {materialSourcePort}=await import('../src/material-source.mjs');const port=materialSourcePort({id:'unknown-medium',source:'local',schemas:['unknown-medium/v1'],tables:[],targets:'unused',receipts:'unused',receiptMode:'revision',medium:'unsupported',list:()=>[{objectId:'target',basis:{projectId:'project',branchId:'branch'}}],read:()=>{},inspect:()=>({})}),sources=assembleMaterialSources([port],{required:[port.id]});assert.throws(()=>createMaterialReader({query:()=>{throw Error('no query expected');}},{sources}).registrations({projectId:'project',branchId:'branch'}),{code:'MATERIAL_MEDIUM_UNSUPPORTED'});});
 

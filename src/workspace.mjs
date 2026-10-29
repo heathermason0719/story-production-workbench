@@ -14,6 +14,7 @@ import { workspaceNavigation } from './workspace-navigation.mjs';
 import { workspaceMaterials } from './workspace-materials.mjs';
 import { createWritingService } from './writing-service.mjs';
 import { createDiscussionService } from './discussion-service.mjs';
+import {createMediaService} from './media-service.mjs';
 import {workspaceNotes} from './workspace-notes.mjs';
 import {join} from 'node:path';
 
@@ -34,6 +35,8 @@ const resources={
   '/studio-production.js':['../web/studio-production.js','text/javascript; charset=utf-8'],
   '/studio-production-generation.js':['../web/studio-production-generation.js','text/javascript; charset=utf-8'],
   '/studio-production.css':['../web/studio-production.css','text/css; charset=utf-8'],
+  '/studio-media.js':['../web/studio-media.js','text/javascript; charset=utf-8'],
+  '/studio-media.css':['../web/studio-media.css','text/css; charset=utf-8'],
   '/studio-assistant.js':['../web/studio-assistant.js','text/javascript; charset=utf-8'],
   '/studio-notes.js':['../web/studio-notes.js','text/javascript; charset=utf-8'],
   '/studio-presentation.js':['../web/studio-presentation.js','text/javascript; charset=utf-8'],
@@ -75,7 +78,7 @@ for(const file of ['reset.css','layout.css','project-picker.css','workbench.css'
 
 // Operator-launched local member-capability host. No arbitrary command, actor,
 // filesystem, SQL, session-minting or approval-token route is exposed.
-export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reentryLifetimeMs=5*60*1000,provisioning,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,discussionQualification,listenPort=0,notesDirectory=join(root,'.workbench-notes'),notePicker}) {
+export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reentryLifetimeMs=5*60*1000,provisioning,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,discussionQualification,listenPort=0,notesDirectory=join(root,'.workbench-notes'),notePicker,mediaRuntime}) {
   if(!Number.isSafeInteger(listenPort)||listenPort<0||listenPort>65535)fail('INVALID_WORKSPACE_PORT');
   if(!Number.isSafeInteger(reentryLifetimeMs)||reentryLifetimeMs<1||reentryLifetimeMs>5*60*1000)fail('INVALID_WORKSPACE_POLICY');
   const actorIds=validatePolicy(policy,{provisioningActorId:provisioning?.owner.actorId});policy=structuredClone(policy);
@@ -95,9 +98,12 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reen
   }
   const agent=workspaceAgent(core,policy.projects);
   const av=workspaceAV(core,policy.projects,avRuntime);
-  const images=workspaceImages(core,policy.projects);
-  const audio=workspaceAudio(core,policy.projects);
-  const videos=workspaceVideos(core,policy.projects);
+  // The original native entry always supplies the real (disabled by default)
+  // media runtime. Legacy synthetic pages remain an explicit older demo seam.
+  const unavailableMedia={api:()=>fail('MEDIA_RUNTIME_NOT_CONFIGURED'),close:async()=>{}};
+  const images=mediaRuntime?unavailableMedia:workspaceImages(core,policy.projects);
+  const audio=mediaRuntime?unavailableMedia:workspaceAudio(core,policy.projects);
+  const videos=mediaRuntime?unavailableMedia:workspaceVideos(core,policy.projects);
   const edit=workspaceEdit(core);
   const reuse=workspaceReuse(core,reuseSources);
   const navigation=workspaceNavigation(core);
@@ -105,7 +111,8 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reen
   const writingService=createWritingService({core,runtime:writingRuntime,...(writingStart?{start:writingStart}:{})});
   const discussionService=createDiscussionService({core,runtime:discussionRuntime,...(discussionStart?{start:discussionStart}:{}),...(discussionRecover?{recover:discussionRecover}:{}),...(discussionQualification?{qualification:discussionQualification}:{})});
   const notes=workspaceNotes({core,directory:notesDirectory,...(notePicker?{picker:notePicker}:{})});
-  const application=createWorkspaceApplication({core,writingService,discussionService,notes,reviewHost:(e,confirm)=>new Core(root,{members:e.members,confirm}),
+  const mediaService=createMediaService({core,...(mediaRuntime?{runtime:mediaRuntime}:{}),reuseSources});
+  const application=createWorkspaceApplication({core,writingService,discussionService,notes,mediaService,reviewHost:(e,confirm)=>new Core(root,{members:e.members,confirm}),
     ...(provisioning?{provisionProject:(request,actorId)=>{
       const result=provisioning.create(request,actorId),project=provisioning.projects().find(p=>p.projectId===result.projectId);
       if(!project)fail('PROJECT_CONNECTION_PENDING');
@@ -156,9 +163,15 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reen
       const access=(req.headers.cookie??'').split(';').map(v=>v.trim()).find(v=>v.startsWith(cookieName+'='))?.slice(cookieName.length+1);
       const identity=accesses.get(access);
       if(req.url!=='/api/connect'&&!identity)fail('FORBIDDEN');
-      const chunks=[];let bytes=0;
-      for await(const chunk of req) {bytes+=chunk.length;if(bytes>(['/api/image-import','/api/audio-import'].includes(req.url)?23*1024*1024:1024*1024)) fail('REQUEST_TOO_LARGE');chunks.push(chunk);}
+      const chunks=[];let bytes=0,prefix='';
+      const fileMethods=['previewMediaFile','importMediaFile'],legacyFile=['/api/image-import','/api/audio-import'].includes(req.url);
+      // The application client writes the small envelope before its input.
+      // Only explicit file methods may cross the ordinary one-MiB boundary;
+      // the fully parsed method is checked again to reject duplicate-key tricks.
+      const fileEnvelope=()=>req.url==='/api/v1'&&/^\s*\{\s*"version"\s*:\s*"workbench\/writing\/v1"\s*,\s*"method"\s*:\s*"(?:previewMediaFile|importMediaFile)"\s*,\s*"input"\s*:/.test(prefix);
+      for await(const chunk of req) {bytes+=chunk.length;if(prefix.length<8192)prefix+=chunk.toString('utf8').slice(0,8192-prefix.length);if(bytes>23*1024*1024||bytes>1024*1024&&!legacyFile&&!fileEnvelope())fail('REQUEST_TOO_LARGE');chunks.push(chunk);}
       let p;try {p=JSON.parse(Buffer.concat(chunks).toString('utf8'));} catch {fail('INVALID_JSON');}
+      if(bytes>1024*1024&&!legacyFile&&!(req.url==='/api/v1'&&p.version===WRITING_API_VERSION&&fileMethods.includes(p.method)))fail('REQUEST_TOO_LARGE');
       if(req.url==='/api/connect') {
         keys(p,['key'],['key']);const next=identities.get(p.key);if(!next)fail('FORBIDDEN');
         if(next.expiresAt!==null&&next.expiresAt<=Date.now())fail('REENTRY_LINK_EXPIRED');
@@ -225,8 +238,8 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reen
     for(const [key,i] of identities)if(i.actorId===actorId&&i.reentry)identities.delete(key);
     const key=token(),expiresAt=Date.now()+reentryLifetimeMs;identities.set(key,{actorId,entries:known.entries,operator:known.operator,reentry:true,expiresAt});
     return {actorId,url:origin+'/edit#'+key,expiresAt};
-  },resumeCreations:()=>writingService.resumeCreations([...new Map([...identities.values(),...accesses.values()].flatMap(i=>[...i.entries.values()].map(e=>[e.projectId+'/'+e.actorId,e]))).values()]),close:async()=>{
-    await Promise.all([writingService.close(),discussionService.close()]);
+  },resumeCreations:()=>writingService.resumeCreations([...new Map([...identities.values(),...accesses.values()].flatMap(i=>[...i.entries.values()].map(e=>[e.projectId+'/'+e.actorId,e]))).values()]),resumeMedia:()=>mediaService.resume([...new Map([...identities.values(),...accesses.values()].flatMap(i=>[...i.entries.values()].map(e=>[e.projectId+'/'+e.actorId,e]))).values()]),close:async()=>{
+    await Promise.all([writingService.close(),discussionService.close(),mediaService.close()]);
     await images.close();
     await videos.close();
     await audio.close();

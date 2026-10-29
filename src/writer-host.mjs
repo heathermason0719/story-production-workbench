@@ -7,15 +7,16 @@ import { privateDirectory,readPrivate,immutableRecord,createProjectProvisioner }
 import { startWorkspace } from './workspace.mjs';
 import { createWritingConfiguration } from './writing-configuration.mjs';
 import { fail } from './contracts.mjs';
+import {createMediaRuntime,createMediaRuntimeFromEnvironment} from './media-runtime.mjs';
 
-export async function startWriterHost({directory,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,notePicker}={}){
+export async function startWriterHost({directory,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,notePicker,mediaRuntime=createMediaRuntime()}={}){
   directory=resolve(directory);privateDirectory(directory);
   const privateRoot=join(directory,'private'),root=join(directory,'library');privateDirectory(privateRoot);privateDirectory(root);
   const ownerFile=join(privateRoot,'owner.json');
   if(!existsSync(ownerFile))immutableRecord(privateRoot,'owner.json',{actorId:newId(),name:'创作者',uid:process.getuid()});
   const owner=readPrivate(ownerFile),core=new Core(root),provisioning=createProjectProvisioner({core,privateDirectory:privateRoot,owner});
   const addressFile=join(privateRoot,'address.json'),listenPort=existsSync(addressFile)?readPrivate(addressFile).port:0;
-  const host=await startWorkspace({root,policy:{actorIds:[owner.actorId],projects:provisioning.projects()},provisioning,writingRuntime,writingStart,discussionRuntime,discussionStart,discussionRecover,listenPort,notesDirectory:join(privateRoot,'notes'),notePicker});
+  const host=await startWorkspace({root,policy:{actorIds:[owner.actorId],projects:provisioning.projects()},provisioning,writingRuntime,writingStart,discussionRuntime,discussionStart,discussionRecover,listenPort,notesDirectory:join(privateRoot,'notes'),notePicker,mediaRuntime});
   if(!listenPort)immutableRecord(privateRoot,'address.json',{port:Number(new URL(host.url).port)});
   const path=join(privateRoot,'control.sock');let closing=false;
   const native=createServer(socket=>{
@@ -35,6 +36,7 @@ export async function startWriterHost({directory,writingRuntime,writingStart,dis
   // Explicit native host startup resumes only the durable, still-authorized
   // plans. Building an application or restoring a backup never dispatches.
   host.resumeCreations();
+  host.resumeMedia();
   return {host,owner,root,path,closed,close};
 }
 
@@ -46,7 +48,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   // New task authorizations carry their own immutable configuration.
   const stagingRoot=join(resolve(directory),'private','clients');privateDirectory(stagingRoot);
   const writingRuntime=createWritingConfiguration({stagingRoot});
-  const server=await startWriterHost({directory,writingRuntime});
+  const mediaRuntime=createMediaRuntimeFromEnvironment(process.env);
+  const server=await startWriterHost({directory,writingRuntime,mediaRuntime});
   for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>server.close().catch(()=>{}));
   await server.closed;
 }

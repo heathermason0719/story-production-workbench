@@ -1,5 +1,5 @@
 import {assertDocumentWritable} from './document-trash.mjs';
-import {validateTypedRevision,validateTypedReview} from './revision-guards.mjs';
+import {validateTypedRevision,validateTypedReview,typedReviewInputStatus} from './revision-guards.mjs';
 import { readContent, writeContent } from './content-store.mjs';
 import { registerRevisionName } from './revision-names.mjs';
 import { fail, keys, id, name, newId, canonical, hash } from './contracts.mjs';
@@ -117,7 +117,7 @@ export function reviewView(db,c) {
   if (current.selectionVersion !== p.expectedSelection) fail('SELECTION_CONFLICT', { current });
   if (c.type === 'adoptRevision' && current.locked && current.selection !== p.revisionId) fail('SELECTION_LOCKED', { current });
   if (c.type === 'setLock' && current.selection !== p.revisionId) fail('SELECTION_CONFLICT', { current });
-  const staleInputs=inputStatus(db,p.branchId,p.revisionId);
+  const staleInputs=typedReviewInputStatus(db,p)??inputStatus(db,p.branchId,p.revisionId);
   if (c.type !== 'setLock' && staleInputs.length && p.baseline !== 'retain') fail('STALE_INPUTS', { staleInputs });
   if (c.type === 'adoptRevision') {
     // A later rejection requires a new explicit approval. It never moves Selection.

@@ -1,3 +1,4 @@
+import {validateMediaInputMode,mediaInputFor,requireMediaInputs,mediaReviewInputStatus,retainMediaTargetBasis} from './media-input.mjs';
 import {materialSourcePort} from './material-source.mjs';
 import { fail,keys,id,name,newId,canonical,hash } from './contracts.mjs';
 import { inspectAudio } from './audio-codec.mjs';
@@ -17,7 +18,7 @@ const digest=h=>{if(typeof h!=='string'||!/^[a-f0-9]{64}$/.test(h))fail('INVALID
 function source(s){exact(s,['description','creator','origin','permission']);name(s.description);name(s.permission);for(const k of ['creator','origin'])if(s[k]!==null)name(s[k]);}
 export function validateLocalAudioCommand(c){
  exact(c,['projectId','commandId','type','expectedVersion','payload']);id(c.projectId);id(c.commandId);if(c.type!=='receiveLocalAudio'||c.expectedVersion!==null)fail('INVALID_LOCAL_AUDIO');
- const p=c.payload;exact(p,['branchId','planId','planRevisionId','requirementId','objectId','expectedHead','contentHash','source','timing']);
+ const p=c.payload;exact(p,['branchId','planId','planRevisionId','requirementId','objectId','expectedHead','contentHash','source','timing',...(p.inputMode?['inputMode']:[])]);if(p.inputMode)validateMediaInputMode(p.inputMode);
  for(const k of ['branchId','planId','planRevisionId','requirementId'])id(p[k]);for(const k of ['objectId','expectedHead'])if(p[k]!==null)id(p[k]);digest(p.contentHash);source(p.source);validateAudioTiming(p.timing);return hash(canonical(c));
 }
 export function checkLocalAudioBytes(c,bytes){if(!Buffer.isBuffer(bytes))fail('LOCAL_AUDIO_BYTES_REQUIRED');inspectAudio(bytes);if(hash(bytes)!==c.payload.contentHash)fail('MEDIA_CONTENT_MISMATCH');}
@@ -29,13 +30,13 @@ export function validateLocalAudioReview(db,p){const t=target(db,p.objectId);if(
 export function executeLocalAudio(db,c,author,bytes,save){
  if(author?.kind!=='human')fail('INVALID_MEMBER_SESSION');checkLocalAudioBytes(c,bytes);
  const p=c.payload,plan=queryAV(db,{projectId:c.projectId,type:'avPlan',objectId:p.planId,branchId:p.branchId}),v=plan.versions.find(v=>v.revisionId===p.planRevisionId);
- if(!v||plan.state.selection!==p.planRevisionId)fail('MEDIA_ADOPTED_PLAN_REQUIRED');
- const basis={schema:'local-audio-basis/v1',...audioBasis({projectId:c.projectId,branchId:p.branchId,planId:p.planId,planRevisionId:p.planRevisionId},plan,v,p.requirementId,p.timing,'nonvoice')};
- requireCurrentAudioBasis(db,basis);const {requirement,inputs}=basis;
+ if(!v||!p.inputMode&&plan.state.selection!==p.planRevisionId)fail('MEDIA_ADOPTED_PLAN_REQUIRED');
+ let basis={schema:'local-audio-basis/v1',...audioBasis({projectId:c.projectId,branchId:p.branchId,planId:p.planId,planRevisionId:p.planRevisionId},plan,v,p.requirementId,p.timing,'nonvoice')};
+ Object.assign(basis,mediaInputFor(db,p,'audio',basis.requirement,basis.inputs,author.actorId));requireCurrentAudioBasis(db,basis);const {requirement,inputs}=basis;
  let objectId=p.objectId;
- if(objectId){if(target(db,objectId)?.basis!==canonical(basis))fail('MEDIA_REQUIREMENT_SCOPE');}
+ if(objectId){basis=retainMediaTargetBasis(target(db,objectId)?.basis,basis);if(p.inputMode)requireMediaInputs(db,{...basis,inputMode:p.inputMode},{objectId,authorId:author.actorId});}
  else{if(p.expectedHead!==null)fail('HEAD_CONFLICT');if(db.prepare('SELECT 1 FROM local_audio_targets WHERE branch_id=? AND plan_id=? AND plan_revision_id=? AND requirement_id=?').get(p.branchId,p.planId,p.planRevisionId,p.requirementId))fail('LOCAL_AUDIO_TARGET_EXISTS');objectId=newId();db.prepare("INSERT INTO objects VALUES (?,?,'Document',?,NULL,?,1)").run(objectId,c.projectId,'本地声音：'+requirement.description.slice(0,60),plan.episodeId);db.prepare('INSERT INTO local_audio_targets VALUES (?,?,?,?,?,?)').run(objectId,p.branchId,p.planId,p.planRevisionId,p.requirementId,canonical(basis));}
- const actual=inspectAudio(bytes),manifest={schema:'local-audio/v1',receiptId:c.commandId,basisHash:hash(canonical(basis)),contentHash:p.contentHash,...actual,placement:audioPlacement(basis,actual),receiver:author,source:p.source};
+ const actual=inspectAudio(bytes),manifest={schema:'local-audio/v1',receiptId:c.commandId,basisHash:hash(canonical(basis)),contentHash:p.contentHash,...actual,placement:audioPlacement(basis,actual),receiver:author,source:p.source,...(p.inputMode?{inputMode:p.inputMode}:{})};
  writeBytes(db,bytes);
  const payload={objectId,branchId:p.branchId,expectedHead:p.expectedHead,parentRevisionIds:p.expectedHead?[p.expectedHead]:[],content:{schema:'text/v1',text:canonical(manifest)},inputs};
  let r;receiving.set(db,payload);try{r=save(db,{...c,type:'createRevision',payload},author);}finally{receiving.delete(db);}
@@ -60,7 +61,7 @@ export function validateLocalAudioFacts(rows,projectId,bytesForHash){
  }
  for(const r of receipts){
   const t=targets.find(t=>t.object_id===r.object_id),v=rows.revisions.find(v=>v.id===r.revision_id&&v.object_id===r.object_id),m=JSON.parse(r.manifest),e=rows.events.find(e=>e.command_id===r.id&&e.type==='receiveLocalAudio'),receipt=rows.receipts.find(x=>x.command_id===r.id);if(!t||!v||!e||!receipt)bad();
-  exact(m,['schema','receiptId','basisHash','contentHash','mimeType','byteLength','codec','sampleRate','channels','bitsPerSample','sampleFrames','durationMs','timeBase','nonSilentFrames','placement','receiver','source']);source(m.source);digest(m.contentHash);
+  exact(m,['schema','receiptId','basisHash','contentHash','mimeType','byteLength','codec','sampleRate','channels','bitsPerSample','sampleFrames','durationMs','timeBase','nonSilentFrames','placement','receiver','source',...(m.inputMode?['inputMode']:[])]);if(m.inputMode)validateMediaInputMode(m.inputMode);source(m.source);digest(m.contentHash);
   const b=JSON.parse(t.basis);
   if(m.schema!=='local-audio/v1'||m.receiptId!==r.id||m.contentHash!==r.content_hash||m.basisHash!==hash(t.basis)||m.mimeType!=='audio/wav'||m.receiver.kind!=='human'||canonical(m.receiver)!==canonical(JSON.parse(v.author))||v.branch_id!==t.branch_id||canonical(JSON.parse(v.inputs).map(({objectId,revisionId,role})=>({objectId,revisionId,role})))!==canonical(b.inputs)||canonical(m.placement)!==canonical(audioPlacement(b,m)))bad();
   const result={receiptId:r.id,objectId:r.object_id,revisionId:r.revision_id,manifest:m};if(canonical(JSON.parse(receipt.result))!==canonical(result))bad();
@@ -69,6 +70,6 @@ export function validateLocalAudioFacts(rows,projectId,bytesForHash){
 }
 
 // This domain owns its registration/receipt interpretation and byte reader.
-export function localAudioMaterialSource(){return materialSourcePort({id:'local-audio',source:'local',schemas:['local-audio/v1'],tables:['local_audio_targets','local_audio_receipts'],targets:'local_audio_targets',receipts:'local_audio_receipts',receiptMode:'revision',medium:'audio',list:(q,branchId)=>q('localAudioTargets',{branchId}),read:(q,m)=>q('localAudioBytes',{objectId:m.reference.objectId,revisionId:m.reference.revisionId}),inspect:(_kind,bytes)=>inspectAudio(bytes)});}
+export function localAudioMaterialSource(){return materialSourcePort({taskUse:true,id:'local-audio',source:'local',schemas:['local-audio/v1'],tables:['local_audio_targets','local_audio_receipts'],targets:'local_audio_targets',receipts:'local_audio_receipts',receiptMode:'revision',medium:'audio',list:(q,branchId)=>q('localAudioTargets',{branchId}),read:(q,m)=>q('localAudioBytes',{objectId:m.reference.objectId,revisionId:m.reference.revisionId}),inspect:(_kind,bytes)=>inspectAudio(bytes)});}
 
-export function localAudioRevisionPort(){return {id:'local-audio',revision:validateLocalAudioRevision,review:validateLocalAudioReview};}
+export function localAudioRevisionPort(){return {id:'local-audio',revision:validateLocalAudioRevision,review:validateLocalAudioReview,reviewInputs:(db,p)=>target(db,p.objectId)?mediaReviewInputStatus(db,p):null};}

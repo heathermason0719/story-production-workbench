@@ -1,3 +1,4 @@
+import {validateMediaInputMode,mediaInputFor,requireMediaInputs,mediaReviewInputStatus,retainMediaTargetBasis} from './media-input.mjs';
 import {materialSourcePort} from './material-source.mjs';
 import { fail,keys,id,name,newId,canonical,hash } from './contracts.mjs';
 import { inspectPNG } from './image-codec.mjs';
@@ -16,7 +17,7 @@ const digest=h=>{if(typeof h!=='string'||!/^[a-f0-9]{64}$/.test(h))fail('INVALID
 function source(s){exact(s,['description','creator','origin','permission']);name(s.description);name(s.permission);for(const k of ['creator','origin'])if(s[k]!==null)name(s[k]);}
 export function validateLocalImageCommand(c){
  exact(c,['projectId','commandId','type','expectedVersion','payload']);id(c.projectId);id(c.commandId);if(c.type!=='receiveLocalImage'||c.expectedVersion!==null)fail('INVALID_LOCAL_IMAGE');
- const p=c.payload;exact(p,['branchId','planId','planRevisionId','requirementId','objectId','expectedHead','contentHash','source']);
+ const p=c.payload;exact(p,['branchId','planId','planRevisionId','requirementId','objectId','expectedHead','contentHash','source',...(p.inputMode?['inputMode']:[])]);if(p.inputMode)validateMediaInputMode(p.inputMode);
  for(const k of ['branchId','planId','planRevisionId','requirementId'])id(p[k]);for(const k of ['objectId','expectedHead'])if(p[k]!==null)id(p[k]);digest(p.contentHash);source(p.source);return hash(canonical(c));
 }
 export function checkLocalBytes(c,bytes){if(!Buffer.isBuffer(bytes))fail('LOCAL_IMAGE_BYTES_REQUIRED');inspectPNG(bytes);if(hash(bytes)!==c.payload.contentHash)fail('MEDIA_CONTENT_MISMATCH');}
@@ -28,16 +29,16 @@ export function validateLocalReview(db,p){const t=target(db,p.objectId);if(!t)re
 export function executeLocalImage(db,c,author,bytes,save){
  if(author?.kind!=='human')fail('INVALID_MEMBER_SESSION');checkLocalBytes(c,bytes);
  const p=c.payload,plan=queryAV(db,{projectId:c.projectId,type:'avPlan',objectId:p.planId,branchId:p.branchId}),v=plan.versions.find(v=>v.revisionId===p.planRevisionId);
- if(!v||plan.state.selection!==p.planRevisionId)fail('MEDIA_ADOPTED_PLAN_REQUIRED');
+ if(!v||!p.inputMode&&plan.state.selection!==p.planRevisionId)fail('MEDIA_ADOPTED_PLAN_REQUIRED');
  const requirement=v.proposal.requirements.find(r=>r.requirementId===p.requirementId);
  if(!requirement||requirement.medium!=='image'||requirement.targetType!=='shot')fail('MEDIA_REQUIREMENT_SCOPE');
  const inputs=[{objectId:p.planId,revisionId:p.planRevisionId,role:'image-plan'},...v.inputs.map(i=>({objectId:i.objectId,revisionId:i.revisionId,role:'image-source'}))];
- for(const i of inputs)if(state(db,p.branchId,i.objectId).selection!==i.revisionId||inputStatus(db,p.branchId,i.revisionId).length)fail('STALE_EXECUTION_INPUT');
- const basis={schema:'local-image-basis/v1',projectId:c.projectId,branchId:p.branchId,planId:p.planId,planRevisionId:p.planRevisionId,requirement,inputs};
+ if(!p.inputMode)for(const i of inputs)if(state(db,p.branchId,i.objectId).selection!==i.revisionId||inputStatus(db,p.branchId,i.revisionId).length)fail('STALE_EXECUTION_INPUT');
+ let basis={schema:'local-image-basis/v1',projectId:c.projectId,branchId:p.branchId,planId:p.planId,planRevisionId:p.planRevisionId,requirement,inputs,...mediaInputFor(db,p,'image',requirement,inputs,author.actorId)};
  let objectId=p.objectId;
- if(objectId){if(target(db,objectId)?.basis!==canonical(basis))fail('MEDIA_REQUIREMENT_SCOPE');}
+ if(objectId){basis=retainMediaTargetBasis(target(db,objectId)?.basis,basis);if(p.inputMode)requireMediaInputs(db,{...basis,inputMode:p.inputMode},{objectId,authorId:author.actorId});}
  else{if(p.expectedHead!==null)fail('HEAD_CONFLICT');if(db.prepare('SELECT 1 FROM local_image_targets WHERE branch_id=? AND plan_id=? AND plan_revision_id=? AND requirement_id=?').get(p.branchId,p.planId,p.planRevisionId,p.requirementId))fail('LOCAL_IMAGE_TARGET_EXISTS');objectId=newId();db.prepare("INSERT INTO objects VALUES (?,?,'Document',?,NULL,?,1)").run(objectId,c.projectId,'本地图片：'+requirement.description.slice(0,60),plan.episodeId);db.prepare('INSERT INTO local_image_targets VALUES (?,?,?,?,?,?)').run(objectId,p.branchId,p.planId,p.planRevisionId,p.requirementId,canonical(basis));}
- const actual=inspectPNG(bytes),manifest={schema:'local-image/v1',receiptId:c.commandId,basisHash:hash(canonical(basis)),contentHash:p.contentHash,...actual,receiver:author,source:p.source};
+ const actual=inspectPNG(bytes),manifest={schema:'local-image/v1',receiptId:c.commandId,basisHash:hash(canonical(basis)),contentHash:p.contentHash,...actual,receiver:author,source:p.source,...(p.inputMode?{inputMode:p.inputMode}:{})};
  writeBytes(db,bytes);
  const payload={objectId,branchId:p.branchId,expectedHead:p.expectedHead,parentRevisionIds:p.expectedHead?[p.expectedHead]:[],content:{schema:'text/v1',text:canonical(manifest)},inputs};
  let r;receiving.set(db,payload);try{r=save(db,{...c,type:'createRevision',payload},author);}finally{receiving.delete(db);}
@@ -59,7 +60,7 @@ export function validateLocalImageFacts(rows,projectId,bytesForHash){
   for(const r of rows.revisions.filter(r=>r.object_id===t.object_id))if(!receipts.some(x=>x.revision_id===r.id))bad();
  }
  for(const r of receipts){const t=targets.find(t=>t.object_id===r.object_id),v=rows.revisions.find(v=>v.id===r.revision_id&&v.object_id===r.object_id),m=JSON.parse(r.manifest),e=rows.events.find(e=>e.command_id===r.id&&e.type==='receiveLocalImage'),receipt=rows.receipts.find(x=>x.command_id===r.id);if(!t||!v||!e||!receipt)bad();
-  exact(m,['schema','receiptId','basisHash','contentHash','mimeType','byteLength','width','height','receiver','source']);source(m.source);digest(m.contentHash);
+  exact(m,['schema','receiptId','basisHash','contentHash','mimeType','byteLength','width','height','receiver','source',...(m.inputMode?['inputMode']:[])]);if(m.inputMode)validateMediaInputMode(m.inputMode);source(m.source);digest(m.contentHash);
   if(m.schema!=='local-image/v1'||m.receiptId!==r.id||m.contentHash!==r.content_hash||m.basisHash!==hash(t.basis)||m.mimeType!=='image/png'||m.receiver.kind!=='human'||canonical(m.receiver)!==canonical(JSON.parse(v.author))||v.branch_id!==t.branch_id||canonical(JSON.parse(v.inputs).map(({objectId,revisionId,role})=>({objectId,revisionId,role})))!==canonical(JSON.parse(t.basis).inputs))bad();
   const result={receiptId:r.id,objectId:r.object_id,revisionId:r.revision_id,manifest:m};if(canonical(JSON.parse(receipt.result))!==canonical(result))bad();
   if(bytesForHash){if(JSON.parse(bytesForHash(v.content_hash)).text!==r.manifest)bad();const bytes=bytesForHash(r.content_hash),actual=inspectPNG(bytes);if(hash(bytes)!==m.contentHash||Object.entries(actual).some(([k,v])=>m[k]!==v))bad();}
@@ -67,6 +68,6 @@ export function validateLocalImageFacts(rows,projectId,bytesForHash){
 }
 
 // This domain owns its registration/receipt interpretation and byte reader.
-export function localImageMaterialSource(){return materialSourcePort({id:'local-image',source:'local',schemas:['local-image/v1'],tables:['local_image_targets','local_image_receipts'],targets:'local_image_targets',receipts:'local_image_receipts',receiptMode:'revision',medium:'image',list:(q,branchId)=>q('localImageTargets',{branchId}),read:(q,m)=>q('localImageBytes',{objectId:m.reference.objectId,revisionId:m.reference.revisionId}),inspect:(_kind,bytes)=>inspectPNG(bytes)});}
+export function localImageMaterialSource(){return materialSourcePort({taskUse:true,id:'local-image',source:'local',schemas:['local-image/v1'],tables:['local_image_targets','local_image_receipts'],targets:'local_image_targets',receipts:'local_image_receipts',receiptMode:'revision',medium:'image',list:(q,branchId)=>q('localImageTargets',{branchId}),read:(q,m)=>q('localImageBytes',{objectId:m.reference.objectId,revisionId:m.reference.revisionId}),inspect:(_kind,bytes)=>inspectPNG(bytes)});}
 
-export function localImageRevisionPort(){return {id:'local-image',revision:validateLocalRevision,review:validateLocalReview};}
+export function localImageRevisionPort(){return {id:'local-image',revision:validateLocalRevision,review:validateLocalReview,reviewInputs:(db,p)=>target(db,p.objectId)?mediaReviewInputStatus(db,p):null};}

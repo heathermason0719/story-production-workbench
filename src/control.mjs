@@ -1,3 +1,4 @@
+import {validateMediaAllowance,checkMediaAllowance,checkMediaExecution,checkMediaGroupReservation} from './media-input.mjs';
 import {assertProductionGenerationActive} from './production.mjs';
 import {assertDocumentGeneration} from './document-trash.mjs';
 import {validateCreationAllowance,creationTarget,checkCreationAllowance,checkCreationContext} from './creation-authorization.mjs';
@@ -59,7 +60,7 @@ export function validateControlCommand(c) {
     if(['delegate-empty/v1','resume-plan-empty/v1'].includes(p.mode)&&(p.scope.documentIds.length!==1||p.startRevisionId!==null))fail('REDELEGATION_START_REQUIRED');
     if(p.startRevisionId!==null)id(p.startRevisionId);
   } else if(c.type==='authorizeProduction') {
-    keys(p,['text','scope','controlHashes','executor','materials','expiresAt','limits','derivation','creation'],['text','scope','controlHashes','executor','materials','expiresAt','limits','derivation'],'INVALID_CONTROL_COMMAND');if(p.creation)validateCreationAllowance(p.creation);text(p.text);scope(p.scope);
+    keys(p,['text','scope','controlHashes','executor','materials','expiresAt','limits','derivation','creation','media'],['text','scope','controlHashes','executor','materials','expiresAt','limits','derivation'],'INVALID_CONTROL_COMMAND');if(p.media)validateMediaAllowance(p.media);if(p.creation)validateCreationAllowance(p.creation);text(p.text);scope(p.scope);
     validateExecutor(p.executor);
     if(!['none','within-scope'].includes(p.derivation))fail('INVALID_CONTROL_COMMAND');
     if(p.expiresAt!==null)integer(p.expiresAt,1,Number.MAX_SAFE_INTEGER);
@@ -162,7 +163,7 @@ export function executeControl(db,c,actor) {
   } else if(c.type==='authorizeProduction') {
     checkScope(db,p.scope);if(p.expiresAt!==null&&p.expiresAt<=now)fail('AUTHORIZATION_EXPIRED');
     checkRule(db,{...p.scope,materials:p.materials});
-    if(p.creation)checkCreationAllowance(db,p);
+    if(p.creation)checkCreationAllowance(db,p);checkMediaAllowance(db,p,actor.actorId);
     for(const h of p.controlHashes) {
       const target=p.creation?creationTarget(db,p,h.documentId).target:null;
       const current=effectiveControl(db,{...p.scope,branchId:target?.branchId??p.scope.branchId,documentId:h.documentId,projectId:c.projectId},now);
@@ -295,6 +296,7 @@ export function authorizePersistentAgent(db,policy,b,s,tool) {
   if(!db.prepare('SELECT actor_id FROM review_members WHERE actor_id=? AND active=1').get(owner))fail('AUTHORIZATION_REVOKED');
   if(a.expiresAt!==null&&a.expiresAt<=Date.now())fail('AUTHORIZATION_EXPIRED');
   if(s.request.schema==='context-request/v3'&&!a.creation)fail('CREATION_BINDING_NOT_AUTHORIZED');
+  checkMediaExecution(db,a,b);
   if(a.creation&&s.request.creation?.authorizationId!==policy.authorizationId)fail('CREATION_BINDING_NOT_AUTHORIZED');
   const planContext=a.creation?checkCreationContext(db,a,b,s):null;
   if(!(planContext?(a.scope.documentIds.includes(b.documentId)&&planContext.target.branchId===d.branchId):applies(a.scope,d))||a.controlHashes.find(h=>h.documentId===b.documentId)?.controlHash!==d.controlHash)fail('AUTHORIZATION_SCOPE_MISMATCH');
@@ -318,6 +320,7 @@ export function reserveExecution(db,c,attemptId,auth) {
   const cb=auth.basis.candidateBasis;
   if(cb.schema!=='persistent-control/v1')return;
   const a=JSON.parse(db.prepare('SELECT payload FROM production_authorizations WHERE id=?').get(cb.policy.authorizationId).payload);
+  checkMediaGroupReservation(db,a);
   const rows=db.prepare('SELECT status FROM execution_dispatches WHERE authorization_id=?').all(cb.policy.authorizationId);
   if(rows.length>=a.limits.maxCalls)fail('CALL_CAP_EXHAUSTED');
   if(rows.filter(r=>['reserved','submitted','unknown','cancel_requested'].includes(r.status)).length>=a.limits.maxConcurrent)fail('CONCURRENCY_CAP_EXHAUSTED');

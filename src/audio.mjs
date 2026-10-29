@@ -1,3 +1,4 @@
+import {validateMediaInputMode,mediaInputFor,mediaReviewInputStatus} from './media-input.mjs';
 import {materialSourcePort} from './material-source.mjs';
 import { audioBasis,requireCurrentAudioBasis,audioBasisStatus,audioPlacement,verifyAudioBasis,validateAudioTiming } from './audio-basis.mjs';
 import { validateGeneratedBinding,receiveGeneratedMedia,validateGeneratedRevision,validateGeneratedReview } from './media-reception.mjs';
@@ -32,7 +33,7 @@ export function validateAudioConfig(c){
  if(p.voice.length>80||!Number.isSafeInteger(p.rate)||p.rate<90||p.rate>290||!Number.isSafeInteger(p.variation)||p.variation<0||p.variation>10||p.sampleRate!==22050||p.channels!==1||p.outputFormat!=='wav'||!Number.isSafeInteger(c.maxBytes)||c.maxBytes<128||c.maxBytes>16*1024*1024||!Number.isSafeInteger(c.maxDurationMs)||c.maxDurationMs<100||c.maxDurationMs>60000)fail('INVALID_AUDIO_REQUEST');
 }
 export function validateAudioCommand(c){
- exact(c,['projectId','commandId','type','expectedVersion','payload']);id(c.projectId);id(c.commandId);if(c.type!=='createAudioBatch'||c.expectedVersion!==null)fail('INVALID_AUDIO_REQUEST');const p=c.payload;exact(p,['branchId','planId','revisionId','targets','config']);['branchId','planId','revisionId'].forEach(k=>id(p[k]));
+ exact(c,['projectId','commandId','type','expectedVersion','payload']);id(c.projectId);id(c.commandId);if(c.type!=='createAudioBatch'||c.expectedVersion!==null)fail('INVALID_AUDIO_REQUEST');const p=c.payload;exact(p,['branchId','planId','revisionId','targets','config',...(p.inputMode?['inputMode']:[])]);if(p.inputMode)validateMediaInputMode(p.inputMode);['branchId','planId','revisionId'].forEach(k=>id(p[k]));
  if(!Array.isArray(p.targets)||!p.targets.length||p.targets.length>20||new Set(p.targets.map(t=>t.requirementId)).size!==p.targets.length)fail('INVALID_AUDIO_REQUEST');
  for(const t of p.targets){exact(t,['requirementId','timing']);id(t.requirementId);validateAudioTiming(t.timing);}validateAudioConfig(p.config);return hash(canonical(c));
 }
@@ -40,9 +41,9 @@ export function validateAudioQuery(q){const f={audioBatches:['branchId'],audioBa
 function registered(db,objectId){return db.prepare("SELECT 1 FROM sqlite_master WHERE name='audio_targets'").get()?db.prepare('SELECT * FROM audio_targets WHERE object_id=?').get(objectId):null;}
 export function executeAudio(db,c,author,save){
  const p=c.payload,plan=queryAV(db,{projectId:c.projectId,type:'avPlan',objectId:p.planId,branchId:p.branchId}),version=plan.versions.find(r=>r.revisionId===p.revisionId);
- if(!version||plan.state.selection!==p.revisionId)fail('MEDIA_ADOPTED_PLAN_REQUIRED');
+ if(!version||!p.inputMode&&plan.state.selection!==p.revisionId)fail('MEDIA_ADOPTED_PLAN_REQUIRED');
  const requests=p.targets.map(t=>({schema:'audio-request/v1',...audioBasis({projectId:c.projectId,branchId:p.branchId,planId:p.planId,planRevisionId:p.revisionId},plan,version,t.requirementId,t.timing,'speech'),config:p.config}));
- requests.forEach(r=>{requireCurrentAudioBasis(db,r);if(r.config.provider===qwenSpeechProvider&&readContent(db,r.cue.voice.contentHash).text!==qwenSystemVoiceProfile(r.config))fail('VOICE_PROFILE_SYSTEM_MISMATCH');if(r.config.voiceDesign&&readContent(db,r.cue.voice.contentHash).text!==designedVoiceProfile(r.config.voiceDesign))fail('VOICE_PROFILE_DESIGN_MISMATCH');});
+ requests.forEach(r=>{Object.assign(r,mediaInputFor(db,p,'audio',r.requirement,r.inputs,author?.actorId));requireCurrentAudioBasis(db,r);if(r.config.provider===qwenSpeechProvider&&!r.voiceAssignment&&readContent(db,r.cue.voice.contentHash).text!==qwenSystemVoiceProfile(r.config))fail('VOICE_PROFILE_SYSTEM_MISMATCH');if(r.config.voiceDesign&&readContent(db,r.cue.voice.contentHash).text!==designedVoiceProfile(r.config.voiceDesign))fail('VOICE_PROFILE_DESIGN_MISMATCH');});
  db.prepare('INSERT INTO audio_batches VALUES (?,?,?)').run(c.commandId,p.branchId,canonical(p));const targets=[];
  for(const request of requests){const objectId=newId(),requestHash=hash(canonical(request));
   db.prepare("INSERT INTO objects VALUES (?,?,'Document',?,NULL,?,1)").run(objectId,c.projectId,'人声：'+request.requirement.description.slice(0,60),plan.episodeId);
@@ -112,9 +113,9 @@ export function validateAudioFacts(rows,projectId,bytesForHash){
   const result=JSON.parse(rows.receipts.find(r=>r.command_id===batch.id)?.result??'null'),members=targets.filter(t=>t.batch_id===batch.id);
   if(batch.branch_id!==p.branchId||result?.batchId!==batch.id||members.length!==p.targets.length||result.targets.length!==members.length||!rows.events.some(e=>e.type==='createAudioBatch'&&e.command_id===batch.id))bad();
   for(const t of members){const r=JSON.parse(t.request),rev=rows.revisions.find(x=>x.id===t.initial_revision_id),item=p.targets.find(x=>x.requirementId===r.requirement.requirementId),o=rows.objects.find(o=>o.id===t.object_id);
-   if(r.schema!=='audio-request/v1'||hash(t.request)!==t.request_hash||r.projectId!==projectId||r.branchId!==p.branchId||r.planId!==p.planId||r.planRevisionId!==p.revisionId||canonical(r.config)!==canonical(p.config)||!item||canonical(item.timing)!==canonical(r.timing)||rev?.object_id!==t.object_id||o?.kind!=='Document'||o.project_id!==projectId||!result.targets.some(x=>x.objectId===t.object_id&&x.revisionId===rev.id&&x.requestHash===t.request_hash))bad();
+   if(r.schema!=='audio-request/v1'||hash(t.request)!==t.request_hash||r.projectId!==projectId||r.branchId!==p.branchId||r.planId!==p.planId||r.planRevisionId!==p.revisionId||canonical(r.config)!==canonical(p.config)||canonical(r.inputMode??null)!==canonical(p.inputMode??null)||!item||canonical(item.timing)!==canonical(r.timing)||rev?.object_id!==t.object_id||o?.kind!=='Document'||o.project_id!==projectId||!result.targets.some(x=>x.objectId===t.object_id&&x.revisionId===rev.id&&x.requestHash===t.request_hash))bad();
    const {reg}=verifyAudioBasis(rows,r,bytesForHash,'speech');if(o.parent_id!==reg.episode_id)bad();
-   if(bytesForHash&&r.config.provider===qwenSpeechProvider&&JSON.parse(bytesForHash(r.cue.voice.contentHash)).text!==qwenSystemVoiceProfile(r.config))bad();
+   if(bytesForHash&&r.config.provider===qwenSpeechProvider&&!r.voiceAssignment&&JSON.parse(bytesForHash(r.cue.voice.contentHash)).text!==qwenSystemVoiceProfile(r.config))bad();
    if(bytesForHash&&r.config.voiceDesign&&JSON.parse(bytesForHash(r.cue.voice.contentHash)).text!==designedVoiceProfile(r.config.voiceDesign))bad();
    if(bytesForHash&&JSON.parse(bytesForHash(rev.content_hash)).text!==t.request)bad();
    if(canonical(JSON.parse(rev.inputs).map(({objectId,revisionId,role})=>({objectId,revisionId,role})))!==canonical(r.inputs))bad();
@@ -136,6 +137,6 @@ export function validateAudioFacts(rows,projectId,bytesForHash){
 }
 
 // This domain owns its registration/receipt interpretation and byte reader.
-export function audioMaterialSource(){return materialSourcePort({id:'generated-audio',source:'generated',schemas:['audio-result/v1'],tables:['audio_targets','audio_receipts'],targets:'audio_targets',receipts:'audio_receipts',receiptMode:'attempt',medium:'audio',list:(q,branchId)=>q('audioBatches',{branchId}).flatMap(b=>b.targets),read:(q,m)=>q('audioBytes',{attemptId:m.manifest.requestId}),inspect:(_kind,bytes)=>inspectAudio(bytes),validateBytes:(m,bytes)=>{if(m.manifest.packaging&&!bytes(m.manifest.packaging.originalContentHash).equals(originalPackagedWav(m.manifest,bytes(m.manifest.contentHash))))fail('MEDIA_CONTENT_MISMATCH');}});}
+export function audioMaterialSource(){return materialSourcePort({taskUse:true,id:'generated-audio',source:'generated',schemas:['audio-result/v1'],tables:['audio_targets','audio_receipts'],targets:'audio_targets',receipts:'audio_receipts',receiptMode:'attempt',medium:'audio',list:(q,branchId)=>q('audioBatches',{branchId}).flatMap(b=>b.targets),read:(q,m)=>q('audioBytes',{attemptId:m.manifest.requestId}),inspect:(_kind,bytes)=>inspectAudio(bytes),validateBytes:(m,bytes)=>{if(m.manifest.packaging&&!bytes(m.manifest.packaging.originalContentHash).equals(originalPackagedWav(m.manifest,bytes(m.manifest.contentHash))))fail('MEDIA_CONTENT_MISMATCH');}});}
 
-export function audioProductionPort(){return {id:'audio',owns:(db,objectId)=>!!registered(db,objectId),binding:validateAudioBinding,submission:audioSubmission,receive:receiveAudio,revision:validateAudioRevision,review:validateAudioReview};}
+export function audioProductionPort(){return {id:'audio',owns:(db,objectId)=>!!registered(db,objectId),binding:validateAudioBinding,submission:audioSubmission,receive:receiveAudio,revision:validateAudioRevision,review:validateAudioReview,reviewInputs:mediaReviewInputStatus};}

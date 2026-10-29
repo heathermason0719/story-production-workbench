@@ -1,3 +1,4 @@
+import {validateMediaInputFacts} from './media-input.mjs';
 import {validateProductionFacts} from './production.mjs';
 import {validateDocumentTrashFacts} from './document-trash.mjs';
 import {creationPlanSchema,validateCreationPlanFacts} from './creation-plan.mjs';
@@ -147,6 +148,7 @@ function validateFacts(rows,projectId) {
   validateContextFacts(rows,projectId);
   validateCreationPlanFacts(rows,projectId);
   validateProductionFacts(rows,projectId);
+  validateMediaInputFacts(rows,projectId);
   validateDocumentTrashFacts(rows);
   validateCandidateFacts(rows,projectId);
   validateExecutionFacts(rows,projectId);
@@ -272,6 +274,7 @@ function contentInventory(directory,rows) {
   validateShotFacts(rows, rows.projects[0].id, digest => JSON.parse(readFileSync(join(directory,digest),'utf8')));
   validateAVFacts(rows,rows.projects[0].id,digest=>JSON.parse(readFileSync(join(directory,digest),'utf8')));
   validateProductionFacts(rows,rows.projects[0].id,digest=>JSON.parse(readFileSync(join(directory,digest),'utf8')));
+  validateMediaInputFacts(rows,rows.projects[0].id,digest=>readFileSync(join(directory,digest)));
   validateCreationPlanFacts(rows,rows.projects[0].id,digest=>JSON.parse(readFileSync(join(directory,digest),'utf8')));
   validateContextContents(rows, digest => JSON.parse(readFileSync(join(directory,digest),'utf8')));
   validateDiscussionFacts(rows,rows.projects[0].id,digest=>JSON.parse(readFileSync(join(directory,digest),'utf8')));

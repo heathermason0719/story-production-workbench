@@ -32,6 +32,22 @@
 
 制作运行栏占稳定位置，错误/加载/长提示在栏内显示，更多详情用侧面或浮层阅读。长内容、窄窗、浏览器缩放、明暗主题、侧栏开关、取消返回和反复操作属于本包验收，不能用静态截图或按钮存在替代。实际对应与证据在 `docs/evidence/p3c/` 保存，当前完成状态仍只由CURRENT和有效结果说明。
 
+### P4 媒体制作与素材审阅接入
+
+本阶段承接已保存的准确镜头与声音方案，在同一`/studio`制作面和素材面完成准备、执行、比较与局部返修。以下是当前获准实施的体验合同，完成与验证状态仍看CURRENT。参考V `renderEpisodeDetail`的片/集工具栏、`renderBatchMenu`的当前集/所选范围、`renderShotRow/renderShotDetailOmni`的场次镜头清单和内容/素材双栏、素材选择器与候选操作；保留W的常驻外壳与版本交互。实现不继承供体的原地覆盖、文件名身份或自动人审。
+
+| 创作者操作 | 原工作台中的交付行为 |
+|---|---|
+| 从方案准备制作 | 保持当前作品、准确方案版本和片/集范围，按场次/镜头勾选图片、视频、人声和非人声需求；缺少必要输入直接定位到对应需求。零Episode短片显示全片 |
+| 选择媒体来源 | 现有PNG图片与WAV非人声文件先本机预览，再明确接收；受限复用按准确来源与新用途选择。生成显示已支持的服务、模型与配置，未配置真实服务明确说明，不把合成结果作为日常真实功能 |
+| 一次开始所选批次 | 在一个可读确认中冻结范围、准确材料、服务/模型及调用条件，说明外发哪些文本与费用边界。普通打开页面不读取密钥、不联网、不提交；明确开始后离开页面仍可继续，进展可从原运行记录找回 |
+| 比较与试听 | 同一准确需求的图片、视频、声音候选可预览/试听与并排比较，显示可读来源、版本、所用方案和当前选用；旧方案素材可回看，不暗换成最新候选 |
+| 本次选用与独立认可 | 人工选择或授权自动选择只表示本次后继使用，标为待审阅；人的批准、正式采用另行操作。不能因未点采用卡住获准的新自动模式，也不能将自动结果显示为人已认可 |
+| 局部重做与接手 | 只重做所选镜头/需求，旧素材、其他镜头与人工修改保留；停止阻止新提交，已发出的实际结果如实核对。未知结果先核对原请求，不让重复点击造成第二次消费 |
+| 返回、错误与日志 | 作品/集/镜头和编辑位置保留；普通错误说明原因和可行下一步，取消是正常返回。加载与提示使用已有稳定运行区，不在顶部增加空白槽或挤压中心区；工程日志独立脱敏，日常界面不露哈希、内部枚举或JSON |
+
+真实生成需当前受信宿主配置与本次明确调用许可；本轮工程实现和合成验收不替用户配置密钥或启动云端请求。OpenAI图像沿同一媒体契约接入，不另造供应商路由或任务库，赠送额度资格/期限不由本轮推定。当前阶段向P5交准确材料；程序化影片、FCPX、FCFE/尾帧链与更多供应商仍按既定后续合同推进。
+
 ### 文稿切换与回收
 
 侧栏切稿先保存当前缓冲；新稿读取期间保留原正文和文件树，暂停旧稿输入，读完后一次替换。快速连点以最后一次选择为准；旧请求不得覆盖新稿，中文输入法组合中不切换，失败保留原稿并允许重试。助手资料全文按需读取，不为每次切稿重读整个作品的全部正文。
@@ -108,7 +124,7 @@
 - **写作是明确委派。** 写作页说明目标稿、选用资料与本次要求，以简洁状态卡表达等待、写作中、来稿待审、失败或待核对。来稿可阅读/比较，采用仍独立。原请求未知时先核对，接管和取消可达，晚到结果不覆盖人工文字。完成的任务按用户要求和可读稿名组织，不以Run/Attempt编号作为信息架构。
 - **完整状态验收。** 合成材料覆盖空白、多轮、长回复、历史、双账号配置、写作来稿、人工命名/重命名、比较、人审、另写、重开及异常核对；实际Chrome交互并逐张观察明暗、1440/1280/窄窗与新旧对照。测试通过只证明对应工程行为，不能代签真人UX通过。原作品、参考源码、旧prototype和历史证据保持；不自动发起真实模型调用。
 
-本表按当前源码核对；W/V编号对应既有[46项审计](audit.md#能力取舍清单)，用于覆盖追踪，不重做审计。**已接入**仅指现有页面可执行；**有基础**表示核心/API存在但新入口或完整能力未齐；**待建**不作实现承诺。新壳在U1已接作品/文档导航、准确保存版本只读与运行摘要；U2接入编辑、人审、受控写作和有界连续讨论，当前验收资格以CURRENT为准；制作操作仍按后续包接入。U1为外壳与只读接入，U2为编剧闭环，U后续表示按产品需求另包接入，不能解释成全部纳入U1。
+本表按当前源码核对；W/V编号对应既有[46项审计](audit.md#能力取舍清单)，用于覆盖追踪，不重做审计。**已接入**仅指现有页面可执行；**有基础**表示核心/API存在但新入口或完整能力未齐；**待建**不作实现承诺。新壳在U1已接作品/文档导航、准确保存版本只读与运行摘要；U2接入编辑、人审、受控写作和有界连续讨论，当前验收资格以CURRENT为准；P3c制作方案和P4媒体制作/审阅已接入原页，工程与真人资格分别看CURRENT。U1为外壳与只读接入，U2为编剧闭环，其后逐阶段接入，不能解释成全部纳入U1。
 
 | 功能与参考覆盖 | 主仓现存源码 / 接口依据 | 当前边界与接入位置 |
 |---|---|---|
@@ -120,13 +136,13 @@
 | 主Agent指令、上下文选择、配置与模板（W11、W12、W13、W14、W20） | [writing-service](../src/writing-service.mjs)：`readWritingState/prepareWriting/startWriting/takeoverWriting/readWritingOutcome/recoverWriting`；[configuration](../src/writing-configuration.mjs)、[creator-bridge](../src/creator-bridge.mjs) | U2在常驻面板接已有受控写作与账号/模型选择，并按A27新增同库单助手连续讨论；人格/提示模板管理未产品化。保留Codex原生工具循环，不搬Claude/Gemini spawn、tmux或旧会话存储 |
 | AI评审、报告、多轮讨论/评审会、参考学习（W08、W09） | [W评审](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/review-engine.js)、[W讨论](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/deliberation-team.js)；主仓[候选](../src/candidates.mjs)与[人审](../src/review.mjs)仅为基础 | U2讨论与生成分离；当前可按明确工作安排执行准确检查、局部返修及复查，问题可回查原稿或人工保留待处理。固定多Agent会议、参考学习和CRR不作前置。AI意见不签人审，参考重复评审不冒称交叉质询 |
 | 自动流程、按集分段、运行反馈（W06、W07、W10、W19） | [execution](../src/execution.mjs)、[control](../src/control.mjs)、[navigation](../src/workspace-navigation.mjs)；W的[workflow](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/workflow-engine.js) | 当前由原助手及受信协调器组织有界计划，从简报/总纲到新分集大纲和对应剧本，准确交接并支持接手再委派。范围内可自动选用中间候选，人的认可独立；不能以前端循环或maxIterations代替此项 |
-| 剧本行/场、拆镜、原文覆盖、转换保真（W17、W18；V07） | [production-draft](../src/production-draft.mjs)、[production-service](../src/production-service.mjs)、[制作页](../web/studio-production.js)组合原Shot/AV；原`/api/av-browse`继续读取准确关系 | 统一制作页提供准确剧本/片段选择、场次镜头与声音、覆盖/改编、局部修改、历史及独立人审。人工稿与当前自动成果均可智能生成或本地整理，模型结果自动保存为可编辑方案；可只重做选中镜头，保留其他内容。动作人物与视听质量仍需创作者核对。P4另接获准未人审输入的生产资格，当前不以文字或JSON冒充媒体生成 |
+| 剧本行/场、拆镜、原文覆盖、转换保真（W17、W18；V07） | [production-draft](../src/production-draft.mjs)、[production-service](../src/production-service.mjs)、[制作页](../web/studio-production.js)组合原Shot/AV；原`/api/av-browse`继续读取准确关系 | 统一制作页提供准确剧本/片段选择、场次镜头与声音、覆盖/改编、局部修改、历史及独立人审。人工稿与当前自动成果均可智能生成或本地整理，模型结果自动保存为可编辑方案；可只重做选中镜头，保留其他内容。动作人物与视听质量仍需创作者核对。P4新模式已连接准确获准、尚未人审的制作输入；实际媒体使用原候选及内容库，不以文字或JSON冒充媒体 |
 | 人物、地点、道具、造型、主图/图库、引用与缺素材（V09、V10） | [audiovisual](../src/audiovisual.mjs)、[workspace-av](../src/workspace-av.mjs)、[materials](../src/workspace-materials.mjs) | Character/Location/Variant/VoiceProfile及准确引用有基础；完整Prop、别名、设定册/通用图库和自动关联待建。U后续制作/素材面；同名不自动合并 |
 | 镜头prompt、参考拼装、omni/FCFE首尾帧及转场批次（V08、V11、V18） | [AV](../src/audiovisual.mjs)、[image](../src/media.mjs)、[video](../src/video.mjs)；V `renderFcfeSlot/renderBatchMenu` | 已有版本化需求、冻结目标和局部批次；FCFE/多策略/转场依赖编排待建。U后续按需接，不由现有普通text-to-video冒充全策略 |
-| 图片上传/生成、多候选、挑选与局部替换（V12、V16） | [workspace-images](../src/workspace-images.mjs)：`/api/image-state`、`/api/image-import`；[OpenAI adapter](../src/openai-image-adapter.mjs) | 现有PNG接收与真实图片作品链成立；普通生成固定fake，原P4a-08 provider资格pending。U后续同屏比较/人审；通用格式和图像编辑待补 |
-| 视频生成/候选/尾帧复用、CLI/远端资产与本地处理（V13、V14、V16、V21） | [workspace-videos](../src/workspace-videos.mjs)、[Wan adapter](../src/bailian-wan-adapter.mjs)、[video-codec](../src/video-codec.mjs) | Wan 3.0限定真实路径已验，普通`/videos`仍fake。其他参考供应商、Dreamina/远端上传、通用视频接收和尾帧链未接；U后续，不继承旧尾帧提前取样缺陷 |
-| 配音、声音参考、音乐/音效/环境声（V15及本仓扩展） | [audio](../src/audio.mjs)、[local-audio](../src/local-audio.mjs)、[workspace-audio](../src/workspace-audio.mjs)、[Qwen](../src/bailian-qwen-speech.mjs) | 已有VoiceProfile/Cue、WAV接收、时间关系和Qwen Flash限定资格；普通页为本机合成路径。U后续保留声音正式链；音乐/音效生成、深入表演和口型待建 |
-| 任务队列、批次、重试/取消、日志/用量、mock（V17、V19、V20、V25） | [controlled-runner](../src/controlled-runner.mjs)、[media-runner](../src/media-runner.mjs)、[execution](../src/execution.mjs) | 现有Run/Attempt、占额、unknown/late保留；U1状态/U2文字控制，媒体控制U后续。混合媒介DAG/通用worker未完整；金额未知不写零，mock与真实来源分明 |
+| 图片上传/生成、多候选、挑选与局部替换（V12、V16） | [workspace-images](../src/workspace-images.mjs)：`/api/image-state`、`/api/image-import`；[OpenAI adapter](../src/openai-image-adapter.mjs) | 原`/studio`已接PNG预览导入、OpenAI有限配置、候选比较/选用及独立人审；普通宿主默认未启用真实服务，不返回fake。旧独立`/images`与原探针历史保留，当前OpenAI联网与创作质量待验。通用格式和图像编辑待补 |
+| 视频生成/候选/尾帧复用、CLI/远端资产与本地处理（V13、V14、V16、V21） | [workspace-videos](../src/workspace-videos.mjs)、[Wan adapter](../src/bailian-wan-adapter.mjs)、[video-codec](../src/video-codec.mjs) | 原`/studio`已接受信Wan文字生视频、实际候选播放比较、范围重做与有限可信素材复用；当前路径固定方形480P/5秒/无声，宿主默认关闭。旧`/videos`合成路径及历史Wan资格分别保留。其他供应商、远端上传、任意视频导入和尾帧链未接 |
+| 配音、声音参考、音乐/音效/环境声（V15及本仓扩展） | [audio](../src/audio.mjs)、[local-audio](../src/local-audio.mjs)、[workspace-audio](../src/workspace-audio.mjs)、[Qwen](../src/bailian-qwen-speech.mjs) | 原`/studio`已接准确VoiceProfile/Cue、人声映射、受信Qwen固定音色生成、非人声PCM WAV接收、试听比较和独立审阅；可信旧人声仅按相同台词复用。旧本机合成入口及Qwen历史资格分别保留；当前联网体验、音乐/音效生成、深入表演和口型待验或待建 |
+| 任务队列、批次、重试/取消、日志/用量、mock（V17、V19、V20、V25） | [controlled-runner](../src/controlled-runner.mjs)、[media-runner](../src/media-runner.mjs)、[execution](../src/execution.mjs) | 原`/studio`媒体制作记录已接原Run/Attempt、共享占额、停止/接手、原键续办、unknown核对和late保留；日志独立脱敏，自动选用与人审分开。混合媒介DAG/通用worker未完整；金额未知不写零，mock与真实来源分明 |
 | 文本/项目包、媒体导出与后期交换（W15；V22、V24） | W [export-api](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/export-api.js)、V `app.js`导出入口；主仓[backup](../src/backup.mjs)、[EditPlan](../src/edit-plan.mjs) | 备份与文字下载已有；准确素材包、实际成片、FCPX可编辑时间线由P5分别交付，自动成果可直接审阅/下载，不须先补人审。ZIP/备份不冒充影片；参考Premiere插件仅设计稿 |
 | 解说短剧及额外拆镜路径（V23） | [V前端](../../workbench-source-lab/duanju-gen-enterprise/frontend/app.js)：`renderRecapEditor`；主仓[AV需求](../src/audiovisual.mjs) | 仅有基础，没有已接入的解说专用工作流；U后续按实际需要，不强制所有作品走解说模式 |
 | 独有：保存、批准、正式采用分离与准确影响 | [application](../src/workspace-application.mjs)：`prepareReview/answerReview/reviewOutcome`；[revisions](../src/revisions.mjs) | U2保留可信人审及旧输入明确处理；锁定/回退Core已有但完整新UI另接。候选不覆盖成员草稿；批准或AI评分不自动采用 |

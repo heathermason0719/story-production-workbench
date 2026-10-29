@@ -1,4 +1,5 @@
 import {createProductionService,productionMethods} from './production-service.mjs';
+import {createMediaService,mediaMethods} from './media-service.mjs';
 import {createProductionGenerationService,productionGenerationMethods} from './production-generation.mjs';
 import {createCreationService} from './creation-service.mjs';
 import {validateSourceInputs} from './writing-sources.mjs';
@@ -7,6 +8,7 @@ import { currentMemberActions } from './workspace-policy.mjs';
 
 export const WRITING_API_VERSION='workbench/writing/v1';
 export const writingCapabilities=Object.freeze({
+  ...Object.fromEntries(mediaMethods.map(m=>[m,['startMedia','continueMedia'].includes(m)?'edit+controlAgent+executeAgent':m==='stopMedia'?'edit+controlAgent':m==='reconcileMedia'?'executeAgent':['selectMedia','importMediaFile','reuseMedia'].includes(m)?'edit':'read'])),
   ...Object.fromEntries(productionGenerationMethods.map(m=>[m,m==='startProductionGeneration'?'edit+createWriting+controlAgent+executeAgent':m==='takeoverProductionGeneration'?'controlAgent':m==='recoverProductionGeneration'?'original-authority':'read'])),
   ...Object.fromEntries(productionMethods.map(m=>[m,['saveProduction','reviseProduction','cancelProduction'].includes(m)?'edit':'read'])),
   startCreation:'controlAgent+executeAgent',takeoverCreation:'controlAgent',recoverCreation:'executeAgent',readScreenplayOutput:'read',readScreenplaySource:'read',readCreationOperation:'read',listCreationPlans:'read',readCreationPlan:'read',previewCreationSource:'read-selected-source',transferCreationSource:'createWriting+edit',organizeCreation:'createWriting+edit',attachCreationResult:'edit',answerCreationIssue:'edit',
@@ -23,8 +25,9 @@ export const writingCapabilities=Object.freeze({
 // The assembly supplies one Core and a trusted human-confirmation factory.
 // Constructing this application neither opens a DB nor starts any worker.
 // Contexts are unforgeable object capabilities, not client-supplied actor DTOs.
-export function createWorkspaceApplication({core,reviewHost,provisionProject,writingService,discussionService,notes}) {
+export function createWorkspaceApplication({core,reviewHost,provisionProject,writingService,discussionService,notes,mediaService}) {
   const contexts=new Map(),pending=new Map(),production=createProductionService({core}),creation=createCreationService({core,notes,beforeReplace:writingService?.beforeReplaceCreation});
+  const media=mediaService??createMediaService({core});
   const generation=createProductionGenerationService({core,production,creation,writing:writingService});writingService?.onCreationProgress?.(generation.progress);
   function requireContext(context){const identity=contexts.get(context);if(!identity)fail('TRUSTED_CONTEXT_REQUIRED');return identity;}
   function entry(context,projectId){id(projectId);const e=requireContext(context).entries.get(projectId);if(!e)fail('PROJECT_NOT_ALLOWED');core.queryForMember({projectId,type:'project'},e.session);e.actions=currentMemberActions(core,e);return e;}
@@ -80,6 +83,7 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
       return writingService.invoke(method,p,scope(context,p));
     }
     if(['startCreation','takeoverCreation','recoverCreation'].includes(method)){if(!writingService)fail('WRITING_RUNTIME_NOT_CONFIGURED');return writingService.invoke(method,p,entry(context,p.projectId));}
+    if(mediaMethods.includes(method))return media.invoke(method,p,entry(context,p.projectId));
     if(productionGenerationMethods.includes(method))return generation.invoke(method,p,entry(context,p.projectId));
     if(method==='readProductionLog'){const e=entry(context,p.projectId),result=production.invoke(method,p,e);return {...result,entries:[...result.entries,...generation.logs(e,p.handoffId)]};}
     if(productionMethods.includes(method))return production.invoke(method,p,entry(context,p.projectId));
@@ -164,6 +168,6 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
     updateActions:(projectId,actorId,actions)=>{for(const value of contexts.values())if(value.actorId===actorId){const e=value.entries.get(projectId);if(e){e.actions=[...actions];e.configuredActions=[...actions];}}},
     authorizedEntry:entry,invoke,
     releaseContext:context=>{for(const [id,r]of pending)if(r.context===context)cancel(id);contexts.delete(context);},
-    close:()=>{for(const id of pending.keys())cancel(id);contexts.clear();}
+    close:()=>{for(const id of pending.keys())cancel(id);contexts.clear();if(!mediaService)return media.close();}
   });
 }

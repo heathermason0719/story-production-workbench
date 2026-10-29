@@ -6,7 +6,7 @@ import {readBytes} from './content-store.mjs';
 export function materialSourcePort(config){
  const {id,source,schemas,tables,targets,receipts,receiptMode,medium,list,read,inspect,validateBytes,validateMaterial}=config;
  const parse=(text,code='EDIT_MEDIA_RECEIPT_REQUIRED')=>{try{return JSON.parse(text);}catch{fail(code);}};
- const port={id,source,schemas:[...schemas],tables:[...tables],
+ const port={id,source,taskUse:config.taskUse===true,schemas:[...schemas],tables:[...tables],
   list(q,branchId){return list(q,branchId).map(t=>({objectId:t.objectId,batchId:t.batchId??null,initialRevisionId:t.initialRevisionId??null,basis:t.request??t.basis,state:t.state,candidates:t.candidates,target:t}));},
   medium:basis=>typeof medium==='function'?medium(basis):medium,
   manifest(t,c,revision){
