@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {existsSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {join,resolve,relative} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
-import {spawn} from 'node:child_process';
+import {spawn,execFileSync} from 'node:child_process';
 import {hash,canonical} from '../../../src/contracts.mjs';
 import {queryControl} from '../../../src/control.mjs';
 import {trashedDocumentIds} from '../../../src/document-trash.mjs';
@@ -15,6 +15,9 @@ import {facts,contentBytes} from '../../../tests/p0d-support.mjs';
 import {browser} from '../../../tests/browser-driver.mjs';
 
 const out=resolve(process.argv[2]??''),allowed=resolve('tmp/u2/p3c');
+// This option is only for a current explicit user instruction to omit backup.
+// It does not relax task, recovery-write, source or original-data checks.
+const backupRequired=!process.argv.includes('--no-backup');
 if(!process.argv.includes('--native')||!relative(allowed,out)||relative(allowed,out).startsWith('..'))throw Error('A fresh private tmp/u2/p3c directory and --native are required');
 mkdirSync(out,{mode:0o700});
 const directory=resolve('workspace-data'),root=join(directory,'library'),privateRoot=join(directory,'private');
@@ -51,7 +54,7 @@ function quiescent(projectDirectory){
 }
 const protectedFiles=['owner.json','codex-binding.json','address.json'].map(f=>join(privateRoot,f)).filter(existsSync),protectedHashes=protectedFiles.map(f=>hash(readFileSync(f)));
 const sourceFiles=['src','web'].flatMap(d=>readdirSync(d).filter(f=>/\.(mjs|js|html|css)$/.test(f)).map(f=>d+'/'+f)).concat(['docs/evidence/p3c/native-entry.mjs','打开统一工作台.command']);
-const report={schema:'p3c-native-entry/v1',sourceSha256:Object.fromEntries(sourceFiles.map(f=>[f,hash(readFileSync(f))])),gates:{},newModelCalls:0,catalogRefreshes:0,humanExperience:'pending_user'};
+const report={schema:'p3c-native-entry/v1',applicationCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),backupMode:backupRequired?'backup_and_restore_check':'omitted_by_explicit_request',sourceSha256:Object.fromEntries(sourceFiles.map(f=>[f,hash(readFileSync(f))])),gates:{},newModelCalls:0,catalogRefreshes:0,humanExperience:'pending_user'};
 let chrome;
 try{
   const projects=ids();assert.ok(projects.length);const port=json(join(privateRoot,'address.json')).port;assert.ok(Number.isSafeInteger(port)&&port>0);
@@ -64,10 +67,13 @@ try{
   for(const id of projects)quiescent(join(root,id));
   const before=Object.fromEntries(projects.map(id=>[id,snapshot(join(root,id))]));
   writeFileSync(join(out,'before.json'),JSON.stringify(before,null,2),{flag:'wx',mode:0o600});
-  const backups=join(directory,'backups');privateDirectory(backups);const backupRoot=mkdtempSync(join(backups,'p3c-before-entry-'));report.backupRoot=backupRoot;
-  const restoredRoot=join(out,'backup-check');privateDirectory(restoredRoot);
-  for(const projectId of projects){const backup=join(backupRoot,projectId);createBackup({root,projectId,destination:backup});verifyBackup(backup);const restored=restoreBackup({backup,destination:join(restoredRoot,projectId)});assert.deepEqual(snapshot(restored.projectDirectory),before[projectId]);assert.deepEqual(snapshot(join(root,projectId)),before[projectId]);}
-  report.gates.allOriginalBackupsRestoredEqual=true;
+  const backups=join(directory,'backups'),backupInventory=existsSync(backups)?readdirSync(backups).sort():null;
+  if(backupRequired){
+    privateDirectory(backups);const backupRoot=mkdtempSync(join(backups,'p3c-before-entry-'));report.backupRoot=backupRoot;
+    const restoredRoot=join(out,'backup-check');privateDirectory(restoredRoot);
+    for(const projectId of projects){const backup=join(backupRoot,projectId);createBackup({root,projectId,destination:backup});verifyBackup(backup);const restored=restoreBackup({backup,destination:join(restoredRoot,projectId)});assert.deepEqual(snapshot(restored.projectDirectory),before[projectId]);assert.deepEqual(snapshot(join(root,projectId)),before[projectId]);}
+    report.gates.allOriginalBackupsRestoredEqual=true;
+  }
   for(const id of projects)quiescent(join(root,id));
   const started=await launchWriter({directory,open:false,studio:true}),url=new URL(started.url);assert.equal(url.pathname,'/studio');assert.equal(Number(url.port),port);url.searchParams.set('panel','overview');
   report.gates.sameOriginalPort=true;
@@ -83,6 +89,7 @@ try{
   assert.deepEqual(ids(),projects);for(const id of projects){assert.deepEqual(snapshot(join(root,id)),before[id]);quiescent(join(root,id));}
   assert.ok(protectedFiles.every((file,i)=>hash(readFileSync(file))===protectedHashes[i]));
   report.gates.originalFactsAndBodyBytesUnchanged=true;report.gates.originalPrivateConfigurationUnchanged=true;
+  if(!backupRequired){assert.deepEqual(existsSync(backups)?readdirSync(backups).sort():null,backupInventory);assert.equal(existsSync(join(out,'backup-check')),false);report.gates.noBackupOrRestorePerformed=true;}
   if(process.argv.includes('--open')){const fresh=new URL((await launchWriter({directory,open:false,studio:true})).url);fresh.searchParams.set('panel','overview');const child=spawn('/usr/bin/open',['-a','Google Chrome',fresh.href],{stdio:'ignore'});await new Promise((resolve,reject)=>{child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error('Original browser open failed')));});report.originalChromeOpenRequested=true;}
   report.ok=true;
 }catch(error){report.ok=false;report.error={message:error.message,stack:error.stack};process.exitCode=1;}
