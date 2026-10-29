@@ -1258,5 +1258,17 @@
     "effective narrowed viewport checks, not native browser zoom gesture",
     "native file picker and human IME pending",
     "programmatic film rendering, FCPX and first/last-frame chain excluded"
-  ]
+  ],
+  "implementationCommit": "e280ef6",
+  "originalEntry": {
+    "status": "awaiting_explicit_current_approval",
+    "commandExecuted": false,
+    "runDirectoryCreated": false,
+    "reason": "automatic approval rejected native real-workspace delivery without backup/restore because current P4-specific confirmation was not established",
+    "originalPort": 49529,
+    "readOnlyPreflightProjectCount": 9,
+    "activeOrUnknownTasks": 0,
+    "liveP4Verification": false,
+    "originalUserFactsModified": false
+  }
 }
