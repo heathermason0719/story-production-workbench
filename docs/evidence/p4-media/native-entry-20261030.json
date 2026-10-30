@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "loadedCommit": "8b1828a",
+  "functionalCommit": "e280ef6",
+  "originalPort": 49529,
+  "projectCount": 9,
+  "currentMediaAssets": true,
+  "currentMediaBackend": true,
+  "providersDisabled": true,
+  "allBusinessFactsAndBodyBytesUnchanged": true,
+  "activeOrUnknownTasks": 0,
+  "backupOrRestorePerformed": false,
+  "realModelCalls": 0,
+  "previousCheckFailure": "read-only quiescent query SQLITE_BUSY; no startup retry",
+  "initialNativeResultHash": "691164babd81876c93151c607cea080f08a17656080d60d1d8fe6d17d159e59f",
+  "followupResultHash": "c4158164d932e081c7e9712b851d49005426ee3d992f408189a52e0a363457ed",
+  "originalPickerVerified": true,
+  "humanExperience": "pending_user"
+}
