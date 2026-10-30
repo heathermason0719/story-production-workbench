@@ -835,6 +835,17 @@ P3接收P2准确来源与委派/采用边界，声音和图像/视频同为正�
 
 后续P4还须把已选真实adapter通过受信生产宿主接入日常入口，按当前获准配置/材料验证一次明确的实际生产闭环；现有普通页面fake与历史Wan/Qwen资格须分别呈现。限定资格通过不能替代该入口交付，也不授权本轮生成。只扩用户实际采用的策略，保持取消、unknown、候选/采用与真实字节恢复，不先铺满参考供应商。
 
+### 统一服务配置与两家生图接入实施安排（2026-10-30）
+
+本轮按已批准方向在当前分支和原`/studio`实施。目标是统一管理多个服务/账号、按文字/图片/视频/声音选择默认及本次覆盖，完成OpenAI、百炼文生图；密钥由用户真人验收时自己输入，工程仅使用合成凭据和transport。编剧/视频沿现有真实通道，不把DeepSeek、即梦或未接协议列为可用。参考W `global-settings.js`第三方API列表、`agent-manager.js`服务增删改，以及V `app.js`项目API快捷入口和图像参数弹窗；保留布局/操作组织，重写明文Key返回、URL传密钥、隐式计费测试、域名猜协议及参数不一致。
+
+1. **服务与凭据基础。** 新建`src/service-registry.mjs`和`service-credentials.mjs`，测试`tests/service-registry.test.mjs`、`service-credentials.test.mjs`。原宿主私有目录保存配置与加密凭据，不进入Core、备份或导出。接口`createServiceRegistry({directory,credentialStore})`返回`read({actorId})`、`save({actorId,commandId,expectedVersion,service,secret})`、`remove({actorId,commandId,expectedVersion,serviceId})`、`setDefault({actorId,commandId,expectedVersion,capability,selection})`、`resolve({actorId,serviceId,revision})`；read只给元数据/hasSecret，resolve仅受信宿主使用。service为`{id?,name,provider:'openai'|'bailian',enabled,region?,workspaceId?,defaults?}`；secret省略保留、明确移除独立表达。不可变配置修订保全在途请求，成员隔离、CAS、原键幂等、原子写和损坏拒绝；保存不联网。测试真实暂存目录只用合成值，检查权限、篡改、回滚、重开、响应不泄密。
+2. **生图协议与固定配置。** 新建`src/bailian-image-adapter.mjs`、`image-provider-config.mjs`，修改`media-runtime.mjs`与必要OpenAI配置/接收守卫；测试对应adapter/runtime。OpenAI原生Images沿现有两款2.5快照；百炼接Qwen3.0/3.0-pro/2.1-pro/2.1-turbo及Wan2.7-image/image-pro的单图文生图，北京/新加坡按业务空间生成官方地址。百炼采用官方DashScope异步提交/同地域同任务查询/受限结果下载，不能使用中转`?async=true`。每项固定n=1，PNG真实字节验证；尺寸/参数按模型能力，图片编辑/参考图/组图本轮不开放。runtime消费服务注册的准确修订，保留旧注入runtime和历史请求解释；配置编辑/停用只影响后续任务。错误/日志不得回传provider正文或签名URL，unknown不重发。
+3. **统一设置与按能力选择。** 新建`web/studio-settings.js/.css`及相关测试，沿原顶栏设置与制作快捷入口，按W服务列表/编辑表单和V参数组织实现。完整新增/编辑/停用/移除、Key留空保留/更换/移除、默认选择与本次覆盖。注册表API沿原受信应用，设置写仅宿主operator，绝不暴露Agent凭据工具。文字默认沿现有Codex账号/模型/档位，不另建文本路由；视频/声音仅当前Wan/Qwen可用路径。已保存与已检查、已出图分开；保存不联网，检查说明实际范围，单张试生成经原准确媒体需求和原授权显式触发，可能计费提示清楚。默认/表单缓冲不存秘密，异步不冲掉输入，日志独立、人话、稳定布局。
+4. **组合验证及原入口交付。** 根负责原`workspace`/`writer-host`/`workspace-application`装配、配置检查API与媒体入口衔接、文档和实际Chrome自检。用内存账号/合成凭据、受控HTTP供应商验证两家路由、单图候选字节、配置改后在途仍原服务、原键/失败/重开/禁用/取消/重复、设置与检查无隐式生图、日志/浏览器存储不泄密、明暗/窄窗/焦点和布局。新增脚本实际实现后才登记命令；运行物在`tmp/u2/service-settings/`。核心/媒体/原配置及恢复按实际变更回归，必要独立审查。完成后核无活动/未知任务和可恢复写入，再沿原49529加载，核原作品事实/字节不变，不备份还原。可本地commit，不push/新分支/worktree/发布/打包；真实供应商与真人质量保持待用户验收。
+
+本轮实施结果（2026-10-30）：上述统一配置、两家图片协议、正式设置页与原候选接入已完成；全套1213、最终设置/应用16、相关UI38，设置原页8、P4原页20与四场景恢复通过，独立复核无未关闭P1/P2。真实供应商/用户体验待验，不扩展后续成片；证据见 [服务设置](evidence/service-settings/README.md)。
+
 ## P4 批次编排与媒体执行
 
 Alpha切片依赖P2a～P2g工程合同及P3a/P3b相关视听合同，不等待P2h真人结论或完整旧库导入；完整P4仍须与P3最终合同汇合。复用P2的合同/覆盖、持久WorkItem/Attempt、领取/限流/额度与恢复，扩展媒体Batch依赖图、图像/视频/声音执行边界、供应商对账、候选保存、人审与重连进度，不建立第二任务事实源。按Q3选择各模态最小必要适配器与分步联调次序，不同时搬迁旧端全部集成。声音任务也须支持集/场/选定范围批次及局部返修。首尾帧策略作为依赖任务图，不写一个绕过队列的特殊总控函数；依赖图描述技术先后，不锁死项目创作职责或用户介入时点。P4a/P4b范围见Alpha工作包表。

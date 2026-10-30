@@ -585,3 +585,9 @@ CRR-00建议先验证独立单评、独立并评及有限交叉质询的价值�
 <a id="r15"></a>**R15 旧视觉V**：[前端app.js](../../workbench-source-lab/duanju-gen-enterprise/frontend/app.js)，本轮读到镜头局部展开/分集位置、批量菜单、auto-link替换、视频选用/标星和导出入口；具体区间见源码索引。保留旧审计结论，不将供应商列表等同真实资格。
 
 <a id="r16"></a>**R16 历史UX（初稿后回查）**：[总体规划](/Users/xiaobaimac/Documents/Codex/设计交付/Alpha创作者工作台UX规划/plan.html)、[总体示意原型](/Users/xiaobaimac/Documents/Codex/设计交付/Alpha创作者工作台UX规划/prototype.html)、[对照复勘](/Users/xiaobaimac/Developer/story-workbench-ux-review-20261014/review.html)、[局部原型](/Users/xiaobaimac/Developer/story-workbench-ux-review-20261014/prototype.html)、[完整设计](/Users/xiaobaimac/Developer/story-workbench-alpha-full-20261014/design.html)、[完整原型](/Users/xiaobaimac/Developer/story-workbench-alpha-full-20261014/index.html)、[历史取舍](/Users/xiaobaimac/Developer/story-workbench-alpha-full-20261014/decisions.html)。这些链接依赖本机历史目录；本文的判断与来源摘要可独立阅读。
+
+### 统一服务设置：参考对照与必要差异（2026-10-30）
+
+主要依据编剧 v1.8.8 `client/js/components/global-settings.js` 的「第三方API」和 `client/js/views/agent-manager.js` 提供方行列表：保留统一入口、添加、编辑、检查、移除及可辨认账号昵称。吸收漫剧 v2.3.5.4 `frontend/app.js` 项目工具栏「API」快捷入口、独立图像参数和原任务反馈；生成页「管理服务与默认」就在当前操作旁。各能力分别设默认，每次生成可临时覆盖，不强制一个 Key/模型包揽文字、图片和视频。
+
+必要差异：设置为同宿主成员级，不把 Key 写作品或 URL；密钥密码输入且保存不回显，未知保存先查原操作；明确区分保存、本地配置检查、账号响应与真正出图。参考的明文配置、URL传密钥、假连通、图数前后不一致和原始响应日志均重写，未带入。文字沿现有 Codex，不把参考文本兼容协议冒称图片协议；仅显示已实现 OpenAI/百炼，未接厂商不伪装可用。尺寸按模型变化，单张试生成明确一项、一次、可能计费；设置自身不新建作品或素材任务。固定反馈区和可滚动表单不挤主工作区，窄窗文字与按钮分行。

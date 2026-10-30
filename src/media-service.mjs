@@ -25,6 +25,7 @@ const explain=code=>({MEDIA_RUNTIME_NOT_CONFIGURED:'尚未配置此供应商的�
 // in Core's original request, Run/Attempt and media receipt stores.
 export function createMediaService({core,runtime=createMediaRuntime(),reuseSources=[]}={}){
  const active=new Map(),scheduled=new Map(),entries=new Map(),errors=new Map(),timers=new Set(),queries=new Map(),leases=new Map();let closed=false;
+ const runtimeFor=e=>runtime.forActor?.(e.actorId)??runtime;
  const reader=createMaterialReader(core),materials=workspaceMaterials(core,{reader});
  const q=(e,type,p={})=>core.queryForMember({projectId:e.projectId,type,...p},e.session);
  const command=(e,type,payload,commandId=newId(),expectedVersion=null)=>({projectId:e.projectId,type,payload,commandId,expectedVersion});
@@ -46,7 +47,7 @@ export function createMediaService({core,runtime=createMediaRuntime(),reuseSourc
   const scopes=p.scopes??[{planId:p.planId,planRevisionId:p.planRevisionId,requirementIds:p.requirementIds}];if(!Array.isArray(scopes)||!scopes.length||scopes.length>20)fail('MEDIA_REQUIREMENT_SCOPE');
   const seen=new Set(),selected=scopes.map(s=>{keys(s,['planId','planRevisionId','requirementIds'],['planId','planRevisionId','requirementIds']);if(seen.has(s.planId))fail('MEDIA_REQUIREMENT_SCOPE');seen.add(s.planId);return {...planScope(e,{...s,medium:p.medium}),scope:{planId:s.planId,planRevisionId:s.planRevisionId,requirementIds:[...s.requirementIds]}};});
   const count=selected.reduce((n,s)=>n+s.requirements.length,0);limit(count,1,20);limit(p.maxCalls,count,20);limit(p.maxConcurrent,1,Math.min(4,p.maxCalls));
-  const frozen=runtime.resolve({medium:p.medium,configuration:p.configuration}),blockers=[];
+  const frozen=runtimeFor(e).resolve({medium:p.medium,configuration:p.configuration}),blockers=[];
   if(!frozen.available)blockers.push({code:frozen.reason??'MEDIA_RUNTIME_NOT_CONFIGURED',message:explain(frozen.reason??'MEDIA_RUNTIME_NOT_CONFIGURED')});
   if(frozen.external&&!p.externalMaterialsAllowed)blockers.push({code:'MEDIA_EXTERNAL_PERMISSION_REQUIRED',message:explain('MEDIA_EXTERNAL_PERMISSION_REQUIRED')});
   const voiceAssignments=p.voiceAssignments??[];if(!Array.isArray(voiceAssignments)||new Set(voiceAssignments.map(v=>v.requirementId)).size!==voiceAssignments.length)fail('INVALID_MEDIA_CONFIGURATION');
@@ -57,7 +58,7 @@ export function createMediaService({core,runtime=createMediaRuntime(),reuseSourc
    if(p.medium==='audio'&&frozen.config.provider==='bailian-qwen-speech'&&!voiceAssignments.some(v=>v.requirementId===r.requirementId))blockers.push({code:'MEDIA_VOICE_ASSIGNMENT_REQUIRED',message:explain('MEDIA_VOICE_ASSIGNMENT_REQUIRED')});
    targets.push({requirementId:r.requirementId,description:r.description,targetName:cue?({dialogue:'对白',narration:'旁白',music:'音乐',effect:'音效',ambience:'环境声'})[cue.kind]:q(e,'object',{objectId:r.targetId}).name});
   }
-  const summary={planName:selected.map(s=>s.plan.name).join('、'),medium:p.medium,requirements:targets,count,model:frozen.config.model,externalMaterialNotice:runtime.describe().externalMaterialNotice,amountGuaranteed:false};
+  const summary={planName:selected.map(s=>s.plan.name).join('、'),medium:p.medium,requirements:targets,count,model:frozen.config.model,externalMaterialNotice:runtimeFor(e).describe().externalMaterialNotice,amountGuaranteed:false};
   const request={schema:'media-operation/v1',medium:p.medium,scopes:selected.map(s=>({...s.scope,contentHash:q(e,'revision',{revisionId:s.scope.planRevisionId}).contentHash})),configuration:frozen.configuration,config:frozen.config,profileId:frozen.profileId,external:frozen.external,selectionMode:p.selectionMode,maxCalls:p.maxCalls,maxConcurrent:p.maxConcurrent,externalMaterialsAllowed:p.externalMaterialsAllowed,voiceAssignments:voiceAssignments.map(v=>({...v})),summary};
   return {ready:blockers.length===0,blockers,summary,preparationHash:hash(canonical(request)),request};
  }
@@ -96,7 +97,7 @@ export function createMediaService({core,runtime=createMediaRuntime(),reuseSourc
  }
  function setupChild(e,row){
   allow(e,'edit','controlAgent','executeAgent');const p=row.intent,op=parse(row),request=op.request,stopRows=stops(e,row);if(stopsTarget(stopRows))fail('MEDIA_REQUEST_STOPPED');
-  const frozen=runtime.resolve({medium:p.medium,configuration:request.configuration});if(!frozen.available)fail(frozen.reason??'MEDIA_RUNTIME_NOT_CONFIGURED');if(canonical(frozen.config)!==canonical(p.config))fail('MEDIA_CONFIGURATION_MISMATCH');
+  const frozen=runtimeFor(e).resolve({medium:p.medium,configuration:request.configuration,historical:true});if(!frozen.available)fail(frozen.reason??'MEDIA_RUNTIME_NOT_CONFIGURED');if(canonical(frozen.config)!==canonical(p.config))fail('MEDIA_CONFIGURATION_MISMATCH');
   const {plan,version}=planScope(e,{planId:p.planId,planRevisionId:p.planRevisionId,requirementIds:p.requirementIds,medium:p.medium}),runner=runners[p.medium],inputMode={schema:'media-input/v1',requestId:row.requestId};
   const audioTargets=p.medium==='audio'?p.requirementIds.map(requirementId=>{const requirement=version.proposal.requirements.find(r=>r.requirementId===requirementId),cue=version.proposal.cues.find(c=>c.cueId===requirement.targetId);return {requirementId,timing:{anchorShotId:cue.shotIds[0],startMs:0,intendedDurationMs:5000}};}):null;
   const batch=edit(e,runner.create,{branchId:e.branchId,planId:plan.objectId,revisionId:p.planRevisionId,...(audioTargets?{targets:audioTargets}:{requirementIds:p.requirementIds}),config:p.config,inputMode},key(row.requestId,'batch'));
@@ -143,11 +144,11 @@ export function createMediaService({core,runtime=createMediaRuntime(),reuseSourc
     try{selectAutomatic(e,row,target);}catch(error){errors.set(row.requestId+'/'+objectId,safeCode(error));}
     const runId=key(row.requestId,'run:'+objectId),listed=q(e,'executionRuns').find(r=>r.runId===runId);if(!listed||active.has(jobId))continue;
     const run=q(e,'executionRun',{runId}),work=run.workItems[0];if(work.status!=='ready'||work.attempts.length)continue;
-    const frozen=runtime.resolve({medium:p.medium,configuration:parse(row).request.configuration});
+    const frozen=runtimeFor(e).resolve({medium:p.medium,configuration:parse(row).request.configuration,historical:true});
     if(canonical(frozen.config)!==canonical(p.config)||!frozen.available){errors.set(row.requestId,'MEDIA_RUNTIME_NOT_CONFIGURED');continue;}
     if(read(e,requestId).usage.active>=limitConcurrent)continue;
     allow(e,'edit','controlAgent','executeAgent');const policy={authorizationId:key(row.requestId,'authorization'),responsibility:p.medium,executor:{id:p.config.provider,version:p.config.adapterVersion,model:p.config.model}};
-    const job=runner.run({core,projectId:e.projectId,workId:work.workId,workerId:'studio-media',policy,executor:runtime.executor(frozen),pollMs:40,onClaim:a=>{errors.delete(row.requestId+'/'+objectId);leases.set(jobId,a);}})
+    const job=runner.run({core,projectId:e.projectId,workId:work.workId,workerId:'studio-media',policy,executor:runtimeFor(e).executor(frozen),pollMs:40,onClaim:a=>{errors.delete(row.requestId+'/'+objectId);leases.set(jobId,a);}})
      .then(()=>{try{selectAutomatic(e,q(e,'mediaRequest',{requestId:row.requestId}),q(e,runner.target,{objectId}));}catch(error){errors.set(row.requestId+'/'+objectId,safeCode(error));}automaticQuery(e,requestId,row.requestId,objectId);})
      .catch(error=>{errors.set(row.requestId+'/'+objectId,safeCode(error));const a=leases.get(jobId);if(a){const attempt=q(e,'executionRun',{runId}).workItems.flatMap(w=>w.attempts).find(x=>x.attemptId===a.attemptId);if(attempt?.runtime&&['submitted','reserved'].includes(attempt.runtime.status))try{core.controlledExecutionHost(policy).execute(command(e,'recordControlledOutcome',{attemptId:a.attemptId,workerId:'studio-media',status:'unknown',diagnostic:'MEDIA_SUBMISSION_UNCONFIRMED',usage:null}),a.leaseKey);}catch{}}}).finally(()=>{active.delete(jobId);schedule(e,requestId);});
     active.set(jobId,job);
@@ -155,16 +156,16 @@ export function createMediaService({core,runtime=createMediaRuntime(),reuseSourc
   }
  }
  function automaticQuery(e,groupId,requestId,objectId){
-  const row=q(e,'mediaRequest',{requestId}),policy=runtime.queryPolicy?.(row.intent.medium)??{automatic:false},count=queries.get(requestId+'/'+objectId)??0,view=read(e,requestId),target=view.targets.find(t=>t.objectId===objectId);
+  const row=q(e,'mediaRequest',{requestId}),policy=runtimeFor(e).queryPolicy?.(row.intent.medium,parse(row).request.configuration)??{automatic:false},count=queries.get(requestId+'/'+objectId)??0,view=read(e,requestId),target=view.targets.find(t=>t.objectId===objectId);
   if(closed||!policy.automatic||target?.status!=='unknown'||count>=policy.maxQueries)return;
   const timer=setTimeout(async()=>{timers.delete(timer);if(closed)return;queries.set(requestId+'/'+objectId,count+1);try{await reconcile(e,requestId,objectId);schedule(e,groupId);automaticQuery(e,groupId,requestId,objectId);}catch(error){errors.set(requestId+'/'+objectId,safeCode(error));}},policy.intervalMs);timer.unref?.();timers.add(timer);
  }
  async function reconcile(e,requestId,objectId){
   allow(e,'executeAgent');const row=childRecords(e,requestId).find(r=>read(e,r.requestId).targets.some(t=>t.objectId===objectId));if(!row)fail('MEDIA_REQUIREMENT_SCOPE');own(e,row);const runner=runners[row.intent.medium],t=read(e,row.requestId).targets.find(t=>t.objectId===objectId);if(active.has(e.projectId+'/'+objectId))fail('EXECUTION_BUSY');if(!t.attemptId)fail('EXECUTION_NOT_FOUND');
   if(['succeeded','failed','late','conflict'].includes(t.status))return read(e,requestId);
-  const frozen=runtime.resolve({medium:row.intent.medium,configuration:parse(row).request.configuration});if(canonical(frozen.config)!==canonical(row.intent.config))fail('MEDIA_CONFIGURATION_MISMATCH');
+  const frozen=runtimeFor(e).resolve({medium:row.intent.medium,configuration:parse(row).request.configuration,historical:true});if(canonical(frozen.config)!==canonical(row.intent.config))fail('MEDIA_CONFIGURATION_MISMATCH');
   const lease=leases.get(e.projectId+'/'+objectId);
-  await runner.reconcile({core,projectId:e.projectId,runId:t.runId,attemptId:t.attemptId,adapter:runtime.executor(frozen),...(lease?.attemptId===t.attemptId?{leaseKey:lease.leaseKey}:{})});
+  await runner.reconcile({core,projectId:e.projectId,runId:t.runId,attemptId:t.attemptId,adapter:runtimeFor(e).executor(frozen),...(lease?.attemptId===t.attemptId?{leaseKey:lease.leaseKey}:{})});
   try{selectAutomatic(e,q(e,'mediaRequest',{requestId:row.requestId}),q(e,runner.target,{objectId}));}catch(error){errors.set(row.requestId+'/'+objectId,safeCode(error));}schedule(e,parse(row).groupId??row.requestId);return read(e,requestId);
  }
  function stopParts(e,p){const rows=childRecords(e,p.requestId),allTargets=rows.flatMap(r=>childView(e,r).targets);return {rows,allTargets,parts:rows.map(row=>({row,targetIds:allTargets.filter(t=>t.mediaRequestId===row.requestId&&(p.objectIds==null||p.objectIds.includes(t.objectId))).map(t=>t.objectId)})).filter(part=>p.objectIds==null||part.targetIds.length)};}
@@ -207,10 +208,10 @@ export function createMediaService({core,runtime=createMediaRuntime(),reuseSourc
  }
  async function invoke(method,p,e){
   if(p.projectId!==e.projectId)fail('PROJECT_NOT_ALLOWED');q(e,'project');
-  if(method==='readMediaConfiguration'){keys(p,['projectId'],['projectId']);return runtime.describe();}
+  if(method==='readMediaConfiguration'){keys(p,['projectId'],['projectId']);return runtimeFor(e).describe();}
   if(method==='readMediaState'){
    keys(p,['projectId'],['projectId']);const records=q(e,'productionRecords',{branchId:e.branchId}).filter(r=>r.intent.schema==='production-handoff/v1'),plans=q(e,'avPlans',{branchId:e.branchId}).map(plan=>({...plan,versions:plan.versions.map(v=>{const m=records.filter(r=>r.intent.plans.some(p=>p.objectId===plan.objectId&&p.revisionId===v.revisionId)).at(-1)?.intent;return {...v,contentHash:q(e,'revision',{revisionId:v.revisionId}).contentHash,production:m?{handoffId:m.handoffId,version:m.version,shotKeys:m.shots.map(s=>({shotId:s.shotId,key:s.key}))}:null};})}));
-   const sources=[...reuseSources,...core.reuseSources(e.projectId)].filter((s,i,a)=>a.findIndex(x=>x.originHash===s.originHash)===i);return {schema:'studio-media/v1',plans,operations:states(e),configuration:runtime.describe(),actions:currentMemberActions(core,e),reuseSources:sources.map(s=>({...s}))};
+   const sources=[...reuseSources,...core.reuseSources(e.projectId)].filter((s,i,a)=>a.findIndex(x=>x.originHash===s.originHash)===i);return {schema:'studio-media/v1',plans,operations:states(e),configuration:runtimeFor(e).describe(),actions:currentMemberActions(core,e),reuseSources:sources.map(s=>({...s}))};
   }
   if(method==='prepareMedia')return prepare(e,p);
   if(method==='startMedia'){keys(p,['projectId','commandId','preparationHash','request'],['projectId','commandId','preparationHash','request']);return start(e,p.commandId,p.request,p.preparationHash);}

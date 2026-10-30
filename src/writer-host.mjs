@@ -1,22 +1,28 @@
 import { createServer } from 'node:net';
 import { join,resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { existsSync,chmodSync,unlinkSync } from 'node:fs';
+import { existsSync,chmodSync,unlinkSync,realpathSync } from 'node:fs';
 import { Core,newId } from './core.mjs';
 import { privateDirectory,readPrivate,immutableRecord,createProjectProvisioner } from './project-provisioning.mjs';
 import { startWorkspace } from './workspace.mjs';
 import { createWritingConfiguration } from './writing-configuration.mjs';
 import { fail } from './contracts.mjs';
-import {createMediaRuntime,createMediaRuntimeFromEnvironment} from './media-runtime.mjs';
+import {createMediaRuntime} from './media-runtime.mjs';
+import {createServiceCredentialStore} from './service-credentials.mjs';
+import {createServiceRegistry} from './service-registry.mjs';
+import {createServiceSettingsApplication} from './service-settings-application.mjs';
 
-export async function startWriterHost({directory,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,notePicker,mediaRuntime=createMediaRuntime()}={}){
-  directory=resolve(directory);privateDirectory(directory);
+export async function startWriterHost({directory,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,notePicker,mediaRuntime,serviceRegistry,serviceCheckTransport}={}){
+  directory=resolve(directory);privateDirectory(directory);directory=realpathSync(directory);
   const privateRoot=join(directory,'private'),root=join(directory,'library');privateDirectory(privateRoot);privateDirectory(root);
   const ownerFile=join(privateRoot,'owner.json');
   if(!existsSync(ownerFile))immutableRecord(privateRoot,'owner.json',{actorId:newId(),name:'创作者',uid:process.getuid()});
   const owner=readPrivate(ownerFile),core=new Core(root),provisioning=createProjectProvisioner({core,privateDirectory:privateRoot,owner});
+  const registry=serviceRegistry??createServiceRegistry({directory:join(privateRoot,'services','registry'),credentialStore:createServiceCredentialStore({directory:join(privateRoot,'services','credentials')})});
+  mediaRuntime??=createMediaRuntime({registry,actorId:owner.actorId,allowNetwork:true});
+  const serviceSettings=createServiceSettingsApplication({registry,mediaRuntime,checkTransport:serviceCheckTransport});
   const addressFile=join(privateRoot,'address.json'),listenPort=existsSync(addressFile)?readPrivate(addressFile).port:0;
-  const host=await startWorkspace({root,policy:{actorIds:[owner.actorId],projects:provisioning.projects()},provisioning,writingRuntime,writingStart,discussionRuntime,discussionStart,discussionRecover,listenPort,notesDirectory:join(privateRoot,'notes'),notePicker,mediaRuntime});
+  const host=await startWorkspace({root,policy:{actorIds:[owner.actorId],projects:provisioning.projects()},provisioning,writingRuntime,writingStart,discussionRuntime,discussionStart,discussionRecover,listenPort,notesDirectory:join(privateRoot,'notes'),notePicker,mediaRuntime,serviceSettings});
   if(!listenPort)immutableRecord(privateRoot,'address.json',{port:Number(new URL(host.url).port)});
   const path=join(privateRoot,'control.sock');let closing=false;
   const native=createServer(socket=>{
@@ -48,8 +54,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   // New task authorizations carry their own immutable configuration.
   const stagingRoot=join(resolve(directory),'private','clients');privateDirectory(stagingRoot);
   const writingRuntime=createWritingConfiguration({stagingRoot});
-  const mediaRuntime=createMediaRuntimeFromEnvironment(process.env);
-  const server=await startWriterHost({directory,writingRuntime,mediaRuntime});
+  const server=await startWriterHost({directory,writingRuntime});
   for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>server.close().catch(()=>{}));
   await server.closed;
 }

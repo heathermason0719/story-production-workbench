@@ -666,3 +666,14 @@ node --check docs/evidence/architecture-decoupling/client.js
 ```
 
 inventory只读输出静态导入/公开符号/路由字面量和文件hash，不等于调用图或完整API规范；不要覆盖已保存source-inventory.json。checks仅运行九个审计相关行为测试文件，不冒充当前全套或阶段收口。replacement用原临时合成fixture、原loopback工作区和独立Chrome，通过CDP在同源空页安装审计视图；不加载旧页面控制器，只复用EditPlayer。需已有Chrome/ffmpeg/ffprobe/macOS本机合成声音及宿主loopback能力；不访问真实素材/凭据、不真实调用、不改产品。探针与受保护基线不一致须重新审计并保存新基线/新脚本及新结果，不覆盖旧结果或跳过断言；明确维护的证据索引不算历史结果。AR未来施工的重型/真实/恢复gate在delivery单独定义，本轮有限证据不能代替它们。
+
+## 统一服务配置与两家图片协议验证
+
+原宿主通过 `service-settings-application` 管理成员私有配置，Key只在后端加密存储；不得用真实 Key 做 Agent 测试、把秘密写证据或读真实私有配置。新准备必须当前启用修订；已受理任务固定历史服务/密钥修订，停用/移除不改绑。OpenAI 检查不验证图片资格，百炼目前仅本地配置检查。单张试生成复用原作品准确需求和媒体授权/候选链。
+
+```sh
+node --test tests/service-credentials.test.mjs tests/service-registry.test.mjs tests/service-settings-application.test.mjs tests/media-service-runtime.test.mjs tests/image-provider-config.test.mjs tests/bailian-image-adapter.test.mjs tests/studio-settings.test.mjs
+node docs/evidence/service-settings/browser.mjs <tmp/u2/ss/内的新短路径目录>
+```
+
+browser只使用合成作品、账号元数据/密钥及内存供应商传输，在原 `/studio` 验配置、原键恢复、明暗/窄窗与实际PNG候选。短路径避开macOS socket长度限制；自建宿主与Chrome结束关闭，不提供新体验入口。真实供应商/账户/费用/质量及真人体验仍需用户验收。

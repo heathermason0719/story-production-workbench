@@ -23,6 +23,8 @@ import { validatePolicy } from './workspace-policy.mjs';
 import { createWorkspaceApplication, WRITING_API_VERSION } from './workspace-application.mjs';
 const allActions=['edit','organize','approveRevision','adoptRevision'];
 const resources={
+  '/studio-settings.js':['../web/studio-settings.js','text/javascript; charset=utf-8'],
+  '/studio-settings.css':['../web/studio-settings.css','text/css; charset=utf-8'],
   '/studio':['../web/studio.html','text/html; charset=utf-8'],
   '/editor.bundle.js':['../web/editor.bundle.js','text/javascript; charset=utf-8'],
   '/studio.js':['../web/studio.js','text/javascript; charset=utf-8'],
@@ -78,7 +80,7 @@ for(const file of ['reset.css','layout.css','project-picker.css','workbench.css'
 
 // Operator-launched local member-capability host. No arbitrary command, actor,
 // filesystem, SQL, session-minting or approval-token route is exposed.
-export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reentryLifetimeMs=5*60*1000,provisioning,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,discussionQualification,listenPort=0,notesDirectory=join(root,'.workbench-notes'),notePicker,mediaRuntime}) {
+export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reentryLifetimeMs=5*60*1000,provisioning,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,discussionQualification,listenPort=0,notesDirectory=join(root,'.workbench-notes'),notePicker,mediaRuntime,serviceSettings}) {
   if(!Number.isSafeInteger(listenPort)||listenPort<0||listenPort>65535)fail('INVALID_WORKSPACE_PORT');
   if(!Number.isSafeInteger(reentryLifetimeMs)||reentryLifetimeMs<1||reentryLifetimeMs>5*60*1000)fail('INVALID_WORKSPACE_POLICY');
   const actorIds=validatePolicy(policy,{provisioningActorId:provisioning?.owner.actorId});policy=structuredClone(policy);
@@ -112,7 +114,7 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reen
   const discussionService=createDiscussionService({core,runtime:discussionRuntime,...(discussionStart?{start:discussionStart}:{}),...(discussionRecover?{recover:discussionRecover}:{}),...(discussionQualification?{qualification:discussionQualification}:{})});
   const notes=workspaceNotes({core,directory:notesDirectory,...(notePicker?{picker:notePicker}:{})});
   const mediaService=createMediaService({core,...(mediaRuntime?{runtime:mediaRuntime}:{}),reuseSources});
-  const application=createWorkspaceApplication({core,writingService,discussionService,notes,mediaService,reviewHost:(e,confirm)=>new Core(root,{members:e.members,confirm}),
+  const application=createWorkspaceApplication({core,writingService,discussionService,notes,mediaService,serviceSettings,reviewHost:(e,confirm)=>new Core(root,{members:e.members,confirm}),
     ...(provisioning?{provisionProject:(request,actorId)=>{
       const result=provisioning.create(request,actorId),project=provisioning.projects().find(p=>p.projectId===result.projectId);
       if(!project)fail('PROJECT_CONNECTION_PENDING');

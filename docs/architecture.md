@@ -842,3 +842,11 @@ flowchart LR
 registry跨两个已知账号目录发现现有安装，按版本检查必要exec选项和feature能力；新目录选择首个兼容CLI，已存任务按原hash查找，绝不自动换版本。目录调用只发initialize/model/list，支持分页；无thread/turn/login/config-write。独立CODEX_HOME引用所选认证，复制非秘密模型缓存；原OS profile禁认证写入与其他账号读取，目录/CLI日志及状态均在本机私有stage。目录响应与该stage缓存的模型/档位/default一致才可用，拒绝无法证实的内置fallback。刷新只更新目录，不启动创作。
 
 执行器JSON加性configuration经`executor-identity`校验，原授权匹配、提交屏障、接收/观察、备份恢复都验证完整指纹。`writing-runner`在真实banner核对后交付同一来源配置；再次prepare同键按原快照重放，start从原policy重建准确运行对象。已执行/unknown不会按新选择重发；未启动且配置失效时可明确保留原准备并新建。旧binding不再作为全部未来任务的全局锁，也不被修改或删除；旧来源不补填猜测的身份。
+
+## 统一服务设置装配（2026-10-30）
+
+`writer-host` 在原 private/services 下装配成员隔离的 `service-registry` 和 `service-credentials`，经 `service-settings-application` 暴露固定方法。只有原应用不可伪造的 operator context 能修改或检查；不向 Agent 工具添加凭据/设置能力。私有目录0700、文件0600；AES-256-GCM 凭据以成员与不可变引用为 AAD，主加密键留同一本机私有目录；注册表经 HMAC 校验、CAS/原键收据与原子替换持久保存。不迁移/扫描环境变量密钥。它保护本机静态文件访问边界，不承诺抵御同 OS 用户读取主键。
+
+`media-runtime.forActor` 从公开元数据投影有限配置；prepare 使用当前启用修订，已受理 setup/pump/reconcile 使用 historical 精确修订，密钥仅在显式检查或执行/query时惰性读取。生成配置保存 serviceIdentity，仍复用 Core 原媒体请求、Run/WorkItem/Attempt、收据/内容库和独立人审。OpenAI native Images 与百炼业务空间异步 image-generation 各自适配；百炼保留原 task_id，禁止 unknown 自动重发 POST，signed PNG 下载只允许对应区域 OSS host、手工核重定向和字节上限，凭据不跟随下载。
+
+`studio-settings` 复刻编剧参考的全局提供方行列表/添加编辑检查入口；`studio-media` 吸收漫剧项目内快捷设置、独立图像参数和就近制作反馈。网页临时表单可含用户刚输入的 Key，但不回显旧 Key、不进 localStorage；只持久未确认操作指针。真实提供商资格由用户自行测试；单张试生成仍进入准确作品需求的原链。原启动器加载这些设置，不再依赖环境变量配置；旧受信环境 runtime 工厂保留原测试/外部宿主兼容接缝，不自动导入凭据。

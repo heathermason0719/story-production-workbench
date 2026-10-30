@@ -11,7 +11,7 @@ import {trashedDocumentIds} from '../../../src/document-trash.mjs';
 import {createBackup,restoreBackup,verifyBackup} from '../../../src/backup.mjs';
 import {privateDirectory} from '../../../src/project-provisioning.mjs';
 import {launchWriter} from '../../../src/writer-launcher.mjs';
-import {facts,contentBytes} from '../../../tests/p0d-support.mjs';
+import {contentBytes} from '../../../tests/p0d-support.mjs';
 import {browser} from '../../../tests/browser-driver.mjs';
 
 const out=resolve(process.argv[2]??''),allowed=resolve('tmp/u2/p3c');
@@ -24,13 +24,16 @@ const directory=resolve('workspace-data'),root=join(directory,'library'),private
 const ids=()=>readdirSync(root).filter(n=>/^[0-9a-f-]{36}$/.test(n)).sort();
 const json=p=>JSON.parse(readFileSync(p,'utf8'));
 function snapshot(projectDirectory){
-  const rows=facts(projectDirectory);delete rows.review_sessions;delete rows.approval_grants;
+  // A single read transaction avoids mixing tables or transient startup locks.
+  const db=new DatabaseSync(join(projectDirectory,'metadata.sqlite'),{readOnly:true});let rows;
+  try{db.exec('PRAGMA query_only=ON; PRAGMA busy_timeout=5000; BEGIN');rows=Object.fromEntries(db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(({name})=>[name,db.prepare(`SELECT * FROM "${name}"`).all().map(row=>{const r={...row};if(['working_drafts','edit_conflicts'].includes(name)&&r.source_inputs===null)delete r.source_inputs;if(name==='execution_attempts')delete r.lease_key_hash;return r;}).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'))]));}finally{db.close();}
+  delete rows.review_sessions;delete rows.approval_grants;
   return {tables:Object.fromEntries(Object.entries(rows).map(([table,value])=>[table,hash(canonical(value))])),blobs:Object.fromEntries(Object.entries(contentBytes(projectDirectory)).map(([name,bytes])=>[name,hash(Buffer.from(bytes,'base64'))]))};
 }
 function quiescent(projectDirectory){
   const db=new DatabaseSync(join(projectDirectory,'metadata.sqlite'),{readOnly:true});
   try{
-    db.exec('PRAGMA query_only=ON');
+    db.exec('PRAGMA query_only=ON; PRAGMA busy_timeout=5000; BEGIN');
     const rows=table=>db.prepare(`SELECT * FROM ${table}`).all();
     assert.ok(rows('execution_attempts').every(r=>r.status!=='running'),'An existing execution is active');
     assert.ok(rows('execution_dispatches').every(r=>!['reserved','submitted','unknown','cancel_requested'].includes(r.status)),'An existing submission needs reconciliation');
@@ -77,10 +80,11 @@ try{
   for(const id of projects)quiescent(join(root,id));
   const started=await launchWriter({directory,open:false,studio:true}),url=new URL(started.url);assert.equal(url.pathname,'/studio');assert.equal(Number(url.port),port);url.searchParams.set('panel','overview');
   report.gates.sameOriginalPort=true;
-  for(const file of ['studio.html','studio.js','studio-production.js','studio-production-generation.js','studio-production.css','studio-api.js']){const response=await fetch(url.origin+(file==='studio.html'?'/studio':'/'+file));assert.equal(response.status,200,file);assert.equal(hash(Buffer.from(await response.arrayBuffer())),hash(readFileSync('web/'+file)),file);}
+  for(const file of ['studio.html','studio.js','studio-production.js','studio-production-generation.js','studio-production.css','studio-api.js','studio-settings.js','studio-settings.css']){const response=await fetch(url.origin+(file==='studio.html'?'/studio':'/'+file));assert.equal(response.status,200,file);assert.equal(hash(Buffer.from(await response.arrayBuffer())),hash(readFileSync('web/'+file)),file);}
   report.gates.currentProductionAssets=true;
+  {const response=await fetch(url.origin+'/studio');assert.ok((await response.text()).includes('studio-settings-open'));report.gates.currentServiceSettingsEntry=true;}
   chrome=await browser();const page=await chrome.page('about:blank');
-  await page.cdp('Page.addScriptToEvaluateOnNewDocument',{source:`localStorage.setItem('studio:v1:'+${JSON.stringify(json(join(privateRoot,'owner.json')).actorId)},JSON.stringify({last:{projectId:${JSON.stringify(projects[0])},panel:'script'}}));window.__nativeBlocked=[];const originalFetch=window.fetch.bind(window);window.fetch=(path,options)=>{let payload={};try{payload=JSON.parse(options?.body??'{}');}catch{}const method=payload.method??path;if(!['/api/connect','inspectSession','listProjects','listProductionGenerations'].includes(method)){window.__nativeBlocked.push(method);throw Error('NATIVE_PICKER_ONLY');}return originalFetch(path,options);};`});
+  await page.cdp('Page.addScriptToEvaluateOnNewDocument',{source:`localStorage.setItem('studio:v1:'+${JSON.stringify(json(join(privateRoot,'owner.json')).actorId)},JSON.stringify({last:{projectId:${JSON.stringify(projects[0])},panel:'script'}}));window.__nativeBlocked=[];const originalFetch=window.fetch.bind(window);window.fetch=(path,options)=>{let payload={};try{payload=JSON.parse(options?.body??'{}');}catch{}const method=payload.method??path;if(!['/api/connect','inspectSession','listProjects','listProductionGenerations','readServiceSettings'].includes(method)){window.__nativeBlocked.push(method);throw Error('NATIVE_PICKER_ONLY');}return originalFetch(path,options);};`});
   await page.cdp('Page.navigate',{url:url.href});await page.wait("document.body?.dataset.status==='picker'");
   assert.equal(await page.evaluate("document.querySelectorAll('#project-list .project-card').length"),projects.length);assert.deepEqual(await page.evaluate('window.__nativeBlocked'),[]);assert.deepEqual(chrome.errors,[]);
   const generationCounts=await page.evaluate(`(async()=>{const counts=[];for(const projectId of ${JSON.stringify(projects)}){const r=await(await fetch('/api/v1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:'workbench/writing/v1',method:'listProductionGenerations',input:{projectId}})})).json();if(!r.ok||!Array.isArray(r.result))throw Error('Current production API unavailable');counts.push(r.result.length);}return counts;})()`);

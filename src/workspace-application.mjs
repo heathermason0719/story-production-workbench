@@ -1,3 +1,4 @@
+import {serviceSettingsMethods} from './service-settings-application.mjs';
 import {createProductionService,productionMethods} from './production-service.mjs';
 import {createMediaService,mediaMethods} from './media-service.mjs';
 import {createProductionGenerationService,productionGenerationMethods} from './production-generation.mjs';
@@ -8,6 +9,7 @@ import { currentMemberActions } from './workspace-policy.mjs';
 
 export const WRITING_API_VERSION='workbench/writing/v1';
 export const writingCapabilities=Object.freeze({
+  ...Object.fromEntries(serviceSettingsMethods.map(m=>[m,['saveServiceProfile','removeServiceProfile','setServiceDefault','checkServiceConnection'].includes(m)?'local-operator':'read-own-settings'])),
   ...Object.fromEntries(mediaMethods.map(m=>[m,['startMedia','continueMedia'].includes(m)?'edit+controlAgent+executeAgent':m==='stopMedia'?'edit+controlAgent':m==='reconcileMedia'?'executeAgent':['selectMedia','importMediaFile','reuseMedia'].includes(m)?'edit':'read'])),
   ...Object.fromEntries(productionGenerationMethods.map(m=>[m,m==='startProductionGeneration'?'edit+createWriting+controlAgent+executeAgent':m==='takeoverProductionGeneration'?'controlAgent':m==='recoverProductionGeneration'?'original-authority':'read'])),
   ...Object.fromEntries(productionMethods.map(m=>[m,['saveProduction','reviseProduction','cancelProduction'].includes(m)?'edit':'read'])),
@@ -25,7 +27,7 @@ export const writingCapabilities=Object.freeze({
 // The assembly supplies one Core and a trusted human-confirmation factory.
 // Constructing this application neither opens a DB nor starts any worker.
 // Contexts are unforgeable object capabilities, not client-supplied actor DTOs.
-export function createWorkspaceApplication({core,reviewHost,provisionProject,writingService,discussionService,notes,mediaService}) {
+export function createWorkspaceApplication({core,reviewHost,provisionProject,writingService,discussionService,notes,mediaService,serviceSettings}) {
   const contexts=new Map(),pending=new Map(),production=createProductionService({core}),creation=createCreationService({core,notes,beforeReplace:writingService?.beforeReplaceCreation});
   const media=mediaService??createMediaService({core});
   const generation=createProductionGenerationService({core,production,creation,writing:writingService});writingService?.onCreationProgress?.(generation.progress);
@@ -53,6 +55,7 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
     requireContext(context);keys(request,['version','method','input'],['version','method','input'],'INVALID_APPLICATION_REQUEST');
     if(request.version!==WRITING_API_VERSION)fail('UNSUPPORTED_APPLICATION_VERSION');
     const {method,input:p}=request,{actorId,entries}=requireContext(context);
+    if(serviceSettingsMethods.includes(method)){if(!serviceSettings)fail('SERVICE_SETTINGS_UNAVAILABLE');return serviceSettings.invoke(method,p,requireContext(context));}
     if(method==='inspectSession'){
       const identity=requireContext(context);
       keys(p,[],[]);return {actorId,canCreateProject:identity.operator===true,authorityExpiresAt:null,projects:[...entries.values()].map(e=>{
