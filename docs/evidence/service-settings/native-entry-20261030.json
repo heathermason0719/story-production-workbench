@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-30",
+  "applicationCommit": "abbeeb8f3e4da6bbeaba6553f99d1a7e9c15059d",
+  "functionalCommit": "3c0e09e",
+  "port": 49529,
+  "pid": 98176,
+  "projectCount": 9,
+  "ok": true,
+  "gates": {
+    "sameOriginalPort": true,
+    "currentProductionAssets": true,
+    "currentServiceSettingsEntry": true,
+    "currentProductionBackend": true,
+    "originalPickerVerified": true,
+    "originalFactsAndBodyBytesUnchanged": true,
+    "originalPrivateConfigurationUnchanged": true,
+    "noBackupOrRestorePerformed": true
+  },
+  "settings": {
+    "ok": true,
+    "settingsEntry": "服务设置",
+    "addButton": "＋ 添加服务",
+    "serviceCount": 0,
+    "capabilities": [
+      "image",
+      "video",
+      "audio",
+      "text"
+    ],
+    "imageProviders": [
+      "openai",
+      "bailian"
+    ],
+    "forbidden": [],
+    "realKeyReads": 0,
+    "realProviderCalls": 0,
+    "port": 49529
+  },
+  "newModelCalls": 0,
+  "realProviderCalls": 0,
+  "humanAcceptance": "pending_user",
+  "privateEvidenceSha256": {
+    "results.json": "36f79787a201b26f81756c376a00efcb460c9c974d49b0c9f40df828a894eb28",
+    "settings-followup.json": "4e7db6f5019563600360e53025796cdf7c665782616061ee336209bc573a5654"
+  },
+  "notes": [
+    "Current direct user approval after earlier rejected command; original command retried once and succeeded",
+    "No backups or restores",
+    "Read-only followup first failed on missing body during initial navigation, then passed with null-safe wait; host not restarted again"
+  ]
+}

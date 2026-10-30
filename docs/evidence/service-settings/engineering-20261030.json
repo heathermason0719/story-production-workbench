@@ -316,17 +316,16 @@
     ]
   },
   "nativeDelivery": {
-    "status": "blocked_by_auto_review",
-    "commandExecuted": false,
-    "applicationCommit": "3c0e09e",
+    "status": "loaded_original_entry",
+    "commandExecuted": true,
+    "applicationCommit": "abbeeb8",
+    "functionalCommit": "3c0e09e",
     "originalPort": 49529,
-    "preflight": {
-      "projectCount": 9,
-      "active": 0,
-      "unknown": 0,
-      "mediaRequests": 0
-    },
-    "reason": "Reviewer requires current direct user authorization for replacing original host and omitting backups; no workaround or retry performed",
-    "humanAcceptance": "pending_user"
+    "pid": 98176,
+    "projectCount": 9,
+    "factsAndBodyBytesUnchanged": true,
+    "backupOrRestore": false,
+    "humanAcceptance": "pending_user",
+    "earlierRejectionPreserved": true
   }
 }
