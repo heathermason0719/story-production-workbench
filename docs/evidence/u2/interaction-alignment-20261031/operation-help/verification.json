@@ -1,0 +1,33 @@
+{
+  "baseline": "e94f6f51197406b80e0a48e8c5c88780fbb2dc37",
+  "relatedPassed": 65,
+  "httpApplicationPassed": 11,
+  "checkExitCode": 0,
+  "browser": {
+    "gates": {
+      "sameHostMediaNavigation": true,
+      "helpOpenSwitchScrollClose": true,
+      "helpPreservesDraftAndDiscussionInput": true,
+      "helpPreservesUnsavedProduction": true,
+      "helpDarkNarrowAndClose": true,
+      "helpAssetFailureDoesNotBlockWriting": true
+    },
+    "ok": true,
+    "closed": true,
+    "targetUnchanged": true,
+    "run": "tmp/u2/i31/help-seal"
+  },
+  "realModelCalls": 0,
+  "realProviderCalls": 0,
+  "realAccountReads": 0,
+  "source": "web/studio-help.js",
+  "bodySnapshot": "操作说明正文.md",
+  "dataAndDomainChange": false,
+  "hostChange": "static /studio-help.js route only",
+  "originalService": {
+    "port": 49529,
+    "pid": 8762,
+    "restarted": false
+  },
+  "fullSuiteAndRecovery": "not rerun; old evidence retains original binding"
+}

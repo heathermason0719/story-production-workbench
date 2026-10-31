@@ -28,6 +28,7 @@ const resources={
   '/studio':['../web/studio.html','text/html; charset=utf-8'],
   '/editor.bundle.js':['../web/editor.bundle.js','text/javascript; charset=utf-8'],
   '/studio.js':['../web/studio.js','text/javascript; charset=utf-8'],
+  '/studio-help.js':['../web/studio-help.js','text/javascript; charset=utf-8'],
   '/studio-state.js':['../web/studio-state.js','text/javascript; charset=utf-8'],
   '/studio-api.js':['../web/studio-api.js','text/javascript; charset=utf-8'],
   '/studio.css':['../web/studio.css','text/css; charset=utf-8'],

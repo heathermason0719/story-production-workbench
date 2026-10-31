@@ -72,11 +72,13 @@ UX重构的版本名由同库v20 `revision_names`持久保存，人工改名不�
 `discussion`的可选replyReference沿原JSON快照形成v2，旧请求/v1、原键与独立备份语义保留；引用不能跨成员/作品/Branch/对象/线程或引用未完成、未来轮次。回归在原讨论三套测试，备份独立核原回复全文/hash。制作新选稿用现有只读目录的currentHead投影，不改冻结方案；常见集标题识别保留原文字节与码点。新 request v3、generation/conversion v2 冻结新语法；旧版本恢复及续办保留旧语法，`tests/production-legacy.test.mjs`使用实际旧模块产生的合成快照。改此分支须复验P3c人工/生成原页与恢复及相关P4组合，不用新版解析重解释历史。候选缩略复用准确bytes及原人审，不生成或自动选用。
 
 ```sh
-node docs/evidence/u2/interaction-alignment-browser.mjs <tmp/u2/i31/下的新短路径目录> [--navigation-only]
+node docs/evidence/u2/interaction-alignment-browser.mjs <tmp/u2/i31/下的新短路径目录> [--navigation-only|--help-only]
 node docs/evidence/u2/recovery.mjs <本轮成功联合results.json> <tmp/u2/i31/下的新恢复目录>
 ```
 
 联合脚本只用内存合成账号/固定合成回复、隔离Core、原页面、合成笔记目录和PNG；显式登记的上游fixture API准备不算UI创建。正常模式实际创建短片/连载作品（连载先建第1集）；两集制作由显式标注的上游fixture接入，验证回复工具、笔记落点、留版、检查处理返回、改选准确新稿、制作保存、候选查看/本次选用和旧入口；navigation-only仅跑原同页往返回归，不能作为整体验收。结果绑定当前源码与脚本，关闭自建Chrome和宿主；不读原账号、真实Key、不调用模型/供应商或重启原服务。原生窗口/IME、参考confirm及真实转换修复成功链仍未验。恢复显式接收u2-interaction-browser/v1，核2作品各2线程/3轮与至少一条准确回复引用，沿既有断网/仅localhost四场景，不用新schema伪装旧证据。studio-notes经editor.bundle交付，修改后同样运行build:editor并保全LICENSE。
+
+`--help-only`仅验顶栏操作说明、手动/自动两版、滚动/键盘/关闭、草稿/讨论输入/制作缓冲保全、暗色390px及帮助资源缺失时原编辑继续，不是完整A/B/C或恢复gate。正文单一来源在`web/studio-help.js`，只做本地DOM呈现，无业务API/配置/模型接缝；宿主仅登记它的静态资源。说明打开不调用guard/flush或导航，关闭不替换原工作区；不为说明新增教程状态。check包含该模块语法，仍须实际页面验证。
 
 ## U2 文稿回收站与切稿性能
 

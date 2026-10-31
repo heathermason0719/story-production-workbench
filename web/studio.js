@@ -360,6 +360,7 @@ window.addEventListener('resize',layout);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){mobileTree=mobileAgent=false;layout();}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'&&editor?.current){e.preventDefault();editor.saveVersion();}});
 document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(!link||link.hasAttribute('download')||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||link.target==='_blank')return;e.preventDefault();guard().then(()=>{location.href=link.href;}).catch(error=>notice(error.message,true));});
 window.addEventListener('beforeunload',e=>{editor?.preserve();assistant?.preserve();notes?.preserve();if(settings?.busy||settings?.hasUnsaved||media?.unsettled||production?.unsettled||notes?.unsettled||editor?.unsettled||editor?.busy||assistant?.busy||formBusy){e.preventDefault();e.returnValue='';}});
+$('studio-help-open').onclick=async()=>{try{const {openStudioHelp}=await import('./studio-help.js');openStudioHelp({opener:$('studio-help-open')});}catch{notice('操作说明尚未载入，请完成工作台更新后再打开。',true);}};
 $('studio-settings-open').onclick=()=>settings?.open({projectId:shownPosition().projectId});
 $('studio-notes-open').onclick=()=>notes?.open();
 $('studio-export-buffer').onclick=()=>editor?.download();$('studio-reconnect').onclick=()=>boot();

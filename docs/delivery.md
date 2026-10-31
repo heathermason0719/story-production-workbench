@@ -1250,3 +1250,5 @@ Sol工程Goal到S4停止，用户自行开始一天体验；不通过睡眠/轮�
 日常交互A/B/C已按上述授权实施，最终全套1229项与原页/隔离恢复结果见[2026-10-31实施证据](evidence/u2/interaction-alignment-20261031/README.md)。原49529整包加载及真人验收仍分开待办。
 
 检查页主问题/原因/下一步的最终文案审查修订见[呈现补验](evidence/u2/interaction-alignment-20261031/plain-checks/README.md)；仅前端，旧全套与存储恢复保持原绑定。
+
+用户另行明确要求的工作台内「操作说明」已实现手动/自动双版，正文、入口截图和不丢输入的验证见[操作说明交付](evidence/u2/interaction-alignment-20261031/operation-help/README.md)。仅本地提交，按用户“等会儿”继续暂停原49529重启。

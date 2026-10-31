@@ -15,7 +15,7 @@
 <div id="app">
   <header id="topbar">
     <div class="topbar-left"><button class="logo" id="logo-link">🎬 编剧工作台</button><span class="version-badge">统一工作台</span><span class="separator">·</span><span class="project-name" id="topbar-project-name"></span><span class="project-meta" id="topbar-project-meta"></span></div>
-    <div class="topbar-right"><span id="member-name"></span><button class="icon-btn" id="studio-settings-open">服务设置</button><button class="icon-btn" id="studio-notes-open">创作笔记</button><button class="icon-btn" id="btn-theme-toggle" aria-label="切换明暗主题">🌙</button><button class="icon-btn" id="btn-switch-project">切换作品</button><a class="icon-btn" href="/write" id="write-link" title="兼容的旧写作界面；保留同一作品与文稿">旧版写作间 ↗</a></div>
+    <div class="topbar-right"><span id="member-name"></span><button class="icon-btn" id="studio-help-open" aria-haspopup="dialog" aria-controls="studio-help-dialog" aria-expanded="false">操作说明</button><button class="icon-btn" id="studio-settings-open">服务设置</button><button class="icon-btn" id="studio-notes-open">创作笔记</button><button class="icon-btn" id="btn-theme-toggle" aria-label="切换明暗主题">🌙</button><button class="icon-btn" id="btn-switch-project">切换作品</button><a class="icon-btn" href="/write" id="write-link" title="兼容的旧写作界面；保留同一作品与文稿">旧版写作间 ↗</a></div>
   </header>
   <div id="studio-expired" hidden><strong>本次进入已失效，未确认文字已保留。</strong><span>请双击「打开统一工作台」重新进入，再继续核对原请求。</span><button class="btn btn-sm" id="studio-export-buffer">下载本页文字</button><button class="btn btn-sm" id="studio-reconnect">我已重新进入</button></div>
   <main id="view-container">

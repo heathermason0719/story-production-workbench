@@ -1,0 +1,402 @@
+TAP version 13
+# Subtest: discussion lost prepare reply retains original instruction, account and revision for reconciliation
+ok 1 - discussion lost prepare reply retains original instruction, account and revision for reconciliation
+  ---
+  duration_ms: 2.756679
+  type: 'test'
+  ...
+# Subtest: an uncertain discussion start is read and recovered, never dispatched again
+ok 2 - an uncertain discussion start is read and recovered, never dispatched again
+  ---
+  duration_ms: 0.250704
+  type: 'test'
+  ...
+# Subtest: configuration choice requires the full current account and CLI identity
+ok 3 - configuration choice requires the full current account and CLI identity
+  ---
+  duration_ms: 0.125022
+  type: 'test'
+  ...
+# Subtest: mount restores unsent assistant text without overwriting it from an empty DOM
+ok 4 - mount restores unsent assistant text without overwriting it from an empty DOM
+  ---
+  duration_ms: 3.17573
+  type: 'test'
+  ...
+# Subtest: switching assistant object and project preserves each scope input and refresh restores the right one
+ok 5 - switching assistant object and project preserves each scope input and refresh restores the right one
+  ---
+  duration_ms: 1.618122
+  type: 'test'
+  ...
+# Subtest: discussion and writing inputs remain separate through mode changes and a fresh mount
+ok 6 - discussion and writing inputs remain separate through mode changes and a fresh mount
+  ---
+  duration_ms: 1.105783
+  type: 'test'
+  ...
+# Subtest: late A catalog results cannot replace B assistant text or change its recovery key
+ok 7 - late A catalog results cannot replace B assistant text or change its recovery key
+  ---
+  duration_ms: 0.853358
+  type: 'test'
+  ...
+# Subtest: lost writing start reply is reconciled to a known outcome before a later click can create a new run
+ok 8 - lost writing start reply is reconciled to a known outcome before a later click can create a new run
+  ---
+  duration_ms: 1.750347
+  type: 'test'
+  ...
+# Subtest: unknown writing outcome keeps the original pending request and never starts a replacement
+ok 9 - unknown writing outcome keeps the original pending request and never starts a replacement
+  ---
+  duration_ms: 1.108118
+  type: 'test'
+  ...
+# Subtest: send shortcut respects composition, plain Return and modifier intent
+ok 10 - send shortcut respects composition, plain Return and modifier intent
+  ---
+  duration_ms: 0.159833
+  type: 'test'
+  ...
+# Subtest: keyboard and button share one discussion dispatch and preserve text entered while sending
+ok 11 - keyboard and button share one discussion dispatch and preserve text entered while sending
+  ---
+  duration_ms: 6.055561
+  type: 'test'
+  ...
+# Subtest: reentry restores usable presentation controls while preserving execution permissions
+ok 12 - reentry restores usable presentation controls while preserving execution permissions
+  ---
+  duration_ms: 0.812998
+  type: 'test'
+  ...
+# Subtest: returning from a note preserves unsent writing and restores the source discussion account without sending
+ok 13 - returning from a note preserves unsent writing and restores the source discussion account without sending
+  ---
+  duration_ms: 1.014892
+  type: 'test'
+  ...
+# Subtest: switching manuscript does not read every reference body; opening the reference sheet loads them on demand
+ok 14 - switching manuscript does not read every reference body; opening the reference sheet loads them on demand
+  ---
+  duration_ms: 0.869677
+  type: 'test'
+  ...
+# Subtest: late reference bodies and creation-plan failures cannot change the next manuscript or its notices
+ok 15 - late reference bodies and creation-plan failures cannot change the next manuscript or its notices
+  ---
+  duration_ms: 4.172061
+  type: 'test'
+  ...
+# Subtest: a failed reference-sheet read from the previous manuscript cannot notify over the next one
+ok 16 - a failed reference-sheet read from the previous manuscript cannot notify over the next one
+  ---
+  duration_ms: 0.805747
+  type: 'test'
+  ...
+# Subtest: oversized discussion references explain how to reduce input while preserving the composer
+ok 17 - oversized discussion references explain how to reduce input while preserving the composer
+  ---
+  duration_ms: 0.626492
+  type: 'test'
+  ...
+# (node:55193) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: mounted conflict recovery saves its full text in the new direction and can leave it
+ok 18 - mounted conflict recovery saves its full text in the new direction and can leave it
+  ---
+  duration_ms: 132.187853
+  type: 'test'
+  ...
+# Subtest: replaying an accepted conflict fork cannot overwrite a newer human draft in that direction
+ok 19 - replaying an accepted conflict fork cannot overwrite a newer human draft in that direction
+  ---
+  duration_ms: 120.391651
+  type: 'test'
+  ...
+# Subtest: cross-document provenance reads the persisted source version name without changing revision identity
+ok 20 - cross-document provenance reads the persisted source version name without changing revision identity
+  ---
+  duration_ms: 109.273557
+  type: 'test'
+  ...
+# Subtest: session teardown cancels an open version-name dialog and releases its pending action without a command
+ok 21 - session teardown cancels an open version-name dialog and releases its pending action without a command
+  ---
+  duration_ms: 93.986674
+  type: 'test'
+  ...
+# Subtest: cancelling an actual prepared review closes quietly and leaves review facts unchanged
+ok 22 - cancelling an actual prepared review closes quietly and leaves review facts unchanged
+  ---
+  duration_ms: 80.415709
+  type: 'test'
+  ...
+# Subtest: pending navigation keeps the current text but freezes editing and respects composition before suspension
+ok 23 - pending navigation keeps the current text but freezes editing and respects composition before suspension
+  ---
+  duration_ms: 70.420982
+  type: 'test'
+  ...
+# Subtest: an exact link into a trashed document is readable while saving and human decisions stay disabled
+ok 24 - an exact link into a trashed document is readable while saving and human decisions stay disabled
+  ---
+  duration_ms: 75.279746
+  type: 'test'
+  ...
+# Subtest: a trashed document preserves local unconfirmed buffers through leaving and restore, including existing conflicts
+ok 25 - a trashed document preserves local unconfirmed buffers through leaving and restore, including existing conflicts
+  ---
+  duration_ms: 308.084158
+  type: 'test'
+  ...
+# Subtest: episode checks explain actual document placement without mistaking it for the whole project
+ok 26 - episode checks explain actual document placement without mistaking it for the whole project
+  ---
+  duration_ms: 1.920599
+  type: 'test'
+  ...
+# Subtest: batch video preparation changes only explicitly selected shots and never duplicates an existing demand
+ok 27 - batch video preparation changes only explicitly selected shots and never duplicates an existing demand
+  ---
+  duration_ms: 0.817527
+  type: 'test'
+  ...
+# Subtest: source lines keep Unicode codepoint boundaries and do not mutate source text
+ok 28 - source lines keep Unicode codepoint boundaries and do not mutate source text
+  ---
+  duration_ms: 0.292297
+  type: 'test'
+  ...
+# Subtest: explicit source selection replaces only the same document and retains separate episodes
+ok 29 - explicit source selection replaces only the same document and retains separate episodes
+  ---
+  duration_ms: 0.176771
+  type: 'test'
+  ...
+# Subtest: remapping a character clears only its dependent voices and leaves the original draft intact
+ok 30 - remapping a character clears only its dependent voices and leaves the original draft intact
+  ---
+  duration_ms: 0.262188
+  type: 'test'
+  ...
+# Subtest: stored identity name and aliases are readable in both reference choices and exact-source details
+ok 31 - stored identity name and aliases are readable in both reference choices and exact-source details
+  ---
+  duration_ms: 0.319381
+  type: 'test'
+  ...
+# Subtest: human-written reference prose and saved descriptions remain readable without changing the underlying content
+ok 32 - human-written reference prose and saved descriptions remain readable without changing the underlying content
+  ---
+  duration_ms: 0.16393
+  type: 'test'
+  ...
+# Subtest: late loads never overwrite local editing and stale tickets cannot replace an opened version
+ok 33 - late loads never overwrite local editing and stale tickets cannot replace an opened version
+  ---
+  duration_ms: 0.257373
+  type: 'test'
+  ...
+# Subtest: uncertain save freezes the original request and successful acknowledgement keeps edits made later
+ok 34 - uncertain save freezes the original request and successful acknowledgement keeps edits made later
+  ---
+  duration_ms: 0.324967
+  type: 'test'
+  ...
+# Subtest: a split partitions exact source and dialogue without splitting a spoken occurrence
+ok 35 - a split partitions exact source and dialogue without splitting a spoken occurrence
+  ---
+  duration_ms: 0.46316
+  type: 'test'
+  ...
+# Subtest: merge refuses cross-scene or noncontiguous scope and restores exact consecutive original text
+ok 36 - merge refuses cross-scene or noncontiguous scope and restores exact consecutive original text
+  ---
+  duration_ms: 0.378233
+  type: 'test'
+  ...
+# Subtest: merge accepts real parser newline gaps but rejects omitted substantive text
+ok 37 - merge accepts real parser newline gaps but rejects omitted substantive text
+  ---
+  duration_ms: 0.259015
+  type: 'test'
+  ...
+# Subtest: split and merge keep human visual descriptions instead of restoring over them
+ok 38 - split and merge keep human visual descriptions instead of restoring over them
+  ---
+  duration_ms: 0.189749
+  type: 'test'
+  ...
+# Subtest: reordering records explicit adaptation and stays inside one scene
+ok 39 - reordering records explicit adaptation and stays inside one scene
+  ---
+  duration_ms: 0.347648
+  type: 'test'
+  ...
+# Subtest: merge and split retain each repeated dialogue audio requirement on exactly its intended cue
+ok 40 - merge and split retain each repeated dialogue audio requirement on exactly its intended cue
+  ---
+  duration_ms: 0.568232
+  type: 'test'
+  ...
+# Subtest: final review renders only the decoded exact AV target, including real shot cue and requirement text
+ok 41 - final review renders only the decoded exact AV target, including real shot cue and requirement text
+  ---
+  duration_ms: 0.360799
+  type: 'test'
+  ...
+# Subtest: wrong-version malformed or unrelated review bodies fail closed without draft fallback
+ok 42 - wrong-version malformed or unrelated review bodies fail closed without draft fallback
+  ---
+  duration_ms: 0.245818
+  type: 'test'
+  ...
+# Subtest: splitting refuses unassigned audio without dropping unfinished human demands
+ok 43 - splitting refuses unassigned audio without dropping unfinished human demands
+  ---
+  duration_ms: 0.179045
+  type: 'test'
+  ...
+# Subtest: confirmed cancellation clears only the frozen request and preserves edits for an explicitly new save
+ok 44 - confirmed cancellation clears only the frozen request and preserves edits for an explicitly new save
+  ---
+  duration_ms: 0.176762
+  type: 'test'
+  ...
+# Subtest: two tabs retain their own pending request and never apply another request cancellation
+ok 45 - two tabs retain their own pending request and never apply another request cancellation
+  ---
+  duration_ms: 0.462239
+  type: 'test'
+  ...
+# Subtest: clearing a completed production request uses the shared client conditional replacement
+ok 46 - clearing a completed production request uses the shared client conditional replacement
+  ---
+  duration_ms: 0.168802
+  type: 'test'
+  ...
+# Subtest: a second tab stopping its request cannot erase another not-yet-sent cancellation intent
+ok 47 - a second tab stopping its request cannot erase another not-yet-sent cancellation intent
+  ---
+  duration_ms: 1.674284
+  type: 'test'
+  ...
+# Subtest: return to checks accepts the same frozen source and refuses a replaced proposal or saved version
+ok 48 - return to checks accepts the same frozen source and refuses a replaced proposal or saved version
+  ---
+  duration_ms: 0.239381
+  type: 'test'
+  ...
+# Subtest: studio ignores late content and errors after changing work, including A to B to A
+ok 49 - studio ignores late content and errors after changing work, including A to B to A
+  ---
+  duration_ms: 1.122788
+  type: 'test'
+  ...
+# Subtest: studio location round trips exact direction and revision without a head fallback
+ok 50 - studio location round trips exact direction and revision without a head fallback
+  ---
+  duration_ms: 2.545333
+  type: 'test'
+  ...
+# Subtest: studio preferences store identity and layout only and cannot leak between members
+ok 51 - studio preferences store identity and layout only and cannot leak between members
+  ---
+  duration_ms: 0.819248
+  type: 'test'
+  ...
+# Subtest: a failed draft flush leaves the current route and content untouched
+ok 52 - a failed draft flush leaves the current route and content untouched
+  ---
+  duration_ms: 0.329162
+  type: 'test'
+  ...
+# Subtest: only the latest navigation can commit after delayed flush and session reentry
+ok 53 - only the latest navigation can commit after delayed flush and session reentry
+  ---
+  duration_ms: 0.210598
+  type: 'test'
+  ...
+# Subtest: process grouping uses exact plan target identity and keeps same-name human manuscripts and selected process accessible
+ok 54 - process grouping uses exact plan target identity and keeps same-name human manuscripts and selected process accessible
+  ---
+  duration_ms: 0.274403
+  type: 'test'
+  ...
+# Subtest: generated draft is grouped but reused human draft and another plan output remain in the main tree
+ok 55 - generated draft is grouped but reused human draft and another plan output remain in the main tree
+  ---
+  duration_ms: 0.192948
+  type: 'test'
+  ...
+# Subtest: same-project navigation keeps the committed view through loading and failure, but never across projects
+ok 56 - same-project navigation keeps the committed view through loading and failure, but never across projects
+  ---
+  duration_ms: 0.232935
+  type: 'test'
+  ...
+# Subtest: lost retain reply replays original command and input across remount, isolated by actor
+ok 57 - lost retain reply replays original command and input across remount, isolated by actor
+  ---
+  duration_ms: 2.837631
+  type: 'test'
+  ...
+# Subtest: draft buffer shares the existing actor project object direction key and failed navigation preserves text
+ok 58 - draft buffer shares the existing actor project object direction key and failed navigation preserves text
+  ---
+  duration_ms: 3.936169
+  type: 'test'
+  ...
+# Subtest: late save completion cannot replace a new object or clear later human edits
+ok 59 - late save completion cannot replace a new object or clear later human edits
+  ---
+  duration_ms: 0.254833
+  type: 'test'
+  ...
+# Subtest: an uncertain draft request is reconciled before sending newer text
+ok 60 - an uncertain draft request is reconciled before sending newer text
+  ---
+  duration_ms: 0.35125
+  type: 'test'
+  ...
+# Subtest: explicit material revisions and exclusions survive catalog changes and remounts
+ok 61 - explicit material revisions and exclusions survive catalog changes and remounts
+  ---
+  duration_ms: 0.343585
+  type: 'test'
+  ...
+# Subtest: an older client response cannot erase a newer pending request after session reentry
+ok 62 - an older client response cannot erase a newer pending request after session reentry
+  ---
+  duration_ms: 0.239375
+  type: 'test'
+  ...
+# Subtest: leaving a clean draft does not manufacture a recovery buffer that shadows later server edits
+ok 63 - leaving a clean draft does not manufacture a recovery buffer that shadows later server edits
+  ---
+  duration_ms: 0.192576
+  type: 'test'
+  ...
+# Subtest: a completed save preserves another surface newer unsent buffer
+ok 64 - a completed save preserves another surface newer unsent buffer
+  ---
+  duration_ms: 0.252533
+  type: 'test'
+  ...
+# Subtest: source-only edits survive lost save and later choices without pairing old text with new sources
+ok 65 - source-only edits survive lost save and later choices without pairing old text with new sources
+  ---
+  duration_ms: 0.73667
+  type: 'test'
+  ...
+1..65
+# tests 65
+# suites 0
+# pass 65
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1174.396608
