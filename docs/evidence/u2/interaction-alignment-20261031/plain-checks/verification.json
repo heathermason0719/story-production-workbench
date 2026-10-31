@@ -1,0 +1,36 @@
+{
+  "baseline": "8b07a63dc088916be0d8c08f629520f957451bea",
+  "scope": "frontend check presentation only; no backend/storage changes",
+  "relatedTests": {
+    "studioProductionEditorState": 39,
+    "studioApiHost": 7,
+    "failed": 0
+  },
+  "checkExitCode": 0,
+  "browser": {
+    "ok": true,
+    "gates": 21,
+    "targetUnchanged": true,
+    "closed": true,
+    "run": "tmp/u2/i31/plain-final"
+  },
+  "originalService": {
+    "port": 49529,
+    "pid": 8762,
+    "restarted": false
+  },
+  "fullSuiteAndStorageRecovery": "not rerun; previous evidence remains bound to 8b07a63",
+  "realModelCalls": 0,
+  "realProviderCalls": 0,
+  "realAccountReads": 0,
+  "screenshots": [
+    "short-actionable-checks.png",
+    "short-checks-narrow.png",
+    "serial-actionable-checks.png",
+    "serial-checks-narrow.png",
+    "short-capacity.png",
+    "serial-capacity.png",
+    "episode-created-return.png"
+  ],
+  "backendDiff": []
+}

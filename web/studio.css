@@ -278,3 +278,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 #studio-source-location{max-height:120px;overflow:auto;font-size:13px;white-space:pre-wrap}.module-header{flex-wrap:wrap}
 .production-source-map-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--border)}.production-source-map-line>span{flex:1;min-width:180px}
 .production-capacity{font-size:13px;padding:8px;background:var(--bg-soft);overflow-wrap:anywhere}
+
+.studio-production-source-note{font-size:14px;line-height:1.8;color:var(--text-1);width:100%;margin:8px 0;overflow-wrap:anywhere}

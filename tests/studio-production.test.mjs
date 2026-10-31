@@ -2,6 +2,16 @@ import test from 'node:test';
 import {createWritingClient} from '../web/writing-client.js';
 import assert from 'node:assert/strict';
 import {productionLines,productionSourceChoice,mapProductionIdentity,createProductionBuffer,splitProductionShot,mergeProductionShots,moveProductionShot,readProductionReview,productionPlanText,productionRequestIdentity,clearProductionRequest,productionReferencePresentation,addProductionVideoRequirements} from '../web/studio-production.js';
+import {productionCheckMessage} from '../web/studio-production.js';
+
+test('episode checks explain actual document placement without mistaking it for the whole project',()=>{
+ const text='【第1集】\n林晚递出钥匙。\n【第2集】',one={code:'EPISODE_BOUNDARY_MISMATCH',sourceKey:'s',start:0,end:6,message:'internal generic message'},two={...one,start:Array.from(text.slice(0,text.indexOf('【第2集】'))).length,end:Array.from(text).length},source={key:'s',text,episodeId:null};
+ const short=productionCheckMessage(one,source,[],[one]);assert.match(short.title,/作品还没有分集.*第1集/);assert.match(short.explanation,/先建立需要的分集.*各集剧本分别保存到对应分集.*原稿会保留/);
+ const serial=productionCheckMessage(one,source,[{objectId:'ep',name:'第2集 清晨'}],[one]);assert.match(serial.title,/这份剧本放在「不分集」/);assert.doesNotMatch(serial.title,/作品.*不分集/);
+ const placed=productionCheckMessage(one,{...source,episodeId:'ep'},[{objectId:'ep',name:'第2集 清晨'}],[one]);assert.match(placed.title,/第2集 清晨.*第1集/);
+ const multiple=productionCheckMessage(one,{...source,episodeId:'ep'},[{objectId:'ep',name:'第2集 清晨'}],[one,two]);assert.match(multiple.title,/同一份剧本写了多集/);assert.match(multiple.explanation,/标题写错.*打开原稿修改/);
+ assert.deepEqual(productionCheckMessage({code:'OTHER',message:'具体声音问题'},source,[]),{title:'具体声音问题',explanation:''});
+});
 
 const source={key:'s',documentId:'doc',revisionId:'rev',text:'门开了🙂。\n林：回来。\n门关了。',start:0,end:19};
 const fixture=()=>({schema:'production-draft/v1',title:'短片',sources:[source],entities:[],scenes:[{key:'scene',sourceKey:'s',start:0,end:19,title:'门前'}],shots:[{key:'one',sourceKey:'s',sceneKey:'scene',start:0,end:19,description:source.text,entityKeys:[],cues:[{key:'cue',kind:'dialogue',start:9,end:12,text:'回来。',speakerKey:null,voiceKey:null,instruction:''}],requirements:[{key:'req',medium:'image',description:'门前'}]}],adaptations:[]});

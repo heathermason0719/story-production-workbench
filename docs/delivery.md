@@ -1248,3 +1248,5 @@ Sol工程Goal到S4停止，用户自行开始一天体验；不通过睡眠/轮�
 本轮改变共享执行器JSON身份及来源校验，故扩大到完整当前行为、原AR-01界面合同和带新configuration的OS隔离恢复；不改变schema/DDL、事务/锁/lease算法，不机械追加旧P0百轮/P1f/P2i。真实探针总4次/并发1仅在本轮用户许可内，未知结果不自动补发，旧AR真实额度不复用。
 
 日常交互A/B/C已按上述授权实施，最终全套1229项与原页/隔离恢复结果见[2026-10-31实施证据](evidence/u2/interaction-alignment-20261031/README.md)。原49529整包加载及真人验收仍分开待办。
+
+检查页主问题/原因/下一步的最终文案审查修订见[呈现补验](evidence/u2/interaction-alignment-20261031/plain-checks/README.md)；仅前端，旧全套与存储恢复保持原绑定。

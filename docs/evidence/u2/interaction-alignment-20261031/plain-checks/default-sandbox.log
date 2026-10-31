@@ -1,0 +1,326 @@
+TAP version 13
+# (node:40984) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: studio reads exact saved text and adoption from real Core without mutating facts or invoking writing
+not ok 1 - studio reads exact saved text and adoption from real Core without mutating facts or invoking writing
+  ---
+  duration_ms: 88.962769
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/studio-api.test.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1919:21)
+    listenInCluster (node:net:1998:12)
+    node:net:2207:7
+    process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+  ...
+# Subtest: studio recognizes a registered media document even when its manifest uses text/v1
+not ok 2 - studio recognizes a registered media document even when its manifest uses text/v1
+  ---
+  duration_ms: 87.389473
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/studio-api.test.mjs:42:1'
+  failureType: 'testCodeFailure'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1919:21)
+    listenInCluster (node:net:1998:12)
+    node:net:2207:7
+    process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+  ...
+# Subtest: studio explicit editing uses the original Core and lost retain response replays one unchanged version
+not ok 3 - studio explicit editing uses the original Core and lost retain response replays one unchanged version
+  ---
+  duration_ms: 30.001843
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/studio-api.test.mjs:54:1'
+  failureType: 'testCodeFailure'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1919:21)
+    listenInCluster (node:net:1998:12)
+    node:net:2207:7
+    process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+  ...
+# Subtest: studio reads exact plan process identities without generating or mutating the arranged work
+not ok 4 - studio reads exact plan process identities without generating or mutating the arranged work
+  ---
+  duration_ms: 25.332068
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/studio-api.test.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1919:21)
+    listenInCluster (node:net:1998:12)
+    node:net:2207:7
+    process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+  ...
+# Subtest: target text starts reading while independent creation-plan details are still pending
+ok 5 - target text starts reading while independent creation-plan details are still pending
+  ---
+  duration_ms: 5.593534
+  type: 'test'
+  ...
+# Subtest: studio deferred navigation gives the target document priority before starting plan reads on the same server
+ok 6 - studio deferred navigation gives the target document priority before starting plan reads on the same server
+  ---
+  duration_ms: 1.000078
+  type: 'test'
+  ...
+# Subtest: a registered material old production link resolves to original materials with its explicit older revision
+ok 7 - a registered material old production link resolves to original materials with its explicit older revision
+  ---
+  duration_ms: 1.096325
+  type: 'test'
+  ...
+# (node:40985) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: mounted conflict recovery saves its full text in the new direction and can leave it
+ok 8 - mounted conflict recovery saves its full text in the new direction and can leave it
+  ---
+  duration_ms: 161.107958
+  type: 'test'
+  ...
+# Subtest: replaying an accepted conflict fork cannot overwrite a newer human draft in that direction
+ok 9 - replaying an accepted conflict fork cannot overwrite a newer human draft in that direction
+  ---
+  duration_ms: 125.237272
+  type: 'test'
+  ...
+# Subtest: cross-document provenance reads the persisted source version name without changing revision identity
+ok 10 - cross-document provenance reads the persisted source version name without changing revision identity
+  ---
+  duration_ms: 101.410632
+  type: 'test'
+  ...
+# Subtest: session teardown cancels an open version-name dialog and releases its pending action without a command
+ok 11 - session teardown cancels an open version-name dialog and releases its pending action without a command
+  ---
+  duration_ms: 89.937751
+  type: 'test'
+  ...
+# Subtest: cancelling an actual prepared review closes quietly and leaves review facts unchanged
+ok 12 - cancelling an actual prepared review closes quietly and leaves review facts unchanged
+  ---
+  duration_ms: 86.069446
+  type: 'test'
+  ...
+# Subtest: pending navigation keeps the current text but freezes editing and respects composition before suspension
+ok 13 - pending navigation keeps the current text but freezes editing and respects composition before suspension
+  ---
+  duration_ms: 69.004269
+  type: 'test'
+  ...
+# Subtest: an exact link into a trashed document is readable while saving and human decisions stay disabled
+ok 14 - an exact link into a trashed document is readable while saving and human decisions stay disabled
+  ---
+  duration_ms: 78.885436
+  type: 'test'
+  ...
+# Subtest: a trashed document preserves local unconfirmed buffers through leaving and restore, including existing conflicts
+ok 15 - a trashed document preserves local unconfirmed buffers through leaving and restore, including existing conflicts
+  ---
+  duration_ms: 367.316772
+  type: 'test'
+  ...
+# Subtest: episode checks explain actual document placement without mistaking it for the whole project
+ok 16 - episode checks explain actual document placement without mistaking it for the whole project
+  ---
+  duration_ms: 1.975522
+  type: 'test'
+  ...
+# Subtest: batch video preparation changes only explicitly selected shots and never duplicates an existing demand
+ok 17 - batch video preparation changes only explicitly selected shots and never duplicates an existing demand
+  ---
+  duration_ms: 0.750509
+  type: 'test'
+  ...
+# Subtest: source lines keep Unicode codepoint boundaries and do not mutate source text
+ok 18 - source lines keep Unicode codepoint boundaries and do not mutate source text
+  ---
+  duration_ms: 0.311827
+  type: 'test'
+  ...
+# Subtest: explicit source selection replaces only the same document and retains separate episodes
+ok 19 - explicit source selection replaces only the same document and retains separate episodes
+  ---
+  duration_ms: 0.209768
+  type: 'test'
+  ...
+# Subtest: remapping a character clears only its dependent voices and leaves the original draft intact
+ok 20 - remapping a character clears only its dependent voices and leaves the original draft intact
+  ---
+  duration_ms: 0.260678
+  type: 'test'
+  ...
+# Subtest: stored identity name and aliases are readable in both reference choices and exact-source details
+ok 21 - stored identity name and aliases are readable in both reference choices and exact-source details
+  ---
+  duration_ms: 0.377109
+  type: 'test'
+  ...
+# Subtest: human-written reference prose and saved descriptions remain readable without changing the underlying content
+ok 22 - human-written reference prose and saved descriptions remain readable without changing the underlying content
+  ---
+  duration_ms: 0.203586
+  type: 'test'
+  ...
+# Subtest: late loads never overwrite local editing and stale tickets cannot replace an opened version
+ok 23 - late loads never overwrite local editing and stale tickets cannot replace an opened version
+  ---
+  duration_ms: 0.215217
+  type: 'test'
+  ...
+# Subtest: uncertain save freezes the original request and successful acknowledgement keeps edits made later
+ok 24 - uncertain save freezes the original request and successful acknowledgement keeps edits made later
+  ---
+  duration_ms: 0.386658
+  type: 'test'
+  ...
+# Subtest: a split partitions exact source and dialogue without splitting a spoken occurrence
+ok 25 - a split partitions exact source and dialogue without splitting a spoken occurrence
+  ---
+  duration_ms: 0.649891
+  type: 'test'
+  ...
+# Subtest: merge refuses cross-scene or noncontiguous scope and restores exact consecutive original text
+ok 26 - merge refuses cross-scene or noncontiguous scope and restores exact consecutive original text
+  ---
+  duration_ms: 1.415754
+  type: 'test'
+  ...
+# Subtest: merge accepts real parser newline gaps but rejects omitted substantive text
+ok 27 - merge accepts real parser newline gaps but rejects omitted substantive text
+  ---
+  duration_ms: 0.311348
+  type: 'test'
+  ...
+# Subtest: split and merge keep human visual descriptions instead of restoring over them
+ok 28 - split and merge keep human visual descriptions instead of restoring over them
+  ---
+  duration_ms: 0.190554
+  type: 'test'
+  ...
+# Subtest: reordering records explicit adaptation and stays inside one scene
+ok 29 - reordering records explicit adaptation and stays inside one scene
+  ---
+  duration_ms: 0.289249
+  type: 'test'
+  ...
+# Subtest: merge and split retain each repeated dialogue audio requirement on exactly its intended cue
+ok 30 - merge and split retain each repeated dialogue audio requirement on exactly its intended cue
+  ---
+  duration_ms: 0.482051
+  type: 'test'
+  ...
+# Subtest: final review renders only the decoded exact AV target, including real shot cue and requirement text
+ok 31 - final review renders only the decoded exact AV target, including real shot cue and requirement text
+  ---
+  duration_ms: 0.265816
+  type: 'test'
+  ...
+# Subtest: wrong-version malformed or unrelated review bodies fail closed without draft fallback
+ok 32 - wrong-version malformed or unrelated review bodies fail closed without draft fallback
+  ---
+  duration_ms: 0.271394
+  type: 'test'
+  ...
+# Subtest: splitting refuses unassigned audio without dropping unfinished human demands
+ok 33 - splitting refuses unassigned audio without dropping unfinished human demands
+  ---
+  duration_ms: 0.130102
+  type: 'test'
+  ...
+# Subtest: confirmed cancellation clears only the frozen request and preserves edits for an explicitly new save
+ok 34 - confirmed cancellation clears only the frozen request and preserves edits for an explicitly new save
+  ---
+  duration_ms: 0.139563
+  type: 'test'
+  ...
+# Subtest: two tabs retain their own pending request and never apply another request cancellation
+ok 35 - two tabs retain their own pending request and never apply another request cancellation
+  ---
+  duration_ms: 0.404303
+  type: 'test'
+  ...
+# Subtest: clearing a completed production request uses the shared client conditional replacement
+ok 36 - clearing a completed production request uses the shared client conditional replacement
+  ---
+  duration_ms: 1.476092
+  type: 'test'
+  ...
+# Subtest: a second tab stopping its request cannot erase another not-yet-sent cancellation intent
+ok 37 - a second tab stopping its request cannot erase another not-yet-sent cancellation intent
+  ---
+  duration_ms: 0.197925
+  type: 'test'
+  ...
+# Subtest: return to checks accepts the same frozen source and refuses a replaced proposal or saved version
+ok 38 - return to checks accepts the same frozen source and refuses a replaced proposal or saved version
+  ---
+  duration_ms: 0.152659
+  type: 'test'
+  ...
+# Subtest: studio ignores late content and errors after changing work, including A to B to A
+ok 39 - studio ignores late content and errors after changing work, including A to B to A
+  ---
+  duration_ms: 1.082004
+  type: 'test'
+  ...
+# Subtest: studio location round trips exact direction and revision without a head fallback
+ok 40 - studio location round trips exact direction and revision without a head fallback
+  ---
+  duration_ms: 2.202594
+  type: 'test'
+  ...
+# Subtest: studio preferences store identity and layout only and cannot leak between members
+ok 41 - studio preferences store identity and layout only and cannot leak between members
+  ---
+  duration_ms: 0.533916
+  type: 'test'
+  ...
+# Subtest: a failed draft flush leaves the current route and content untouched
+ok 42 - a failed draft flush leaves the current route and content untouched
+  ---
+  duration_ms: 0.216296
+  type: 'test'
+  ...
+# Subtest: only the latest navigation can commit after delayed flush and session reentry
+ok 43 - only the latest navigation can commit after delayed flush and session reentry
+  ---
+  duration_ms: 0.123263
+  type: 'test'
+  ...
+# Subtest: process grouping uses exact plan target identity and keeps same-name human manuscripts and selected process accessible
+ok 44 - process grouping uses exact plan target identity and keeps same-name human manuscripts and selected process accessible
+  ---
+  duration_ms: 0.211871
+  type: 'test'
+  ...
+# Subtest: generated draft is grouped but reused human draft and another plan output remain in the main tree
+ok 45 - generated draft is grouped but reused human draft and another plan output remain in the main tree
+  ---
+  duration_ms: 0.126764
+  type: 'test'
+  ...
+# Subtest: same-project navigation keeps the committed view through loading and failure, but never across projects
+ok 46 - same-project navigation keeps the committed view through loading and failure, but never across projects
+  ---
+  duration_ms: 0.141441
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 42
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1288.290903
