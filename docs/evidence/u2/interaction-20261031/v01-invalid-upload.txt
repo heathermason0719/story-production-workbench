@@ -1,0 +1,36 @@
+- banner:
+  - generic: 短剧工作台
+  - text: 《》
+- main:
+  - heading "项目选择" [level=1]
+  - generic: 还没有项目，新建一个开始
+  - button "+ 新建项目"
+  - text: 👋 欢迎使用短剧工作台
+  - text: 点击右上角「新建项目」上传第一份剧本
+- heading "新建项目" [level=3]
+- generic: 项目名
+- textbox "项目名称（可留空，用文件名）"
+- generic: 选择剧本来源：
+- generic: 📄
+- generic "bad.md"
+- generic: 标准剧本 · 0.1 KB
+- button "🗑"
+- text: 标准：「【第N集】+ 场景 N-M + △画面 + 角色:台词」格式（txt/md）
+- text: 非标：小说/草稿/聊天 → AI 自动整理（异步，需配 LLM）
+- generic "🔑 API 配置（项目级，可留空，但上传非标剧本必须配 LLM）"
+- option "OpenAI 兼容" [selected]
+- option "Anthropic 兼容（万擎等）"
+- option "默认（9:16）" [selected]
+- option "9:16 竖屏"
+- option "16:9 横屏"
+- option "1:1 方形"
+- option "默认（720P）" [selected]
+- option "480P"
+- option "720P"
+- option "1080P"
+- button "取消"
+- button "创建中…" [disabled]
+- heading "剧本格式不通过" [level=3]
+- generic: 未能识别任何集（缺「【第N集：...】」标题，或场景行格式不对） 如果是格式问题，建议用「非标剧本」按钮重新上传，AI 会自动整理。
+- button "复制"
+- button "关闭"

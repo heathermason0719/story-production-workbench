@@ -99,7 +99,7 @@ export function createCreationService({core,notes,beforeReplace}){
    for(const [i,episodeId] of scopes.entries()){
     const label=episodeId?query(e,'episode',{objectId:episodeId}).name:'本片';let outline=null;
     for(const role of p.output==='outline'?['outline']:['outline','script']){
-     const slot=String(i+1)+'-'+role,existing=p.existing.find(x=>x.episodeId===episodeId&&x.role===role),objectId=existing?.objectId??core.executeHumanOrganization(command(e,'createDocument',{name:label+' · '+(role==='outline'?'分集大纲':'剧本'),purpose:role,episodeId},key(slot)),e.session).objectId;
+     const slot=String(i+1)+'-'+role,existing=p.existing.find(x=>x.episodeId===episodeId&&x.role===role),objectId=existing?.objectId??core.executeHumanOrganization(command(e,'createDocument',{name:label+' · '+(role==='outline'?(episodeId?'分集大纲':'大纲'):'剧本'),purpose:role,episodeId},key(slot)),e.session).objectId;
      const dependsOn=[role==='script'?outline:'basis',...(previous?[previous]:[])];targets.push({id:slot,objectId,branchId:existing?.branchId??e.branchId,episodeId,role,dependsOn:[...new Set(dependsOn)],output:role===p.output,instruction:p.instruction+'\n本项交付：'+label+'的'+(role==='outline'?'完整大纲':'完整剧本')+'。忠实于明确依据与相邻成果；歧义保留说明，不代签人工认可。'});if(existing)selected.push({targetId:slot,...existing});if(role==='outline')outline=slot;else previous=slot;
     }
    }

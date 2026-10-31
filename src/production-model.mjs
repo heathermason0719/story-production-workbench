@@ -17,7 +17,7 @@ function modelStructure(result){
 }
 export function validateProductionOperation(o){
  keys(o,['schema','kind','sourceId','title','source'],['schema','kind','sourceId','title','source'],'INVALID_CREATION_OPERATION');
- if(o.schema!=='production-conversion/v1'||o.kind!=='production')fail('INVALID_CREATION_OPERATION');name(o.sourceId);name(o.title);
+ if(!['production-conversion/v1','production-conversion/v2'].includes(o.schema)||o.kind!=='production')fail('INVALID_CREATION_OPERATION');name(o.sourceId);name(o.title);
  const s=o.source;keys(s,['key','documentId','documentVersion','revisionId','contentHash','episodeId','name','start','end','branchId','episodeNumber','episodeName','selection'],['key','documentId','documentVersion','revisionId','contentHash','episodeId','name','start','end','branchId'],'INVALID_CREATION_OPERATION');
  name(s.key);name(s.name);for(const k of ['documentId','revisionId','branchId'])id(s[k]);if(s.episodeId!==null)id(s.episodeId);
  if(!Number.isSafeInteger(s.documentVersion)||s.documentVersion<1||!/^[a-f0-9]{64}$/.test(s.contentHash)||!Number.isSafeInteger(s.start)||!Number.isSafeInteger(s.end)||s.start<0||s.end<=s.start||s.end>524288)bad();
@@ -39,7 +39,7 @@ export function realizeProductionModel(operation,raw,snapshot,environment){
  if(!result.shots.length||result.shots.length>100||result.entities.length>100||result.scenes.length>100||result.adaptations.length>100||result.shots.reduce((n,s)=>n+(Array.isArray(s.cues)?s.cues.length:101),0)>100||result.shots.reduce((n,s)=>n+(Array.isArray(s.requirements)?s.requirements.length:101),0)>100)bad();
  if(result.entities.some(e=>e.reference!==null))fail('PRODUCTION_MODEL_MAPPING_NOT_AUTHORIZED');
  const draft={schema:'production-draft/v1',title:operation.title,sources:[structuredClone(operation.source)],...structuredClone(result),diagnostics:[]};draft.schema='production-draft/v1';
- const checking=structuredClone(draft);checking.sources[0].contentHash=source.contentHash;const inspection=inspectProductionDraft([source],checking);
+ const checking=structuredClone(draft);checking.sources[0].contentHash=source.contentHash;const inspection=inspectProductionDraft([source],checking,{legacyEpisodeHeadings:operation.schema==='production-conversion/v1'});
  // An adaptation explains cinematic choices, never a blanket omission waiver.
  if(!inspection.ok||inspection.coverage.sources.some(s=>s.coveredCodePoints!==s.substantiveCodePoints||s.overlapCodePoints))fail('PRODUCTION_MODEL_COVERAGE',{issues:inspection.issues,coverage:inspection.coverage});
  const cues=draft.shots.flatMap(s=>s.cues),entities=new Map(draft.entities.map(e=>[e.key,e]));

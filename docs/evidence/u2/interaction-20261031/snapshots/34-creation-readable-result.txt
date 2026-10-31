@@ -1,0 +1,129 @@
+- banner:
+  - button "🎬 编剧工作台"
+  - generic: 统一工作台
+  - generic: ·
+  - generic: 合成对照·雨夜来信
+  - generic: 作品级 · 不分集
+  - generic: 创作者
+  - button "服务设置"
+  - button "创作笔记"
+  - button "切换明暗主题": 🌙
+  - button "切换作品"
+  - link "写作间 ↗":
+    - /url: /write
+- main:
+  - navigation "作品模块":
+    - button "📊 概览"
+    - button "💡 创意与资料"
+    - button "🌍 设定与总纲"
+    - button "📋 分集大纲"
+    - button "📝 剧本"
+    - button "🎬 影视制作"
+    - button "🗂 素材"
+    - button "▶ 看片"
+  - button "📂 项目文件" [expanded]
+  - generic: 作品级 · 不分集
+  - button "↻ 重新读取"
+  - button "🎬 创作助手" [expanded]
+  - complementary:
+    - generic: 📂 项目文件
+    - button "收起项目文件": ‹
+    - generic: 阅读范围
+    - combobox "阅读范围":
+      - option "作品级 · 不分集" [selected]
+    - generic: 查找文档
+    - searchbox "查找文档"
+    - button "＋ 文稿"
+    - button "＋ 分集"
+    - button "整理"
+    - button "回收站"
+    - button "导入"
+    - navigation "文档树":
+      - generic: 💡 创意与资料
+      - button "📝 故事想法":
+        - generic: 📝
+        - generic: 故事想法
+      - generic: 🌍 设定与总纲
+      - button "📝 本片 · 分集大纲":
+        - generic: 📝
+        - generic: 本片 · 分集大纲
+      - generic: 📝 剧本
+      - button "📝 合成导入副本":
+        - generic: 📝
+        - generic: 合成导入副本
+      - button "📝 雨夜来信":
+        - generic: 📝
+        - generic: 雨夜来信
+      - button "📝 本片 · 剧本":
+        - generic: 📝
+        - generic: 本片 · 剧本
+  - separator "调整项目文件栏宽度"
+  - region "正文阅读区":
+    - heading "📝 本片 · 剧本" [level=2]
+    - generic: 作品级 · 剧本 / 台词 / 文字分镜
+    - button "版本" [expanded]
+    - button "移到回收站"
+    - tablist "文稿视图":
+      - tab "编辑"
+      - tab "查看版本" [selected]
+      - tab "比较 / 审阅"
+      - button "导出"
+    - complementary:
+      - combobox "选择写法":
+        - option "原写法" [selected]
+      - generic: 全部已保存版本
+      - button "版本 1 当前稿 助手来稿":
+        - text: 版本 1
+        - generic: 当前稿
+        - generic: 助手来稿
+    - generic: 版本 1 · 180 字
+    - button "重命名当前版本": ✎
+    - button "A−"
+    - button "A+"
+    - button "📝 看原文"
+    - button "目录"
+    - article:
+      - heading "第1集 雨夜的来信" [level=1]
+      - paragraph:
+        - text: 人物：林夏（又名：小夏）
+        - text: 第一场 外景·车站 夜
+        - text: △林夏收起湿伞，把未拆封的信放进左侧衣袋。
+        - text: 林夏：等雨停了再走。
+        - text: 沈舟：这封信还要等多久？
+        - text: 小夏：等雨停了再走。
+        - text: 音效：广播连续两次响起列车延误通知。
+        - text: 第二场 内景·修钟铺 夜
+        - text: △沈舟把铜钥匙放到柜台上。林夏望向门口，没有伸手。
+        - text: 沈舟：今晚，我陪你等。
+        - text: 环境声：街边的排水管持续滴水。
+  - separator "调整创作助手栏宽度"
+  - complementary:
+    - generic: 🎬 创作助手
+    - generic: 与你一起创作
+    - button "收起创作助手": ›
+    - tablist "助手模式":
+      - tab "讨论" [selected]
+      - tab "写作"
+    - button "历史"
+    - button "开始新讨论": ＋
+    - button "本次创作"
+    - strong: 合成对照·雨夜来信
+    - generic "本片 · 剧本": 当前文稿 · 本片 · 剧本
+    - generic: 版本 1
+    - paragraph: 体验样本 · 合成内容，未调用模型
+    - generic: ✦
+    - heading "让故事再往前一步" [level=3]
+    - paragraph: 聊一个人物的选择，推敲一场戏，或把还没成形的想法说出来。
+    - text: 需要参考文稿时，在下方选择资料。
+    - button "主账号 · 合成 Luna"
+    - button "＋ 资料"
+    - generic: 和创作助手讨论
+    - textbox "和创作助手讨论":
+      - /placeholder: 聊聊人物、情节，或一个还没成形的想法…
+    - generic: 讨论不会改动文稿
+    - generic "Command 或 Ctrl + Enter 发送；Enter 换行": ⌘ ↵
+    - button "发送"
+  - button "▲ 运行记录 2 项 · 0 项需核对":
+    - generic: ▲
+    - generic: 运行记录
+    - generic: 2 项 · 0 项需核对

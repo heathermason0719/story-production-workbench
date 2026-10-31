@@ -454,6 +454,8 @@ v21→v22事务升级及多开并发保全旧事实；备份独立核计划、�
 
 ### P3c 剧本转换与制作交接合同
 
+2026-10-31 的标题识别增量按受信接收版本冻结：新人工/自动登记为 `production-request/v3`，新智能请求为 `production-generation/v2` 并使用 `production-conversion/v2`，识别完整行的 `【第1集】`/`【第一集】`，保留原 Unicode 位置。既有 request v1/v2、generation v1、conversion v1 继续当时语法，原键续办、候选重验及独立恢复都不重解释；旧自动请求的后续登记仍为 request v2。普通页面重新检查采用当前语法，诚实显示旧提案的问题；新请求/修订须通过当前规则。客户端不能选择旧规则，日志命名空间不可经通用请求伪写。不迁移正文、Shot/AV、版本、人审或授权，也不自动拆分多集原文。
+
 `production-draft/v1`是准备/编辑投影，准确源为剧本文稿/修订/方向/内容散列与Unicode码点范围；短片不造Episode。绑定自动成果时核当前计划的准确binding和原许可依据，记录`automatic`来源，但不制造人审、采用或新调用许可。本地整理不发模型，供人工起步；智能转换由一次明确的准确范围、创作要求、模型及共享总调用上限启动，沿原Run/Candidate形成镜头与声音设计并由受信宿主自动登记Shot/AV，不需要页面持续打开或逐稿人工采用。交付到P4准备边界，不宣称媒体与成片链已接通。
 
 智能请求使用`production-generation/v1`冻结原请求、准确源及逐源/所选镜头范围；`production-conversion/v1`是原创作安排中的显式operation，目标通过`context-request/v3`的准确range载入原文。`production-model/v1`原始返回保留在原Candidate，确定性实现给出可读Revision和`production-model-result/v1`；不把结构JSON当作日常成品。每次对白、出现位置、说话人、覆盖、重叠和素材需求分别校验，模型不能自行绑定已有共享人物资料，也不能用整篇改编说明掩盖漏句。机械校验不证明动作含义、镜头创意或真实模型质量。
@@ -925,6 +927,8 @@ ProductionAuthorization和执行policy的`executor`保留`id/version/model`并�
 `discussion_threads`与`discussion_turns`是schema v19的同项目记录。线程固定Project、Branch、可空对象、可信成员以及与AR-01相同的完整selection；对象为空表示作品级讨论，不表示可读整库。每轮冻结明确文字及显式选中的Document/Revision正文、名称与hash；成员草稿、未选材料及其他成员讨论不进入快照。读/准备/开始/核对/停止均验证当前成员与准确scope；发送还须controlAgent和executeAgent。`Core.discussionHost()`的claim/observe仅供受信宿主，普通JSON、浏览器和模型不能直接调用。
 
 prepare使用commandId固定原输入；同键同成员同输入返回原准备结果，同键改内容或配置拒绝。续聊须给出准确threadId和expectedLastTurnId，末轮只有completed/failed/interrupted才可追加；切账号、模型、档位或CLI身份不能改写旧线程，需显式新讨论。单次instruction最多8192字节、输入与冻结快照合计262144字节、最多100份准确材料；回复及诊断最多65536字节。字节限制不冒充供应商token或金额硬上限。
+
+明确“以此继续”可给`prepareDiscussion`附加`replyReference:{threadId,turnId}`，只引用当前成员、同作品/Branch/对象、所续线程内已完成的先前回复。界面选择引用不发送、不改作品；发送时由原表解析全文和hash，客户端不能提供替代正文。新引用存为原JSON列中的`discussion-snapshot/v2.replyReference`（threadId/turnId/textHash/text），计入原输入字节上限；未传引用仍生成原v1快照和原fingerprint，不重解释旧请求。已发送轮次可回看原引用；unknown及丢回执仍核原输入，不改引用后重发。备份独立核其与同线程更早完成轮次的全文/hash相同，引用不会授予跨成员、跨对象、写稿或人审权限。
 
 状态为prepared → submitted → running及completed/failed/interrupted/unknown/cancel_requested。事务claim只能有一名赢家，先落账再对外发一条turn；submitted/running失去宿主只能视为待核对，不能恢复为prepared。原生thread/turn ID一经绑定不可改；completed要求完整非空回复和原nativeTurnId，终态内容不可再写。工具请求或不完整/归属不明结果不能成为成功；取消只确认本地停止或原生明确interrupted，远端未证实则保留unknown/cancel_requested。对已授权原轮的迟到观察不因成员会话到期而丢弃，但新读取和新动作仍须当前会话。
 

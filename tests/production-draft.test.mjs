@@ -154,3 +154,18 @@ test('dropping or merging a source scene boundary requires an explicit bounded a
  d.adaptations.push({sourceKey:s.key,start:d.scenes[0].start,end:d.scenes[0].end,reason:'本次将两场合为连续空间，保留两次对白并明确展示改编。'});
  assert.equal(inspectProductionDraft([s],d).ok,true);
 });
+
+test('bracket and plain episode headings preserve Unicode speech without becoming shots',()=>{
+ for(const heading of ['【第1集】','【第一集】','第1集','第一集']){
+  const text=heading+'\r\n第一场 内景·修钟铺 夜\r\n林晚：🌧️今晚就交给你。',s=source(text,{episodeId:'episode-one',episodeNumber:1}),d=buildProductionDraft([s]);assert.ok(!d.shots.some(shot=>shot.description===heading));assert.equal(inspectProductionDraft([s],d).ok,true);const cue=d.shots.flatMap(s=>s.cues)[0];assert.equal(Array.from(text).slice(cue.start,cue.end).join(''),'🌧️今晚就交给你。');
+ }
+ const s=source('第一场 内景·铺子 夜\n林晚：他说“【第1集】”，并不是标题。\n△第一集只是他提到的名称。'),d=buildProductionDraft([s]);assert.equal(d.shots.length,2);assert.equal(inspectProductionDraft([s],d).ok,true);
+ const mixed=source('【第1集】\n第一场 外景·街口 夜\n甲：走。\n【第2集】\n第二场 内景·铺子 日\n甲：停。');assert.ok(codes([mixed],buildProductionDraft([mixed])).includes('EPISODE_BOUNDARY_MISMATCH'));
+});
+
+test('capacity independently counts requirements and cues per source while preserving the 100 boundary',()=>{
+ const s=source('第一场 内景·铺子 夜\n'+Array.from({length:100},(_,i)=>'林晚：第'+i+'次钟响。').join('\n')),d=buildProductionDraft([s]);for(const shot of d.shots)shot.requirements=[];assert.equal(inspectProductionDraft([s],d).ok,true);
+ d.shots[0].requirements=Array.from({length:101},(_,i)=>({key:'need-'+i,medium:'image',description:'明确的合成图片需求',cueKey:null}));let result=inspectProductionDraft([s],d);assert.equal(result.coverage.sources[0].shots,100);assert.equal(result.coverage.sources[0].cues,100);assert.equal(result.coverage.sources[0].requirements,101);assert.ok(result.issues.some(i=>i.code==='PLAN_ITEM_LIMIT'));
+ d.shots[0].requirements.pop();assert.equal(inspectProductionDraft([s],d).ok,true);
+ const more=source(s.text+'\n林晚：最后一次。'),extra=buildProductionDraft([more]),a=extra.shots[0],b=extra.shots[1];a.end=b.end;a.description=Array.from(more.text).slice(a.start,a.end).join('').trim();a.cues.push(...b.cues);extra.shots.splice(1,1);for(const shot of extra.shots)shot.requirements=[];result=inspectProductionDraft([more],extra);assert.equal(result.coverage.sources[0].shots,100);assert.equal(result.coverage.sources[0].cues,101);assert.equal(result.coverage.sources[0].requirements,0);assert.ok(result.issues.some(i=>i.code==='PLAN_ITEM_LIMIT'));
+});

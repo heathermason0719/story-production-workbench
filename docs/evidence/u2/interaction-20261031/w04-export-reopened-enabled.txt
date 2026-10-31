@@ -1,0 +1,147 @@
+- banner:
+  - generic: 🎬 编剧工作台
+  - generic: v1.8.8
+  - generic: ·
+  - generic: 原版实测·雨夜来信
+  - generic: · 女频 · 竖屏 · 2集×90秒 · 原创
+  - button "⚙️ 设置"
+  - button "🌙"
+  - button "📋 日志"
+  - button "⇆ 切换"
+  - generic "WebSocket": ●
+- main:
+  - button "🏠 概览":
+    - generic: 🏠
+    - generic: 概览
+  - button "💡 创意":
+    - generic: 💡
+    - generic: 创意
+  - button "🎭 设定与总纲":
+    - generic: 🎭
+    - generic: 设定与总纲
+  - button "📜 分集大纲":
+    - generic: 📜
+    - generic: 分集大纲
+  - button "🎬 剧本":
+    - generic: 🎬
+    - generic: 剧本
+  - button "⚙️ 自动化":
+    - generic: ⚙️
+    - generic: 自动化
+  - button "🤖 Agent 配置":
+    - generic: 🤖
+    - generic: Agent 配置
+  - button "⚖️ 评审会":
+    - generic: ⚖️
+    - generic: 评审会
+  - complementary:
+    - generic: 📂 项目文件
+    - button "📦"
+    - button "↻"
+    - button "+ 文件"
+    - button "+ 文件夹"
+    - generic: ▼
+    - generic "原创"
+    - generic: ▼
+    - generic "创意"
+    - generic: ▼
+    - generic "设定与总纲"
+    - generic: ▼
+    - generic "分集大纲"
+    - generic: ▼
+    - generic "剧本"
+    - generic: 📝
+    - generic "原版实测·雨夜来信-剧本-v1-用户.md"
+    - generic: ▼
+    - generic "改编"
+    - generic: ▼
+    - generic "原始文件"
+    - generic: ▼
+    - generic "设定与总纲"
+    - generic: ▼
+    - generic "分集大纲"
+    - generic: ▼
+    - generic "剧本"
+    - generic: ▼
+    - generic "评审记录"
+    - generic: ▼
+    - generic "全局"
+    - generic: ▼
+    - generic "剧本"
+    - generic: 📝
+    - generic "原版实测·雨夜来信-剧本-v1-用户.md"
+  - heading "🎬 剧本" [level=2]
+  - generic: 原创 · 多版本 · 上游链强制载入 · 评审会可选 · 文档即编辑即存
+  - button "+ 新建空文档"
+  - button "🎬 导出视频脚本" [active]
+  - button "🗣 开会"
+  - button "+ 生成新版本"
+  - complementary:
+    - generic: 版本 (1)
+    - generic: 版本 1
+    - generic "合成对照·雨夜来信"
+    - generic: by 用户 · 今天 13:17
+    - textbox "备注(可空)": 合成实操：保留递信主动选择
+    - button "设为当前"
+    - button "评审"
+    - button "×"
+  - generic: v1
+  - combobox "段落 / 标题级别":
+    - option "段落 / 标题…" [selected]
+    - option "正文"
+    - 'option "一级标题 #"'
+    - 'option "二级标题 ##"'
+    - 'option "三级标题 ###"'
+    - 'option "四级标题 ####"'
+  - button "B":
+    - generic: B
+  - button "I":
+    - generic: I
+  - button "S":
+    - generic: S
+  - button "❝"
+  - button "•≡"
+  - button "1≡"
+  - generic "文字颜色":
+    - button "🎨"
+  - combobox "选中文字的字号":
+    - option "字号…" [selected]
+    - option "小"
+    - option "大"
+    - option "更大"
+    - option "特大"
+    - option "清除字号"
+  - button "A-"
+  - button "A+"
+  - button "📝 看源码"
+  - generic: 128 字
+  - heading "合成对照·雨夜来信" [level=1]
+  - paragraph: 【第1集】 场景 1-1 老街 夜 外 △林晚把旧信放进左侧衣袋。沈舟递来铜钥匙。 林晚：等雨停了再走。 沈舟：这封信今晚就交给你。 音效：三声钟响。
+  - paragraph: 【第2集】 场景 2-1 修钟铺 晨 内 △林晚把旧信放在柜台，沈舟打开钟盖。 林晚：这一封，不等了。 环境声：雨声渐弱。
+  - complementary:
+    - generic: 📑 目录
+    - generic "合成对照·雨夜来信"
+  - complementary:
+    - generic: 🎬 主 agent
+    - generic: 常驻 · 持久记忆
+    - button "导出"
+    - button "🆕 新会话"
+    - generic: (还没 session / 第一句话会开新的)
+    - generic: 空闲
+    - generic "上下拖调整输入区高度"
+    - textbox "跟主 agent 说话 / Enter 发送 / Shift+Enter 换行"
+    - generic: Enter 发送 / Shift+Enter 换行
+    - button "📎 附件"
+    - button "发送"
+  - generic: ▲
+  - generic: 任务 Agent
+  - generic: 总 0 · 0 跑 · 0 完 · 0 错
+  - button "清完成"
+- heading "🎬 导出视频脚本" [level=3]
+- button "×"
+- generic: 把「剧本 · v1」转成视频系统的 JSON 格式 / 跑完下载 .md。整本要几分钟(claude 抽注册表 + claude 按集并行拆 shot + 三道审查自愈)/ 跑的时候别关弹窗(关了看不到进度 / 但服务端会继续跑完、文件会存进项目)。
+- generic: 格式
+- generic: JSON 精细格式(标准格式随后接)
+- generic: 只导前 N 集(测试 / 留空=整本)
+- spinbutton
+- button "开始导出"

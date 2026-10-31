@@ -1,0 +1,150 @@
+- banner:
+  - button "🎬 编剧工作台"
+  - generic: 统一工作台
+  - generic: ·
+  - generic: 合成对照·雨夜来信
+  - generic: 作品级 · 不分集
+  - generic: 创作者
+  - button "服务设置"
+  - button "创作笔记"
+  - button "切换明暗主题": 🌙
+  - button "切换作品"
+  - link "写作间 ↗":
+    - /url: /write
+- main:
+  - navigation "作品模块":
+    - button "📊 概览"
+    - button "💡 创意与资料"
+    - button "🌍 设定与总纲"
+    - button "📋 分集大纲"
+    - button "📝 剧本"
+    - button "🎬 影视制作"
+    - button "🗂 素材"
+    - button "▶ 看片"
+  - button "📂 项目文件" [expanded]
+  - generic: 作品级 · 不分集
+  - button "↻ 重新读取"
+  - button "🎬 创作助手" [expanded]
+  - complementary:
+    - generic: 📂 项目文件
+    - button "收起项目文件": ‹
+    - generic: 阅读范围
+    - combobox "阅读范围":
+      - option "作品级 · 不分集" [selected]
+    - generic: 查找文档
+    - searchbox "查找文档"
+    - button "＋ 文稿"
+    - button "＋ 分集"
+    - button "整理"
+    - button "回收站"
+    - button "导入"
+    - navigation "文档树":
+      - generic: 💡 创意与资料
+      - button "📝 故事想法":
+        - generic: 📝
+        - generic: 故事想法
+      - generic: 📝 剧本
+      - button "📝 雨夜来信":
+        - generic: 📝
+        - generic: 雨夜来信
+  - separator "调整项目文件栏宽度"
+  - region "正文阅读区":
+    - region "镜头与声音制作":
+      - heading "镜头与声音方案" [level=1]
+      - paragraph: 2 场 · 7 镜 · 5 项声音
+      - button "重命名"
+      - button "生成分镜方案"
+      - button "本地整理"
+      - button "生成记录"
+      - button "历史版本"
+      - button "工程日志"
+      - combobox "当前制作方案":
+        - option "尚未保存的新方案" [selected]
+      - generic: 有修改，尚未保存
+      - button "审阅与采用" [disabled]
+      - button "保存制作方案"
+      - navigation "制作内容":
+        - button "镜头与声音"
+        - button "人物与地点"
+        - button "检查 · 2"
+        - button "媒体准备"
+      - navigation "制作分集范围":
+        - button "短片 · 不分集 · 雨夜来信"
+      - generic: 合成对照·中文集标题
+      - button "全选镜头"
+      - button "补充视频需求" [disabled]
+      - button "合并选中镜头"
+      - button "重做选中镜头" [disabled]
+      - button "检查覆盖与保真"
+      - heading "场景 1-1 老街 夜 外" [level=2]
+      - generic: 4 镜
+      - checkbox "选择镜头 1"
+      - button "展开镜头 1":
+        - generic: "01"
+        - generic: △林晚把旧信放进左侧衣袋。沈舟递来铜钥匙。
+        - generic: 0 项声音
+      - checkbox "选择镜头 2"
+      - button "展开镜头 2":
+        - generic: "02"
+        - generic: 林晚：等雨停了再走。
+        - generic: 1 项声音
+      - checkbox "选择镜头 3"
+      - button "展开镜头 3":
+        - generic: "03"
+        - generic: 沈舟：这封信不能再等。
+        - generic: 1 项声音
+      - checkbox "选择镜头 4"
+      - button "展开镜头 4":
+        - generic: "04"
+        - generic: 音效：三声钟响。
+        - generic: 1 项声音
+      - heading "场景 2-1 修钟铺 晨 内" [level=2]
+      - generic: 3 镜
+      - checkbox "选择镜头 5"
+      - button "展开镜头 5":
+        - generic: "05"
+        - generic: △林晚把旧信放在柜台，沈舟打开钟盖。
+        - generic: 0 项声音
+      - checkbox "选择镜头 6"
+      - button "展开镜头 6":
+        - generic: "06"
+        - generic: 林晚：这一封，不等了。
+        - generic: 1 项声音
+      - checkbox "选择镜头 7"
+      - button "展开镜头 7":
+        - generic: "07"
+        - generic: 环境声：雨声渐弱。
+        - generic: 1 项声音
+      - generic "剧本原文 · 雨夜来信"
+  - separator "调整创作助手栏宽度"
+  - complementary:
+    - generic: 🎬 创作助手
+    - generic: 与你一起创作
+    - button "收起创作助手": ›
+    - tablist "助手模式":
+      - tab "讨论" [selected]
+      - tab "写作"
+    - button "历史"
+    - button "开始新讨论": ＋
+    - button "本次创作"
+    - strong: 合成对照·雨夜来信
+    - generic "合成对照·雨夜来信": 围绕「合成对照·雨夜来信」讨论
+    - paragraph: 体验样本 · 合成内容，未调用模型
+    - generic: ✦
+    - heading "让故事再往前一步" [level=3]
+    - paragraph: 聊一个人物的选择，推敲一场戏，或把还没成形的想法说出来。
+    - text: 需要参考文稿时，在下方选择资料。
+    - button "主账号 · 合成 Luna"
+    - button "＋ 资料"
+    - generic: 和创作助手讨论
+    - textbox "和创作助手讨论":
+      - /placeholder: 聊聊人物、情节，或一个还没成形的想法…
+    - generic: 讨论不会改动文稿
+    - generic "Command 或 Ctrl + Enter 发送；Enter 换行": ⌘ ↵
+    - button "发送"
+  - button "▲ 运行记录 0 项 · 0 项需核对":
+    - generic: ▲
+    - generic: 运行记录
+    - generic: 0 项 · 0 项需核对
+  - status:
+    - generic "本地整理完成。请逐镜核对画面与台词，修改后检查并保存。"

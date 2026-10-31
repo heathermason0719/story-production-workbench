@@ -1,0 +1,63 @@
+- banner:
+  - button "🎬 编剧工作台"
+  - generic: 统一工作台
+  - generic: ·
+  - generic: 创作者
+  - button "服务设置"
+  - button "创作笔记"
+  - button "切换明暗主题": 🌙
+  - button "切换作品"
+  - link "写作间 ↗":
+    - /url: /write
+- main:
+  - heading "🎬 编剧工作台" [level=1]
+  - paragraph: 选一个作品继续 · 文稿与制作共用同一作品库
+  - button "＋ 新建作品"
+  - button "雨夜来信 初稿 可继续写作 创作者":
+    - generic: 雨夜来信
+    - generic: 初稿
+    - generic: 可继续写作
+    - generic: 创作者
+  - button "第七封信 初稿 可继续写作 创作者":
+    - generic: 第七封信
+    - generic: 初稿
+    - generic: 可继续写作
+    - generic: 创作者
+  - button "新的故事 初稿 可继续写作 创作者":
+    - generic: 新的故事
+    - generic: 初稿
+    - generic: 可继续写作
+    - generic: 创作者
+  - button "媒体合成验收 · 雨停以前 初稿 可继续写作 创作者":
+    - generic: 媒体合成验收 · 雨停以前
+    - generic: 初稿
+    - generic: 可继续写作
+    - generic: 创作者
+  - button "媒体合成验收 · 两封信 初稿 可继续写作 创作者":
+    - generic: 媒体合成验收 · 两封信
+    - generic: 初稿
+    - generic: 可继续写作
+    - generic: 创作者
+  - text: 📝 📝 📝
+- dialog:
+  - heading "故事从哪里开始？" [level=2]
+  - text: 作品名
+  - textbox "作品名" [active]
+  - text: 作品形式
+  - combobox "作品形式":
+    - option "短片 · 不分集" [selected]
+    - option "连载 · 先写局部"
+  - text: 最初的故事想法
+  - textbox "最初的故事想法"
+  - text: 第一份文稿
+  - textbox "第一份文稿": 大纲
+  - text: 用途
+  - combobox "用途":
+    - option "大纲" [selected]
+    - option "人物 / 设定"
+    - option "剧本 / 台词 / 文字分镜"
+    - option "文字资料"
+  - paragraph: 想法以你的身份保存。新建作品不会调用模型。
+  - button "取消"
+  - button "保存"
+  - alert

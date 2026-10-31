@@ -41,9 +41,10 @@ function numeral(value){
  for(const char of value){if(char==='百'){number+=(part||1)*100;part=0;}else if(char==='十'){number+=(part||1)*10;part=0;}else if(Object.hasOwn(digits,char))part=digits[char];else return null;}return number+part;
 }
 
-function classify(text){
+function classify(text,{legacyEpisodeHeadings=false}={}){
  const clean=text.replace(/^#{1,6}\s*/,'').replace(/^\*\*(.*?)\*\*$/,'$1').trim();
- const episode=clean.match(/^(?:第\s*([〇零一二两三四五六七八九十百\d]+)\s*集|EP(?:ISODE)?\.?\s*(\d+))(?:\s|[：:·—\-]|$)/i);
+ const episodeLine=legacyEpisodeHeadings?clean:clean.replace(/^【(.*)】$/,'$1');
+ const episode=episodeLine.match(/^(?:第\s*([〇零一二两三四五六七八九十百\d]+)\s*集|EP(?:ISODE)?\.?\s*(\d+))(?:\s|[：:·—\-]|$)/i);
  if(episode)return {kind:'episode',number:numeral(episode[1]??episode[2]),label:clean};
  const explicit=/^(?:(?:第\s*[〇零一二两三四五六七八九十百\d]+\s*场|场次\s*[〇零一二两三四五六七八九十百\d]+|场景\s*[〇零一二两三四五六七八九十百\d]*|\d+\s*[-—.]\s*\d+)(?:\s|[：:·]|$)|(?:内景|外景|内外景|INT\.?|EXT\.?|INT\.?\/EXT\.?)(?:\s|[：:·.\-]|$))/i;
  if(explicit.test(clean)){
@@ -66,11 +67,11 @@ function classify(text){
  return {kind:'action',label:clean};
 }
 
-function linesOf(source){
+function linesOf(source,options){
  const points=Array.from(source.text),selected=points.slice(source.start,source.end).join(''),lines=[];let position=source.start;
  for(const raw of selected.split('\n')){
   const length=pointLength(raw),leading=pointLength(raw)-pointLength(raw.trimStart()),trimmed=raw.trim();
-  if(trimmed){const line={start:position+leading,end:position+leading+pointLength(trimmed),text:trimmed,...classify(trimmed)};if(!lines.length&&line.kind==='action'&&/^#\s+\S/.test(trimmed))line.kind='title';lines.push(line);}
+  if(trimmed){const line={start:position+leading,end:position+leading+pointLength(trimmed),text:trimmed,...classify(trimmed,options)};if(!lines.length&&line.kind==='action'&&/^#\s+\S/.test(trimmed))line.kind='title';lines.push(line);}
   position+=length+1;
  }
  return lines;
@@ -143,11 +144,11 @@ export function buildProductionDraft(sources,{title='制作方案'}={}){
 }
 
 /** The inspector derives expected content from sources, never from saved diagnostics. */
-export function inspectProductionDraft(sources,draft){
+export function inspectProductionDraft(sources,draft,options){
  const issues=sourceProblems(sources),coverage={sources:[],shots:0,cues:0,requirements:0};
  const add=(code,message,sourceKey=null,start=null,end=null,extra={},severity='error')=>issues.push({severity,code,message,sourceKey,start,end,...extra});
  if(issues.length)return {ok:false,issues,coverage};
- const sourceMap=new Map(sources.map(s=>[s.key,s])),lineMap=new Map(sources.map(s=>[s.key,linesOf(s)]));
+ const sourceMap=new Map(sources.map(s=>[s.key,s])),lineMap=new Map(sources.map(s=>[s.key,linesOf(s,options)]));
  if(!plain(draft)||draft.schema!=='production-draft/v1'||!bounded(draft.title)||!['sources','entities','scenes','shots','adaptations','diagnostics'].every(k=>Array.isArray(draft[k]))){add('INVALID_DRAFT','制作提案结构不完整，请重新整理或恢复上一版。');return {ok:false,issues,coverage};}
  if(draft.sources.length!==sources.length||draft.sources.some((s,i)=>!plain(s)||canonical(s)!==canonical(snapshot(sources[i]))))add('SOURCE_IDENTITY_MISMATCH','提案引用的剧本或范围已经改变，请重新读取准确来源。');
  const entityMap=new Map(),sceneMap=new Map(),shotKeys=new Set(),cueKeys=new Set(),requirementKeys=new Set(),usedEntities=new Set(),validShots=[],allCues=[],adaptations=[];
@@ -243,6 +244,6 @@ export function inspectProductionDraft(sources,draft){
  return {ok:!issues.some(x=>x.severity==='error'),issues,coverage};
 }
 
-export function validateProductionDraft(sources,draft){
- const result=inspectProductionDraft(sources,draft);if(!result.ok)fail('PRODUCTION_DRAFT_INVALID',{issues:result.issues,coverage:result.coverage});return result;
+export function validateProductionDraft(sources,draft,options){
+ const result=inspectProductionDraft(sources,draft,options);if(!result.ok)fail('PRODUCTION_DRAFT_INVALID',{issues:result.issues,coverage:result.coverage});return result;
 }

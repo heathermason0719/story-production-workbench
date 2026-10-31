@@ -1,0 +1,72 @@
+{
+  "baseline": "4d25a3308ba4346e87886ff4ae163d960a6f6e25",
+  "fullSuite": {
+    "command": "node --test --test-concurrency=2 tests/*.test.mjs",
+    "tests": 1229,
+    "passed": 1229,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 348980.185228,
+    "productSourceChangedAfterStart": false
+  },
+  "check": {
+    "command": "npm run check",
+    "exitCode": 0
+  },
+  "editorBuild": {
+    "command": "npm run build:editor",
+    "exitCode": 0,
+    "licenseUnchanged": true
+  },
+  "browsers": {
+    "browser": {
+      "ok": true,
+      "gates": 19,
+      "sourceUnchanged": true
+    },
+    "production-browser": {
+      "ok": true,
+      "gates": 19,
+      "sourceUnchanged": true
+    },
+    "generation-browser": {
+      "ok": true,
+      "gates": 14,
+      "sourceUnchanged": true
+    },
+    "media-browser": {
+      "ok": true,
+      "gates": 20,
+      "sourceUnchanged": true
+    }
+  },
+  "recovery": {
+    "reply-recovery": {
+      "ok": true,
+      "scenarios": 4
+    },
+    "production-recovery": {
+      "ok": true,
+      "scenarios": 4
+    },
+    "generation-recovery": {
+      "ok": true,
+      "scenarios": 4
+    },
+    "media-recovery": {
+      "ok": true,
+      "scenarios": 4
+    }
+  },
+  "realModelCalls": 0,
+  "realProviderCalls": 0,
+  "realAccountReads": 0,
+  "originalService": {
+    "port": 49529,
+    "pid": 8762,
+    "restarted": false,
+    "staticFilesReadFromWorkspace": true,
+    "wholeEntryRollout": "pending parent authorization"
+  },
+  "temporaryResources": "all script processes exit0, own Chrome and hosts closed in finally; no persistent preview/launcher"
+}

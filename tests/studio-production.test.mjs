@@ -52,3 +52,8 @@ test('a second tab stopping its request cannot erase another not-yet-sent cancel
  b.put('production-cancel/project/save-b',cancelB);b.put('production-cancel/project',cancelB);a.put('production-cancel/project/save-a',cancelA);a.put('production-cancel/project',cancelA);clearProductionRequest(a,'project','save-a');assert.equal(a.get('production-cancel/project'),null);assert.deepEqual(b.get('production-cancel/project/save-b'),cancelB);
  const action=productionRequestIdentity({pending:{input:{commandId:'save-b'}},cancellation:b.get('production-cancel/project')},id=>b.get('production-cancel/project/'+id));assert.deepEqual(action,{commandId:'save-b',cancellation:cancelB});clearProductionRequest(b,'project','save-b');assert.equal(b.get('production-cancel/project/save-b'),null);
 });
+
+test('return to checks accepts the same frozen source and refuses a replaced proposal or saved version',()=>{
+ const buffer=createProductionBuffer();buffer.replace({draft:fixture()},true);const origin={sourceSignature:buffer.sourceSignature};assert.equal(buffer.matchesSource?.(origin),true);buffer.edit(d=>d.shots[0].description='仅修改镜头描述，准确来源不变');assert.equal(buffer.matchesSource(origin),true);
+ const changed=fixture();changed.sources[0].revisionId='another-revision';buffer.replace({draft:changed},true);assert.equal(buffer.matchesSource(origin),false);buffer.replace({id:'handoff',version:2,draft:changed});assert.equal(buffer.matchesSource({handoffId:'handoff',version:1}),false);assert.equal(buffer.matchesSource({handoffId:'handoff',version:2}),true);
+});

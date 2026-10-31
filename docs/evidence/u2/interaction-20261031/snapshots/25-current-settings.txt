@@ -1,0 +1,178 @@
+- banner:
+  - button "🎬 编剧工作台"
+  - generic: 统一工作台
+  - generic: ·
+  - generic: 合成对照·雨夜来信
+  - generic: 作品级 · 不分集
+  - generic: 创作者
+  - button "服务设置"
+  - button "创作笔记"
+  - button "切换明暗主题": 🌙
+  - button "切换作品"
+  - link "写作间 ↗":
+    - /url: /write
+- main:
+  - navigation "作品模块":
+    - button "📊 概览"
+    - button "💡 创意与资料"
+    - button "🌍 设定与总纲"
+    - button "📋 分集大纲"
+    - button "📝 剧本"
+    - button "🎬 影视制作"
+    - button "🗂 素材"
+    - button "▶ 看片"
+  - button "📂 项目文件" [expanded]
+  - generic: 作品级 · 不分集
+  - button "↻ 重新读取"
+  - button "🎬 创作助手" [expanded]
+  - complementary:
+    - generic: 📂 项目文件
+    - button "收起项目文件": ‹
+    - generic: 阅读范围
+    - combobox "阅读范围":
+      - option "作品级 · 不分集" [selected]
+    - generic: 查找文档
+    - searchbox "查找文档"
+    - button "＋ 文稿"
+    - button "＋ 分集"
+    - button "整理"
+    - button "回收站"
+    - button "导入"
+    - navigation "文档树":
+      - generic: 💡 创意与资料
+      - button "📝 故事想法":
+        - generic: 📝
+        - generic: 故事想法
+      - generic: 📝 剧本
+      - button "📝 雨夜来信":
+        - generic: 📝
+        - generic: 雨夜来信
+  - separator "调整项目文件栏宽度"
+  - region "正文阅读区":
+    - heading "📝 雨夜来信" [level=2]
+    - generic: 作品级 · 剧本 / 台词 / 文字分镜
+    - button "版本" [expanded]
+    - button "移到回收站"
+    - tablist "文稿视图":
+      - tab "编辑" [selected]
+      - tab "查看版本"
+      - tab "比较 / 审阅"
+      - button "导出"
+    - complementary:
+      - combobox "选择写法":
+        - option "原写法" [selected]
+      - generic: 全部已保存版本
+      - button "合成对照·中文集标题 当前稿 创作者":
+        - text: 合成对照·中文集标题
+        - generic: 当前稿
+        - generic: 创作者
+      - button "合成对照初稿 历史稿 创作者":
+        - text: 合成对照初稿
+        - generic: 历史稿
+        - generic: 创作者
+    - status: 已自动保存
+    - generic: 122 字
+    - button "保存草稿"
+    - button "保存版本"
+    - toolbar "正文格式":
+      - combobox "正文或标题":
+        - option "正文" [selected]
+        - option "标题 1"
+        - option "标题 2"
+        - option "标题 3"
+        - option "标题 4"
+        - option "标题 5"
+        - option "标题 6"
+      - button "粗体"
+      - button "斜体"
+      - button "删除线"
+      - button "无序列表"
+      - button "有序列表"
+      - button "引用"
+      - button "撤销"
+      - button "重做"
+      - combobox "显示字号":
+        - option "14 px"
+        - option "16 px" [selected]
+        - option "18 px"
+        - option "20 px"
+        - option "24 px"
+      - generic "目录"
+    - textbox "文稿正文":
+      - heading "合成对照·雨夜来信" [level=1]
+      - paragraph:
+        - text: 第一集
+        - text: 场景 1-1 老街 夜 外
+        - text: △林晚把旧信放进左侧衣袋。沈舟递来铜钥匙。
+        - text: 林晚：等雨停了再走。
+        - text: 沈舟：这封信不能再等。
+        - text: 音效：三声钟响。
+      - paragraph:
+        - text: 第二集
+        - text: 场景 2-1 修钟铺 晨 内
+        - text: △林晚把旧信放在柜台，沈舟打开钟盖。
+        - text: 林晚：这一封，不等了。
+        - text: 环境声：雨声渐弱。
+    - generic "更多"
+  - separator "调整创作助手栏宽度"
+  - complementary:
+    - generic: 🎬 创作助手
+    - generic: 与你一起创作
+    - button "收起创作助手": ›
+    - tablist "助手模式":
+      - tab "讨论" [selected]
+      - tab "写作"
+    - button "历史"
+    - button "开始新讨论": ＋
+    - button "本次创作"
+    - strong: 合成对照·雨夜来信
+    - generic "雨夜来信": 当前文稿 · 雨夜来信
+    - generic: 合成对照·中文集标题
+    - paragraph: 体验样本 · 合成内容，未调用模型
+    - generic: ✦
+    - heading "让故事再往前一步" [level=3]
+    - paragraph: 聊一个人物的选择，推敲一场戏，或把还没成形的想法说出来。
+    - text: 需要参考文稿时，在下方选择资料。
+    - button "主账号 · 合成 Luna"
+    - button "＋ 资料"
+    - generic: 和创作助手讨论
+    - textbox "和创作助手讨论":
+      - /placeholder: 聊聊人物、情节，或一个还没成形的想法…
+    - generic: 讨论不会改动文稿
+    - generic "Command 或 Ctrl + Enter 发送；Enter 换行": ⌘ ↵
+    - button "发送"
+  - button "▲ 运行记录 0 项 · 0 项需核对":
+    - generic: ▲
+    - generic: 运行记录
+    - generic: 0 项 · 0 项需核对
+- dialog "服务设置":
+  - banner:
+    - heading "服务设置" [level=2]
+    - button "关闭"
+  - heading "默认创作服务" [level=3]
+  - paragraph: 为接下来的创作选择默认；每次制作仍可单独调整。已经开始的任务保留原设置。
+  - strong: 文字
+  - generic: 沿用当前 Codex 账号、模型和思考深度
+  - button "选择账号与模型"
+  - button "将当前文字配置设为默认"
+  - text: 图片
+  - combobox "图片":
+    - option "每次制作时选择" [selected]
+  - button "保存默认"
+  - text: 视频
+  - combobox "视频":
+    - option "每次制作时选择" [selected]
+  - button "保存默认"
+  - text: 声音
+  - combobox "声音":
+    - option "每次制作时选择" [selected]
+  - button "保存默认"
+  - heading "服务与账号" [level=3]
+  - paragraph: 同一家提供方可添加多个账号。保存只写本机设置，不会联网或生成。
+  - button "＋ 添加服务"
+  - paragraph: 还没有添加服务。先添加账号，再为图片、视频或声音选择默认。
+  - paragraph: 检查连接只核对所选官方服务的账号响应，不证明图片模型权限、可用余额或实际出图质量。试生成可能计费，须先选择作品中的准确图片需求，并在原制作流程确认。
+  - status: 保存设置不会联网或生成。
+  - contentinfo:
+    - button "工程日志"
+    - button "重新读取"

@@ -1,0 +1,54 @@
+TAP version 13
+# (node:28341) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: old bracket-heading completed proposal remains readable and restores without reinterpretation
+not ok 1 - old bracket-heading completed proposal remains readable and restores without reinterpretation
+  ---
+  duration_ms: 62.371221
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/production-legacy.test.mjs:13:34'
+  failureType: 'testCodeFailure'
+  error: 'PRODUCTION_DRAFT_INVALID'
+  code: 'PRODUCTION_DRAFT_INVALID'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateProductionDraft (file:///Users/xiaobaimac/Developer/story-production-workbench/src/production-draft.mjs:248:67)
+    validateProductionFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/production.mjs:130:212)
+    contentInventory (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:276:3)
+    createBackup (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:339:17)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/production-legacy.test.mjs:20:120)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: old bracket-heading partial request resumes its original key and restores without reinterpretation
+not ok 2 - old bracket-heading partial request resumes its original key and restores without reinterpretation
+  ---
+  duration_ms: 33.309299
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/production-legacy.test.mjs:13:34'
+  failureType: 'testCodeFailure'
+  error: 'PRODUCTION_DRAFT_INVALID'
+  code: 'PRODUCTION_DRAFT_INVALID'
+  stack: |-
+    fail (file:///Users/xiaobaimac/Developer/story-production-workbench/src/contracts.mjs:6:48)
+    validateProductionDraft (file:///Users/xiaobaimac/Developer/story-production-workbench/src/production-draft.mjs:248:67)
+    validateProductionFacts (file:///Users/xiaobaimac/Developer/story-production-workbench/src/production.mjs:130:212)
+    contentInventory (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:276:3)
+    createBackup (file:///Users/xiaobaimac/Developer/story-production-workbench/src/backup.mjs:339:17)
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/production-legacy.test.mjs:20:120)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 276.517676

@@ -102,3 +102,7 @@ test('invalid generation limit stays local and does not submit a paid task',asyn
 test('continue after human repair describes only generated successors, keeping the selected human manuscript out of the rewrite list',async t=>{
  const s=setup(t),target=(id,dependsOn=[])=>({id,role:id==='script'?'script':'summary',objectId:id,branchId:'main',name:id,dependsOn,needs:[],binding:{origin:'human'},revision:{versionName:'人工稿'},output:id==='script'});s.setPlan({targets:[{...target('script'),operation:{kind:'repair'}},target('recheck',['script']),target('summary',['script','recheck'])]});await s.creation.mount(s.view);await s.nodes.get('creation-rewrite-script').onclick();assert.equal(s.nodes.get('creation-max-calls').value,'2');assert.doesNotMatch(treeText(s.nodes.get('creation-run-targets')),/script/);assert.match(treeText(s.nodes.get('creation-run-targets')),/recheck/);
 });
+
+test('completed creation primary action reads outputs without preparing a new generation',async t=>{
+ const s=setup(t);s.setPlan({delivery:{phase:'complete'},targets:[{id:'one',name:'可读成果',objectId:'script-a',branchId:'main',role:'script',output:true,needs:[],binding:{objectId:'script-a',revisionId:'revision-a',branchId:'main',planId:'plan-a'},revision:{content:{text:'正文'}},currentHead:'revision-a'}]});await s.creation.mount(s.view);await s.nodes.get('creation-run').onclick();assert.equal(s.openings.length,1);assert.equal(s.calls.length,0);assert.equal(s.nodes.get('creation-run-dialog'),undefined);
+});

@@ -1,0 +1,102 @@
+{
+  "schema": "interaction-investigation/v1",
+  "productHead": "4d25a3308ba4346e87886ff4ae163d960a6f6e25",
+  "productDiff": [],
+  "productChanges": false,
+  "realModelCalls": 0,
+  "realProviderCalls": 0,
+  "realCredentialReads": 0,
+  "originalProjectWrites": 0,
+  "temporaryBrowserTabsClosed": 6,
+  "remainingIabTabs": 0,
+  "portsAfterCleanup": {
+    "57151": {
+      "listening": false,
+      "output": ""
+    },
+    "4310": {
+      "listening": false,
+      "output": ""
+    },
+    "4311": {
+      "listening": false,
+      "output": ""
+    },
+    "4312": {
+      "listening": false,
+      "output": ""
+    },
+    "49529": {
+      "listening": true,
+      "output": "COMMAND  PID       USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nnode    8762 xiaobaimac   12u  IPv4 0x61c9cc0f6be8f307      0t0  TCP 127.0.0.1:49529 (LISTEN)"
+    }
+  },
+  "screenshotCountPrivate": 49,
+  "screenshotCountSharedSynthetic": 25,
+  "referenceOriginalBackends": "blocked_missing_dependencies",
+  "referenceFrontendMode": "original_views_and_styles_with_preexisting_mock_bridge",
+  "remainingBlockers": [
+    "original W express and V fastapi/uvicorn environment absent; no installs authorized",
+    "true reference conversion/repair/automation/recovery not run",
+    "native49529 no browser member session; original contents not opened",
+    "prototype reply copy located at app/agent.mjs, commit 32ed0e2; historical /write entry association unverified"
+  ],
+  "files": {
+    "sample.md": "b898dc2e36418b668066122970ed913fddd5720e4e5d6d9a1d1b7804806ad317",
+    "followup-readonly.md": "9d66f6b2dab229b79c70ed12c8ed48ceeb79bbf224fbfcf70b113af6d4ca9510",
+    "README.md": "155fcd7ebaa1fb05691b152bd8fd3ac088f4d999651036636b803afd92297263",
+    "screenshot-index.md": "c174cbc1c0778bdd6b29c480e37a9d6e377e3fc57d6810fb848ef657e5a42b86",
+    "run-manifest.json": "d912fed7e74bc00bb46935fc4c337fcc1b9fa3edb7495d4b83b948ae9b7954ba",
+    "screenshots/34-creation-readable-result.jpg": "ae7e2ed75abb62e2c426c0113f739f04d95fffdcc799c59d6da56e12a20d8755",
+    "screenshots/24-vref-prompt-preview.jpg": "f6d0a2f40b32a1f0b1eba7ac0a007dd7256fe971043e248c6f97b8ad8fb4f3b6",
+    "screenshots/20-production-bracket-headings.jpg": "23f47d92736ebaf6f9fdd1360792de28b63173081641874e5e58019289201202",
+    "screenshots/48-media-dark.jpg": "43362c259999712112cceb64bcfa0ca9801d130625334d6e2fccb7c02fc59e17",
+    "screenshots/42-media-service-unavailable.jpg": "f0ee613934fffe4f1c6012b82c502ab52ebaec85bf92533355e11aeb0270dda2",
+    "screenshots/47-selected-after-reopen.jpg": "b306a14216843f0d01b9a7f7b137efee153b65c355bfac2f5100c4b5d4bbee7d",
+    "screenshots/29-production-errors-no-fix-link.jpg": "ae92bdfde55d2e7e1334c69c5b2b7dfa8435719970603b7be8dbebf2ee3d60fa",
+    "screenshots/09-new-work.jpg": "66900a620fa679ab38e0331d7c2d73246c2a4d8d8314b6fa739109de261992ab",
+    "screenshots/08-old-candidate.jpg": "68b3af144cd58afc20fabadc4405be9b90a3105f74905ddb5e872bc3ab90e449",
+    "screenshots/40-media-imported.jpg": "98030204b20d6dc6b79f14cc6151b5dfbcbc1d7ca19993e76a6479d173b85457",
+    "screenshots/46-candidate-selection-confirm.jpg": "22297816dbb970c443d8f4cd6bd9e91c60fe3dbf65c3dbd158d10bf510a8138c",
+    "screenshots/07-note-saved.jpg": "f80c6a75b3c31c582a23f44943ce65d5e758d1023f57211a5b3dde1d4f50fb57",
+    "screenshots/06b-note-location-direct-settled.jpg": "89343b5a22d08a7c9c7e03d9a4a9d16023a8c8d47aa73b94e78743d78c601229",
+    "screenshots/35-imported-draft.jpg": "9298eca19fb809330800f4ece1bb583bd6bf223b543316e5af375dbc8c9dcee2",
+    "screenshots/33-creation-after-start.jpg": "6b553d82c9f78a398d34432e00ea21af84542ef79df5743bf5001de96e0b0db3",
+    "screenshots/45-candidate-tools.jpg": "54499fa513e69c631e25a0119b6e6c0ea29c0fba1d6e7e99b6477b79edbd8f90",
+    "screenshots/25-current-settings.jpg": "866131bddbeb46f663e2182365d90a210c2037da599da505ccdacc37afbc3538",
+    "screenshots/27-production-version-stale.jpg": "4571c205d8d44830ee5d9d9284b800e03eb7304d777051208f3e9ca4ec0d13f1",
+    "screenshots/02-studio-reply.jpg": "34c55a49352a45d62a163d1341f474aba19844c33643dd59cc846c1f9fcdc5b2",
+    "screenshots/28-production-episode-mismatch.jpg": "6c5667f019e6a844384e20000aacd1bdbbf88cedc06a781acc786595e5865154",
+    "screenshots/38-media-loaded.jpg": "98f2a35b5ece43e87b5a4a1eb3834dc20e486925be06e917df0fd97e01198996",
+    "screenshots/14-vref-expanded.jpg": "a03f31b6c402942afa3a170c1bad649588d2d8a3c33cf9e62bffe8a98a1397b0",
+    "screenshots/44-open-review-stays-prepare.jpg": "e56063783e48ad779a869492c6d215c57b913ec92729ef803a10abe384868d28",
+    "screenshots/36-document-organize.jpg": "a8d5d2f99fa459508371cbb05b625ecd25f047b9334ebd4ee377eafe6b8d09b0",
+    "screenshots/31-creation-start-confirm.jpg": "1129e602c6571e685cbabb4a2e8322d6c271d5384e1b8531804a110d370533de",
+    "snapshots/46-candidate-selection-confirm.txt": "a2c9e68823d103dfaea68a08bb25b9ab6a85980af7054e580af78a7c5b4e6016",
+    "snapshots/06b-note-location-direct-settled.txt": "b4fe15107edffa4674b1965fc216ce39f96973ee03da231ed8dd274e83a804ee",
+    "snapshots/07-note-saved.txt": "d428ee1fa3a2e76dec84350c50ead370176fb26224dfb26afb67432e3d351387",
+    "snapshots/35-imported-draft.txt": "7e188c69597ded4f723e38ae0a6ffd9904969a656c0202698e5f05921ad84631",
+    "snapshots/45-candidate-tools.txt": "b18942d18cc37bec22974e26d8704495cdad1eed816f05969a2d28b08ef14b25",
+    "snapshots/33-creation-after-start.txt": "27b1e9fc29fc46593c9f3f1575b06a6a7da3f66912af61866f725efee4a74ce1",
+    "snapshots/24-vref-prompt-preview.txt": "3c46f98f6efdd14bd688ead5f91e9bb248e60f05c32c8a3469a10771d0d4c360",
+    "snapshots/34-creation-readable-result.txt": "946bcbb8d818d3fb92d9e8ba9a6ae4513131990a95db57de8b408b795d20e797",
+    "snapshots/47-selected-after-reopen.txt": "285388a3a9d1b8a2fb50b81eef87fe8c37893f1078b7c840c8a57b6b9edc691f",
+    "snapshots/20-production-bracket-headings.txt": "a1384eb65c971e72431c9bdd36bae45bf48ee8601b350bfff32eecaba156d96d",
+    "snapshots/42-media-service-unavailable.txt": "8c0e7e43abd2ffa1ad9f8abe6a1211c0b835b3aa9f18f2ef5ebb997393d82141",
+    "snapshots/48-media-dark.txt": "f762263b9666eac3999c17df6228a7abb24b496c705f8af0e8a6a6b0849577a4",
+    "snapshots/40-media-imported.txt": "fc8614c5fbb865c7e81a2297da9944b945ee77fc4b69fd7ce1e8cafefa2c3347",
+    "snapshots/08-old-candidate.txt": "2622c332b4b0e5e79fac1c4b02bd4f419c4f725a9b82d3ea3e926e0d2e00239c",
+    "snapshots/29-production-errors-no-fix-link.txt": "27f2b44ba400001a189becedee8dd5fee3c31b37fd49e684b997560d98ca89f1",
+    "snapshots/09-new-work.txt": "b1c75b89f56f74d5efb5bb99aebb93a01d1d7c067c123b3cd857fee499343921",
+    "snapshots/44-open-review-stays-prepare.txt": "cc5f8f52afc5f9eefa094ecd2e2b4defd5e541e28e0b0411b8ff066285946045",
+    "snapshots/31-creation-start-confirm.txt": "8fb9d6adeaa4725ad5d57c77c64ed460c8e09abe4a739014d259416dbc6597a3",
+    "snapshots/36-document-organize.txt": "37a0a5ef5efa9bf3d85719438f509c004e165a63c23026fbb9e2999d811d9f2e",
+    "snapshots/27-production-version-stale.txt": "b42f7bceeee73dbe084e0713b0069c05657eaefeabf4e4c6d655de1025c0170a",
+    "snapshots/25-current-settings.txt": "ee7af5fda561454ade358aabbbaf7a5a774871d95c80395a75132a04c9affef6",
+    "snapshots/02-studio-reply.txt": "1e5efbe19213d64185e4184240891827b576e8750a49b2fba384922a5946e8b5",
+    "snapshots/28-production-episode-mismatch.txt": "87648c78ae4620e525bbc54289dc9fbdac9118adfb2793b2f01fddce652c0b89",
+    "snapshots/14-vref-expanded.txt": "856014f47621728481941d1e448bf4b258825fa289ef45b4d8df0d1cf40f4036",
+    "snapshots/38-media-loaded.txt": "c3439590863b3e6738a1d54e01287c2f710523a438dade55847c6f8c953f6756"
+  },
+  "readonlyFollowup": "followup-readonly.md"
+}

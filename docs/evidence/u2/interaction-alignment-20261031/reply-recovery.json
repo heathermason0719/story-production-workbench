@@ -1,0 +1,106 @@
+{
+  "schema": "u2-recovery/v1",
+  "newModelCalls": 0,
+  "source": {
+    "file": "tmp/u2/i31/compat-ui/results.json",
+    "hash": "274ee5ac078e8a1967435b07bd5fc728980615642549096e59403117180a962b",
+    "schema": "u2-interaction-browser/v1",
+    "mode": "synthetic"
+  },
+  "recoverySha256": {
+    "docs/evidence/u2/recovery.mjs": "94bf34cd1738f51ab033564aa3a6b2f028712ad417159b2ca923bce99bd24fa7",
+    "docs/evidence/u2/restore.mjs": "365adabaf0e55e0dd02b32542bc08caa367dc8730861704a8388ee7b150c1a3f",
+    "docs/evidence/u2/recovery-browser.mjs": "106b50cfddb443b9d1c06ffbafe7e8258df0f8832ee26b7ae04445eb02124577",
+    "docs/evidence/u2/ui-actions.mjs": "a7ca24eae9135e88768329b591478868026d4fd6e375f0c8a080a45fcdc1b72b",
+    "tests/p0d-support.mjs": "2e041b3db03ec3b7f580b4bc93aa82541a48f998d8c1dbdeca0298dff4cd40ad"
+  },
+  "realQualificationRecovery": false,
+  "scenarios": [
+    {
+      "ok": true,
+      "mode": "offline",
+      "format": "short",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 65,
+      "blobs": 13,
+      "discussionThreads": 2,
+      "discussionTurns": 3,
+      "originalReadDenied": true,
+      "privateDirectoriesReadDenied": 1,
+      "network": "fully-denied",
+      "oldSessionRejected": true,
+      "privateNativeCacheExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": "offline exact-head human edit and original command replay"
+    },
+    {
+      "ok": true,
+      "mode": "workspace",
+      "format": "short",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 65,
+      "blobs": 13,
+      "discussionThreads": 2,
+      "discussionTurns": 3,
+      "originalReadDenied": true,
+      "privateDirectoriesReadDenied": 1,
+      "network": "localhost-only",
+      "oldSessionRejected": true,
+      "privateNativeCacheExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": {
+        "studioHumanForkEditReview": true,
+        "originalDraftPreserved": true,
+        "revisionId": "b9f90ca8-4e1e-476b-9fec-3056ba06f92b",
+        "directionId": "bab71025-d2cd-4539-83f5-e2ac6d9c739d",
+        "text": "恢复后从准确候选另写。\n\n# 雨停以前\n\n人物：林夏（又名：小夏）\n第一场 外景·车站 夜\n△林夏把铜钥匙放进左侧衣袋，沈舟收起雨伞。\n林夏：等雨停了再走。\n沈舟：好。\n小夏：等雨停了再走。\n环境声：细雨从车站屋檐落下，低于对白。\n\n△林晚主动把旧信放在柜台上。\n这次由成员显式保存并独立审阅。",
+        "discussionTurns": 3,
+        "oldWriteAgrees": true
+      }
+    },
+    {
+      "ok": true,
+      "mode": "offline",
+      "format": "serial",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 65,
+      "blobs": 12,
+      "discussionThreads": 2,
+      "discussionTurns": 3,
+      "originalReadDenied": true,
+      "privateDirectoriesReadDenied": 1,
+      "network": "fully-denied",
+      "oldSessionRejected": true,
+      "privateNativeCacheExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": "offline exact-head human edit and original command replay"
+    },
+    {
+      "ok": true,
+      "mode": "workspace",
+      "format": "serial",
+      "initialAllFactsAndBytesEqual": true,
+      "tables": 65,
+      "blobs": 12,
+      "discussionThreads": 2,
+      "discussionTurns": 3,
+      "originalReadDenied": true,
+      "privateDirectoriesReadDenied": 1,
+      "network": "localhost-only",
+      "oldSessionRejected": true,
+      "privateNativeCacheExcluded": true,
+      "automaticModelStarts": 0,
+      "continued": {
+        "studioHumanForkEditReview": true,
+        "originalDraftPreserved": true,
+        "revisionId": "68668e52-5540-42b3-a11c-00cc0a7d065f",
+        "directionId": "aceaa392-209f-4c3c-aae8-1f65eaf8a52c",
+        "text": "恢复后从准确候选另写。\n【第1集】\n\n# 雨停以前\n\n人物：林夏（又名：小夏）\n第一场 外景·车站 夜\n△林夏把铜钥匙放进左侧衣袋，沈舟收起雨伞。\n林夏：等雨停了再走。\n沈舟：好。\n小夏：等雨停了再走。\n环境声：细雨从车站屋檐落下，低于对白。\n\n△林晚主动把旧信放在柜台上。\n这次由成员显式保存并独立审阅。",
+        "discussionTurns": 3,
+        "oldWriteAgrees": true
+      }
+    }
+  ],
+  "targetUnchanged": true,
+  "ok": true
+}

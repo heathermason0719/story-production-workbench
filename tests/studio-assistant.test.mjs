@@ -178,3 +178,7 @@ test('late reference bodies and creation-plan failures cannot change the next ma
 });
 
 test('a failed reference-sheet read from the previous manuscript cannot notify over the next one',async t=>{let reject;const failure=new Promise((_,r)=>{reject=r;}),s=mountedAssistant(t,{catalog:{objects:[{kind:'Document',type:'story',objectId:'reference-a'}]},invoke:async method=>method==='readDocument'?failure:undefined}),view=assistantView();view.listing.documents=[{objectId:'reference-a'}];await s.assistant.mount(view);const opening=s.dom.get('assistant-materials-toggle').onclick();await new Promise(r=>setImmediate(r));await s.assistant.mount(assistantView('project-b','document-b'));const count=s.messages.length;reject(Error('old reference read failed'));await opening;assert.equal(s.messages.length,count);});
+
+test('oversized discussion references explain how to reduce input while preserving the composer',async t=>{
+ const s=mountedAssistant(t,{invoke:async method=>{if(method==='prepareDiscussion')throw Object.assign(Error('DISCUSSION_INPUT_LIMIT'),{code:'DISCUSSION_INPUT_LIMIT'});}});await s.assistant.mount(assistantView());s.dom.get('assistant-instruction').value='继续保留我的创作要求';await s.dom.get('assistant-send').onclick();assert.match(s.messages.at(-1),/取消回复引用|减少参考/);assert.equal(s.dom.get('assistant-instruction').value,'继续保留我的创作要求');
+});

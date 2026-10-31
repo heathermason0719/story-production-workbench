@@ -1,0 +1,13 @@
+{
+  "purpose": "synthetic fixture in original scope; global scope previous fixture is distinct and not UI creation",
+  "request": {
+    "project_name": "原版实测·雨夜来信",
+    "scope": "原创",
+    "module": "剧本",
+    "initial_content": "# 合成对照·雨夜来信\n\n【第1集】\n场景 1-1 老街 夜 外\n△林晚把旧信放进左侧衣袋。沈舟递来铜钥匙。\n林晚：等雨停了再走。\n沈舟：这封信不能再等。\n音效：三声钟响。\n\n【第2集】\n场景 2-1 修钟铺 晨 内\n△林晚把旧信放在柜台，沈舟打开钟盖。\n林晚：这一封，不等了。\n环境声：雨声渐弱。\n"
+  },
+  "status": 200,
+  "response": {
+    "version": "v1"
+  }
+}

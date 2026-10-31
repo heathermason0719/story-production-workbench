@@ -1,0 +1,9 @@
+{
+  "npmNodeModulesDu": "80 MB",
+  "pythonVenvDu": "174 MB",
+  "totalInstalledDuApprox": "254 MB",
+  "downloadBytes": "not_measured",
+  "cacheIncrement": "not_measured; no before baseline, do not attribute shared caches",
+  "modelWeightsDownloaded": false,
+  "npmLifecycleScripts": false
+}

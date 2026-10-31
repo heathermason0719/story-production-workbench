@@ -28,8 +28,9 @@ function scope(value) {
   id(value.projectId,error);id(value.branchId,error);nullableId(value.objectId);
 }
 function validatePrepare(value) {
-  exact(value,inputFields);scope(value);id(value.commandId,error);nullableId(value.threadId);nullableId(value.expectedLastTurnId);selection(value.selection);
+  keys(value,[...inputFields,'replyReference'],inputFields,error);scope(value);id(value.commandId,error);nullableId(value.threadId);nullableId(value.expectedLastTurnId);selection(value.selection);
   if(value.threadId===null&&value.expectedLastTurnId!==null)fail(error);
+  if(Object.hasOwn(value,'replyReference')){exact(value.replyReference,['threadId','turnId']);id(value.replyReference.threadId,error);id(value.replyReference.turnId,error);}
   boundedText(value.instruction,8192);
   if(!Array.isArray(value.materials)||value.materials.length>100)fail(error);
   for(const material of value.materials){exact(material,['documentId','revisionId']);id(material.documentId,error);id(material.revisionId,error);}
@@ -102,7 +103,7 @@ function publicThread(row) {
 }
 function publicTurn(row) {
   const input=JSON.parse(row.input);
-  return {turnId:row.id,threadId:row.thread_id,sequence:row.sequence,instruction:input.instruction,materials:input.materials,snapshot:JSON.parse(row.snapshot),status:row.status,nativeTurnId:row.native_turn_id,assistantText:row.assistant_text,diagnostic:row.diagnostic,createdAt:row.created_at,updatedAt:row.updated_at};
+  return {turnId:row.id,threadId:row.thread_id,sequence:row.sequence,instruction:input.instruction,materials:input.materials,...(input.replyReference?{replyReference:input.replyReference}:{}),snapshot:JSON.parse(row.snapshot),status:row.status,nativeTurnId:row.native_turn_id,assistantText:row.assistant_text,diagnostic:row.diagnostic,createdAt:row.created_at,updatedAt:row.updated_at};
 }
 function ownedThread(db,value,actorId) {
   const row=threadRow(db,value.threadId);
@@ -124,7 +125,13 @@ function snapshot(db,value,checked) {
     if(content.schema!=='text/v1')fail('UNKNOWN_CONTENT_SCHEMA');boundedText(content.text,512*1024,'INVALID_CONTENT');
     return {...m,documentName:d.name,contentHash:revision.content_hash,textHash:hash(content.text),text:content.text};
   });
-  const valueSnapshot={schema:'discussion-snapshot/v1',...checked,materials};
+  let replyReference;
+  if(value.replyReference){
+    const ref=value.replyReference,thread=value.threadId&&threadRow(db,value.threadId),row=ref.threadId===value.threadId?db.prepare('SELECT * FROM discussion_turns WHERE id=? AND thread_id=?').get(ref.turnId,ref.threadId):null;
+    if(!thread||!row||row.status!=='completed'||!row.assistant_text.trim()||row.sequence>turnRow(db,thread.id,thread.last_turn_id).sequence)fail('DISCUSSION_REPLY_REFERENCE_INVALID');
+    replyReference={...ref,textHash:hash(row.assistant_text),text:row.assistant_text};
+  }
+  const valueSnapshot={schema:replyReference?'discussion-snapshot/v2':'discussion-snapshot/v1',...checked,materials,...(replyReference?{replyReference}:{})};
   if(Buffer.byteLength(canonical(value))+Buffer.byteLength(canonical(valueSnapshot))>262144)fail('DISCUSSION_INPUT_LIMIT');
   return valueSnapshot;
 }
@@ -216,7 +223,11 @@ export function validateDiscussionFacts(rows,projectId,read) {
         if(!statuses.includes(turn.status))fail(code);if(turn.native_turn_id!==null)nativeId(turn.native_turn_id);
         boundedText(turn.assistant_text,65536,code,true);if(turn.diagnostic!==null)boundedText(turn.diagnostic,8192,code,true);
         if(Buffer.byteLength(turn.assistant_text)+Buffer.byteLength(turn.diagnostic??'')>65536||(turn.status==='completed'&&(!turn.assistant_text.trim()||turn.native_turn_id===null)))fail(code);
-        exact(s,['schema','project','branch','object','materials'],code);if(s.schema!=='discussion-snapshot/v1')fail(code);
+        exact(s,['schema','project','branch','object','materials',...(input.replyReference?['replyReference']:[])],code);
+        if(s.schema!==(input.replyReference?'discussion-snapshot/v2':'discussion-snapshot/v1'))fail(code);
+        if(input.replyReference){const ref=s.replyReference;exact(ref,['threadId','turnId','textHash','text'],code);const original=history.find(t=>t.id===input.replyReference.turnId&&t.sequence<turn.sequence);
+          if(ref.threadId!==thread.id||input.replyReference.threadId!==thread.id||ref.turnId!==input.replyReference.turnId||!original||original.status!=='completed'||!original.assistant_text.trim()||ref.text!==original.assistant_text||ref.textHash!==hash(original.assistant_text))fail(code);}
+
         metadata(s.project,rows.projects[0]);metadata(s.branch,branches.get(thread.branch_id));
         if(thread.object_id===null){if(s.object!==null)fail(code);}else metadata(s.object,objects.get(thread.object_id));
         if(!Array.isArray(s.materials)||s.materials.length!==input.materials.length||Buffer.byteLength(turn.input)+Buffer.byteLength(turn.snapshot)>262144)fail(code);

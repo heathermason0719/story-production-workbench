@@ -1,0 +1,51 @@
+- banner:
+  - button "← 项目列表"
+  - generic: 短剧工作台
+  - generic: 《sample》
+  - generic "后端版本号": v2.3.5.4
+  - generic: 真实 API
+  - generic "gpt-4o @ （官方）": LLM
+  - generic "@ （官方）": 图像
+  - generic "doubao-seedance-2-0-260128 @ https://ark.cn-beijing.volces.com/api/v3": 视频
+  - button "测试连通"
+  - button "📋 任务"
+  - button "💰 用量"
+  - button "🔑 API"
+  - button "📝 更新剧本"
+  - button "⚡ 设置"
+- main:
+  - navigation:
+    - generic: 角色库
+    - generic: 场景库
+    - generic: 道具库
+    - generic: 镜头·全能参考
+    - generic: 镜头·首尾帧
+    - generic: 导出
+  - generic: 分集 (2)
+  - generic "按住拖拽调整集顺序": ⋮⋮
+  - generic: 第1集
+  - generic "原始集号": 原1
+  - generic: （未命名）
+  - generic "按住拖拽调整集顺序": ⋮⋮
+  - generic: 第2集
+  - generic "原始集号": 原2
+  - generic: （未命名）
+  - button "＋ 加集"
+  - heading "第 1 集 · （全能参考）" [level=2]
+  - button "⚡ 批量 ▾"
+  - generic: 场景 1-1
+  - generic: 老街
+  - generic: 老街 · 夜 · 外
+  - generic: 4 / 4 行未分配
+  - checkbox
+  - generic: △
+  - generic: 林晚把旧信放进左侧衣袋。沈舟递来铜钥匙。
+  - checkbox
+  - generic: 林晚
+  - generic: 等雨停了再走。
+  - checkbox
+  - generic: 沈舟
+  - generic: 这封信不能再等。
+  - checkbox
+  - generic: 音效
+  - generic: 三声钟响。

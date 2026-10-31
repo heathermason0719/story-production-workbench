@@ -1,0 +1,110 @@
+TAP version 13
+# (node:29302) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: one project plan keeps immutable versions and exact human binding without fabricating execution or adoption
+ok 1 - one project plan keeps immutable versions and exact human binding without fabricating execution or adoption
+  ---
+  duration_ms: 48.764624
+  type: 'test'
+  ...
+# Subtest: plans reject cycles, wrong directions and mismatched exact results
+ok 2 - plans reject cycles, wrong directions and mismatched exact results
+  ---
+  duration_ms: 21.287391
+  type: 'test'
+  ...
+# Subtest: creation plan filled v21 upgrade rolls back partial DDL and races four openers without altering old facts
+ok 3 - creation plan filled v21 upgrade rolls back partial DDL and races four openers without altering old facts
+  ---
+  duration_ms: 308.532214
+  type: 'test'
+  ...
+# Subtest: restoring multiple replacements and populated issue history preserves their event order and current result
+ok 4 - restoring multiple replacements and populated issue history preserves their event order and current result
+  ---
+  duration_ms: 156.530566
+  type: 'test'
+  ...
+# Subtest: generic creation journal cannot forge new production syntax acceptance records
+ok 5 - generic creation journal cannot forge new production syntax acceptance records
+  ---
+  duration_ms: 24.09829
+  type: 'test'
+  ...
+# (node:29303) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: old v1 manual bracket-heading completed proposal remains readable and restores without reinterpretation
+ok 6 - old v1 manual bracket-heading completed proposal remains readable and restores without reinterpretation
+  ---
+  duration_ms: 335.975492
+  type: 'test'
+  ...
+# Subtest: old v1 manual bracket-heading partial request resumes its original key and restores without reinterpretation
+ok 7 - old v1 manual bracket-heading partial request resumes its original key and restores without reinterpretation
+  ---
+  duration_ms: 290.574192
+  type: 'test'
+  ...
+# Subtest: old v2 generated bracket-heading completed proposal remains readable and restores without reinterpretation
+ok 8 - old v2 generated bracket-heading completed proposal remains readable and restores without reinterpretation
+  ---
+  duration_ms: 511.411739
+  type: 'test'
+  ...
+# Subtest: old v2 generated bracket-heading partial request resumes its original key and restores without reinterpretation
+ok 9 - old v2 generated bracket-heading partial request resumes its original key and restores without reinterpretation
+  ---
+  duration_ms: 585.738509
+  type: 'test'
+  ...
+# Subtest: ordinary prose produces a cinematic editable plan with natural quoted speech and a readable Revision
+ok 10 - ordinary prose produces a cinematic editable plan with natural quoted speech and a readable Revision
+  ---
+  duration_ms: 6.406621
+  type: 'test'
+  ...
+# Subtest: model cannot turn a whole-range adaptation reason into permission to drop actions, duplicate text or misquote speech
+ok 11 - model cannot turn a whole-range adaptation reason into permission to drop actions, duplicate text or misquote speech
+  ---
+  duration_ms: 3.828328
+  type: 'test'
+  ...
+# Subtest: accurate loaded excerpt and selected binding must match frozen operation before model output is accepted
+ok 12 - accurate loaded excerpt and selected binding must match frozen operation before model output is accepted
+  ---
+  duration_ms: 0.311609
+  type: 'test'
+  ...
+# Subtest: combination namespaces model keys and preserves unselected repair shots and exact source metadata
+ok 13 - combination namespaces model keys and preserves unselected repair shots and exact source metadata
+  ---
+  duration_ms: 1.615677
+  type: 'test'
+  ...
+# Subtest: natural speech attribution distinguishes modifiers, consecutive speakers and repeated alias occurrences
+ok 14 - natural speech attribution distinguishes modifiers, consecutive speakers and repeated alias occurrences
+  ---
+  duration_ms: 0.221668
+  type: 'test'
+  ...
+# Subtest: malformed model collection elements fail with a domain error before property access
+ok 15 - malformed model collection elements fail with a domain error before property access
+  ---
+  duration_ms: 0.808872
+  type: 'test'
+  ...
+# Subtest: conversion syntax is frozen: old v1 can replay its bracket heading, new v2 rejects the mismatched episode
+ok 16 - conversion syntax is frozen: old v1 can replay its bracket heading, new v2 rejects the mismatched episode
+  ---
+  duration_ms: 0.795757
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1945.036254

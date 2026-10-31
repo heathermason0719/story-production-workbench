@@ -55,7 +55,7 @@ test('discussion client pins isolated account and observed model/effort; identit
   assert.equal(bad.calls.filter(c=>c.method==='turn/start').length,0);
 });
 test('completion before start response is bound by exact native turn and persists only final discussion text',async t=>{
-  const s=fixture(t),observations=[];let prompt;
+  const s=fixture(t),observations=[];let prompt;s.turn.snapshot.schema='discussion-snapshot/v2';s.turn.snapshot.replyReference={threadId:'quoted-thread',turnId:'quoted-turn',textHash:'f'.repeat(64),text:'准确的旧回复\n**钥匙**'};
   const wire=transport(basic(s,async(row,{notify})=>{
     if(row.method!=='turn/start')return;
     prompt=row.params.input[0].text;
@@ -68,7 +68,7 @@ test('completion before start response is bound by exact native turn and persist
   const handle=await startDiscussionCodex({...s,onObservation:p=>observations.push(p)},{spawnImpl:wire.spawnImpl});
   const result=await handle.completion;
   assert.equal(result.status,'completed');assert.equal(result.assistantText,'合成：第二种选择保留人物的犹豫。');
-  assert.equal(result.nativeTurnId,'native-turn');assert.ok(prompt.includes(s.turn.instruction));
+  assert.equal(result.nativeTurnId,'native-turn');assert.ok(prompt.includes(s.turn.instruction));assert.equal(JSON.parse(prompt.split('【本轮准确参考】\n')[1].split('\n【创作者】')[0]).replyReference.text,'准确的旧回复\n**钥匙**');
   assert.equal(wire.calls.filter(c=>c.method==='turn/start').length,1);
   assert.ok(observations.some(p=>p.nativeThreadId==='native-thread'));
 });

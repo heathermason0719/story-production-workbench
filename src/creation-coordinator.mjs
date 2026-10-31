@@ -4,7 +4,7 @@ import {canonical,hash,keys,id,fail} from './contracts.mjs';
 import {creatorCommandId} from './controlled-creator.mjs';
 import {delegationFor} from './control.mjs';
 import {currentMemberActions} from './workspace-policy.mjs';
-import {productionGenerationPlanId} from './production.mjs';
+import {productionGenerationPlanId,isProductionGenerationIntent} from './production.mjs';
 const responsibility='writing',toolId='codex-writer';
 export function createCreationCoordinator({core,runtime,startAndWait,recoverAndRead,onProgress=async()=>{}}){
  const active=new Map();let closed=false;
@@ -16,7 +16,7 @@ export function createCreationCoordinator({core,runtime,startAndWait,recoverAndR
  const plan=(e,planId)=>{const p=query(e,'creationPlan',{planId});if(p.branchId!==e.branchId)fail('CREATION_SCOPE_MISMATCH');return p;};
  const assertPlanLive=(e,p)=>{const hidden=new Set(query(e,'documentTrashIds')),missing=p.targets.find(t=>hidden.has(t.objectId));if(missing)fail('DOCUMENT_TRASHED',{objectId:missing.objectId});};
  const isUnresolved=run=>run.workItems.some(w=>w.attempts.some(a=>['submitted','unknown','cancel_requested'].includes(a.runtime?.status)));
- const assertGenerationOpen=(e,planId)=>{const all=query(e,'productionRecords',{branchId:e.branchId}),g=all.find(r=>r.intent.schema==='production-generation/v1'&&productionGenerationPlanId(r.requestId)===planId);if(g&&all.some(r=>r.intent.schema==='production-generation-stop/v1'&&r.intent.generationId===g.requestId))fail('PRODUCTION_GENERATION_STOPPED');};
+ const assertGenerationOpen=(e,planId)=>{const all=query(e,'productionRecords',{branchId:e.branchId}),g=all.find(r=>isProductionGenerationIntent(r.intent)&&productionGenerationPlanId(r.requestId)===planId);if(g&&all.some(r=>r.intent.schema==='production-generation-stop/v1'&&r.intent.generationId===g.requestId))fail('PRODUCTION_GENERATION_STOPPED');};
 
  function records(e,planId){const p=plan(e,planId);return query(e,'projectControl').authorizations.filter(a=>a.payload.creation&&p.versions.some(v=>v.id===a.payload.creation.planVersionId));}
  async function prepare(p,e){

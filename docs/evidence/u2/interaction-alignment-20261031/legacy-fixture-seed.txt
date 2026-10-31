@@ -1,0 +1,26 @@
+import {setup} from '../../../../tests/p0b-support.mjs';
+import {contentBytes} from '../../../../tests/p0d-support.mjs';
+import {createWorkspaceApplication} from '../../../../src/workspace-application.mjs';
+import {createWritingService} from '../../../../src/writing-service.mjs';
+import {buildProductionDraft} from '../../../../src/production-draft.mjs';
+import {syntheticStart,syntheticExecutor} from '../../../../tests/production-generation-support.mjs';
+import {createBackup} from '../../../../src/backup.mjs';
+import {newId} from '../../../../src/core.mjs';
+import {DatabaseSync} from 'node:sqlite';
+import {join} from 'node:path';
+import {writeFileSync} from 'node:fs';
+const cases=[];
+for(const generated of [false,true])for(const pending of [false,true]){
+ const s=setup({after(){}},join(process.cwd(),'tmp/u2/i31')),session=s.core.openReviewSession(s.projectId,s.members[0].actorId),entry={projectId:s.projectId,branchId:s.branch,actorId:s.members[0].actorId,session,members:s.members,actions:['edit','organize','createWriting','controlAgent','executeAgent']};
+ let interrupt=pending;const core=new Proxy(s.core,{get(target,key){const v=target[key];if(key===(generated?'executeGeneratedProduction':'executeHumanRevision'))return(c,token,generationId)=>{const r=v.call(target,c,token,generationId);if(interrupt&&c.type==='createShot'){interrupt=false;throw new Error('legacy interruption');}return r;};return typeof v==='function'?v.bind(target):v;}});
+ const records=[],writing=generated?createWritingService({core,runtime:{executor:syntheticExecutor},start:syntheticStart({records,holds:new Map(),proposal:(source,text)=>{const d=buildProductionDraft([{...source,text}]);return {schema:'production-model/v1',entities:d.entities,scenes:d.scenes,shots:d.shots,adaptations:d.adaptations};}})}):null;
+ const app=createWorkspaceApplication({core,...(writing?{writingService:writing}:{}),reviewHost:()=>s.core}),context=app.createContext({actorId:entry.actorId,entries:new Map([[s.projectId,entry]])}),call=(method,input)=>app.invoke(context,{version:'workbench/writing/v1',method,input:{projectId:s.projectId,...input}});
+ const documentId=s.core.execute(s.command('createDocument',{name:'旧版方括号集标稿',purpose:'script',episodeId:null})).objectId,revision=s.revision(documentId,'【第1集】\n场景一：车站\n林晚：等雨停了再走。');
+ const preview=await call('previewProduction',{sources:[{objectId:documentId,revisionId:revision.revisionId}]}),request={commandId:newId(),previewHash:preview.previewHash,draft:preview.draft};
+ if(!preview.inspection.ok)throw new Error('baseline fixture must be genuinely accepted by baseline');
+ let generationRequest=null;if(generated){generationRequest={commandId:newId(),title:'旧版合成转换',instruction:'按准确原文转换',sources:[{objectId:documentId,revisionId:revision.revisionId}],selection:null,maxCalls:1,expiresAt:null};await call('startProductionGeneration',generationRequest);let status;for(let i=0;i<300;i++){status=await call('readProductionGeneration',{commandId:generationRequest.commandId});if(['complete','blocked'].includes(status.status))break;await new Promise(r=>setTimeout(r,10));}if(status.status!==(pending?'blocked':'complete'))throw new Error(JSON.stringify(status));}else try{await call('saveProduction',request);}catch(e){if(!pending||e.message!=='legacy interruption')throw e;}
+ const backup=join(s.root,'backup');createBackup({root:s.root,projectId:s.projectId,destination:backup});
+ const db=new DatabaseSync(join(backup,'metadata.sqlite'),{readOnly:true}),rows=Object.fromEntries(db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(({name})=>[name,db.prepare('SELECT * FROM "'+name+'"').all()]));db.close();
+ cases.push({generated,generationRequest,pending,projectId:s.projectId,branchId:s.branch,members:s.members,request,rows,bytes:contentBytes(backup)});if(writing)await writing.close();await app.close();
+}
+writeFileSync('tests/fixtures/production-legacy.json',JSON.stringify({baseline:'4d25a3308ba4346e87886ff4ae163d960a6f6e25',description:'Synthetic actual old v1/v2 accepted bracket-heading requests; baseline production modules loaded in an isolated process; sanitized by original createBackup. No user data.',cases},null,2)+'\n');

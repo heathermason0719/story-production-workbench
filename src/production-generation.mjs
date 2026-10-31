@@ -1,11 +1,11 @@
 import {canonical,id,keys,name,fail} from './contracts.mjs';
 import {creatorCommandId} from './controlled-creator.mjs';
-import {productionGenerationPlanId,productionGenerationSaveId,productionGenerationPlanTitle,productionPreviewHash,productionObjectName} from './production.mjs';
+import {productionGenerationPlanId,productionGenerationSaveId,productionGenerationPlanTitle,productionPreviewHash,productionObjectName,isProductionGenerationIntent,productionConversionSchema} from './production.mjs';
 import {combineProductionDrafts} from './production-model.mjs';
 import {currentMemberActions} from './workspace-policy.mjs';
 
 export const productionGenerationMethods=['startProductionGeneration','readProductionGeneration','listProductionGenerations','recoverProductionGeneration','takeoverProductionGeneration','readProductionGenerationConfiguration'];
-const generationSchema='production-generation/v1',stopSchema='production-generation-stop/v1';
+const stopSchema='production-generation-stop/v1';
 const safeCode=error=>typeof error?.code==='string'&&/^[A-Z][A-Z0-9_]{0,100}$/.test(error.code)?error.code:'PRODUCTION_GENERATION_INTERRUPTED';
 const reasonFor=code=>({PRODUCTION_VERSION_CONFLICT:'方案已被修改，本次生成没有覆盖新内容。请查看原结果，再按当前版本选择要重做的镜头。',PRODUCTION_OPERATION_PENDING:'这份方案还有一次保存待核对，请先完成原保存。',PRODUCTION_GENERATION_STOPPED:'已停止本次生成，已保存的成果保留。',ACTION_NOT_ALLOWED:'当前操作权限已变化，本次生成暂停；已有结果保留。',AUTHORIZATION_REVOKED:'本次生成授权已撤销，已有结果保留。',CONTROL_NOT_CURRENT:'本次创作已被接手或调整，已有结果保留。',WRITING_RUNTIME_NOT_CONFIGURED:'当前没有可用的生成助手，请检查助手设置。',PRODUCTION_MODEL_COVERAGE:'模型方案未通过原文覆盖检查，未登记为完成方案。请查看生成记录。',PRODUCTION_MODEL_INVALID:'模型返回的方案结构不完整，未登记为完成方案。请查看生成记录。',PRODUCTION_MODEL_DIALOGUE_COVERAGE:'模型方案遗漏、重复或错引了对白，没有保存为制作方案。已有返回保留，可以调整创作要求后重新生成。',PRODUCTION_MODEL_SPEAKER_MISMATCH:'模型方案中的说话人与原文不一致，没有保存为制作方案。请核对人物称呼后重新生成。',PRODUCTION_MODEL_REQUIREMENTS:'模型方案缺少画面需求或对应声音素材，尚未登记为制作方案。原稿和模型返回保留。',CALL_CAP_EXHAUSTED:'本次模型调用次数已用完。已生成的提案保留在项目文件中；如需继续，请重新选择未完成的范围并确认调用上限。',PRODUCTION_MODEL_SOURCE_MISMATCH:'模型提案使用的剧本或片段与本次选定范围不一致，已阻止登记。请核对准确来源后重新生成。',AUTHORIZATION_EXPIRED:'本次生成授权已到期，已有提案保留。继续生成需要重新明确本次范围与调用条件。'}[code]??'本次生成或保存尚未完成，已有结果保留。请查看工程日志，并按原请求核对续办。');
 
@@ -16,7 +16,7 @@ export function createProductionGenerationService({core,production,creation,writ
  const command=(e,type,payload,commandId)=>({projectId:e.projectId,type,payload,commandId,expectedVersion:null}),edit=(e,type,payload,key)=>core.executeHumanRevision(command(e,type,payload,key),e.session);
  const allow=(e,actions)=>{const current=currentMemberActions(core,e);if(actions.some(a=>!current.includes(a)))fail('ACTION_NOT_ALLOWED');};
  const absent=requestId=>({requestId,status:'absent',result:null});
- function request(e,requestId){id(requestId);const r=rows(e).find(r=>r.requestId===requestId&&r.intent.schema===generationSchema);if(r&&r.actorId!==e.actorId)fail('ACTION_NOT_ALLOWED');return r??null;}
+ function request(e,requestId){id(requestId);const r=rows(e).find(r=>r.requestId===requestId&&isProductionGenerationIntent(r.intent));if(r&&r.actorId!==e.actorId)fail('ACTION_NOT_ALLOWED');return r??null;}
  const stopped=(e,requestId)=>rows(e).find(r=>r.intent.schema===stopSchema&&r.intent.generationId===requestId);
  const completed=(e,requestId)=>rows(e).find(r=>r.intent.schema==='production-handoff/v1'&&r.intent.requestId===productionGenerationSaveId(requestId))?.intent;
  function optionalPlan(e,planId){try{return creation.read(e,planId);}catch(error){if(error.code==='CREATION_PLAN_NOT_FOUND')return null;throw error;}}
@@ -45,7 +45,7 @@ export function createProductionGenerationService({core,production,creation,writ
   const p=g.intent,r=p.request,key=part=>creatorCommandId(g.requestId,part),planId=productionGenerationPlanId(g.requestId);if(stopped(e,g.requestId))fail('PRODUCTION_GENERATION_STOPPED');allow(e,['edit','createWriting','controlAgent','executeAgent']);
   const targets=p.sources.map(s=>({id:'basis-'+s.key,objectId:s.documentId,branchId:s.branchId,episodeId:s.episodeId,role:'basis',dependsOn:[],output:false,instruction:'创作者明确选定的准确剧本，只用于本次镜头与声音设计。'}));
   for(const [i,piece] of p.pieces.entries()){
-   const created=core.executeHumanOrganization(command(e,'createDocument',{name:productionObjectName(r.title,480)+' · 镜头提案 '+(i+1),purpose:'reference',episodeId:piece.source.episodeId},key('proposal-'+piece.id)),e.session),operation={schema:'production-conversion/v1',kind:'production',sourceId:piece.sourceId,title:r.title,source:piece.source};
+   const created=core.executeHumanOrganization(command(e,'createDocument',{name:productionObjectName(r.title,480)+' · 镜头提案 '+(i+1),purpose:'reference',episodeId:piece.source.episodeId},key('proposal-'+piece.id)),e.session),operation={schema:productionConversionSchema(p),kind:'production',sourceId:piece.sourceId,title:r.title,source:piece.source};
    targets.push({id:piece.id,objectId:created.objectId,branchId:e.branchId,episodeId:piece.source.episodeId,role:'production',dependsOn:[piece.sourceId],output:true,instruction:r.instruction+'\n交付所选准确范围的镜头与声音提案，自动选用不等于人工认可。',operation,context:[{targetId:piece.sourceId,kind:'range',start:piece.source.start,length:piece.source.end-piece.source.start}]});
   }
   const saved=edit(e,'saveCreationPlan',{planId,branchId:e.branchId,expectedPlanVersion:0,title:productionGenerationPlanTitle(r.title),instruction:r.instruction,targets},planId);
@@ -65,10 +65,10 @@ export function createProductionGenerationService({core,production,creation,writ
   const plan=optionalPlan(e,productionGenerationPlanId(g.requestId));if(!plan||!writing)return;
   for(const piece of g.intent.pieces)await writing.invoke('takeoverCreation',{projectId:e.projectId,commandId:creatorCommandId(stop.requestId,'stop-'+piece.id),planId:plan.planId,targetId:piece.id,expectedPlanVersion:1,text:stop.intent.reason},e);
  }
- return {read,logs(e,handoffId){return rows(e).filter(r=>r.actorId===e.actorId&&r.intent.schema===generationSchema).map(g=>{const r=read(e,g.requestId);return {action:'startProductionGeneration',requestId:r.requestId,planId:r.planId,handoffId:r.result?.handoffId??g.intent.previous?.handoffId??null,status:r.status,...(r.code?{code:r.code}:{})};}).filter(r=>!handoffId||r.handoffId===handoffId);},async progress(e,planId){const g=rows(e).find(r=>r.actorId===e.actorId&&r.intent.schema===generationSchema&&productionGenerationPlanId(r.requestId)===planId);if(g)try{finish(e,g);}catch(error){logBlock(e,g.requestId,error);}},async invoke(method,p,e){
+ return {read,logs(e,handoffId){return rows(e).filter(r=>r.actorId===e.actorId&&isProductionGenerationIntent(r.intent)).map(g=>{const r=read(e,g.requestId);return {action:'startProductionGeneration',requestId:r.requestId,planId:r.planId,handoffId:r.result?.handoffId??g.intent.previous?.handoffId??null,status:r.status,...(r.code?{code:r.code}:{})};}).filter(r=>!handoffId||r.handoffId===handoffId);},async progress(e,planId){const g=rows(e).find(r=>r.actorId===e.actorId&&isProductionGenerationIntent(r.intent)&&productionGenerationPlanId(r.requestId)===planId);if(g)try{finish(e,g);}catch(error){logBlock(e,g.requestId,error);}},async invoke(method,p,e){
   if(p.projectId!==e.projectId)fail('PROJECT_NOT_ALLOWED');
   if(method==='readProductionGenerationConfiguration'){keys(p,['projectId'],['projectId']);return writing?writing.configuration():{accounts:null,executor:null,enabled:false};}
-  if(method==='listProductionGenerations'){keys(p,['projectId'],['projectId']);return rows(e).filter(r=>r.actorId===e.actorId&&r.intent.schema===generationSchema).map(r=>read(e,r.requestId));}
+  if(method==='listProductionGenerations'){keys(p,['projectId'],['projectId']);return rows(e).filter(r=>r.actorId===e.actorId&&isProductionGenerationIntent(r.intent)).map(r=>read(e,r.requestId));}
   if(method==='readProductionGeneration'){keys(p,['projectId','commandId'],['projectId','commandId']);return read(e,p.commandId);}
   if(method==='startProductionGeneration'){const g=freeze(e,p);try{await continueOriginal(e,g);}catch(error){logBlock(e,p.commandId,error);throw error;}return read(e,p.commandId);}
   if(method==='recoverProductionGeneration'){keys(p,['projectId','commandId'],['projectId','commandId']);const g=request(e,p.commandId);if(!g)return absent(p.commandId);try{if(completed(e,p.commandId))return read(e,p.commandId);if(stopped(e,p.commandId))await stopChildren(e,g,stopped(e,p.commandId));else{await continueOriginal(e,g);await writing.invoke('recoverCreation',{projectId:e.projectId,planId:productionGenerationPlanId(p.commandId)},e);finish(e,g);}}catch(error){logBlock(e,p.commandId,error);throw error;}return read(e,p.commandId);}

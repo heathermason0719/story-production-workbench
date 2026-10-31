@@ -1,0 +1,37 @@
+TAP version 13
+# (node:95080) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+# --import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("./tmp/u2/i31/source-head-mutation.mjs", pathToFileURL("./"));'
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:95080) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: fresh source catalog identifies the actual head without rebinding an existing frozen plan
+not ok 1 - fresh source catalog identifies the actual head without rebinding an existing frozen plan
+  ---
+  duration_ms: 138.572004
+  type: 'test'
+  location: '/Users/xiaobaimac/Developer/story-production-workbench/tests/production-service.test.mjs:114:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + undefined
+    - '6a170fa2-6c31-4a90-91b4-4bc594e8ebf8'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '6a170fa2-6c31-4a90-91b4-4bc594e8ebf8'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/xiaobaimac/Developer/story-production-workbench/tests/production-service.test.mjs:116:120)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 374.189107

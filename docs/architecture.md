@@ -142,6 +142,8 @@ DOCX 导入沿 Mammoth `convertToHtml`、DOMPurify 清洗和支持结构映射�
 
 `discussion.mjs`由Core持有同库v19线程/轮次，负责成员/scope、固定输入、原子claim、观测状态及备份语义；`discussion-service.mjs`装配现有账号目录，复核当前会话和原配置后调度一次发送。内存active表只是当前进程的句柄索引，持久claim才是单次提交依据，重启不靠内存猜测成功或补发。
 
+回复复用沿同一讨论装配：`discussion-service`接受可选准确回复定位，`discussion.mjs`在同一prepare事务读取所属线程的完成回复，冻结v2快照；无新表、第二回复库或原生缓存依赖。`publicTurn`加性投影原引用，`validateDiscussionFacts`同时核旧v1和新v2的引用闭包；原生客户端仍只序列化冻结snapshot，不另拼接浏览器正文。
+
 `discussion-codex.mjs`是薄app-server协议客户端：每线程私有CODEX_HOME、只读引用选定认证，固定CLI及tool-host hash；操作系统default-deny隔离仅允许客户端运行目录与必需的认证/运行文件。初始化及账号/线程响应核实际身份、模型、档位、只读sandbox；禁用工具/插件/浏览器/技能，收到工具或审批RPC立即拒绝并终止。thread/start或resume沿原配置，turn/start使用本地turnId作为clientUserMessageId，通知按准确native thread/turn绑定。完整终态优先取明确完成item，缺失时通过分页thread/turns/list与thread/items/list核原请求；不会把流式片段当成最终回复，不截断为最近500轮。
 
 重入只读Core历史；明确“核对原结果”才读取原生历史，且不调用thread/start、resume或turn/start。私有原生缓存位于客户端stage/discussions，随本机账号可用性决定能否续聊，不能作为备份的依赖。旧prototype只参考原生协议机制，不读取/搬迁其用户资料或复制第二套业务store。真实资格仍须当前授权及浏览器证据，transport fixture仅证明受测协议行为。
@@ -383,6 +385,8 @@ P2h接入检查发现旧适配器固定Low及合成改写指令，不能代表�
 
 
 ## P3c 制作交接的当前实现
+
+集标题语法由原不可变请求/operation 版本冻结：新 request v3、generation v2、conversion v2；旧 request v1/v2、generation/conversion v1 保留旧检查语法，含候选确定性重验、部分续办及备份闭包。页面当前检查与历史合法性分别读取，不以新版解析破坏旧成果恢复。版本只在原 JSON 日志内，无 SQL 迁移或新库。
 
 `production-draft.mjs`为无存储、无模型调用的纯转换与检查模块；`production-service.mjs`在原应用合同内组合准确来源、登记、局部修订、历史、检查和安全日志。`production.mjs`归属类型关系及独立备份闭包，复用v22不可变请求日志的保留命名空间。原`recordCreationRequest`不能伪写此命名空间；制作命令只经原受信成员编辑接缝。源稿、AV正文、实体资料、任务执行仍各在原Core所属对象中。
 

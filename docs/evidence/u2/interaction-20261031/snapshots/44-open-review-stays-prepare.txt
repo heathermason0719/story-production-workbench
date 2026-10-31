@@ -1,0 +1,136 @@
+- banner:
+  - button "🎬 编剧工作台"
+  - generic: 统一工作台
+  - generic: ·
+  - generic: 媒体合成验收 · 雨停以前
+  - generic: 作品级 · 不分集
+  - generic: 创作者
+  - button "服务设置"
+  - button "创作笔记"
+  - button "切换明暗主题": 🌙
+  - button "切换作品"
+  - link "写作间 ↗":
+    - /url: /write
+- main:
+  - navigation "作品模块":
+    - button "📊 概览"
+    - button "💡 创意与资料"
+    - button "🌍 设定与总纲"
+    - button "📋 分集大纲"
+    - button "📝 剧本"
+    - button "🎬 影视制作"
+    - button "🗂 素材"
+    - button "▶ 看片"
+  - button "📂 项目文件" [expanded]
+  - generic: 作品级 · 不分集
+  - button "↻ 重新读取"
+  - button "🎬 创作助手" [expanded]
+  - complementary:
+    - generic: 📂 项目文件
+    - button "收起项目文件": ‹
+    - generic: 阅读范围
+    - combobox "阅读范围":
+      - option "作品级 · 不分集" [selected]
+    - generic: 查找文档
+    - searchbox "查找文档"
+    - button "＋ 文稿"
+    - button "＋ 分集"
+    - button "整理"
+    - button "回收站"
+    - button "导入"
+    - navigation "文档树":
+      - generic: 💡 创意与资料
+      - button "📝 故事想法":
+        - generic: 📝
+        - generic: 故事想法
+      - generic: 📝 剧本
+      - button "📝 雨夜剧本":
+        - generic: 📝
+        - generic: 雨夜剧本
+      - generic: 🎬 影视制作
+      - button "📝 雨夜短片 · 媒体制作":
+        - generic: 📝
+        - generic: 雨夜短片 · 媒体制作
+      - generic "制作素材 · 1"
+  - separator "调整项目文件栏宽度"
+  - region "正文阅读区":
+    - region "媒体制作与素材审阅":
+      - heading "媒体准备" [level=1]
+      - paragraph: 按保存的镜头与声音需求，准备本次图片、视频和声音。
+      - button "服务设置"
+      - button "制作记录"
+      - button "工程日志"
+      - button "打开素材审阅"
+      - text: 制作方案
+      - combobox "制作方案":
+        - option "雨夜短片 · 媒体制作" [selected]
+      - text: 准确版本
+      - combobox "准确版本":
+        - option "保存版本 1 · 最新保存" [selected]
+      - text: 场次范围
+      - combobox "场次范围":
+        - option "当前方案全部场次" [selected]
+        - option "第一场 外景·车站 夜"
+      - generic: 已选 1 镜
+      - button "全选当前范围"
+      - button "清除选择"
+      - button "制作图片"
+      - button "制作视频"
+      - button "制作声音"
+      - heading "第一场 外景·车站 夜" [level=2]
+      - checkbox "选择媒体镜头 1" [checked]
+      - button "展开媒体镜头 1":
+        - generic: "01"
+        - strong: △林夏把铜钥匙放进左侧衣袋，沈舟收起雨伞。
+        - generic: 1 项需求
+      - checkbox "选择媒体镜头 2"
+      - button "展开媒体镜头 2":
+        - generic: "02"
+        - strong: 林夏：等雨停了再走。
+        - generic: 3 项需求
+      - checkbox "选择媒体镜头 3"
+      - button "展开媒体镜头 3":
+        - generic: "03"
+        - strong: 沈舟：好。
+        - generic: 3 项需求
+      - checkbox "选择媒体镜头 4"
+      - button "展开媒体镜头 4":
+        - generic: "04"
+        - strong: 小夏：等雨停了再走。
+        - generic: 3 项需求
+      - checkbox "选择媒体镜头 5"
+      - button "展开媒体镜头 5":
+        - generic: "05"
+        - strong: 环境声：细雨从车站屋檐落下，低于对白。
+        - generic: 3 项需求
+      - paragraph: 图片支持显式接收 PNG；音乐、音效和环境声支持 PCM WAV。生成能力及声音映射会在开始前逐项核对。
+  - separator "调整创作助手栏宽度"
+  - complementary:
+    - generic: 🎬 创作助手
+    - generic: 与你一起创作
+    - button "收起创作助手": ›
+    - tablist "助手模式":
+      - tab "讨论" [selected]
+      - tab "写作"
+    - button "历史"
+    - button "开始新讨论": ＋
+    - button "本次创作"
+    - strong: 媒体合成验收 · 雨停以前
+    - generic "媒体合成验收 · 雨停以前": 围绕「媒体合成验收 · 雨停以前」讨论
+    - paragraph: 体验样本 · 合成内容，未调用模型
+    - generic: ✦
+    - heading "让故事再往前一步" [level=3]
+    - paragraph: 聊一个人物的选择，推敲一场戏，或把还没成形的想法说出来。
+    - text: 需要参考文稿时，在下方选择资料。
+    - button "主账号 · 合成 Luna"
+    - button "＋ 资料"
+    - generic: 和创作助手讨论
+    - textbox "和创作助手讨论":
+      - /placeholder: 聊聊人物、情节，或一个还没成形的想法…
+    - generic: 讨论不会改动文稿
+    - generic "Command 或 Ctrl + Enter 发送；Enter 换行": ⌘ ↵
+    - button "发送"
+  - button "▲ 运行记录 0 项 · 0 项需核对":
+    - generic: ▲
+    - generic: 运行记录
+    - generic: 0 项 · 0 项需核对

@@ -10,8 +10,12 @@ import {assertDocumentWritable} from './document-trash.mjs';
 // exact source, scene and local-key identities. No second body/version store.
 export const productionCommands=['recordProductionRequest','recordProductionHandoff','recordProductionCancellation','recordProductionGeneration','recordProductionGenerationStop'];
 export const productionQueries=['productionRecords'];
-const requestSchema='production-request/v1',generatedRequestSchema='production-request/v2',generationSchema='production-generation/v1',generationStopSchema='production-generation-stop/v1',handoffSchema='production-handoff/v1',cancellationSchema='production-cancellation/v1';
-export const isProductionRequestIntent=p=>[requestSchema,generatedRequestSchema].includes(p?.schema);
+const requestSchema='production-request/v1',generatedRequestSchema='production-request/v2',currentRequestSchema='production-request/v3',generationSchema='production-generation/v1',currentGenerationSchema='production-generation/v2',generationStopSchema='production-generation-stop/v1',handoffSchema='production-handoff/v1',cancellationSchema='production-cancellation/v1';
+export const isProductionRequestIntent=p=>[requestSchema,generatedRequestSchema,currentRequestSchema].includes(p?.schema);
+// Syntax is frozen by trusted acceptance, never selected by a client payload.
+export const productionValidationOptions=request=>({legacyEpisodeHeadings:request.schema!==currentRequestSchema});
+export const isProductionGenerationIntent=p=>[generationSchema,currentGenerationSchema].includes(p?.schema);
+export const productionConversionSchema=p=>p.schema===generationSchema?'production-conversion/v1':'production-conversion/v2';
 export const productionGenerationPlanId=id=>creatorCommandId(id,'generation-plan');
 export const productionGenerationSaveId=id=>creatorCommandId(id,'generation-save');
 export function productionObjectName(value,limit=500){let out='';for(const point of value){if(out.length+point.length>limit)break;out+=point;}return out;}
@@ -39,7 +43,7 @@ export function validateProductionCommand(c){
  if(Buffer.byteLength(canonical(c.payload))>4*1024*1024)fail('PRODUCTION_REQUEST_TOO_LARGE');return hash(canonical(c));
 }
 export function validateProductionQuery(q){exact(q,['projectId','type','branchId']);id(q.projectId);id(q.branchId);}
-export function queryProduction(db,q){return db.prepare('SELECT r.*, e.sequence FROM creation_requests r JOIN events e ON e.command_id=r.id WHERE r.branch_id=? ORDER BY e.sequence').all(q.branchId).flatMap(r=>{const intent=JSON.parse(r.intent);return [requestSchema,generatedRequestSchema,handoffSchema,cancellationSchema,generationSchema,generationStopSchema,'production-generation-block/v1'].includes(intent.schema)?[{requestId:r.id,branchId:r.branch_id,actorId:r.actor_id,intent}]:[];});}
+export function queryProduction(db,q){return db.prepare('SELECT r.*, e.sequence FROM creation_requests r JOIN events e ON e.command_id=r.id WHERE r.branch_id=? ORDER BY e.sequence').all(q.branchId).flatMap(r=>{const intent=JSON.parse(r.intent);return [requestSchema,generatedRequestSchema,currentRequestSchema,handoffSchema,cancellationSchema,generationSchema,currentGenerationSchema,generationStopSchema,'production-generation-block/v1'].includes(intent.schema)?[{requestId:r.id,branchId:r.branch_id,actorId:r.actor_id,intent}]:[];});}
 function records(db,branchId){return queryProduction(db,{branchId});}
 const cancellation=(rows,requestId)=>{const generationId=rows.find(r=>r.requestId===requestId)?.intent.generationId;return rows.find(r=>r.intent.schema===cancellationSchema&&r.intent.requestId===requestId||generationId&&r.intent.schema===generationStopSchema&&r.intent.generationId===generationId);};
 const versions=(rows,handoffId)=>rows.filter(r=>r.intent.schema===handoffSchema&&r.intent.handoffId===handoffId).map(r=>r.intent);
@@ -85,25 +89,26 @@ function validateClosure(a,m,projectId,request){
   for(const c of s.cues){const cue=av.cues.find(x=>x.cueId===c.cueId);if(!cue||cue.kind!==c.kind||canonical(cue.shotIds)!==canonical([s.shotId])||canonical(cue.voice)!==canonical(c.voiceKey?refs.get(c.voiceKey):null))bad();if(c.start===null){if(cue.source!==null)bad();}else if(cue.source?.shotId!==s.shotId||cue.source.start!==c.start||cue.source.end!==c.end)bad();}
   for(const r of s.requirements){const req=av.requirements.find(x=>x.requirementId===r.requirementId),cue=r.cueKey===null?null:s.cues.find(c=>r.cueKey===c.key);if(!req||req.medium!==r.medium||req.targetType!==(cue?'cue':'shot')||req.targetId!==(cue?cue.cueId:s.shotId)||canonical(req.references)!==canonical(wanted))bad();}
  }
- if(a.content){const draft=productionDraftFromMetadata(m,p=>plans.get(p.sourceKey));validateProductionDraft(sources,draft);const submitted=structuredClone(request.draft);submitted.entities=submitted.entities.map(e=>({...e,reference:refs.get(e.key)}));submitted.diagnostics=[];if(canonical(submitted)!==canonical(draft))bad();}
+ if(a.content){const draft=productionDraftFromMetadata(m,p=>plans.get(p.sourceKey));validateProductionDraft(sources,draft,productionValidationOptions(request));const submitted=structuredClone(request.draft);submitted.entities=submitted.entities.map(e=>({...e,reference:refs.get(e.key)}));submitted.diagnostics=[];if(canonical(submitted)!==canonical(draft))bad();}
 }
 export function executeProduction(db,c,author){
  if(!author)fail('TRUSTED_HUMAN_EDIT_REQUIRED');const p=c.payload,a=dbAccess(db),all=records(db,p.branchId);
  if(!db.prepare('SELECT id FROM branches WHERE id=?').get(p.branchId))fail('BRANCH_NOT_FOUND');
  if(c.type==='recordProductionGeneration')return recordGeneration(db,c,author,all,a);
- if(c.type==='recordProductionGenerationStop'){const g=all.find(r=>r.requestId===p.generationId&&r.intent.schema===generationSchema);if(!g)fail('PRODUCTION_GENERATION_NOT_FOUND');if(g.actorId!==author.actorId)fail('ACTION_NOT_ALLOWED');if(all.some(r=>r.intent.schema===handoffSchema&&r.intent.requestId===productionGenerationSaveId(p.generationId)))fail('PRODUCTION_OPERATION_COMPLETE');const intent={schema:generationStopSchema,...p};db.prepare('INSERT INTO creation_requests VALUES (?,?,?,?)').run(c.commandId,p.branchId,author.actorId,canonical(intent));return {requestId:c.commandId,generationId:p.generationId,status:'stopped'};}
+ if(c.type==='recordProductionGenerationStop'){const g=all.find(r=>r.requestId===p.generationId&&isProductionGenerationIntent(r.intent));if(!g)fail('PRODUCTION_GENERATION_NOT_FOUND');if(g.actorId!==author.actorId)fail('ACTION_NOT_ALLOWED');if(all.some(r=>r.intent.schema===handoffSchema&&r.intent.requestId===productionGenerationSaveId(p.generationId)))fail('PRODUCTION_OPERATION_COMPLETE');const intent={schema:generationStopSchema,...p};db.prepare('INSERT INTO creation_requests VALUES (?,?,?,?)').run(c.commandId,p.branchId,author.actorId,canonical(intent));return {requestId:c.commandId,generationId:p.generationId,status:'stopped'};}
  if(c.type==='recordProductionRequest'){
   const history=versions(all,p.handoffId),previous=history.at(-1);if((previous?.version??0)!==p.expectedVersion)fail('PRODUCTION_VERSION_CONFLICT');
   const outstanding=all.find(r=>isProductionRequestIntent(r.intent)&&r.intent.handoffId===p.handoffId&&!cancellation(all,r.requestId)&&!all.some(x=>x.intent.schema===handoffSchema&&x.intent.requestId===r.requestId));if(outstanding)fail('PRODUCTION_OPERATION_PENDING',{commandId:outstanding.requestId});
   if(productionPreviewHash(c.projectId,p.branchId,p.draft.sources)!==p.previewHash)fail('PRODUCTION_PREVIEW_CHANGED');
-  const sources=sourceTexts(a,p.draft.sources,c.projectId);validateProductionDraft(sources,p.draft);
+  const generation=p.generationId?all.find(r=>r.requestId===p.generationId&&isProductionGenerationIntent(r.intent)):null,acceptedSchema=generation?.intent.schema===generationSchema?generatedRequestSchema:currentRequestSchema;
   if(p.generationId){const generated=productionGenerationAuthority(db,p.generationId,author.actorId);if(c.commandId!==productionGenerationSaveId(p.generationId)||canonical(generated.draft)!==canonical(p.draft))fail('PRODUCTION_GENERATION_RESULT_MISMATCH');}
+  const sources=sourceTexts(a,p.draft.sources,c.projectId);validateProductionDraft(sources,p.draft,productionValidationOptions({schema:acceptedSchema}));
   if(previous){if(canonical(previous.sources)!==canonical(p.draft.sources))fail('PRODUCTION_SOURCE_CHANGED');}else if(!p.generationId)assertCurrent(db,p.draft.sources);
   // Resolve supplied mappings before any child writes. Matching a name is never
   // authority to reuse an existing character/location/voice.
   for(const e of p.draft.entities)if(e.reference){const o=a.object(e.reference.objectId),r=a.revision(e.reference.revisionId);if(o?.kind!==e.kind||o.project_id!==c.projectId||r?.object_id!==o.id||r.content_hash!==e.reference.contentHash)fail('PRODUCTION_REFERENCE_MISMATCH');if(e.kind==='VoiceProfile'&&e.parentKey&&o.parent_id!==p.draft.entities.find(x=>x.key===e.parentKey)?.reference?.objectId)fail('PRODUCTION_REFERENCE_PARENT_MISMATCH');}
   const capture=captureFor(previous,objectId=>db.prepare('SELECT head FROM branch_objects WHERE branch_id=? AND object_id=?').get(p.branchId,objectId)?.head??null);
-  const intent=canonical({schema:p.generationId?generatedRequestSchema:requestSchema,...p,capture});db.prepare('INSERT INTO creation_requests VALUES (?,?,?,?)').run(c.commandId,p.branchId,author.actorId,intent);return {requestId:c.commandId,handoffId:p.handoffId,version:p.expectedVersion+1};
+  const intent=canonical({schema:acceptedSchema,...p,capture});db.prepare('INSERT INTO creation_requests VALUES (?,?,?,?)').run(c.commandId,p.branchId,author.actorId,intent);return {requestId:c.commandId,handoffId:p.handoffId,version:p.expectedVersion+1};
  }
  if(c.type==='recordProductionCancellation'){
   const request=all.find(r=>r.requestId===p.requestId&&isProductionRequestIntent(r.intent));if(!request)fail('PRODUCTION_REQUEST_NOT_FOUND');if(request.actorId!==author.actorId)fail('ACTION_NOT_ALLOWED');
@@ -116,7 +121,7 @@ export function executeProduction(db,c,author){
  db.prepare('INSERT INTO creation_requests VALUES (?,?,?,?)').run(c.commandId,p.branchId,author.actorId,canonical(m));return {requestId:c.commandId,handoffId:m.handoffId,version:m.version};
 }
 export function validateProductionFacts(rows,projectId,content){
- const requests=(rows.creation_requests??[]).map(r=>({...r,intent:JSON.parse(r.intent)})),typed=requests.filter(r=>[requestSchema,generatedRequestSchema,handoffSchema,cancellationSchema,generationSchema,generationStopSchema].includes(r.intent.schema)),a={object:x=>rows.objects.find(o=>o.id===x),revision:x=>rows.revisions.find(r=>r.id===x),content,direction:s=>(rows.creative_directions??[]).some(d=>d.branch_id===s.branchId&&d.object_id===s.documentId&&d.source_revision_id===s.revisionId),shot:x=>{const r=rows.shot_sources?.find(s=>s.object_id===x);return r&&JSON.parse(r.payload);},plan:x=>rows.av_documents?.find(p=>p.object_id===x),binding:x=>{const r=rows.creation_plan_bindings?.find(b=>b.id===x);return r&&{bindingId:r.id,...JSON.parse(r.payload)};}};
+ const requests=(rows.creation_requests??[]).map(r=>({...r,intent:JSON.parse(r.intent)})),typed=requests.filter(r=>[requestSchema,generatedRequestSchema,currentRequestSchema,handoffSchema,cancellationSchema,generationSchema,currentGenerationSchema,generationStopSchema].includes(r.intent.schema)),a={object:x=>rows.objects.find(o=>o.id===x),revision:x=>rows.revisions.find(r=>r.id===x),content,direction:s=>(rows.creative_directions??[]).some(d=>d.branch_id===s.branchId&&d.object_id===s.documentId&&d.source_revision_id===s.revisionId),shot:x=>{const r=rows.shot_sources?.find(s=>s.object_id===x);return r&&JSON.parse(r.payload);},plan:x=>rows.av_documents?.find(p=>p.object_id===x),binding:x=>{const r=rows.creation_plan_bindings?.find(b=>b.id===x);return r&&{bindingId:r.id,...JSON.parse(r.payload)};}};
  const order=id=>rows.events.find(e=>e.command_id===id)?.sequence,earlier=(r,boundary)=>order(r.id)<boundary,stopped=(requestId,boundary=Infinity)=>{const generationId=typed.find(r=>r.id===requestId)?.intent.generationId;return typed.some(r=>earlier(r,boundary)&&(r.intent.schema===cancellationSchema&&r.intent.requestId===requestId||generationId&&r.intent.schema===generationStopSchema&&r.intent.generationId===generationId));};
  const priorVersion=(handoffId,boundary)=>typed.filter(v=>v.intent.schema===handoffSchema&&v.intent.handoffId===handoffId&&earlier(v,boundary)).sort((a,b)=>order(a.id)-order(b.id)).at(-1)?.intent;
  const headBefore=(objectId,branchId,boundary)=>{
@@ -124,11 +129,12 @@ export function validateProductionFacts(rows,projectId,content){
   for(const event of [...rows.events].filter(e=>e.sequence<boundary&&writers.has(e.type)).sort((a,b)=>a.sequence-b.sequence)){const result=JSON.parse(event.result),r=a.revision(result.revisionId);if(r?.object_id===objectId&&r.branch_id===branchId)head=r.id;}
   return head;
  };
- for(const r of typed){const p=r.intent,type=isProductionRequestIntent(p)?'recordProductionRequest':p.schema===handoffSchema?'recordProductionHandoff':p.schema===generationSchema?'recordProductionGeneration':p.schema===generationStopSchema?'recordProductionGenerationStop':'recordProductionCancellation',event=rows.events.find(e=>e.command_id===r.id&&e.type===type),boundary=order(r.id);if(!event||p.branchId!==r.branch_id||JSON.parse(event.result).requestId!==r.id||!rows.review_members.some(m=>m.actor_id===r.actor_id))bad();
-  if(p.schema===generationSchema){validateGenerationRequest(p,projectId,r.id,true);sourceTexts(a,p.sources,projectId);continue;}
-  if(p.schema===generationStopSchema){exact(p,['schema','branchId','generationId','reason']);name(p.reason);const g=typed.find(x=>x.id===p.generationId&&x.intent.schema===generationSchema);if(!g||g.actor_id!==r.actor_id||order(g.id)>=boundary||g.branch_id!==r.branch_id||typed.some(x=>x.intent.schema===handoffSchema&&x.intent.requestId===productionGenerationSaveId(g.id)&&earlier(x,boundary)))bad();continue;}
-  if(isProductionRequestIntent(p)){const {schema,capture,...payload}=p;validateProductionCommand({projectId,commandId:r.id,type,expectedVersion:null,payload});sourceTexts(a,p.draft.sources,projectId);if(content)validateProductionDraft(sourceTexts(a,p.draft.sources,projectId),p.draft);if(p.previewHash!==productionPreviewHash(projectId,p.branchId,p.draft.sources))bad();const before=priorVersion(p.handoffId,boundary);if((before?.version??0)!==p.expectedVersion)bad();validateCapture(p,before,objectId=>headBefore(objectId,p.branchId,boundary));
-   if(p.generationId){const g=typed.find(x=>x.id===p.generationId&&x.intent.schema===generationSchema);if(!g||g.actor_id!==r.actor_id||order(g.id)>=boundary||typed.some(x=>x.intent.schema===generationStopSchema&&x.intent.generationId===g.id&&earlier(x,boundary)))bad();validateGenerationOutputFacts(rows,g,projectId,content,p.draft,boundary);}
+ for(const r of typed){const p=r.intent,type=isProductionRequestIntent(p)?'recordProductionRequest':p.schema===handoffSchema?'recordProductionHandoff':isProductionGenerationIntent(p)?'recordProductionGeneration':p.schema===generationStopSchema?'recordProductionGenerationStop':'recordProductionCancellation',event=rows.events.find(e=>e.command_id===r.id&&e.type===type),boundary=order(r.id);if(!event||p.branchId!==r.branch_id||JSON.parse(event.result).requestId!==r.id||!rows.review_members.some(m=>m.actor_id===r.actor_id))bad();
+  if(isProductionGenerationIntent(p)){validateGenerationRequest(p,projectId,r.id,true);sourceTexts(a,p.sources,projectId);continue;}
+  if(p.schema===generationStopSchema){exact(p,['schema','branchId','generationId','reason']);name(p.reason);const g=typed.find(x=>x.id===p.generationId&&isProductionGenerationIntent(x.intent));if(!g||g.actor_id!==r.actor_id||order(g.id)>=boundary||g.branch_id!==r.branch_id||typed.some(x=>x.intent.schema===handoffSchema&&x.intent.requestId===productionGenerationSaveId(g.id)&&earlier(x,boundary)))bad();continue;}
+  if(isProductionRequestIntent(p)){const {schema,capture,...payload}=p;validateProductionCommand({projectId,commandId:r.id,type,expectedVersion:null,payload});sourceTexts(a,p.draft.sources,projectId);if(content)validateProductionDraft(sourceTexts(a,p.draft.sources,projectId),p.draft,productionValidationOptions(p));if(p.previewHash!==productionPreviewHash(projectId,p.branchId,p.draft.sources))bad();const before=priorVersion(p.handoffId,boundary);if((before?.version??0)!==p.expectedVersion)bad();validateCapture(p,before,objectId=>headBefore(objectId,p.branchId,boundary));
+   if(p.schema===generatedRequestSchema&&!p.generationId||p.schema===requestSchema&&p.generationId)bad();
+   if(p.generationId){const g=typed.find(x=>x.id===p.generationId&&isProductionGenerationIntent(x.intent));if(!g||g.actor_id!==r.actor_id||order(g.id)>=boundary||typed.some(x=>x.intent.schema===generationStopSchema&&x.intent.generationId===g.id&&earlier(x,boundary)))bad();if((g.intent.schema===generationSchema)!==(p.schema===generatedRequestSchema))bad();validateGenerationOutputFacts(rows,g,projectId,content,p.draft,boundary);}
    const active=typed.some(x=>isProductionRequestIntent(x.intent)&&x.intent.handoffId===p.handoffId&&earlier(x,boundary)&&!stopped(x.id,boundary)&&!typed.some(done=>done.intent.schema===handoffSchema&&done.intent.requestId===x.id&&earlier(done,boundary)));if(active)bad();continue;
   }
   const prepared=typed.find(x=>x.id===p.requestId&&isProductionRequestIntent(x.intent));if(!prepared||prepared.actor_id!==r.actor_id||order(prepared.id)>=boundary||prepared.branch_id!==r.branch_id)bad();
@@ -140,7 +146,7 @@ export function validateProductionFacts(rows,projectId,content){
 }
 
 function validateGenerationRequest(p,projectId,commandId,record=false){
- exact(p,[...(record?['schema']:[]),'branchId','request','sources','pieces','previous']);if(record&&p.schema!==generationSchema)bad();id(p.branchId);
+ exact(p,[...(record?['schema']:[]),'branchId','request','sources','pieces','previous']);if(record&&!isProductionGenerationIntent(p))bad();id(p.branchId);
  const r=p.request;keys(r,['projectId','commandId','title','instruction','sources','selection','maxCalls','expiresAt','repair'],['projectId','commandId','title','instruction','selection','maxCalls','expiresAt'],'INVALID_PRODUCTION_GENERATION');
  if(r.projectId!==projectId||r.commandId!==commandId||typeof r.instruction!=='string'||!r.instruction.trim()||Buffer.byteLength(r.instruction)>8192||!Number.isSafeInteger(r.maxCalls)||r.maxCalls<1||r.maxCalls>1000||r.expiresAt!==null&&(!Number.isSafeInteger(r.expiresAt)||r.expiresAt<1))bad();name(r.title);
  if(!Array.isArray(p.sources)||!p.sources.length||p.sources.length>30||new Set(p.sources.map(s=>s.documentId)).size!==p.sources.length||!Array.isArray(p.pieces)||!p.pieces.length||p.sources.length+p.pieces.length>100||new Set(p.pieces.map(p=>p.id)).size!==p.pieces.length)bad();
@@ -152,7 +158,7 @@ function recordGeneration(db,c,author,all,a){
  const p=c.payload;sourceTexts(a,p.sources,c.projectId);
  if(p.previous){const previous=versions(all,p.previous.handoffId).at(-1);if(previous?.version!==p.previous.version||canonical(previous.sources)!==canonical(p.sources))fail('PRODUCTION_VERSION_CONFLICT');for(const piece of p.pieces){const shot=previous.shots.find(s=>s.key===piece.shotKey);if(!shot||shot.sourceKey!==piece.source.key||shot.start!==piece.source.start||shot.end!==piece.source.end)fail('PRODUCTION_REPAIR_SCOPE');}}
  else assertCurrent(db,p.sources);
- const intent={schema:generationSchema,...p};db.prepare('INSERT INTO creation_requests VALUES (?,?,?,?)').run(c.commandId,p.branchId,author.actorId,canonical(intent));return {requestId:c.commandId,planId:productionGenerationPlanId(c.commandId)};
+ const intent={schema:currentGenerationSchema,...p};db.prepare('INSERT INTO creation_requests VALUES (?,?,?,?)').run(c.commandId,p.branchId,author.actorId,canonical(intent));return {requestId:c.commandId,planId:productionGenerationPlanId(c.commandId)};
 }
 function generationRows(db){const names=['creation_requests','creation_plan_versions','creation_plan_bindings','creation_plan_executions','agent_candidates','production_authorizations','execution_runs','revisions','av_documents','objects','branches','events'];return Object.fromEntries(names.map(t=>[t,db.prepare('SELECT * FROM '+t).all()]));}
 function generationOutput(rows,g,projectId,content,{required=true,live=false,before=Infinity}={}){
@@ -167,7 +173,7 @@ function generationOutput(rows,g,projectId,content,{required=true,live=false,bef
  const currentBinding=targetId=>rows.creation_plan_bindings.filter(b=>b.plan_id===planId&&b.target_id===targetId).sort((a,b)=>(order(a.id)??0)-(order(b.id)??0)).at(-1);
  for(const s of intent.sources){const t=definition.targets.find(t=>t.id==='basis-'+s.key);if(!t||t.role!=='basis'||t.objectId!==s.documentId||t.branchId!==s.branchId||t.episodeId!==s.episodeId||t.output)bad();const b=rows.creation_plan_bindings.find(b=>b.id===creatorCommandId(g.id,'basis-'+s.key)),p=b&&JSON.parse(b.payload);if(p&&(b.plan_id!==planId||b.plan_version_id!==v.id||b.target_id!==t.id||p.actorId!==g.actor_id||p.origin!=='human'||p.objectId!==s.documentId||p.revisionId!==s.revisionId||p.contentHash!==s.contentHash||!(order(b.id)>order(v.id)&&order(b.id)<before)))bad();if((required||start)&&!p)fail('PRODUCTION_GENERATION_INCOMPLETE');if(live&&b&&currentBinding(t.id)?.id!==b.id)fail('CONTROL_NOT_CURRENT');}
  const pieces=[],authorities=[];
- for(const piece of intent.pieces){const t=targets.find(t=>t.id===piece.id),op={schema:'production-conversion/v1',kind:'production',sourceId:piece.sourceId,title:intent.request.title,source:piece.source};if(!t||canonical(t.operation)!==canonical(op)||canonical(t.dependsOn)!==canonical([piece.sourceId])||canonical(t.context)!==canonical([{targetId:piece.sourceId,kind:'range',start:piece.source.start,length:piece.source.end-piece.source.start}]))bad();
+ for(const piece of intent.pieces){const t=targets.find(t=>t.id===piece.id),op={schema:productionConversionSchema(intent),kind:'production',sourceId:piece.sourceId,title:intent.request.title,source:piece.source};if(!t||canonical(t.operation)!==canonical(op)||canonical(t.dependsOn)!==canonical([piece.sourceId])||canonical(t.context)!==canonical([{targetId:piece.sourceId,kind:'range',start:piece.source.start,length:piece.source.end-piece.source.start}]))bad();
   const b=rows.creation_plan_bindings.find(b=>b.id===creatorCommandId(authorizationId,'bind-'+t.id)),binding=b&&JSON.parse(b.payload);if(!binding){if(required)fail('PRODUCTION_GENERATION_INCOMPLETE');continue;}
   if(b.plan_id!==planId||b.plan_version_id!==v.id||b.target_id!==t.id||binding.actorId!==g.actor_id||!(order(b.id)>order(v.id)&&order(b.id)<before))bad();if(live&&currentBinding(t.id)?.id!==b.id)fail('CONTROL_NOT_CURRENT');
   const candidateRow=rows.agent_candidates.find(c=>c.id===binding.candidateId),candidate=candidateRow&&JSON.parse(candidateRow.payload),a=rows.production_authorizations.find(a=>a.id===binding.authorizationId),authorization=a&&JSON.parse(a.payload);
@@ -179,13 +185,13 @@ function generationOutput(rows,g,projectId,content,{required=true,live=false,bef
  const draft=combineProductionDrafts({title:intent.request.title,sources:intent.sources,pieces,previous,shotKeys:intent.request.repair?.shotKeys??[]});return {draft,authorities};
 }
 export function productionGenerationAuthority(db,generationId,actorId){
- const rows=generationRows(db),g=rows.creation_requests.find(r=>r.id===generationId&&JSON.parse(r.intent).schema===generationSchema);if(!g)fail('PRODUCTION_GENERATION_NOT_FOUND');if(g.actor_id!==actorId)fail('ACTION_NOT_ALLOWED');
+ const rows=generationRows(db),g=rows.creation_requests.find(r=>r.id===generationId&&isProductionGenerationIntent(JSON.parse(r.intent)));if(!g)fail('PRODUCTION_GENERATION_NOT_FOUND');if(g.actor_id!==actorId)fail('ACTION_NOT_ALLOWED');
  if(rows.creation_requests.some(r=>{const p=JSON.parse(r.intent);return p.schema===generationStopSchema&&p.generationId===generationId;}))fail('PRODUCTION_GENERATION_STOPPED');return generationOutput(rows,g,db.prepare('SELECT id FROM projects').get().id,h=>readContent(db,h),{live:true});
 }
 function validateGenerationOutputFacts(rows,g,projectId,content,draft,before){const value=generationOutput(rows,g,projectId,content,{before});if(value.draft&&canonical(value.draft)!==canonical(draft))bad();}
 function validateGenerationClosures(rows,projectId,content){
  const records=(rows.creation_requests??[]).map(r=>({...r,intent:JSON.parse(r.intent)})),sequence=id=>rows.events.find(e=>e.command_id===id)?.sequence;
- for(const g of records.filter(r=>r.intent.schema===generationSchema)){
+ for(const g of records.filter(r=>isProductionGenerationIntent(r.intent))){
   const p=g.intent;validateGenerationRequest(p,projectId,g.id,true);if(p.previous){const m=records.find(r=>r.intent.schema===handoffSchema&&r.intent.handoffId===p.previous.handoffId&&r.intent.version===p.previous.version);if(!m||sequence(m.id)>=sequence(g.id)||canonical(m.intent.sources)!==canonical(p.sources))bad();for(const piece of p.pieces){const shot=m.intent.shots.find(s=>s.key===piece.shotKey);if(!shot||piece.source.key!==shot.sourceKey||piece.source.start!==shot.start||piece.source.end!==shot.end)bad();}}
   generationOutput(rows,g,projectId,content,{required:false});
  }
@@ -195,6 +201,6 @@ function validateGenerationClosures(rows,projectId,content){
 // runtime resolution has not yet issued the original production allowance.
 export function assertProductionGenerationActive(db,planVersionId){
  const v=db.prepare('SELECT plan_id FROM creation_plan_versions WHERE id=?').get(planVersionId);if(!v)return;
- const rs=db.prepare('SELECT id,intent FROM creation_requests').all().map(r=>({...r,intent:JSON.parse(r.intent)})),g=rs.find(r=>r.intent.schema===generationSchema&&productionGenerationPlanId(r.id)===v.plan_id);
+ const rs=db.prepare('SELECT id,intent FROM creation_requests').all().map(r=>({...r,intent:JSON.parse(r.intent)})),g=rs.find(r=>isProductionGenerationIntent(r.intent)&&productionGenerationPlanId(r.id)===v.plan_id);
  if(g&&rs.some(r=>r.intent.schema===generationStopSchema&&r.intent.generationId===g.id))fail('PRODUCTION_GENERATION_STOPPED');
 }

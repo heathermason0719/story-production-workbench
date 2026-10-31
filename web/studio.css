@@ -270,3 +270,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .studio-creation-dialog-status { position:sticky;top:0;z-index:1;height:42px;overflow:auto;margin:0;background:var(--bg-card); }
 
 .note-select-row { display:flex;align-items:flex-start;gap:6px; }.studio-notes-dialog .note-select-row > input { flex:none;width:16px;height:16px;margin:12px 0 0; }.note-select-row .note-row { flex:1;min-width:0; }
+
+/* Reply tools and return locations stay beside the content they describe. */
+.studio-reply-reference{padding:8px 10px;background:var(--bg-soft);border-left:3px solid var(--accent);font-size:12px;overflow-wrap:anywhere;display:flex;align-items:center;gap:8px}
+.studio-reply-reference[hidden]{display:none}.studio-reply-reference span{flex:1}.studio-message-note-tools{display:flex;gap:6px;flex-wrap:wrap}
+#notes-location-preview{white-space:pre-wrap;overflow-wrap:anywhere}#note-file-path{overflow-wrap:anywhere}
+#studio-source-location{max-height:120px;overflow:auto;font-size:13px;white-space:pre-wrap}.module-header{flex-wrap:wrap}
+.production-source-map-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--border)}.production-source-map-line>span{flex:1;min-width:180px}
+.production-capacity{font-size:13px;padding:8px;background:var(--bg-soft);overflow-wrap:anywhere}

@@ -1,0 +1,302 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/scripts",
+    "status": 200,
+    "response": {
+      "ok": true,
+      "data": [
+        {
+          "id": 1,
+          "title": "sample",
+          "description": null,
+          "cover_image_id": null,
+          "created_at": 1793422579701,
+          "last_active_at": 1793422579701,
+          "processing_status": null,
+          "processing_error": null,
+          "episode_count": 2,
+          "scene_count": 2,
+          "shot_count": 0,
+          "char_count": 3,
+          "scene_asset_count": 2,
+          "prop_count": 0,
+          "cover_path": null,
+          "usage_total_cost": 0.0,
+          "usage_total_tokens": 0
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/scenes/1/lines?script_id=1",
+    "status": 200,
+    "response": {
+      "ok": true,
+      "data": [
+        {
+          "id": 1,
+          "scene_id": 1,
+          "line_idx": 1,
+          "line_type": "action",
+          "speaker": null,
+          "state": null,
+          "content": "林晚把旧信放进左侧衣袋。沈舟递来铜钥匙。",
+          "used_by_shot_id": null,
+          "used_by_omni_shot_id": null,
+          "used_by_fcfe_shot_id": null,
+          "used_by_shot_label": null
+        },
+        {
+          "id": 2,
+          "scene_id": 1,
+          "line_idx": 2,
+          "line_type": "dialogue",
+          "speaker": "林晚",
+          "state": null,
+          "content": "等雨停了再走。",
+          "used_by_shot_id": null,
+          "used_by_omni_shot_id": null,
+          "used_by_fcfe_shot_id": null,
+          "used_by_shot_label": null
+        },
+        {
+          "id": 3,
+          "scene_id": 1,
+          "line_idx": 3,
+          "line_type": "dialogue",
+          "speaker": "沈舟",
+          "state": null,
+          "content": "这封信不能再等。",
+          "used_by_shot_id": null,
+          "used_by_omni_shot_id": null,
+          "used_by_fcfe_shot_id": null,
+          "used_by_shot_label": null
+        },
+        {
+          "id": 4,
+          "scene_id": 1,
+          "line_idx": 4,
+          "line_type": "dialogue",
+          "speaker": "音效",
+          "state": null,
+          "content": "三声钟响。",
+          "used_by_shot_id": null,
+          "used_by_omni_shot_id": null,
+          "used_by_fcfe_shot_id": null,
+          "used_by_shot_label": null
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/scenes/1/shots-from-lines?script_id=1",
+    "status": 200,
+    "response": {
+      "ok": true,
+      "data": {
+        "id": 1,
+        "scene_id": 1,
+        "shot_idx": 1,
+        "orig_shot_idx": 1,
+        "shot_type": null,
+        "duration": 5.0,
+        "subjects_json": null,
+        "location_ref": null,
+        "action": null,
+        "dialogue": null,
+        "narration": null,
+        "camera": null,
+        "notes": null,
+        "selected_image_id": null,
+        "selected_video_id": null,
+        "status": "pending",
+        "recap_text": null,
+        "recap_source_video_id": null,
+        "recap_is_auto": 0,
+        "fcfe_prompt": null,
+        "fcfe_first_frame_json": null,
+        "fcfe_last_frame_json": null,
+        "fcfe_refs_json": null,
+        "omni_refs_json": null,
+        "omni_prompt": null,
+        "mode": "omni",
+        "required_refs_json": null,
+        "video_ratio": null,
+        "video_resolution": null,
+        "lines": [
+          {
+            "line_id": 1,
+            "type": "action",
+            "speaker": null,
+            "state": null,
+            "content": "林晚把旧信放进左侧衣袋。沈舟递来铜钥匙。"
+          },
+          {
+            "line_id": 2,
+            "type": "dialogue",
+            "speaker": "林晚",
+            "state": null,
+            "content": "等雨停了再走。"
+          }
+        ],
+        "images": [],
+        "videos": [],
+        "prev_shot_last_frame": null,
+        "is_first_of_scene": true,
+        "recap_state": "no_prev",
+        "recap_empty": false,
+        "recap_stale": false,
+        "subjects": [
+          "林晚"
+        ],
+        "content_summary": "△林晚把旧信放进左侧衣袋。沈舟递来铜钥匙。\n林晚:等雨停了再走。"
+      }
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/shots/1?script_id=1",
+    "status": 200,
+    "response": {
+      "ok": true,
+      "data": {
+        "updated": 1
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/shots/1?script_id=1",
+    "status": 200,
+    "response": {
+      "ok": true,
+      "data": {
+        "id": 1,
+        "scene_id": 1,
+        "shot_idx": 1,
+        "orig_shot_idx": 1,
+        "shot_type": null,
+        "duration": 5.0,
+        "subjects_json": null,
+        "location_ref": null,
+        "action": null,
+        "dialogue": null,
+        "narration": null,
+        "camera": null,
+        "notes": null,
+        "selected_image_id": null,
+        "selected_video_id": null,
+        "status": "pending",
+        "recap_text": "仅本轮合成修改：雨夜递钥匙，不生成。",
+        "recap_source_video_id": null,
+        "recap_is_auto": 0,
+        "fcfe_prompt": null,
+        "fcfe_first_frame_json": null,
+        "fcfe_last_frame_json": null,
+        "fcfe_refs_json": null,
+        "omni_refs_json": null,
+        "omni_prompt": null,
+        "mode": "omni",
+        "required_refs_json": null,
+        "video_ratio": null,
+        "video_resolution": null,
+        "lines": [
+          {
+            "line_id": 1,
+            "type": "action",
+            "speaker": null,
+            "state": null,
+            "content": "林晚把旧信放进左侧衣袋。沈舟递来铜钥匙。"
+          },
+          {
+            "line_id": 2,
+            "type": "dialogue",
+            "speaker": "林晚",
+            "state": null,
+            "content": "等雨停了再走。"
+          }
+        ],
+        "images": [],
+        "videos": [],
+        "prev_shot_last_frame": null,
+        "is_first_of_scene": true,
+        "recap_state": "no_prev",
+        "recap_empty": false,
+        "recap_stale": false,
+        "subjects": [
+          "林晚"
+        ],
+        "content_summary": "△林晚把旧信放进左侧衣袋。沈舟递来铜钥匙。\n林晚:等雨停了再走。"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/scenes/1/shots-from-lines?script_id=1",
+    "status": 400,
+    "response": {
+      "detail": "行 #1「林晚把旧信放进左侧衣袋。沈舟递来铜钥匙。」已被本模式（omni）的其他镜头占用"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/episodes/2?script_id=1",
+    "status": 200,
+    "response": {
+      "ok": true,
+      "data": {
+        "id": 2,
+        "script_id": 1,
+        "ep_num": 2,
+        "orig_ep_num": 2,
+        "title": null,
+        "hook": null,
+        "raw_text": "【第2集】\n场景 2-1 修钟铺 晨 内\n△林晚把旧信放在柜台，沈舟打开钟盖。\n林晚：这一封，不等了。\n环境声：雨声渐弱。",
+        "scenes": [
+          {
+            "id": 2,
+            "episode_id": 2,
+            "scene_num": "2-1",
+            "location": "修钟铺",
+            "time_of_day": "晨",
+            "interior": "内",
+            "raw_text": "场景 2-1 修钟铺 晨 内\n△林晚把旧信放在柜台，沈舟打开钟盖。\n林晚：这一封，不等了。\n环境声：雨声渐弱。",
+            "shots": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/scripts",
+    "status": 200,
+    "response": {
+      "ok": true,
+      "data": [
+        {
+          "id": 1,
+          "title": "sample",
+          "description": null,
+          "cover_image_id": null,
+          "created_at": 1793422579701,
+          "last_active_at": 1793422579701,
+          "processing_status": null,
+          "processing_error": null,
+          "episode_count": 2,
+          "scene_count": 2,
+          "shot_count": 1,
+          "char_count": 3,
+          "scene_asset_count": 2,
+          "prop_count": 0,
+          "cover_path": null,
+          "usage_total_cost": 0.0,
+          "usage_total_tokens": 0
+        }
+      ]
+    }
+  }
+]

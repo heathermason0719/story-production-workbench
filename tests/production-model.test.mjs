@@ -5,7 +5,7 @@ import {realizeProductionModel,productionModelContract,validateProductionOperati
 import {productionSpeechOccurrences} from '../src/production-draft.mjs';
 
 export function modelFixture({text='林晚走进车站，沈舟收起雨伞。林晚轻声说：“等雨停了再走。”沈舟回答：“好。”',start=0,end=Array.from(text).length}={}){
- const objectId=newId(),revisionId=newId(),source={key:'source-1',documentId:objectId,documentVersion:1,revisionId,contentHash:hash(canonical({schema:'text/v1',text})),episodeId:null,branchId:newId(),name:'雨夜剧本',start,end},operation={schema:'production-conversion/v1',kind:'production',sourceId:'script-1',title:'雨夜镜头与声音',source};
+ const objectId=newId(),revisionId=newId(),source={key:'source-1',documentId:objectId,documentVersion:1,revisionId,contentHash:hash(canonical({schema:'text/v1',text})),episodeId:null,branchId:newId(),name:'雨夜剧本',start,end},operation={schema:'production-conversion/v2',kind:'production',sourceId:'script-1',title:'雨夜镜头与声音',source};
  const snapshot={materials:[{status:'included',source:{documentId:objectId,revisionId,contentHash:source.contentHash},representation:{type:'excerpt',start,length:end-start},text:Array.from(text).slice(start,end).join('')}]};
  const span=word=>{const n=Array.from(text.slice(0,text.indexOf(word))).length;return {start:n,end:n+Array.from(word).length};};
  const entity=(key,kind,name,parentKey=null)=>({key,kind,name,aliases:[],parentKey,sourceKey:source.key,...span(kind==='VoiceProfile'?(parentKey==='lin'?'林晚':'沈舟'):name),reference:null});
@@ -48,4 +48,10 @@ test('malformed model collection elements fail with a domain error before proper
  for(const mutate of [r=>r.shots=[null],r=>r.entities=[null],r=>r.scenes=[null],r=>r.adaptations=[null],r=>r.shots[0].cues=[null],r=>r.shots[0].requirements=[null],r=>r.shots[0].cues=null,r=>r.shots[0].entityKeys=null,r=>r.entities[0].aliases=null]){
   const f=modelFixture();mutate(f.result);assert.throws(()=>realizeProductionModel(f.operation,{schema:'text/v1',text:JSON.stringify(f.result)},f.snapshot,{source:()=>({objectId:f.source.documentId,revisionId:f.source.revisionId,contentHash:f.source.contentHash})}),e=>e.code==='PRODUCTION_MODEL_INVALID');
  }
+});
+
+test('conversion syntax is frozen: old v1 can replay its bracket heading, new v2 rejects the mismatched episode',()=>{
+ const f=modelFixture({text:'【第1集】\n林晚走进车站，沈舟收起雨伞。林晚轻声说：“等雨停了再走。”沈舟回答：“好。”'}),env={source:()=>({objectId:f.source.documentId,revisionId:f.source.revisionId,contentHash:f.source.contentHash})};
+ assert.throws(()=>realizeProductionModel(f.operation,f.raw,f.snapshot,env),/PRODUCTION_MODEL_COVERAGE/);
+ assert.equal(realizeProductionModel({...f.operation,schema:'production-conversion/v1'},f.raw,f.snapshot,env).result.draft.shots.length,2);
 });

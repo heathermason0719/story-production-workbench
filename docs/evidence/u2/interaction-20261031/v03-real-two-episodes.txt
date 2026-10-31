@@ -1,0 +1,65 @@
+- banner:
+  - button "← 项目列表"
+  - generic: 短剧工作台
+  - generic: 《sample》
+  - generic "后端版本号": v2.3.5.4
+  - generic: 真实 API
+  - generic "gpt-4o @ （官方）": LLM
+  - generic "@ （官方）": 图像
+  - generic "doubao-seedance-2-0-260128 @ https://ark.cn-beijing.volces.com/api/v3": 视频
+  - button "测试连通"
+  - button "📋 任务"
+  - button "💰 用量"
+  - button "🔑 API"
+  - button "📝 更新剧本"
+  - button "⚡ 设置"
+- main:
+  - navigation:
+    - generic: 角色库
+    - generic: 场景库
+    - generic: 道具库
+    - generic: 镜头·全能参考
+    - generic: 镜头·首尾帧
+    - generic: 导出
+  - generic: 共 3 个角色
+  - button "📐 图像默认前缀"
+  - button "⚙ 图像 API 参数"
+  - button "+ 添加角色"
+  - button "🧠 一键反推全部 prompt"
+  - button "⚡ 批量抽定妆照"
+  - button "🗑"
+  - generic: 林晚💬 2
+  - generic "点击编辑提示词": 现代都市短剧角色定妆照，全身正面，中性表情，纯色简洁背景。脸部清晰可识别，五官端正，光影柔和，无配饰干扰。竖屏 9:16，影楼级人像质感
+  - button "抽定妆照"
+  - button "加差分" [disabled]
+  - button "编辑"
+  - generic: ·
+  - button "上传"
+  - generic: ·
+  - button "⬆ 转资产" [disabled]
+  - generic: ·
+  - button "✂ 编辑" [disabled]
+  - button "🗑"
+  - generic: 沈舟💬 1
+  - generic "点击编辑提示词": 现代都市短剧角色定妆照，全身正面，中性表情，纯色简洁背景。脸部清晰可识别，五官端正，光影柔和，无配饰干扰。竖屏 9:16，影楼级人像质感
+  - button "抽定妆照"
+  - button "加差分" [disabled]
+  - button "编辑"
+  - generic: ·
+  - button "上传"
+  - generic: ·
+  - button "⬆ 转资产" [disabled]
+  - generic: ·
+  - button "✂ 编辑" [disabled]
+  - button "🗑"
+  - generic: 环境声💬 1
+  - generic "点击编辑提示词": 现代都市短剧角色定妆照，全身正面，中性表情，纯色简洁背景。脸部清晰可识别，五官端正，光影柔和，无配饰干扰。竖屏 9:16，影楼级人像质感
+  - button "抽定妆照"
+  - button "加差分" [disabled]
+  - button "编辑"
+  - generic: ·
+  - button "上传"
+  - generic: ·
+  - button "⬆ 转资产" [disabled]
+  - generic: ·
+  - button "✂ 编辑" [disabled]

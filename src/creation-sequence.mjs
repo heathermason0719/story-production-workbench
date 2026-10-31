@@ -7,7 +7,7 @@ export function organizeContinuity({p,scopes,basisTarget,create,episodeName}){
  let previous=null;
  for(const [i,episodeId]of scopes.entries()){
   const n=String(i+1),label=episodeName(episodeId),outline=n+'-outline',draft=n+'-draft',check=n+'-check',script=n+'-script',recheck=n+'-recheck',summary=n+'-summary',continuity=n+'-continuity',prior=previous?[previous.script,previous.summary,previous.continuity]:[],summaryPolicy=[{targetId:'basis',kind:'summary',summaryId:'basis-summary'},...(previous?[{targetId:previous.script,kind:'summary',summaryId:previous.summary}]:[])];
-  add(outline,'outline',episodeId,label+' · 分集大纲',['basis','basis-summary',...prior],null,summaryPolicy,false,p.existing.find(x=>x.episodeId===episodeId&&x.role==='outline'));
+  add(outline,'outline',episodeId,label+' · '+(episodeId?'分集大纲':'大纲'),['basis','basis-summary',...prior],null,summaryPolicy,false,p.existing.find(x=>x.episodeId===episodeId&&x.role==='outline'));
   add(draft,'draft',episodeId,label+' · 剧本初稿',[outline,'basis','basis-summary',...prior],null,[{targetId:'basis',kind:'excerpt',maxCodePoints:400},...(previous?[{targetId:previous.script,kind:'summary',summaryId:previous.summary}]:[])],false,p.existing.find(x=>x.episodeId===episodeId&&x.role==='script'));
   add(check,'check',episodeId,label+' · 连续性检查',[draft,'basis','basis-summary',...(previous?[previous.continuity]:[])],{kind:'check',sourceId:draft},[{targetId:'basis',kind:'summary',summaryId:'basis-summary'}]);
   add(script,'script',episodeId,label+' · 剧本',[draft,check,outline,'basis-summary',...(previous?[previous.continuity]:[])],{kind:'repair',sourceId:draft,checkId:check},[],true);targets.at(-1).completionChecks=[recheck];

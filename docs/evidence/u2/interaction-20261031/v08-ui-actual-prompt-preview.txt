@@ -1,0 +1,164 @@
+- banner:
+  - button "← 项目列表"
+  - generic: 短剧工作台
+  - generic: 《sample》
+  - generic "后端版本号": v2.3.5.4
+  - generic: 真实 API
+  - generic "gpt-4o @ （官方）": LLM
+  - generic "@ （官方）": 图像
+  - generic "doubao-seedance-2-0-260128 @ https://ark.cn-beijing.volces.com/api/v3": 视频
+  - button "测试连通"
+  - button "📋 任务"
+  - button "💰 用量"
+  - button "🔑 API"
+  - button "📝 更新剧本"
+  - button "⚡ 设置"
+- main:
+  - navigation:
+    - generic: 角色库
+    - generic: 场景库
+    - generic: 道具库
+    - generic: 镜头·全能参考
+    - generic: 镜头·首尾帧
+    - generic: 导出
+  - generic: 分集 (2)
+  - generic "按住拖拽调整集顺序": ⋮⋮
+  - generic: 第1集
+  - generic "原始集号": 原1
+  - generic: （未命名）
+  - generic "按住拖拽调整集顺序": ⋮⋮
+  - generic: 第2集
+  - generic "原始集号": 原2
+  - generic: （未命名）
+  - button "＋ 加集"
+  - heading "第 1 集 · （全能参考）" [level=2]
+  - button "⚡ 批量 ▾"
+  - generic: 场景 1-1
+  - generic: 老街
+  - generic: 老街 · 夜 · 外
+  - generic: 2 个镜头
+  - button "＋ 空镜头"
+  - generic "按住拖拽排序（场景内）": ⋮⋮
+  - checkbox
+  - text: "#1"
+  - generic "原始镜号": 原1
+  - generic: 5.0s
+  - generic: △林晚把旧信放进左侧衣袋。沈舟递来铜钥匙。 林晚:等雨停了再走。
+  - generic: 林晚
+  - generic "已生成视频"
+  - button "🗑"
+  - generic "按住拖拽排序（场景内）": ⋮⋮
+  - checkbox
+  - text: "#2"
+  - generic "原始镜号": 原2
+  - generic: 6.0s
+  - generic: 沈舟:这封信今晚就交给你。
+  - generic: 沈舟
+  - generic "已生成视频"
+  - button "🗑"
+  - generic: 时长 (秒)
+  - spinbutton: "6"
+  - generic: 📝 前情提要
+  - generic: 🔲 待生成（上一镜未抽视频→仅剧本分析）
+  - generic "上一镜没有尾帧图，无法分析画面（先给上一镜抽视频）。":
+    - checkbox "分析上一镜尾帧" [disabled]
+    - text: 分析上一镜尾帧
+  - button "🧠 智能生成"
+  - generic: （上一镜：场景1-1/1，未抽视频→仅剧本分析）
+  - textbox "前情提要（可留空）。智能生成会输出： 【上镜剧情】1-2 句剧情；【上一镜尾帧画面】3-6 条（无尾帧时不写）":
+    - /placeholder: "前情提要（可留空）。智能生成会输出：\n【上镜剧情】1-2 句剧情；【上一镜尾帧画面】3-6 条（无尾帧时不写）"
+  - generic: 剧本（拖拽 ⋮⋮ 排序，✏️ 自动保存）
+  - generic "按住拖拽排序":
+    - generic: ⋮⋮
+  - combobox:
+    - option "△ 动作"
+    - option "对白" [selected]
+  - textbox "说话人": 沈舟
+  - textbox "画外音/情绪"
+  - textbox: 这封信今晚就交给你。
+  - button "↩"
+  - button "+ 添加新行"
+  - generic: 素材引用（图片/视频/音频）
+  - generic: 加图片/视频/音频作为生成参考。0 张也可（纯文字）；多张按编号 @图片1、@视频1 等组合到 prompt。
+  - generic: 图片（0/8）
+  - button "+ 加图片"
+  - generic: 视频（0/2）
+  - button "+ 加视频"
+  - generic: 音频（0/3）
+  - button "+ 加音频"
+  - button "👁 预览提示词" [active]
+  - generic: ×
+  - spinbutton "一次抽几条（>1 时走批量队列，受任务并发上限限制）": "1"
+  - generic: 画幅
+  - combobox:
+    - option "9:16 竖屏" [selected]
+    - option "16:9 横屏"
+    - option "1:1 方形"
+  - generic "仅 Seedance 生效": 清晰度
+  - combobox:
+    - option "480P"
+    - option "720P" [selected]
+    - option "1080P"
+  - button "Seedance"
+  - button "可灵"
+  - button "万擎"
+  - generic: 🎬 即梦CLI
+  - generic: 会话
+  - combobox "发到哪个即梦会话(=网页左边的对话)。选「➕ 新建会话」开个新的;点🔄拉最新列表。一个项目用一个会话不串台。":
+    - option "默认对话" [selected]
+    - option "➕ 新建会话…"
+  - button "🔄"
+  - generic: 模型
+  - combobox:
+    - option "2.0 Fast VIP（快·稳·默认）" [selected]
+    - option "2.0 VIP（可 1080P）"
+    - option "2.0 Fast（非VIP·慢/易排队）"
+    - option "2.0（非VIP·慢/易排队）"
+  - generic: 画幅
+  - combobox:
+    - option "9:16 竖屏" [selected]
+    - option "16:9 横屏"
+    - option "1:1 方"
+    - option "3:4"
+    - option "4:3"
+    - option "21:9 宽"
+  - generic: 清晰度
+  - combobox:
+    - option "720P" [selected]
+  - generic: ×
+  - spinbutton "一次抽几条（>1 走批量队列，受任务并发上限限制）": "1"
+  - generic: 等待上限(小时)
+  - spinbutton "即梦排队可能很久。超过这个时长还没出片才判超时；超时后 submit_id 仍在，任务面板点「重试」可继续查结果（不重新发任务、不扣费）。": "2"
+  - button "🎬 即梦出片"
+  - generic: 🎞 视频抽卡 (0)
+  - generic: 暂无视频
+  - generic: 剧本原文
+  - generic: 场景 1-1
+  - generic: 老街
+  - generic: 老街 · 夜 · 外
+  - generic: 1 / 4 行未分配
+  - checkbox [disabled]
+  - generic: △
+  - generic: 林晚把旧信放进左侧衣袋。沈舟递来铜钥匙。
+  - generic: 用于镜头 1-1-1
+  - checkbox [disabled]
+  - generic: 林晚
+  - generic: 等雨停了再走。
+  - generic: 用于镜头 1-1-1
+  - checkbox [disabled]
+  - generic: 沈舟
+  - generic: 这封信不能再等。
+  - generic: 用于镜头 1-1-2
+  - checkbox
+  - generic: 音效
+  - generic: 三声钟响。
+- heading "🎬 视频 prompt 预览（全能参考）" [level=3]
+- generic: v2 五段拼装（⚠ 当前未选任何素材，无素材引用段）
+- generic: 素材引用（0 个）
+- generic: ⚠ 当前未选任何素材！实际生成时不会带任何角色/场景图，prompt 里也不会有「场景：@图片1」「出场人物」段。先回去选素材再点预览。
+- generic: 视频内容（来自行视图）
+- generic: 沈舟:这封信今晚就交给你。
+- generic: ✨ 实际提交给视频模型的完整 prompt
+- generic: 【分镜故事脚本】 【视频内容】： 沈舟:这封信今晚就交给你。
+- button "📋 复制完整 prompt"
+- button "关闭"

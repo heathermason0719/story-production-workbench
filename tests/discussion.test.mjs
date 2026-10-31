@@ -239,3 +239,22 @@ test('backup rejects snapshot text that disagrees with the referenced revision e
   db.exec('DROP TRIGGER immutable_discussion_turn_input');db.prepare('UPDATE discussion_turns SET snapshot=?,preparation_result=? WHERE id=?').run(canonical(snapshot),canonical(prepared),first.turn.turnId);db.exec(trigger);db.close();
   assert.throws(()=>createBackup({root:s.root,projectId:s.projectId,destination:bad}),/BACKUP_DISCUSSION_MISMATCH/);assert.equal(existsSync(bad),false);
 });
+
+test('reply reference freezes completed Markdown independently of later conversation and survives backup',t=>{
+ const s=fixture(t),host=s.core.discussionHost(),first=host.prepare(s.request(),s.session),text='**准确回复**\n\n铜钥匙递出。🌧️';finish(host,s,first,text);
+ const request=s.request({threadId:first.thread.threadId,expectedLastTurnId:first.turn.turnId,replyReference:{threadId:first.thread.threadId,turnId:first.turn.turnId}}),next=host.prepare(request,s.session);
+ assert.deepEqual(next.turn.snapshot.replyReference,{...request.replyReference,text,textHash:hash(text)});assert.equal(next.turn.snapshot.schema,'discussion-snapshot/v2');assert.deepEqual(next.turn.replyReference,request.replyReference);
+ finish(host,s,next,'后续不同回复');assert.deepEqual(host.prepare(request,s.session),{...next,replayed:true});
+ const backup=join(s.root,'quoted-backup'),destination=join(s.root,'quoted-restored');createBackup({root:s.root,projectId:s.projectId,destination:backup});restoreBackup({backup,destination});
+ const restored=new Core(destination,{members:s.members,confirm:async(_v,c)=>c}),session=restored.openReviewSession(s.projectId,s.members[0].actorId);assert.deepEqual(restored.discussionHost().read({...s.scope,threadId:first.thread.threadId},session),host.read({...s.scope,threadId:first.thread.threadId},s.session));
+});
+test('reply reference rejects another thread, another member, missing and unfinished replies',t=>{
+ const s=fixture(t),host=s.core.discussionHost(),a=host.prepare(s.request(),s.session),b=host.prepare(s.request(),s.session),foreign=host.prepare(s.request(),s.secondSession);finish(host,s,a);finish(host,s,b);
+ for(const reference of [{threadId:b.thread.threadId,turnId:b.turn.turnId},{threadId:foreign.thread.threadId,turnId:foreign.turn.turnId},{threadId:a.thread.threadId,turnId:newId()}])assert.throws(()=>host.prepare(s.request({threadId:a.thread.threadId,expectedLastTurnId:a.turn.turnId,replyReference:reference}),s.session),/DISCUSSION_REPLY_REFERENCE_INVALID/);
+ assert.throws(()=>host.prepare(s.request({replyReference:{threadId:a.thread.threadId,turnId:a.turn.turnId}}),s.session),/DISCUSSION_REPLY_REFERENCE_INVALID/);
+});
+test('backup rejects a locally rehashed reply quote which does not match its original completed turn',t=>{
+ const s=fixture(t),host=s.core.discussionHost(),first=host.prepare(s.request(),s.session);finish(host,s,first,'原回复');const second=host.prepare(s.request({threadId:first.thread.threadId,expectedLastTurnId:first.turn.turnId,replyReference:{threadId:first.thread.threadId,turnId:first.turn.turnId}}),s.session),db=s.db();
+ const row=db.prepare('SELECT snapshot,preparation_result FROM discussion_turns WHERE id=?').get(second.turn.turnId),snapshot=JSON.parse(row.snapshot),prepared=JSON.parse(row.preparation_result);snapshot.replyReference.text='篡改后的回复';snapshot.replyReference.textHash=hash(snapshot.replyReference.text);prepared.turn.snapshot=snapshot;
+ const trigger=db.prepare("SELECT sql FROM sqlite_master WHERE name='immutable_discussion_turn_input'").get().sql;db.exec('DROP TRIGGER immutable_discussion_turn_input');db.prepare('UPDATE discussion_turns SET snapshot=?,preparation_result=? WHERE id=?').run(canonical(snapshot),canonical(prepared),second.turn.turnId);db.exec(trigger);db.close();assert.throws(()=>createBackup({root:s.root,projectId:s.projectId,destination:join(s.root,'bad-quote')}),/BACKUP_DISCUSSION_MISMATCH/);
+});

@@ -38,7 +38,7 @@ export function createDiscussionService({core,runtime,start=startDiscussionCodex
       keys(p,[...base,'threadId'],[...base,'threadId']);id(p.threadId);const value=read(e,p);return {...value,turns:value.turns.map(observedView)};
     }
     if(method==='prepareDiscussion'){
-      allow(e);const fields=[...base,'commandId','threadId','expectedLastTurnId','selection','instruction','materials'];keys(p,fields,fields,'DISCUSSION_INVALID_REQUEST');
+      allow(e);const fields=[...base,'commandId','threadId','expectedLastTurnId','selection','instruction','materials'];keys(p,[...fields,'replyReference'],fields,'DISCUSSION_INVALID_REQUEST');
       const input={...p,branchId:e.branchId},replayed=host.replay(input,e.session);if(replayed)return replayed;
       configured();await runtime.resolve(p.selection);current(e,p);allow(e);return host.prepare(input,e.session);
     }

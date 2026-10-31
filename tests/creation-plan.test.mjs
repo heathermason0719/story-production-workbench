@@ -21,3 +21,7 @@ test('restoring multiple replacements and populated issue history preserves thei
  for(const [i,commandId]of ['ffffffff-ffff-4fff-8fff-fffffffffff6','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa7'].entries())run('answerCreationIssue',{issueId:issueIds[0],action:'defer',text:'第'+i+'次保留说明',revisionId:null,recheckId:null},commandId);
  const before=s.query('creationPlan',{planId}),backup=join(s.root,'ordered-backup');createBackup({root:s.root,projectId:s.projectId,destination:backup});const restored=restoreBackup({backup,destination:join(s.root,'ordered-restored')}),core=new Core(join(s.root,'ordered-restored'));const after=core.query({projectId:s.projectId,type:'creationPlan',planId});assert.deepEqual(after,before);assert.equal(after.bindings.at(-1).bindingId,ids.at(-1));assert.equal(after.issues[0].actions.at(-1).text,'第1次保留说明');
 });
+
+test('generic creation journal cannot forge new production syntax acceptance records',t=>{
+ const s=fixture(t);for(const schema of ['production-request/v3','production-generation/v2'])assert.throws(()=>s.core.executeHumanRevision(s.command('recordCreationRequest',{branchId:s.branch,intent:JSON.stringify({schema})}),s.session),/RESERVED_CREATION_REQUEST_SCHEMA/);
+});

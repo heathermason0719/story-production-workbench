@@ -1,0 +1,96 @@
+{
+  "sourceCopies": {
+    "W": {
+      "comparedFiles": 96,
+      "modifiedOriginalSourceCopies": []
+    },
+    "V": {
+      "comparedFiles": 33,
+      "modifiedOriginalSourceCopies": []
+    }
+  },
+  "syntheticDatabaseCounts": [
+    {
+      "episodes": 2,
+      "scenes": 2,
+      "shots": 2,
+      "script_lines": 7,
+      "provider_logs": 0,
+      "jobs": 0
+    }
+  ],
+  "realModelCalls": 0,
+  "realProviderCalls": 0,
+  "uiBlocker": "Native confirm accept/dismiss fails in background focus tool; W create-empty UI and V release-line UI remain unverified. W editing/notes and export failure UI independently operated after explicitly labeled API fixture.",
+  "backendRequests": "real-backend-requests.json",
+  "npmInstalledPackages": 111,
+  "pythonEnvironment": "Python3.13 isolated venv; python-freeze.txt",
+  "installedDisk": "npm80MiB + venv174MiB; imageio_ffmpeg73MiB included",
+  "downloadAndCacheIncrement": "not measured; no reliable before-cache baseline",
+  "portsAfterShutdown": {
+    "17431": false,
+    "17432": false,
+    "17433": false,
+    "49529": true
+  },
+  "tabCleanup": {
+    "7": "confirmed absent before continuation",
+    "8": "closed",
+    "9": "closed",
+    "newEditorTestTab": "closed",
+    "prototypeTab": "closed",
+    "ChromeConfirmTabs": [
+      "303089189",
+      "303089192",
+      "303089195"
+    ],
+    "ChromeConfirmTabsStatus": "confirmed absent after end-of-turn automatic cleanup; alternate.tabs.list returned []"
+  },
+  "browserContinuation": {
+    "IabOldTab7": "confirmed absent before restart",
+    "alternate": "Chrome extension background DOM",
+    "vUiLineToShot": "passed; new shot2",
+    "vUiEditAndEpisodeReturn": "passed; changed dialogue and6seconds",
+    "vUiPromptPreview": "passed; actual edited dialogue",
+    "WCreateEmpty": "blocked: actual native confirm detected, accept focus timeout; zero versions afterward",
+    "vReleaseLine": "pending native confirm; dismiss focus timeout",
+    "prototypeTools": "copy exact text, use as reference, save note passed with original app and synthetic runtime; real-scope save manuscript not operated",
+    "cleanupPendingTabs": [],
+    "permissionDenial": false,
+    "WEditorAndVersionNote": "passed via actual UI with labeled original-backend fixture; survived reload",
+    "WExportNoModel": "UI clicked once; stays submitting without reason; close/reopen restores controls, loses status; no model/export success",
+    "cleanupResolved": "automatic end-of-turn cleanup; confirmed empty next turn"
+  },
+  "realScreenshots": 16,
+  "finalPorts": {
+    "57151": false,
+    "4310": false,
+    "4311": false,
+    "4312": false,
+    "17431": false,
+    "17432": false,
+    "17433": false,
+    "49529": true
+  },
+  "finalSyntheticCounts": {
+    "episodes": 2,
+    "scenes": 2,
+    "shots": 2,
+    "script_lines": 7,
+    "provider_logs": 0,
+    "jobs": 0
+  },
+  "finalSourceComparison": [
+    {
+      "name": "W",
+      "compared": 96,
+      "modified": []
+    },
+    {
+      "name": "V",
+      "compared": 33,
+      "modified": []
+    }
+  ],
+  "productTrackedDiff": ""
+}

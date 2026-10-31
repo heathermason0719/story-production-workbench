@@ -15,8 +15,8 @@ const recoveryFiles=['docs/evidence/u2/recovery.mjs','docs/evidence/u2/restore.m
 const report={schema:'u2-recovery/v1',newModelCalls:0,source:{file:sourceFile,hash:hash(readFileSync(sourceFile))},recoverySha256:Object.fromEntries(recoveryFiles.map(file=>[file,hash(readFileSync(file))])),realQualificationRecovery:false,scenarios:[]};
 try{
   const source=JSON.parse(readFileSync(sourceFile));assert.equal(source.ok,true);assert.equal(source.targetUnchanged,true);
-  assert.ok(['u2-browser/v1','u2-qualification/v1'].includes(source.schema),'unsupported recovery source');
-  const qualification=source.schema==='u2-qualification/v1';
+  assert.ok(['u2-browser/v1','u2-qualification/v1','u2-interaction-browser/v1'].includes(source.schema),'unsupported recovery source');
+  const qualification=source.schema==='u2-qualification/v1',interaction=source.schema==='u2-interaction-browser/v1';if(interaction){assert.equal(source.gates.replyReferenceFrozen,true);assert.equal(source.realAccountReads,0);assert.deepEqual(source.works.map(w=>w.format),['short','serial']);}
   report.source.schema=source.schema;report.source.mode=qualification?source.mode:'synthetic';
   if(qualification){
     assert.ok(['synthetic','real'].includes(source.mode));assert.equal(source.realQualification,source.mode==='real');
@@ -46,6 +46,7 @@ try{
     }else{
       assert.equal(threads.length,2);assert.equal(threads.reduce((n,t)=>n+t.turns.length,0),3);
     }
+    if(interaction){const quoted=threads.flatMap(t=>t.turns.filter(turn=>turn.snapshot.replyReference).map(turn=>({thread:t,turn})));assert.ok(quoted.length>0);for(const {thread,turn}of quoted){const ref=turn.snapshot.replyReference,original=thread.turns.find(t=>t.turnId===ref.turnId);assert.equal(ref.threadId,thread.thread.threadId);assert.ok(original.sequence<turn.sequence);assert.equal(original.status,'completed');assert.equal(ref.text,original.assistantText);assert.equal(ref.textHash,hash(original.assistantText));}}
     const draft=core.queryForMember({projectId:work.projectId,type:'workspaceDocument',branchId:work.branchId,objectId:work.objectId},oldSession).directions.find(d=>d.branchId===work.branchId).draft;
     const directory=join(root,work.projectId),expected={...work,oldSession,threads,draft,deniedDirectories,policy:{actorIds:config.members.map(m=>m.actorId),projects:[config]},tables:facts(directory),blobs:contentBytes(directory)};
     const expectedFile=join(temporary,work.format+'.json');writeFileSync(expectedFile,JSON.stringify(expected),{flag:'wx',mode:0o600});

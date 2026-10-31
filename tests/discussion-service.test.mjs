@@ -110,3 +110,8 @@ test('discussion history uses the original prompt and turn count without changin
   assert.deepEqual((await s.service.invoke('readDiscussionState',scope,{...s.e,actorId:s.members[1].actorId,session:s.other})).threads,[]);
   assert.deepEqual(s.query('workspaceDocument',{branchId:s.branch,objectId:s.document.objectId}),before);assert.equal(s.counts().launches,1);
 });
+
+test('HTTP service preparation freezes an explicitly selected completed reply without dispatching it',async t=>{
+ const s=fixture(t),first=await s.service.invoke('prepareDiscussion',s.request,s.e),host=s.core.discussionHost(),key={projectId:s.projectId,threadId:first.thread.threadId,turnId:first.turn.turnId};host.claim(key);host.observe({...key,patch:{status:'completed',nativeTurnId:'synthetic-original',assistantText:'**递出钥匙**\n原回复的下一行。'}});
+ const next=await s.service.invoke('prepareDiscussion',{...s.request,commandId:newId(),threadId:first.thread.threadId,expectedLastTurnId:first.turn.turnId,replyReference:{threadId:first.thread.threadId,turnId:first.turn.turnId}},s.e);assert.equal(next.turn.snapshot.replyReference.text,'**递出钥匙**\n原回复的下一行。');assert.equal(s.counts().launches,0);
+});

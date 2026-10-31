@@ -1,3 +1,4 @@
+import {readLocation} from './navigation-state.js';
 import {versionName} from './studio-presentation.js';
 import {createWritingAdapter} from './writing-api.js';
 import {createWritingClient,uncertain} from './writing-client.js';
@@ -243,10 +244,12 @@ window.addEventListener('beforeunload',e=>{rememberLocation();if(dirty||saving){
 async function initialize(){
   const key=location.hash.slice(1);if(key){await api.connect(key);history.replaceState(null,'',location.pathname+location.search);}
   session=await invoke('inspectSession');$('member').textContent='创作者 · 本机成员';
-  const last=get('location');await loadProjects(last?.projectId);
-  if(project&&last?.objectId&&directory.documents.some(d=>d.objectId===last.objectId))await loadDocument(last.objectId,{direction:last.directionId,restore:true});
+  const last=get('location');let target=null,invalidTarget=false;
+  try{if(location.search){const params=new URLSearchParams(location.search);if([...params.keys()].some(k=>!['project','object','direction','revision'].includes(k)))throw Error('NAV_INVALID_LOCATION');target=readLocation(location.search,'/');}}catch{invalidTarget=true;message('旧版链接位置无效，请从作品列表重新选择。',true);}
+  if(target?.projectId){await loadProjects();if(!projects.some(p=>p.project.projectId===target.projectId)){invalidTarget=true;message('此作品不可进入，请重新选择。',true);}else{await openProject(target.projectId);if(target.objectId){if(!directory.documents.some(d=>d.objectId===target.objectId)){invalidTarget=true;message('这篇稿不可进入，可能已回收；请重新选择。',true);}else{const exact=await invoke('readDocument',{projectId:target.projectId,objectId:target.objectId});if(target.revisionId&&!exact.revisions.some(r=>r.revisionId===target.revisionId)||target.directionId&&!exact.directions.some(d=>d.branchId===target.directionId)){invalidTarget=true;message('原链接的版本或写法不可读，请重新选择准确稿件。',true);}else{await loadDocument(target.objectId,{direction:target.directionId,revision:target.revisionId});if(target.revisionId)showPane('compare');}}}}}
+  else if(!invalidTarget){await loadProjects(last?.projectId);if(project&&last?.objectId&&directory.documents.some(d=>d.objectId===last.objectId))await loadDocument(last.objectId,{direction:last.directionId,restore:true});}else await loadProjects();
   const pendingProject=get('request/project');if(pendingProject){const f=$('project-form');for(const [k,v]of Object.entries(pendingProject.input)){const input=f.elements.namedItem(k);if(input)input.value=v??'';}$('episode-name-label').hidden=pendingProject.input.format!=='serial';$('project-dialog').showModal();message('上次建作品的响应未确认；重新提交会续办原请求。');}
-  if(!project&&!pendingProject)message('本机作品库已打开，从一个故事想法开始。');document.body.dataset.ready='true';controls();
+  if(!project&&!pendingProject&&!invalidTarget)message('本机作品库已打开，从一个故事想法开始。');document.body.dataset.ready='true';controls();
 }
 controls();
 initialize().catch(error);

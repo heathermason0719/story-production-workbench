@@ -1,0 +1,151 @@
+- banner:
+  - button "🎬 编剧工作台"
+  - generic: 统一工作台
+  - generic: ·
+  - generic: 媒体合成验收 · 雨停以前
+  - generic: 作品级 · 不分集
+  - generic: 创作者
+  - button "服务设置"
+  - button "创作笔记"
+  - button "切换明暗主题": 🌙
+  - button "切换作品"
+  - link "写作间 ↗":
+    - /url: /write
+- main:
+  - navigation "作品模块":
+    - button "📊 概览"
+    - button "💡 创意与资料"
+    - button "🌍 设定与总纲"
+    - button "📋 分集大纲"
+    - button "📝 剧本"
+    - button "🎬 影视制作"
+    - button "🗂 素材"
+    - button "▶ 看片"
+  - button "📂 项目文件" [expanded]
+  - generic: 作品级 · 不分集
+  - button "↻ 重新读取"
+  - button "🎬 创作助手" [expanded]
+  - complementary:
+    - generic: 📂 项目文件
+    - button "收起项目文件": ‹
+    - generic: 阅读范围
+    - combobox "阅读范围":
+      - option "作品级 · 不分集" [selected]
+    - generic: 查找文档
+    - searchbox "查找文档"
+    - button "＋ 文稿"
+    - button "＋ 分集"
+    - button "整理"
+    - button "回收站"
+    - button "导入"
+    - navigation "文档树":
+      - generic: 💡 创意与资料
+      - button "📝 故事想法":
+        - generic: 📝
+        - generic: 故事想法
+      - generic: 📝 剧本
+      - button "📝 雨夜剧本":
+        - generic: 📝
+        - generic: 雨夜剧本
+      - generic: 🎬 影视制作
+      - button "📝 雨夜短片 · 媒体制作":
+        - generic: 📝
+        - generic: 雨夜短片 · 媒体制作
+      - generic "制作素材 · 1"
+  - separator "调整项目文件栏宽度"
+  - region "正文阅读区":
+    - region "媒体制作与素材审阅":
+      - heading "素材审阅" [level=1]
+      - paragraph: 看同一需求的候选，比较后再决定。
+      - button "服务设置"
+      - button "制作记录"
+      - button "工程日志"
+      - text: 制作方案
+      - combobox "制作方案":
+        - option "雨夜短片 · 媒体制作" [selected]
+      - text: 准确版本
+      - combobox "准确版本":
+        - option "保存版本 1 · 最新保存" [selected]
+      - text: 镜头或声音需求
+      - combobox "镜头或声音需求":
+        - option "图片 · 镜头 1 · 为本镜头准备画面参考" [selected]
+        - option "图片 · 镜头 2 · 为本镜头准备画面参考"
+        - option "视频 · 镜头 2 · 按本镜头画面与动作准备视频"
+        - option "声音 · 对白 · 等雨停了再走。 · 按照原文表达对白"
+        - option "图片 · 镜头 3 · 为本镜头准备画面参考"
+        - option "视频 · 镜头 3 · 按本镜头画面与动作准备视频"
+        - option "声音 · 对白 · 好。 · 按照原文表达对白"
+        - option "图片 · 镜头 4 · 为本镜头准备画面参考"
+        - option "视频 · 镜头 4 · 按本镜头画面与动作准备视频"
+        - option "声音 · 对白 · 等雨停了再走。 · 按照原文表达对白"
+        - option "图片 · 镜头 5 · 为本镜头准备画面参考"
+        - option "视频 · 镜头 5 · 按本镜头画面与动作准备视频"
+        - option "声音 · 环境声 · 细雨从车站屋檐落下，低于对白。 · 按此要求准备环境声"
+      - button "返回镜头准备"
+      - button "回到原镜头与声音"
+      - heading "为本镜头准备画面参考" [level=2]
+      - paragraph: 镜头 1
+      - button "追加导入"
+      - button "局部重做"
+      - button "重新读取候选"
+      - heading "已有候选 · 1" [level=3]
+      - article:
+        - generic: 本地导入
+        - heading "候选 1" [level=4]
+        - paragraph: 本次选用 · 尚未人审
+        - paragraph: 48 × 32
+        - button "正在查看" [pressed]
+        - button "加入比较"
+      - article:
+        - heading "正在查看" [level=3]
+        - paragraph: 本次选用 · 尚未人审
+        - paragraph
+        - img "所选准确图片候选"
+        - paragraph: 合成纯色 PNG，仅本地交互对照 · 许可：本轮本机生成合成测试字节
+        - generic "来源、准确输入与审阅历史"
+      - article:
+        - heading "并列比较" [level=3]
+        - paragraph: 从左侧明确选择一个候选。
+      - heading "决定这份准确候选" [level=3]
+      - paragraph: 本次选用用于当前制作。批准记录你的审阅，正式采用另行确认。
+      - text: 审阅意见
+      - textbox "审阅意见":
+        - /placeholder: 审阅或局部返修意见；仅明确确认后使用。
+      - checkbox "这次明确保留素材当时的准确输入版本"
+      - generic: 这次明确保留素材当时的准确输入版本
+      - button "本次选用"
+      - button "批准此候选"
+      - button "拒用此候选"
+      - button "正式采用"
+  - separator "调整创作助手栏宽度"
+  - complementary:
+    - generic: 🎬 创作助手
+    - generic: 与你一起创作
+    - button "收起创作助手": ›
+    - tablist "助手模式":
+      - tab "讨论" [selected]
+      - tab "写作"
+    - button "历史"
+    - button "开始新讨论": ＋
+    - button "本次创作"
+    - strong: 媒体合成验收 · 雨停以前
+    - generic "媒体合成验收 · 雨停以前": 围绕「媒体合成验收 · 雨停以前」讨论
+    - paragraph: 体验样本 · 合成内容，未调用模型
+    - generic: ✦
+    - heading "让故事再往前一步" [level=3]
+    - paragraph: 聊一个人物的选择，推敲一场戏，或把还没成形的想法说出来。
+    - text: 需要参考文稿时，在下方选择资料。
+    - button "主账号 · 合成 Luna"
+    - button "＋ 资料"
+    - generic: 和创作助手讨论
+    - textbox "和创作助手讨论":
+      - /placeholder: 聊聊人物、情节，或一个还没成形的想法…
+    - generic: 讨论不会改动文稿
+    - generic "Command 或 Ctrl + Enter 发送；Enter 换行": ⌘ ↵
+    - button "发送"
+  - button "▲ 运行记录 0 项 · 0 项需核对":
+    - generic: ▲
+    - generic: 运行记录
+    - generic: 0 项 · 0 项需核对
+  - status:
+    - generic "已记录本次选用。人工批准与正式采用保持独立。"

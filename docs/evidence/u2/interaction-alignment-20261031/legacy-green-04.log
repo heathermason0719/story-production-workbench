@@ -1,0 +1,298 @@
+TAP version 13
+# (node:29100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ordinary script uses original controlled creation to generate readable cinematic proposals and automatically save Shot/AV without review
+ok 1 - ordinary script uses original controlled creation to generate readable cinematic proposals and automatically save Shot/AV without review
+  ---
+  duration_ms: 714.906257
+  type: 'test'
+  ...
+# Subtest: two selected episodes share one total allowance and selected-shot redo preserves the other episode byte for byte
+ok 2 - two selected episodes share one total allowance and selected-shot redo preserves the other episode byte for byte
+  ---
+  duration_ms: 1630.516645
+  type: 'test'
+  ...
+# Subtest: stale human edits during intelligent redo are not overwritten by late registration
+ok 3 - stale human edits during intelligent redo are not overwritten by late registration
+  ---
+  duration_ms: 1058.455979
+  type: 'test'
+  ...
+# Subtest: rejected omission never becomes a local fallback or successful production plan
+ok 4 - rejected omission never becomes a local fallback or successful production plan
+  ---
+  duration_ms: 584.600182
+  type: 'test'
+  ...
+# Subtest: shared allowance exhaustion shows the unfinished episode as blocked while retaining the completed episode
+ok 5 - shared allowance exhaustion shows the unfinished episode as blocked while retaining the completed episode
+  ---
+  duration_ms: 1055.77822
+  type: 'test'
+  ...
+# Subtest: request acceptance precedes deferred model resolution and stopping prevents later dispatch
+ok 6 - request acceptance precedes deferred model resolution and stopping prevents later dispatch
+  ---
+  duration_ms: 242.979534
+  type: 'test'
+  ...
+# Subtest: explicit stop rejects an in-flight result and recovery does not resend it
+ok 7 - explicit stop rejects an in-flight result and recovery does not resend it
+  ---
+  duration_ms: 660.955249
+  type: 'test'
+  ...
+# Subtest: revoked generation permission fences late output but a member retaining control can still stop
+ok 8 - revoked generation permission fences late output but a member retaining control can still stop
+  ---
+  duration_ms: 490.392441
+  type: 'test'
+  ...
+# Subtest: partial automatic registration resumes the original receipt without a new model call after reopening
+ok 9 - partial automatic registration resumes the original receipt without a new model call after reopening
+  ---
+  duration_ms: 661.603935
+  type: 'test'
+  ...
+# Subtest: generation records are member-private and read/configuration do not start model inference
+ok 10 - generation records are member-private and read/configuration do not start model inference
+  ---
+  duration_ms: 425.108311
+  type: 'test'
+  ...
+# Subtest: independent backup retains model provenance, readable proposal, Shot/AV and permits offline manual continuation
+ok 11 - independent backup retains model provenance, readable proposal, Shot/AV and permits offline manual continuation
+  ---
+  duration_ms: 817.727413
+  type: 'test'
+  ...
+# Subtest: a lost acceptance reply is queryable and original-key recovery finishes partially prepared work
+ok 12 - a lost acceptance reply is queryable and original-key recovery finishes partially prepared work
+  ---
+  duration_ms: 450.20051
+  type: 'test'
+  ...
+# Subtest: unknown submission is shown for reconciliation and never dispatches a replacement call on repeated recover
+ok 13 - unknown submission is shown for reconciliation and never dispatches a replacement call on repeated recover
+  ---
+  duration_ms: 928.373553
+  type: 'test'
+  ...
+# Subtest: stopping after a partial repair save frees the original plan for manual continuation and survives independent backup
+ok 14 - stopping after a partial repair save frees the original plan for manual continuation and survives independent backup
+  ---
+  duration_ms: 1648.441047
+  type: 'test'
+  ...
+# Subtest: an ordinary preparation failure clears from active presentation once original settings resume real progress
+ok 15 - an ordinary preparation failure clears from active presentation once original settings resume real progress
+  ---
+  duration_ms: 655.946435
+  type: 'test'
+  ...
+# Subtest: completed generation keeps its original provenance after assistant human re-selection, a new direction and later basis selection
+ok 16 - completed generation keeps its original provenance after assistant human re-selection, a new direction and later basis selection
+  ---
+  duration_ms: 1794.767166
+  type: 'test'
+  ...
+# Subtest: later manual selection preserves a partial generation backup while fencing all remaining automatic registration
+ok 17 - later manual selection preserves a partial generation backup while fencing all remaining automatic registration
+  ---
+  duration_ms: 1181.721874
+  type: 'test'
+  ...
+# Subtest: malformed shots elements become a visible blocked model result rather than endless running
+ok 18 - malformed shots elements become a visible blocked model result rather than endless running
+  ---
+  duration_ms: 722.38659
+  type: 'test'
+  ...
+# Subtest: malformed entities elements become a visible blocked model result rather than endless running
+ok 19 - malformed entities elements become a visible blocked model result rather than endless running
+  ---
+  duration_ms: 718.703234
+  type: 'test'
+  ...
+# (node:29102) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: old v1 manual bracket-heading completed proposal remains readable and restores without reinterpretation
+ok 20 - old v1 manual bracket-heading completed proposal remains readable and restores without reinterpretation
+  ---
+  duration_ms: 368.038331
+  type: 'test'
+  ...
+# Subtest: old v1 manual bracket-heading partial request resumes its original key and restores without reinterpretation
+ok 21 - old v1 manual bracket-heading partial request resumes its original key and restores without reinterpretation
+  ---
+  duration_ms: 316.742223
+  type: 'test'
+  ...
+# Subtest: old v2 generated bracket-heading completed proposal remains readable and restores without reinterpretation
+ok 22 - old v2 generated bracket-heading completed proposal remains readable and restores without reinterpretation
+  ---
+  duration_ms: 588.306183
+  type: 'test'
+  ...
+# Subtest: old v2 generated bracket-heading partial request resumes its original key and restores without reinterpretation
+ok 23 - old v2 generated bracket-heading partial request resumes its original key and restores without reinterpretation
+  ---
+  duration_ms: 761.44456
+  type: 'test'
+  ...
+# Subtest: ordinary prose produces a cinematic editable plan with natural quoted speech and a readable Revision
+ok 24 - ordinary prose produces a cinematic editable plan with natural quoted speech and a readable Revision
+  ---
+  duration_ms: 9.03266
+  type: 'test'
+  ...
+# Subtest: model cannot turn a whole-range adaptation reason into permission to drop actions, duplicate text or misquote speech
+ok 25 - model cannot turn a whole-range adaptation reason into permission to drop actions, duplicate text or misquote speech
+  ---
+  duration_ms: 4.339949
+  type: 'test'
+  ...
+# Subtest: accurate loaded excerpt and selected binding must match frozen operation before model output is accepted
+ok 26 - accurate loaded excerpt and selected binding must match frozen operation before model output is accepted
+  ---
+  duration_ms: 0.33003
+  type: 'test'
+  ...
+# Subtest: combination namespaces model keys and preserves unselected repair shots and exact source metadata
+ok 27 - combination namespaces model keys and preserves unselected repair shots and exact source metadata
+  ---
+  duration_ms: 2.309974
+  type: 'test'
+  ...
+# Subtest: natural speech attribution distinguishes modifiers, consecutive speakers and repeated alias occurrences
+ok 28 - natural speech attribution distinguishes modifiers, consecutive speakers and repeated alias occurrences
+  ---
+  duration_ms: 0.346625
+  type: 'test'
+  ...
+# Subtest: malformed model collection elements fail with a domain error before property access
+ok 29 - malformed model collection elements fail with a domain error before property access
+  ---
+  duration_ms: 1.573075
+  type: 'test'
+  ...
+# Subtest: conversion syntax is frozen: old v1 can replay its bracket heading, new v2 rejects the mismatched episode
+ok 30 - conversion syntax is frozen: old v1 can replay its bracket heading, new v2 rejects the mismatched episode
+  ---
+  duration_ms: 1.294312
+  type: 'test'
+  ...
+# (node:29104) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: preview is read-only and save registers original Shot/AV with exact repeated dialogue and independent review
+ok 31 - preview is read-only and save registers original Shot/AV with exact repeated dialogue and independent review
+  ---
+  duration_ms: 210.99358
+  type: 'test'
+  ...
+# Subtest: two-episode local repair retains untouched plan and its exact revision, rejects stale version
+ok 32 - two-episode local repair retains untouched plan and its exact revision, rejects stale version
+  ---
+  duration_ms: 373.491512
+  type: 'test'
+  ...
+# Subtest: partial save resumes the original key after reopening, without duplicated objects or forged human review
+ok 33 - partial save resumes the original key after reopening, without duplicated objects or forged human review
+  ---
+  duration_ms: 156.68097
+  type: 'test'
+  ...
+# Subtest: backup restores the same production facts and bytes then permits a new local repair
+ok 34 - backup restores the same production facts and bytes then permits a new local repair
+  ---
+  duration_ms: 359.631041
+  type: 'test'
+  ...
+# Subtest: source labels preserve accurate renamed versions and selection preview detects reorganization before writing
+ok 35 - source labels preserve accurate renamed versions and selection preview detects reorganization before writing
+  ---
+  duration_ms: 89.451848
+  type: 'test'
+  ...
+# Subtest: accepted partial conversion continues exact frozen old scope after source reorganization; ordinary Shot stays strict
+ok 36 - accepted partial conversion continues exact frozen old scope after source reorganization; ordinary Shot stays strict
+  ---
+  duration_ms: 366.043268
+  type: 'test'
+  ...
+# Subtest: pending conversion cannot expand scope, switch key or continue after permission revocation
+ok 37 - pending conversion cannot expand scope, switch key or continue after permission revocation
+  ---
+  duration_ms: 146.478162
+  type: 'test'
+  ...
+# Subtest: current human task binding is frozen, later replacement does not rewrite handoff and stale preview is rejected
+ok 38 - current human task binding is frozen, later replacement does not rewrite handoff and stale preview is rejected
+  ---
+  duration_ms: 202.805527
+  type: 'test'
+  ...
+# Subtest: same-name characters across sources stay separate until explicitly mapped to one accurate reference
+ok 39 - same-name characters across sources stay separate until explicitly mapped to one accurate reference
+  ---
+  duration_ms: 312.524454
+  type: 'test'
+  ...
+# Subtest: typed namespace, exact Shot origin and backup closure reject fabricated, missing and tampered links
+ok 40 - typed namespace, exact Shot origin and backup closure reject fabricated, missing and tampered links
+  ---
+  duration_ms: 123.18163
+  type: 'test'
+  ...
+# Subtest: authorized automatic script output enters complete local production flow without fabricated adoption or a new model call
+ok 41 - authorized automatic script output enters complete local production flow without fabricated adoption or a new model call
+  ---
+  duration_ms: 642.16972
+  type: 'test'
+  ...
+# Subtest: explicit manual audio links survive shot splitting and prepare through original adopted audio basis
+ok 42 - explicit manual audio links survive shot splitting and prepare through original adopted audio basis
+  ---
+  duration_ms: 787.90093
+  type: 'test'
+  ...
+# Subtest: audio links to absent or another shot cue fail before request recording
+ok 43 - audio links to absent or another shot cue fail before request recording
+  ---
+  duration_ms: 69.195425
+  type: 'test'
+  ...
+# Subtest: explicitly stopping a conflicted partial revision preserves outside AV edits and permits a fresh separate plan
+ok 44 - explicitly stopping a conflicted partial revision preserves outside AV edits and permits a fresh separate plan
+  ---
+  duration_ms: 1062.657873
+  type: 'test'
+  ...
+# Subtest: only the original currently permitted editor can stop an unfinished production request
+ok 45 - only the original currently permitted editor can stop an unfinished production request
+  ---
+  duration_ms: 76.21955
+  type: 'test'
+  ...
+# Subtest: a legitimate AV draft version is frozen as the outside head and remains independently restorable
+ok 46 - a legitimate AV draft version is frozen as the outside head and remains independently restorable
+  ---
+  duration_ms: 518.271161
+  type: 'test'
+  ...
+# Subtest: fresh source catalog identifies the actual head without rebinding an existing frozen plan
+ok 47 - fresh source catalog identifies the actual head without rebinding an existing frozen plan
+  ---
+  duration_ms: 124.594979
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16671.653976

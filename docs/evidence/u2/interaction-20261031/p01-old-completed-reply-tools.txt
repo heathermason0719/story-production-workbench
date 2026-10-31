@@ -1,0 +1,136 @@
+- banner:
+  - button "映间 创作工作台":
+    - strong: 映间
+    - generic: 创作工作台
+  - generic: 交互实验 · 真实编剧 / 模拟媒体
+  - button "创作笔记":
+    - text: 创作笔记
+  - button "✦ 收起编剧 Agent" [expanded]:
+    - generic: ✦
+    - text: 收起编剧 Agent
+  - button "恢复布局"
+  - button "模拟数据":
+    - text: 模拟数据
+  - generic "我 · 模拟创作者": 我
+- complementary:
+  - button "所有作品":
+    - text: 所有作品
+  - generic: 独立短片
+  - heading "雨停之前" [level=1]
+  - text: 全片 · 不限创作顺序
+  - navigation "创作视角":
+    - button "写故事":
+      - text: 写故事
+    - button "镜头与声音":
+      - text: 镜头与声音
+    - button "看片":
+      - text: 看片
+    - button "素材架":
+      - text: 素材架
+  - generic: 随时打开
+  - button "人物与场景":
+    - text: 人物与场景
+  - button "正在做的事":
+    - text: 正在做的事
+  - button "返修与意见":
+    - text: 返修与意见
+  - paragraph: 90秒短片。不要用对白解释离别，让雨声从掩饰变成接受。
+  - button "修改创作意图"
+  - button "独立评议 · 预写演示"
+- main:
+  - generic: 可以从任意内容开始
+  - heading "写故事" [level=2]
+  - paragraph: 正文、参考与另一种写法，留在同一处。
+  - button "试另一种写法":
+    - text: 试另一种写法
+  - button "留个版本"
+  - complementary:
+    - strong: 故事片段
+    - button "添加场景":
+    - button "第一场 · 收音机里的晴天 有正式用稿":
+      - generic: 第一场 · 收音机里的晴天
+      - generic: 有正式用稿
+    - button "第二场 · 屋檐下的车声 有正式用稿":
+      - generic: 第二场 · 屋檐下的车声
+      - generic: 有正式用稿
+    - button "第三场 · 把声音留下 有正式用稿":
+      - generic: 第三场 · 把声音留下
+      - generic: 有正式用稿
+    - button "加一段文字":
+      - text: 加一段文字
+  - separator "故事片段列表宽度"
+  - heading "第一场 · 收音机里的晴天" [level=3]
+  - generic: 从已保存版本继续
+  - button "版本":
+    - text: 版本
+  - generic: 第一场 · 收音机里的晴天的工作草稿
+  - textbox "第一场 · 收音机里的晴天的工作草稿":
+    - /placeholder: 写下人物、动作和台词…
+    - text: 内景 · 旧屋 · 傍晚 窗台积着水，旧收音机里只有沙沙声。许禾用小螺丝刀拨正线圈，父亲许成在门边折一件雨衣。 许成：最后一班车，几点？ 许禾不抬头，把旋钮拧得更响。 许禾：雨快停了。 广播忽然清晰了一瞬：“沿海地区，今晚……”她伸手盖住了扬声器。父亲看见桌角那张单程车票，没有追问。
+  - generic: 145 字
+  - button "把选中的这段变成镜头"
+  - button "让新稿继续做镜头"
+  - generic: 自动保存草稿 ≠ 正式采用
+  - separator "写作参考区域宽度"
+  - complementary:
+    - heading "写作时的参考" [level=3]
+    - button "换用最新设定"
+    - button "比较版本"
+    - generic: 人物 · 保留的设定
+    - strong: 许禾
+    - generic: 第 1 版
+    - paragraph: 24岁，修理收音机。她用忙碌掩饰不舍，直到最后才直视父亲。
+    - text: 轻声、克制，不哭腔
+    - button "打开设定"
+    - strong: 许成
+    - generic: 第 1 版
+    - paragraph: 56岁，要去外地治疗，尚未向女儿说清楚。知道她在拖延，也愿意多站一会。
+    - text: 低而平稳，句尾留空
+    - button "打开设定"
+    - strong: 另一种写法，原版留着。
+    - paragraph: 右侧看版本不会动左边的草稿。可以先试写，再决定要不要用于作品。
+- separator "Agent 工作面板宽度"
+- complementary "编剧 Agent 对话":
+  - generic: 日常创作伙伴
+  - heading "✦ 编剧 Agent" [level=2]
+  - button "收起编剧对话": ×
+  - text: 账号
+  - combobox "账号":
+    - option "合成账号" [selected]
+  - text: 模型
+  - combobox "模型":
+    - option [selected]
+  - text: 推理
+  - combobox "推理":
+    - option "medium" [selected]
+  - combobox "此账号的对话":
+    - option "选择此账号的其他对话"
+    - option "雨停之前 / 第一场 · 收音机里的晴天 · 编剧讨论" [selected]
+  - button "新对话"
+  - strong: 雨停之前
+  - generic: 第一场 · 收音机里的晴天
+  - generic "本轮参考 · 1 份准确内容"
+  - article:
+    - generic: 你
+    - generic: 【合成工具调查】谈谈收信时的人物主动选择，不改稿。
+    - generic "这一轮参考范围"
+  - article:
+    - text: 编剧 Agent
+    - generic: synthetic-model · medium
+    - generic: 【合成回复，未调用模型】 让林晚先收起旧信，再接住铜钥匙。保留人物的主动选择。
+    - time: 13:10
+    - button "复制回复":
+    - button "存入笔记"
+    - button "以此继续"
+  - article:
+    - text: 编剧 Agent
+    - generic: 正在讨论
+    - generic: 正在读这轮材料…▍
+  - group "本次合作方式":
+    - button "讨论"
+    - button "交给 Agent 写"
+  - textbox "聊聊人物、情节，或者刚才那个方向…"
+  - generic: 同一原生对话，可关闭重开继续
+  - button "发送 ↗"
+  - generic: 使用所选 Codex 订阅 · 讨论与交稿分别记录
+- status: 真实作品库暂未连上：isolated prototype forbids real core
