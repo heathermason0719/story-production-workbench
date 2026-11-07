@@ -45,8 +45,9 @@ export function executeLocalImage(db,c,author,bytes,save){
  db.prepare('INSERT INTO local_image_receipts VALUES (?,?,?,?,?)').run(c.commandId,objectId,r.revisionId,p.contentHash,canonical(manifest));
  return {receiptId:c.commandId,objectId,revisionId:r.revisionId,manifest};
 }
-export function validateLocalImageQuery(q){const f={localImageTargets:['branchId'],localImageTarget:['objectId'],localImageBytes:['objectId','revisionId']}[q.type];exact(q,['projectId','type',...f]);id(q.projectId);f.forEach(k=>id(q[k]));}
+export function validateLocalImageQuery(q){const f={localImageTargets:['branchId'],localImageTarget:['objectId'],localImageBytes:['objectId','revisionId']}[q.type];keys(q,['projectId','type',...f,...(q.type==='localImageTargets'?['metadataOnly']:[])],['projectId','type',...f],'INVALID_LOCAL_IMAGE');if(q.metadataOnly!==undefined&&typeof q.metadataOnly!=='boolean')fail('INVALID_LOCAL_IMAGE');id(q.projectId);f.forEach(k=>id(q[k]));}
 export function queryLocalImage(db,q){
+ if(q.type==='localImageTargets'&&q.metadataOnly)return db.prepare('SELECT object_id,basis FROM local_image_targets WHERE branch_id=? ORDER BY object_id').all(q.branchId).map(t=>({objectId:t.object_id,basis:JSON.parse(t.basis),candidates:[]}));
  if(q.type==='localImageTargets')return db.prepare('SELECT object_id FROM local_image_targets WHERE branch_id=? ORDER BY object_id').all(q.branchId).map(t=>queryLocalImage(db,{...q,type:'localImageTarget',objectId:t.object_id}));
  const t=target(db,q.objectId);if(!t)fail('MEDIA_NOT_FOUND');
  if(q.type==='localImageBytes'){const r=db.prepare('SELECT * FROM local_image_receipts WHERE object_id=? AND revision_id=?').get(q.objectId,q.revisionId);if(!r)fail('MEDIA_NOT_FOUND');const bytes=readBytes(db,r.content_hash);inspectPNG(bytes);return {manifest:JSON.parse(r.manifest),base64:bytes.toString('base64')};}

@@ -25,10 +25,10 @@ function selection(value) {
   for(const field of ['accountHash','executableHash','codeModeHostHash'])if(typeof value[field]!=='string'||!digestPattern.test(value[field]))fail(error);
 }
 function scope(value) {
-  id(value.projectId,error);id(value.branchId,error);nullableId(value.objectId);
+  id(value.projectId,error);id(value.branchId,error);nullableId(value.objectId);if(value.routeId!==undefined)id(value.routeId,error);
 }
 function validatePrepare(value) {
-  keys(value,[...inputFields,'replyReference'],inputFields,error);scope(value);id(value.commandId,error);nullableId(value.threadId);nullableId(value.expectedLastTurnId);selection(value.selection);
+  keys(value,[...inputFields,'replyReference','routeId'],inputFields,error);scope(value);id(value.commandId,error);nullableId(value.threadId);nullableId(value.expectedLastTurnId);selection(value.selection);
   if(value.threadId===null&&value.expectedLastTurnId!==null)fail(error);
   if(Object.hasOwn(value,'replyReference')){exact(value.replyReference,['threadId','turnId']);id(value.replyReference.threadId,error);id(value.replyReference.turnId,error);}
   boundedText(value.instruction,8192);
@@ -38,7 +38,7 @@ function validatePrepare(value) {
 export function validateDiscussionRequest(operation,value) {
   if(operation==='prepare'||operation==='replay')return validatePrepare(value);
   if(operation==='list'||operation==='read') {
-    exact(value,[...scopeFields,...(operation==='read'?['threadId']:[])]);scope(value);if(operation==='read')id(value.threadId,error);return;
+    const fields=[...scopeFields,...(operation==='read'?['threadId']:[])];keys(value,[...fields,'routeId'],fields,error);scope(value);if(operation==='read')id(value.threadId,error);return;
   }
   exact(value,['projectId','threadId','turnId',...(operation==='observe'?['patch']:[])]);
   for(const field of ['projectId','threadId','turnId'])id(value[field],error);
@@ -86,7 +86,20 @@ function checkedScope(db,value) {
   if(!project)fail('PROJECT_NOT_FOUND');
   const branch=db.prepare('SELECT id,name,version FROM branches WHERE id=?').get(value.branchId);
   if(!branch)fail('BRANCH_NOT_FOUND');
+  checkedRoute(db,value);
   return {project:{...project},branch:{...branch},object:value.objectId===null?null:document(db,value.projectId,value.objectId)};
+}
+const hasRoutes=db=>!!db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='story_route_threads'").get();
+function checkedRoute(db,value){
+  if(value.routeId===undefined)return null;
+  const route=hasRoutes(db)&&db.prepare('SELECT id,home_branch_id,is_default FROM story_routes WHERE id=? AND home_branch_id=?').get(value.routeId,value.branchId);
+  if(!route||value.objectId!==null&&!db.prepare('SELECT 1 FROM story_route_documents WHERE route_id=? AND object_id=?').get(value.routeId,value.objectId))fail('DISCUSSION_ROUTE_MISMATCH');
+  return route;
+}
+function routeVisible(db,value,threadId){
+  const requested=checkedRoute(db,value),link=hasRoutes(db)&&db.prepare('SELECT r.id,r.home_branch_id,r.is_default FROM story_route_threads l JOIN story_routes r ON r.id=l.route_id WHERE l.thread_id=?').get(threadId);
+  if(link)return link.home_branch_id===value.branchId&&(requested?link.id===requested.id:!!link.is_default);
+  return !requested||!!requested.is_default;
 }
 function author(db,sessionToken) {
   if(typeof sessionToken!=='string'||!/^[a-f0-9]{64}$/.test(sessionToken))fail('INVALID_MEMBER_SESSION');
@@ -105,9 +118,9 @@ function publicTurn(row) {
   const input=JSON.parse(row.input);
   return {turnId:row.id,threadId:row.thread_id,sequence:row.sequence,instruction:input.instruction,materials:input.materials,...(input.replyReference?{replyReference:input.replyReference}:{}),snapshot:JSON.parse(row.snapshot),status:row.status,nativeTurnId:row.native_turn_id,assistantText:row.assistant_text,diagnostic:row.diagnostic,createdAt:row.created_at,updatedAt:row.updated_at};
 }
-function ownedThread(db,value,actorId) {
+function ownedThread(db,value,actorId,checkRoute=true) {
   const row=threadRow(db,value.threadId);
-  if(row.project_id!==value.projectId||row.branch_id!==value.branchId||row.object_id!==value.objectId||row.actor_id!==actorId)fail('DISCUSSION_SCOPE_MISMATCH');return row;
+  if(row.project_id!==value.projectId||row.branch_id!==value.branchId||row.object_id!==value.objectId||row.actor_id!==actorId)fail('DISCUSSION_SCOPE_MISMATCH');if(checkRoute&&!routeVisible(db,value,row.id))fail('DISCUSSION_ROUTE_MISMATCH');return row;
 }
 function result(db,threadId,turnId) {return {thread:publicThread(threadRow(db,threadId)),turn:publicTurn(turnRow(db,threadId,turnId))};}
 function preparedReplay(db,value,actorId) {
@@ -115,7 +128,7 @@ function preparedReplay(db,value,actorId) {
   const previous=db.prepare('SELECT fingerprint,preparation_result FROM discussion_turns WHERE id=?').get(value.commandId);
   if(!previous)return null;
   if(previous.fingerprint!==hash(canonical({input:value,actorId})))fail('IDEMPOTENCY_CONFLICT');
-  return {...JSON.parse(previous.preparation_result),replayed:true};
+  const prepared=JSON.parse(previous.preparation_result);ownedThread(db,{...value,threadId:prepared.thread.threadId},actorId);return {...prepared,replayed:true};
 }
 function snapshot(db,value,checked) {
   const materials=value.materials.map(m=>{
@@ -131,7 +144,7 @@ function snapshot(db,value,checked) {
     if(!thread||!row||row.status!=='completed'||!row.assistant_text.trim()||row.sequence>turnRow(db,thread.id,thread.last_turn_id).sequence)fail('DISCUSSION_REPLY_REFERENCE_INVALID');
     replyReference={...ref,textHash:hash(row.assistant_text),text:row.assistant_text};
   }
-  const valueSnapshot={schema:replyReference?'discussion-snapshot/v2':'discussion-snapshot/v1',...checked,materials,...(replyReference?{replyReference}:{})};
+  const valueSnapshot={schema:value.routeId!==undefined?'discussion-snapshot/v3':replyReference?'discussion-snapshot/v2':'discussion-snapshot/v1',...checked,materials,...(value.routeId!==undefined?{routeId:value.routeId}:{}),...(replyReference?{replyReference}:{})};
   if(Buffer.byteLength(canonical(value))+Buffer.byteLength(canonical(valueSnapshot))>262144)fail('DISCUSSION_INPUT_LIMIT');
   return valueSnapshot;
 }
@@ -154,7 +167,10 @@ function prepare(db,value,sessionToken) {
   const frozen=snapshot(db,value,checked),time=thread.updated_at;
   const turn={id:value.commandId,thread_id:thread.id,sequence,input:canonical(value),fingerprint,snapshot:canonical(frozen),status:'prepared',native_turn_id:null,assistant_text:'',diagnostic:null,created_at:time,updated_at:time};
   const prepared={thread:publicThread(thread),turn:publicTurn(turn),replayed:false};turn.preparation_result=canonical(prepared);
-  if(value.threadId===null)db.prepare('INSERT INTO discussion_threads VALUES (?,?,?,?,?,?,?,?,?,?)').run(thread.id,thread.project_id,thread.branch_id,thread.object_id,thread.actor_id,thread.selection,thread.native_thread_id,thread.last_turn_id,thread.created_at,thread.updated_at);
+  if(value.threadId===null){
+    db.prepare('INSERT INTO discussion_threads VALUES (?,?,?,?,?,?,?,?,?,?)').run(thread.id,thread.project_id,thread.branch_id,thread.object_id,thread.actor_id,thread.selection,thread.native_thread_id,thread.last_turn_id,thread.created_at,thread.updated_at);
+    if(value.routeId!==undefined)db.prepare('INSERT INTO story_route_threads VALUES (?,?)').run(thread.id,value.routeId);
+  }
   db.prepare('INSERT INTO discussion_turns VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)').run(turn.id,turn.thread_id,turn.sequence,turn.input,turn.fingerprint,turn.snapshot,turn.preparation_result,turn.status,turn.native_turn_id,turn.assistant_text,turn.diagnostic,turn.created_at,turn.updated_at);
   if(value.threadId!==null)db.prepare('UPDATE discussion_threads SET last_turn_id=?,updated_at=? WHERE id=?').run(turn.id,time,thread.id);
   return prepared;
@@ -192,9 +208,12 @@ export function discussionOperation(db,operation,value,sessionToken) {
   if(operation==='claim')return claim(db,value);
   if(operation==='observe')return observe(db,value);
   const member=author(db,sessionToken);checkedScope(db,value);
-  if(operation==='replay')return preparedReplay(db,value,member.actorId);
-  if(operation==='list')return db.prepare('SELECT * FROM discussion_threads WHERE project_id=? AND branch_id=? AND object_id IS ? AND actor_id=? ORDER BY created_at,id').all(value.projectId,value.branchId,value.objectId,member.actorId).map(publicThread);
-  const thread=ownedThread(db,value,member.actorId);
+  if(operation==='replay'){const replayed=preparedReplay(db,value,member.actorId);if(!replayed&&value.routeId!==undefined&&value.threadId!==null)ownedThread(db,value,member.actorId);return replayed;}
+  if(operation==='list')return db.prepare('SELECT * FROM discussion_threads WHERE project_id=? AND branch_id=? AND object_id IS ? AND actor_id=? ORDER BY created_at,id').all(value.projectId,value.branchId,value.objectId,member.actorId).filter(thread=>routeVisible(db,value,thread.id)).map(publicThread);
+  // Trusted exact-source consumers (notes and creation transfer) retain their
+  // existing member/branch/object capability. Public navigation supplies an
+  // explicit route, including the default route when the UI omitted it.
+  const thread=ownedThread(db,value,member.actorId,value.routeId!==undefined);
   return {thread:publicThread(thread),turns:db.prepare('SELECT * FROM discussion_turns WHERE thread_id=? ORDER BY sequence').all(thread.id).map(publicTurn)};
 }
 
@@ -204,7 +223,8 @@ export function validateDiscussionFacts(rows,projectId,read) {
   const code='BACKUP_DISCUSSION_MISMATCH';
   try {
     const threads=new Map((rows.discussion_threads??[]).map(t=>[t.id,t])),turns=rows.discussion_turns??[];
-    const objects=new Map(rows.objects.map(o=>[o.id,o])),branches=new Map(rows.branches.map(b=>[b.id,b])),revisions=new Map(rows.revisions.map(r=>[r.id,r]));
+    const objects=new Map(rows.objects.map(o=>[o.id,o])),branches=new Map(rows.branches.map(b=>[b.id,b])),revisions=new Map(rows.revisions.map(r=>[r.id,r])),routes=new Map((rows.story_routes??[]).map(r=>[r.id,r])),links=new Map();
+    for(const link of rows.story_route_threads??[]){const thread=threads.get(link.thread_id),route=routes.get(link.route_id);if(links.has(link.thread_id)||!thread||!route||route.home_branch_id!==thread.branch_id||thread.project_id!==projectId)fail(code);links.set(link.thread_id,route);}
     const isStory=objectId=>objects.get(objectId)?.kind==='Document'&&objects.get(objectId)?.project_id===projectId&&!registrations.some(table=>(rows[table]??[]).some(r=>r.object_id===objectId));
     const metadata=(v,current)=>{exact(v,['id','name','version'],code);id(v.id,code);name(v.name,code);if(!current||current.id!==v.id||!Number.isSafeInteger(v.version)||v.version<1||v.version>current.version)fail(code);};
     for(const thread of threads.values()) {
@@ -214,17 +234,20 @@ export function validateDiscussionFacts(rows,projectId,read) {
       if(!Number.isSafeInteger(thread.created_at)||thread.created_at<0||!Number.isSafeInteger(thread.updated_at)||thread.updated_at<thread.created_at)fail(code);
       const history=turns.filter(t=>t.thread_id===thread.id).sort((a,b)=>a.sequence-b.sequence);
       if(!history.length||thread.last_turn_id!==history.at(-1).id||thread.created_at!==history[0].created_at||history.some((t,i)=>t.sequence!==i+1||(i<history.length-1&&!terminal.has(t.status))||t.updated_at>thread.updated_at))fail(code);
+      const firstInput=JSON.parse(history[0].input),linkedRoute=links.get(thread.id);
+      if(firstInput.routeId!==undefined&&linkedRoute?.id!==firstInput.routeId||linkedRoute&&!linkedRoute.is_default&&firstInput.routeId!==linkedRoute.id)fail(code);
       for(const [index,turn] of history.entries()) {
         id(turn.id,code);const input=JSON.parse(turn.input),s=JSON.parse(turn.snapshot),prepared=JSON.parse(turn.preparation_result);
         validatePrepare(input);
+        if(input.routeId!==undefined){const route=routes.get(input.routeId);if(!route||route.home_branch_id!==thread.branch_id||(linkedRoute?linkedRoute.id!==route.id:!route.is_default)||thread.object_id!==null&&!(rows.story_route_documents??[]).some(d=>d.route_id===route.id&&d.object_id===thread.object_id))fail(code);}else if(linkedRoute&&!linkedRoute.is_default)fail(code);
         if(turn.input!==canonical(input)||turn.snapshot!==canonical(s)||turn.fingerprint!==hash(canonical({input,actorId:thread.actor_id})))fail(code);
         if(input.commandId!==turn.id||input.projectId!==projectId||input.branchId!==thread.branch_id||input.objectId!==thread.object_id||!same(input.selection,JSON.parse(thread.selection))||input.threadId!==(index===0?null:thread.id)||input.expectedLastTurnId!==(index===0?null:history[index-1].id))fail(code);
         if(!Number.isSafeInteger(turn.created_at)||turn.created_at<thread.created_at||!Number.isSafeInteger(turn.updated_at)||turn.updated_at<turn.created_at||(index>0&&turn.created_at<history[index-1].created_at))fail(code);
         if(!statuses.includes(turn.status))fail(code);if(turn.native_turn_id!==null)nativeId(turn.native_turn_id);
         boundedText(turn.assistant_text,65536,code,true);if(turn.diagnostic!==null)boundedText(turn.diagnostic,8192,code,true);
         if(Buffer.byteLength(turn.assistant_text)+Buffer.byteLength(turn.diagnostic??'')>65536||(turn.status==='completed'&&(!turn.assistant_text.trim()||turn.native_turn_id===null)))fail(code);
-        exact(s,['schema','project','branch','object','materials',...(input.replyReference?['replyReference']:[])],code);
-        if(s.schema!==(input.replyReference?'discussion-snapshot/v2':'discussion-snapshot/v1'))fail(code);
+        exact(s,['schema','project','branch','object','materials',...(input.routeId!==undefined?['routeId']:[]),...(input.replyReference?['replyReference']:[])],code);
+        if(s.schema!==(input.routeId!==undefined?'discussion-snapshot/v3':input.replyReference?'discussion-snapshot/v2':'discussion-snapshot/v1')||input.routeId!==undefined&&s.routeId!==input.routeId)fail(code);
         if(input.replyReference){const ref=s.replyReference;exact(ref,['threadId','turnId','textHash','text'],code);const original=history.find(t=>t.id===input.replyReference.turnId&&t.sequence<turn.sequence);
           if(ref.threadId!==thread.id||input.replyReference.threadId!==thread.id||ref.turnId!==input.replyReference.turnId||!original||original.status!=='completed'||!original.assistant_text.trim()||ref.text!==original.assistant_text||ref.textHash!==hash(original.assistant_text))fail(code);}
 

@@ -1,5 +1,6 @@
 import MarkdownIt from 'markdown-it';
 import {MarkdownParser,MarkdownSerializer,MarkdownSerializerState,defaultMarkdownSerializer} from 'prosemirror-markdown';
+import {Fragment,Slice} from '@tiptap/pm/model';
 import StarterKit from '@tiptap/starter-kit';
 
 export const editorExtensions=()=>[StarterKit.configure({underline:false,trailingNode:false,link:{openOnClick:false,autolink:false}})];
@@ -52,4 +53,38 @@ export function openMarkdown(text,schema){
       return output+(previous?.content.size?suffix:'');
     }};
   }catch{return {editable:false,text,reason:'这份文稿含有暂时无法安全编辑的格式。原文已保留，可复制、查看历史或下载。'};}
+}
+
+// The editor's visible positions are UTF-16 offsets in a structured document.
+// Prove their Markdown boundaries on an immutable copy; never search the quote.
+export function selectedMarkdownRange(opened,doc,selection,{composing=false}={}){
+ const reject=()=>{const error=new Error('STORY_SELECTION_UNMAPPABLE');error.code='STORY_SELECTION_UNMAPPABLE';throw error;};
+ if(!opened?.editable)return null;
+ if(composing)reject();
+ try{
+  const {from,to}=selection;
+  if(!Number.isSafeInteger(from)||!Number.isSafeInteger(to)||from<0||to<from||to>doc.content.size||selection.ranges?.length>1)reject();
+  if(from===to)return null;
+  const text=opened.serialize(doc);
+  if(typeof text!=='string')reject();
+  if(from===0&&to===doc.content.size)return text?{start:0,length:Array.from(text).length,quote:text,text}:null;
+  const start=doc.resolve(from),end=doc.resolve(to);
+  if(!start.parent.inlineContent||!end.parent.inlineContent)reject();
+  let nonce=0,begin,finish;
+  do{begin='StorySelectionBegin'+nonce+'Token';finish='StorySelectionEnd'+nonce+'Token';nonce++;}while(text.includes(begin)||text.includes(finish));
+  const insert=(document,at,marker,marks)=>document.replace(at,at,new Slice(Fragment.from(document.type.schema.text(marker,marks)),0,0));
+  // At a mark boundary, use the selected side. At a block boundary there is
+  // no selected inline neighbour, so leave the marker outside surrounding marks.
+  let copy=insert(doc,to,finish,end.nodeBefore?.marks??[]);
+  copy=insert(copy,from,begin,start.nodeAfter?.marks??[]);
+  const marked=opened.serialize(copy),a=marked.indexOf(begin),b=marked.indexOf(finish);
+  if(a<0||b<a+begin.length||marked.indexOf(begin,a+begin.length)!==-1||marked.indexOf(finish,b+finish.length)!==-1)reject();
+  const prefix=marked.slice(0,a),quote=marked.slice(a+begin.length,b),suffix=marked.slice(b+finish.length);
+  if(!quote||prefix+quote+suffix!==text)reject();
+  const offset=Array.from(prefix).length,length=Array.from(quote).length,points=Array.from(text);
+  // Inserting markers between surrogate halves can round-trip as a string,
+  // but cannot represent a Unicode codepoint range in the original Markdown.
+  if(points.slice(0,offset).join('')!==prefix||points.slice(offset,offset+length).join('')!==quote||points.slice(offset+length).join('')!==suffix)reject();
+  return {start:offset,length,quote,text};
+ }catch{reject();}
 }

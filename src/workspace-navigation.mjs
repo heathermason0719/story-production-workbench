@@ -15,14 +15,16 @@ const link=o=>({objectId:o.objectId,name:o.name,label:o.label,type:o.type,path:o
 export function workspaceNavigation(core,{reader=createMaterialReader(core)}={}) {
   function api(path,p,e) {
     if(path!=='/api/navigation')fail('NOT_FOUND');
-    keys(p,['projectId','episode','path','objectId','revisionId','directionId'],['projectId']);
+    keys(p,['projectId','episode','path','objectId','revisionId','directionId','filesOnly'],['projectId']);
+    if(p.filesOnly!==undefined&&typeof p.filesOnly!=='boolean')fail('INVALID_COMMAND');
+    if(p.filesOnly&&['path','objectId','revisionId','directionId'].some(k=>Object.hasOwn(p,k)))fail('INVALID_COMMAND');
     if(p.projectId!==e.projectId)fail('PROJECT_NOT_ALLOWED');
     if(Object.hasOwn(p,'path')&&!paths.has(p.path))fail('NAV_ROUTE_MISMATCH');
     for(const [key,code] of [['objectId','NAV_TARGET_NOT_FOUND'],['revisionId','NAV_REVISION_MISMATCH'],['directionId','NAV_DIRECTION_MISMATCH']]) {
       if(Object.hasOwn(p,key))id(p[key],code);
     }
     const q=(type,args={})=>core.query({projectId:e.projectId,type,...args});
-    const overview=q('workspaceOverview',{branchId:e.branchId});
+    const overview=p.filesOnly?{documents:q('documents'),episodes:q('episodes')}:q('workspaceOverview',{branchId:e.branchId});
     const episodes=overview.episodes.map(x=>({objectId:x.objectId,name:x.name,label:label(x.name,x.objectId),position:x.position,version:x.version}));
     const episode=Object.hasOwn(p,'episode')?p.episode:(episodes.length?'all':'project');
     if(!['all','project'].includes(episode)&&!episodes.some(x=>x.objectId===episode))fail('NAV_SCOPE_MISMATCH');
@@ -37,24 +39,25 @@ export function workspaceNavigation(core,{reader=createMaterialReader(core)}={})
       if(!object)fail('NAV_TARGET_NOT_FOUND');
       Object.assign(object,{type,path:routes[type]},extra);
     };
-    for(const row of q('avPlans',{branchId:e.branchId}))register(row,'av',{planId:row.objectId});
-    for(const row of reader.registrations(e)){
+    for(const row of q('avPlans',{branchId:e.branchId,...(p.filesOnly?{metadataOnly:true}:{})}))register(row,'av',{planId:row.objectId});
+    for(const row of reader.registrations(e,{metadataOnly:p.filesOnly===true})){
       const type=row.source==='reuse'?'reuse':row.medium,basis=row.basis;
       register(row,type,{...(row.batchId?{batchId:row.batchId}:{}),planId:basis.planId,materialLocation:{planId:basis.planId,planRevisionId:basis.planRevisionId,requirementId:basis.requirement.requirementId}});
       if(row.initialRevisionId)requestRevisions.add(row.initialRevisionId);
       if(row.source!=='generated')for(const candidate of row.candidates)candidateRecords.set(candidate.revisionId,{candidateId:null,source:row.source==='reuse'?'reuse':row.sourceId});
     }
-    for(const row of q('editPlans',{branchId:e.branchId}))register(row,'edit',{planId:row.planId});
+    for(const row of q('editPlans',{branchId:e.branchId,...(p.filesOnly?{metadataOnly:true}:{})}))register(row,'edit',{planId:row.planId});
     // Media registrations belong to their creation work line. The generic
     // overview spans all Documents, so exclude foreign registrations rather
     // than treating their manifests as ordinary editable story documents.
     const foreignMedia=new Set();
     for(const branch of q('branches')) {
       if(branch.branchId===e.branchId)continue;
-      for(const target of reader.registrations({...e,branchId:branch.branchId})){
+      for(const target of reader.registrations({...e,branchId:branch.branchId},{metadataOnly:p.filesOnly===true})){
         if(all.get(target.objectId)?.type==='story'){foreignMedia.add(target.objectId);all.delete(target.objectId);}
       }
     }
+    if(p.filesOnly)return {schema:'workspace-files/v1',projectId:e.projectId,episode,episodes,objects:[...all.values()].filter(included).map(({state,...object})=>object)};
     for(const scope of [null,...episodes.map(x=>x.objectId)])for(const shot of q('shots',{episodeId:scope})) {
       all.set(shot.objectId,{objectId:shot.objectId,name:shot.name,label:label(shot.name,shot.objectId),type:'shot',path:'/av',episodeId:shot.episodeId,
         kind:'Shot',state:q('branchObject',{branchId:e.branchId,objectId:shot.objectId})});

@@ -9,6 +9,7 @@ import { canonical, hash } from '../src/contracts.mjs';
 import { createBackup, restoreBackup } from '../src/backup.mjs';
 import { setup } from './p0b-support.mjs';
 import { facts, contentBytes } from './p0d-support.mjs';
+import { dropStoryRouteSchema, withoutStoryRouteFacts } from './schema-fixture.mjs';
 
 const stagingRoot=new URL('../tmp/u2/discussion-storage/',import.meta.url).pathname;
 mkdirSync(stagingRoot,{recursive:true});
@@ -105,7 +106,7 @@ test('read-only replay returns the original prepare result without runtime looku
 
 // Detects a no-result replay silently migrating an old project before selected-runtime validation.
 test('read-only replay of an old v18 project does not upgrade schema or change any fact',t=>{
-  const s=fixture(t),db=s.db();db.exec('ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs; DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; DROP TABLE revision_names; DROP TABLE discussion_turns; DROP TABLE discussion_threads; PRAGMA user_version=18');db.close();
+  const s=fixture(t),db=s.db();db.exec(dropStoryRouteSchema + 'ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs; DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; DROP TABLE revision_names; DROP TABLE discussion_turns; DROP TABLE discussion_threads; PRAGMA user_version=18');db.close();
   const before=facts(s.directory);assert.equal(s.core.discussionHost().replay(s.request(),s.session),null);assert.deepEqual(facts(s.directory),before);
   const check=s.db();assert.equal(check.prepare('PRAGMA user_version').get().user_version,18);check.close();
 });
@@ -192,16 +193,16 @@ test('SQLite insert, claim and observation failures roll back all discussion fac
 
 // Detects non-additive v18 migration or a schema race on opening the same project.
 test('populated v18 upgrades concurrently while every old fact and blob remains unchanged',async t=>{
-  const s=fixture(t),db=s.db();db.exec('ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs; DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; DROP TABLE revision_names; DROP TABLE discussion_turns; DROP TABLE discussion_threads; PRAGMA user_version=18');db.close();
+  const s=fixture(t),db=s.db();db.exec(dropStoryRouteSchema + 'ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs; DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; DROP TABLE revision_names; DROP TABLE discussion_turns; DROP TABLE discussion_threads; PRAGMA user_version=18');db.close();
   const before=otherFacts(s.directory),blobs=contentBytes(s.directory),backup=join(s.root,'v18-backup');assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,18);
   await Promise.all(Array.from({length:4},()=>child(s.root,'query',{projectId:s.projectId,type:'project'})));
-  assert.deepEqual(otherFacts(s.directory),before);assert.deepEqual(contentBytes(s.directory),blobs);
-  const opened=s.db();assert.equal(opened.prepare('PRAGMA user_version').get().user_version,22);opened.close();assert.equal(s.core.discussionHost().prepare(s.request(),s.session).turn.status,'prepared');
+  assert.deepEqual(withoutStoryRouteFacts(otherFacts(s.directory)),before);assert.deepEqual(contentBytes(s.directory),blobs);
+  const opened=s.db();assert.equal(opened.prepare('PRAGMA user_version').get().user_version,23);opened.close();assert.equal(s.core.discussionHost().prepare(s.request(),s.session).turn.status,'prepared');
 });
 
 // Detects a half-created v19 schema when DDL aborts after the first discussion table.
 test('discussion migration failure rolls back schema and permits a later exact retry',t=>{
-  const s=fixture(t),db=s.db();db.exec('ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs; DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; DROP TABLE revision_names; DROP TABLE discussion_turns; DROP TABLE discussion_threads; PRAGMA user_version=18; CREATE TABLE discussion_turns(fault TEXT) STRICT');
+  const s=fixture(t),db=s.db();db.exec(dropStoryRouteSchema + 'ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs; DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; DROP TABLE revision_names; DROP TABLE discussion_turns; DROP TABLE discussion_threads; PRAGMA user_version=18; CREATE TABLE discussion_turns(fault TEXT) STRICT');
   const before=facts(s.directory);assert.throws(()=>s.query('project'),/already exists/);assert.deepEqual(facts(s.directory),before);
   assert.equal(db.prepare('PRAGMA user_version').get().user_version,18);assert.equal(db.prepare("SELECT count(*) n FROM sqlite_master WHERE name='discussion_threads'").get().n,0);
   db.exec('DROP TABLE discussion_turns');db.close();assert.equal(s.core.discussionHost().prepare(s.request(),s.session).turn.status,'prepared');
@@ -217,7 +218,7 @@ test('backup restores all discussion states and exact inputs while disabling cre
     if(status!=='prepared')assert.equal(host.claim(k).claimed,false);
   }
   const before=facts(s.directory),blobs=contentBytes(s.directory),backup=join(s.root,'discussion-backup'),destination=join(s.root,'restored');
-  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,22);const out=restoreBackup({backup,destination});assert.deepEqual(facts(out.projectDirectory),before);assert.deepEqual(contentBytes(out.projectDirectory),blobs);
+  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,23);const out=restoreBackup({backup,destination});assert.deepEqual(facts(out.projectDirectory),before);assert.deepEqual(contentBytes(out.projectDirectory),blobs);
   const restored=new Core(destination,{members:s.members,confirm:async(_v,c)=>c});assert.throws(()=>restored.discussionHost().read({...s.scope,threadId:first.thread.threadId},s.session),/INVALID_MEMBER_SESSION/);
   const fresh=restored.openReviewSession(s.projectId,s.members[0].actorId);assert.deepEqual(restored.discussionHost().read({...s.scope,threadId:first.thread.threadId},fresh),host.read({...s.scope,threadId:first.thread.threadId},s.session));
   assert.equal(restored.discussionHost().claim(key).claimed,false);assert.equal(readFileSync(join(backup,'metadata.sqlite')).includes(Buffer.from(hash(s.session))),false);

@@ -1,3 +1,4 @@
+import {createStudioMap} from './studio-map.js';
 import {createRichEditor,renderDocument,renderComparison,openImportDialog,openExportDialog,createStudioNotes} from './editor.bundle.js';
 // Layout, theme, project cards, reader composition and splitter motion adapted
 // from Screenwriter Workbench 1.8.8 (Leo + Claude, package-declared MIT).
@@ -16,7 +17,7 @@ import {createStudioTrash} from './studio-trash.js';
 import {createStudioAssistant} from './studio-assistant.js';
 import {versionName,orderedVersions} from './studio-presentation.js';
 
-const $=id=>document.getElementById(id),api=createStudioAdapter();
+const $=id=>document.getElementById(id),api=createStudioAdapter({storyMode:true});
 const el=(tag,text,attributes={})=>{const n=document.createElement(tag);if(text!==null&&text!==undefined)n.textContent=text;for(const [k,v]of Object.entries(attributes))n.setAttribute(k,v);return n;};
 const button=(text,action,cls='btn btn-secondary')=>{const b=el('button',text,{class:cls});b.onclick=action;return b;};
 const option=(value,text)=>el('option',text,{value});
@@ -24,15 +25,20 @@ const md=window.markdownit({html:false,linkify:false,breaks:false});
 // Viewing local prose never fetches remote media embedded in Markdown.
 md.renderer.rules.image=(tokens,i)=>md.utils.escapeHtml('[图片：'+tokens[i].content+']');
 let session,projects=[],preferences,bootEpoch=0,requestPosition={},routes=new Map();
-let client,editor,assistant,notes,trash,production,productionActor,media,mediaActor,settings,settingsActor,formBusy=false;
+let client,editor,assistant,storyMap,notes,trash,production,productionActor,media,mediaActor,settings,settingsActor,formBusy=false;
 let outlineEvents,treeScope=null;const sourceReturns=new Map();
 let mobileTree=false,mobileAgent=false,rawMode=false,fontSize=16;
 const narrow=()=>matchMedia(['production','materials'].includes(document.body.dataset.studioPanel)?'(max-width:1100px)':'(max-width:760px)').matches;
 const shownPosition=()=>state.current.view?.position??state.current.position;
-const key=p=>[p.projectId,p.episode,p.panel].join('|');
+const key=p=>[p.projectId,p.routeId??'',p.episode,p.panel].join('|');
 const state=createStudioState(async p=>{
   if(!projects.some(item=>item.project.projectId===p.projectId))throw Object.assign(Error('PROJECT_NOT_ALLOWED'),{code:'PROJECT_NOT_ALLOWED'});
-  return api.read(p,{deferCreationPlans:true});
+  const ticket=transition.sequence;let view=await api.read(p,{deferCreationPlans:true});
+  if(ticket===transition.sequence&&view.document?.story?.inherited&&!p.revisionId&&view.catalog.actions.includes('edit')&&!view.document.document.trashed){
+    const value=await client.operation('story-direction/'+view.position.routeId+'/'+p.objectId,'ensureStoryDirection',{projectId:p.projectId,routeId:view.position.routeId,objectId:p.objectId,expectedDocumentVersion:view.document.story.documentVersion,commandId:client.uid()});
+    if(ticket===transition.sequence)view=await api.read({...p,routeId:view.position.routeId,directionId:value.branchId},{deferCreationPlans:true});
+  }
+  return view;
 },renderState);
 const transition=createStudioTransition(guard,e=>{notice(e.message,true);restoreLocation();});
 function savePreferences(){if(session&&preferences)writePreferences(localStorage,session.actorId,preferences);}
@@ -120,11 +126,12 @@ function picker(){
   notice('');document.body.dataset.status='picker';
 }
 async function go(next,{historyMode='pushState'}={}){
+  const current=shownPosition();if(next.projectId===current.projectId&&!('routeId'in next)&&current.routeId)next={...next,routeId:current.routeId};
   return transition.run(async()=>{
   try{
     const position=readStudioLocation(studioURL(next).split('?')[1]);requestPosition=position;
     history[historyMode](null,'',studioURL(position));
-    mobileTree=mobileAgent=false;layout();$('find-document').value='';
+    mobileTree=false;closeReference();layout();$('find-document').value='';
     if(!position.projectId){picker();return true;}
     editor?.setNavigationPending(true);assistant?.setNavigationPending(true);trash?.clear();await state.navigate(position);return state.current.status==='ready'&&state.current.position.objectId===position.objectId;
   }catch(e){if(state.current.view){editor?.setNavigationPending(false);assistant?.setNavigationPending(false);notice(e.message,true);restoreLocation();}else showError(e,next);}
@@ -134,15 +141,25 @@ async function guard(){production?.beforeLeave();media?.beforeLeave();if(setting
 function restoreLocation(){const p=state.current.view?.position??(state.current.position.projectId?state.current.position:requestPosition);history.replaceState(null,'',studioURL(p));if(p.episode)$('episode-select').value=p.episode;if(p.directionId&&$('studio-direction'))$('studio-direction').value=p.directionId;}
 async function choose(){if(!session||!preferences){await boot({restore:false});return;}if(await go({panel:'overview'})){preferences.last=null;savePreferences();}}
 function switchPanel(panel){
-  const p=shownPosition(),remembered=routes.get(key({...p,panel}));
+  const p=shownPosition(),remembered=routes.get(key({...p,panel}));$('studio-project-menu').open=false;
   go(remembered??{projectId:p.projectId,episode:p.episode,panel});
 }
 function documentPanel(d){if(d.materialLocation)return 'materials';if(d.type!=='story')return 'production';if(['reference','intent'].includes(d.purpose))return 'creative';if(d.purpose==='outline'&&d.episodeId)return 'episodes';if(['setting','outline'].includes(d.purpose))return 'outline';return d.purpose==='script'?'script':'overview';}
-function openDocument(d){go({projectId:shownPosition().projectId,episode:shownPosition().episode,objectId:d.objectId,...(d.revisionId?{revisionId:d.revisionId}:{}),panel:documentPanel(d)});}
+async function openDocument(d){
+  const p=shownPosition();if(d.inCurrentRoute!==false)return go({projectId:p.projectId,episode:p.episode,objectId:d.objectId,...(d.revisionId?{revisionId:d.revisionId}:{}),panel:documentPanel(d)});
+  try{const view=state.current.view,choices=[];for(const r of view.storyRoutes??[]){const route=await client.invoke('readStoryRoute',{projectId:p.projectId,routeId:r.routeId});if(state.current.view!==view)return;const item=route.documents.find(x=>x.objectId===d.objectId&&!x.trashed);if(item)choices.push({route,item});}if(!choices.length)throw Error('这篇文稿暂时没有可进入的故事路线。');
+    const dialog=el('dialog',null,{class:'studio-dialog',id:'studio-file-route-dialog'}),body=el('div',null,{class:'studio-dialog-content'}),select=el('select',null,{id:'studio-file-route','aria-label':'文稿所在故事'});for(const {route,item}of choices)select.append(option(route.routeId,route.name+(item.revisionId?' · 有保存稿':' · 尚无保存稿')));select.value=(choices.find(c=>c.item.revisionId)??choices[0]).route.routeId;
+    const close=()=>{dialog.close();dialog.remove();};body.append(el('h2',d.name),el('p','这篇文稿不在当前故事里。选择已有故事继续查看；各条故事的选稿保持原样。'),select,button('取消',close),button('进入这条故事',async()=>{const target=choices.find(c=>c.route.routeId===select.value);close();await go({projectId:p.projectId,routeId:target.route.routeId,objectId:d.objectId,episode:d.episodeId??'project',panel:documentPanel(d)});}));dialog.append(body);document.body.append(dialog);dialog.oncancel=close;dialog.showModal();
+  }catch(e){notice(e.message,true);}
+}
+async function refreshFiles(){
+  const view=state.current.view;if(!view?.position.projectId||!view.position.routeId||$('studio-columns').classList.contains('studio-columns-tree-hidden'))return;
+  try{const [listing,navigation]=await Promise.all([client.invoke('listDocuments',{projectId:view.position.projectId}),api.catalog({projectId:view.position.projectId,episode:'all',filesOnly:true})]);if(state.current.view!==view)return;const inRoute=new Set(view.catalog.storyRoute?.documents.map(d=>d.objectId)??[]),catalog=new Map(navigation.objects.map(d=>[d.objectId,d]));view.fileDocuments=listing.documents.filter(d=>catalog.has(d.objectId)).map(d=>({...d,kind:'Document',...catalog.get(d.objectId),inCurrentRoute:!view.catalog.storyRoute||catalog.get(d.objectId)?.type!=='story'||inRoute.has(d.objectId)}));renderTree(view);}catch{if(state.current.view===view)notice('作品文件暂未完整读到，当前稿件保留。可关闭后重新打开作品文件。',true);}
+}
 async function afterDocumentTrash(change){
   const p=shownPosition();if(p.projectId!==change.projectId)return;
-  let next={projectId:change.projectId,episode:p.episode,panel:'overview'};
-  if(change.restored)next.objectId=change.objectId;
+  let next={projectId:change.projectId,routeId:p.routeId,episode:p.episode,panel:'overview'};
+  if(change.restored){const route=p.routeId?await client.invoke('readStoryRoute',{projectId:p.projectId,routeId:p.routeId}):null,doc=route?.documents.find(d=>d.objectId===change.objectId);next=doc?{...next,objectId:doc.objectId,episode:doc.episodeId??'project',panel:documentPanel({...doc,type:'story'})}:{...p,episode:'all'};}
   else {
     const rows=[...$('document-tree').querySelectorAll('[data-object-id]')],removed=rows.find(b=>b.dataset.objectId===change.objectId),siblings=removed?rows.filter(b=>b.parentElement===removed.parentElement):rows,index=siblings.indexOf(removed);
     const neighbor=siblings[index+1]??siblings[index-1]??rows.find(b=>b.dataset.objectId!==change.objectId),doc=state.current.view?.catalog.objects.find(d=>d.objectId===neighbor?.dataset.objectId);
@@ -151,20 +168,20 @@ async function afterDocumentTrash(change){
   if(!await go(next,{historyMode:'replaceState'}))return;
   const view=state.current.view;await view?.creationPlansTask?.catch(()=>{});
   if(state.current.view!==view||!next.objectId)return;
-  const row=[...$('document-tree').querySelectorAll('[data-object-id]')].find(b=>b.dataset.objectId===next.objectId);row?.focus({preventScroll:true});row?.scrollIntoView({block:'nearest'});
+  const row=[...$('document-tree').querySelectorAll('[data-object-id]')].find(b=>b.dataset.objectId===(change.restored?change.objectId:next.objectId));row?.focus({preventScroll:true});row?.scrollIntoView({block:'nearest'});
 }
 function visibleDocuments(view,panel){return groupCreationDocuments(view.catalog.objects.filter(d=>d.kind==='Document'),view.creationPlans).main.filter(d=>panel==='overview'||documentPanel(d)===panel);}
 function renderTree(view){
-  const scope=view.position.projectId+'|'+view.catalog.episode,processOpen=treeScope===scope&&$('studio-process-documents')?.open,mediaOpen=treeScope===scope&&$('studio-media-documents')?.open,focusedId=treeScope===scope&&$('document-tree').contains(document.activeElement)?document.activeElement.dataset.objectId:null;
+  const scope=view.position.projectId+'|'+view.position.routeId+'|'+view.catalog.episode,processOpen=treeScope===scope&&$('studio-process-documents')?.open,mediaOpen=treeScope===scope&&$('studio-media-documents')?.open,focusedId=treeScope===scope&&$('document-tree').contains(document.activeElement)?document.activeElement.dataset.objectId:null;
   treeScope=scope;
   const find=$('find-document').value.trim().toLocaleLowerCase(),tree=$('document-tree');tree.replaceChildren();
-  const all=view.catalog.objects.filter(d=>d.kind==='Document'&&(!find||(d.name+' '+d.objectId).toLocaleLowerCase().includes(find))),{main:rows,process}=groupCreationDocuments(all,view.creationPlans);
+  const all=(view.fileDocuments??view.catalog.objects).filter(d=>d.kind==='Document'&&(view.catalog.episode==='all'||!d.episodeId||d.episodeId===view.catalog.episode)&&(!find||(d.name+' '+d.objectId).toLocaleLowerCase().includes(find))),{main:rows,process}=groupCreationDocuments(all,view.creationPlans);
   for(const [id,icon,label]of [...panels,['unclassified','📄','未分类']]){
     if(['overview','materials','screening'].includes(id))continue;
     const items=rows.filter(d=>id==='unclassified'?documentPanel(d)==='overview':documentPanel(d)===id);if(!items.length)continue;
     tree.append(el('div',icon+' '+label,{class:'tree-group-title'}));
     for(const d of items){const b=button('',()=>openDocument(d),'tree-row file md'+(d.objectId===view.position.objectId?' selected':''));b.dataset.objectId=d.objectId;
-      b.title=d.name;b.append(el('span','',{class:'icon'}),el('span',d.name,{class:'name'}));tree.append(b);}
+      b.title=d.name+(d.inCurrentRoute===false?' · 在其他故事中':'');b.append(el('span','',{class:'icon'}),el('span',d.name,{class:'name'}));tree.append(b);if(d.type==='story'&&view.catalog.actions.includes('organize')){const remove=button('移到回收站',()=>trash.remove(d),'studio-file-remove');remove.setAttribute('aria-label','把'+d.name+'移到回收站');remove.dataset.trashObject=d.objectId;tree.append(remove);}}
   }
   if(process.length){const details=el('details',null,{id:'studio-process-documents'});details.open=processOpen||process.some(d=>d.objectId===view.position.objectId);details.append(el('summary','创作过程材料 · '+process.length));for(const d of process){const b=button(d.name,()=>openDocument(d),'tree-row file md'+(d.objectId===view.position.objectId?' selected':''));b.dataset.objectId=d.objectId;details.append(b);}tree.append(details);}
   const materials=rows.filter(d=>d.materialLocation);if(materials.length){const details=el('details',null,{id:'studio-media-documents'});details.open=mediaOpen||Boolean(find)||materials.some(d=>d.objectId===view.position.objectId);details.append(el('summary','制作素材 · '+materials.length));for(const d of materials){const positions=[...view.catalog.pending,...view.catalog.saved].filter(p=>p.objectId===d.objectId).filter((p,i,a)=>a.findIndex(x=>x.revisionId===p.revisionId)===i);if(d.objectId===view.position.objectId&&view.position.revisionId&&!positions.some(p=>p.revisionId===view.position.revisionId))positions.push({revisionId:view.position.revisionId});for(const [i,position]of(positions.length?positions:[{}]).entries()){const selected=d.objectId===view.position.objectId&&(!view.position.revisionId||position.revisionId===view.position.revisionId),label=d.name+(positions.length>1?' · 保存版本 '+(i+1):''),b=button(label,()=>openDocument({...d,revisionId:position.revisionId}),'tree-row file md'+(selected?' selected':''));b.dataset.objectId=d.objectId;if(position.revisionId)b.dataset.revisionId=position.revisionId;b.title=label;details.append(b);}}tree.append(details);}
@@ -195,7 +212,7 @@ function renderState(s){
   const view=s.view,p=view.position,c=view.catalog;requestPosition=p;const legacyParams=new URLSearchParams();for(const [field,key]of [['projectId','project'],['objectId','object'],['directionId','direction'],['revisionId','revision']])if(p[field])legacyParams.set(key,p[field]);$('write-link').href='/write'+(legacyParams.size?'?'+legacyParams:'');document.body.dataset.studioPanel=p.panel;
   history.replaceState(null,'',studioURL(p));routes.set(key(p),p);preferences.last=p;savePreferences();
   $('studio-error').hidden=true;$('project-picker').hidden=true;$('studio-shell').hidden=false;
-  $('topbar-project-name').textContent=c.project.name;$('topbar-project-meta').textContent=c.episodes.length?c.episodes.length+' 集':'作品级 · 不分集';
+  $('topbar-project-name').textContent=c.project.name;$('studio-route-label').textContent=c.storyRoute?.name??view.storyRoutes?.find(r=>r.routeId===p.routeId)?.name??'故事路线';$('studio-route-label').title=$('studio-route-label').textContent;$('topbar-project-meta').textContent=c.episodes.length?c.episodes.length+' 集':'作品级 · 不分集';
   $('assistant-project').textContent=c.project.name;
   $('assistant-document').textContent=view.document?view.document.document.name:'作品讨论';
   $('assistant-version').textContent=p.revisionId?versionName(view.revision)+(view.document?.state.selection===p.revisionId?' · 已采用':''):'';
@@ -203,8 +220,9 @@ function renderState(s){
   episodes.append(option('project','作品级 · 不分集'));for(const episode of c.episodes)episodes.append(option(episode.objectId,episode.name));episodes.value=c.episode;
   $('scope-label').textContent=episodes.selectedOptions[0]?.textContent??'';
   for(const b of $('studio-tabs').children){b.classList.toggle('active',b.dataset.panel===p.panel);b.setAttribute('aria-current',b.dataset.panel===p.panel?'page':'false');}
-  editor?.unmount();assistant?.clear();$('wb-center').setAttribute('aria-busy','false');if(view.creationPlansTask){if(treeScope!==p.projectId+'|'+c.episode){$('document-tree').replaceChildren(el('p','正在更新文稿列表…',{class:'empty-msg'}));treeScope=null;}else for(const b of $('document-tree').querySelectorAll('[data-object-id]'))b.classList.toggle('selected',b.dataset.objectId===p.objectId);view.creationPlansTask.then(plans=>{if(state.current.status!=='ready'||state.current.view!==view)return;view.creationPlans=plans;renderTree(view);if(!view.document)renderCenter(view);}).catch(()=>{if(state.current.view===view)notice('文稿列表尚未更新完成，当前正文已保留。可点击重新读取重试。',true);});}else renderTree(view);renderRuns(c);renderCenter(view);notice('');layout();
-  editor?.mount(view);assistant?.mount(view).catch(e=>notice(e.message,true));
+  editor?.unmount();assistant?.clear();$('wb-center').setAttribute('aria-busy','false');if(view.creationPlansTask){if(treeScope!==p.projectId+'|'+p.routeId+'|'+c.episode){$('document-tree').replaceChildren(el('p','正在更新文稿列表…',{class:'empty-msg'}));treeScope=null;}else for(const b of $('document-tree').querySelectorAll('[data-object-id]'))b.classList.toggle('selected',b.dataset.objectId===p.objectId);view.creationPlansTask.then(plans=>{if(state.current.status!=='ready'||state.current.view!==view)return;view.creationPlans=plans;renderTree(view);if(!view.document)renderCenter(view);}).catch(()=>{if(state.current.view===view)notice('文稿列表尚未更新完成，当前正文已保留。可点击重新读取重试。',true);});}else renderTree(view);renderRuns(c);renderCenter(view);notice('');layout();
+  editor?.mount(view);refreshFiles();assistant?.mount(view).catch(e=>notice(e.message,true));
+  if(p.mapView)storyMap?.open({level:p.mapView,objectId:p.objectId,revisionId:p.revisionId}).catch(e=>notice(e.message,true));
   $('studio-import-document').disabled=!c.actions.includes('createWriting');$('studio-new-document').disabled=!c.actions.includes('createWriting');$('studio-new-episode').disabled=!c.actions.includes('createWriting');$('studio-organize').disabled=!c.actions.includes('organize');$('studio-trash-open').disabled=!c.actions.includes('organize');
 }
 function cards(rows){const grid=el('div',null,{class:'studio-document-grid'});for(const d of rows){const b=button('',()=>openDocument(d),'studio-doc-card');b.dataset.documentId=d.objectId;b.append(el('strong',d.name),el('small',d.state.selection?'有正式采用':'尚未采用'));grid.append(b);}return grid;}
@@ -229,12 +247,12 @@ function renderCenter(view){
   center.append(box);
 }
 function renderReader(view){
-  const {document:doc,revision,position:p}=view,wrap=el('div',null,{class:'module-area vmod-area studio-vmod'+(innerWidth<1180?' versions-hidden':'')});
-  const header=el('div',null,{class:'module-header'}),title=el('div');title.append(el('h2','📝 '+doc.document.name),el('div',(doc.episode?.name??'作品级')+' · '+(purposes[doc.document.purpose]??'文稿'),{class:'module-subtitle'}));
-  const toggle=button('版本',()=>{wrap.classList.toggle('versions-hidden');toggle.setAttribute('aria-expanded',String(!wrap.classList.contains('versions-hidden')));},'icon-btn');toggle.id='toggle-versions';toggle.setAttribute('aria-expanded',String(innerWidth>=1180));header.append(title,toggle);
+  const {document:doc,revision,position:p}=view,wrap=el('div',null,{class:'module-area vmod-area studio-vmod versions-hidden'});
+  const header=el('div',null,{class:'module-header'}),title=el('div');title.append(el('h2',doc.document.name),el('div',(doc.episode?.name??'作品级')+' · '+(purposes[doc.document.purpose]??'文稿'),{class:'module-subtitle'}));
+  const toggle=button('稿件历程',()=>storyMap.open({objectId:p.objectId,level:'history'}),'icon-btn');toggle.id='toggle-versions';toggle.setAttribute('aria-expanded',String(innerWidth>=1180));header.append(title,toggle);
   const creationOrigin=client.get('creation-return/'+p.projectId);if(creationOrigin?.objectId===p.objectId){const back=button('返回本次安排',()=>assistant.openCreationPlan(creationOrigin),'btn btn-sm btn-secondary');back.id='studio-return-creation';back.title='查看成果对应的原安排与当前范围';header.append(back);}
   const sourceOrigin=sourceReturns.get(p.projectId);if(sourceOrigin?.documentId===p.objectId){const back=button('返回制作检查',async()=>{if(await production.focusChecks({projectId:p.projectId,...sourceOrigin.returnTo}))await go({projectId:p.projectId,panel:'production'});},'btn btn-sm btn-secondary');back.id='studio-return-production';header.append(back);if(sourceOrigin.revisionId===p.revisionId){const text=view.revision?.content?.text??'',start=sourceOrigin.start??0,end=sourceOrigin.end??start,line=Array.from(text).slice(0,start).join('').split('\n').length;header.append(el('p','这是检查时使用的保存稿 · 第'+line+'行。若要修改，请切到「编辑」，保存新版本后回到检查页重选剧本。原方案仍使用这版原文。',{class:'studio-production-source-note'}),el('blockquote',Array.from(text).slice(start,end).join(''),{id:'studio-source-location'}));}}
-  if(doc.document.trashed)header.append(el('span','已在回收站',{class:'studio-help'}));else if(view.catalog.actions.includes('organize')){const remove=button('移到回收站',()=>trash.remove(doc.document),'btn btn-sm btn-secondary');remove.id='studio-trash-document';header.append(remove);}wrap.append(header);
+  if(doc.document.trashed)header.append(el('span','已在回收站',{class:'studio-help'}));wrap.append(header);
   const body=el('div',null,{class:'vmod-body'}),versions=el('aside',null,{class:'vmod-versions'}),select=el('select',null,{class:'studio-select','aria-label':'选择写法',id:'studio-direction'});
   for(const d of doc.directions)select.append(option(d.branchId,d.name));select.value=p.directionId;select.onchange=()=>go({...p,directionId:select.value,revisionId:null});versions.append(select,el('div','全部已保存版本',{class:'vmod-versions-header'}));
   for(const r of orderedVersions(doc.revisions)){
@@ -271,12 +289,13 @@ async function boot({restore=true}={}){
     client=createWritingClient({actorId:identity.actorId,storage:localStorage,invoke:(method,input)=>method.startsWith('notes:')?api.notes(method.slice(6),input):api.action(method,input),onStorageError:()=>notice('浏览器暂时无法保留未确认输入，请下载本页文字。',true)});
     const [productionAPI,mediaAPI,settingsAPI]=await Promise.all([productionModule,mediaModule,settingsModule]);if(ticket!==bootEpoch)return;
     if(mediaAPI&&(!media||mediaActor!==identity.actorId)){media?.destroy();media=mediaAPI.createStudioMedia({client,notify:notice,onOpenSettings:context=>settings?.open(context),onOpenMaterials:({projectId})=>go({projectId,episode:shownPosition().episode,panel:'materials'}),onReturn:async({projectId,handoffId,version,shotIds=[],shotKeys=[]})=>{await go({projectId,episode:shownPosition().episode,panel:'production'});await production?.focusSaved(projectId,handoffId,version,shotIds,shotKeys);}});mediaActor=identity.actorId;}
-    if(productionAPI&&(!production||productionActor!==identity.actorId)){production?.destroy();production=productionAPI.createStudioProduction({client,notify:notice,media,onOpenSource:async context=>{sourceReturns.set(context.projectId,context);editor.readNext();await go({projectId:context.projectId,objectId:context.documentId,directionId:context.branchId,revisionId:context.revisionId,panel:'script'});},onOrganizeSource:async context=>{sourceReturns.set(context.projectId,context);editor.readNext();if(await go({projectId:context.projectId,objectId:context.documentId,directionId:context.branchId,revisionId:context.revisionId,panel:'script'})){if(context.createEpisode)await openEpisodeForm({...shownPosition()});else await openOrganization(context.documentId);}}});productionActor=identity.actorId;}
+    if(productionAPI&&(!production||productionActor!==identity.actorId)){production?.destroy();production=productionAPI.createStudioProduction({client,notify:notice,media,onOpenSource:context=>openReference({projectId:context.projectId,objectId:context.documentId,revisionId:context.revisionId,start:context.start,end:context.end}),onOrganizeSource:async context=>{const p=await sourcePosition(context);sourceReturns.set(context.projectId,context);editor.readNext();if(await go(p)){if(context.createEpisode)await openEpisodeForm({...shownPosition()});else await openOrganization(context.documentId);}}});productionActor=identity.actorId;}
     editor=createStudioEditor({client,createRichEditor,renderDocument,renderComparison,openExportDialog,notify:notice,navigate:position=>go(position,{historyMode:'replaceState'})});
     trash=createStudioTrash({client,guard,getPosition:shownPosition,notify:notice,onChanged:afterDocumentTrash});
     if(!$('studio-trash-open')){const b=button('回收站',()=>trash.open());b.id='studio-trash-open';$('studio-organize').after(b);}
-    notes=createStudioNotes({client,request:api.notes,getProject:()=>state.current.view?.catalog.project??null,createRichEditor,renderDocument,notify:notice,onCreateSource:source=>assistant.captureCreationSource(source),onSource:async source=>{await go({projectId:source.projectId,objectId:source.objectId??undefined,panel:'overview'},{historyMode:'replaceState'});await assistant.openNoteSource(source);}});
-    assistant=createStudioAssistant({root:$('studio-assistant'),client,editor,notify:notice,readCatalog:api.catalog,onNote:source=>notes.capture(source),openCreationResult:async ref=>{if(ref.planId)client.put('creation-return/'+shownPosition().projectId,{projectId:shownPosition().projectId,planId:ref.planId,planVersionId:ref.planVersionId,objectId:ref.objectId});await editor.flush();ref.editing?editor.editNext():editor.readNext();await go({...shownPosition(),objectId:ref.objectId,directionId:ref.branchId,revisionId:ref.revisionId,panel:ref.role==='script'?'script':ref.role==='basis'?'creative':'outline'},{historyMode:'replaceState'});},openCandidate:async revisionId=>{await editor.flush();editor.compareNext();await go({...shownPosition(),revisionId},{historyMode:'replaceState'});}});
+    notes=createStudioNotes({client,request:api.notes,getProject:()=>state.current.view?.catalog.project??null,createRichEditor,renderDocument,notify:notice,onCreateSource:source=>assistant.captureCreationSource(source),onSource:openNoteSource});
+    assistant=createStudioAssistant({root:$('studio-assistant'),client,editor,notify:notice,readCatalog:api.catalog,onStoryUse:useStoryRevision,onStoryRead:openReference,onStoryCompare:ref=>openReference({...ref,compare:true}),onNote:source=>notes.capture(source),openCreationResult:openCreationResult,openProduction:openCreationProduction,openCandidate:async revisionId=>{await editor.flush();editor.compareNext();await go({...shownPosition(),revisionId},{historyMode:'replaceState'});}});
+    storyMap?.destroy();storyMap=createStudioMap({client,getView:()=>state.current.view,notify:notice,guard,navigate:async position=>{editor.editNext();return go(position);},renderDocument,renderComparison,onCreateDocument:async context=>{storyMap.close();await openDocumentForm(context);},onCreateEpisode:async context=>{storyMap.close();await openEpisodeForm(null,context);},onOrganize:async context=>{storyMap.close();await openOrganization(context.objectId,context);},onReference:ref=>{storyMap.close();return openReference({...shownPosition(),...ref});},onReview:reviewStoryRevision,onClose:()=>{const p=shownPosition();if(p.mapView){delete p.mapView;history.replaceState(null,'',studioURL(p));savePreferences();}}});
     if(settingsAPI&&(!settings||settingsActor!==identity.actorId)){settings?.destroy();settings=settingsAPI.createStudioSettings({client,notify:notice,getTextConfiguration:()=>assistant?.getConfiguration(),onOpenTextConfiguration:async()=>{if(!state.current.view){notice('请先打开一部作品，再选择文字创作账号。');return;}assistant?.openConfiguration();},onChanged:async updated=>{if(updated.defaults?.text)client.put('codex-selection',updated.defaults.text);await media?.refreshConfiguration();},onTestImage:async context=>{if(await media?.openImageTest(context))return;const projectId=context.projectId??shownPosition().projectId;if(projectId){await go({projectId,panel:'production'});notice('请在媒体准备中选择一项图片需求，再从服务设置试生成一张。');}else notice('请先打开作品，并选择一项图片需求。');}});settingsActor=identity.actorId;}
     try{const defaults=await client.invoke('readServiceSettings',{});if(defaults.defaults?.text&&!client.get('codex-selection'))client.put('codex-selection',defaults.defaults.text);}catch{}
     $('studio-expired').hidden=true;
@@ -286,6 +305,72 @@ async function boot({restore=true}={}){
     document.body.dataset.ready='true';
     const pendingProject=client.get('request/project');if(pendingProject)openProjectForm(pendingProject.input);
   }catch(error){if(ticket===bootEpoch)showError(error);}
+}
+async function sourcePosition(context){
+  const p={projectId:context.projectId,objectId:context.documentId,directionId:context.branchId,revisionId:context.revisionId,panel:'script'},available=(await client.invoke('listStoryRoutes',{projectId:p.projectId})).routes,routeIds=[shownPosition().routeId,...available.map(r=>r.routeId)].filter((v,i,a)=>v&&a.indexOf(v)===i);
+  for(const routeId of routeIds)try{await client.invoke('readStoryDocument',{projectId:p.projectId,routeId,objectId:p.objectId,directionId:p.directionId,revisionId:p.revisionId});return {...p,routeId};}catch(e){if(!['STORY_DIRECTION_MISMATCH','STORY_DOCUMENT_NOT_FOUND'].includes(e.code))throw e;}
+  throw Error('这份来源的写作位置暂时不可读，准确原文仍保留。');
+}
+let referenceEpoch=0;
+function closeReference(){referenceEpoch++;if($('studio-reference'))$('studio-reference').hidden=true;if($('studio-assistant'))$('studio-assistant').hidden=false;}
+async function openReference(ref){
+  const ticket=++referenceEpoch,p={...shownPosition(),...ref};if(!p.projectId)return;
+  try{const r=p.manual?await client.invoke('readStoryDocument',{projectId:p.projectId,routeId:p.routeId,objectId:p.objectId,directionId:p.directionId,revisionId:null}):await client.invoke('readStoryRevision',{projectId:p.projectId,objectId:p.objectId,revisionId:p.revisionId});if(ticket!==referenceEpoch)return;
+    const text=p.manual?r.directions.find(d=>d.branchId===p.directionId)?.draft?.text??r.revisions.find(v=>v.revisionId===r.story.revisionId)?.content.text??'':r.content.text;
+    $('studio-reference-title').textContent=p.manual?'保留的人工草稿':versionName(r);const content=$('studio-reference-content');content.replaceChildren();const article=el('article',null,{class:'markdown-body studio-full-text'});if(p.compare)renderComparison(article,text,editor.current?.text??'');else renderDocument(article,text);if(Number.isInteger(p.start)&&Number.isInteger(p.end))content.append(el('p','本次检查对应的准确原文片段'),el('blockquote',Array.from(text).slice(p.start,p.end).join('')));content.append(article);
+    if(p.compare){const current=el('article',null,{class:'markdown-body studio-full-text'});renderComparison(current,editor.current?.text??'',text);content.append(el('h3','当前人工稿'),current);}
+    const actions=$('studio-reference-actions');actions.replaceChildren();if(p.manual)actions.append(button('继续编辑这份人工稿',async()=>{try{await guard();const route=await client.invoke('readStoryRoute',{projectId:p.projectId,routeId:p.routeId}),d=route.documents.find(d=>d.objectId===p.objectId);await client.operation('story-resume/'+p.routeId+'/'+p.objectId,'resumeStoryDirection',{projectId:p.projectId,routeId:p.routeId,objectId:p.objectId,branchId:p.directionId,expectedDocumentVersion:d.routeVersion,commandId:client.uid()});editor.editNext();await go({...p,revisionId:null});}catch(e){notice(e.message,true);}}));
+    $('studio-assistant').hidden=true;$('studio-reference').hidden=false;if(narrow()){mobileAgent=true;mobileTree=false;}else preferences.agentHidden=false;layout();savePreferences();
+  }catch(e){if(ticket===referenceEpoch)notice(e.message,true);}
+}
+async function reviewStoryRevision(ref){
+  const route=await client.invoke('readStoryRoute',{projectId:ref.projectId,routeId:ref.routeId}),doc=route.documents.find(d=>d.objectId===ref.objectId);
+  if(!doc)throw Error('这份稿不在所查看的故事路线中。');
+  storyMap.close();editor.compareNext();return go({...ref,directionId:null,episode:doc.episodeId??'project',panel:documentPanel({...doc,type:'story'})});
+}
+async function openNoteSource(source){
+  const routes=(await client.invoke('listStoryRoutes',{projectId:source.projectId})).routes;
+  for(const route of routes){
+    let state;try{state=await client.invoke('readDiscussionState',{projectId:source.projectId,routeId:route.routeId,objectId:source.objectId??null});}
+    catch(error){if(error.code==='DISCUSSION_ROUTE_MISMATCH')continue;throw error;}
+    if(!state.threads.some(t=>t.threadId===source.threadId))continue;
+    const documents=source.objectId?await client.invoke('readStoryRoute',{projectId:source.projectId,routeId:route.routeId}):null,doc=documents?.documents.find(d=>d.objectId===source.objectId);
+    if(await go({projectId:source.projectId,routeId:route.routeId,objectId:source.objectId??undefined,episode:doc?.episodeId??'project',panel:doc?documentPanel({...doc,type:'story'}):'overview'},{historyMode:'replaceState'})){
+      if(narrow()? !mobileAgent:preferences.agentHidden)toggleSide('agent');
+      await assistant.openNoteSource(source);
+    }
+    return;
+  }
+  throw Error('原对话暂不可打开，笔记中当时的摘录仍保留。');
+}
+async function openCreationProduction(ref){
+  const current=shownPosition();await editor.flush();if(await go({...current,routeId:ref.routeId??current.routeId,panel:'production',objectId:null,directionId:null,revisionId:null})){await production?.openCreationSources(ref);}
+}
+async function openCreationResult(ref){
+  if(ref.role==='basis'&&!ref.editing)return openReference({...ref,projectId:shownPosition().projectId});
+  await editor.flush();const p={...shownPosition(),...(ref.routeId?{routeId:ref.routeId}:{}),objectId:ref.objectId,directionId:ref.branchId,revisionId:ref.revisionId,panel:ref.role==='script'?'script':ref.role==='basis'?'creative':'outline'};
+  if(ref.planId)client.put('creation-return/'+p.projectId,{projectId:p.projectId,routeId:p.routeId,planId:ref.planId,planVersionId:ref.planVersionId,objectId:ref.objectId});
+  if(ref.editing&&p.routeId&&p.revisionId){
+    const value=await client.invoke('readStoryDocument',{projectId:p.projectId,routeId:p.routeId,objectId:p.objectId,directionId:p.directionId,revisionId:p.revisionId}),path=value.directions.find(d=>d.branchId===p.directionId);
+    if(path?.draft&&path.draft.baseRevisionId!==p.revisionId&&!path.draft.text.trim()){
+      const selected=await client.operation('creation-edit/'+p.routeId+'/'+p.objectId,'selectStoryRevision',{projectId:p.projectId,routeId:p.routeId,objectId:p.objectId,revisionId:p.revisionId,expectedDocumentVersion:value.story.documentVersion,carryReferences:true,commandId:client.uid()});p.directionId=selected.branchId;
+    }
+  }
+  ref.editing?editor.editNext():editor.readNext();return go(p,{historyMode:'replaceState'});
+}
+async function useStoryRevision(ref){
+  const p={...shownPosition(),...ref},leaving=guard();
+  formBusy=true;assistant?.setNavigationPending(true);document.body.dataset.status='loading';
+  try{
+    await leaving;editor?.setNavigationPending(true);const original=editor.current;
+    if(original&&original.objectId===p.objectId)client.put('story-preserved/'+p.routeId+'/'+p.objectId,{branchId:original.branchId});
+    const route=await client.invoke('readStoryRoute',{projectId:p.projectId,routeId:p.routeId}),d=route.documents.find(d=>d.objectId===p.objectId);
+    const result=await client.operation('story-use/'+p.routeId+'/'+p.objectId,'selectStoryRevision',{projectId:p.projectId,routeId:p.routeId,objectId:p.objectId,revisionId:p.revisionId,expectedDocumentVersion:d.routeVersion,carryReferences:true,commandId:client.uid()});
+    formBusy=false;editor.editNext();if(await go({...p,directionId:result.branchId}))notice('已继续这份 AI 草稿，原人工修改已保留，可在助手或地图历程中打开。');
+  }finally{
+    formBusy=false;editor?.setNavigationPending(false);assistant?.setNavigationPending(false);
+    if(state.current.status==='ready')document.body.dataset.status='ready';
+  }
 }
 async function showReading(view){
   try{await guard();const p=view.position,ticket=transition.sequence,result=await client.invoke('readReading',{projectId:p.projectId});if(ticket!==transition.sequence)return;
@@ -314,39 +399,42 @@ async function openProjectForm(saved={}){
     form.append(el('p','名称可以自由起；文稿类型决定放在哪个栏目，以及能否用作制作剧本。想法以你的身份保存，新建作品不会调用模型。',{class:'studio-help'}));finish(async f=>{const input={commandId:client.uid(),name:f.get('name'),format:f.get('format'),episodeName:f.get('format')==='serial'?(f.get('episodeName')||'第一集'):null,idea:f.get('idea'),targetName:f.get('targetName'),purpose:f.get('purpose')};const result=await client.operation('project','createProject',input),items=await api.projects();if(identityTicket!==bootEpoch)return;projects=items;return {projectId:result.projectId,objectId:result.targetId,panel:documentPanel({...input,type:'story',episodeId:result.episodeId})};});
   }catch(e){notice(e.message,true);}
 }
-async function openDocumentForm(){
-  try{await guard();const view=state.current.view,p=view.position,pending=client.get('request/document/'+p.projectId)?.input??{}, {form,finish}=formDialog('studio-document-dialog','添加一份文稿');
-    formField(form,'文稿名','name',{value:pending.name});formField(form,'文稿类型','purpose',{value:pending.purpose??'script',choices:Object.entries(purposes).filter(([v])=>v!=='unspecified')});formField(form,'所属分集','episodeId',{required:false,value:pending.episodeId??(view.catalog.episode==='all'||view.catalog.episode==='project'?'':view.catalog.episode),choices:[['','作品级 · 不分集'],...view.listing.episodes.map(e=>[e.objectId,e.name])]});
-    finish(async f=>{const input={projectId:p.projectId,commandId:client.uid(),name:f.get('name'),purpose:f.get('purpose'),episodeId:f.get('episodeId')||null},r=await client.operation('document/'+p.projectId,'createDocument',input);return {projectId:p.projectId,episode:input.episodeId??'project',objectId:r.objectId,panel:documentPanel({...input,type:'story'})};});
+async function openDocumentForm(context=null){
+  try{await guard();const view=state.current.view,p=context?.projectId?{...view.position,projectId:context.projectId,routeId:context.routeId,episode:context.episodeId??'project'}:view.position,operationKey='document/'+p.projectId+(p.routeId?'/'+p.routeId:''),pending=client.get('request/'+operationKey)?.input??{}, {form,finish}=formDialog('studio-document-dialog','添加一份文稿');
+    formField(form,'文稿名','name',{value:pending.name});formField(form,'文稿类型','purpose',{value:pending.purpose??'script',choices:Object.entries(purposes).filter(([v])=>v!=='unspecified')});formField(form,'所属分集','episodeId',{required:false,value:pending.episodeId??(p.episode==='all'||p.episode==='project'?'':p.episode),choices:[['','作品级 · 不分集'],...view.listing.episodes.map(e=>[e.objectId,e.name])]});
+    finish(async f=>{const input={projectId:p.projectId,commandId:client.uid(),name:f.get('name'),purpose:f.get('purpose'),episodeId:f.get('episodeId')||null,...(p.routeId?{routeId:p.routeId}:{})},r=await client.operation(operationKey,p.routeId?'createStoryDocument':'createDocument',input);return {projectId:p.projectId,routeId:p.routeId,episode:input.episodeId??'project',objectId:r.objectId,panel:documentPanel({...input,type:'story'})};});
   }catch(e){notice(e.message,true);}
 }
 async function importFile(){
   try{await guard();const view=state.current.view,p=view.position,ticket=bootEpoch;
     if(!view.catalog.actions.includes('createWriting'))return;
-    openImportDialog({client,projectId:p.projectId,episodeId:['all','project'].includes(p.episode)?null:p.episode,episodes:view.listing.episodes,purposes,renderDocument,
-      isCurrent:()=>ticket===bootEpoch&&state.current.position.projectId===p.projectId,
-      onImported:r=>go({projectId:r.projectId,objectId:r.objectId,episode:r.episodeId??'project',panel:documentPanel({...r,type:'story'})},{historyMode:'replaceState'})});
+    openImportDialog({client,projectId:p.projectId,routeId:p.routeId,episodeId:['all','project'].includes(p.episode)?null:p.episode,episodes:view.listing.episodes,purposes,renderDocument,
+      isCurrent:()=>ticket===bootEpoch&&state.current.position.projectId===p.projectId&&shownPosition().routeId===p.routeId,
+      onImported:async r=>go({projectId:r.projectId,routeId:r.routeId??p.routeId,objectId:r.objectId,directionId:r.directionId,episode:r.episodeId??'project',panel:documentPanel({...r,type:'story'})},{historyMode:'replaceState'})});
   }catch{notice('暂时无法导入。请先保存当前文稿，再重试。',true);}
 }
-async function openEpisodeForm(returnPosition=null){
-  try{await guard();const view=state.current.view,p=view.position,pending=client.get('request/episode/'+p.projectId)?.input??{}, {form,finish}=formDialog('studio-episode-dialog','添加分集');
+async function openEpisodeForm(returnPosition=null,context=null){
+  try{await guard();const view=state.current.view,p=context?.projectId?{...view.position,projectId:context.projectId,routeId:context.routeId}:view.position,pending=client.get('request/episode/'+p.projectId)?.input??{}, {form,finish}=formDialog('studio-episode-dialog','添加分集');
     formField(form,'分集名称','name',{value:pending.name});formField(form,'显示顺序','position',{type:'number',value:pending.position??Math.max(0,...view.listing.episodes.map(e=>e.position??0))+1});
-    finish(async f=>{const r=await client.operation('episode/'+p.projectId,'createEpisode',{projectId:p.projectId,commandId:client.uid(),name:f.get('name'),position:Number(f.get('position'))});return returnPosition?.projectId===p.projectId?returnPosition:{projectId:p.projectId,episode:r.objectId,panel:'episodes'};});
+    finish(async f=>{const r=await client.operation('episode/'+p.projectId,'createEpisode',{projectId:p.projectId,commandId:client.uid(),name:f.get('name'),position:Number(f.get('position'))});return returnPosition?.projectId===p.projectId?returnPosition:{projectId:p.projectId,routeId:p.routeId,episode:r.objectId,panel:'episodes'};});
   }catch(e){notice(e.message,true);}
 }
-async function openOrganization(selectedObjectId=null){
-  try{await guard();const view=state.current.view,p=view.position,{dialog,form,finish}=formDialog('studio-organization-dialog','整理文稿与分集');
-    const rows=view.listing.documents.filter(d=>view.catalog.objects.some(o=>o.objectId===d.objectId&&o.type==='story'));
+async function openOrganization(selectedObjectId=null,context=null){
+  try{await guard();const view=state.current.view,p=context?.projectId?{...view.position,projectId:context.projectId,routeId:context.routeId}:view.position,listing=p.routeId?await client.invoke('readStoryRoute',{projectId:p.projectId,routeId:p.routeId}):null,{dialog,form,finish}=formDialog('studio-organization-dialog','整理文稿与分集');
+    const rows=listing?listing.documents.filter(d=>!d.trashed):view.listing.documents.filter(d=>view.catalog.objects.some(o=>o.objectId===d.objectId&&o.type==='story'));
     const target=formField(form,'文稿','objectId',{value:(typeof selectedObjectId==='string'?selectedObjectId:null)??p.objectId??rows[0]?.objectId,choices:rows.map(d=>[d.objectId,d.name]),required:rows.length>0});
     const purpose=formField(form,'文稿类型','purpose',{choices:Object.entries(purposes).filter(([v])=>v!=='unspecified'),required:rows.length>0}),episode=formField(form,'所属分集','episodeId',{required:false,choices:[['','作品级 · 不分集'],...view.listing.episodes.map(e=>[e.objectId,e.name])]});
     const fill=()=>{const d=rows.find(d=>d.objectId===target.value);purpose.value=d?.purpose==='unspecified'?'reference':d?.purpose??'reference';episode.value=d?.episodeId??'';};target.onchange=fill;fill();
     form.append(el('h3','分集顺序'),el('p','每集使用独立序号；目标序号已占用时会明确拒绝，不自动交换。',{class:'studio-help'}));
     for(const item of view.listing.episodes){const row=el('div',null,{class:'studio-episode-order'}),position=el('input',null,{type:'number',min:'1','aria-label':item.name+'的顺序','data-episode-order':item.objectId});position.value=item.position??'';const save=button('保存顺序',async()=>{if(formBusy)return;formBusy=true;save.disabled=true;try{const r=await client.operation('order/'+item.objectId,'orderEpisode',{projectId:p.projectId,objectId:item.objectId,commandId:client.uid(),expectedVersion:item.version,position:Number(position.value)});item.version=r.version;item.position=r.position;notice('分集顺序已保存。');}catch(e){notice(e.message,true);}finally{formBusy=false;save.disabled=false;}});save.type='button';row.append(el('span',item.name),position,save);form.append(row);}
-    finish(async f=>{const item=rows.find(d=>d.objectId===f.get('objectId'));if(!item)return {...p};const r=await client.operation('organize/'+item.objectId,'organizeDocument',{projectId:p.projectId,objectId:item.objectId,commandId:client.uid(),expectedVersion:item.version,purpose:f.get('purpose'),episodeId:f.get('episodeId')||null});return {projectId:p.projectId,episode:r.episodeId??'project',objectId:r.objectId,panel:documentPanel({...r,type:'story'})};});
+    finish(async f=>{const item=rows.find(d=>d.objectId===f.get('objectId'));if(!item)return {...p};const r=await client.operation('organize/'+item.objectId,'organizeDocument',{projectId:p.projectId,objectId:item.objectId,commandId:client.uid(),expectedVersion:item.version,purpose:f.get('purpose'),episodeId:f.get('episodeId')||null});return {projectId:p.projectId,routeId:p.routeId,episode:r.episodeId??'project',objectId:r.objectId,panel:documentPanel({...r,type:'story'})};});
   }catch(e){notice(e.message,true);}
 }
 for(const [id,icon,label]of panels){const b=button(icon+' '+label,()=>switchPanel(id),'wb-tab');b.dataset.panel=id;$('studio-tabs').append(b);}
-for(const part of ['tree','agent']){$('toggle-'+part).onclick=()=>toggleSide(part);$('close-'+part).onclick=()=>{toggleSide(part,true);$('toggle-'+part).focus();};attachSplitter(part);}
+for(const part of ['tree','agent']){$('toggle-'+part).onclick=()=>{if(part==='agent')closeReference();toggleSide(part);if(part==='tree')refreshFiles();if(part==='agent')assistant?.refresh().catch(e=>notice(e.message,true));};$('close-'+part).onclick=()=>{toggleSide(part,true);$('toggle-'+part).focus();};attachSplitter(part);}
+$('studio-map-open').onclick=()=>storyMap?.open();
+$('studio-files-menu').onclick=()=>{$('studio-project-menu').open=false;toggleSide('tree');refreshFiles();};
+$('studio-reference-close').onclick=closeReference;
 $('btn-theme-toggle').onclick=()=>{if(!preferences)return;preferences.theme=preferences.theme==='dark'?'light':'dark';layout();savePreferences();};
 $('btn-switch-project').onclick=choose;$('logo-link').onclick=choose;$('choose-project').onclick=choose;
 $('refresh-studio').onclick=()=>go(state.current.position,{historyMode:'replaceState'});

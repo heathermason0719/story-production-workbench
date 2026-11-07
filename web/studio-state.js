@@ -5,13 +5,15 @@ const invalid=()=>{throw Object.assign(Error('NAV_INVALID_LOCATION'),{code:'NAV_
 export function readStudioLocation(search='') {
   const p=new URLSearchParams(search),panel=p.get('panel')??'overview';
   if(p.getAll('panel').length>1||!panels.some(([id])=>id===panel))invalid();
-  for(const key of p.keys())if(!['project','episode','object','document','revision','direction','panel'].includes(key))invalid();
+  for(const key of p.keys())if(!['project','episode','object','document','revision','direction','panel','route','map'].includes(key))invalid();
   const {projectId,episode,objectId,revisionId,directionId}=readLocation(search,'/');
-  return {projectId,episode,objectId,revisionId,directionId,panel};
+  const routeId=p.get('route'),mapView=p.get('map');if(p.getAll('route').length>1||p.getAll('map').length>1||routeId&&(!projectId||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(routeId))||mapView&&!['overview','history','read'].includes(mapView))invalid();
+  return {projectId,episode,objectId,revisionId,directionId,panel,...(routeId?{routeId}:{}),...(mapView?{mapView}:{})};
 }
 export function studioURL(value) {
   const url=new URL(locationURL({...value,path:'/'}),'http://localhost');
   url.searchParams.set('panel',value.panel??'overview');readStudioLocation(url.search);
+  if(value.routeId)url.searchParams.set('route',value.routeId);if(value.mapView)url.searchParams.set('map',value.mapView);readStudioLocation(url.search);
   return '/studio'+url.search;
 }
 export function createStudioState(read,onChange=()=>{}) {
@@ -32,11 +34,11 @@ export function createStudioTransition(beforeLeave,onBlocked=()=>{}){
     if(ticket!==epoch)return false;return commit();
   }};
 }
-const defaults={theme:'light',treeWidth:240,agentWidth:400,treeHidden:false,agentHidden:false,drawerOpen:false,last:null};
+const defaults={theme:'light',treeWidth:240,agentWidth:400,treeHidden:true,agentHidden:true,drawerOpen:false,last:null};
 function clean(value={}) {
   const p={...defaults};p.theme=value.theme==='dark'?'dark':'light';
   for(const [key,min,max] of [['treeWidth',120,600],['agentWidth',240,800]])if(Number.isFinite(value[key])&&value[key]>=min&&value[key]<=max)p[key]=value[key];
-  for(const key of ['treeHidden','agentHidden','drawerOpen'])p[key]=value[key]===true;
+  for(const key of ['treeHidden','agentHidden','drawerOpen'])if(typeof value[key]==='boolean')p[key]=value[key];
   if(value.last?.projectId)try{p.last=readStudioLocation(studioURL(value.last).split('?')[1]);}catch{/* Discard malformed identifiers, never recover body text. */}
   return p;
 }

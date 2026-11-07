@@ -9,6 +9,7 @@ import { createBackup, restoreBackup } from '../src/backup.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import { join } from 'node:path';
 import { readFileSync, writeFileSync, unlinkSync } from 'node:fs';
+import { dropStoryRouteSchema } from './schema-fixture.mjs';
 const create=(s,p=s.request)=>s.core.execute(s.command('createContextSnapshot',p));
 const get=(s,r)=>s.query('contextSnapshot',{snapshotId:r.snapshotId});
 const codes=s=>s.diagnostics.map(d=>d.code);
@@ -122,12 +123,12 @@ test('context immutable records, transaction rollback and fresh process replay/r
 
 test('context v6 populated upgrade and old backup preserve all P0 P1 facts and bytes',async t=>{
   const s=await contextFixture(t),db=dbFor(s,t),directory=join(s.root,s.projectId);
-  db.exec('ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs; DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; DROP TABLE revision_names; DROP TABLE discussion_turns; DROP TABLE discussion_threads; DROP TABLE reused_media_receipts; DROP TABLE reused_media_targets; DROP TABLE edit_documents; DROP TABLE local_audio_receipts; DROP TABLE local_audio_targets; DROP TABLE audio_receipts; DROP TABLE audio_targets; DROP TABLE audio_batches; DROP TABLE video_receipts; DROP TABLE video_targets; DROP TABLE video_batches; DROP TABLE local_image_receipts; DROP TABLE local_image_targets; DROP TABLE media_receipts; DROP TABLE image_targets; DROP TABLE image_batches; DROP TABLE av_documents; DROP TABLE shot_sources; DROP TABLE shot_positions; DROP TABLE execution_deliveries; DROP TABLE execution_dispatch_events; DROP TABLE execution_dispatches; DROP TABLE production_authorizations; DROP TABLE control_conflicts; DROP TABLE control_records; DROP TABLE execution_events; DROP TABLE execution_artifacts; DROP TABLE execution_attempts; DROP TABLE execution_work_items; DROP TABLE execution_runs; DROP TABLE agent_candidates; DROP TABLE context_snapshots; PRAGMA user_version=6;');
+  db.exec(dropStoryRouteSchema + 'ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs; DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; DROP TABLE revision_names; DROP TABLE discussion_turns; DROP TABLE discussion_threads; DROP TABLE reused_media_receipts; DROP TABLE reused_media_targets; DROP TABLE edit_documents; DROP TABLE local_audio_receipts; DROP TABLE local_audio_targets; DROP TABLE audio_receipts; DROP TABLE audio_targets; DROP TABLE audio_batches; DROP TABLE video_receipts; DROP TABLE video_targets; DROP TABLE video_batches; DROP TABLE local_image_receipts; DROP TABLE local_image_targets; DROP TABLE media_receipts; DROP TABLE image_targets; DROP TABLE image_batches; DROP TABLE av_documents; DROP TABLE shot_sources; DROP TABLE shot_positions; DROP TABLE execution_deliveries; DROP TABLE execution_dispatch_events; DROP TABLE execution_dispatches; DROP TABLE production_authorizations; DROP TABLE control_conflicts; DROP TABLE control_records; DROP TABLE execution_events; DROP TABLE execution_artifacts; DROP TABLE execution_attempts; DROP TABLE execution_work_items; DROP TABLE execution_runs; DROP TABLE agent_candidates; DROP TABLE context_snapshots; PRAGMA user_version=6;');
   const before=facts(directory),blobs=contentBytes(directory),backup=join(s.root,'v6-backup');
   assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,6);
   assert.equal(db.prepare('PRAGMA user_version').get().user_version,6);
   assert.deepEqual(new Core(s.root).query({projectId:s.projectId,type:'contextSnapshots'}),[]);
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version,22);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version,23);
   for(const [table,rows]of Object.entries(before))assert.deepEqual(facts(directory)[table],rows);
   assert.deepEqual(contentBytes(directory),blobs);
   const restored=restoreBackup({backup,destination:join(s.root,'restored-v6')});assert.deepEqual(facts(restored.projectDirectory),before);
@@ -136,7 +137,7 @@ test('context v6 populated upgrade and old backup preserve all P0 P1 facts and b
 
 test('context backup retains snapshots and rejects broken relationships, rewritten text and sensitive basis',async t=>{
   const s=await contextFixture(t),result=create(s),snapshot=get(s,result),directory=join(s.root,s.projectId),backup=join(s.root,'backup');
-  const before=facts(directory);assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,22);
+  const before=facts(directory);assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,23);
   const restored=restoreBackup({backup,destination:join(s.root,'restored')});assert.deepEqual(facts(restored.projectDirectory),before);
   assert.deepEqual(new Core(join(s.root,'restored')).query({projectId:s.projectId,type:'contextSnapshot',snapshotId:result.snapshotId}),snapshot);
   const db=dbFor(s,t),trigger=db.prepare("SELECT sql FROM sqlite_master WHERE name='immutable_context_update'").get().sql;

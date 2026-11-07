@@ -1,5 +1,5 @@
 // Shared presentation only. Readable names never replace exact command IDs.
-export const versionName=revision=>revision?.versionName??(revision?.versionNumber?'版本 '+revision.versionNumber:revision?.author?.kind==='human'?'未命名稿':'未命名来稿');
+export const versionName=revision=>revision?.displayName??revision?.versionName??(revision?.versionNumber?'版本 '+revision.versionNumber:revision?.author?.kind==='human'?'未命名稿':'未命名来稿');
 export const orderedVersions=revisions=>[...revisions].sort((a,b)=>(b.versionNumber??0)-(a.versionNumber??0));
 export const accountName=selection=>selection?.accountId==='main'?'主账号':selection?.accountId==='alt'?'副账号':selection?.accountId?'历史账号':'选择账号';
 export const effortName=value=>({minimal:'极简',low:'快速',medium:'标准',high:'深入',xhigh:'更深入',max:'最高',ultra:'极致'})[value]??value??'';

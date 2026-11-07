@@ -13,7 +13,7 @@ export function createStudioTrash({client,guard,getPosition,onChanged,notify}){
    const name='document-trash/'+position.projectId+'/'+objectId,pending=client.get('request/'+name);if(pending)restore=pending.method==='restoreDocument';
    const {body,status}=dialog(pending?'核对上次操作':restore?'恢复文稿':'移到回收站'),ticket=epoch,method=restore?'restoreDocument':'trashDocument';
    if(pending)body.append(el('p','上次'+(restore?'恢复':'移入回收站')+'的结果尚待确认。下方按钮只核对同一次操作；确认结果后，再选择下一步。'));
-   body.append(el('p','《'+preview.name+'》'),el('p',restore?'恢复原来的文稿、草稿和版本。不会重新生成，也不会恢复之前的写作授权。':'文稿将从项目文件中移出，正文、草稿和版本都会保留。可随时从“回收站”恢复，不会永久删除。'));
+   body.append(el('p','《'+preview.name+'》'),el('p',restore?'恢复原来的文稿、草稿和版本。不会重新生成，也不会恢复之前的写作授权。':'这会移出整篇文稿，影响所有引用它的故事路线。正文、草稿、版本与准确引用都会保留，可从作品文件的“回收站”恢复，不会永久删除。'));
    if(preview.planNames?.length)body.append(el('p','本次创作仍引用这篇稿：'+preview.planNames.join('、')+'。'+(restore?'恢复后可重新安排继续写作。':'移入后，这些安排需要先恢复相关文稿才能继续写作。')));
    body.append(el('p','保留 '+(preview.counts?.revisions??0)+' 个版本、'+(preview.counts?.drafts??0)+' 份草稿。',{class:'studio-help'}));
    const cancel=button('studio-trash-cancel','取消',()=>{if(!busy)close();}),confirm=button('studio-trash-confirm',pending?'核对上次操作':restore?'恢复文稿':'确认移到回收站',async()=>{

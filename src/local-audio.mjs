@@ -43,8 +43,9 @@ export function executeLocalAudio(db,c,author,bytes,save){
  db.prepare('INSERT INTO local_audio_receipts VALUES (?,?,?,?,?)').run(c.commandId,objectId,r.revisionId,p.contentHash,canonical(manifest));
  return {receiptId:c.commandId,objectId,revisionId:r.revisionId,manifest};
 }
-export function validateLocalAudioQuery(q){const f={localAudioTargets:['branchId'],localAudioTarget:['objectId'],localAudioBytes:['objectId','revisionId']}[q.type];exact(q,['projectId','type',...f]);id(q.projectId);f.forEach(k=>id(q[k]));}
+export function validateLocalAudioQuery(q){const f={localAudioTargets:['branchId'],localAudioTarget:['objectId'],localAudioBytes:['objectId','revisionId']}[q.type];keys(q,['projectId','type',...f,...(q.type==='localAudioTargets'?['metadataOnly']:[])],['projectId','type',...f],'INVALID_LOCAL_AUDIO');if(q.metadataOnly!==undefined&&typeof q.metadataOnly!=='boolean')fail('INVALID_LOCAL_AUDIO');id(q.projectId);f.forEach(k=>id(q[k]));}
 export function queryLocalAudio(db,q){
+ if(q.type==='localAudioTargets'&&q.metadataOnly)return db.prepare('SELECT object_id,basis FROM local_audio_targets WHERE branch_id=? ORDER BY object_id').all(q.branchId).map(t=>({objectId:t.object_id,basis:JSON.parse(t.basis),candidates:[]}));
  if(q.type==='localAudioTargets')return db.prepare('SELECT object_id FROM local_audio_targets WHERE branch_id=? ORDER BY object_id').all(q.branchId).map(t=>queryLocalAudio(db,{...q,type:'localAudioTarget',objectId:t.object_id}));
  const t=target(db,q.objectId);if(!t)fail('MEDIA_NOT_FOUND');
  if(q.type==='localAudioBytes'){const r=db.prepare('SELECT * FROM local_audio_receipts WHERE object_id=? AND revision_id=?').get(q.objectId,q.revisionId);if(!r)fail('MEDIA_NOT_FOUND');const bytes=readBytes(db,r.content_hash);inspectAudio(bytes);return {manifest:JSON.parse(r.manifest),base64:bytes.toString('base64')};}

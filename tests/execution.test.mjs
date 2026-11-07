@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import { syncBuiltinESMExports } from 'node:module';
 import { setTimeout as delay } from 'node:timers/promises';
 import { canonical, hash } from '../src/contracts.mjs';
+import { dropStoryRouteSchema } from './schema-fixture.mjs';
 const workerPath=new URL('./execution-worker.mjs',import.meta.url);
 export function worker(p) {
   return new Promise((resolve,reject)=>{
@@ -174,19 +175,19 @@ test('execution populated v8 upgrade and complete v9 restore preserve creator, c
   const s=await executionFixture(t),db=open(s,t),directory=join(s.root,s.projectId);
   const candidate=s.core.agentTools(s.binding,()=>s.basis).call(s.submission('升级前已成立候选'));
   db.exec('ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs');
-  db.exec('DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; ');
+  db.exec(dropStoryRouteSchema + 'DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; ');
   for(const table of ['revision_names','discussion_turns','discussion_threads','reused_media_receipts','reused_media_targets','edit_documents','local_audio_receipts','local_audio_targets','audio_receipts','audio_targets','audio_batches','video_receipts','video_targets','video_batches','local_image_receipts','local_image_targets','media_receipts','image_targets','image_batches','av_documents','shot_sources','shot_positions','execution_deliveries','execution_dispatch_events','execution_dispatches','production_authorizations','control_conflicts','control_records','execution_events','execution_artifacts','execution_attempts','execution_work_items','execution_runs'])db.exec(`DROP TABLE ${table}`);
   db.exec('PRAGMA user_version=8');const before=facts(directory),bytes=contentBytes(directory),old=join(s.root,'v8-backup');
   assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:old}).schemaVersion,8);
   assert.deepEqual(facts(restoreBackup({backup:old,destination:join(s.root,'old-restore')}).projectDirectory),before);
   assert.deepEqual(s.query('agentCandidate',{candidateId:candidate.candidateId}).output.text,'升级前已成立候选');
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version,22);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version,23);
   for(const [table,rows]of Object.entries(before))assert.deepEqual(facts(directory)[table],rows);
   assert.deepEqual(contentBytes(directory),bytes);
   // A fresh run fixture carries all P0/P1 draft/conflict/human/selection facts.
   const fresh=await executionFixture(t),r=fresh.start(),a=fresh.claim(r.workId);fresh.stage(a);
   const source=join(fresh.root,fresh.projectId),expected=facts(source),blobs=contentBytes(source),view=fresh.run(r.runId),backup=join(fresh.root,'v9-backup');
-  assert.equal(createBackup({root:fresh.root,projectId:fresh.projectId,destination:backup}).schemaVersion,22);
+  assert.equal(createBackup({root:fresh.root,projectId:fresh.projectId,destination:backup}).schemaVersion,23);
   const restored=restoreBackup({backup,destination:join(fresh.root,'restored')});
   assert.deepEqual(facts(restored.projectDirectory),expected);assert.deepEqual(contentBytes(restored.projectDirectory),blobs);
   assert.deepEqual(new Core(join(fresh.root,'restored')).query({projectId:fresh.projectId,type:'executionRun',runId:r.runId}),view);
@@ -219,7 +220,7 @@ test('execution disk delay crossing lease expiry rolls back staged facts; explic
   const reconciled=s.call('reconcileExecutionWork',{workId:r.workId});assert.equal(reconciled.status,'interrupted');
   assert.equal(s.run(r.runId).workItems[0].attempts.length,1);assert.equal(s.run(r.runId).workItems[0].attempts[0].artifact,null);
   assert.equal(s.call('reconcileExecutionWork',{workId:r.workId}).status,'interrupted');
-  const backup=join(s.root,'reconciled-backup');assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,22);
+  const backup=join(s.root,'reconciled-backup');assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,23);
 });
 
 test('execution backup rejects unrecorded failed and interrupted transitions',async t=>{
@@ -249,7 +250,7 @@ test('execution scheduler reconciles expired exhausted Attempt before refusing a
   const work=s.run(r.runId).workItems[0];assert.equal(work.status,'interrupted');
   assert.equal(work.attempts.length,1);assert.equal(work.attempts[0].attemptId,a.attemptId);
   assert.equal(facts(join(s.root,s.projectId)).agent_candidates.length,0);
-  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:join(s.root,'exhausted-backup')}).schemaVersion,22);
+  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:join(s.root,'exhausted-backup')}).schemaVersion,23);
 });
 
 test('execution backup rejects false success, wrong provenance and broken event or artifact relationships',async t=>{

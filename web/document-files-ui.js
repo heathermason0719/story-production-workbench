@@ -4,8 +4,8 @@ const el=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text!==und
 const option=(value,label)=>el('option',label,{value});
 function dialogShell(id,title){const dialog=el('dialog',undefined,{id,class:'studio-dialog studio-form-dialog studio-file-dialog'}),body=el('div',undefined,{class:'studio-dialog-content'});body.append(el('h2',title));dialog.append(body);document.body.append(dialog);return {dialog,body};}
 function download(file){const url=URL.createObjectURL(file.blob),link=el('a');link.href=url;link.download=file.name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
-export function openImportDialog({client,projectId,episodeId,episodes,purposes,isCurrent,onImported,renderDocument}){
- const controller=createFileImportController({client,projectId,isCurrent}),{dialog,body}=dialogShell('studio-import-dialog','导入一份文稿');let prepared=null,selection=0,working=false;
+export function openImportDialog({client,projectId,routeId,episodeId,episodes,purposes,isCurrent,onImported,renderDocument}){
+ const controller=createFileImportController({client,projectId,routeId,isCurrent}),{dialog,body}=dialogShell('studio-import-dialog','导入一份文稿');let prepared=null,selection=0,working=false;
  const file=el('input',undefined,{type:'file',accept:'.md,.markdown,.txt,.docx',id:'studio-import-file','aria-label':'选择文稿文件'}),name=el('input',undefined,{id:'studio-import-name',maxlength:'120','aria-label':'文稿名称'}),purpose=el('select',undefined,{id:'studio-import-purpose','aria-label':'文稿用途'}),episode=el('select',undefined,{id:'studio-import-episode','aria-label':'所属分集'});
  for(const [v,label]of Object.entries(purposes).filter(([v])=>v!=='unspecified'))purpose.append(option(v,label));purpose.value='script';episode.append(option('','作品级 · 不分集'));for(const e of episodes)episode.append(option(e.objectId,e.name));episode.value=episodeId??'';
  const fields=el('div',undefined,{class:'studio-import-fields'});for(const [label,input]of [['文稿名称',name],['文稿类型',purpose],['所属分集',episode]]){const row=el('label',label);row.append(input);fields.append(row);}
@@ -13,14 +13,15 @@ export function openImportDialog({client,projectId,episodeId,episodes,purposes,i
  submit.disabled=true;actions.append(cancel,submit);body.append(file,fields,notes,preview,error,actions);
  const close=()=>{if(working)return;selection++;dialog.close();dialog.remove();};cancel.onclick=close;dialog.oncancel=e=>{e.preventDefault();close();};
  function show(result){prepared=result;name.value=result.name;notes.textContent=result.notes.join(' ')||'已保留原文与基础格式，请核对后导入为新文稿。';preview.replaceChildren();if(result.editable)renderDocument(preview,result.text);else preview.append(el('pre',result.text,{class:'studio-preserved-text'}));submit.disabled=false;}
- function resume(job){file.disabled=name.disabled=purpose.disabled=episode.disabled=true;purpose.value=job.purpose;episode.value=job.episodeId??'';show({...job,notes:['上次导入尚未完成。可继续核对原请求；不会另建第二份文稿。']});submit.textContent='继续导入';}
+ function resume(job){file.disabled=name.disabled=purpose.disabled=episode.disabled=true;purpose.value=job.purpose;episode.value=job.episodeId??'';show({...job,notes:['上次导入尚未完成。可继续核对原请求；不会另建第二份文稿。']});submit.textContent='继续导入';if(controller.pendingError){error.textContent=controller.pendingError;submit.disabled=true;}}
  file.onchange=async()=>{const chosen=file.files[0],ticket=++selection;if(!chosen)return;prepared=null;submit.disabled=true;error.textContent='';preview.replaceChildren();notes.textContent='正在读取文稿…';try{if(chosen.size>MAX_FILE_BYTES)throw Object.assign(Error('文件太大，请拆分为小于 8 MB 的文件后重试。'),{fileConversion:true});const result=await importDocumentFile(chosen.name,await chosen.arrayBuffer());if(ticket===selection&&dialog.isConnected)show(result);}catch(e){if(ticket===selection&&dialog.isConnected){notes.textContent='尚未导入，原文件和当前文稿都未修改。';error.textContent=e.fileConversion?e.message:'文件暂时无法读取，请重新选择文件。';}}};
  submit.onclick=async()=>{if(working||!prepared)return;if(!name.value.trim()){error.textContent='请给文稿起一个名字。';name.focus();return;}working=true;submit.disabled=cancel.disabled=file.disabled=name.disabled=purpose.disabled=episode.disabled=true;error.textContent='';
    try{const result=await controller.commit({name:name.value.trim(),purpose:purpose.value,episodeId:episode.value||null,text:prepared.text,editable:prepared.editable});if(dialog.isConnected&&isCurrent()){dialog.close();dialog.remove();await onImported(result);}}
-   catch{if(dialog.isConnected){error.textContent='导入暂未完成。文件与已创建的文稿均保留，请点击“继续导入”核对原请求。';if(controller.pending)resume(controller.pending);}}
-   finally{working=false;if(dialog.isConnected){cancel.disabled=false;submit.disabled=!prepared;}}
+   catch(e){if(dialog.isConnected){error.textContent=e.code==='FILE_IMPORT_TARGET_CHANGED'?e.message:'导入暂未完成。文件与已创建的文稿均保留，请点击“继续导入”核对原请求。';if(controller.pending)resume(controller.pending);}}
+   finally{working=false;if(dialog.isConnected){cancel.disabled=false;submit.disabled=!prepared||!!controller.pendingError;}}
  };
  if(controller.pending)resume(controller.pending);dialog.showModal();
+ if(controller.pending){submit.disabled=true;return controller.verifyPending().then(()=>{if(dialog.isConnected&&isCurrent()&&controller.pending){error.textContent='';resume(controller.pending);}}).catch(()=>{if(dialog.isConnected&&isCurrent()){error.textContent='暂时未能核对原导入所属的故事路线。原文件和进度仍保留，请关闭后重新打开导入。';submit.disabled=true;}});}
 }
 export function openExportDialog({sources,initial='draft'}){
  const {dialog,body}=dialogShell('studio-export-dialog','导出文稿'),source=el('select',undefined,{id:'studio-export-source','aria-label':'导出哪份正文'}),format=el('select',undefined,{id:'studio-export-format','aria-label':'文件格式'});

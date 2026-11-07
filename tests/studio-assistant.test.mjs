@@ -3,6 +3,14 @@ import assert from 'node:assert/strict';
 import {createAssistantRequests,configurationChoice,createStudioAssistant} from '../web/studio-assistant.js';
 import {createWritingClient} from '../web/writing-client.js';
 import {isSendShortcut} from '../web/studio-presentation.js';
+import {mkdirSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {setup} from './p0b-support.mjs';
+import {newId} from '../src/core.mjs';
+import {hash} from '../src/contracts.mjs';
+import {createDiscussionService} from '../src/discussion-service.mjs';
+import {createWritingService} from '../src/writing-service.mjs';
+import {controlledCreator} from '../src/controlled-creator.mjs';
 const storage=()=>{const map=new Map();return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};};
 const input={projectId:'project-a',objectId:'document-a',commandId:'original-turn',threadId:null,expectedLastTurnId:null,instruction:'Discuss this saved material',materials:[{documentId:'reference-a',revisionId:'old-revision'}],selection:{accountId:'main',accountHash:'old-account',model:'selected-model',reasoningEffort:'high',cliVersion:'1',executableHash:'cli',codeModeHostHash:'host'}};
 
@@ -33,14 +41,16 @@ test('configuration choice requires the full current account and CLI identity',(
 function assistantDOM(t){
   const nodes=new Map();
   class Element {
-    constructor(tag){this.tagName=tag.toUpperCase();this.value='';this.children=[];this.hidden=false;this.disabled=false;this.attributes={};this.textContent='';}
-    setAttribute(k,v){this.attributes[k]=String(v);if(k==='id'){this.id=v;nodes.set(v,this);}if(k==='value')this.value=v;}
+    constructor(tag){this.tagName=tag.toUpperCase();this.value='';this.children=[];this.hidden=false;this.disabled=false;this.attributes={};this.textContent='';this.scrollTop=0;this.scrollHeight=1000;this.clientHeight=300;}
+    setAttribute(k,v){this.attributes[k]=String(v);if(k==='id'){this.id=v;nodes.set(v,this);}if(k==='value')this.value=v;if(k==='hidden')this.hidden=true;}
     prepend(...children){this.children.unshift(...children);}
     after(...children){this.children.push(...children);}
+    before(...children){this.children.unshift(...children);}
     append(...children){this.children.push(...children);}
     replaceChildren(...children){this.children=[...children];}
     querySelector(selector){return nodes.get(selector.slice(1))??null;}
-    querySelectorAll(){return [...nodes.values()];}
+    querySelectorAll(){return this.id==='assistant-generate-options'?this.children.filter(n=>n.tagName==='BUTTON'):[...nodes.values()];}
+    getBoundingClientRect(){return {width:0};}
     set innerHTML(html){for(const match of html.matchAll(/<([a-z]+)[^>]*\bid="([^"]+)"[^>]*>/g)){const node=new Element(match[1]);node.id=match[2];nodes.set(node.id,node);}}
   }
   const previous=globalThis.document;globalThis.document={createElement:tag=>new Element(tag)};
@@ -181,4 +191,92 @@ test('a failed reference-sheet read from the previous manuscript cannot notify o
 
 test('oversized discussion references explain how to reduce input while preserving the composer',async t=>{
  const s=mountedAssistant(t,{invoke:async method=>{if(method==='prepareDiscussion')throw Object.assign(Error('DISCUSSION_INPUT_LIMIT'),{code:'DISCUSSION_INPUT_LIMIT'});}});await s.assistant.mount(assistantView());s.dom.get('assistant-instruction').value='继续保留我的创作要求';await s.dom.get('assistant-send').onclick();assert.match(s.messages.at(-1),/取消回复引用|减少参考/);assert.equal(s.dom.get('assistant-instruction').value,'继续保留我的创作要求');
+});
+
+const routeView=(routeId='route-a',isDefault=true)=>{const v=assistantView();return {...v,position:{...v.position,routeId},catalog:{...v.catalog,storyRoute:{routeId,isDefault,name:isDefault?'原故事':'B 故事'}},storyLazy:true,creationPlans:[]};};
+test('default route restores legacy conversation text, exact materials, thread, quoted reply and scroll once',async t=>{
+  const thread={threadId:'legacy-thread',selection:input.selection,title:'旧讨论'},turn={turnId:'legacy-turn',sequence:1,status:'completed',instruction:'原问题',assistantText:'原答复',materials:[]};
+  const s=mountedAssistant(t,{invoke:async method=>{
+    if(method==='readDiscussionState')return {enabled:true,mode:'synthetic',accounts:[account],threads:[thread],activeTurnIds:[]};
+    if(method==='readDiscussion')return {thread,turns:[turn]};
+  }}),old='project-a/document-a',current='project-a/route-a/document-a';
+  s.client.put('assistant-instruction/discussion/'+old,'升级前尚未发送的问题');s.client.put('discussion-materials/'+old,{'reference-a':{revisionId:'exact-old-reference',selected:true}});
+  s.client.put('discussion-thread/'+old+'/old-account',thread.threadId);s.client.put('discussion-reply/'+old+'/'+thread.threadId,{threadId:thread.threadId,turnId:turn.turnId});s.client.put('assistant-scroll/discussion/'+old+'/'+thread.threadId,147);
+  await s.assistant.mount(routeView());assert.equal(s.dom.get('assistant-instruction').value,'升级前尚未发送的问题');assert.equal(s.dom.get('assistant-thread').value,thread.threadId);assert.equal(s.dom.get('assistant-materials-toggle').textContent,'资料 1 份');assert.equal(s.dom.get('assistant-reply-reference').hidden,false);assert.equal(s.dom.get('studio-assistant-content').scrollTop,147);
+  assert.deepEqual(s.client.get('discussion-materials/'+current),{'reference-a':{revisionId:'exact-old-reference',selected:true}});assert.equal(s.calls.filter(c=>c.method==='readWritingState'||c.method==='refreshDiscussionConfiguration').length,0);
+  s.dom.get('assistant-reply-cancel').onclick();s.dom.get('assistant-new-discussion').onclick();s.assistant.clear();await s.assistant.mount(routeView());assert.equal(s.dom.get('assistant-instruction').value,'');assert.equal(s.dom.get('assistant-thread').value,'');
+  s.dom.get('assistant-thread').value=thread.threadId;await s.dom.get('assistant-thread').onchange();assert.equal(s.dom.get('assistant-reply-reference').hidden,true,'cleared reply must not return from its old key');
+});
+
+test('only authoritative default routes import old assistant state and newer route values always win',async t=>{
+  const s=mountedAssistant(t),old='project-a/document-a',a='project-a/route-a/document-a';
+  for(const key of ['assistant-instruction/discussion/','assistant-instruction/writing/','instruction/'])s.client.put(key+old,'旧输入');
+  s.client.put('writing/'+old,{projectId:'project-a',objectId:'document-a',commandId:'legacy-write',instruction:'旧写作'});s.client.put('discussion/'+old,{input,phase:'prepare'});s.client.put('discussion-materials/'+old,{'reference-a':{revisionId:'old',selected:true}});
+  await s.assistant.mount(routeView('route-b',false));assert.equal(s.dom.get('assistant-instruction').value,'');assert.equal(s.dom.get('assistant-materials-toggle').textContent,'＋ 资料');assert.equal(s.dom.get('assistant-legacy-writing')?.hidden,true);assert.equal(s.client.get('discussion/project-a/route-b/document-a'),null);assert.equal(s.client.get('writing/project-a/route-b/document-a'),null);
+  const untrusted=routeView();delete untrusted.catalog.storyRoute;await s.assistant.mount(untrusted);assert.equal(s.dom.get('assistant-instruction').value,'');assert.equal(s.dom.get('assistant-legacy-writing')?.hidden,true);
+  s.assistant.clear();s.client.put('assistant-instruction/discussion/'+a,'新路线已有输入');s.client.put('discussion-materials/'+a,{});const newer={input:{...input,routeId:'route-a',commandId:'new-route-command'},phase:'prepare'};s.client.put('discussion/'+a,newer);
+  await s.assistant.mount(routeView());assert.equal(s.dom.get('assistant-instruction').value,'新路线已有输入');assert.equal(s.dom.get('assistant-materials-toggle').textContent,'＋ 资料');assert.deepEqual(s.client.get('discussion/'+a),newer);
+  s.dom.get('assistant-new-discussion').onclick();s.assistant.clear();await s.assistant.mount(routeView());assert.equal(s.client.get('discussion/'+a),null);assert.equal(s.dom.get('assistant-instruction').value,'');
+});
+
+test('default legacy writing recovery preserves input and references and never starts another run after a lost accepted reply',async t=>{
+  const pending={...input,commandId:'legacy-write',expectedHead:'saved-a',maxCalls:1,expectedControlVersion:1,expiresAt:null},run={runId:'legacy-write',status:'completed',events:[],workItems:[{status:'succeeded',candidateId:'candidate-a',attempts:[{runtime:{status:'succeeded'}}]}]};
+  const s=mountedAssistant(t,{invoke:async(method,p)=>{
+    if(method==='readWritingPreparation')return {recorded:true,runId:pending.commandId,steps:['preparation','authorization']};
+    if(method==='readWritingOutcome'){assert.deepEqual(p,{projectId:'project-a',objectId:'document-a',runId:'legacy-write'});return {run,candidates:[{candidateId:'candidate-a',revisionId:'saved-output'}]};}
+    if(/^(prepare|start)/.test(method))throw Error('legacy recovery must not generate');
+  }}),old='project-a/document-a',current='project-a/route-a/document-a';
+  s.client.put('writing/'+old,pending);s.client.put('assistant-instruction/discussion/'+old,'保留聊天输入');s.client.put('instruction/'+old,'旧写作尚未发送的要求');s.client.put('materials/'+old,{'reference-a':{revisionId:'frozen-reference',selected:true,baseline:'fixed'}});
+  await s.assistant.mount(routeView());assert.equal(s.dom.get('assistant-modes').hidden,true);assert.equal(s.dom.get('assistant-legacy-writing')?.hidden,false);assert.equal(s.calls.some(c=>c.method==='readWritingState'),false);
+  await s.dom.get('assistant-legacy-writing').onclick();assert.equal(s.dom.get('assistant-instruction').value,'旧写作尚未发送的要求');assert.equal(s.dom.get('assistant-materials-toggle').textContent,'资料 1 份');assert.deepEqual(s.client.get('writing/'+current),pending);
+  await s.dom.get('assistant-send').onclick();assert.equal(s.client.get('writing/'+current),null);assert.equal(s.calls.filter(c=>/^(prepare|start)/.test(c.method)).length,0);assert.equal(s.calls.filter(c=>c.method==='readWritingState').length,0);assert.equal(s.dom.get('assistant-send').disabled,true);
+  await s.dom.get('assistant-legacy-writing').onclick();assert.equal(s.dom.get('assistant-instruction').value,'保留聊天输入');s.assistant.clear();await s.assistant.mount(routeView());assert.equal(s.client.get('writing/'+current),null,'settled legacy request must not reappear');
+  await s.assistant.mount(routeView('route-b',false));assert.equal(s.dom.get('assistant-legacy-writing').hidden,true);
+});
+
+test('default legacy discussion replays the original accepted envelope through Core without changing its fingerprint',async t=>{
+  const parent=resolve('tmp/u2/sm/unit');mkdirSync(parent,{recursive:true});const f=setup(t,parent),actorId=f.members[0].actorId,session=f.core.openReviewSession(f.projectId,actorId),objectId=f.core.execute(f.command('createDocument',{name:'旧讨论正文',purpose:'script',episodeId:null})).objectId,revision=f.revision(objectId,'升级前保存的准确正文');
+  const route=f.core.queryForMember({projectId:f.projectId,type:'storyRoutes',homeBranchId:f.branch},session).routes[0],selection={accountId:'main',accountHash:hash('legacy-account'),cliVersion:'1',executableHash:hash('legacy-cli'),codeModeHostHash:hash('legacy-host'),model:'synthetic',reasoningEffort:'high'},entry={projectId:f.projectId,actorId,branchId:f.branch,session,actions:['controlAgent','executeAgent']};
+  let starts=0;const service=createDiscussionService({core:f.core,runtime:{mode:'synthetic',resolve:async()=>({mode:'synthetic'})},start:async({turn})=>{starts++;return {completion:Promise.resolve({status:'completed',nativeTurnId:'synthetic-'+turn.turnId,assistantText:'合成旧请求的唯一答复',diagnostic:null})};}});t.after(()=>service.close());
+  const original={projectId:f.projectId,objectId,commandId:newId(),threadId:null,expectedLastTurnId:null,selection,instruction:'升级前已经受理但回执丢失',materials:[{documentId:objectId,revisionId:revision.revisionId}]},accepted=await service.invoke('prepareDiscussion',original,entry),s=mountedAssistant(t,{invoke:(method,p)=>/^((read|prepare|start|recover|cancel)Discussion)/.test(method)?service.invoke(method,p,entry):undefined});
+  s.client.put('codex-selection',selection);s.client.put('discussion/'+f.projectId+'/'+objectId,{input:original,phase:'prepare'});const base=assistantView(f.projectId,objectId),v={...base,position:{...base.position,directionId:f.branch,routeId:route.routeId},catalog:{...base.catalog,storyRoute:route},document:{...base.document,branch:{branchId:f.branch}},storyLazy:true,creationPlans:[]};
+  await s.assistant.mount(v);assert.equal(s.dom.get('assistant-send').textContent,'核对原请求');await s.dom.get('assistant-send').onclick();await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(s.calls.find(c=>c.method==='prepareDiscussion')?.input,original);assert.equal(starts,1);const read=await service.invoke('readDiscussion',{projectId:f.projectId,objectId,routeId:route.routeId,threadId:accepted.thread.threadId},entry);assert.equal(read.turns.length,1);assert.equal(read.turns[0].snapshot.schema,'discussion-snapshot/v1');assert.equal(read.turns[0].assistantText,'合成旧请求的唯一答复');
+  const originalPrepared=s.client.get('discussion-original/'+original.commandId);assert.deepEqual(originalPrepared.input,original);assert.equal(Object.hasOwn(originalPrepared.input,'routeId'),false);
+});
+
+test('late legacy prepare cannot replace a newer route request or change the next route composer',async t=>{
+  let release;const blocked=new Promise(resolve=>{release=resolve;}),s=mountedAssistant(t,{invoke:async method=>{
+    if(method==='prepareDiscussion'){await blocked;return {thread:{threadId:'legacy-thread'},turn:{turnId:'legacy-turn',status:'prepared'}};}
+    if(method==='startDiscussion')throw Error('navigation must leave the prepared legacy request unstarted');
+  }}),current='discussion/project-a/route-a/document-a',original={input,phase:'prepare'},replacement={input:{...input,routeId:'route-a',commandId:'newer-pending'},phase:'prepare'};
+  s.client.put('discussion/project-a/document-a',original);await s.assistant.mount(routeView());const sending=s.dom.get('assistant-send').onclick();await new Promise(resolve=>setImmediate(resolve));s.client.put(current,replacement);
+  await s.assistant.mount(routeView('route-b',false));s.dom.get('assistant-instruction').value='B 的未发送输入';s.dom.get('assistant-instruction').oninput();const notices=s.messages.length;release();await sending;
+  assert.deepEqual(s.client.get(current),replacement);assert.equal(s.client.get('discussion/project-a/route-b/document-a'),null);assert.equal(s.dom.get('assistant-instruction').value,'B 的未发送输入');assert.equal(s.messages.length,notices);assert.equal(s.calls.some(c=>c.method==='startDiscussion'),false);
+  assert.deepEqual(s.client.get('discussion-original/'+input.commandId).input,input);
+});
+
+test('late legacy writing result preserves a newer pending record and cannot render into B',async t=>{
+  let release;const blocked=new Promise(resolve=>{release=resolve;}),old={projectId:'project-a',objectId:'document-a',commandId:'old-run',instruction:'旧要求'},replacement={...old,commandId:'newer-run'},run={runId:'old-run',status:'completed',events:[],workItems:[{status:'succeeded',candidateId:'old-candidate',attempts:[{runtime:{status:'succeeded'}}]}]},s=mountedAssistant(t,{invoke:async method=>{
+    if(method==='readWritingPreparation'){await blocked;return {recorded:true,runId:'old-run'};}
+    if(method==='readWritingOutcome')return {run,candidates:[]};
+  }}),key='writing/project-a/route-a/document-a';s.client.put('writing/project-a/document-a',old);await s.assistant.mount(routeView());s.dom.get('assistant-legacy-writing').onclick();const checking=s.dom.get('assistant-send').onclick();await new Promise(resolve=>setImmediate(resolve));s.client.put(key,replacement);await s.assistant.mount(routeView('route-b',false));const notices=s.messages.length;release();await checking;
+  assert.deepEqual(s.client.get(key),replacement);assert.equal(s.dom.get('assistant-writing-status').textContent,'');assert.equal(s.dom.get('assistant-legacy-writing').hidden,true);assert.equal(s.messages.length,notices);assert.equal(s.calls.some(c=>/^(prepare|start|recover)Writing$/.test(c.method)),false);
+});
+
+test('late confirmation that legacy writing never began cannot remove a replacement request',async t=>{
+  let release;const blocked=new Promise(resolve=>{release=resolve;}),old={projectId:'project-a',objectId:'document-a',commandId:'old-run',instruction:'旧要求'},replacement={...old,commandId:'newer-run'},s=mountedAssistant(t,{invoke:async method=>{if(method==='readWritingPreparation'){await blocked;return {recorded:false,runId:null};}}}),key='writing/project-a/route-a/document-a';
+  s.client.put('writing/project-a/document-a',old);await s.assistant.mount(routeView());s.dom.get('assistant-legacy-writing').onclick();const cancel=s.dom.get('assistant-discard-writing').onclick();await new Promise(resolve=>setImmediate(resolve));s.client.put(key,replacement);release();await cancel;assert.deepEqual(s.client.get(key),replacement);assert.equal(s.calls.some(c=>/^(prepare|start|recover)Writing$/.test(c.method)),false);
+});
+
+test('legacy writing accepted before upgrade is reconciled through its real run without another authorization or executor call',async t=>{
+  const parent=resolve('tmp/u2/sm/unit');mkdirSync(parent,{recursive:true});const f=setup(t,parent),actorId=f.members[0].actorId,session=f.core.openReviewSession(f.projectId,actorId),objectId=f.core.execute(f.command('createDocument',{name:'原写作稿',purpose:'script',episodeId:null})).objectId,revision=f.revision(objectId,'旧写作的准确起点');
+  const route=f.core.queryForMember({projectId:f.projectId,type:'storyRoutes',homeBranchId:f.branch},session).routes[0],entry={projectId:f.projectId,actorId,branchId:f.branch,session,actions:['controlAgent','executeAgent']},executor={id:'codex-cli',version:'0.160.1',model:'synthetic'};
+  let starts=0;const service=createWritingService({core:f.core,runtime:{mode:'synthetic',executor},start:async({core,policy,binding,commandId})=>{
+    starts++;const host=core.controlledExecutionHost(policy),run=host.execute(f.command('createExecutionRun',{responsibility:'writing',binding,maxIterations:1,maxAttempts:1},{commandId})),workerId='synthetic-legacy-writer',attempt=host.execute(f.command('claimExecutionWork',{workId:run.workId,workerId,leaseMs:60000}));host.submit(f.command('admitControlledSubmission',{attemptId:attempt.attemptId,workerId}),attempt.leaseKey,()=>({processId:process.pid}));
+    const port=controlledCreator({core,projectId:f.projectId,policy,runId:run.runId,attemptId:attempt.attemptId,leaseKey:attempt.leaseKey,workerId,provenance:{executorId:executor.id,adapterVersion:'mcp-1',cliVersion:executor.version,model:executor.model,sessionId:'synthetic-legacy'}}),context=await port.call({tool:'readContext',arguments:{}});await port.call({tool:'submitCandidate',arguments:{requestId:context.requestId,output:{schema:'text/v1',text:'原写作的唯一合成结果'},sources:context.sources}});return {runId:run.runId,completion:Promise.resolve({synthetic:true}),cancel:()=>{}};
+  }});t.after(()=>service.close());
+  const request={projectId:f.projectId,objectId,commandId:newId(),expectedHead:revision.revisionId,expectedControlVersion:0,instruction:'升级前明确写作',materials:[{documentId:objectId,revisionId:revision.revisionId,descendants:false}],maxCalls:1,expiresAt:null};await service.invoke('prepareWriting',request,entry);await service.invoke('startWriting',{projectId:f.projectId,objectId,runId:request.commandId},entry);await new Promise(resolve=>setImmediate(resolve));const before=f.query('projectControl'),runs=f.query('executionRuns'),revisions=f.query('revisions',{objectId});
+  const s=mountedAssistant(t,{invoke:(method,p)=>/Writing/.test(method)?service.invoke(method,p,entry):undefined}),base=assistantView(f.projectId,objectId),view={...base,position:{...base.position,directionId:f.branch,routeId:route.routeId},catalog:{...base.catalog,storyRoute:route},document:{...base.document,branch:{branchId:f.branch}},storyLazy:true,creationPlans:[]};s.client.put('writing/'+f.projectId+'/'+objectId,request);
+  await s.assistant.mount(view);s.dom.get('assistant-legacy-writing').onclick();assert.equal(s.dom.get('assistant-instruction').value,request.instruction);assert.equal(s.dom.get('assistant-materials-toggle').textContent,'资料 1 份');await s.dom.get('assistant-send').onclick();assert.equal(s.client.get('writing/'+f.projectId+'/'+route.routeId+'/'+objectId),null);assert.equal(starts,1);assert.deepEqual(f.query('projectControl'),before);assert.deepEqual(f.query('executionRuns'),runs);assert.deepEqual(f.query('revisions',{objectId}),revisions);assert.equal(s.calls.some(c=>['readWritingState','prepareWriting','startWriting'].includes(c.method)),false);
 });

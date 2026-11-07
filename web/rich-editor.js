@@ -1,7 +1,7 @@
 import {Editor,getSchema} from '@tiptap/core';
 import {DOMSerializer,Slice,Fragment} from '@tiptap/pm/model';
 import MarkdownIt from 'markdown-it';
-import {editorExtensions,openMarkdown} from './editor-format.js';
+import {editorExtensions,openMarkdown,selectedMarkdownRange} from './editor-format.js';
 export {importDocumentFile,exportDocumentFile} from './document-files.js';
 export {openImportDialog,openExportDialog} from './document-files-ui.js';
 export {createStudioNotes,noteSelection} from './studio-notes.js';
@@ -32,7 +32,7 @@ export function createRichEditor({element:host,toolbar,text,onChange,onCount,onZ
      handleDOMEvents:{compositionstart:()=>{onChange('',true);return false;},compositionend:()=>{clearTimeout(compositionTimer);compositionTimer=setTimeout(()=>{if(alive)publish();},0);return false;}}},
    onUpdate:()=>publish(),onSelectionUpdate:()=>refresh(false)});
  opened=openMarkdown(text,instance.schema);
- if(!opened.editable){instance.destroy();host.append(element('p',opened.reason,{class:'studio-inline-notice'}),element('pre',text,{class:'studio-preserved-text',tabindex:'0'}));onCount(Array.from(text).length,0);return {editable:false,setEditable(){},focus(){host.focus();},get composing(){return false;},destroy(){alive=false;}};}
+ if(!opened.editable){instance.destroy();host.append(element('p',opened.reason,{class:'studio-inline-notice'}),element('pre',text,{class:'studio-preserved-text',tabindex:'0'}));onCount(Array.from(text).length,0);return {editable:false,setEditable(){},focus(){host.focus();},selectedRange(){return null;},get composing(){return false;},destroy(){alive=false;}};}
  // Loading the saved document is the undo baseline, never a user edit.
  instance.chain().setContent(opened.doc,{emitUpdate:false}).command(({tr})=>{tr.setMeta('addToHistory',false);return true;}).run();
  const buttons=[],format=element('select',undefined,{'aria-label':'正文或标题',id:idPrefix+'-text-style'});
@@ -57,5 +57,5 @@ export function createRichEditor({element:host,toolbar,text,onChange,onCount,onZ
  }
  if(position&&Number.isInteger(position.from)&&Number.isInteger(position.to)){const limit=instance.state.doc.content.size;instance.commands.setTextSelection({from:Math.min(limit,Math.max(0,position.from)),to:Math.min(limit,Math.max(0,position.to))});}
  ready=true;refresh(true);
- return {editable:true,focus:()=>instance.commands.focus(null,{scrollIntoView:false}),get composing(){return instance.view.composing;},setEditable(value){if(editable!==value){editable=value;instance.setEditable(value,false);}format.disabled=!value;for(const {b}of buttons)b.disabled=!value;},destroy(){alive=false;clearTimeout(compositionTimer);instance.destroy();}};
+ return {editable:true,focus:()=>instance.commands.focus(null,{scrollIntoView:false}),selectedRange(){return alive&&editable?selectedMarkdownRange(opened,instance.state.doc,instance.state.selection,{composing:instance.view.composing}):null;},get composing(){return instance.view.composing;},setEditable(value){if(editable!==value){editable=value;instance.setEditable(value,false);}format.disabled=!value;for(const {b}of buttons)b.disabled=!value;},destroy(){alive=false;clearTimeout(compositionTimer);instance.destroy();}};
 }

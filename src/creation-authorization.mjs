@@ -8,8 +8,22 @@ export function validateCreationAllowance(c){
 }
 export function creationTarget(db,authorization,documentId){
  const c=authorization.creation;validateCreationAllowance(c);const v=db.prepare('SELECT * FROM creation_plan_versions WHERE id=?').get(c.planVersionId);if(!v)fail('CREATION_PLAN_NOT_FOUND');const plan=JSON.parse(v.payload),targets=plan.targets.filter(t=>c.targetIds.includes(t.id)),t=targets.find(t=>t.objectId===documentId);
- if(!t||new Set(targets.map(t=>t.objectId)).size!==targets.length||targets.length!==c.targetIds.length||plan.branchId!==authorization.scope.branchId||canonical(targets.map(t=>t.objectId).sort())!==canonical([...authorization.scope.documentIds].sort()))fail('CREATION_SCOPE_MISMATCH');
+ const storyLinked=db.prepare('SELECT 1 FROM story_route_plans WHERE plan_id=?').get(v.plan_id);
+ const foreignDirection=!storyLinked&&targets.some(t=>db.prepare('SELECT 1 FROM story_route_directions d JOIN story_routes r ON r.id=d.route_id WHERE d.object_id=? AND d.branch_id=? AND (r.is_default=0 OR r.home_branch_id<>?)').get(t.objectId,t.branchId,plan.branchId));
+ if(!t||storyLinked&&targets.some(t=>t.role==='basis')||foreignDirection||new Set(targets.map(t=>t.objectId)).size!==targets.length||targets.length!==c.targetIds.length||plan.branchId!==authorization.scope.branchId||canonical(targets.map(t=>t.objectId).sort())!==canonical([...authorization.scope.documentIds].sort()))fail('CREATION_SCOPE_MISMATCH');
  return {version:v,plan,target:t};
+}
+// Only explicitly routed plans use the story contract's readonly basis role.
+// Unlinked historical plans retain their original authorization interpretation,
+// including after migration, without gaining write access to a new story route.
+export function validateCreationAuthorizationFacts(rows){
+ for(const row of rows.production_authorizations??[]){
+  const allowance=JSON.parse(row.payload).creation;if(!allowance)continue;
+  const version=(rows.creation_plan_versions??[]).find(v=>v.id===allowance.planVersionId),targets=version&&JSON.parse(version.payload).targets;
+  const storyLinked=(rows.story_route_plans??[]).some(link=>link.plan_id===version?.plan_id);
+  const selected=targets?.filter(t=>allowance.targetIds.includes(t.id)),foreignDirection=!storyLinked&&selected?.some(t=>(rows.story_route_directions??[]).some(d=>d.object_id===t.objectId&&d.branch_id===t.branchId&&(rows.story_routes??[]).some(r=>r.id===d.route_id&&(!r.is_default||r.home_branch_id!==version.branch_id))));
+  if(!targets||storyLinked&&selected.some(t=>t.role==='basis')||foreignDirection)fail('CREATION_PLAN_RELATION_MISMATCH');
+ }
 }
 export function checkCreationAllowance(db,a){
  const frozen=db.prepare('SELECT payload FROM creation_plan_versions WHERE id=?').get(a.creation.planVersionId);if(frozen)for(const t of JSON.parse(frozen.payload).targets)assertDocumentWritable(db,t.objectId);

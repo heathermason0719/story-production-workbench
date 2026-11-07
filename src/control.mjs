@@ -27,15 +27,16 @@ const integer=(n,min,max)=>{if(!Number.isSafeInteger(n)||n<min||n>max)fail('INVA
 const ids=a=>{if(!Array.isArray(a)||!a.length||a.length>100||new Set(a).size!==a.length)fail('INVALID_CONTROL_COMMAND');a.forEach(x=>id(x));};
 const text=x=>{if(typeof x!=='string'||!x.trim()||Buffer.byteLength(x)>16384)fail('INVALID_CONTROL_COMMAND');};
 function scope(s) {exact(s,['branchId','documentIds','responsibility']);id(s.branchId);ids(s.documentIds);name(s.responsibility);}
-export function validateRule(r) {
+function ruleShape(r,allowEmpty=false) {
   exact(r,['responsibility','branchId','documentIds','materials','actions','maxIterations']);
   scope({branchId:r.branchId,documentIds:r.documentIds,responsibility:r.responsibility});
-  if(!Array.isArray(r.materials)||!r.materials.length||r.materials.length>100)fail('INVALID_CONTROL_COMMAND');
+  if(!Array.isArray(r.materials)||!allowEmpty&&!r.materials.length||r.materials.length>100)fail('INVALID_CONTROL_COMMAND');
   for(const m of r.materials){exact(m,['documentId','revisionId','descendants']);id(m.documentId);id(m.revisionId);if(typeof m.descendants!=='boolean')fail('INVALID_CONTROL_COMMAND');}
   if(new Set(r.materials.map(m=>m.documentId)).size!==r.materials.length)fail('INVALID_CONTROL_COMMAND');
   if(!Array.isArray(r.actions)||!r.actions.length||new Set(r.actions).size!==r.actions.length||r.actions.some(a=>!['readContext','candidateResult','submitCandidate','execute','derive'].includes(a)))fail('INVALID_CONTROL_COMMAND');
   integer(r.maxIterations,1,10);
 }
+export function validateRule(r){ruleShape(r);}
 export function validateControlCommand(c) {
   exact(c,['projectId','commandId','type','expectedVersion','payload']);id(c.projectId);id(c.commandId);integer(c.expectedVersion,0,Number.MAX_SAFE_INTEGER);
   const p=c.payload;
@@ -49,15 +50,16 @@ export function validateControlCommand(c) {
     const targets=p.rules.flatMap(r=>r.documentIds.map(d=>canonical([r.branchId,r.responsibility,d])));
     if(new Set(targets).size!==targets.length)fail('AMBIGUOUS_CONTROL_RULE');
   } else if(c.type==='setUserOverride') {
-    exact(p,['text','scope','mode','rule','expiresAt','supersedes','startRevisionId',...(p.mode==='resume-plan-empty/v1'?['creationRequestId']:[])]);text(p.text);scope(p.scope);
-    if(!['takeover','pause','cancel','delegate','narrow','delegate-empty/v1','resume-plan-empty/v1'].includes(p.mode))fail('INVALID_CONTROL_COMMAND');
+    exact(p,['text','scope','mode','rule','expiresAt','supersedes','startRevisionId',...(['resume-plan-empty/v1','delegate-story-empty/v1'].includes(p.mode)?['creationRequestId']:[])]);text(p.text);scope(p.scope);
+    if(!['takeover','pause','cancel','delegate','narrow','delegate-empty/v1','resume-plan-empty/v1','delegate-story-empty/v1'].includes(p.mode))fail('INVALID_CONTROL_COMMAND');
     if(p.expiresAt!==null)integer(p.expiresAt,1,Number.MAX_SAFE_INTEGER);
     if(!Array.isArray(p.supersedes)||p.supersedes.length>100||new Set(p.supersedes).size!==p.supersedes.length)fail('INVALID_CONTROL_COMMAND');p.supersedes.forEach(x=>id(x));
-    if(['delegate','narrow','delegate-empty/v1','resume-plan-empty/v1'].includes(p.mode)) {validateRule(p.rule);if(canonical({branchId:p.rule.branchId,documentIds:p.rule.documentIds,responsibility:p.rule.responsibility})!==canonical(p.scope))fail('CONTROL_SCOPE_MISMATCH');}
+    if(['delegate','narrow','delegate-empty/v1','resume-plan-empty/v1','delegate-story-empty/v1'].includes(p.mode)) {ruleShape(p.rule,p.mode==='delegate-story-empty/v1');if(canonical({branchId:p.rule.branchId,documentIds:p.rule.documentIds,responsibility:p.rule.responsibility})!==canonical(p.scope))fail('CONTROL_SCOPE_MISMATCH');}
     else if(p.rule!==null)fail('INVALID_CONTROL_COMMAND');
     if(p.mode==='delegate'&&(p.scope.documentIds.length!==1||p.startRevisionId===null))fail('REDELEGATION_START_REQUIRED');
-    if(p.mode==='resume-plan-empty/v1')id(p.creationRequestId);
-    if(['delegate-empty/v1','resume-plan-empty/v1'].includes(p.mode)&&(p.scope.documentIds.length!==1||p.startRevisionId!==null))fail('REDELEGATION_START_REQUIRED');
+    if(['resume-plan-empty/v1','delegate-story-empty/v1'].includes(p.mode))id(p.creationRequestId);
+    if(['delegate-empty/v1','resume-plan-empty/v1','delegate-story-empty/v1'].includes(p.mode)&&(p.scope.documentIds.length!==1||p.startRevisionId!==null))fail('REDELEGATION_START_REQUIRED');
+    if(p.mode==='delegate-story-empty/v1'&&p.rule.materials.length)fail('INVALID_CONTROL_COMMAND');
     if(p.startRevisionId!==null)id(p.startRevisionId);
   } else if(c.type==='authorizeProduction') {
     keys(p,['text','scope','controlHashes','executor','materials','expiresAt','limits','derivation','creation','media'],['text','scope','controlHashes','executor','materials','expiresAt','limits','derivation'],'INVALID_CONTROL_COMMAND');if(p.media)validateMediaAllowance(p.media);if(p.creation)validateCreationAllowance(p.creation);text(p.text);scope(p.scope);
@@ -67,7 +69,7 @@ export function validateControlCommand(c) {
     exact(p.limits,['maxCalls','maxConcurrent','maxInputBytes','maxOutputBytes','maxAmount']);
     integer(p.limits.maxCalls,1,1000);integer(p.limits.maxConcurrent,1,p.limits.maxCalls);integer(p.limits.maxInputBytes,1024,2097152);integer(p.limits.maxOutputBytes,1,524288);
     if(p.limits.maxAmount!==null)fail('UNSUPPORTED_HARD_AMOUNT_CAP');
-    validateRule({...p.scope,materials:p.materials,actions:['execute'],maxIterations:1});
+    ruleShape({...p.scope,materials:p.materials,actions:['execute'],maxIterations:1},!!p.creation&&p.creation.starts.every(s=>s.revisionId===null)&&p.creation.bindingIds.length===0);
     if(!Array.isArray(p.controlHashes)||p.controlHashes.length!==p.scope.documentIds.length)fail('CONTROL_SCOPE_MISMATCH');
     for(const h of p.controlHashes){exact(h,['documentId','controlHash']);id(h.documentId);if(!/^[a-f0-9]{64}$/.test(h.controlHash))fail('INVALID_CONTROL_COMMAND');}
     if(canonical(p.controlHashes.map(h=>h.documentId).sort())!==canonical([...p.scope.documentIds].sort()))fail('CONTROL_SCOPE_MISMATCH');
@@ -105,7 +107,7 @@ export function effectiveControl(db,q,now=Date.now()) {
   const override=live.filter(r=>!superseded.has(r.id)).at(-1)??null;
   const mode=override?.payload.mode??(base?'delegate':'unassigned');
   const rule=override?override.payload.rule:base;
-  const allowed=['delegate','narrow','delegate-empty/v1','resume-plan-empty/v1'].includes(mode)&&rule!==null;
+  const allowed=['delegate','narrow','delegate-empty/v1','resume-plan-empty/v1','delegate-story-empty/v1'].includes(mode)&&rule!==null;
   const basis={schema:'project-control/v1',projectId:q.projectId,branchId:q.branchId,documentId:q.documentId,responsibility:q.responsibility,
     contractId:contract?.id??null,overrideIds:relevant.map(r=>r.id)};
   const controlHash=hash(canonical({basis,mode,rule,live:live.map(r=>r.id)}));
@@ -139,6 +141,12 @@ export function executeControl(db,c,actor) {
     if(p.restoredFrom!==null&&!db.prepare("SELECT id FROM control_records WHERE id=? AND kind='setCreationContract'").get(p.restoredFrom))fail('CONTROL_RECORD_NOT_FOUND');
   } else if(c.type==='setUserOverride') {
     checkScope(db,p.scope);if(p.rule)checkRule(db,p.rule);
+    if(p.mode==='delegate-story-empty/v1'){
+      const request=db.prepare('SELECT * FROM creation_requests WHERE id=?').get(p.creationRequestId),prepared=request&&JSON.parse(request.intent).prepared;
+      const version=prepared&&db.prepare('SELECT plan_id FROM creation_plan_versions WHERE id=?').get(prepared.planVersionId),link=version&&db.prepare('SELECT kind FROM story_route_plans WHERE plan_id=?').get(version.plan_id);
+      const target=prepared?.targets.find(t=>t.objectId===p.scope.documentIds[0]&&t.branchId===p.scope.branchId);
+      if(!request||request.actor_id!==actor.actorId||link?.kind!=='single'||!target||prepared.targets.length!==1||prepared.bindings.length||prepared.materials.length||prepared.starts.some(s=>s.revisionId!==null)||db.prepare('SELECT head FROM branch_objects WHERE branch_id=? AND object_id=?').get(target.branchId,target.objectId)?.head||records(db).some(r=>r.kind==='setUserOverride'&&applies(r.payload.scope,{...p.scope,documentId:target.objectId})&&!['delegate-story-empty/v1','pause'].includes(r.payload.mode)))fail('REDELEGATION_START_REQUIRED');
+    }
     if(p.mode==='resume-plan-empty/v1'){
       const d=p.scope.documentIds[0],request=db.prepare('SELECT * FROM creation_requests WHERE id=?').get(p.creationRequestId),intent=request&&JSON.parse(request.intent),target=intent?.prepared?.targets.find(t=>t.objectId===d&&t.branchId===p.scope.branchId);
       if(!request||request.actor_id!==actor.actorId||!target||intent.prepared.starts.find(s=>s.targetId===target.id)?.revisionId!==null||db.prepare('SELECT head FROM branch_objects WHERE branch_id=? AND object_id=?').get(p.scope.branchId,d)?.head||records(db).some(r=>r.kind==='setUserOverride'&&applies(r.payload.scope,{...p.scope,documentId:d})&&!['delegate-empty/v1','resume-plan-empty/v1','pause'].includes(r.payload.mode)))fail('REDELEGATION_START_REQUIRED');
@@ -164,6 +172,7 @@ export function executeControl(db,c,actor) {
     checkScope(db,p.scope);if(p.expiresAt!==null&&p.expiresAt<=now)fail('AUTHORIZATION_EXPIRED');
     checkRule(db,{...p.scope,materials:p.materials});
     if(p.creation)checkCreationAllowance(db,p);checkMediaAllowance(db,p,actor.actorId);
+    if(!p.materials.length){const version=db.prepare('SELECT plan_id FROM creation_plan_versions WHERE id=?').get(p.creation?.planVersionId),link=version&&db.prepare('SELECT kind FROM story_route_plans WHERE plan_id=?').get(version.plan_id);if(link?.kind!=='single'||p.creation.targetIds.length!==1)fail('CONTROL_MATERIAL_REQUIRED');}
     for(const h of p.controlHashes) {
       const target=p.creation?creationTarget(db,p,h.documentId).target:null;
       const current=effectiveControl(db,{...p.scope,branchId:target?.branchId??p.scope.branchId,documentId:h.documentId,projectId:c.projectId},now);
@@ -225,10 +234,15 @@ export function validateControlFacts(rows,projectId) {
       if(p.rule)checkRule(p.rule);
       for(const x of p.supersedes)if(!all.some(a=>a.id===x&&a.kind===r.kind&&a.sequence<r.sequence&&canonical(JSON.parse(a.payload).scope)===canonical(p.scope)))bad();
       if(p.startRevisionId!==null&&!rows.revisions.some(x=>x.id===p.startRevisionId&&x.object_id===p.scope.documentIds[0]))bad();
+      if(p.mode==='delegate-story-empty/v1'){
+        const request=(rows.creation_requests??[]).find(x=>x.id===p.creationRequestId),intent=request&&JSON.parse(request.intent),prepared=intent?.prepared,version=(rows.creation_plan_versions??[]).find(v=>v.id===prepared?.planVersionId),link=(rows.story_route_plans??[]).find(l=>l.plan_id===version?.plan_id),target=prepared?.targets.find(t=>t.objectId===p.scope.documentIds[0]&&t.branchId===p.scope.branchId);
+        if(request?.actor_id!==JSON.parse(r.actor).actorId||link?.kind!=='single'||!target||prepared.targets.length!==1||prepared.bindings.length||prepared.materials.length||prepared.starts.some(s=>s.revisionId!==null))bad();
+      }
     }
     if(r.kind==='authorizeProduction') {
       checkRule({...p.scope,materials:p.materials});
       if(!(rows.production_authorizations??[]).some(a=>a.id===r.id&&a.payload===r.payload))bad();
+      if(!p.materials.length){const version=(rows.creation_plan_versions??[]).find(v=>v.id===p.creation?.planVersionId),link=(rows.story_route_plans??[]).find(l=>l.plan_id===version?.plan_id);if(link?.kind!=='single'||p.creation.targetIds.length!==1)bad();}
     }
     if(r.kind==='revokeProductionAuthorization'&&!all.some(a=>a.id===p.authorizationId&&a.kind==='authorizeProduction'&&a.sequence<r.sequence))bad();
     if(r.kind==='setMemberPermissions'&&!(rows.review_members??[]).some(m=>m.actor_id===p.actorId))bad();

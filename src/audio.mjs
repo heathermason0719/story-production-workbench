@@ -37,7 +37,7 @@ export function validateAudioCommand(c){
  if(!Array.isArray(p.targets)||!p.targets.length||p.targets.length>20||new Set(p.targets.map(t=>t.requirementId)).size!==p.targets.length)fail('INVALID_AUDIO_REQUEST');
  for(const t of p.targets){exact(t,['requirementId','timing']);id(t.requirementId);validateAudioTiming(t.timing);}validateAudioConfig(p.config);return hash(canonical(c));
 }
-export function validateAudioQuery(q){const f={audioBatches:['branchId'],audioBatch:['batchId'],audioTarget:['objectId'],audioBytes:['attemptId'],audioImpact:['revisionId']}[q.type];exact(q,['projectId','type',...f]);id(q.projectId);f.forEach(k=>id(q[k]));}
+export function validateAudioQuery(q){const f={audioBatches:['branchId'],audioBatch:['batchId'],audioTarget:['objectId'],audioBytes:['attemptId'],audioImpact:['revisionId']}[q.type];keys(q,['projectId','type',...f,...(q.type==='audioBatches'?['metadataOnly']:[])],['projectId','type',...f],'INVALID_MEDIA_REQUEST');if(q.metadataOnly!==undefined&&typeof q.metadataOnly!=='boolean')fail('INVALID_MEDIA_REQUEST');id(q.projectId);f.forEach(k=>id(q[k]));}
 function registered(db,objectId){return db.prepare("SELECT 1 FROM sqlite_master WHERE name='audio_targets'").get()?db.prepare('SELECT * FROM audio_targets WHERE object_id=?').get(objectId):null;}
 export function executeAudio(db,c,author,save){
  const p=c.payload,plan=queryAV(db,{projectId:c.projectId,type:'avPlan',objectId:p.planId,branchId:p.branchId}),version=plan.versions.find(r=>r.revisionId===p.revisionId);
@@ -90,6 +90,7 @@ export function receiveAudio(db,c,host,request){
 export function validateAudioRevision(db,p,actor){const target=registered(db,p.objectId);if(!target)return;return validateGeneratedRevision(db,p,actor,{target,receiptTable:'audio_receipts',toolId:'audio-production',manifestValue,inspect});}
 export function validateAudioReview(db,p){if(!registered(db,p.objectId))return;validateGeneratedReview(db,p,{manifestValue,inspect});const revision=db.prepare('SELECT content_hash FROM revisions WHERE id=?').get(p.revisionId),m=manifestValue(readContent(db,revision.content_hash));if(m.packaging&&!readBytes(db,m.packaging.originalContentHash).equals(originalPackagedWav(m,readBytes(db,m.contentHash))))fail('MEDIA_CONTENT_MISMATCH');}
 export function queryAudio(db,q){
+ if(q.type==='audioBatches'&&q.metadataOnly)return db.prepare('SELECT id FROM audio_batches WHERE branch_id=? ORDER BY id').all(q.branchId).map(b=>({batchId:b.id,targets:db.prepare('SELECT object_id,batch_id,initial_revision_id,request FROM audio_targets WHERE batch_id=? ORDER BY object_id').all(b.id).map(t=>({objectId:t.object_id,batchId:t.batch_id,initialRevisionId:t.initial_revision_id,request:JSON.parse(t.request),candidates:[]}))}));
  if(q.type==='audioImpact'){
   if(!db.prepare('SELECT 1 FROM revisions WHERE id=?').get(q.revisionId))fail('REVISION_NOT_FOUND');
   const rows=[...db.prepare('SELECT object_id,request AS basis FROM audio_targets').all(),...db.prepare('SELECT object_id,basis FROM local_audio_targets').all()];

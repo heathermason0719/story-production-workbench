@@ -9,11 +9,12 @@ import { createBackup } from '../src/backup.mjs';
 import { loadReuseSource } from '../src/media-reuse-source.mjs';
 import { fakeImageConfig } from '../src/fake-image-provider.mjs';
 import { startWorkspace } from '../src/workspace.mjs';
+import { workspaceNavigation } from '../src/workspace-navigation.mjs';
 import { newId } from '../src/core.mjs';
 import { hash } from '../src/contracts.mjs';
 import { facts, contentBytes } from './p0d-support.mjs';
 import { join } from 'node:path';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 
 async function connect(t, s) {
   const actions=['edit','organize','approveRevision','adoptRevision'];
@@ -54,6 +55,27 @@ test('navigation observes an empty zero-Episode project without creating facts o
   const readonly=(await h.readonly('/api/navigation',{projectId:s.projectId})).result;
   assert.deepEqual(readonly.actions,[]);assert.equal(readonly.member.actorId,s.members[1].actorId);
   assert.deepEqual(facts(directory),before);noPrivatePayload(n);
+});
+
+test('file listing classifies story and registered production documents without loading version history or bodies',async t=>{
+  const s=await localFixture(t),receipt=s.receive(localPNG(9)),route=s.core.queryForMember({projectId:s.projectId,type:'storyRoutes',homeBranchId:s.branch},s.session).routes[0],a=s.core.queryForMember({projectId:s.projectId,type:'storyRoute',homeBranchId:s.branch,routeId:route.routeId},s.session),b=s.core.executeHumanRevision(s.command('forkStoryRoute',{homeBranchId:s.branch,routeId:a.routeId,expectedVersion:a.version,expectedToken:a.token,name:'仅 B 的故事'}),s.session),doc=s.core.executeHumanRevision(s.command('createStoryDocument',{homeBranchId:s.branch,routeId:b.routeId,name:'素材同名但仍是文稿',purpose:'script',episodeId:null}),s.session);
+  const before=facts(join(s.root,s.projectId)),queried=[],core=new Proxy(s.core,{get(target,key){if(key==='query')return q=>{queried.push(q.type);assert.ok(!['workspaceOverview','revisions','revision','reviewHistory'].includes(q.type),'file list does not request '+q.type);return target.query(q);};const value=target[key];return typeof value==='function'?value.bind(target):value;}}),entry={projectId:s.projectId,branchId:s.branch,actorId:s.members[0].actorId,members:s.members,actions:['edit']};
+  const result=workspaceNavigation(core).api('/api/navigation',{projectId:s.projectId,episode:'all',filesOnly:true},entry);
+  assert.equal(result.schema,'workspace-files/v1');assert.equal(result.objects.find(x=>x.objectId===doc.objectId).type,'story');assert.equal(result.objects.find(x=>x.objectId===s.planObject.objectId).type,'av');assert.equal(result.objects.find(x=>x.objectId===receipt.objectId).type,'image');assert.ok(result.objects.find(x=>x.objectId===receipt.objectId).materialLocation);noPrivatePayload(result);assert.deepEqual(facts(join(s.root,s.projectId)),before);assert.ok(queried.includes('documents'));
+});
+
+test('file metadata remains readable when all AV, edit and media body blobs are unavailable',async t=>{
+  const s=await editFixture(t),edit=s.create(),directory=join(s.root,s.projectId),before=facts(directory),blobs=join(directory,'blobs'),held=join(directory,'held-blobs');
+  const entry={projectId:s.projectId,branchId:s.branch,actorId:s.members[0].actorId,members:s.members,actions:['edit']};
+  renameSync(blobs,held);
+  try {
+    assert.throws(()=>s.query('avPlans',{branchId:s.branch}),error=>['MISSING_CONTENT','CORRUPT_CONTENT'].includes(error.code));
+    assert.throws(()=>s.query('editPlans',{branchId:s.branch}),error=>['MISSING_CONTENT','CORRUPT_CONTENT'].includes(error.code));
+    const result=workspaceNavigation(s.core).api('/api/navigation',{projectId:s.projectId,episode:'all',filesOnly:true},entry);
+    for(const [objectId,type]of [[s.doc.objectId,'story'],[s.planObject.objectId,'av'],[edit.objectId,'edit'],[s.image.objectId,'image'],[s.tone.objectId,'audio']])assert.equal(result.objects.find(x=>x.objectId===objectId)?.type,type);
+    assert.equal(result.objects.find(x=>x.objectId===edit.objectId).planId,s.planObject.objectId);
+    noPrivatePayload(result);assert.deepEqual(facts(directory),before);
+  } finally {renameSync(held,blobs);}
 });
 
 test('navigation keeps duplicate names and legacy Documents distinct and opens the exact historical version',async t=>{
@@ -150,6 +172,12 @@ test('registered audiovisual, media, edit and reuse objects route by identity, n
   const qualification=join(s.root,'navigation-synthetic-source.json');writeFileSync(qualification,JSON.stringify({synthetic:true,noRealSupplierCall:true}));
   const source=loadReuseSource({backup,backupManifestHash:hash(readFileSync(join(backup,'manifest.json'))),qualification,qualificationHash:hash(readFileSync(qualification)),permission:'仅合成测试',kind:'video',revisionId:s.videos[0].revisionId});
   const reused=s.core.receiveReusedMedia(s.command('receiveReusedMedia',{branchId:s.branch,planId:s.planObject.objectId,planRevisionId:s.planRevision.revisionId,requirementId:s.body.requirements[0].requirementId,objectId:null,expectedHead:null,originHash:source.originHash,usage:'明确复用合成来源',timing:null}),s.session,source);
+  const blobs=join(s.root,s.projectId,'blobs'),held=join(s.root,s.projectId,'held-blobs');renameSync(blobs,held);
+  try {
+    const files=workspaceNavigation(s.core).api('/api/navigation',{projectId:s.projectId,episode:'all',filesOnly:true},{projectId:s.projectId,branchId:s.branch});
+    for(const [objectId,type]of [[reused.objectId,'reuse'],[imageBatch.targets[0].objectId,'image'],[s.image.objectId,'image'],[s.tone.objectId,'audio']])assert.equal(files.objects.find(o=>o.objectId===objectId)?.type,type);
+    noPrivatePayload(files);
+  }finally{renameSync(held,blobs);}
   const h=await connect(t,s),before=facts(join(s.root,s.projectId)),n=(await h.nav()).result;
   for(const [objectId,type,path] of [
     [s.doc.objectId,'story','/'],[s.planObject.objectId,'av','/av'],[s.image.objectId,'image','/images'],

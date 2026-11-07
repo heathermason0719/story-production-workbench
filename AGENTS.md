@@ -6,6 +6,23 @@
 
 U0文档准备已结束；U1增加`/studio`只读外壳，默认仍从`/write`进入。U2及后续按当前任务授权逐包接入，允许有依据的最小后端增量，不破坏作品/版本/人审/授权语义。不得改写旧工程结论或沿用历史真实调用额度。U路线运行物统一在`tmp/u1/`、`tmp/u2/`等对应父目录，可共享验收在`docs/evidence/u1/`、`docs/evidence/u2/`新结果目录；U0检查放`tmp/u0/`。拟新增脚本须实际实现后登记命令，不把计划里的命令称为已可运行。
 
+## U2 故事地图与独立 AI 草稿验证
+
+原 `/studio` 采用专注写作、按需地图／助手；合同见[故事路线](docs/domain.md#u2-故事路线与独立-ai-草稿)及[SM 验收](docs/delivery.md#u2-故事地图与专注写作验收)。同库 v23 仅增路线、方向、计划／讨论和 AI 来源关联，正文、成员草稿、人审与执行沿原权威。带上旧参考不改变其他路线选稿；单稿生成独立写法，多稿安排先解析所属路线全部可写方向。文件导入直接保存到所选路线；作品文件按原导航登记类型做轻量读取，回收仍作用于整篇普通文字文稿。默认路线恢复旧浏览器输入与未确认原封包，其他路线不能读取；准备和开始分别核对原命令受理状态。
+
+```sh
+npm run build:editor
+node --test tests/story-*.test.mjs tests/studio-map.test.mjs tests/studio-story-draft.test.mjs tests/studio-creation-compat.test.mjs tests/studio-assistant.test.mjs tests/workspace-navigation.test.mjs
+node docs/evidence/u2/story-map-browser.mjs <tmp/u2/sm/内的新短路径目录> [--smoke|--single-only]
+node docs/evidence/u2/story-map-scale.mjs <tmp/u2/sm/scale/内的新目录> --current [--fixture=<同一合成规模夹具目录>]
+node docs/evidence/u2/story-map-scale.mjs <tmp/u2/sm/scale/内的新目录> --baseline [--fixture=<同一合成规模夹具目录>]
+node docs/evidence/u2/story-map-recovery.mjs <本轮完整成功browser结果.json> <tmp/u2/sm/recovery/内的新短路径目录>
+```
+
+browser 完整模式从原页面建 B 两集安排，实际受控生成四稿、人工改选后生成三个准确后继并交制作；另验人工稿取回、Unicode 选段、参考分离、原键、unknown／迟到、地图跨路线操作、笔记、文件、回收、明暗窄窗及编辑器状态。部分模式不能代替完整闭环。scale 核 60 集／300 稿／6000 版，沿真实文件树切稿并记录时间／请求／字节／空白帧；baseline 必须有本轮冻结且与脚本登记 Git blob 相同的 `before-source`，不切换 Git 或用改后代码伪造前测。recovery 只收当前源码绑定的完整成功结果；短片为明确标注的零 Episode 服务夹具，连载来自浏览器，分别完全断网／仅 localhost 禁原根和账号目录恢复，独立核所有表、字节与原收据，继续人工保存／人审并拒绝重封装损坏副本。恢复不生成。
+
+全部运行物在 `tmp/u2/sm/`，只用合成账号／执行器和自建宿主、独立 Chrome，结束关闭。Chrome、localhost 与 sandbox-exec 需宿主权限；不读真实账号、不发模型、不重启原服务、不新增体验入口。编辑器 bundle 与完整 LICENSE 一起保全；check 不替代行为、全回归、页面、规模或恢复。真人输入法、原生文件弹窗及真实模型质量仍由用户验收，不能以合成事件代签。
+
 ## U1 外壳的复用与验证
 
 `web/vendor/screenwriter-1.8.8/`保存原样CSS及markdown-it；来源与散列见`docs/evidence/u1/reuse.json`，许可声明见该目录`NOTICE.txt`。视觉适配放`web/studio.css`，不修改供体或vendor副本。`studio-api.js`只组合既有读取；不使用`readWritingState`或模型目录刷新。偏好仅保存成员隔离的布局与准确位置，正文不入localStorage。制作对象按导航登记类型识别。

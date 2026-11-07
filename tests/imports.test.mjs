@@ -5,6 +5,7 @@ import { assert, invoke } from './support.mjs';
 import { setup } from './p0b-support.mjs';
 import { Core, newId } from '../src/core.mjs';
 import { DatabaseSync } from 'node:sqlite';
+import { dropStoryRouteSchema } from './schema-fixture.mjs';
 
 const bridge = readFileSync(new URL('../docs/evidence/bridge/synthetic-export.json', import.meta.url), 'utf8');
 const source = (content = bridge) => ({ namespace:newId(),sourceProject:"legacy-project",sourceSnapshot:"snapshot-1", format:'legacy-json-v1', files:[{sourceKey:'script',path:'export.json',content}] });
@@ -148,6 +149,7 @@ test('dry-run does not migrate v2 storage; command upgrades without rewriting pr
   const s=setup(t),input=source();
   const db=new DatabaseSync(join(s.root,s.projectId,'metadata.sqlite'));t.after(()=>db.close());
   db.exec('PRAGMA foreign_keys=OFF');
+  db.exec(dropStoryRouteSchema);
   for(const table of ['creation_issue_actions','creation_issues','creation_plan_executions','creation_transfers','creation_plan_bindings','creation_plan_versions','creation_requests','revision_names','discussion_turns','discussion_threads','reused_media_receipts','reused_media_targets','edit_documents','local_audio_receipts','local_audio_targets','audio_receipts','audio_targets','audio_batches','video_receipts','video_targets','video_batches','local_image_receipts','local_image_targets','media_receipts','image_targets','image_batches','av_documents','shot_sources','shot_positions','execution_deliveries','execution_dispatch_events','execution_dispatches','production_authorizations','control_conflicts','control_records','execution_events','execution_artifacts','execution_attempts','execution_work_items','execution_runs','agent_candidates','context_snapshots','edit_conflicts','working_drafts','creative_directions','document_purposes','episode_positions','import_mappings','import_entities','import_receipts','source_artifacts','import_namespaces']) db.exec(`DROP TABLE ${table}`);
   db.exec('PRAGMA user_version=2');
   const prior=['projects','branches','receipts','events'].map(table=>JSON.stringify(db.prepare(`SELECT * FROM ${table}`).all()));
@@ -156,7 +158,7 @@ test('dry-run does not migrate v2 storage; command upgrades without rewriting pr
   assert.equal(db.prepare('PRAGMA user_version').get().user_version,2);
   assert.deepEqual(['projects','branches','receipts','events'].map(table=>JSON.stringify(db.prepare(`SELECT * FROM ${table}`).all())),prior);
   commit(s,input,plan);
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version,22);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version,23);
   assert.equal(s.query('objects',{kind:'Episode'}).length,2);
 });
 

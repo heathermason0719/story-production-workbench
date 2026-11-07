@@ -26,19 +26,21 @@ export function validateDraftCommand(c) {
 export function directionScope(db,homeBranchId,branchId,objectId) {
   branch(db,homeBranchId);
   if(objectExists(db,objectId).kind!=='Document')fail('OBJECT_KIND_MISMATCH');
-  if(branchId!==homeBranchId&&!db.prepare('SELECT 1 FROM creative_directions WHERE branch_id=? AND home_branch_id=? AND object_id=?').get(branchId,homeBranchId,objectId))fail('DIRECTION_NOT_FOUND');
+  if(branchId!==homeBranchId&&!db.prepare('SELECT 1 FROM creative_directions WHERE branch_id=? AND home_branch_id=? AND object_id=?').get(branchId,homeBranchId,objectId)&&!db.prepare('SELECT 1 FROM story_route_directions d JOIN story_routes r ON r.id=d.route_id WHERE d.branch_id=? AND r.home_branch_id=? AND d.object_id=?').get(branchId,homeBranchId,objectId))fail('DIRECTION_NOT_FOUND');
 }
 function draft(db,branchId,objectId,actorId) {
   const r=db.prepare('SELECT branch_id AS branchId,object_id AS objectId,base_revision_id AS baseRevisionId,text,version,author,source_inputs FROM working_drafts WHERE branch_id=? AND object_id=? AND actor_id=?').get(branchId,objectId,actorId);
   if(!r)return null;const {source_inputs,...fields}=r;
   return {...fields,author:JSON.parse(r.author),inputs:source_inputs===null?(r.baseRevisionId?revision(db,r.baseRevisionId,objectId).inputs:[]):JSON.parse(source_inputs),sourcesDeclared:source_inputs!==null};
 }
-export function queryDirections(db,homeBranchId,objectId,actorId) {
+export function queryDirections(db,homeBranchId,objectId,actorId,{bodyBranchId}={}) {
   directionScope(db,homeBranchId,homeBranchId,objectId);
   const all=[{branchId:homeBranchId,name:'原写法',sourceRevisionId:null,author:null},...db.prepare('SELECT d.branch_id AS branchId,b.name,d.source_revision_id AS sourceRevisionId,d.author FROM creative_directions d JOIN branches b ON b.id=d.branch_id WHERE d.home_branch_id=? AND d.object_id=? ORDER BY d.branch_id').all(homeBranchId,objectId).map(r=>({...r,author:JSON.parse(r.author)}))];
+  const known=new Set(all.map(d=>d.branchId));
+  for(const d of db.prepare('SELECT d.branch_id AS branchId,b.name,d.source_revision_id AS sourceRevisionId FROM story_route_directions d JOIN story_routes r ON r.id=d.route_id JOIN branches b ON b.id=d.branch_id WHERE r.home_branch_id=? AND d.object_id=? ORDER BY d.rowid').all(homeBranchId,objectId))if(!known.has(d.branchId))all.push({...d,author:null});
   return all.map(d=>{
     const actors=db.prepare('SELECT actor_id FROM working_drafts WHERE branch_id=? AND object_id=? ORDER BY actor_id').all(d.branchId,objectId);
-    const drafts=actors.filter(a=>!actorId||a.actor_id===actorId).map(a=>draft(db,d.branchId,objectId,a.actor_id));
+    const drafts=actors.filter(a=>(!actorId||a.actor_id===actorId)&&(bodyBranchId===undefined||bodyBranchId===d.branchId)).map(a=>draft(db,d.branchId,objectId,a.actor_id));
     return {...d,head:state(db,d.branchId,objectId).head,draft:drafts.length===1?drafts[0]:null,drafts};
   });
 }

@@ -2,7 +2,15 @@ import {validateProductionOperation,realizeProductionModel,productionModelContra
 import {canonical,hash,keys,fail,name} from './contracts.mjs';
 const exact=(x,fields)=>keys(x,fields,fields,'INVALID_CREATION_TEXT');
 const text=(x,max=16384)=>{if(typeof x!=='string'||!x.trim()||Buffer.byteLength(x)>max)fail('INVALID_CREATION_TEXT');};
-export function validateCreationOperation(o){if(['production-conversion/v1','production-conversion/v2'].includes(o?.schema))return validateProductionOperation(o);const kinds=['summary','continuity','check','repair','recheck'];if(!kinds.includes(o?.kind)||o.schema!=='creation-text/v1')fail('INVALID_CREATION_OPERATION');exact(o,['schema','kind','sourceId',...(['repair','recheck'].includes(o.kind)?['checkId']:[])]);name(o.sourceId);if(o.checkId)name(o.checkId);}
+export function validateCreationOperation(o){
+ if(['production-conversion/v1','production-conversion/v2'].includes(o?.schema))return validateProductionOperation(o);
+ if(o?.schema==='story-rewrite/v1'){
+  keys(o,['schema','kind','sourceId','range'],['schema','kind','sourceId','range'],'INVALID_CREATION_OPERATION');if(o.kind!=='rewrite')fail('INVALID_CREATION_OPERATION');name(o.sourceId,'INVALID_CREATION_OPERATION');
+  const r=o.range;keys(r,['start','length','quote'],['start','length','quote'],'INVALID_CREATION_OPERATION');
+  if(!Number.isSafeInteger(r.start)||r.start<0||!Number.isSafeInteger(r.length)||r.length<1||!Number.isSafeInteger(r.start+r.length)||typeof r.quote!=='string'||Array.from(r.quote).length!==r.length)fail('INVALID_CREATION_OPERATION');return;
+ }
+ const kinds=['summary','continuity','check','repair','recheck'];if(!kinds.includes(o?.kind)||o.schema!=='creation-text/v1')fail('INVALID_CREATION_OPERATION');exact(o,['schema','kind','sourceId',...(['repair','recheck'].includes(o.kind)?['checkId']:[])]);name(o.sourceId);if(o.checkId)name(o.checkId);
+}
 export function creationSpan(snapshot,s){
  exact(s,['objectId','revisionId','start','length','quote']);if(!Number.isSafeInteger(s.start)||s.start<0||!Number.isSafeInteger(s.length)||s.length<1||s.length>8192)fail('CREATION_SPAN_MISMATCH');text(s.quote,32768);
  for(const m of snapshot.materials.filter(m=>m.status==='included')){const source=m.representation.type==='summary'?m.summarySource:m.source;if(source?.documentId!==s.objectId||source.revisionId!==s.revisionId)continue;const offset=m.representation.type==='excerpt'?m.representation.start:0,points=Array.from(m.text);if(s.start>=offset&&s.start+s.length<=offset+points.length&&points.slice(s.start-offset,s.start-offset+s.length).join('')===s.quote)return source;}
@@ -10,8 +18,20 @@ export function creationSpan(snapshot,s){
 }
 const evidence=(snapshot,x)=>{if(!Array.isArray(x)||!x.length||x.length>30)fail('CREATION_EVIDENCE_REQUIRED');return x.map(s=>({span:s,source:creationSpan(snapshot,s)}));};
 const citations=xs=>xs.map(({span,source})=>'> '+span.quote.replaceAll('\n','\n> ')+'\n\n来源：'+source.documentName+' · 第'+(span.start+1)+'字起').join('\n\n');
+function realizeStoryRewrite(operation,raw,snapshot,environment){
+ exact(raw,['schema','text']);if(raw.schema!=='text/v1')fail('INVALID_CREATION_TEXT');text(raw.text,512*1024);let result;try{result=JSON.parse(raw.text);}catch{fail('INVALID_CREATION_TEXT');}
+ exact(result,['schema','replacement']);if(result.schema!=='story-rewrite-result/v1'||typeof result.replacement!=='string'||Buffer.byteLength(result.replacement)>512*1024)fail('INVALID_CREATION_TEXT');
+ const source=environment.source(operation.sourceId);if(!source)fail('CREATION_BINDING_NOT_AUTHORIZED');
+ const m=snapshot.materials.find(m=>m.status==='included'&&m.source?.documentId===source.objectId&&m.source.revisionId===source.revisionId&&m.representation.type==='full');if(!m)fail('CREATION_REWRITE_FULL_SOURCE_REQUIRED');
+ if(typeof m.text!=='string'||m.source.contentHash!==source.contentHash||hash(canonical({schema:'text/v1',text:m.text}))!==source.contentHash)fail('CREATION_REWRITE_SOURCE_MISMATCH');
+ const points=Array.from(m.text),r=operation.range;if(r.start>points.length-r.length||points.slice(r.start,r.start+r.length).join('')!==r.quote)fail('CREATION_SPAN_MISMATCH');
+ // Coordinates are frozen Unicode code points, so duplicate wording never
+ // selects another occurrence and all surrounding whitespace stays untouched.
+ const rendered=points.slice(0,r.start).join('')+result.replacement+points.slice(r.start+r.length).join('');text(rendered,512*1024);
+ return {output:{schema:'text/v1',text:rendered},result};
+}
 export function realizeCreationText(operation,raw,snapshot,environment){
- validateCreationOperation(operation);if(['production-conversion/v1','production-conversion/v2'].includes(operation.schema))return realizeProductionModel(operation,raw,snapshot,environment);let result;try{result=JSON.parse(raw.text);}catch{fail('INVALID_CREATION_TEXT');}const kind=operation.kind,source=environment.source(operation.sourceId);if(!source)fail('CREATION_BINDING_NOT_AUTHORIZED');let rendered;
+ validateCreationOperation(operation);if(['production-conversion/v1','production-conversion/v2'].includes(operation.schema))return realizeProductionModel(operation,raw,snapshot,environment);if(operation.schema==='story-rewrite/v1')return realizeStoryRewrite(operation,raw,snapshot,environment);let result;try{result=JSON.parse(raw.text);}catch{fail('INVALID_CREATION_TEXT');}const kind=operation.kind,source=environment.source(operation.sourceId);if(!source)fail('CREATION_BINDING_NOT_AUTHORIZED');let rendered;
  if(kind==='summary'){
   exact(result,['schema','text','evidence']);if(result.schema!=='creation-summary/v1')fail('INVALID_CREATION_TEXT');text(result.text);const refs=evidence(snapshot,result.evidence);if(!refs.some(x=>x.span.objectId===source.objectId&&x.span.revisionId===source.revisionId))fail('SUMMARY_SOURCE_MISMATCH');rendered='# 相邻成果摘要\n\n'+result.text+'\n\n## 准确原文依据\n\n'+citations(refs);
  }else if(kind==='continuity'){
@@ -38,7 +58,11 @@ export function validateCreationCandidateOutput(rows,snapshot,candidate){
  const v=(rows.creation_plan_versions??[]).find(v=>v.id===snapshot.request.creation?.planVersionId),version=v&&JSON.parse(v.payload),bindings=(rows.creation_plan_bindings??[]).map(b=>({bindingId:b.id,...JSON.parse(b.payload)})),candidates=(rows.agent_candidates??[]).map(c=>JSON.parse(c.payload)),env=version&&operationEnvironment(snapshot,version,bindings,candidates);if(!env||candidate.schema!=='agent-candidate/v2')fail('CREATION_CANDIDATE_RELATION_MISMATCH');const r=realizeCreationText(env.operation,candidate.output,snapshot,env);if(canonical(r.output)!==canonical(candidate.revisionOutput)||canonical(r.result)!==canonical(candidate.creationResult)||hash(canonical(r.output))!==candidate.revisionOutputHash)fail('CREATION_CANDIDATE_RELATION_MISMATCH');
 }
 export function creationTextContract(operation,source,report){
- if(!operation)return null;if(['production-conversion/v1','production-conversion/v2'].includes(operation.schema))return productionModelContract(operation);const span='{objectId,revisionId,start,length,quote}；start/length按Unicode码点，quote必须逐字相等',schemas={summary:'{"schema":"creation-summary/v1","text":"摘要正文","evidence":[准确引文]}',continuity:'{"schema":"creation-continuity/v1","facts":[{"category":"knowledge|state|time|clue|object","subjectKey":"本次区分身份的名称","subject":"人物或物件名称","statement":"陈述","certainty":"stated|inferred|unresolved","evidence":[准确引文]}]}',check:'{"schema":"creation-check/v1","findings":[{"source":准确引文,"kind":"问题种类","description":"说明","blocking":true,"evidence":[准确引文]}]}',repair:'{"schema":"creation-repair/v1","patches":[{"objectId":"准确稿件","revisionId":"准确版本","start":0,"length":1,"quote":"原文","replacement":"仅此范围的新文字"}]}'};return {instruction:'本项返回严格JSON，放在text/v1.text中；工作台会保全原始返回，并将可读文稿另由确定规则实现。'+(schemas[operation.kind==='recheck'?'check':operation.kind])+'\n准确引文为'+span+'。只引当前实际输入中的文字，不引用未载入原文。'+(operation.kind==='repair'?'补丁必须按start排序，恰好覆盖本次检查全部blocking范围，不改变范围外文字；没有blocking问题时返回空patches。':'事实、推断及未定分别表达，不合并仅同名人物，不以评分代替问题。'),source,operation,...(operation.kind==='repair'?{repairRanges:report?.findings.filter(f=>f.blocking).map(f=>f.source)??[]}:{} )};
+ if(!operation)return null;if(['production-conversion/v1','production-conversion/v2'].includes(operation.schema))return productionModelContract(operation);
+ if(operation.schema==='story-rewrite/v1'){
+  validateCreationOperation(operation);return {instruction:'本项只改写 operation.range 指定的准确原文范围，source 是冻结的原稿绑定。start 从0开始，start/length按Unicode码点，quote必须与该位置逐字相等；重复文字也只使用所给位置，不搜索或猜测其他位置。只返回严格JSON，放在text/v1.text中，结构为 {"schema":"story-rewrite-result/v1","replacement":"仅此范围的新文字"}，不得添加其他字段或返回全文。replacement保留需要的换行与空白，不裁剪或规范化。工作台会保全原始返回，用准确原稿前缀、replacement、原稿后缀组成完整文稿，范围外文字逐字保留。',source,operation};
+ }
+ const span='{objectId,revisionId,start,length,quote}；start/length按Unicode码点，quote必须逐字相等',schemas={summary:'{"schema":"creation-summary/v1","text":"摘要正文","evidence":[准确引文]}',continuity:'{"schema":"creation-continuity/v1","facts":[{"category":"knowledge|state|time|clue|object","subjectKey":"本次区分身份的名称","subject":"人物或物件名称","statement":"陈述","certainty":"stated|inferred|unresolved","evidence":[准确引文]}]}',check:'{"schema":"creation-check/v1","findings":[{"source":准确引文,"kind":"问题种类","description":"说明","blocking":true,"evidence":[准确引文]}]}',repair:'{"schema":"creation-repair/v1","patches":[{"objectId":"准确稿件","revisionId":"准确版本","start":0,"length":1,"quote":"原文","replacement":"仅此范围的新文字"}]}'};return {instruction:'本项返回严格JSON，放在text/v1.text中；工作台会保全原始返回，并将可读文稿另由确定规则实现。'+(schemas[operation.kind==='recheck'?'check':operation.kind])+'\n准确引文为'+span+'。只引当前实际输入中的文字，不引用未载入原文。'+(operation.kind==='repair'?'补丁必须按start排序，恰好覆盖本次检查全部blocking范围，不改变范围外文字；没有blocking问题时返回空patches。':'事实、推断及未定分别表达，不合并仅同名人物，不以评分代替问题。'),source,operation,...(operation.kind==='repair'?{repairRanges:report?.findings.filter(f=>f.blocking).map(f=>f.source)??[]}:{} )};
 }
 export function validateMachineCreationIssue(p,{version,snapshot,candidate,bindings,issues,candidates}){
  const bad=()=>fail('CREATION_CANDIDATE_MISMATCH'),context=snapshot?.request.creation,check=version.targets.find(t=>t.id===context?.targetId),op=check?.operation;if(candidate?.status!=='accepted'||candidate.creationResult?.schema!=='creation-check/v1'||!op||!['check','recheck'].includes(op.kind)||op.sourceId!==p.targetId||context.planVersionId!==p.planVersionId)bad();

@@ -11,6 +11,7 @@ import { createBackup, restoreBackup } from '../src/backup.mjs';
 import { setup } from './p0b-support.mjs';
 import { facts, contentBytes } from './p0d-support.mjs';
 import { request, material } from './context-fixture.mjs';
+import { dropStoryRouteSchema } from './schema-fixture.mjs';
 
 const stagingRoot=new URL('../tmp/u2/ux-rebuild/tasks/version-name-storage/',import.meta.url).pathname;
 mkdirSync(stagingRoot,{recursive:true});
@@ -52,7 +53,7 @@ test('named retain persists through reopen, rename and exact backup restore with
   for(const table of Object.keys(before).filter(k=>!['revision_names','receipts','events','sqlite_sequence'].includes(k)))assert.deepEqual(after[table],before[table],table);
   assert.deepEqual(contentBytes(s.directory),bytes);
   const named=(await s.read()).revisions.map(metadata),backup=join(s.root,'named-backup'),destination=join(s.root,'named-restored');
-  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,22);
+  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,23);
   restoreBackup({backup,destination});
   assert.deepEqual(facts(join(destination,s.projectId)),after);
   assert.deepEqual(new Core(destination).query({projectId:s.projectId,type:'workspaceDocument',branchId:s.branch,objectId:s.document.objectId}).revisions.map(metadata),named);
@@ -144,7 +145,7 @@ test('populated v19 upgrades deterministically with parent precedence, event ord
   const independent=s.revision(s.document.objectId,'较早的独立稿',[],[],alternate.branchId),second=await s.save('原主线第二稿');
   const parent='ffffffff-ffff-4fff-8fff-ffffffffffff',childId='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',other='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
   const db=s.db();
-  db.exec('ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs; DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; DROP TABLE revision_names; PRAGMA user_version=19');
+  db.exec(dropStoryRouteSchema + 'ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs; DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; DROP TABLE revision_names; PRAGMA user_version=19');
   const insert=db.prepare('INSERT INTO revisions VALUES (?,?,?,?,?,?,?)');
   for(const [rid,parents]of [[childId,[parent]],[parent,[]],[other,[]]])insert.run(rid,s.document.objectId,s.branch,first.contentHash,JSON.stringify(parents),'[]',JSON.stringify({kind:'tool'}));
   db.close();
@@ -165,7 +166,7 @@ test('populated v19 upgrades deterministically with parent precedence, event ord
 // Detects accepting a partially installed schema or a wrong-owner legacy revision during migration.
 test('v19 migration failure rolls back the entire new schema and can retry after the synthetic fault is removed',async t=>{
   const s=fixture(t);await s.save('旧库正文');const db=s.db();
-  db.exec('ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs; DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; DROP TABLE revision_names; PRAGMA user_version=19; CREATE TABLE revision_names(fault TEXT) STRICT');
+  db.exec(dropStoryRouteSchema + 'ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs; DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; DROP TABLE revision_names; PRAGMA user_version=19; CREATE TABLE revision_names(fault TEXT) STRICT');
   const before=facts(s.directory);await assert.rejects(()=>s.read(),/already exists/);assert.deepEqual(facts(s.directory),before);assert.equal(db.prepare('PRAGMA user_version').get().user_version,19);
   db.exec('DROP TABLE revision_names');
   const immutable=db.prepare("SELECT sql FROM sqlite_master WHERE name='immutable_revision_update'").get().sql;
@@ -184,7 +185,7 @@ test('v19 completed unnamed retain replays its original receipt after upgrade',a
   const p={...s.scope,commandId:newId(),branchId:s.branch,expectedDraftVersion:1},retained=await s.call('retainVersion',p);
   const {versionName,nameVersion,versionNumber,...legacy}=retained,db=s.db(),result=JSON.stringify(legacy);
   db.prepare('UPDATE receipts SET result=? WHERE command_id=?').run(result,p.commandId);db.prepare('UPDATE events SET result=? WHERE command_id=?').run(result,p.commandId);
-  db.exec('ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs; DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; DROP TABLE revision_names; PRAGMA user_version=19');db.close();
+  db.exec(dropStoryRouteSchema + 'ALTER TABLE working_drafts DROP COLUMN source_inputs; ALTER TABLE edit_conflicts DROP COLUMN source_inputs; DROP TABLE creation_issue_actions; DROP TABLE creation_issues; DROP TABLE creation_plan_executions; DROP TABLE creation_transfers; DROP TABLE creation_plan_bindings; DROP TABLE creation_plan_versions; DROP TABLE creation_requests; DROP TABLE revision_names; PRAGMA user_version=19');db.close();
   assert.deepEqual(await s.call('retainVersion',p),legacy);
   assert.deepEqual(metadata((await s.read()).revisions[0]),{revisionId:legacy.revisionId,versionName:'版本 1',nameVersion:0,versionNumber:1});
 });

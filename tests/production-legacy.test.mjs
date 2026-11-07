@@ -9,6 +9,7 @@ import {syntheticExecutor} from './production-generation-support.mjs';
 import {createWorkspaceApplication} from '../src/workspace-application.mjs';
 import {createBackup,restoreBackup} from '../src/backup.mjs';
 import {facts,contentBytes} from './p0d-support.mjs';
+import {dropStoryRouteSchema} from './schema-fixture.mjs';
 const legacy=JSON.parse(readFileSync(new URL('./fixtures/production-legacy.json',import.meta.url))),parent=join(process.cwd(),'tmp/u2/p3c/tests');mkdirSync(parent,{recursive:true});
 // The fixture was accepted and sanitized by the actual pre-change modules;
 // tests need neither Git history nor a second implementation of the old parser.
@@ -17,7 +18,7 @@ for(const sample of legacy.cases)test('old '+(sample.generated?'v2 generated':'v
  const members=sample.members.map(m=>({...m,uid:process.getuid()})),core=new Core(root,{members,confirm:async(_v,c)=>c}),command=(type,payload)=>({projectId:sample.projectId,commandId:newId(),type,expectedVersion:null,payload});
  core.execute(command('createProject',{name:'旧规则合成恢复'}));
  const directory=join(root,sample.projectId),db=new DatabaseSync(join(directory,'metadata.sqlite'));db.exec('PRAGMA foreign_keys=OFF;BEGIN');
- try{for(const table of Object.keys(sample.rows))db.prepare('DELETE FROM "'+table+'"').run();for(const [table,rows]of Object.entries(sample.rows))for(const row of rows){const fields=Object.keys(row);db.prepare('INSERT INTO "'+table+'" ('+fields.map(f=>'"'+f+'"').join(',')+') VALUES ('+fields.map(()=>'?').join(',')+')').run(...Object.values(row));}db.exec('COMMIT');}finally{db.close();}
+ try{db.exec(dropStoryRouteSchema+' PRAGMA user_version=22;');for(const table of Object.keys(sample.rows))db.prepare('DELETE FROM "'+table+'"').run();for(const [table,rows]of Object.entries(sample.rows))for(const row of rows){const fields=Object.keys(row);db.prepare('INSERT INTO "'+table+'" ('+fields.map(f=>'"'+f+'"').join(',')+') VALUES ('+fields.map(()=>'?').join(',')+')').run(...Object.values(row));}db.exec('COMMIT');}finally{db.close();}
  mkdirSync(join(directory,'blobs'),{recursive:true});for(const [hash,bytes]of Object.entries(sample.bytes))writeFileSync(join(directory,'blobs',hash),Buffer.from(bytes,'base64'));
  const before=facts(directory),bytes=contentBytes(directory),backup=join(root,'backup'),restored=join(root,'restored');createBackup({root,projectId:sample.projectId,destination:backup});restoreBackup({backup,destination:restored});assert.deepEqual(facts(join(restored,sample.projectId)),before);assert.deepEqual(contentBytes(join(restored,sample.projectId)),bytes);
  const restoredCore=new Core(restored,{members,confirm:async(_v,c)=>c}),session=restoredCore.openReviewSession(sample.projectId,members[0].actorId),entry={projectId:sample.projectId,branchId:sample.branchId,actorId:members[0].actorId,session,members,actions:['edit','organize','createWriting','controlAgent','executeAgent']},writing=createWritingService({core:restoredCore,runtime:{executor:syntheticExecutor},start:()=>{throw new Error('restore must not dispatch a model');}}),app=createWorkspaceApplication({core:restoredCore,writingService:writing,reviewHost:()=>restoredCore}),context=app.createContext({actorId:entry.actorId,entries:new Map([[sample.projectId,entry]])});t.after(async()=>{await writing.close();app.close();});

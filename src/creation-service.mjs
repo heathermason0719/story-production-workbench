@@ -29,6 +29,27 @@ export function createCreationService({core,notes,beforeReplace}){
  const journal=(e,input)=>{const r=query(e,'creationRequest',{commandId:input.commandId});if(r&&(r.actorId!==e.actorId||r.branchId!==e.branchId||canonical(r.intent.request??r.intent)!==canonical(input)))fail('IDEMPOTENCY_CONFLICT');return r;};
  const begin=(e,input,capture)=>{edit(e,'recordCreationRequest',{branchId:e.branchId,intent:canonical(capture?{request:input,capture}:input)},input.commandId);};
  const resultFor=(e,key)=>{let after=0;for(;;){const es=query(e,'events',{after,limit:200}),found=es.find(x=>x.commandId===key);if(found)return found.result;if(es.length<200)return null;after=es.at(-1).sequence;}};
+ const storyQuery=(e,type,p={})=>core.queryForMember({projectId:e.projectId,type,homeBranchId:e.branchId,...p},e.session);
+ const planRoute=(e,planId,routeId)=>{const link=storyQuery(e,'storyPlan',{planId});if(routeId!==undefined){id(routeId);const route=storyQuery(e,'storyRoute',{routeId});if(link?link.routeId!==routeId:!route.isDefault)fail('STORY_PLAN_MISMATCH');}else if(link&&!storyQuery(e,'storyRoute',{routeId:link.routeId}).isDefault)fail('STORY_PLAN_MISMATCH');return link;};
+ // Freeze each CAS payload before its first write. A retry uses the original
+ // child receipt or captured command, never the route's post-mutation version.
+ function storyStep(e,p,part,prepare,routeCommand=true){
+  const key=creatorCommandId(p.commandId,(routeCommand?'story-':'')+part),completed=resultFor(e,key);if(completed)return completed;
+  const requestKey=creatorCommandId(p.commandId,'story-prepare-'+part),record=query(e,'creationRequest',{commandId:requestKey});
+  if(record&&(record.actorId!==e.actorId||record.branchId!==e.branchId||record.intent.parentCommandId!==p.commandId||record.intent.routeId!==p.routeId))fail('IDEMPOTENCY_CONFLICT');
+  const step=record?.intent.command??prepare();
+  if(!record)edit(e,'recordCreationRequest',{branchId:e.branchId,intent:canonical({schema:'creation-story-step/v1',parentCommandId:p.commandId,routeId:p.routeId,command:step})},requestKey);
+  return edit(e,step.type,routeCommand?{homeBranchId:e.branchId,routeId:p.routeId,...step.payload}:step.payload,key);
+ }
+ function storyDirection(e,p,target,selected){
+  let route=storyQuery(e,'storyRoute',{routeId:p.routeId}),document=route.documents.find(d=>d.objectId===target.objectId);
+  if(!document){storyStep(e,p,'attach-'+target.id,()=>({type:'attachStoryDocument',payload:{objectId:target.objectId,revisionId:selected?.revisionId??null,expectedVersion:route.version}}));}
+  return storyStep(e,p,'direction-'+target.id,()=>{
+   route=storyQuery(e,'storyRoute',{routeId:p.routeId});document=route.documents.find(d=>d.objectId===target.objectId);if(!document)fail('STORY_DOCUMENT_NOT_FOUND');
+   const choose=selected&&document.revisionId!==selected.revisionId;
+   return {type:choose?'selectStoryRevision':'ensureStoryDirection',payload:{objectId:target.objectId,expectedDocumentVersion:document.routeVersion,...(choose?{revisionId:selected.revisionId,carryReferences:true}:{})}};
+  }).branchId;
+ }
  const exactRevision=(e,r)=>{keys(r,['objectId','revisionId','branchId'],['objectId','revisionId','branchId'],'INVALID_CREATION_SOURCE');id(r.objectId);id(r.revisionId);id(r.branchId);const revision=query(e,'revision',{revisionId:r.revisionId});if(revision.objectId!==r.objectId||revision.content.schema!=='text/v1')fail('CREATION_SOURCE_MISMATCH');const d=core.queryForMember({projectId:e.projectId,type:'workspaceDocument',branchId:e.branchId,objectId:r.objectId},e.session);if(!d.directions.some(d=>d.branchId===r.branchId))fail('CREATION_DIRECTION_MISMATCH');return revision;};
  async function preview(e,source){
   if(source.kind==='collection'){
@@ -47,18 +68,20 @@ export function createCreationService({core,notes,beforeReplace}){
   }
   fail('INVALID_CREATION_SOURCE');
  }
- function targetDraft(e,target){
+ function targetDraft(e,target,routeId){
   keys(target,['objectId','branchId','revisionId','expectedDraftVersion'],['objectId','branchId','revisionId','expectedDraftVersion']);id(target.objectId);id(target.branchId);if(target.revisionId!==null)id(target.revisionId);if(!Number.isSafeInteger(target.expectedDraftVersion)||target.expectedDraftVersion<0)fail('INVALID_CREATION_SOURCE');
+  if(routeId!==undefined&&!storyQuery(e,'storyHistory',{routeId,objectId:target.objectId,offset:0,limit:1}).directions.some(d=>d.branchId===target.branchId))fail('STORY_PLAN_TARGET_MISMATCH');
   const d=core.queryForMember({projectId:e.projectId,type:'workspaceDocument',branchId:e.branchId,objectId:target.objectId},e.session),direction=d.directions.find(x=>x.branchId===target.branchId);
   if(!['intent','reference'].includes(d.document.purpose)||query(e,'documentTrashIds').includes(target.objectId))fail('CREATION_TARGET_UNAVAILABLE');
   if(!direction||direction.head!==target.revisionId||(direction.draft?.version??0)!==target.expectedDraftVersion||direction.draft&&direction.draft.baseRevisionId!==target.revisionId)fail('CREATION_TARGET_CHANGED');
   const revision=target.revisionId?query(e,'revision',{revisionId:target.revisionId}):null;return {text:direction.draft?.text??revision?.content.text??'',inputs:rawInputs(direction.draft?.inputs??revision?.inputs??[])};
  }
  async function previewTransfer(e,p){
-  const value=await preview(e,p.source);if(!p.target)return value;const base=targetDraft(e,p.target),prefix=base.text+(base.text?'\n\n':'');
+  const value=await preview(e,p.source);if(!p.target)return value;const base=targetDraft(e,p.target,p.routeId),prefix=base.text+(base.text?'\n\n':'');
   return {text:prefix+value.text,source:{kind:'collection',entries:(value.source.kind==='collection'?value.source.entries:[{source:value.source,targetStart:0,targetLength:Array.from(value.text).length}]).map(x=>({...x,targetStart:x.targetStart+Array.from(prefix).length}))},inputs:base.inputs};
  }
- function read(e,planId){
+ function read(e,planId,routeId){
+  planRoute(e,planId,routeId);
   const p=query(e,'creationPlan',{planId});if(p.branchId!==e.branchId)fail('CREATION_SCOPE_MISMATCH');
   const impacted=creationAffected(p,revisionId=>query(e,'revision',{revisionId})),docs=new Map(),activations=query(e,'projectControl').authorizations.filter(a=>a.payload.creation&&p.versions.some(v=>v.id===a.payload.creation.planVersionId)),executions=p.executions.map(x=>({...x,run:query(e,'executionRun',{runId:x.run_id})}));
   const usage=activations.map(a=>{const attempts=executions.filter(x=>x.authorization_id===a.id).flatMap(x=>x.run.workItems.flatMap(w=>w.attempts)).filter(a=>a.runtime);return {authorizationId:a.id,maxCalls:a.payload.limits.maxCalls,used:attempts.length,unknown:attempts.filter(a=>['unknown','cancel_requested'].includes(a.runtime.status)).length};});
@@ -71,44 +94,55 @@ export function createCreationService({core,notes,beforeReplace}){
  }
  async function invoke(method,p,e){
   if(p?.projectId!==e.projectId)fail('PROJECT_NOT_ALLOWED');core.queryForMember({projectId:e.projectId,type:'project'},e.session);
-  if(method==='listCreationPlans'){keys(p,['projectId'],['projectId']);return query(e,'creationPlans',{branchId:e.branchId});}
-  if(method==='readScreenplayOutput'){keys(p,['projectId','planId','planVersionId','bindingIds'],['projectId','planId']);const {projectId,...input}=p,result=readScreenplayOutput({core,entry:e,...input});if(p.planVersionId!==undefined||p.bindingIds!==undefined)return result;const current=read(e,p.planId);return {...result,issues:current.issues,delivery:current.delivery,complete:current.delivery.ready};}
-  if(method==='readScreenplaySource'){keys(p,['projectId','planId','bindingId','reference','range'],['projectId','planId','bindingId','reference']);const {projectId,...input}=p;return readScreenplaySource({core,entry:e,...input});}
-  if(method==='readCreationOperation'){keys(p,['projectId','commandId'],['projectId','commandId']);const r=query(e,'creationRequest',{commandId:p.commandId});if(r&&r.actorId!==e.actorId)fail('CREATION_REQUEST_NOT_ALLOWED');const request=r?.intent.request??r?.intent,ids=new Set(['plan','document','version','transfer','direction','binding','authorization','basis-summary',...Array.from({length:40},(_,i)=>['outline','script','draft','check','recheck','summary','continuity'].map(role=>String(i+1)+'-'+role)).flat()].map(part=>creatorCommandId(p.commandId,part)));let after=0,steps=[];for(;;){const events=query(e,'events',{after,limit:200});steps.push(...events.filter(x=>ids.has(x.commandId)).map(x=>({type:x.type,result:x.result})));if(events.length<200)break;after=events.at(-1).sequence;}return {recorded:!!r,requestId:p.commandId,title:request?.title??null,createdDocuments:steps.filter(s=>s.type==='createDocument').length,savedPlan:steps.find(s=>s.type==='saveCreationPlan')?.result??null,savedBinding:steps.find(s=>s.type==='bindCreationResult')?.result??null,authorized:steps.some(s=>s.type==='authorizeProduction'),canForget:!r&&steps.length===0};}
-  if(method==='readCreationPlan'){keys(p,['projectId','planId'],['projectId','planId']);return read(e,p.planId);}
-  if(method==='previewCreationSource'){allow(e,'edit');keys(p,['projectId','source','target'],['projectId','source']);const value=await previewTransfer(e,p);return {...value,previewHash:hash(canonical(value))};}
+  if(p.routeId!==undefined){id(p.routeId);storyQuery(e,'storyRoute',{routeId:p.routeId});}
+  if(method==='listCreationPlans'){keys(p,['projectId','routeId'],['projectId']);const route=p.routeId!==undefined?storyQuery(e,'storyRoute',{routeId:p.routeId}):null;return query(e,'creationPlans',{branchId:e.branchId}).filter(plan=>{const link=storyQuery(e,'storyPlan',{planId:plan.planId});return route?link?link.routeId===route.routeId:route.isDefault:!link||storyQuery(e,'storyRoute',{routeId:link.routeId}).isDefault;});}
+  if(method==='readScreenplayOutput'){keys(p,['projectId','routeId','planId','planVersionId','bindingIds'],['projectId','planId']);planRoute(e,p.planId,p.routeId);const {projectId,routeId,...input}=p,result=readScreenplayOutput({core,entry:e,...input});if(p.planVersionId!==undefined||p.bindingIds!==undefined)return result;const current=read(e,p.planId,p.routeId);return {...result,issues:current.issues,delivery:current.delivery,complete:current.delivery.ready};}
+  if(method==='readScreenplaySource'){keys(p,['projectId','routeId','planId','bindingId','reference','range'],['projectId','planId','bindingId','reference']);planRoute(e,p.planId,p.routeId);const {projectId,routeId,...input}=p;return readScreenplaySource({core,entry:e,...input});}
+  if(method==='readCreationOperation'){keys(p,['projectId','routeId','commandId'],['projectId','commandId']);const r=query(e,'creationRequest',{commandId:p.commandId});if(r&&r.actorId!==e.actorId)fail('CREATION_REQUEST_NOT_ALLOWED');const request=r?.intent.request??r?.intent;if(r&&request.routeId!==p.routeId&&(request.routeId!==undefined?(p.routeId!==undefined||!storyQuery(e,'storyRoute',{routeId:request.routeId}).isDefault):(p.routeId!==undefined&&!storyQuery(e,'storyRoute',{routeId:p.routeId}).isDefault)))fail('STORY_PLAN_MISMATCH');const parts=['plan','document','version','transfer','direction','binding','authorization','basis-summary',...Array.from({length:40},(_,i)=>['outline','script','draft','check','recheck','summary','continuity'].map(role=>String(i+1)+'-'+role)).flat()],ids=new Set(parts.flatMap(part=>[creatorCommandId(p.commandId,part),creatorCommandId(p.commandId,'story-'+part),creatorCommandId(p.commandId,'story-document-'+part)]));let after=0,steps=[];for(;;){const events=query(e,'events',{after,limit:200});steps.push(...events.filter(x=>ids.has(x.commandId)).map(x=>({type:x.type,result:x.result})));if(events.length<200)break;after=events.at(-1).sequence;}return {recorded:!!r,requestId:p.commandId,title:request?.title??null,createdDocuments:steps.filter(s=>['createDocument','createStoryDocument'].includes(s.type)).length,savedPlan:steps.find(s=>s.type==='saveCreationPlan')?.result??null,savedBinding:steps.find(s=>s.type==='bindCreationResult')?.result??null,authorized:steps.some(s=>s.type==='authorizeProduction'),canForget:!r&&steps.length===0};}
+  if(method==='readCreationPlan'){keys(p,['projectId','routeId','planId'],['projectId','planId']);return read(e,p.planId,p.routeId);}
+  if(method==='previewCreationSource'){allow(e,'edit');keys(p,['projectId','routeId','source','target'],['projectId','source']);const value=await previewTransfer(e,p);return {...value,previewHash:hash(canonical(value))};}
   if(method==='transferCreationSource'){
-   allow(e,'createWriting');allow(e,'edit');keys(p,['projectId','commandId','source','previewHash','name','purpose','episodeId','target'],['projectId','commandId','source','previewHash','name','purpose','episodeId']);id(p.commandId);name(p.name);const original=journal(e,p);
+   allow(e,'createWriting');allow(e,'edit');keys(p,['projectId','routeId','commandId','source','previewHash','name','purpose','episodeId','target'],['projectId','commandId','source','previewHash','name','purpose','episodeId']);id(p.commandId);name(p.name);const original=journal(e,p);
    const transferredId=creatorCommandId(p.commandId,'transfer');let after=0;for(;;){const events=query(e,'events',{after,limit:200}),found=events.find(x=>x.commandId===transferredId);if(found)return found.result;if(events.length<200)break;after=events.at(-1).sequence;}
    const captured=original?.intent.capture??await previewTransfer(e,p);if(hash(canonical(captured))!==p.previewHash)fail('CREATION_SOURCE_CHANGED');
    // Complete intent is frozen before child writes; each completed child keeps
    // its receipt. A partial transfer never changes request identity or content.
-   const key=part=>creatorCommandId(p.commandId,part);if(p.target&&!resultFor(e,key('draft')))targetDraft(e,p.target);
-   begin(e,p,captured);const document=p.target??core.executeHumanOrganization(command(e,'createDocument',{name:p.name,purpose:p.purpose,episodeId:p.episodeId},key('document')),e.session),branchId=p.target?.branchId??e.branchId,draftVersion=p.target?.expectedDraftVersion??0;
-   edit(e,'saveDraft',{homeBranchId:e.branchId,branchId,objectId:document.objectId,baseRevisionId:p.target?.revisionId??null,expectedDraftVersion:draftVersion,text:captured.text,inputs:captured.inputs??[]},key('draft'));
-   const retained=edit(e,'saveDraftVersion',{homeBranchId:e.branchId,branchId,objectId:document.objectId,expectedDraftVersion:draftVersion+1},key('version'));
+   const key=part=>creatorCommandId(p.commandId,part);if(p.target&&!resultFor(e,key('draft')))targetDraft(e,p.target,p.routeId);
+   begin(e,p,captured);const document=p.target??(p.routeId!==undefined?storyStep(e,p,'document',()=>({type:'createStoryDocument',payload:{name:p.name,purpose:p.purpose,episodeId:p.episodeId}})):core.executeHumanOrganization(command(e,'createDocument',{name:p.name,purpose:p.purpose,episodeId:p.episodeId},key('document')),e.session)),branchId=p.target?.branchId??(p.routeId!==undefined?storyDirection(e,p,{id:'transfer',objectId:document.objectId}):e.branchId);
+   let retained;
+   if(p.routeId!==undefined){
+    const saved=storyStep(e,p,'draft',()=>{const direction=core.queryForMember({projectId:e.projectId,type:'workspaceDocument',branchId:e.branchId,objectId:document.objectId},e.session).directions.find(d=>d.branchId===branchId);if(!direction||direction.head!==(p.target?.revisionId??null))fail('CREATION_TARGET_CHANGED');return {type:'saveDraft',payload:{homeBranchId:e.branchId,branchId,objectId:document.objectId,baseRevisionId:p.target?.revisionId??null,expectedDraftVersion:p.target?.expectedDraftVersion??direction.draft?.version??0,text:captured.text,inputs:captured.inputs??[]}};},false);
+    retained=storyStep(e,p,'version',()=>({type:'saveDraftVersion',payload:{homeBranchId:e.branchId,branchId,objectId:document.objectId,expectedDraftVersion:saved.version}}),false);
+   }else{
+    const draftVersion=p.target?.expectedDraftVersion??0;edit(e,'saveDraft',{homeBranchId:e.branchId,branchId,objectId:document.objectId,baseRevisionId:p.target?.revisionId??null,expectedDraftVersion:draftVersion,text:captured.text,inputs:captured.inputs??[]},key('draft'));
+    retained=edit(e,'saveDraftVersion',{homeBranchId:e.branchId,branchId,objectId:document.objectId,expectedDraftVersion:draftVersion+1},key('version'));
+   }
    return edit(e,'recordCreationTransfer',{revisionId:retained.revisionId,source:captured.source},transferredId);
   }
   if(method==='organizeCreation'){
-   allow(e,'createWriting');allow(e,'edit');const fields=['projectId','commandId','title','instruction','basis','episodeIds','output','existing'];keys(p,[...fields,'continuity'],fields);if(p.continuity!==undefined&&(p.continuity!=='continuity/v1'||p.output!=='script'))fail('INVALID_CREATION_PLAN');id(p.commandId);name(p.title);if(typeof p.instruction!=='string'||!p.instruction.trim()||Buffer.byteLength(p.instruction)>8192||!['outline','script'].includes(p.output))fail('INVALID_CREATION_PLAN');
+   allow(e,'createWriting');allow(e,'edit');const fields=['projectId','commandId','title','instruction','basis','episodeIds','output','existing'];keys(p,[...fields,'continuity','routeId'],fields);if(p.continuity!==undefined&&(p.continuity!=='continuity/v1'||p.output!=='script'))fail('INVALID_CREATION_PLAN');id(p.commandId);name(p.title);if(typeof p.instruction!=='string'||!p.instruction.trim()||Buffer.byteLength(p.instruction)>8192||!['outline','script'].includes(p.output))fail('INVALID_CREATION_PLAN');
    journal(e,p);exactRevision(e,p.basis);if(!Array.isArray(p.episodeIds)||p.episodeIds.length>40||new Set(p.episodeIds).size!==p.episodeIds.length||!Array.isArray(p.existing))fail('INVALID_CREATION_PLAN');for(const episodeId of p.episodeIds)query(e,'episode',{objectId:episodeId});
    const scopes=p.episodeIds.length?p.episodeIds:[null],slots=new Set();if(p.continuity&&scopes.length*7+2>100)fail('CREATION_TARGET_LIMIT');for(const x of p.existing){keys(x,['episodeId','role','objectId','revisionId','branchId'],['episodeId','role','objectId','revisionId','branchId']);if(!scopes.includes(x.episodeId)||!['outline','script'].includes(x.role))fail('CREATION_SCOPE_MISMATCH');exactRevision(e,{objectId:x.objectId,revisionId:x.revisionId,branchId:x.branchId});const doc=query(e,'document',{objectId:x.objectId});if(doc.episodeId!==x.episodeId)fail('CREATION_SCOPE_MISMATCH');const slot=canonical([x.episodeId,x.role]);if(slots.has(slot))fail('AMBIGUOUS_CREATION_TARGET');slots.add(slot);}
    begin(e,p);const key=part=>creatorCommandId(p.commandId,part),initialTargets=[{id:'basis',objectId:p.basis.objectId,branchId:p.basis.branchId,episodeId:query(e,'document',{objectId:p.basis.objectId}).episodeId,role:'basis',dependsOn:[],output:false,instruction:'使用创作者明确选择的准确依据。'}],initialSelected=[{targetId:'basis',...p.basis}];let targets=initialTargets,selected=initialSelected,previous=null;
-   if(p.continuity){({targets,selected}=organizeContinuity({p,scopes,basisTarget:initialTargets[0],create:(slot,name,purpose,episodeId)=>core.executeHumanOrganization(command(e,'createDocument',{name,purpose,episodeId},key(slot)),e.session).objectId,episodeName:episodeId=>episodeId?query(e,'episode',{objectId:episodeId}).name:'本片'}));}
+   if(p.routeId!==undefined)edit(e,'linkStoryPlan',{homeBranchId:e.branchId,routeId:p.routeId,planId:key('plan'),kind:'arrangement',threadId:null},key('story-plan'));
+   const create=(slot,name,purpose,episodeId)=>p.routeId!==undefined?storyStep(e,p,'document-'+slot,()=>({type:'createStoryDocument',payload:{name,purpose,episodeId}})).objectId:core.executeHumanOrganization(command(e,'createDocument',{name,purpose,episodeId},key(slot)),e.session).objectId;
+   if(p.continuity){({targets,selected}=organizeContinuity({p,scopes,basisTarget:initialTargets[0],create,episodeName:episodeId=>episodeId?query(e,'episode',{objectId:episodeId}).name:'本片'}));}
    else
    for(const [i,episodeId] of scopes.entries()){
     const label=episodeId?query(e,'episode',{objectId:episodeId}).name:'本片';let outline=null;
     for(const role of p.output==='outline'?['outline']:['outline','script']){
-     const slot=String(i+1)+'-'+role,existing=p.existing.find(x=>x.episodeId===episodeId&&x.role===role),objectId=existing?.objectId??core.executeHumanOrganization(command(e,'createDocument',{name:label+' · '+(role==='outline'?(episodeId?'分集大纲':'大纲'):'剧本'),purpose:role,episodeId},key(slot)),e.session).objectId;
+     const slot=String(i+1)+'-'+role,existing=p.existing.find(x=>x.episodeId===episodeId&&x.role===role),objectId=existing?.objectId??create(slot,label+' · '+(role==='outline'?(episodeId?'分集大纲':'大纲'):'剧本'),role,episodeId);
      const dependsOn=[role==='script'?outline:'basis',...(previous?[previous]:[])];targets.push({id:slot,objectId,branchId:existing?.branchId??e.branchId,episodeId,role,dependsOn:[...new Set(dependsOn)],output:role===p.output,instruction:p.instruction+'\n本项交付：'+label+'的'+(role==='outline'?'完整大纲':'完整剧本')+'。忠实于明确依据与相邻成果；歧义保留说明，不代签人工认可。'});if(existing)selected.push({targetId:slot,...existing});if(role==='outline')outline=slot;else previous=slot;
     }
    }
-   const saved=edit(e,'saveCreationPlan',{planId:key('plan'),branchId:e.branchId,expectedPlanVersion:0,title:p.title,instruction:p.instruction,targets},key('plan'));
+   if(p.routeId!==undefined)targets=targets.map(target=>target.role==='basis'?target:{...target,branchId:storyDirection(e,p,target,selected.find(x=>x.targetId===target.id))});
+   const payload={planId:key('plan'),branchId:e.branchId,expectedPlanVersion:0,title:p.title,instruction:p.instruction,targets},saved=p.routeId!==undefined?storyStep(e,p,'plan',()=>({type:'saveCreationPlan',payload}),false):edit(e,'saveCreationPlan',payload,key('plan'));
    for(const x of selected)edit(e,'bindCreationResult',{planId:saved.planId,expectedPlanVersion:1,targetId:x.targetId,revisionId:x.revisionId,origin:'human',reason:x.targetId==='basis'?'创作者明确选择本次依据':'明确复用已有稿，跳过生成',authorizationId:null,candidateId:null,replaces:null},key('bind-'+x.targetId));
    return {planId:saved.planId,planVersionId:saved.planVersionId};
   }
   if(method==='attachCreationResult'){
-   allow(e,'edit');const fields=['projectId','commandId','planId','expectedPlanVersion','targetId','reference'];keys(p,fields,fields);const request=journal(e,p),completed=resultFor(e,creatorCommandId(p.commandId,'binding'));if(completed)return completed;const original=read(e,p.planId),t=original.targets.find(t=>t.id===p.targetId);if(!t||t.objectId!==p.reference.objectId)fail('CREATION_SCOPE_MISMATCH');exactRevision(e,p.reference);
+   allow(e,'edit');const fields=['projectId','commandId','planId','expectedPlanVersion','targetId','reference'];keys(p,[...fields,'routeId'],fields);const route=planRoute(e,p.planId,p.routeId),request=journal(e,p),completed=resultFor(e,creatorCommandId(p.commandId,'binding'));if(completed)return completed;const original=read(e,p.planId,p.routeId),t=original.targets.find(t=>t.id===p.targetId);if(!t||t.objectId!==p.reference.objectId)fail('CREATION_SCOPE_MISMATCH');exactRevision(e,p.reference);
+   if(route&&t.role!=='basis'&&!storyQuery(e,'storyHistory',{routeId:route.routeId,objectId:t.objectId,offset:0,limit:1}).directions.some(d=>d.branchId===p.reference.branchId))fail('STORY_PLAN_TARGET_MISMATCH');
    let capture=request?.intent.capture;
    if(!capture){
     const frozen=original.versions.find(v=>v.version===p.expectedPlanVersion);if(!frozen||!request&&original.version!==p.expectedPlanVersion)fail('CREATION_PLAN_CONFLICT');
@@ -121,12 +155,12 @@ export function createCreationService({core,notes,beforeReplace}){
    }
    const recordedDirection=resultFor(e,creatorCommandId(p.commandId,'direction')),version=recordedDirection?.version??p.expectedPlanVersion,previous=original.bindings.filter(b=>b.targetId===t.id).at(-1);
    if((previous?.bindingId??null)!==capture.replaces)fail('CREATION_BINDING_CONFLICT');if(original.version!==version)fail('CREATION_PLAN_CONFLICT');
-   await beforeReplace?.(e,p.planId,t.id,p.commandId);
+   await beforeReplace?.(e,p.planId,t.id,p.commandId,p.routeId);
    let bindingVersion=version;if(capture.direction){const saved=edit(e,'saveCreationPlan',capture.direction,creatorCommandId(p.commandId,'direction'));bindingVersion=saved.version;}
    return edit(e,'bindCreationResult',{planId:p.planId,expectedPlanVersion:bindingVersion,targetId:t.id,revisionId:p.reference.revisionId,origin:'human',reason:'创作者明确挂接保存稿作为本次成果',authorizationId:null,candidateId:null,replaces:capture.replaces},creatorCommandId(p.commandId,'binding'));
   }
   if(method==='answerCreationIssue'){
-   allow(e,'edit');const fields=['projectId','commandId','planId','issueId','action','text','revisionId','recheckId'];keys(p,fields,fields);const plan=read(e,p.planId);if(!plan.issues.some(i=>i.issueId===p.issueId))fail('CREATION_ISSUE_NOT_FOUND');const {projectId,commandId,planId,...payload}=p;return edit(e,method,payload,commandId);
+   allow(e,'edit');const fields=['projectId','commandId','planId','issueId','action','text','revisionId','recheckId'];keys(p,[...fields,'routeId'],fields);const plan=read(e,p.planId,p.routeId);if(!plan.issues.some(i=>i.issueId===p.issueId))fail('CREATION_ISSUE_NOT_FOUND');const {projectId,routeId,commandId,planId,...payload}=p;return edit(e,method,payload,commandId);
   }
   fail('NOT_FOUND');
  }
