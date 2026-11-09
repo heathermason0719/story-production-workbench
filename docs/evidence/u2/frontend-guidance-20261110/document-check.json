@@ -1,0 +1,116 @@
+{
+  "baseline": "51dfa41bab5138eb053599ac50992e616ac756aa",
+  "tracked_changed": [
+    "AGENTS.md",
+    "README.md",
+    "docs/CURRENT.md",
+    "docs/DECISIONS.md",
+    "docs/PROJECT.md",
+    "docs/delivery.md",
+    "docs/domain.md",
+    "docs/evidence/README.md",
+    "docs/product-design.md",
+    "docs/superpowers/plans/2026-10-31-frontend-interaction-alignment.md"
+  ],
+  "new_files": [
+    "docs/evidence/u2/frontend-guidance-20261110/README.md",
+    "docs/evidence/u2/frontend-guidance-20261110/document-check.json",
+    "docs/evidence/u2/frontend-guidance-20261110/historical-accepted-plan.md",
+    "docs/evidence/u2/frontend-guidance-20261110/historical-map-brief.md"
+  ],
+  "new_active_local_links": [
+    {
+      "file": "AGENTS.md",
+      "link": "docs/CURRENT.md",
+      "pass": true
+    },
+    {
+      "file": "AGENTS.md",
+      "link": "docs/delivery.md#旧验收与历史计划的处理",
+      "pass": true
+    },
+    {
+      "file": "AGENTS.md",
+      "link": "docs/PROJECT.md#当前前端目标与约束",
+      "pass": true
+    },
+    {
+      "file": "AGENTS.md",
+      "link": "docs/delivery.md#前端指导校准与后续体验验收",
+      "pass": true
+    },
+    {
+      "file": "README.md",
+      "link": "docs/PROJECT.md#当前前端目标与约束",
+      "pass": true
+    },
+    {
+      "file": "docs/CURRENT.md",
+      "link": "delivery.md#前端指导校准与后续体验验收",
+      "pass": true
+    },
+    {
+      "file": "docs/CURRENT.md",
+      "link": "evidence/u2/frontend-guidance-20261110/README.md",
+      "pass": true
+    },
+    {
+      "file": "docs/DECISIONS.md",
+      "link": "delivery.md#前端指导校准与后续体验验收",
+      "pass": true
+    },
+    {
+      "file": "docs/PROJECT.md",
+      "link": "delivery.md#前端指导校准与后续体验验收",
+      "pass": true
+    },
+    {
+      "file": "docs/PROJECT.md",
+      "link": "DECISIONS.md#a34-创作任务驱动的前端与历史指导隔离",
+      "pass": true
+    },
+    {
+      "file": "docs/delivery.md",
+      "link": "evidence/u2/frontend-guidance-20261110/README.md",
+      "pass": true
+    },
+    {
+      "file": "docs/evidence/README.md",
+      "link": "u2/frontend-guidance-20261110/README.md",
+      "pass": true
+    },
+    {
+      "file": "docs/product-design.md",
+      "link": "PROJECT.md#当前前端目标与约束",
+      "pass": true
+    },
+    {
+      "file": "docs/superpowers/plans/2026-10-31-frontend-interaction-alignment.md",
+      "link": "../../delivery.md#前端指导校准与后续体验验收",
+      "pass": true
+    },
+    {
+      "file": "docs/evidence/u2/frontend-guidance-20261110/README.md",
+      "link": "historical-accepted-plan.md",
+      "pass": true
+    },
+    {
+      "file": "docs/evidence/u2/frontend-guidance-20261110/README.md",
+      "link": "historical-map-brief.md",
+      "pass": true
+    },
+    {
+      "file": "docs/evidence/u2/frontend-guidance-20261110/README.md",
+      "link": "document-check.json",
+      "pass": true
+    }
+  ],
+  "new_link_failures": [],
+  "historical_links_checked_as_current_navigation": false,
+  "product_and_behavior_tests_unchanged": true,
+  "original_evidence_sha256": {
+    "accepted-plan.md": "7da3bd0e0bea5fec9a1d03ee323f66036d77f5c70887526d9cf131cfefd39847",
+    "map-brief.md": "982ed5ffe398cce877f1be1a65970cd62b79c206b0bd97a395ac17ca264eb466"
+  },
+  "limitations": "Documentation check only; no product execution or UX completion claim."
+}
