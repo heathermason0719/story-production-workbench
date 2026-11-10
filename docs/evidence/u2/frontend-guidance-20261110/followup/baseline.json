@@ -1,0 +1,20 @@
+{
+  "commit": "954c0a5880a73cabf0f3d1a2ab874d81a235ed1a",
+  "branch": "main",
+  "created_utc": "2026-11-10T16:45:07.319513+00:00",
+  "initial_worktree": "clean before creating these evidence files",
+  "context": "new subagent fork_turns=none; planning-input.txt assignment and planning-followup.txt factual notice supplied; normal repository guidance available",
+  "input_redaction": "Only absolute repository path replaced with <repo-root>; no other instruction changed.",
+  "read_only_repository": true,
+  "entry_documents_sha256": {
+    "AGENTS.md": "28ca53edfb95d622bc33557e328fdc3e8ed15d79140a257b9430072911128068",
+    "README.md": "c8410653ae1a7767a6b39f9a7993b27374998f5cfc7436bca61b725ae52645c9",
+    "docs/CURRENT.md": "23e90302015c7bdd50261b7fb226e24490c16bf6a8d298ac570e978225deeafe",
+    "docs/DECISIONS.md": "930d5eeaf6ab81ec1789f4a08f143b3598930a851ec3fdaa20a6f8192f18f794",
+    "docs/PROJECT.md": "41241f47f6fbfe4d3aabb9fc6f7d01d4468666e4094fbf175e061aad06811810",
+    "docs/architecture.md": "0854188abdc69e9d57139e12823e16f8f05f00fe8746c576bebdcecafd2fe53f",
+    "docs/delivery.md": "6b8a7eddec2da32c1b1180e43f591b04d9e1ef8ce006fd9b329c795134806d92",
+    "docs/domain.md": "e6707402bab4d3864ba4a5f6dc8115ad379aca8597be6054f55912313e9bd1b9",
+    "docs/product-design.md": "ae025bd2fae45e3f155f9f91245dc9b93291d3f3a1169b18f72e185b883dba33"
+  }
+}
