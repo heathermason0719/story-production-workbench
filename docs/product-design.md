@@ -70,7 +70,7 @@ U1 当时优先复用 W 的实际布局、视觉样式和交互；此项记录�
 | 比较与试听 | 同一准确需求的图片、视频、声音候选可预览/试听与并排比较，显示可读来源、版本、所用方案和当前选用；旧方案素材可回看，不暗换成最新候选 |
 | 本次选用与独立认可 | 人工选择或授权自动选择只表示本次后继使用，标为待审阅；人的批准、正式采用另行操作。不能因未点采用卡住获准的新自动模式，也不能将自动结果显示为人已认可 |
 | 局部重做与接手 | 只重做所选镜头/需求，旧素材、其他镜头与人工修改保留；停止阻止新提交，已发出的实际结果如实核对。未知结果先核对原请求，不让重复点击造成第二次消费 |
-| 返回、错误与日志 | 作品/集/镜头和编辑位置保留；普通错误说明原因和可行下一步，取消是正常返回。加载与提示使用已有稳定运行区，不在顶部增加空白槽或挤压中心区；工程日志独立脱敏，日常界面不露哈希、内部枚举或JSON |
+| 返回、错误与日志 | 作品/集/镜头和编辑位置保留；普通错误说明原因和可行下一步，取消是正常返回。加载与提示需要稳定、可发现的承载位置，不要求保留旧运行区，不在顶部增加空白槽或挤压中心区；工程日志独立脱敏，日常界面不露哈希、内部枚举或JSON |
 
 真实生成需当前受信宿主配置与本次明确调用许可；本轮工程实现和合成验收不替用户配置密钥或启动云端请求。OpenAI图像沿同一媒体契约接入，不另造供应商路由或任务库，赠送额度资格/期限不由本轮推定。当前阶段向P5交准确材料；程序化影片、FCPX、FCFE/尾帧链与更多供应商仍按既定后续合同推进。
 
@@ -78,7 +78,7 @@ U1 当时优先复用 W 的实际布局、视觉样式和交互；此项记录�
 
 侧栏切稿先保存当前缓冲；新稿读取期间保留原正文和文件树，暂停旧稿输入，读完后一次替换。快速连点以最后一次选择为准；旧请求不得覆盖新稿，中文输入法组合中不切换，失败保留原稿并允许重试。助手资料全文按需读取，不为每次切稿重读整个作品的全部正文。
 
-加载、保存和失败通知并入底部既有“运行记录”同一行，不单独预留空白条；工作台尚未打开时借用现有顶栏。出现或消失不能挤动正文、侧栏或助手。长错误可完整阅读和操作，不自动快速消失；成功重试应明确替换对应的旧失败提示，保留选区、焦点和滚动。
+加载、保存和失败通知应就近、稳定、可发现，不要求保留底部旧“运行记录”栏或固定使用顶栏；这些是原实现的位置，不是新布局约束。具体承载位置随下一阶段页面布局确定，不单独预留无内容空白条，出现或消失不能挤动正文、侧栏或助手。长错误可完整阅读和操作，不自动快速消失；成功重试应明确替换对应的旧失败提示，保留选区、焦点和滚动。
 
 当前“移到回收站”与“回收站／恢复”集中在作品文件管理，地图没有回收主操作。确认明确作用于整篇文稿及引用它的全部路线。移出当前稿后保持分组展开，选中同组下一篇；末篇选前篇，组空后转到其他剩余稿件，全部为空才显示空状态。确认框显示准确稿名及对本次创作的影响，保留全部正文、草稿和版本，无永久删除。引用回收稿的安排明确说明先恢复才能继续；恢复不自动开始写作。已在回收站的准确旧链接仍可阅读，恢复后才可编辑。
 
@@ -160,11 +160,11 @@ U1 当时优先复用 W 的实际布局、视觉样式和交互；此项记录�
 | 功能与参考覆盖 | 主仓现存源码 / 接口依据 | 当前边界与接入位置 |
 |---|---|---|
 | 作品选择、新建、原创/改编、项目隔离（W01；V05、V06） | [application](../src/workspace-application.mjs)：`listProjects/createProject/createDocument/createEpisode`；[provisioning](../src/project-provisioning.mjs) | 已接入`/write`。U1读作品与可选集，U2接新建；原创/改编组织资料，不建两套存储或自动猜项目 |
-| 模块页签、资料树、常驻助手、可调分栏（W03、W13；V26） | [navigation](../src/workspace-navigation.mjs)：`/api/navigation`；[writing adapter](../web/writing-api.js)、[原界面](../web/writing.js) | U1已有`/studio`常驻壳和只读正文，使用同一真实目录/位置投影；制作不是另一套作品入口 |
+| 模块导航、资料树、可收起助手、可调分栏（参考W03、W13；V26） | [navigation](../src/workspace-navigation.mjs)：`/api/navigation`；[writing adapter](../web/writing-api.js)、[原界面](../web/writing.js) | `/studio`已接同一真实目录/位置投影及正文编辑，助手按需展开并保留会话上下文；U1常驻三栏只是历史接入形态，制作不是另一套作品入口 |
 | 上传、资料/共享文档、旧格式桥接与增量导入（W02、W03、W16、W17；V01、V02、V03、V04） | [imports](../src/imports.mjs)、[legacy-parser](../src/legacy-parser.mjs)、[creation](../src/creation.mjs)、[文件转换](../web/document-files.js) | U2已接MD/TXT/基础DOCX预览导入与准确草稿/历史导出；P0c有显式UTF-8/已支持格式预演与收据。复杂Word/PDF、AI整理、旧视觉库/资产迁移及自由增量替换仍待建；不把基础转换扩称通用提取 |
 | 创意、设定总纲、分集大纲、剧本、分集阅读（W03、W06、W07） | [organization](../src/organization.mjs)、[application](../src/workspace-application.mjs)：`listDocuments/readReading/orderEpisode/organizeDocument` | 原助手内已接明确来源、工作安排、有界连续写作及来源化摘要/检查返修复查；工程/真人资格见CURRENT。多稿按本次计划选角色，不强制全局主剧本或固定总纲先行；页签不证明完整链已通 |
 | 正文编辑、版本阅读/差异、另写一版、版本备注/批注（W04、W05） | [drafts](../src/drafts.mjs)、[collaboration](../src/collaboration.mjs)、[writing](../web/writing.js)：`saveDraft/retainVersion/renameRevision/forkFromRevision/readDocument` | U2接已有草稿/历史/比较/冲突与同库v20版本命名/重命名；持久批注、归档与自动合并待建。供体current/文件版次不能替代准确Revision/Selection |
-| 主Agent指令、上下文选择、配置与模板（W11、W12、W13、W14、W20） | [writing-service](../src/writing-service.mjs)：`readWritingState/prepareWriting/startWriting/takeoverWriting/readWritingOutcome/recoverWriting`；[configuration](../src/writing-configuration.mjs)、[creator-bridge](../src/creator-bridge.mjs) | U2在常驻面板接已有受控写作与账号/模型选择，并按A27新增同库单助手连续讨论；人格/提示模板管理未产品化。保留Codex原生工具循环，不搬Claude/Gemini spawn、tmux或旧会话存储 |
+| 主Agent指令、上下文选择、配置与模板（W11、W12、W13、W14、W20） | [writing-service](../src/writing-service.mjs)：`readWritingState/prepareWriting/startWriting/takeoverWriting/readWritingOutcome/recoverWriting`；[configuration](../src/writing-configuration.mjs)、[creator-bridge](../src/creator-bridge.mjs) | 已在可收起助手中接入受控写作、账号/模型选择及A27同库连续讨论；能力与上下文保持不要求面板常显，具体表面随当前布局确认；人格/提示模板管理未产品化。保留Codex原生工具循环，不搬Claude/Gemini spawn、tmux或旧会话存储 |
 | AI评审、报告、多轮讨论/评审会、参考学习（W08、W09） | [W评审](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/review-engine.js)、[W讨论](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/deliberation-team.js)；主仓[候选](../src/candidates.mjs)与[人审](../src/review.mjs)仅为基础 | U2讨论与生成分离；当前可按明确工作安排执行准确检查、局部返修及复查，问题可回查原稿或人工保留待处理。固定多Agent会议、参考学习和CRR不作前置。AI意见不签人审，参考重复评审不冒称交叉质询 |
 | 自动流程、按集分段、运行反馈（W06、W07、W10、W19） | [execution](../src/execution.mjs)、[control](../src/control.mjs)、[navigation](../src/workspace-navigation.mjs)；W的[workflow](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/workflow-engine.js) | 当前由原助手及受信协调器组织有界计划，从简报/总纲到新分集大纲和对应剧本，准确交接并支持接手再委派。范围内可自动选用中间候选，人的认可独立；不能以前端循环或maxIterations代替此项 |
 | 剧本行/场、拆镜、原文覆盖、转换保真（W17、W18；V07） | [production-draft](../src/production-draft.mjs)、[production-service](../src/production-service.mjs)、[制作页](../web/studio-production.js)组合原Shot/AV；原`/api/av-browse`继续读取准确关系 | 统一制作页提供准确剧本/片段选择、场次镜头与声音、覆盖/改编、局部修改、历史及独立人审。人工稿与当前自动成果均可智能生成或本地整理，模型结果自动保存为可编辑方案；可只重做选中镜头，保留其他内容。动作人物与视听质量仍需创作者核对。P4新模式已连接准确获准、尚未人审的制作输入；实际媒体使用原候选及内容库，不以文字或JSON冒充媒体 |
@@ -177,7 +177,7 @@ U1 当时优先复用 W 的实际布局、视觉样式和交互；此项记录�
 | 文本/项目包、媒体导出与后期交换（W15；V22、V24） | W [export-api](../../workbench-source-lab/screenwriter_workbench_v1.8.8/server/export-api.js)、V `app.js`导出入口；主仓[backup](../src/backup.mjs)、[EditPlan](../src/edit-plan.mjs) | 备份与文字下载已有；准确素材包、实际成片、FCPX可编辑时间线由P5分别交付，自动成果可直接审阅/下载，不须先补人审。ZIP/备份不冒充影片；参考Premiere插件仅设计稿 |
 | 解说短剧及额外拆镜路径（V23） | [V前端](../../workbench-source-lab/duanju-gen-enterprise/frontend/app.js)：`renderRecapEditor`；主仓[AV需求](../src/audiovisual.mjs) | 仅有基础，没有已接入的解说专用工作流；U后续按实际需要，不强制所有作品走解说模式 |
 | 独有：保存、批准、正式采用分离与准确影响 | [application](../src/workspace-application.mjs)：`prepareReview/answerReview/reviewOutcome`；[revisions](../src/revisions.mjs) | U2保留可信人审及旧输入明确处理；锁定/回退Core已有但完整新UI另接。候选不覆盖成员草稿；批准或AI评分不自动采用 |
-| 独有：三媒介统一审阅、准确新用途复用 | [materials](../src/workspace-materials.mjs)：`/api/material-state`；[media-reuse](../src/media-reuse.mjs) | 现有`/materials`、`/reuse`可用，U后续内嵌；受信源包复用不等于任意跨项目素材目录或跨方案自由混装 |
+| 独有：三媒介统一审阅、准确新用途复用 | [materials](../src/workspace-materials.mjs)：`/api/material-state`；[media-reuse](../src/media-reuse.mjs) | 原`/studio`素材面已接三媒介预览/比较、准确选用与独立人审，制作面承接受限可信复用；旧`/materials`、`/reuse`兼容入口保留，不再把这组已接能力统称为待内嵌。任意跨项目素材目录或跨方案自由混装仍不支持，工程接入不替代真人/真实供应商验收 |
 | 独有：连续看片、声音装配与最小时间调整 | [workspace-edit](../src/workspace-edit.mjs)：`/api/edit-playback`；[edit-adjust](../src/edit-adjust.mjs)、[EditPlayer](../web/edit-player.js) | 现有`/edit`可用，U后续接同一计划；非专业多轨/NLE。原计划准确方案/镜头范围保持，跨方案局部返修后沿用素材须显式新用途合同 |
 | 独有：成员草稿/冲突、接管/重委派、重开恢复 | [collaboration](../src/collaboration.mjs)、[control](../src/control.mjs)、[backup](../src/backup.mjs)、[writer-host](../src/writer-host.mjs) | U1接身份/位置隔离与重入，U2接草稿/冲突/控制；本机权限非远程认证。已确认事实可恢复，未送达输入不称已保存；接管不保证远端取消 |
 | 待补：持久批注/返修事项、统一搜索、规模体验、创作监理 | [materials](../src/workspace-materials.mjs)的审阅结果、[organization](../src/organization.mjs)查询仅为基础；缺口见历史[A22～A24](#a1-成熟度口径) | 尚无完整产品合同与服务，不能用浏览器缓存或Run替代；U后续分别确定。跨媒介批量采用、长期协作/60集生产仍待验证 |
