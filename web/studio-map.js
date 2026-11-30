@@ -12,6 +12,30 @@ const refKey=ref=>ref?.kind==='draft'?'draft/'+ref.objectId+'/'+ref.branchId:'re
 const exactRef=ref=>ref?.objectId&&ref?.revisionId?{objectId:ref.objectId,revisionId:ref.revisionId}:null;
 const refsOf=value=>(value?.inputs??[]).filter(exactRef);
 
+const glyphs={
+  map:'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z M9 3v15m6-12v15',
+  pages:'M7 4h12v16H7z M4 7v15h12 M10 9h6m-6 4h6',
+  history:'M3 12h18 M7 12c5 0 3-7 9-7h4 M5 10v4m10-4v4',
+  branch:'M5 4v7c0 5 8 1 11 7 M5 11v9m8-2h6m-3-3v6',
+  edit:'M4 15l-1 6 6-2L20 8l-5-5z M13 5l5 5',
+  search:'M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
+  back:'M20 12H4m6-6-6 6 6 6',
+  locate:'M12 2v4m0 12v4M2 12h4m12 0h4 M19 12a7 7 0 1 1-14 0 7 7 0 0 1 14 0',
+};
+function svgTag(tag,attrs){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs))node.setAttribute(key,String(value));
+  return node;
+}
+function icon(name){
+  const svg=svgTag('svg',{class:'sm-icon',viewBox:'0 0 24 24','aria-hidden':'true'});
+  svg.append(svgTag('path',{d:glyphs[name]}));return svg;
+}
+function placeNode(node,box){
+  Object.assign(node.style,{left:box.x+'px',top:box.y+'px',width:box.w+'px',height:box.h+'px'});
+  return node;
+}
+
 export function storyDocumentPanel(document={}){
   if(['intent','reference'].includes(document.purpose))return 'creative';
   if(document.purpose==='outline')return document.episodeId?'episodes':'outline';
@@ -79,7 +103,7 @@ const errors={
 };
 
 export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},navigate,renderDocument,renderComparison,host=document.body,getDraft=()=>null,onOpen=()=>{},onReference,onReview,onClose=({restoreFocus,opener})=>{if(restoreFocus&&opener?.isConnected)opener.focus({preventScroll:true});}}){
-  let dialog=null,actionDialog=null,body=null,status=null,routeSelect=null,returnFocus=null,epoch=0,busy=false,reading=false,destroyed=false,scrollTimer=null,viewport=null,world=null,worldFrame=null,returnScroll=0;
+  let dialog=null,actionDialog=null,body=null,status=null,routeSelect=null,returnFocus=null,epoch=0,busy=false,reading=false,destroyed=false,scrollTimer=null,viewport=null,world=null,worldFrame=null,resizeObserver=null,returnScroll=0;
   let state=null,routes=[],route=null,history=null,reader=null,comparison=null,origin='',trail=[];
   const cache=new Map();
   const view=()=>getView?.();
@@ -109,7 +133,7 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
     return {objectId:value.objectId??null,level:['overview','history','read','compare'].includes(value.level)?value.level:'overview',offset:Math.max(0,Math.floor(number(value.offset)/PAGE_SIZE)*PAGE_SIZE),query:typeof value.query==='string'?value.query.slice(0,160):'',episodeId:typeof value.episodeId==='string'?value.episodeId:'all',processOpen:value.processOpen===true,readerRef:value.readerRef?.objectId&&(value.readerRef.revisionId||value.readerRef.branchId)?(value.readerRef.kind==='draft'?{kind:'draft',objectId:value.readerRef.objectId,branchId:value.readerRef.branchId}:{kind:'revision',objectId:value.readerRef.objectId,revisionId:value.readerRef.revisionId}):null,compareRefs:refs,canvas:Object.fromEntries(['overview','history'].map(k=>[k,{zoom:clamp(number(value.canvas?.[k]?.zoom,1),.65,1.5),left:Math.max(0,number(value.canvas?.[k]?.left)),top:Math.max(0,number(value.canvas?.[k]?.top))}]))};
   }
   function captureScroll(){if(viewport&&state?.canvas[state.level]){state.canvas[state.level].left=viewport.scrollLeft;state.canvas[state.level].top=viewport.scrollTop;}}
-  function clearCanvas(){clearTimeout(scrollTimer);viewport=null;world=null;worldFrame=null;}
+  function clearCanvas(){resizeObserver?.disconnect();resizeObserver=null;clearTimeout(scrollTimer);viewport=null;world=null;worldFrame=null;}
   function setStatus(text='',error=false){if(status){status.textContent=text;status.classList.toggle('sm-error',error);status.setAttribute('role',error?'alert':'status');}}
   function mapControls(){for(const n of dialog?.querySelectorAll('[data-mutation]')??[])n.disabled=n._mapDisabled||busy||reading;}
   function setBusy(value){busy=value;dialog?.setAttribute('aria-busy',String(value||reading));mapControls();if(actionDialog)for(const n of actionDialog.querySelectorAll('button,input,select'))n.disabled=value;}
@@ -152,21 +176,36 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
   }
   function renderShell(){
     const focused=dialog.contains(document.activeElement);
-    clearCanvas();dialog.replaceChildren();const header=el('header',null,{class:'sm-header'}),brand=el('div',null,{class:'sm-brand'});
-    if(trail.length)brand.append(btn('header-back','返回',back,{quiet:true}));
-    brand.append(el('h2','故事地图',{id:'studio-map-title',tabindex:'-1'}));
-    const controls=el('div',null,{class:'sm-header-actions'}),routeField=el('label',null,{class:'sm-route-field',for:'studio-map-route'});routeField.append(el('span','查看故事路线'));
-    routeSelect=el('select',null,{id:'studio-map-route','aria-label':'查看故事路线'});for(const r of routes)routeSelect.append(option(r.routeId,r.name+(r.routeId===activeRoute()?' · 正在写':'')));routeSelect.value=state.routeId??'';routeSelect.onchange=()=>browseRoute(routeSelect.value);routeField.append(routeSelect);
-    controls.append(routeField,btn('close','返回写作',dismiss,{primary:true,title:'返回写作（Esc）'}));header.append(brand,controls);
-    const toolbar=el('nav',null,{class:'sm-toolbar','aria-label':'故事地图视图'}),tabs=el('div',null,{class:'sm-tabs'});
-    for(const [level,label]of [['overview','故事稿件'],['history','稿件历程']]){const b=btn('tab-'+level,label,()=>level==='overview'?browseOverview():showHistory(state.objectId,0,{allRoutes:true,push:true}),{quiet:true,disabled:level==='history'&&!state.objectId});b.setAttribute('aria-current',state.level===level?'page':'false');tabs.append(b);}
-    const actions=el('div',null,{class:'sm-row'});actions.append(btn('new-route','另开一条故事',()=>nameForm('fork'),{disabled:!allowed()||!route,mutation:true}));
-    const manage=el('details',null,{class:'sm-manage'});manage.append(el('summary','整理故事'));
-    const menu=el('div',null,{class:'sm-menu'});menu.append(btn('rename-route','给故事改名',()=>nameForm('route'),{disabled:!allowed()||!route,mutation:true}));
-    menu.append(btn('refresh','重新读取',refresh,{quiet:true}));manage.append(menu);actions.append(manage);toolbar.append(tabs,actions);
-    body=el('div',null,{id:'studio-map-body',class:'sm-body', 'data-map-level':state.level});status=el('p','',{id:'studio-map-status',class:'sm-status',role:'status','aria-live':'polite'});
-    const footer=el('footer',null,{class:'sm-footer'});footer.append(el('span','回看与比较不会改变写作位置'),status);
-    dialog.append(header,toolbar,body,footer);
+    clearCanvas();
+    const rail=el('aside',null,{class:'sm-rail'}),brand=el('header',null,{class:'sm-brand'});
+    brand.append(icon('map'),el('h2','故事地图',{id:'studio-map-title',tabindex:'-1'}));
+    const tabs=el('nav',null,{class:'sm-tabs','aria-label':'故事地图视图'});
+    for(const [level,label,glyph] of [['overview','故事稿件','pages'],['history','稿件历程','history']]){
+      const b=btn('tab-'+level,label,()=>level==='overview'?browseOverview():showHistory(state.objectId,0,{allRoutes:true,push:true}),{quiet:true,disabled:level==='history'&&!state.objectId});
+      b.prepend(icon(glyph));b.setAttribute('aria-current',state.level===level?'page':'false');tabs.append(b);
+    }
+    const routesBox=el('div',null,{class:'sm-routes'});
+    const routeField=el('label','故事路线',{class:'sm-route-field',for:'studio-map-route'});
+    routeSelect=el('select',null,{id:'studio-map-route','aria-label':'查看故事路线'});
+    for(const r of routes)routeSelect.append(option(r.routeId,r.name+(r.routeId===activeRoute()?' · 正在写':'')));
+    routeSelect.value=state.routeId??'';routeSelect.onchange=()=>browseRoute(routeSelect.value);
+    const fork=btn('new-route','另开一条故事',()=>nameForm('fork'),{quiet:true,disabled:!allowed()||!route,mutation:true});
+    fork.prepend(icon('branch'));
+    const manage=el('details',null,{class:'sm-manage'});
+    manage.append(el('summary','整理故事'));
+    const menu=el('div',null,{class:'sm-menu'});
+    menu.append(btn('rename-route','给故事改名',()=>nameForm('route'),{disabled:!allowed()||!route,mutation:true}),btn('refresh','重新读取',refresh,{quiet:true}));
+    manage.append(menu);routesBox.append(routeField,routeSelect,fork,manage);
+    const closeButton=btn('close','返回写作',dismiss,{title:'返回写作（Esc）'});closeButton.prepend(icon('back'));
+    rail.append(brand,tabs,routesBox,closeButton);
+    body=el('div',null,{id:'studio-map-body',class:'sm-body','data-map-level':state.level});
+    status=el('p','',{id:'studio-map-status',class:'sm-status',role:'status','aria-live':'polite'});
+    const main=el('div',null,{class:'sm-main'});
+    if(trail.length&&['overview','history'].includes(state.level)){
+      const previous=btn('header-back','返回',back,{quiet:true,title:'返回上一个地图视图'});
+      previous.prepend(icon('back'));main.append(previous);
+    }
+    main.append(body,status);dialog.replaceChildren(rail,main);
     if(focused)brand.querySelector('h2').focus({preventScroll:true});
   }
   function loading(text){reading=true;if(!body)renderShell();body.setAttribute('aria-busy','true');mapControls();setStatus(text);}
@@ -214,7 +253,10 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
   function pushLocation(){trail.push({level:state.level,objectId:state.objectId,offset:state.offset,readerRef:state.readerRef,compareRefs:state.compareRefs,allRoutes:state.allRoutes,scroll:body?.scrollTop??0});if(trail.length>20)trail.shift();}
   function heading(title,subtitle){const row=el('div',null,{class:'sm-title-row'}),titles=el('div');titles.append(el('h3',title),el('p',subtitle,{class:'sm-muted'}));row.append(titles);return row;}
   function canvasControls(){
-    const row=el('div',null,{class:'sm-canvas-tools'});row.append(el('span','拖动空白处平移 · Ctrl / ⌘ + 滚轮缩放',{class:'sm-pan-hint'}),btn('zoom-out','−',()=>zoomBy(-.1),{title:'缩小地图'}),el('output',Math.round(state.canvas[state.level].zoom*100)+'%',{id:'studio-map-zoom','aria-label':'地图缩放'}),btn('zoom-in','＋',()=>zoomBy(.1),{title:'放大地图'}),btn('reset','适合窗口',resetCanvas,{quiet:true}),btn('locate','定位正在写',locateCurrent,{quiet:true}));return row;
+    const row=el('div',null,{class:'sm-canvas-tools'}),zoom=el('div',null,{class:'sm-zoom-group'});
+    zoom.append(btn('zoom-out','−',()=>zoomBy(-.1),{title:'缩小地图'}),el('output',Math.round(state.canvas[state.level].zoom*100)+'%',{id:'studio-map-zoom','aria-label':'地图缩放'}),btn('zoom-in','＋',()=>zoomBy(.1),{title:'放大地图'}));
+    const locate=btn('locate','定位正在写',locateCurrent,{quiet:true});locate.prepend(icon('locate'));
+    row.append(zoom,btn('reset','适合窗口',resetCanvas,{quiet:true}),locate);return row;
   }
   function canvas(width,height){
     viewport=el('div',null,{id:'studio-map-canvas',class:'sm-canvas',tabindex:'0',role:'region','aria-label':'故事地图画布，可用方向键平移，加减号缩放，Home 重置'});
@@ -227,6 +269,16 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
     viewport.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoomBy(e.deltaY<0?.08:-.08);},{passive:false});
     viewport.onkeydown=e=>{if(e.target!==viewport)return;if(['+','=','-','0','Home'].includes(e.key)){e.preventDefault();e.key==='Home'||e.key==='0'?resetCanvas():zoomBy(e.key==='-'?-.1:.1);}else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();viewport.scrollLeft+=(e.key==='ArrowRight'?80:e.key==='ArrowLeft'?-80:0);viewport.scrollTop+=(e.key==='ArrowDown'?80:e.key==='ArrowUp'?-80:0);}};
     return world;
+  }
+  // Redraw the local geometry on resize without reopening a route or fetching text.
+  function observeCanvas(redraw){
+    if(!viewport||typeof ResizeObserver==='undefined')return;
+    const element=viewport,initialWidth=element.clientWidth;
+    resizeObserver=new ResizeObserver(()=>{
+      if(viewport!==element||!element.clientWidth||element.clientWidth===initialWidth)return;
+      captureScroll();redraw();
+    });
+    resizeObserver.observe(element);
   }
   function applyZoom(value){if(!world||!viewport)return;const p=state.canvas[state.level];p.zoom=clamp(value,.65,1.5);world.style.transform='scale('+p.zoom+')';worldFrame.style.width=(parseFloat(world.style.width)*p.zoom)+'px';worldFrame.style.height=(parseFloat(world.style.height)*p.zoom)+'px';const output=dialog.querySelector('#studio-map-zoom');if(output)output.textContent=Math.round(p.zoom*100)+'%';}
   function zoomBy(change){if(!viewport)return;const before=state.canvas[state.level].zoom,cx=(viewport.scrollLeft+viewport.clientWidth/2)/before,cy=(viewport.scrollTop+viewport.clientHeight/2)/before;applyZoom(before+change);const after=state.canvas[state.level].zoom;viewport.scrollLeft=cx*after-viewport.clientWidth/2;viewport.scrollTop=cy*after-viewport.clientHeight/2;remember();}
@@ -244,43 +296,119 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
     target?.scrollIntoView({block:'center',inline:'center'});target?.querySelector('button')?.focus({preventScroll:true});
   }
   function lineLayer(positions,edges,width,height){
-    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','sm-links');svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.setAttribute('width',width);svg.setAttribute('height',height);svg.setAttribute('aria-hidden','true');
-    for(const edge of edges){const a=positions.get(edge.from),b=positions.get(edge.to);if(!a||!b)continue;const x=a.x+a.w,y=a.y+a.h/2,toX=b.x,toY=b.y+b.h/2,mid=(x+toX)/2;const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',`M${x} ${y} H${mid} V${toY} H${toX}`);if(edge.active)path.setAttribute('class','sm-active-line');svg.append(path);}world.prepend(svg);
+    const svg=svgTag('svg',{class:'sm-links',viewBox:`0 0 ${width} ${height}`,width,height,'aria-hidden':'true'});
+    for(const edge of edges){
+      const a=positions.get(edge.from),b=positions.get(edge.to);
+      if(!a||!b)continue;
+      const vertical=edge.vertical;
+      const x=vertical?a.x+a.w/2:a.x+a.w,y=vertical?a.y+a.h:a.y+a.h/2;
+      // Keep a diagonal fork clear of the branch name above its first card.
+      const inlet=a.x===b.x ? 0.5 : 0.82;
+      const tx=vertical?b.x+b.w*inlet:b.x,ty=vertical?b.y:b.y+b.h/2;
+      const midX=(x+tx)/2,midY=(y+ty)/2;
+      const d=vertical?`M${x} ${y} C${x} ${midY},${tx} ${midY},${tx} ${ty}`:`M${x} ${y} C${midX} ${y},${midX} ${ty},${tx} ${ty}`;
+      const group=svgTag('g',{class:edge.active?'sm-active-line':'sm-secondary-line'});
+      group.append(svgTag('path',{d}),svgTag('circle',{cx:x,cy:y,r:3}),svgTag('circle',{cx:tx,cy:ty,r:3}));
+      svg.append(group);
+    }
+    world.prepend(svg);
   }
   function draftExcerpt(text){
     const lines=(text??'').trimEnd().split('\n').map(line=>line.trim()).filter(Boolean);
-    return lines.slice(-3).join('\n').slice(-280);
+    return (lines.at(-1)??'').slice(-280);
   }
   function documentCard(d,p,focus=false){
     const current=d.objectId===view()?.position.objectId&&state.routeId===activeRoute();
-    const card=el('article',null,{class:'sm-document-card'+(focus?' sm-focus-card':'')+(current?' sm-current-card':''),'data-map-object':d.objectId,'data-map-current':current});
-    Object.assign(card.style,{left:p.x+'px',top:p.y+'px',width:p.w+'px',minHeight:p.h+'px'});
+    const card=placeNode(el('article',null,{class:'sm-document-card'+(focus?' sm-focus-card':'')+(current?' sm-current-card':''),'data-map-object':d.objectId,'data-map-current':current}),p);
     const meta=el('div',null,{class:'sm-card-meta'});
-    const label=focus?(current?'正在写 · ':'这条故事写到这里 · ')+d.name:d.name;
-    meta.append(el('span',label));card.append(meta);
-    const saved=d.revision,number=saved?.versionNumber,designation=number?'第 '+number+' 稿':revisionName(saved);
-    const browse=()=>showReader({kind:'revision',objectId:d.objectId,revisionId:d.revisionId});
-    if(focus){
-      card.append(el('h3',saved?revisionName(saved):d.name));
-      const excerpt=current?draftExcerpt(getDraft()?.text):'';
-      if(excerpt)card.append(el('p',excerpt,{class:'sm-draft-excerpt'}));
-      card.append(el('p',saved?(current?'接着':'')+designation+(d.hasDraft?' · 有工作草稿':''):'尚未留稿',{class:'sm-muted'}));
-    }else{
-      const title=d.revisionId?btn(null,revisionName(saved),browse,{quiet:true,title:'回看 '+d.name+' · '+designation}):el('h4','尚未留稿');
-      title.classList.add('sm-card-version');card.append(title);
-      if(number)card.append(el('small',designation+(d.hasDraft?' · 有工作草稿':''),{class:'sm-muted'}));
-    }
+    meta.append(icon(current?'edit':'pages'),el('span',current?'正在写':purposeNames[d.purpose]??'文稿'));
+    const episode=view()?.listing.episodes?.find(e=>e.objectId===d.episodeId);
+    const context=episode?.name??(current?purposeNames[d.purpose]:null);
+    if(context)meta.append(el('span',context,{class:'sm-corner-type',title:context}));
+    const title=el('h3',d.name,{title:d.name});
     const actions=el('div',null,{class:'sm-card-actions'});
+    card.append(meta,title);
+    const excerpt=current?draftExcerpt(getDraft()?.text):'';
+    if(excerpt)card.append(el('p',excerpt,{class:'sm-draft-excerpt'}));
+    if(d.revisionId){
+      const saved=d.revision,name=revisionName(saved),number=saved?.versionNumber;
+      const designation=number?'第 '+number+' 稿':'保存稿';
+      const read=btn(null,name,()=>showReader({kind:'revision',objectId:d.objectId,revisionId:d.revisionId}),{quiet:true,title:'回看'+designation+' · '+name});
+      read.classList.add('sm-card-version');
+      const version=el('div',null,{class:'sm-version-link'});
+      if(number&&name!==designation)version.append(el('small',designation));
+      read.setAttribute('aria-label','回看'+d.name+' · '+name);
+      version.append(read);card.append(version);
+    }else card.append(el('small',d.hasDraft?'工作草稿':'尚未留稿',{class:'sm-muted'}));
     if(current)actions.append(btn(null,'接着写',dismiss,{primary:true}));
-    if(focus&&d.revisionId){const read=btn(null,'回看'+designation,browse,{quiet:true});read.classList.add('sm-card-version');actions.append(read);}
     actions.append(btn(null,focus?'这篇稿的历程':'稿件历程',()=>showHistory(d.objectId,0,{allRoutes:false,push:true}),{quiet:true}));
     card.append(actions);return card;
+  }
+  function drawDocuments(groups,featured){
+    const docs=groups.flatMap(g=>g.documents),links=storyReferenceEdges(docs);
+    const inputs=new Set(links.filter(e=>e.to===featured.objectId).map(e=>e.from));
+    const outputs=new Set(links.filter(e=>e.from===featured.objectId).map(e=>e.to));
+    const sources=docs.filter(d=>inputs.has(d.objectId)),targets=docs.filter(d=>outputs.has(d.objectId));
+    const compact=body.clientWidth<680;
+    const positions=new Map(),labels=[];
+    const pad=compact?16:36,gap=compact?26:80,slip=compact?Math.max(250,body.clientWidth-2*pad):224;
+    const cover=compact?slip:378,coverHeight=236,slipHeight=134,step=slipHeight+16;
+    const leadWidth=cover+(sources.length?slip+gap:0)+(targets.length?slip+gap:0);
+    const width=compact?slip+2*pad:Math.max(880,leadWidth+2*pad);
+    const bandHeight=Math.max(coverHeight,sources.length*step-16,targets.length*step-16);
+    const left=(width-leadWidth)/2;
+    const coverX=compact?pad:left+(sources.length?slip+gap:0);
+    const coverY=compact?28:64+Math.min(60,(bandHeight-coverHeight)/2);
+    positions.set(featured.objectId,{x:coverX,y:coverY,w:cover,h:coverHeight});
+    let bottom=compact?coverY+coverHeight:64+bandHeight;
+    for(const [rows,incoming] of [[sources,true],[targets,false]]){
+      if(!rows.length)continue;
+      const x=compact?pad+26:incoming?left:coverX+cover+gap;
+      const y=compact?bottom+56:64+Math.min(60,(bandHeight-(rows.length*step-16))/2);
+      labels.push({name:incoming?'本稿引用':'引用本稿',x,y:y-29});
+      rows.forEach((d,i)=>positions.set(d.objectId,{x,y:y+i*step,w:compact?slip-26:slip,h:slipHeight}));
+      if(compact)bottom=y+rows.length*step-16;
+    }
+    const focalLinks=links.filter(e=>e.from===featured.objectId||e.to===featured.objectId);
+    const columns=compact?1:3,cell=(width-2*pad-16*(columns-1))/columns;
+    for(const g of groups){
+      const rest=g.documents.filter(d=>!positions.has(d.objectId));if(!rest.length)continue;
+      bottom+=38;
+      labels.push({name:g.id==='project'?'同一故事的其他稿件':g.name,x:pad,y:bottom,shelf:true});
+      bottom+=33;
+      rest.forEach((d,i)=>positions.set(d.objectId,{x:pad+(i%columns)*(cell+16),y:bottom+Math.floor(i/columns)*step,w:cell,h:slipHeight}));
+      bottom+=Math.ceil(rest.length/columns)*step-16;
+    }
+    const height=bottom+32;
+    canvas(width,height);viewport.classList.add('sm-desk');
+    // On narrow screens inputs sit below the cover. Route their wires in the
+    // outside margin so a line never crosses the face of another manuscript.
+    if(compact){
+      const svg=svgTag('svg',{class:'sm-links',width,height,'aria-hidden':'true'});
+      for(const e of focalLinks){
+        const other=positions.get(e.from===featured.objectId?e.to:e.from);
+        const end=other.y+other.h/2,rail=pad+8;
+        svg.append(svgTag('path',{d:`M${rail} ${coverY+coverHeight} V${end-8} Q${rail} ${end} ${rail+8} ${end} H${other.x}`}));
+        svg.append(svgTag('circle',{cx:other.x,cy:end,r:3}));
+      }
+      world.prepend(svg);
+    }else lineLayer(positions,focalLinks,width,height);
+    for(const item of labels){
+      const label=el('div',item.name,{class:'sm-lane-label'+(item.shelf?' sm-shelf-label':'')});
+      Object.assign(label.style,{left:item.x+'px',top:item.y+'px',maxWidth:(width-item.x-pad)+'px'});world.append(label);
+    }
+    world.append(documentCard(featured,positions.get(featured.objectId),true));
+    for(const d of docs)if(d!==featured)world.append(documentCard(d,positions.get(d.objectId)));
+    if(state.canvas.overview.zoom===1&&!compact&&viewport.clientWidth<width)applyZoom(Math.max(.65,viewport.clientWidth/width));
   }
   function showOverview(){
     if(!route||!sameProject()||busy)return;captureScroll();epoch++;state.level='overview';reader=null;comparison=null;renderShell();
     const filters=el('div',null,{class:'sm-filters'}),search=el('input',null,{id:'studio-map-search',type:'search',placeholder:'查找文稿或分集…','aria-label':'查找文稿或分集'}),episodes=el('select',null,{id:'studio-map-episode','aria-label':'按分集查看'});search.value=state.query;
     episodes.append(option('all','全部分集与公共资料'),option('project','只看公共资料与全片'));for(const e of view()?.listing.episodes??[])episodes.append(option(e.objectId,e.name));episodes.value=state.episodeId;
-    filters.append(search);if(view()?.listing.episodes?.length)filters.append(episodes);body.append(filters);
+    const intro=el('header',null,{class:'sm-map-intro'});
+    intro.append(el('span',state.routeId===activeRoute()?'当前故事':'查看故事',{class:'sm-kicker'}),el('h3',route.name));
+    const searchField=el('label',null,{class:'sm-search-field'});searchField.append(icon('search'),search);
+    filters.append(intro,searchField);if(view()?.listing.episodes?.length)filters.append(episodes);body.append(filters);
     const canvasArea=el('div',null,{class:'sm-canvas-area'});body.append(canvasArea);
     const paint=()=>{
       captureScroll();clearCanvas();canvasArea.replaceChildren();
@@ -291,36 +419,11 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
       if(!featured){
         body.append(el('div',process.length?'匹配的稿件在下方“创作过程材料”中。':'没有找到匹配的文稿。可以换个名称，或清除筛选。',{class:'sm-empty'}));
       }else{
-        const compact=dialog.clientWidth<640;
-        const width=compact?Math.max(285,dialog.clientWidth-34):1060;
-        const featuredGroup=groups.find(g=>g.id===(featured.episodeId??'project'));
-        const common=groups.find(g=>g.id==='project');
-        const surrounding=[...featuredGroup.documents,...(common&&common!==featuredGroup?common.documents:[])].filter(d=>d!==featured).slice(0,3);
-        const remainder=groups.map(g=>({...g,documents:g.documents.filter(d=>d!==featured&&!surrounding.includes(d))})).filter(g=>g.documents.length);
-        const columns=compact?1:4;
-        let nextY=compact?365+surrounding.length*145:481;
-        const sections=remainder.map(g=>{const y=nextY;nextY+=42+Math.ceil(g.documents.length/columns)*151;return {...g,y};});
-        canvas(width,Math.max(compact?430:470,nextY));viewport.classList.add('sm-desk');
-        const intro=el('div',null,{class:'sm-map-intro'});Object.assign(intro.style,{left:(compact?16:48)+'px',top:'24px'});
-        intro.append(el('h3',route.name),el('p',active?'当前正在写的故事':'正在回看另一条故事',{class:'sm-muted'}));world.append(intro);
-        const focus={x:compact?16:350,y:compact?93:112,w:compact?width-32:360,h:244};world.append(documentCard(featured,focus,true));
-        if(surrounding.length&&!compact){
-          const label=el('span','故事里的其他稿件',{class:'sm-lane-label sm-muted'});
-          Object.assign(label.style,{left:'48px',top:'109px'});world.append(label);
-        }
-        surrounding.forEach((d,i)=>{
-          const p=compact?{x:16,y:365+i*145,w:width-32,h:120}:{x:i===0?48:788,y:i===2?309:143,w:224,h:116};
-          world.append(documentCard(d,p));
-        });
-        for(const g of sections){
-          const label=el('div',g.name,{class:'sm-lane-label'});Object.assign(label.style,{left:(compact?16:48)+'px',top:g.y+'px'});world.append(label);
-          g.documents.forEach((d,i)=>world.append(documentCard(d,{x:compact?16:48+i%columns*244,y:g.y+27+Math.floor(i/columns)*151,w:compact?width-32:224,h:120})));
-        }
-        if(!state.canvas.overview.left&&state.canvas.overview.zoom===1&&!compact&&viewport.clientWidth<width)applyZoom(Math.max(.65,viewport.clientWidth/width));
+        drawDocuments(groups,featured);
         body.append(canvasControls());
       }
       if(process.length){const details=el('details',null,{id:'studio-map-process',class:'sm-process'});details.open=state.processOpen;details.ontoggle=()=>{state.processOpen=details.open;remember();};details.append(el('summary','创作过程材料 · '+process.length));const list=el('div',null,{class:'sm-process-grid'});for(const d of process){const row=el('div',null,{class:'sm-process-row'});row.append(el('strong',d.name),btn(null,'查看历程',()=>showHistory(d.objectId,0,{allRoutes:false,push:true}),{quiet:true}));list.append(row);}details.append(list);body.append(details);}
-      body=original;remember();
+      body=original;observeCanvas(paint);remember();
     };
     const resetFilter=()=>{if(viewport){viewport.scrollLeft=0;viewport.scrollTop=0;}state.canvas.overview.left=0;state.canvas.overview.top=0;paint();};
     search.oninput=()=>{state.query=search.value;resetFilter();};episodes.onchange=()=>{state.episodeId=episodes.value;resetFilter();};paint();finishRender();
@@ -342,11 +445,20 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
     }catch(error){readError(error,()=>showHistory(objectId,offset),ticket);}
   }
   function renderHistory(){
-    body.replaceChildren();const d=doc(),head=heading(d?.name??'文稿历程','保存稿与各份工作草稿分别保留；点击只回看。'),tools=el('div',null,{class:'sm-row'}),picker=el('select',null,{id:'studio-map-document','aria-label':'查看哪篇文稿的历程'});
-    for(const d of route.documents.filter(d=>!d.trashed))picker.append(option(d.objectId,d.name));picker.value=state.objectId;picker.onchange=()=>showHistory(picker.value,0);tools.append(picker);
-    if(routes.length>1)tools.append(btn('history-scope',state.allRoutes?'只看这条故事':'查看所有故事',()=>showHistory(state.objectId,state.offset,{allRoutes:!state.allRoutes}),{quiet:true}));
-    head.append(tools);body.append(head);
-    const page=storyHistoryPage(history.total,state.offset),paging=el('div',null,{class:'sm-pagination'});paging.append(el('span',page.total?'已保存 '+page.total+' 稿 · 本页 '+page.start+'—'+page.end:'还没有保存稿',{class:'sm-muted'}),btn('page-previous','上一页',()=>showHistory(state.objectId,page.previous),{disabled:page.previous===null}),btn('page-next','下一页',()=>showHistory(state.objectId,page.next),{disabled:page.next===null}));body.append(paging);
+    clearCanvas();body.replaceChildren();
+    const d=doc(),head=el('header',null,{class:'sm-history-head'}),title=el('div',null,{class:'sm-map-intro'});
+    title.append(el('label','稿件历程',{class:'sm-kicker',for:'studio-map-document'}));
+    const picker=el('select',null,{id:'studio-map-document','aria-label':'查看哪篇文稿的历程',title:'切换文稿'});
+    for(const item of route.documents.filter(item=>!item.trashed))picker.append(option(item.objectId,item.name));
+    picker.value=state.objectId;picker.onchange=()=>showHistory(picker.value,0);
+    title.append(picker);head.append(title);
+    if(routes.length>1)head.append(btn('history-scope',state.allRoutes?'只看这条故事':'查看所有故事',()=>showHistory(state.objectId,state.offset,{allRoutes:!state.allRoutes}),{quiet:true}));
+    body.append(head);
+    const page=storyHistoryPage(history.total,state.offset);
+    if(page.previous!==null||page.next!==null){
+      const paging=el('div',null,{class:'sm-pagination'});
+      paging.append(btn('page-previous','上一页',()=>showHistory(state.objectId,page.previous),{disabled:page.previous===null}),el('span',Math.floor(page.offset/page.limit)+1+' / '+Math.ceil(page.total/page.limit)),btn('page-next','下一页',()=>showHistory(state.objectId,page.next),{disabled:page.next===null}));body.append(paging);
+    }
     const revisions=history.revisions??[],directions=history.directions??[],byId=new Map(revisions.map(r=>[r.revisionId,r]));
     function ancestry(id){
       const seen=new Set();
@@ -370,23 +482,35 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
       if(!depth.has(revision.revisionId))depth.set(revision.revisionId,Math.max(0,...(revision.parentRevisionIds??[]).filter(id=>byId.has(id)).map(id=>column(byId.get(id))+1)));
       return depth.get(revision.revisionId);
     }
-    let width=720;
+    const compact=body.clientWidth<680;
+    const cardWidth=compact?Math.min(158,Math.max(134,Math.floor((body.clientWidth-58)/2))):204,cardHeight=compact?94:112,draftHeight=compact?148:164;
+    const columnStep=cardWidth+(compact?22:72),laneStep=compact?152:228;
+    let width=0,height=0;
+    function nodeBox(col,lane,draft=false){
+      const w=draft&&!compact?254:cardWidth,h=draft?draftHeight:cardHeight;
+      const x=compact?20+lane*columnStep:40+col*columnStep;
+      const y=compact?46+col*laneStep:90+lane*laneStep+(draft?0:(draftHeight-cardHeight)/2);
+      width=Math.max(width,x+w+36);height=Math.max(height,y+h+54);
+      return {x,y,w,h,col};
+    }
     function place(path,ids,draft){
-      const at=lanes.length,y=78+at*155,used=new Set(),newPositions=[];
+      const at=lanes.length,used=new Set(),newPositions=[];
       for(const revision of ids){
         if(positions.has(revision.revisionId))continue;
         let col=column(revision);while(used.has(col))col++;used.add(col);
-        const p={x:32+col*206,y,w:164,h:96};positions.set(revision.revisionId,p);newPositions.push(p);width=Math.max(width,p.x+p.w+32);
+        const p=nodeBox(col,at);positions.set(revision.revisionId,p);newPositions.push(p);
       }
       if(!newPositions.length&&!draft&&!path.routeId)return;
       const anchor=positions.get(path.head);
-      const x=newPositions[0]?.x??(anchor?anchor.x+206:32);
-      const draftPos=draft?{x:Math.max(x,anchor?anchor.x+206:32),y,w:192,h:96}:null;
-      if(draftPos){positions.set(path.branchId,draftPos);width=Math.max(width,draftPos.x+draftPos.w+32);if(anchor)edges.push({from:path.head,to:path.branchId,active:at===0});}
-      if(path.routeId&&at>0&&!newPositions.length&&!draft&&anchor){const endpoint={x,y,w:1,h:70};positions.set(path.routeId,endpoint);edges.push({from:path.head,to:path.routeId});}
-      if(path.routeId&&at>0&&!newPositions.length&&!draft)width=Math.max(width,x+225);
-      lanes.push({path,x,y,draft,draftPos,active:at===0});
+      const nextCol=Math.max(anchor?anchor.col+1:0,...newPositions.map(p=>p.col+1));
+      const draftPos=draft?nodeBox(nextCol,at,true):null;
+      if(draftPos){positions.set(path.branchId,draftPos);if(anchor)edges.push({from:path.head,to:path.branchId,active:at===0});}
+      const first=newPositions[0]??draftPos??nodeBox(nextCol,at);
+      const endpoint=path.routeId&&at>0&&!newPositions.length&&!draft&&anchor;
+      if(endpoint){positions.set(path.routeId,first);edges.push({from:path.head,to:path.routeId});}
+      lanes.push({path,first,draft,draftPos,endpoint,active:at===0});
     }
+
     const ordered=[...revisions].reverse();
     const focusedDraft=d?.branchId&&(directions.find(item=>item.branchId===d.branchId)?.hasDraft||state.routeId===activeRoute()&&d.objectId===view()?.position.objectId&&getDraft());
     paths.forEach((path,index)=>{
@@ -395,35 +519,43 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
       place(path,ids,draft);
     });
     for(const r of revisions)for(const id of r.parentRevisionIds??[])if(byId.has(id))edges.push({from:id,to:r.revisionId,active:selected.has(id)&&selected.has(r.revisionId)});
-    const height=Math.max(300,lanes.length*155+25);canvas(width,height);
-    lineLayer(positions,edges,width,height);
-    for(const {path,x,y,draft,draftPos,active}of lanes){
-      const lane=el('div',null,{class:'sm-lane-label'+(active?' sm-lane-current':'')});Object.assign(lane.style,{left:x+'px',top:(y-32)+'px'});
+    const solo=revisions.length===1&&positions.size===1&&lanes.length===1;
+    if(solo){
+      const box=positions.get(revisions[0].revisionId);
+      box.w=compact?Math.min(body.clientWidth-40,320):340;box.h=148;
+      width=box.x*2+box.w;height=box.y+box.h+66;
+    }
+    canvas(Math.max(260,width),Math.max(244,height));
+    lineLayer(positions,edges.map(e=>({...e,vertical:compact})),Math.max(260,width),Math.max(244,height));
+    for(const {path,first,draft,draftPos,endpoint,active} of lanes){
+      const lane=el('div',null,{class:'sm-lane-label sm-history-lane'+(active?' sm-lane-current':'')+(endpoint?' sm-route-end':'')});
+      Object.assign(lane.style,{left:first.x+'px',top:(endpoint?first.y+first.h/2-16:first.y-33)+'px',maxWidth:first.w+'px'});
       lane.append(path.routeId&&!active?btn(null,path.name,()=>browseRoute(path.routeId),{quiet:true}):el('strong',path.name));world.append(lane);
       if(!draft)continue;
       const writing=state.routeId===activeRoute()&&state.objectId===view()?.position.objectId&&path.branchId===view()?.position.directionId;
       const card=el('article',null,{class:'sm-draft-card'+(writing?' sm-current-draft':''),'data-map-object':state.objectId,'data-map-direction':path.branchId,'data-map-current':writing});
-      Object.assign(card.style,{left:draftPos.x+'px',top:draftPos.y+'px',width:draftPos.w+'px'});
-      card.append(el('strong',writing?'正在这里写':'保留的工作草稿'));
+      placeNode(card,draftPos);
+      const tag=el('div',null,{class:'sm-card-meta'});tag.append(icon('edit'),el('span',writing?'正在写':'工作草稿'));card.append(tag);
       const excerpt=writing?draftExcerpt(getDraft()?.text):'';
       if(excerpt)card.append(el('p',excerpt,{class:'sm-draft-excerpt'}));
-      if(writing)card.append(btn(null,'返回写作',dismiss,{quiet:true}));
-      else card.append(btn(null,'查看完整草稿',()=>showReader({kind:'draft',objectId:state.objectId,branchId:path.branchId}),{quiet:true}));
-      if(writing&&directions.find(item=>item.branchId===path.branchId)?.hasDraft)card.append(btn(null,'查看完整草稿',()=>showReader({kind:'draft',objectId:state.objectId,branchId:path.branchId}),{quiet:true}));
+      const actions=el('div',null,{class:'sm-card-actions'});card.append(actions);
+      if(writing)actions.append(btn(null,'返回写作',dismiss,{quiet:true}));
+      else actions.append(btn(null,'查看完整草稿',()=>showReader({kind:'draft',objectId:state.objectId,branchId:path.branchId}),{quiet:true}));
+      if(writing&&directions.find(item=>item.branchId===path.branchId)?.hasDraft)actions.append(btn(null,'查看完整草稿',()=>showReader({kind:'draft',objectId:state.objectId,branchId:path.branchId}),{quiet:true}));
       world.append(card);
     }
     for(const r of revisions){
       const p=positions.get(r.revisionId);if(!p)continue;
       const card=el('article',null,{class:'sm-revision-card'+(selected.has(r.revisionId)?' sm-selected-revision':''),'data-map-revision':r.revisionId,'data-map-object':r.objectId,'data-map-current':r.revisionId===d?.revisionId});
-      Object.assign(card.style,{left:p.x+'px',top:p.y+'px',width:p.w+'px'});
+      placeNode(card,p);if(solo)card.classList.add('sm-solo');
       const detail=[r.versionNumber?'第 '+r.versionNumber+' 稿':'',r.author?.kind==='human'?'':'AI 来稿'].filter(Boolean).join(' · ');
       card.append(el('small',detail),btn(null,revisionName(r),()=>showReader({kind:'revision',objectId:r.objectId,revisionId:r.revisionId}),{quiet:true}));
       if(r.revisionId===d?.state?.selection)card.append(el('small','正式采用'));
       world.append(card);
     }
     if(!revisions.length&&!focusedDraft)world.append(el('div','留一稿后，就能在这里查看稿件历程。',{class:'sm-empty'}));
-    if(state.canvas.history.zoom===1&&viewport.clientWidth<width&&dialog.clientWidth>=640)applyZoom(Math.max(.65,viewport.clientWidth/width));
-    body.append(canvasControls());
+    if(state.canvas.history.zoom===1&&viewport.clientWidth<width&&!compact)applyZoom(Math.max(.65,viewport.clientWidth/width));
+    body.append(canvasControls());observeCanvas(renderHistory);
   }
   async function fetchRef(ref){
     const ticket=epoch,cacheKey=refKey(ref);if(ref.kind!=='draft'&&cache.has(cacheKey))return cache.get(cacheKey);
@@ -489,7 +621,7 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
     body.replaceChildren();body.append(btn('back',trail.at(-1)?.level==='history'?'← 返回稿件历程':'← 返回地图',back,{quiet:true}));const current=doc(reader.objectId)?.revisionId===reader.revisionId&&reader.kind!=='draft',head=heading(revisionName(reader),documentName(reader.objectId)+' · '+(reader.kind==='draft'?'工作草稿，只读回看':'保存版本，只读回看'));head.append(pill(current?'这条故事目前选用':'历史稿件',current));body.append(head,readerActions(reader));
     const layout=el('div',null,{class:'sm-reader-layout'}),main=el('div'),text=el('article',null,{id:'studio-map-reader',class:'sm-prose markdown-body','data-object-id':reader.objectId,'data-revision-id':reader.revisionId??'','data-direction-id':reader.branchId??''});prose(text,reader.content?.text);main.append(text);const aside=el('aside',null,{class:'sm-reader-aside'});aside.append(referenceSection(reader));
     const parents=reader.kind==='draft'?[reader.baseRevisionId].filter(Boolean):reader.parentRevisionIds??[];if(parents.length){const source=el('section');source.append(el('h4','从这里写过来'));for(const id of parents){const r=history?.revisions?.find(r=>r.revisionId===id)??cache.get(refKey({objectId:reader.objectId,revisionId:id}));source.append(btn(null,r?revisionName(r):'打开准确前稿',()=>showReader({kind:'revision',objectId:reader.objectId,revisionId:id}),{quiet:true}));}aside.append(source);}
-    aside.append(el('p','回看不会替换编辑器中的文字。只有明确继续写作，才会改变这条故事的写作位置。',{class:'sm-reading-note'}));layout.append(main,aside);body.append(layout);
+    layout.append(main,aside);body.append(layout);
   }
   async function ensureHistory(objectId,ticket){if(history?.objectId===objectId||history?.revisions?.some(r=>r.objectId===objectId))return;const h=await invoke('readStoryHistory',{routeId:state.routeId,objectId,offset:state.objectId===objectId?state.offset:0,limit:PAGE_SIZE});if(valid(ticket))history={...h,objectId};}
   async function beginCompare(value){
@@ -512,7 +644,7 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
   }
   function renderCompare(){
     body.replaceChildren();body.append(btn('back','← 返回阅读',back,{quiet:true}),heading('看看改了什么','并排比较准确全文；标记不同的文字，保留原稿。'));
-    const page=storyHistoryPage(history?.total??0,history?.offset??state.offset),paging=el('div',null,{class:'sm-pagination'});paging.append(el('span',page.total?'可选保存稿 '+page.start+'—'+page.end+' / '+page.total:'可比较保留的工作草稿',{class:'sm-muted'}),btn('compare-page-previous','更新的稿',()=>loadComparePage(page.previous),{disabled:page.previous===null}),btn('compare-page-next','更早的稿',()=>loadComparePage(page.next),{disabled:page.next===null}));body.append(paging);
+    const page=storyHistoryPage(history?.total??0,history?.offset??state.offset),paging=el('div',null,{class:'sm-pagination'});if(page.previous!==null||page.next!==null){paging.append(el('span',page.total?'可选保存稿 '+page.start+'—'+page.end+' / '+page.total:'可比较保留的工作草稿',{class:'sm-muted'}),btn('compare-page-previous','更新的稿',()=>loadComparePage(page.previous),{disabled:page.previous===null}),btn('compare-page-next','更早的稿',()=>loadComparePage(page.next),{disabled:page.next===null}));body.append(paging);}
     const grid=el('div',null,{class:'sm-comparison'});
     comparison.forEach((value,i)=>{const col=el('section',null,{class:'sm-compare-column'}),label=el('label',i?'正在看的这一稿':'拿这稿来对照',{for:'studio-map-compare-'+i}),select=el('select',null,{id:'studio-map-compare-'+i}),choices=compareChoices(value.objectId,state.compareRefs[i]);for(const r of choices)select.append(option(refKey(r),r.label));select.value=refKey(state.compareRefs[i]);select.onchange=()=>{const next=choices.find(r=>refKey(r)===select.value),refs=state.compareRefs.map(r=>({...r}));refs[i]=next.kind==='draft'?{kind:'draft',objectId:next.objectId,branchId:next.branchId}:{kind:'revision',objectId:next.objectId,revisionId:next.revisionId};showCompare(refs,false);};
       const text=el('article',null,{id:'studio-map-compare-text-'+i,class:'sm-prose sm-comparison-text markdown-body','data-object-id':value.objectId,'data-revision-id':value.revisionId??''});if(renderComparison)renderComparison(text,value.content?.text??'',comparison[1-i].content?.text??'');else prose(text,value.content?.text);col.append(label,select,text,referenceSection(value));if(i)col.append(readerActions(value));grid.append(col);});body.append(grid);
