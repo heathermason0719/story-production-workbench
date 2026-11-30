@@ -50,6 +50,7 @@ function mapDOM(t){
     querySelectorAll(selector){const results=[];for(const n of this.children)if(typeof n==='object'){if(matches(n,selector))results.push(n);results.push(...n.querySelectorAll(selector));}return results;}
     querySelector(selector){return this.querySelectorAll(selector)[0]??null;}
     addEventListener(name,fn){this.listeners[name]=fn;}
+    contains(node){return node===this||this.children.some(child=>typeof child==='object'&&child.contains(node));}
     closest(selector){return matches(this,selector)?this:this.parent?.closest(selector)??null;}
     focus(){document.activeElement=this;}
     select(){}
@@ -87,7 +88,7 @@ function setup(t,{invoke:intercept,navigateResult=true}={}){
 }
 
 test('opening, route browsing and closing only read metadata and keep the original editor alive',async t=>{
-  const s=setup(t);await s.map.open();assert.equal(s.map.isOpen,true);assert.equal(s.dom.get('studio-story-map').open,true);
+  const s=setup(t);await s.map.open();assert.equal(s.map.isOpen,true);assert.equal(s.dom.get('studio-story-map').tagName,'SECTION');assert.equal(s.dom.get('studio-story-map').open,undefined);
   assert.deepEqual(s.calls.map(c=>c.method),['listStoryRoutes','readStoryRoute']);assert.equal(s.events.includes('guard'),false);
   const select=s.dom.get('studio-map-route');select.value='other-route';await select.onchange();assert.equal(s.positions.length,0);assert.equal(s.events.includes('guard'),false);
   s.map.close();assert.equal(s.map.isOpen,false);assert.equal(s.dom.editor.isConnected,true);assert.equal(s.dom.editor.value,'原编辑器尚未保存的文字');assert.equal(s.dom.document.activeElement,s.dom.editor);
@@ -99,7 +100,7 @@ test('history uses a bounded page, exact reading fetches one body, and remembere
   await s.dom.button('第二稿').onclick();assert.equal(s.dom.get('studio-map-reader').textContent,'第二稿准确全文\n🙂');
   assert.deepEqual(s.calls.filter(c=>c.method==='readStoryRevision').map(c=>c.input.revisionId),['s2']);assert.equal(s.positions.length,0);
   s.map.close();const stored=[...s.storage.values()].join('');for(const r of s.revisions)assert.equal(stored.includes(r.content.text),false);
-  await s.map.open();assert.equal(s.dom.get('studio-map-reader').textContent,'第二稿准确全文\n🙂');assert.equal(s.positions.length,0);assert.equal(s.events.includes('guard'),false);
+  await s.map.open();assert.equal(s.dom.get('studio-map-reader'),null);assert.equal(s.dom.get('studio-map-tab-overview').attributes['aria-current'],'page');assert.equal(s.positions.length,0);assert.equal(s.events.includes('guard'),false);
 });
 
 test('continue is explicit, guarded, and carries only the chosen historical reference setting',async t=>{

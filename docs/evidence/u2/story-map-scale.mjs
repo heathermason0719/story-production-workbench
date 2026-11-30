@@ -275,7 +275,7 @@ function instrument(editorSelector) {
       const exact = targetClicked && objectId === watch.target && text.includes(watch.marker);
       watch.frames.push({
         at, objectId, visibleBody: text.match(/【合成尾标 \d{3} \/ \d{2}】/)?.[0] ?? null,
-        treeBlank: !shown(document.querySelector('#document-tree [data-object-id]')),
+        treeBlank: (!document.querySelector('#studio-files-dialog') || document.querySelector('#studio-files-dialog').open) && !shown(document.querySelector('#document-tree [data-object-id]')),
         editorBlank: !text.trim(), exact,
       });
       if (exact && watch.readyAt === null) watch.readyAt = at;
@@ -394,7 +394,19 @@ try {
   url.search = new URLSearchParams({project: projectId, object: first.objectId, episode: first.episodeId, panel: 'script'});
   await page.cdp('Page.navigate', {url: url.href});
   await wait(`${editor}?.textContent.includes(${JSON.stringify(marker(first.index, revisionCount))})`);
-  if (await js("document.querySelector('#toggle-tree').getAttribute('aria-expanded') !== 'true'")) await click('#toggle-tree');
+  const filesDialog = await js("Boolean(document.querySelector('#studio-files-dialog'))");
+  async function openFiles() {
+    if (filesDialog) {
+      if (!await js("document.querySelector('#studio-files-dialog').open")) {
+        await click('#studio-project-menu summary');
+        await click('#studio-files-menu');
+      }
+      await wait("document.querySelector('#studio-files-dialog').getAttribute('aria-busy')==='false'");
+    } else if (await js("document.querySelector('#toggle-tree').getAttribute('aria-expanded') !== 'true'")) {
+      await click('#toggle-tree');
+    }
+  }
+  await openFiles();
   const episodeDocs = docs.filter(d => d.episodeId === first.episodeId);
   await wait(`${JSON.stringify(episodeDocs.map(fileButton))}.every(selector=>document.querySelector(selector))`);
   await pause(150);
@@ -406,6 +418,7 @@ try {
   }
 
   async function measure(targets, rapid = false) {
+    await openFiles();
     const last = targets.at(-1), from = await js(`(()=>{
       const from = {at:performance.now(), request:scale.requests.length, click:scale.clicks.length};
       scale.watch = {target:${JSON.stringify(last.objectId)},marker:${JSON.stringify(marker(last.index, revisionCount))},
@@ -489,12 +502,14 @@ try {
       report.map[name] = requests;
       assert.ok(requests.length && requests.every(r => r.payload?.ok), name + ' needs successful inspected API responses');
       assert.equal(await js(`window.scaleEditor===${editor}`), true, name + ' replaced the editor');
-      return requests;
+      const background = requests.filter(r => r.method === 'readDiscussionState');
+      assert.ok(background.every(r => !r.payload.bodyMarkers.length), 'assistant polling must not carry fixture manuscript bodies');
+      return requests.filter(r => r.method !== 'readDiscussionState');
     }
     function metadataOnly(requests) {
       assert.ok(requests.every(r => !r.payload.bodyMarkers.length), 'map metadata read returned stored story text');
     }
-    const loaded = `${scope('#studio-story-map')}?.open && ${scope('[data-map-object="' + current.objectId + '"]')}`;
+    const loaded = `${scope('#studio-map-body')}?.getAttribute('aria-busy')==='false' && ${scope('[data-map-object="' + current.objectId + '"]')}`;
     const open = await observe('open', () => click('#studio-map-open'), loaded);
     assert.deepEqual(open.map(r => r.method).sort(), ['listStoryRoutes', 'readStoryRoute']);
     assert.equal(open.find(r => r.method === 'readStoryRoute')?.payload.documents, documentCount);
@@ -514,7 +529,8 @@ try {
     }
     report.gates.mapAndTwoAlternateRouteReadsContainMetadataOnly = true;
     stage = 'history metadata page';
-    const history = await observe('history', () => click('#studio-map-tab-history'),
+    const historyButton = filesDialog ? '.sm-focus-card .sm-card-actions button:last-child' : '#studio-map-tab-history';
+    const history = await observe('history', () => click(historyButton),
       `document.querySelectorAll('[data-map-revision]').length===${revisionCount}`);
     assert.deepEqual(history.map(r => r.method), ['readStoryHistory']);
     assert.ok(history[0].input.limit <= 30);
