@@ -1,3 +1,4 @@
+import { watchWorkspaceQueue } from './workspace-queue.mjs';
 import { join } from 'node:path';
 import { keys,id,newId,canonical,hash,fail } from './contracts.mjs';
 import { audioMaterials,audioExecutor,prepareAudioRun,runAudioStep,reconcileAudio } from './audio-runner.mjs';
@@ -62,11 +63,11 @@ export function workspaceAudio(core,projects){
     if(['/api/audio-takeover','/api/audio-cancel'].includes(path))return control(e,'setUserOverride',{text:'创作者停止所选人声职责',scope,mode:path.endsWith('cancel')?'cancel':'takeover',rule:null,expiresAt:null,supersedes:[],startRevisionId:null},p.commandId,p.expectedVersion);
     fail('NOT_FOUND');
   }
-  async function tick(){if(stopped)return;for(const e of projects){if(!e.access?.some(a=>a.actions.includes('executeAgent')))continue;for(const run of q(e,'executionRuns')){
+  async function tick(changed){if(stopped)return;for(const e of projects){if(!changed.has(e.projectId)||!e.access?.some(a=>a.actions.includes('executeAgent')))continue;for(const run of q(e,'executionRuns')){
     if(run.spec.binding.toolId!=='audio-production'||run.spec.binding.branchId!==e.branchId||active.has(run.runId))continue;
     const r=q(e,'executionRun',{runId:run.runId}),w=r.workItems[0];if(w.status!=='ready')continue;
     const policy=r.events.find(e=>e.kind==='createExecutionRun').payload.basis.candidateBasis.policy;if(canonical(policy.executor)!==canonical(audioExecutor(fakeAudioConfig)))continue;
     const job=runAudioStep({core,projectId:e.projectId,workId:w.workId,workerId:'workspace-audio',policy,executor:adapter,pollMs:40}).catch(()=>{}).finally(()=>active.delete(run.runId));active.set(run.runId,job);
   }}}
-  const timer=setInterval(()=>tick().catch(()=>{}),150);timer.unref();return {api,close:async()=>{stopped=true;clearInterval(timer);await Promise.allSettled([...active.values()]);}};
+  const stopWatching=watchWorkspaceQueue(core,projects,tick);return {api,close:async()=>{stopped=true;await stopWatching();await Promise.allSettled([...active.values()]);}};
 }

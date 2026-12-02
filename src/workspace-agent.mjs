@@ -1,3 +1,4 @@
+import { watchWorkspaceQueue } from './workspace-queue.mjs';
 import { keys,id,name,fail,newId,canonical,hash } from './contracts.mjs';
 import { delegationFor,controlCommands } from './control.mjs';
 import { runControlledStep,controlledMockExecutor,recoverControlledObservation } from './controlled-runner.mjs';
@@ -111,10 +112,10 @@ export function workspaceAgent(core,projects) {
   }
   fail('NOT_FOUND');
  }
- async function tick() {
+ async function tick(changed) {
   if(stopped||ticking)return;ticking=true;
   try{for(const project of projects){
-   if(!project.access?.some(a=>a.actions.includes('executeAgent')))continue;
+   if(!changed.has(project.projectId)||!project.access?.some(a=>a.actions.includes('executeAgent')))continue;
    const all=runs(project.projectId),control=q(project.projectId,'projectControl');
    for(const run of all){
     if(active.has(run.runId)||run.spec.binding.branchId!==project.branchId||blocked(run,control,all)||run.status==='completed')continue;
@@ -132,6 +133,6 @@ export function workspaceAgent(core,projects) {
    }
   }}finally{ticking=false;}
  }
- const timer=setInterval(()=>{tick().catch(()=>{});},150);timer.unref();
- return {api,close:async()=>{stopped=true;clearInterval(timer);await Promise.allSettled([...active.values()]);}};
+ const stopWatching=watchWorkspaceQueue(core,projects,tick);
+ return {api,close:async()=>{stopped=true;await stopWatching();await Promise.allSettled([...active.values()]);}};
 }

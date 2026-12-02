@@ -1,3 +1,4 @@
+import { wakeWorkspaceQueue } from './workspace-queue.mjs';
 import {storyRouteSchema,storyRouteCommands,storyRouteQueries,validateStoryRouteCommand,validateStoryRouteQuery,executeStoryRoute,queryStoryRoute,registerDefaultStoryRoutes,registerDefaultStoryDocument,registerStoryCandidate,migrateStoryRoutes,assertStoryPlanTargets} from './story-routes.mjs';
 import {mediaInputCommands,mediaInputQueries,validateMediaInputCommand,validateMediaInputQuery,executeMediaInput,queryMediaInput} from './media-input.mjs';
 import {productionCommands,productionQueries,validateProductionCommand,validateProductionQuery,executeProduction,queryProduction,productionGenerationAuthority} from './production.mjs';
@@ -666,6 +667,7 @@ export class Core {
         if(type==='importLegacy')for(const row of db.prepare("SELECT id FROM objects WHERE kind='Document'").all())registerDefaultStoryDocument(db,row.id);
         recordReceipt(db,command,fingerprint,result);
         db.exec('COMMIT');committed=true;
+        wakeWorkspaceQueue(this.root,projectId,type,Boolean(controller)&&result.status==='applied');
         if(type==='admitControlledSubmission')return {...result,replayed:false};
         return executionHost?executionResponse(db,command,executionHost,result):conflictResult(result);
       } catch (error) { if(!committed) db.exec('ROLLBACK'); throw error; }

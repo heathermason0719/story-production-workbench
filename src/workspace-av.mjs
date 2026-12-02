@@ -1,3 +1,4 @@
+import { watchWorkspaceQueue } from './workspace-queue.mjs';
 import { keys,id,fail,newId,canonical } from './contracts.mjs';
 import { delegationFor } from './control.mjs';
 import { runControlledStep,controlledMockExecutor,recoverControlledObservation } from './controlled-runner.mjs';
@@ -47,7 +48,7 @@ export function workspaceAV(core,projects,{codex={probe:probeCodex,prepare:prepa
   }
   fail('NOT_FOUND');
  }
- async function tick(){if(stopped)return;for(const e of projects){if(!e.access?.some(a=>a.actions.includes('executeAgent')))continue;for(const item of q(e,'executionRuns')){
+ async function tick(changed){if(stopped)return;for(const e of projects){if(!changed.has(e.projectId)||!e.access?.some(a=>a.actions.includes('executeAgent')))continue;for(const item of q(e,'executionRuns')){
   if(item.spec.binding.toolId!==toolId||item.spec.binding.branchId!==e.branchId||active.has(item.runId))continue;
   const r=q(e,'executionRun',{runId:item.runId}),w=r.workItems.at(-1);if(w.status!=='ready')continue;
   const policy=r.events.find(x=>x.kind==='createExecutionRun')?.payload.basis?.candidateBasis?.policy;if(canonical(policy?.executor)!==canonical(exec(e)))continue;
@@ -55,5 +56,5 @@ export function workspaceAV(core,projects,{codex={probe:probeCodex,prepare:prepa
   else {const body=JSON.parse(q(e,'revision',{revisionId:w.binding.expectedHead}).content.text);body.shots[0].description+='（本机提案）';executor=controlledMockExecutor({text:canonical(body),delayMs:500});}
   const job=runControlledStep({core,projectId:e.projectId,policy,workId:w.workId,workerId:'workspace-av',executor,leaseMs:180000,pollMs:40}).catch(()=>{}).finally(()=>active.delete(r.runId));active.set(r.runId,job);
  }}}
- const timer=setInterval(()=>tick().catch(()=>{}),150);timer.unref();return {api,close:async()=>{stopped=true;clearInterval(timer);await Promise.allSettled([...active.values()]);}};
+ const stopWatching=watchWorkspaceQueue(core,projects,tick);return {api,close:async()=>{stopped=true;await stopWatching();await Promise.allSettled([...active.values()]);}};
 }
