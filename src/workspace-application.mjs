@@ -1,8 +1,10 @@
+import {visualPrepMethods,invokeVisualPrep} from './visual-prep.mjs';
 import {serviceSettingsMethods} from './service-settings-application.mjs';
 import {createStoryService,storyMethods} from './story-service.mjs';
 import {createProductionService,productionMethods} from './production-service.mjs';
 import {createMediaService,mediaMethods} from './media-service.mjs';
 import {createProductionGenerationService,productionGenerationMethods} from './production-generation.mjs';
+import {createProductionPreviewService,productionPreviewMethod} from './production-preview.mjs';
 import {createCreationService} from './creation-service.mjs';
 import {validateSourceInputs} from './writing-sources.mjs';
 import { keys, id, fail, newId, canonical, hash } from './contracts.mjs';
@@ -10,6 +12,8 @@ import { currentMemberActions } from './workspace-policy.mjs';
 
 export const WRITING_API_VERSION='workbench/writing/v1';
 export const writingCapabilities=Object.freeze({
+  ...Object.fromEntries(visualPrepMethods.map(m=>[m,m.startsWith('read')?'read':'edit'])),
+  [productionPreviewMethod]:'edit+own-completed-generation',
   ...Object.fromEntries(storyMethods.map(m=>[m,m.startsWith('read')||m.startsWith('list')?'read':m==='createStoryDocument'?'createWriting':'edit'])),
   ...Object.fromEntries(serviceSettingsMethods.map(m=>[m,['saveServiceProfile','removeServiceProfile','setServiceDefault','checkServiceConnection'].includes(m)?'local-operator':'read-own-settings'])),
   ...Object.fromEntries(mediaMethods.map(m=>[m,['startMedia','continueMedia'].includes(m)?'edit+controlAgent+executeAgent':m==='stopMedia'?'edit+controlAgent':m==='reconcileMedia'?'executeAgent':['selectMedia','importMediaFile','reuseMedia'].includes(m)?'edit':'read'])),
@@ -34,6 +38,7 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
   const story=createStoryService({core,creation});
   const media=mediaService??createMediaService({core});
   const generation=createProductionGenerationService({core,production,creation,writing:writingService});writingService?.onCreationProgress?.(generation.progress);
+  const assemblePreview=createProductionPreviewService({core,production,generation});
   function requireContext(context){const identity=contexts.get(context);if(!identity)fail('TRUSTED_CONTEXT_REQUIRED');return identity;}
   function entry(context,projectId){id(projectId);const e=requireContext(context).entries.get(projectId);if(!e)fail('PROJECT_NOT_ALLOWED');core.queryForMember({projectId,type:'project'},e.session);e.actions=currentMemberActions(core,e);return e;}
   function scope(context,p){const e=entry(context,p.projectId);id(p.objectId);core.query({projectId:p.projectId,type:'document',objectId:p.objectId});return e;}
@@ -90,7 +95,9 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
       return writingService.invoke(method,p,scope(context,p));
     }
     if(['startCreation','takeoverCreation','recoverCreation'].includes(method)){if(!writingService)fail('WRITING_RUNTIME_NOT_CONFIGURED');return writingService.invoke(method,p,entry(context,p.projectId));}
+    if(visualPrepMethods.includes(method))return invokeVisualPrep(method,p,entry(context,p.projectId),core);
     if(mediaMethods.includes(method))return media.invoke(method,p,entry(context,p.projectId));
+    if(method===productionPreviewMethod)return assemblePreview(p,entry(context,p.projectId));
     if(productionGenerationMethods.includes(method))return generation.invoke(method,p,entry(context,p.projectId));
     if(method==='readProductionLog'){const e=entry(context,p.projectId),result=production.invoke(method,p,e);return {...result,entries:[...result.entries,...generation.logs(e,p.handoffId)]};}
     if(productionMethods.includes(method))return production.invoke(method,p,entry(context,p.projectId));

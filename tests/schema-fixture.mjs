@@ -8,8 +8,8 @@ const storyRouteTables = [
 ];
 
 // SQLite removes each table's attached indexes and triggers with the table.
-export const dropStoryRouteSchema = storyRouteTables.map(table => `DROP TABLE ${table};`).join(' ');
+export const dropStoryRouteSchema = ['visual_prep_records',...storyRouteTables].map(table => `DROP TABLE ${table};`).join(' ');
 
 export function withoutStoryRouteFacts(facts) {
-  return Object.fromEntries(Object.entries(facts).filter(([table]) => !storyRouteTables.includes(table)));
+  return Object.fromEntries(Object.entries(facts).filter(([table]) => !storyRouteTables.includes(table) && !(table==='visual_prep_records'&&facts[table].length===0)));
 }

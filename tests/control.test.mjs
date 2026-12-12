@@ -56,7 +56,7 @@ test('control v9 migration and backup preserve history while old member sessions
   for(const [table,rows]of Object.entries(before))if(!['receipts','events','sqlite_sequence'].includes(table))assert.deepEqual(facts(dir)[table],rows);
   assert.deepEqual(contentBytes(dir),bytes);
   const expected=s.current(),backup=join(s.root,'v10'),restoredRoot=join(s.root,'restored');
-  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,23);
+  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,24);
   restoreBackup({backup,destination:restoredRoot});const restored=new Core(restoredRoot);
   assert.deepEqual(restored.query({projectId:s.projectId,type:'projectControl'}),expected);
   assert.throws(()=>restored.controlHost(s.permissions).execute(s.command('setCreationContract',{text:'旧会话',rules:[s.rule],restoredFrom:null},{expectedVersion:2}),s.session),{code:'INVALID_MEMBER_SESSION'});

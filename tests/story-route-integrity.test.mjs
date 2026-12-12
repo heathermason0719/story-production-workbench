@@ -81,7 +81,7 @@ test('a real baseline v22 basis authorization restores, migrates and exports aga
   const {sample,root,backup}=legacyBasisPackage(t),original=facts(backup),bytes=contentBytes(backup),destination=join(root,'restored');
   const restored=restoreBackup({backup,destination});assert.deepEqual(facts(restored.projectDirectory),original);assert.deepEqual(contentBytes(restored.projectDirectory),bytes);
   const {migrated}=readLegacyBasisAfterMigration(sample,destination,restored.projectDirectory);assert.deepEqual(withoutStoryRouteFacts(migrated),original);
-  const exported=join(root,'after-migration');assert.equal(createBackup({root:destination,projectId:sample.projectId,destination:exported}).schemaVersion,23);
+  const exported=join(root,'after-migration');assert.equal(createBackup({root:destination,projectId:sample.projectId,destination:exported}).schemaVersion,24);
   const second=restoreBackup({backup:exported,destination:join(root,'restored-again')});assert.deepEqual(facts(second.projectDirectory),migrated);assert.deepEqual(contentBytes(second.projectDirectory),bytes);
 });
 

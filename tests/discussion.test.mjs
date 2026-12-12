@@ -197,7 +197,7 @@ test('populated v18 upgrades concurrently while every old fact and blob remains 
   const before=otherFacts(s.directory),blobs=contentBytes(s.directory),backup=join(s.root,'v18-backup');assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,18);
   await Promise.all(Array.from({length:4},()=>child(s.root,'query',{projectId:s.projectId,type:'project'})));
   assert.deepEqual(withoutStoryRouteFacts(otherFacts(s.directory)),before);assert.deepEqual(contentBytes(s.directory),blobs);
-  const opened=s.db();assert.equal(opened.prepare('PRAGMA user_version').get().user_version,23);opened.close();assert.equal(s.core.discussionHost().prepare(s.request(),s.session).turn.status,'prepared');
+  const opened=s.db();assert.equal(opened.prepare('PRAGMA user_version').get().user_version,24);opened.close();assert.equal(s.core.discussionHost().prepare(s.request(),s.session).turn.status,'prepared');
 });
 
 // Detects a half-created v19 schema when DDL aborts after the first discussion table.
@@ -218,7 +218,7 @@ test('backup restores all discussion states and exact inputs while disabling cre
     if(status!=='prepared')assert.equal(host.claim(k).claimed,false);
   }
   const before=facts(s.directory),blobs=contentBytes(s.directory),backup=join(s.root,'discussion-backup'),destination=join(s.root,'restored');
-  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,23);const out=restoreBackup({backup,destination});assert.deepEqual(facts(out.projectDirectory),before);assert.deepEqual(contentBytes(out.projectDirectory),blobs);
+  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,24);const out=restoreBackup({backup,destination});assert.deepEqual(facts(out.projectDirectory),before);assert.deepEqual(contentBytes(out.projectDirectory),blobs);
   const restored=new Core(destination,{members:s.members,confirm:async(_v,c)=>c});assert.throws(()=>restored.discussionHost().read({...s.scope,threadId:first.thread.threadId},s.session),/INVALID_MEMBER_SESSION/);
   const fresh=restored.openReviewSession(s.projectId,s.members[0].actorId);assert.deepEqual(restored.discussionHost().read({...s.scope,threadId:first.thread.threadId},fresh),host.read({...s.scope,threadId:first.thread.threadId},s.session));
   assert.equal(restored.discussionHost().claim(key).claimed,false);assert.equal(readFileSync(join(backup,'metadata.sqlite')).includes(Buffer.from(hash(s.session))),false);

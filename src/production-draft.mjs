@@ -1,12 +1,14 @@
 import {canonical,fail,hash,plain} from './contracts.mjs';
 
-// Local organization is deliberately conservative. Every non-heading source
-// line starts as a shot except explicit title/cast metadata; creative regrouping
-// must keep exact source ranges.
+// Local organization keeps story lines and exact source ranges. Opening
+// production metadata is not picture content; nonverbal sound rows attach to
+// a picture within their own scene.
 // These functions neither read a project nor run a model.
 const sourceFields=['key','documentId','documentVersion','revisionId','contentHash','episodeId','name','start','end','branchId','episodeNumber','episodeName','selection'];
 const kinds=new Set(['Character','Location','VoiceProfile']);
 const cueKinds=new Set(['dialogue','narration','music','effect','ambience']);
+const nonvisualKinds=new Set(['music','effect','ambience']);
+const metadataKinds=new Set(['episode','title','declaration','production-note']);
 const soundKinds=new Map([['旁白','narration'],['画外音','narration'],['解说','narration'],['独白','narration'],['VO','narration'],['V.O.','narration'],['音乐','music'],['配乐','music'],['BGM','music'],['音效','effect'],['声音','effect'],['SFX','effect'],['环境声','ambience'],['环境音','ambience']]);
 const pointLength=value=>Array.from(value).length;
 const bounded=value=>typeof value==='string'&&value.trim().length>0&&Buffer.byteLength(value)<=16384;
@@ -74,7 +76,24 @@ function linesOf(source,options){
   if(trimmed){const line={start:position+leading,end:position+leading+pointLength(trimmed),text:trimmed,...classify(trimmed,options)};if(!lines.length&&line.kind==='action'&&/^#\s+\S/.test(trimmed))line.kind='title';lines.push(line);}
   position+=length+1;
  }
+ // Only recognize a production preamble before a declared first scene.
+ // Ordinary pre-scene dramatic prose (and a prose-only source) still makes shots.
+ const firstScene=lines.findIndex(line=>line.kind==='scene');
+ if(source.start===0&&firstScene>0)for(const line of lines.slice(0,firstScene)){
+  if(/^(?:制作说明|制作备注|拍摄说明|拍摄备注|时长|预计时长|片长|类型|体裁|片型)\*{0,2}\s*[：:]/.test(line.text.replace(/^#{1,6}\s*|^\*\*/g,''))||
+     /^(?:短片|微短剧|短剧|长片|纪录片)\s*[，,；;：:]\s*(?:总?时长(?:约|[：:])?|约|大约)\s*(?:[\d.]+|[〇零一二两三四五六七八九十百半]+)\s*(?:分钟|分半|秒|小时)/.test(line.label))line.kind='production-note';
+ }
  return lines;
+}
+
+function shotDescriptionWithoutSound(source,shot,lines){
+ const soundStarts=new Set(lines.filter(line=>nonvisualKinds.has(line.kind)&&within(line,shot)).map(line=>line.start));
+ if(!soundStarts.size)return null;
+ let position=shot.start;
+ return slice(source,shot.start,shot.end).split('\n').filter(raw=>{
+  const length=pointLength(raw),start=position+length-pointLength(raw.trimStart());position+=length+1;
+  return !soundStarts.has(start);
+ }).join('\n').trim();
 }
 
 // Natural quoted dialogue remains anchored to its actual occurrence. A simple
@@ -90,8 +109,8 @@ export function productionQuotedSpeech(source){
  return found;
 }
 export function productionSpeechOccurrences(source){
- const declared=linesOf(source).filter(l=>cueKinds.has(l.kind)).map(l=>({...l,start:l.start+l.offset,end:l.start+l.offset+pointLength(l.spoken),text:l.spoken}));
- return [...declared,...productionQuotedSpeech(source).filter(q=>q.expected&&!declared.some(l=>q.start>=l.start&&q.end<=l.end)).map(q=>({...q,text:q.spoken}))];
+ const lines=linesOf(source),declared=lines.filter(l=>cueKinds.has(l.kind)).map(l=>({...l,start:l.start+l.offset,end:l.start+l.offset+pointLength(l.spoken),text:l.spoken}));
+ return [...declared,...productionQuotedSpeech(source).filter(q=>q.expected&&!lines.some(l=>l.kind==='production-note'&&within(q,l))&&!declared.some(l=>q.start>=l.start&&q.end<=l.end)).map(q=>({...q,text:q.spoken}))];
 }
 
 function declaredAliases(line){
@@ -107,7 +126,7 @@ export function buildProductionDraft(sources,{title='制作方案'}={}){
  if(!bounded(title))fail('PRODUCTION_DRAFT_INVALID',{issues:[{severity:'error',code:'INVALID_TITLE',message:'请填写制作方案名称。',sourceKey:null,start:null,end:null}]});
  const draft={schema:'production-draft/v1',title,sources:sources.map(snapshot),entities:[],scenes:[],shots:[],adaptations:[],diagnostics:[]};
  for(const [sourceIndex,source]of sources.entries()){
-  const prefix=`source-${sourceIndex+1}`,lines=linesOf(source),entities=new Map(),aliases=new Map();let scene=null,locationKey=null,sceneNumber=0,shotNumber=0;
+  const prefix=`source-${sourceIndex+1}`,lines=linesOf(source),entities=new Map(),aliases=new Map();let scene=null,locationKey=null,sceneNumber=0,shotNumber=0,lastShot=null,openingSounds=[];
   const addEntity=(kind,name,line,parentKey=null,declared=[])=>{
    const identity=kind+'/'+name+'/'+(parentKey??'');if(entities.has(identity)){const entity=entities.get(identity);entity.aliases=[...new Set([...entity.aliases,...declared])];return entity;}
    const entity={key:`${prefix}-entity-${entities.size+1}`,kind,name,aliases:declared,parentKey,sourceKey:source.key,start:line.start,end:line.end,reference:null};entities.set(identity,entity);draft.entities.push(entity);return entity;
@@ -118,26 +137,33 @@ export function buildProductionDraft(sources,{title='制作方案'}={}){
   }
   const openScene=(line,title)=>{
    if(scene)scene.end=line.start;
-   scene={key:`${prefix}-scene-${++sceneNumber}`,sourceKey:source.key,title,start:line.start,end:source.end};draft.scenes.push(scene);locationKey=null;
+   scene={key:`${prefix}-scene-${++sceneNumber}`,sourceKey:source.key,title,start:line.start,end:source.end};draft.scenes.push(scene);locationKey=null;lastShot=null;openingSounds=[];
    if(line.kind==='scene'&&line.location)locationKey=addEntity('Location',line.location,line).key;
   };
+  const attachCue=(shot,line)=>{
+   let speaker=null,voice=null;
+   if(line.kind==='dialogue'){
+    speaker=aliases.get(line.label)??addEntity('Character',line.label,line);if(!aliases.has(line.label))aliases.set(line.label,speaker);shot.entityKeys.push(speaker.key);
+    voice=addEntity('VoiceProfile',speaker.name+'的声音',line,speaker.key);
+   }else if(line.kind==='narration')voice=addEntity('VoiceProfile',line.label+'声音',line);
+   const cue={key:shot.key+'-cue-'+(shot.cues.length+1),kind:line.kind,start:line.start+line.offset,end:line.start+line.offset+pointLength(line.spoken),text:line.spoken,speakerKey:speaker?.key??null,voiceKey:voice?.key??null,instruction:line.instruction||({dialogue:'按照原文表达对白',narration:'按照原文表达旁白',music:'按此要求准备配乐',effect:'按此要求准备音效',ambience:'按此要求准备环境声'}[line.kind])};
+   shot.cues.push(cue);
+   shot.requirements.push({key:cue.key+'-audio',medium:'audio',cueKey:cue.key,description:cue.instruction});
+  };
   for(const line of lines){
-   if(['episode','title','declaration'].includes(line.kind))continue;
+   if(metadataKinds.has(line.kind))continue;
    if(line.kind==='scene'){openScene(line,line.label);continue;}
    if(!scene)openScene({start:source.start,kind:'implicit'},'场次 1');
-   const shot={key:`${prefix}-shot-${++shotNumber}`,sourceKey:source.key,sceneKey:scene.key,start:line.start,end:line.end,description:line.text,entityKeys:locationKey?[locationKey]:[],cues:[],requirements:[]};
-   if(cueKinds.has(line.kind)){
-    let speaker=null,voice=null;
-    if(line.kind==='dialogue'){
-     speaker=aliases.get(line.label)??addEntity('Character',line.label,line);if(!aliases.has(line.label))aliases.set(line.label,speaker);shot.entityKeys.push(speaker.key);
-     voice=addEntity('VoiceProfile',speaker.name+'的声音',line,speaker.key);
-    }else if(line.kind==='narration')voice=addEntity('VoiceProfile',line.label+'声音',line);
-    const cue={key:shot.key+'-cue-1',kind:line.kind,start:line.start+line.offset,end:line.start+line.offset+pointLength(line.spoken),text:line.spoken,speakerKey:speaker?.key??null,voiceKey:voice?.key??null,instruction:line.instruction||({dialogue:'按照原文表达对白',narration:'按照原文表达旁白',music:'按此要求准备配乐',effect:'按此要求准备音效',ambience:'按此要求准备环境声'}[line.kind])};
-    shot.cues.push(cue);
+   if(nonvisualKinds.has(line.kind)){
+    if(lastShot){lastShot.end=line.end;attachCue(lastShot,line);}else openingSounds.push(line);
+    continue;
    }
+   const shot={key:`${prefix}-shot-${++shotNumber}`,sourceKey:source.key,sceneKey:scene.key,start:openingSounds[0]?.start??line.start,end:line.end,description:line.text,entityKeys:locationKey?[locationKey]:[],cues:[],requirements:[]};
    shot.requirements.push({key:shot.key+'-image',medium:'image',cueKey:null,description:'为本镜头准备画面参考'},{key:shot.key+'-video',medium:'video',cueKey:null,description:'按本镜头画面与动作准备视频'});
-   for(const cue of shot.cues)shot.requirements.push({key:cue.key+'-audio',medium:'audio',cueKey:cue.key,description:cue.instruction});
-   draft.shots.push(shot);
+   for(const sound of openingSounds)attachCue(shot,sound);
+   openingSounds=[];
+   if(cueKinds.has(line.kind))attachCue(shot,line);
+   draft.shots.push(shot);lastShot=shot;
   }
  }
  draft.diagnostics=inspectProductionDraft(sources,draft).issues;return draft;
@@ -180,7 +206,7 @@ export function inspectProductionDraft(sources,draft,options){
   validShots.push(shot);
   if(!scene||scene.sourceKey!==source.key||!within(shot,scene))add('SHOT_SCENE_MISMATCH','镜头与所属场次的原文范围不一致。',source.key,shot.start,shot.end,{shotKey:shot.key});
   if(!bounded(shot.description))add('SHOT_DESCRIPTION_REQUIRED','请保留镜头的画面与动作描述。',source.key,shot.start,shot.end,{shotKey:shot.key});
-  else if(shot.description!==slice(source,shot.start,shot.end).trim()&&!adapted(source.key,shot))add('ADAPTATION_REASON_REQUIRED','画面描述与原文不同，请说明这处改编的理由。',source.key,shot.start,shot.end,{shotKey:shot.key});
+  else if(shot.description!==slice(source,shot.start,shot.end).trim()&&shot.description!==shotDescriptionWithoutSound(source,shot,lineMap.get(source.key))&&!adapted(source.key,shot))add('ADAPTATION_REASON_REQUIRED','画面描述与原文不同，请说明这处改编的理由。',source.key,shot.start,shot.end,{shotKey:shot.key});
   if(validateKeys(shot.entityKeys,'镜头'))for(const key of shot.entityKeys){const entity=entityMap.get(key);if(!entity)add('ENTITY_REFERENCE_MISSING','镜头引用的人物或地点尚未登记。',source.key,shot.start,shot.end,{shotKey:shot.key});else {usedEntities.add(key);if(entity.sourceKey!==source.key&&!entity.reference)add('ENTITY_MAPPING_REQUIRED','跨稿使用人物或地点时，请明确对应的已有身份。',source.key,shot.start,shot.end,{shotKey:shot.key});}}
   for(const cue of shot.cues){
    if(!plain(cue)||!identifier(cue.key)||cueKeys.has(cue.key)||!cueKinds.has(cue.kind)||!bounded(cue.instruction)){add('INVALID_CUE','镜头的声音需求不完整或重复。',source.key,shot.start,shot.end,{shotKey:shot.key});continue;}cueKeys.add(cue.key);allCues.push({cue,shot,source});
@@ -201,11 +227,13 @@ export function inspectProductionDraft(sources,draft,options){
   }
  }
  for(const source of sources){
-  const lines=lineMap.get(source.key),shots=validShots.filter(x=>x.sourceKey===source.key),cues=allCues.filter(x=>x.source.key===source.key),declared=lines.filter(x=>cueKinds.has(x.kind)),quoted=productionQuotedSpeech(source).filter(q=>!declared.some(l=>q.start>=l.start+l.offset&&q.end<=l.start+l.offset+pointLength(l.spoken))),expected=[...declared,...quoted.filter(q=>q.expected)],points=Array.from(source.text),counts=new Uint16Array(source.end-source.start),content=new Uint8Array(counts.length),adaptationMask=new Uint8Array(counts.length),sceneRanges=[...sceneMap.values()].filter(s=>s.sourceKey===source.key);
+  // Older saved drafts may already contain a note as a picture or labelled
+  // dialogue. Validate its original classification in that exact case.
+  const lines=lineMap.get(source.key).map(line=>line.kind==='production-note'&&draft.shots.some(shot=>shot?.sourceKey===source.key&&exactRange(shot,source)&&within(line,shot))?{...line,...classify(line.text,options)}:line),shots=validShots.filter(x=>x.sourceKey===source.key),cues=allCues.filter(x=>x.source.key===source.key),declared=lines.filter(x=>cueKinds.has(x.kind)),quoted=productionQuotedSpeech(source).filter(q=>!lines.some(l=>l.kind==='production-note'&&within(q,l))).filter(q=>!declared.some(l=>q.start>=l.start+l.offset&&q.end<=l.start+l.offset+pointLength(l.spoken))),expected=[...declared,...quoted.filter(q=>q.expected)],points=Array.from(source.text),counts=new Uint16Array(source.end-source.start),content=new Uint8Array(counts.length),adaptationMask=new Uint8Array(counts.length),sceneRanges=[...sceneMap.values()].filter(s=>s.sourceKey===source.key);
   const declaredNames=new Map();for(const line of lines)for(const entity of declaredAliases(line))for(const label of [entity.name,...entity.aliases]){if(!declaredNames.has(label))declaredNames.set(label,new Set());declaredNames.get(label).add(entity.name);}
   const episodeHeadings=lines.filter(l=>l.kind==='episode'),expectedEpisode=source.episodeNumber??(source.episodeName?.match(/第\s*([〇零一二两三四五六七八九十百\d]+)\s*集/)?.[1]?numeral(source.episodeName.match(/第\s*([〇零一二两三四五六七八九十百\d]+)\s*集/)[1]):null);
   for(const line of episodeHeadings)if(source.episodeId===null||expectedEpisode!==null&&line.number!==expectedEpisode||new Set(episodeHeadings.map(x=>x.number)).size>1)add('EPISODE_BOUNDARY_MISMATCH','原文集标记与所选集不一致，请更正范围或选择正确剧本。',source.key,line.start,line.end);
-  for(const line of lines.filter(l=>!['scene','episode','title','declaration'].includes(l.kind)))for(let i=line.start;i<line.end;i++)if(!/\s/u.test(points[i]))content[i-source.start]=1;
+  for(const line of lines.filter(l=>l.kind!=='scene'&&!metadataKinds.has(l.kind)))for(let i=line.start;i<line.end;i++)if(!/\s/u.test(points[i]))content[i-source.start]=1;
   for(const shot of shots)for(let i=shot.start;i<shot.end;i++)counts[i-source.start]++;
   for(const adaptation of adaptations.filter(a=>a.sourceKey===source.key))for(let i=adaptation.start;i<adaptation.end;i++)adaptationMask[i-source.start]=1;
   const addRuns=(code,message,predicate)=>{let start=null;for(let i=0;i<=counts.length;i++){if(i<counts.length&&predicate(i)){if(start===null)start=i;}else if(start!==null){add(code,message,source.key,start+source.start,i+source.start);start=null;}}};

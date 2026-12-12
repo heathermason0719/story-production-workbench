@@ -39,6 +39,7 @@ const resources={
   '/studio-editor.js':['../web/studio-editor.js','text/javascript; charset=utf-8'],
   '/studio-creation.js':['../web/studio-creation.js','text/javascript; charset=utf-8'],
   '/studio-trash.js':['../web/studio-trash.js','text/javascript; charset=utf-8'],
+  '/studio-visual-prep.js':['../web/studio-visual-prep.js','text/javascript; charset=utf-8'],
   '/studio-production.js':['../web/studio-production.js','text/javascript; charset=utf-8'],
   '/studio-production-generation.js':['../web/studio-production-generation.js','text/javascript; charset=utf-8'],
   '/studio-production.css':['../web/studio-production.css','text/css; charset=utf-8'],

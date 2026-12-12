@@ -169,3 +169,32 @@ test('capacity independently counts requirements and cues per source while prese
  d.shots[0].requirements.pop();assert.equal(inspectProductionDraft([s],d).ok,true);
  const more=source(s.text+'\n林晚：最后一次。'),extra=buildProductionDraft([more]),a=extra.shots[0],b=extra.shots[1];a.end=b.end;a.description=Array.from(more.text).slice(a.start,a.end).join('').trim();a.cues.push(...b.cues);extra.shots.splice(1,1);for(const shot of extra.shots)shot.requirements=[];result=inspectProductionDraft([more],extra);assert.equal(result.coverage.sources[0].shots,100);assert.equal(result.coverage.sources[0].cues,101);assert.equal(result.coverage.sources[0].requirements,0);assert.ok(result.issues.some(i=>i.code==='PLAN_ITEM_LIMIT'));
 });
+
+test('local preparation retains opening production notes as metadata and anchors standalone sound without picture demands',()=>{
+ const text='# 最后一格\r\n短片，约五分钟。两名演员，一间档案室。钟声、录音机和投递口承担画外信息。\r\n制作说明：无外景。\r\n人物：许宁、周师傅\r\n第一场 内景·档案室 夜\r\n环境声：雨。\r\n△许宁倒带。🌧️\r\n音效：投递口响两下。\r\n音乐（很轻）：钢琴。\r\n第二场 内景·走廊 夜\r\n周师傅：我听见了。\r\n音效：回声。';
+ const s=source(text),d=buildProductionDraft([s]),shots=d.shots;
+ assert.equal(d.scenes.length,2);
+ assert.deepEqual(shots.map(x=>x.description),['△许宁倒带。🌧️','周师傅：我听见了。']);
+ assert.deepEqual(shots.map(x=>x.cues.map(c=>c.kind)),[['ambience','effect','music'],['dialogue','effect']]);
+ assert.deepEqual(shots.map(x=>x.requirements.map(r=>r.medium)),[['image','video','audio','audio','audio'],['image','video','audio','audio']]);
+ assert.equal(shots[0].cues[2].instruction,'很轻');
+ for(const shot of shots)for(const cue of shot.cues){
+  assert.ok(shot.start<=cue.start&&cue.end<=shot.end);
+  assert.equal(Array.from(s.text).slice(cue.start,cue.end).join(''),cue.text);
+ }
+ assert.equal(inspectProductionDraft([s],d).ok,true);
+ const missing=structuredClone(d);missing.shots[0].cues.splice(1,1);
+ assert.ok(codes([s],missing).includes('SOUND_OCCURRENCE_MISSING'));
+});
+
+test('a meaningful unlabelled opening and unstructured prose still make pictures',()=>{
+ for(const text of ['远处的门开了。\n第一场 内景·档案室 夜\n许宁：是谁？','那天夜里，许宁一个人守档案室。\n门外有人敲了两下。']){
+  const s=source(text),d=buildProductionDraft([s]);assert.deepEqual(d.shots.map(x=>x.description),text.split('\n').filter(x=>!x.startsWith('第一场')));assert.equal(inspectProductionDraft([s],d).ok,true);
+ }
+});
+
+test('a sound-only scene does not borrow a picture from a different scene',()=>{
+ const s=source('第一场 内景·档案室 夜\n音效：钟响。\n第二场 内景·走廊 夜\n△许宁开门。'),d=buildProductionDraft([s]);
+ assert.deepEqual(d.shots.map(x=>x.description),['△许宁开门。']);
+ assert.ok(codes([s],d).includes('SOUND_OCCURRENCE_MISSING'));
+});

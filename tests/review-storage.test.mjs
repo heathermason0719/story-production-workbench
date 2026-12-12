@@ -96,7 +96,7 @@ test('additive P0a schema upgrade preserves object, receipt and event bytes',asy
   const legacy=['projects','objects','receipts','events'].map(table=>JSON.stringify(db.prepare(`SELECT * FROM ${table}`).all()));
   const result=new Core(s.root).query({projectId:s.projectId,type:'object',objectId});
   assert.equal(result.objectId,objectId);
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version,23);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version,24);
   assert.deepEqual(['projects','objects','receipts','events'].map(table=>JSON.stringify(db.prepare(`SELECT * FROM ${table}`).all())),legacy);
   assert.ok(before[1].includes(objectId));
 });

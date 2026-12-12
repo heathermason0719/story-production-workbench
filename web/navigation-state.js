@@ -9,7 +9,7 @@ const error = code => { throw Object.assign(new Error(code), {code}); };
 export function readLocation(search, path = '/') {
   if (!workspacePages.some(([p]) => p === path)) error('NAV_ROUTE_MISMATCH');
   const params = new URLSearchParams(search);
-  for (const key of ['project','episode','object','document','revision','direction','shot','cue','start','end','from','plan','planRevision','requirement','compareObject','compareRevision','avShot','avCue']) {
+  for (const key of ['project','episode','object','document','revision','direction','shot','cue','start','end','from','plan','planRevision','requirement','compareObject','compareRevision','avShot','avCue','mode']) {
     if (params.getAll(key).length > 1) error('NAV_INVALID_LOCATION');
   }
   if (params.has('object') && params.has('document') && params.get('object') !== params.get('document')) error('NAV_INVALID_LOCATION');
@@ -31,6 +31,10 @@ export function readLocation(search, path = '/') {
     for(const [key,field] of [['start','sourceStart'],['end','sourceEnd']]){if(!/^\d+$/.test(params.get(key)??''))error('NAV_INVALID_LOCATION');value[field]=Number(params.get(key));if(!Number.isSafeInteger(value[field]))error('NAV_INVALID_LOCATION');}
     if(path!=='/'||!value.revisionId||value.sourceEnd<=value.sourceStart)error('NAV_INVALID_LOCATION');
   }
+  if(params.has('mode')){
+    if(path!=='/edit'||params.get('mode')!=='preview'||!value.objectId||!value.revisionId)error('NAV_INVALID_LOCATION');
+    value.playbackMode='preview';
+  }
   if(params.has('from')){
     const from=params.get('from'),originPath=from.startsWith('/av?')?'/av':from.startsWith('/materials?')?'/materials':null;
     if(!originPath||from.includes('#')||from.includes('://'))error('NAV_INVALID_LOCATION');
@@ -41,7 +45,7 @@ export function readLocation(search, path = '/') {
 }
 export function locationURL(value) {
   const p = new URLSearchParams();
-  for (const [key, field] of [['project','projectId'],['episode','episode'],['object','objectId'],['revision','revisionId'],['direction','directionId'],['shot','shotId'],['cue','cueId'],['start','sourceStart'],['end','sourceEnd'],['from','returnTo'],['plan','planId'],['planRevision','planRevisionId'],['requirement','requirementId'],['compareObject','compareObjectId'],['compareRevision','compareRevisionId'],['avShot','avShotId'],['avCue','avCueId']]) {
+  for (const [key, field] of [['project','projectId'],['episode','episode'],['object','objectId'],['revision','revisionId'],['direction','directionId'],['shot','shotId'],['cue','cueId'],['start','sourceStart'],['end','sourceEnd'],['from','returnTo'],['plan','planId'],['planRevision','planRevisionId'],['requirement','requirementId'],['compareObject','compareObjectId'],['compareRevision','compareRevisionId'],['avShot','avShotId'],['avCue','avCueId'],['mode','playbackMode']]) {
     if (value[field] !== null && value[field] !== undefined && value[field] !== '') p.set(key, value[field]);
   }
   const path = value.path ?? '/overview';

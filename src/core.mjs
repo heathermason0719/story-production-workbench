@@ -1,4 +1,5 @@
 import { wakeWorkspaceQueue } from './workspace-queue.mjs';
+import {visualPrepSchema,visualPrepCommands,visualPrepQueries,validateVisualPrepCommand,validateVisualPrepQuery,executeVisualPrep,queryVisualPrep} from './visual-prep.mjs';
 import {storyRouteSchema,storyRouteCommands,storyRouteQueries,validateStoryRouteCommand,validateStoryRouteQuery,executeStoryRoute,queryStoryRoute,registerDefaultStoryRoutes,registerDefaultStoryDocument,registerStoryCandidate,migrateStoryRoutes,assertStoryPlanTargets} from './story-routes.mjs';
 import {mediaInputCommands,mediaInputQueries,validateMediaInputCommand,validateMediaInputQuery,executeMediaInput,queryMediaInput} from './media-input.mjs';
 import {productionCommands,productionQueries,validateProductionCommand,validateProductionQuery,executeProduction,queryProduction,productionGenerationAuthority} from './production.mjs';
@@ -57,6 +58,7 @@ function validateCommand(c) {
   if (plain(c) && c.type==='receiveLocalImage') return validateLocalImageCommand(c);
   if (plain(c) && videoCommands.includes(c.type)) return validateVideoCommand(c);
   if (plain(c) && mediaCommands.includes(c.type)) return validateMediaCommand(c);
+  if (plain(c) && visualPrepCommands.includes(c.type)) return validateVisualPrepCommand(c);
   if (plain(c) && avCommands.includes(c.type)) return validateAVCommand(c);
   if (plain(c) && shotCommands.includes(c.type)) return validateShotCommand(c);
   if (plain(c) && controlledCommands.includes(c.type)) return validateControlledCommand(c);
@@ -97,6 +99,7 @@ function validateQuery(q) {
   if (plain(q) && localAudioQueries.includes(q.type)) return validateLocalAudioQuery(q);
   if (plain(q) && audioQueries.includes(q.type)) return validateAudioQuery(q);
   if (plain(q) && reuseQueries.includes(q.type)) return validateReuseQuery(q);
+  if (plain(q) && visualPrepQueries.includes(q.type)) return validateVisualPrepQuery(q);
   if (plain(q) && localImageQueries.includes(q.type)) return validateLocalImageQuery(q);
   if (plain(q) && videoQueries.includes(q.type)) return validateVideoQuery(q);
   if (plain(q) && mediaQueries.includes(q.type)) return validateMediaQuery(q);
@@ -192,12 +195,12 @@ export class Core {
             if (db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").get().n) {
               fail('UNSUPPORTED_SCHEMA');
             }
-            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema + executionSchema + controlSchema + shotSchema + avSchema + mediaSchema + localImageSchema + videoSchema + audioSchema + localAudioSchema + editSchema + reuseSchema + discussionSchema + revisionNameSchema + writingSourceSchema + creationPlanSchema + storyRouteSchema);
-          } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23].includes(version)) fail('UNSUPPORTED_SCHEMA');
+            db.exec(schema + revisionSchema + importSchema + creationSchema + draftSchema + collaborationSchema + contextSchema + candidateSchema + executionSchema + controlSchema + shotSchema + avSchema + mediaSchema + localImageSchema + videoSchema + audioSchema + localAudioSchema + editSchema + reuseSchema + discussionSchema + revisionNameSchema + writingSourceSchema + creationPlanSchema + storyRouteSchema + visualPrepSchema);
+          } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].includes(version)) fail('UNSUPPORTED_SCHEMA');
           db.exec('COMMIT');
         } catch (error) { db.exec('ROLLBACK'); throw error; }
         db.exec('PRAGMA journal_mode=WAL');
-      } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23].includes(version)) fail('UNSUPPORTED_SCHEMA');
+      } else if (![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].includes(version)) fail('UNSUPPORTED_SCHEMA');
       // Additive local schema upgrade; never import donor data or rewrite P0a receipts.
       if (!readOnly && db.prepare('PRAGMA user_version').get().user_version === 1) {
         db.exec('BEGIN IMMEDIATE');
@@ -329,6 +332,9 @@ export class Core {
       }
       if(!readOnly && db.prepare('PRAGMA user_version').get().user_version===22){
         db.exec('BEGIN IMMEDIATE');try{const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();if(owner&&owner.id!==projectId)fail('PROJECT_MISMATCH');if(db.prepare('PRAGMA user_version').get().user_version===22){db.exec(storyRouteSchema);migrateStoryRoutes(db);}db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
+      }
+      if(!readOnly && db.prepare('PRAGMA user_version').get().user_version===23){
+        db.exec('BEGIN IMMEDIATE');try{const owner=db.prepare('SELECT id FROM projects WHERE singleton=1').get();if(owner&&owner.id!==projectId)fail('PROJECT_MISMATCH');if(db.prepare('PRAGMA user_version').get().user_version===23)db.exec(visualPrepSchema);db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}
       }
       bindStore(db, join(directory, 'blobs'));
       return db;
@@ -489,7 +495,7 @@ export class Core {
     return this.#execute(command,sessionToken);
   }
   executeHumanRevision(command, sessionToken) {
-    if (!plain(command) || !['createRevision','createShot',...storyRouteCommands,...productionCommands,...mediaInputCommands,...creationPlanCommands,...revisionNameCommands,...draftCommands,...avCommands,...mediaCommands,...videoCommands,...audioCommands,...editCommands].includes(command.type)) fail('INVALID_HUMAN_EDIT');
+    if (!plain(command) || !['createRevision','createShot',...visualPrepCommands.filter(t=>t!=='receiveVisualPrepImage'),...storyRouteCommands,...productionCommands,...mediaInputCommands,...creationPlanCommands,...revisionNameCommands,...draftCommands,...avCommands,...mediaCommands,...videoCommands,...audioCommands,...editCommands].includes(command.type)) fail('INVALID_HUMAN_EDIT');
     if (typeof sessionToken !== 'string' || !/^[a-f0-9]{64}$/.test(sessionToken)) fail('INVALID_MEMBER_SESSION');
     return this.#execute(command, sessionToken);
   }
@@ -515,6 +521,12 @@ export class Core {
     checkLocalBytes(command,bytes);
     return this.#execute(structuredClone(command),sessionToken,undefined,undefined,undefined,Buffer.from(bytes));
   }
+  receiveVisualPrepImage(command, sessionToken, bytes) {
+    validateVisualPrepCommand(command);
+    if(command.type!=='receiveVisualPrepImage'||typeof sessionToken!=='string'||!/^[a-f0-9]{64}$/.test(sessionToken))fail('INVALID_MEMBER_SESSION');
+    if(!Buffer.isBuffer(bytes)||bytes.length>8*1024*1024||hash(bytes)!==command.payload.contentHash)fail('INVALID_VISUAL_PREP_IMAGE');
+    return this.#execute(structuredClone(command),sessionToken,undefined,undefined,undefined,Buffer.from(bytes));
+  }
   #execute(command, sessionToken, agent, executionHost, controlHost, localBytes, humanReview, creationControlIntent=false,generationId=null) {
     let fingerprint = validateCommand(command);
     const { projectId, commandId, type, expectedVersion, payload: p } = command;
@@ -527,6 +539,7 @@ export class Core {
     if(revisionNameCommands.includes(type)&&sessionToken===undefined)fail('TRUSTED_HUMAN_EDIT_REQUIRED');
     if(type==='receiveReusedMedia'&&localBytes===undefined)fail('TRUSTED_REUSE_HOST_REQUIRED');
     if(type==='receiveLocalAudio'&&localBytes===undefined)fail('TRUSTED_LOCAL_AUDIO_HOST_REQUIRED');
+    if(visualPrepCommands.includes(type)&&(sessionToken===undefined||type==='receiveVisualPrepImage'&&localBytes===undefined))fail('TRUSTED_HUMAN_EDIT_REQUIRED');
     if(type==='receiveLocalImage'&&localBytes===undefined)fail('TRUSTED_LOCAL_IMAGE_HOST_REQUIRED');
     if(type==='submitAgentCandidate'&&!agent)fail('TRUSTED_AGENT_HOST_REQUIRED',{locator:'command'});
     if([...executionCommands,...controlledCommands].includes(type)&&!executionHost)fail('TRUSTED_EXECUTION_HOST_REQUIRED');
@@ -605,6 +618,8 @@ export class Core {
           result=executeVideo(db,command,author,executeRevision);
         } else if (mediaCommands.includes(type)) {
           result=executeMedia(db,command,author,executeRevision);
+        } else if (visualPrepCommands.includes(type)) {
+          result=executeVisualPrep(db,command,author,localBytes);
         } else if (avCommands.includes(type)) {
           result=executeAV(db,command,author,executeRevision);
         } else if (shotCommands.includes(type)) {
@@ -696,6 +711,7 @@ export class Core {
       if (localAudioQueries.includes(type)) return queryLocalAudio(db,query);
       if (audioQueries.includes(type)) return queryAudio(db,query);
       if (reuseQueries.includes(type)) return queryReuse(db,query);
+      if (visualPrepQueries.includes(type)){if(!author)fail('INVALID_MEMBER_SESSION');return queryVisualPrep(db,query);}
       if (localImageQueries.includes(type)) return queryLocalImage(db,query);
       if (videoQueries.includes(type)) return queryVideo(db,query);
       if (mediaQueries.includes(type)) return queryMedia(db,query);

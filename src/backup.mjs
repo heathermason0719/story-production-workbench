@@ -1,3 +1,4 @@
+import {visualPrepSchema,validateVisualPrepFacts} from './visual-prep.mjs';
 import {storyRouteSchema,validateStoryRouteFacts} from './story-routes.mjs';
 import {validateCreationAuthorizationFacts} from './creation-authorization.mjs';
 import {validateMediaInputFacts} from './media-input.mjs';
@@ -37,7 +38,7 @@ const digestPattern=/^[a-f0-9]{64}$/;
 const pendingPattern=/^\.pending-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const disabled='backup-disabled:';
 const credentialPolicy=version=>version>=9?'disabled-session-approval-and-execution-key-hashes/v2':'disabled-session-and-approval-token-hashes/v1';
-const sqlFor=v=>schema+(v>=2?revisionSchema:'')+(v>=3?importSchema:'')+(v>=4?creationSchema:'')+(v>=5?draftSchema:'')+(v>=6?collaborationSchema:'')+(v>=7?contextSchema:'')+(v>=8?candidateSchema:'')+(v>=9?executionSchema:'')+(v>=10?controlSchema:'')+(v>=11?shotSchema:'')+(v>=12?avSchema:'')+(v>=13?mediaSchema:'')+(v>=14?localImageSchema:'')+(v>=15?videoSchema:'')+(v>=16?audioSchema+localAudioSchema:'')+(v>=17?editSchema:'')+(v>=18?reuseSchema:'')+(v>=19?discussionSchema:'')+(v>=20?revisionNameSchema:'')+(v>=21?writingSourceSchema:'')+(v>=22?creationPlanSchema:'')+(v>=23?storyRouteSchema:'');
+const sqlFor=v=>schema+(v>=2?revisionSchema:'')+(v>=3?importSchema:'')+(v>=4?creationSchema:'')+(v>=5?draftSchema:'')+(v>=6?collaborationSchema:'')+(v>=7?contextSchema:'')+(v>=8?candidateSchema:'')+(v>=9?executionSchema:'')+(v>=10?controlSchema:'')+(v>=11?shotSchema:'')+(v>=12?avSchema:'')+(v>=13?mediaSchema:'')+(v>=14?localImageSchema:'')+(v>=15?videoSchema:'')+(v>=16?audioSchema+localAudioSchema:'')+(v>=17?editSchema:'')+(v>=18?reuseSchema:'')+(v>=19?discussionSchema:'')+(v>=20?revisionNameSchema:'')+(v>=21?writingSourceSchema:'')+(v>=22?creationPlanSchema:'')+(v>=23?storyRouteSchema:'')+(v>=24?visualPrepSchema:'');
 const quote=s=>'"'+s.replaceAll('"','""')+'"';
 const stableRows=rows=>rows.map(r=>({...r})).sort((a,b)=>canonical(a).localeCompare(canonical(b),'en'));
 function exists(path) { try { lstatSync(path); return true; } catch(e) { if(e.code==='ENOENT') return false; throw e; } }
@@ -68,7 +69,7 @@ function schemaInfo(db) {
     objects:db.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name").all().map(r=>({...r}))};
 }
 function expectedSchema(version) {
-  if(![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23].includes(version)) fail('UNSUPPORTED_BACKUP_SCHEMA');
+  if(![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].includes(version)) fail('UNSUPPORTED_BACKUP_SCHEMA');
   const db=new DatabaseSync(':memory:');
   try {db.exec(sqlFor(version));return schemaInfo(db);} finally {db.close();}
 }
@@ -145,6 +146,7 @@ function validateFacts(rows,projectId) {
   validateAudioFacts(rows,projectId);
   validateLocalAudioFacts(rows,projectId);
   validateLocalImageFacts(rows,projectId);
+  validateVisualPrepFacts(rows);
   validateAVFacts(rows,projectId);
   validateShotFacts(rows,projectId);
   validateContextFacts(rows,projectId);
@@ -234,8 +236,8 @@ function validateFacts(rows,projectId) {
 }
 function contentReferences(rows) {
   const refs=new Map();
-  for(const [table,column] of [['revisions','content_hash'],['source_artifacts','content_hash'],['execution_artifacts','content_hash'],['execution_deliveries','content_hash'],['audio_receipts','content_hash'],['local_audio_receipts','content_hash'],['video_receipts','content_hash'],['media_receipts','content_hash'],['local_image_receipts','content_hash']]) for(const row of rows[table]??[]) {
-    const h=row[column]; if(!digestPattern.test(h)) fail('INCOMPLETE_CONTENT_REFERENCE');
+  for(const [table,column] of [['revisions','content_hash'],['source_artifacts','content_hash'],['execution_artifacts','content_hash'],['execution_deliveries','content_hash'],['audio_receipts','content_hash'],['local_audio_receipts','content_hash'],['video_receipts','content_hash'],['media_receipts','content_hash'],['local_image_receipts','content_hash'],['visual_prep_records','content_hash']]) for(const row of rows[table]??[]) {
+    const h=row[column]; if(table==='visual_prep_records'&&row.kind!=='image')continue; if(!digestPattern.test(h)) fail('INCOMPLETE_CONTENT_REFERENCE');
     if(!refs.has(h)) refs.set(h,[]); refs.get(h).push({table,id:row.id??row.attempt_id});
   }
   for(const row of rows.audio_receipts??[]){
@@ -275,6 +277,7 @@ function contentInventory(directory,rows) {
   validateAudioFacts(rows,rows.projects[0].id,digest=>readFileSync(join(directory,digest)));
   validateLocalAudioFacts(rows,rows.projects[0].id,digest=>readFileSync(join(directory,digest)));
   validateLocalImageFacts(rows,rows.projects[0].id,digest=>readFileSync(join(directory,digest)));
+  validateVisualPrepFacts(rows,digest=>readFileSync(join(directory,digest)));
   validateShotFacts(rows, rows.projects[0].id, digest => JSON.parse(readFileSync(join(directory,digest),'utf8')));
   validateAVFacts(rows,rows.projects[0].id,digest=>JSON.parse(readFileSync(join(directory,digest),'utf8')));
   validateProductionFacts(rows,rows.projects[0].id,digest=>JSON.parse(readFileSync(join(directory,digest),'utf8')));

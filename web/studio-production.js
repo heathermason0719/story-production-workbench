@@ -1,3 +1,4 @@
+const {createVisualPrep}=await import('./studio-visual-prep.js').catch(()=>({createVisualPrep:()=>null}));
 import {createStudioProductionGeneration,generationCanInstall} from './studio-production-generation.js';
 // P3c uses the existing workspace and immutable production records. The layout
 // follows the reference workbench's episode -> scene -> expandable shot flow;
@@ -79,9 +80,119 @@ export function clearProductionRequest(client,projectId,commandId){
   for(const [key,field]of [['production-request/'+projectId,'commandId'],['production-cancel/'+projectId,'requestId'],['production-cancel/'+projectId+'/'+commandId,'requestId']]){const original=client.get(key);if(original?.[field]===commandId)client.removeIf(key,original);}
 }
 
+// Mount a read-only lens on the saved shot. None of these calls selects,
+// adopts, imports, or dispatches media. The existing media panel handles writes.
+const shotMediaName={image:'画面',video:'视频',audio:'声音'};
+const shotMime={image:'image/png',video:'video/mp4',audio:'audio/wav'};
+function shotCandidateLabel(c){
+  if(c.review==='rejected')return '已拒用';
+  if(c.adopted)return '已正式采用';
+  if(c.taskSelection?.uses?.some(u=>u.current!==false))return '本次选用';
+  return '有候选';
+}
+function shotMediaRank(c){const label=shotCandidateLabel(c);return label==='已正式采用'?2:label==='本次选用'?1:0;}
+function shotCandidates(data){return data.candidates.filter(c=>c.readable&&c.exactPlan!==false&&c.review!=='rejected').sort((a,b)=>shotMediaRank(b)-shotMediaRank(a));}
+function shotMediaRows(value,shot,projectId){
+  const plan=value?.plans?.find(p=>p.sourceKey===shot.sourceKey),saved=value?.shots?.find(s=>s.key===shot.key&&s.sourceKey===shot.sourceKey);
+  if(!value?.id||!plan||!saved)return [];
+  const savedShots=value.shots.filter(s=>s.sourceKey===shot.sourceKey), avShot=plan.proposal.shots[savedShots.indexOf(saved)];
+  if(savedShots.length!==plan.proposal.shots.length||avShot?.description!==saved.description)return [];
+  const shotId=avShot.shotId,cues=new Set(plan.proposal.cues.filter(c=>c.shotIds.includes(shotId)).map(c=>c.cueId));
+  const needs=plan.proposal.requirements.filter(r=>r.targetType==='shot'?r.targetId===shotId:cues.has(r.targetId));
+  const originals=saved.requirements??[];
+  // The public handoff retains the ordered shot needs, while the matching
+  // immutable AV plan holds their IDs. Never fall back to another revision.
+  if(needs.length!==originals.length||needs.some((r,i)=>r.medium!==originals[i].medium||r.description!==originals[i].description))return [];
+  return needs.flatMap((r,i)=>shot.requirements.some(x=>x.key===originals[i].key&&x.medium===r.medium)?[{
+    kind:r.medium,title:r.description,scope:{projectId,planId:plan.objectId,planRevisionId:plan.revisionId,requirementId:r.requirementId},
+  }]:[]);
+}
+
+function createShotDesk(invoke,root){
+  let closed=false,running=0;const queue=[],requests=new Map(),assets=new Map(),urls=new Set();
+  const pump=()=>{while(!closed&&running<4&&queue.length){const {task,resolve,reject}=queue.shift();running++;Promise.resolve().then(task).then(resolve,reject).finally(()=>{running--;pump();});}};
+  const fetch=(method,input)=>new Promise((resolve,reject)=>{if(closed){reject(Error('Desk closed'));return;}queue.push({task:()=>invoke(method,input),resolve,reject});pump();});
+  const load=({scope})=>{const k=scope.requirementId;if(!requests.has(k))requests.set(k,fetch('readMediaMaterials',scope).then(shotCandidates).catch(e=>{requests.delete(k);throw e;}));return requests.get(k);};
+  const observed=new WeakMap();
+  const observer=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{
+    for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);observed.get(entry.target)?.();}
+  },{root,rootMargin:'100px 0px'});
+  function visible(el,fn){if(observer){observed.set(el,fn);observer.observe(el);}else queueMicrotask(fn);}
+  function url(scope,c){
+    const key=c.objectId+'/'+c.revisionId;
+    if(!assets.has(key))assets.set(key,fetch('readMediaBytes',{...scope,objectId:c.objectId,revisionId:c.revisionId}).then(({base64})=>{
+      if(closed)throw Error('Desk closed');
+      const bytes=Uint8Array.from(atob(base64),x=>x.charCodeAt(0)),u=URL.createObjectURL(new Blob([bytes],{type:shotMime[c.medium]}));urls.add(u);return u;
+    }).catch(e=>{assets.delete(key);throw e;}));
+    return assets.get(key);
+  }
+  async function mountAsset(el,row,c,alt){
+    try{
+      const source=await url(row.scope,c);
+      if(closed||!el.isConnected)return;
+      const media=node(c.medium==='image'?'img':c.medium);
+      media.src=source;
+      if(c.medium==='image'){media.alt=alt;media.decoding='async';}
+      else{media.controls=true;media.preload='metadata';media.setAttribute('aria-label',alt);media.onplay=()=>{for(const other of root.querySelectorAll('audio,video'))if(other!==media)other.pause();};}
+      media.onerror=()=>{if(media.isConnected)el.replaceChildren(node('span','素材暂时无法预览'));};
+      el.replaceChildren(media);
+    }catch{if(!closed&&el.isConnected)el.replaceChildren(node('span','素材暂时无法预览'));}
+  }
+  function cover(plate,badge,rows,n){
+    const picture=rows.filter(r=>r.kind!=='audio');
+    if(!picture.length){plate.textContent='无画面素材';badge.textContent='';return;}
+    visible(plate,async()=>{
+      try{
+        const candidates=(await Promise.all(picture.map(async row=>(await load(row)).map(c=>({row,c}))))).flat().sort((a,b)=>shotMediaRank(b.c)-shotMediaRank(a.c)||Number(b.c.medium==='image')-Number(a.c.medium==='image'));
+        if(closed||!plate.isConnected)return;
+        const match=candidates[0];
+        if(!match){plate.textContent='还没有画面';badge.textContent='待准备';return;}
+        const {row,c}=match;
+        badge.textContent=shotCandidateLabel(c);
+        badge.dataset.pick=shotMediaRank(c)?'selected':'candidate';
+        if(c.medium==='video')plate.textContent='▶ 视频';
+        else await mountAsset(plate,row,c,'镜头 '+n+' 的画面');
+      }catch{if(!closed&&plate.isConnected){plate.textContent='画面暂未读到';badge.textContent='';}}
+    });
+  }
+  function detail(box,rows){
+    if(!rows.length)return;
+    const panel=node('section',null,{class:'shot-desk-media','aria-label':'本镜画面和声音'});panel.append(node('h3','本镜画面与声音'));box.append(panel);
+    for(const row of rows){
+      const section=node('article',null,{class:'shot-desk-asset'}),cap=node('header',null,{class:'shot-desk-asset-caption'}),content=node('div','正在读取…',{class:'shot-desk-asset-body'});
+      cap.append(node('strong',shotMediaName[row.kind]),node('span',row.title));section.append(cap,content);panel.append(section);
+      async function show(){
+        try{
+          const list=await load(row);if(closed||!content.isConnected)return;
+          if(!list.length){content.textContent='尚无可预览素材';return;}
+          const tags=node('div',null,{class:'shot-desk-asset-tools'}),stage=node('div'),preview=(compare=false,second=1)=>{
+            const group=node('div',null,{class:compare?'shot-desk-compare':'shot-desk-single'});
+            for(const i of compare?[0,second]:[0]){
+              const c=list[i],frame=node('figure',null,{class:'shot-desk-frame'}),media=node('div','读取中…',{class:'shot-desk-player'}),tag=shotCandidateLabel(c);
+              frame.append(media,node('figcaption',tag==='有候选'?'候选 '+(i+1):tag+' · 第 '+(i+1)+' 份'));group.append(frame);
+              queueMicrotask(()=>mountAsset(media,row,c,shotMediaName[row.kind]+'候选 '+(i+1)));
+            }
+            stage.replaceChildren(group);
+          };
+          if(list.length>1){
+            const choose=node('select',null,{'aria-label':'选择另一份'+shotMediaName[row.kind]+'候选',hidden:''}),compare=node('button','并排比较',{type:'button',class:'btn btn-sm btn-secondary','aria-expanded':'false'});
+            for(let i=1;i<list.length;i++)choose.append(opt(String(i),'候选 '+(i+1)));
+            compare.onclick=()=>{const expanded=choose.hidden;choose.hidden=!expanded;compare.textContent=expanded?'收起比较':'并排比较';compare.setAttribute('aria-expanded',String(expanded));preview(expanded,Number(choose.value));};
+            choose.onchange=()=>preview(true,Number(choose.value));tags.append(node('span',list.length+' 份候选'),compare,choose);
+          }
+          content.replaceChildren(stage);if(tags.childNodes.length)content.append(tags);preview();
+        }catch{if(!closed&&content.isConnected){const retry=node('button','重新读取素材',{type:'button',class:'btn btn-sm btn-secondary'});retry.onclick=show;content.replaceChildren(node('span','本镜素材暂未读到。'),retry);}}
+      }
+      show();
+    }
+  }
+  return {cover,detail,close(){closed=true;observer?.disconnect();for(const job of queue.splice(0))job.reject(Error('Desk closed'));for(const u of urls)URL.revokeObjectURL(u);urls.clear();}};
+}
+
 export function createStudioProduction({client,notify=()=>{},onSaved=()=>{},media=null,onOpenSource=()=>{},onOrganizeSource=()=>{}}){
   const workspaces=new Map(),dialogs=new Set();let current=null,view=null,mountEpoch=0,scopeEpoch=0,composing=false;
   const invoke=(method,input)=>client.invoke(method,input);
+  const prep=createVisualPrep({invoke,dialog,notify,canEdit:w=>permission(w,'edit'),render,active:w=>active(w)});
   const catalogScope=w=>({projectId:w.projectId,...(w.routeId===undefined?{}:{routeId:w.routeId})});
   const active=w=>current===w&&w.root?.isConnected;
   const permission=(w,action='edit')=>w.actions.includes(action);
@@ -104,7 +215,7 @@ export function createStudioProduction({client,notify=()=>{},onSaved=()=>{},medi
   function sourceLabel(w,s){const episode=s.episodeId===null?'不分集':s.episodeName??episodeName(w,s.episodeId);return s.name.startsWith(episode)?s.name:episode+' · '+s.name;}
   function enrichSources(w,sources){return sources.map(s=>({...w.catalog.sources.find(c=>sourceIdentity(c)===sourceIdentity(s)),...s}));}
   function updateStatus(w){if(!w.root)return;const b=w.buffer,v=b.value,d=v?.draft;
-    const status=w.root.querySelector('[data-production-status]');if(status)status.textContent=w.busy?'正在处理，请稍候':b.pending?'保存待核对':b.dirty?'有修改，尚未保存':v?.id?'第 '+v.version+' 版 · 已保存':'先选择剧本与范围';
+    const status=w.root.querySelector('[data-production-status]');if(status)status.textContent=w.busy?'正在处理，请稍候':b.pending?'保存待核对':b.dirty?'有修改，尚未保存':v?.id?'已保存':'先选择剧本与范围';
     const count=w.root.querySelector('[data-production-count]');if(count)count.textContent=d?`${d.scenes.length} 场 · ${d.shots.length} 镜 · ${d.shots.reduce((n,s)=>n+s.cues.length,0)} 项声音`:'从剧本安排镜头、对白与素材需求';
     for(const n of w.root.querySelectorAll('[data-mutate]'))n.disabled=n.dataset.readOnly==='true'||n.dataset.running==='true'||w.busy||Boolean(b.pending)||!permission(w,n.dataset.permission??'edit');
     const save=w.root.querySelector('#production-save');if(save)save.disabled=w.busy||!d||(!b.dirty&&Boolean(v?.id))||Boolean(b.pending)||!permission(w);
@@ -127,9 +238,12 @@ export function createStudioProduction({client,notify=()=>{},onSaved=()=>{},medi
   async function loadCatalog(w){const epoch=++w.epoch,work=(async()=>{try{const data=await invoke('readProductionState',catalogScope(w));if(epoch!==w.epoch)return;w.catalog=data;w.loaded=true;w.loadError=false;if(!w.buffer.value&&data.handoffs.length){const result=await invoke('readProduction',{projectId:w.projectId,handoffId:data.handoffs[0].id});if(epoch!==w.epoch||w.buffer.dirty)return;install(w,result);}if(active(w))render(w);}catch(e){if(epoch!==w.epoch)return;w.loaded=true;w.loadError=true;if(active(w)){render(w);notify('制作内容暂未读取成功。当前修改仍保留，可重新读取。',true);}}})();w.loading=work;try{await work;}finally{if(w.loading===work)w.loading=null;}}
   function install(w,result,changed=false){w.recoveryRequestId=null;w.buffer.replace(result,changed);w.sources=enrichSources(w,result.sources??result.draft.sources);w.seed=copy(result.draft);w.sourceKey=result.draft.sources[0]?.key??null;w.expanded.clear();w.selected.clear();w.released=[];}
   async function openSaved(w,id,version){if(!await canReplace(w))return;w.busy=true;updateStatus(w);try{const result=await invoke('readProduction',{projectId:w.projectId,handoffId:id,...(version?{version}:{})});install(w,result);if(active(w))render(w);}finally{w.busy=false;updateStatus(w);}}
-  function render(w){if(!active(w)||composing)return;if(w.tab!=='media')media?.unmount();w.root.dataset.productionTab=w.tab;const focus=captureFocus(w),v=w.buffer.value,draft=v?.draft;w.root.replaceChildren();
+  function render(w){if(!active(w)||composing)return;w.desk?.close();w.desk=null;if(w.tab!=='media')media?.unmount();w.root.dataset.productionTab=w.tab;const focus=captureFocus(w),scroll=w.root.querySelector('.production-content')?.scrollTop,v=w.buffer.value,draft=v?.draft;w.root.replaceChildren();
     const header=node('header',null,{class:'production-header'}),heading=node('div',null,{class:'production-heading'});heading.append(node('h1',draft?.title??'镜头与声音'),node('p',null,{'data-production-count':''}));
-    const tools=node('div',null,{class:'production-toolbar'});if(draft)tools.append(button(w,'重命名',()=>renameDialog(w),{id:'production-rename',mutate:true}));tools.append(button(w,'生成分镜方案',()=>sourceDialog(w,true),{id:'production-generate',primary:true}),button(w,'本地整理',()=>sourceDialog(w),{id:'production-new',mutate:true}),button(w,'生成记录',()=>generation.records(w),{id:'production-generation-history'}),button(w,'历史版本',()=>historyDialog(w),{id:'production-history'}),button(w,'工程日志',()=>logDialog(w),{id:'production-log'}));
+    const tools=node('div',null,{class:'production-toolbar'});const more=node('details',null,{class:'shot-desk-more'}),extras=node('div',null,{class:'shot-desk-tools'});more.append(node('summary','更多操作'),extras);
+    if(draft)extras.append(button(w,'重命名',()=>renameDialog(w),{id:'production-rename',mutate:true}));
+    extras.append(button(w,'从剧本整理分镜',()=>sourceDialog(w),{id:'production-new',mutate:true}),button(w,'生成记录',()=>generation.records(w),{id:'production-generation-history'}),button(w,'历史版本',()=>historyDialog(w),{id:'production-history'}),button(w,'工程日志',()=>logDialog(w),{id:'production-log'}));
+    tools.append(button(w,'生成分镜方案',()=>sourceDialog(w,true),{id:'production-generate',primary:true}),more);
     header.append(heading,tools);const savebar=node('div',null,{class:'production-savebar'}),left=node('div',null,{class:'production-plan-picker'});
     const saved=node('select',null,{id:'production-plan','aria-label':'当前制作方案'});saved.append(opt('',draft&&!v.id?'尚未保存的新方案':'选择已有制作方案'));for(const p of w.catalog.handoffs)saved.append(opt(p.id,p.title));saved.value=v?.id??'';saved.onchange=()=>run(w,async()=>{const id=saved.value;if(id)await openSaved(w,id);else saved.value=v?.id??'';});left.append(saved,node('span',null,{'data-production-status':'',class:'production-save-status'}));
     const actions=node('div',null,{class:'production-toolbar'}),pendingActions=node('div',null,{class:'production-pending-actions'});pendingActions.append(button(w,'核对保存',()=>reconcile(w),{id:'production-reconcile'}),button(w,'停止续办',()=>stopPending(w),{id:'production-stop'}));actions.append(pendingActions,button(w,'审阅与采用',()=>reviewList(w),{id:'production-review'}),button(w,'保存制作方案',()=>save(w),{id:'production-save',mutate:true,primary:true}));savebar.append(left,actions);w.root.append(header,savebar);
@@ -140,7 +254,7 @@ export function createStudioProduction({client,notify=()=>{},onSaved=()=>{},medi
     else if(!draft){const empty=node('div',null,{class:'production-empty'});empty.append(node('span','🎬',{class:'production-empty-icon'}),node('h2','从一份剧本开始制作'),node('p','选择已经保存的短片或分集剧本，确定本次场次，再逐镜安排画面、对白和素材。'),button(w,'生成分镜方案',()=>sourceDialog(w,true),{id:'production-empty-generate',mutate:true,permission:'executeAgent',primary:true}),button(w,'选择剧本与范围 · 本地整理',()=>sourceDialog(w),{id:'production-empty-start',mutate:true}),node('small','模型可以创作镜头与声音方案；本地整理可供你直接手工安排。两种方式都保留原剧本与独立审阅。'));body.append(empty);}
     else if(w.tab==='media'){body.classList.add('production-media-content');if(!v.id)body.append(node('p','先保存这份镜头与声音方案，再准备媒体。',{class:'production-empty'}));else if(!media)body.append(node('p','媒体准备模块尚未载入。现有镜头编辑仍可继续；从原入口更新服务后即可使用媒体准备。',{class:'production-empty'}));else{const mediaEpoch=w.mediaEpoch=(w.mediaEpoch??0)+1;body.append(node('p','正在读取准确保存方案…',{class:'production-empty'}));invoke('readProduction',{projectId:w.projectId,handoffId:v.id,version:v.version}).then(saved=>{if(!active(w)||w.tab!=='media'||w.mediaEpoch!==mediaEpoch||!body.isConnected)return;return media.mount(view,body,{mode:'prepare',production:saved,sourceKey:w.sourceKey,selectedShotKeys:[...w.selected],dirty:w.buffer.dirty});}).catch(()=>{if(active(w)&&body.isConnected)notify('媒体准备尚未读取完成，镜头修改仍保留。请重新进入媒体准备重试。',true);});}}
     else {const sources=node('nav',null,{class:'production-source-tabs','aria-label':'制作分集范围'});for(const s of draft.sources){const b=button(w,sourceLabel(w,s),()=>{w.sourceKey=s.key;w.selected.clear();render(w);},{className:'production-source-tab'});b.dataset.sourceKey=s.key;b.setAttribute('aria-current',String(s.key===w.sourceKey));sources.append(b);}body.append(sources);if(w.tab==='shots')renderShots(w,body);if(w.tab==='entities')renderEntities(w,body);if(w.tab==='checks')renderChecks(w,body);}
-    updateStatus(w);restoreFocus(w,focus);
+    updateStatus(w);if(scroll)body.scrollTop=scroll;restoreFocus(w,focus);
   }
   async function sourceDialog(w,useModel=false,presets=[]){const sourceEpoch=w.sourceEpoch=(w.sourceEpoch??0)+1,opened=scopeEpoch,routeId=w.routeId,currentScope=()=>active(w)&&w.sourceEpoch===sourceEpoch&&opened===scopeEpoch&&w.routeId===routeId,catalog=await invoke('readProductionState',catalogScope(w));if(!currentScope())return false;w.catalog=catalog;if(useModel){if(w.busy||w.buffer.pending)throw Error('请先核对当前保存，再开始生成。');if(!generation.canGenerate(w))throw Error('当前成员没有开始分镜生成的权限。');}else if(!await canReplace(w))return false;if(!currentScope())return false;
     for(const preset of presets)if(preset.planId!==undefined||preset.bindingId!==undefined){const source=catalog.sources.find(s=>sourceIdentity(s)===sourceIdentity(preset));if(!source?.taskBindings?.some(b=>b.planId===preset.planId&&b.bindingId===preset.bindingId))throw Error('创作安排的选用稿已变化，请返回本次创作重新交接。');}
@@ -161,12 +275,18 @@ export function createStudioProduction({client,notify=()=>{},onSaved=()=>{},medi
     function updateCount(){count.textContent='已选 '+choices.size+' 份剧本';if(preview)preview.disabled=!choices.size||working;if(automatic)automatic.disabled=!choices.size||working;}
     d.foot.append(count,cancel,preview,automatic);updateCount();return true;
   }
-  function renderShots(w,body){const draft=w.buffer.value.draft,source=draft.sources.find(s=>s.key===w.sourceKey),full=w.sources.find(s=>s.key===w.sourceKey);if(!source)return;
-    const bar=node('div',null,{class:'production-section-toolbar'});bar.append(node('span',(full?.versionName??source.versionName??'准确保存稿')+(source.selection?.origin==='automatic'?' · 来自自动选用，尚需独立审阅':''),{class:'production-help'}),button(w,'全选镜头',()=>{draft.shots.filter(s=>s.sourceKey===w.sourceKey).forEach(s=>w.selected.add(s.key));render(w);},{id:'production-select-all'}),button(w,'补充视频需求',()=>{setDraft(w,addProductionVideoRequirements(draft,[...w.selected],()=>client.uid()));notify('已为选中镜头补充视频需求，请保存制作方案后进入媒体准备。');},{id:'production-add-video',mutate:true}),button(w,'合并选中镜头',()=>{setDraft(w,mergeProductionShots(draft,[...w.selected],w.sources));w.selected.clear();},{id:'production-merge',mutate:true}),button(w,'重做选中镜头',()=>repairGeneration(w),{id:'production-ai-repair'}),button(w,'检查剧本与分镜',()=>inspect(w,true),{id:'production-inspect'}));body.append(bar);
+  function btnForPrep(w){const row=node('div',null,{class:'visual-prep-sheet-link'});row.append(button(w,'拍摄清单',()=>prep.openSheet(w,[...w.selected]),{id:'production-prep-sheet'}));return row;}
+  function renderShots(w,body){if(prep)body.append(btnForPrep(w));const draft=w.buffer.value.draft,source=draft.sources.find(s=>s.key===w.sourceKey),full=w.sources.find(s=>s.key===w.sourceKey);if(!source)return;
+    const tools=node('details',null,{class:'shot-desk-batch'});tools.append(node('summary','批量与分镜工具'));const bar=node('div',null,{class:'production-section-toolbar'});bar.append(node('span',(full?.versionName??source.versionName??'准确保存稿')+(source.selection?.origin==='automatic'?' · 来自自动选用，尚需独立审阅':''),{class:'production-help'}),button(w,'全选镜头',()=>{draft.shots.filter(s=>s.sourceKey===w.sourceKey).forEach(s=>w.selected.add(s.key));render(w);},{id:'production-select-all'}),button(w,'补充视频需求',()=>{setDraft(w,addProductionVideoRequirements(draft,[...w.selected],()=>client.uid()));notify('已为选中镜头补充视频需求，请保存制作方案后进入媒体准备。');},{id:'production-add-video',mutate:true}),button(w,'合并选中镜头',()=>{setDraft(w,mergeProductionShots(draft,[...w.selected],w.sources));w.selected.clear();},{id:'production-merge',mutate:true}),button(w,'重做选中镜头',()=>repairGeneration(w),{id:'production-ai-repair'}),button(w,'检查剧本与分镜',()=>inspect(w,true),{id:'production-inspect'}));tools.append(bar);body.append(tools);w.desk=createShotDesk(invoke,body);
     for(const scene of draft.scenes.filter(s=>s.sourceKey===w.sourceKey)){const section=node('section',null,{class:'production-scene','data-scene-key':scene.key}),title=node('div',null,{class:'production-scene-heading'});title.append(node('h2',scene.title));const shots=draft.shots.filter(s=>s.sceneKey===scene.key);title.append(node('small',shots.length+' 镜'));section.append(title);
       for(const shot of shots){const index=draft.shots.indexOf(shot),row=node('div',null,{class:'production-shot-row'+(w.expanded.has(shot.key)?' expanded':''),'data-shot-key':shot.key}),check=node('input',null,{type:'checkbox','aria-label':'选择镜头 '+(index+1)});check.checked=w.selected.has(shot.key);check.onchange=()=>{check.checked?w.selected.add(shot.key):w.selected.delete(shot.key);row.classList.toggle('selected',check.checked);updateStatus(w);};
-        const expand=button(w,'',()=>{w.expanded.has(shot.key)?w.expanded.delete(shot.key):w.expanded.add(shot.key);render(w);},{className:'production-shot-expand'});expand.setAttribute('aria-expanded',String(w.expanded.has(shot.key)));expand.setAttribute('aria-label','展开镜头 '+(index+1));expand.append(node('span',String(index+1).padStart(2,'0'),{class:'production-shot-index'}),node('span',shot.description||'待补充画面描述',{class:'production-shot-summary','data-shot-summary':shot.key}));const meta=node('span',null,{class:'production-shot-meta'});meta.append(node('small',shot.cues.length+' 项声音'));for(const e of draft.entities.filter(e=>shot.entityKeys.includes(e.key)).slice(0,3))meta.append(node('span',e.name,{class:'production-tag'}));expand.append(meta);row.append(check,expand);section.append(row);
-        if(w.expanded.has(shot.key))section.append(shotDetail(w,shot,index,full));
+        const expand=button(w,'',()=>{w.expanded.has(shot.key)?w.expanded.delete(shot.key):w.expanded.add(shot.key);render(w);},{className:'production-shot-expand'});expand.setAttribute('aria-expanded',String(w.expanded.has(shot.key)));expand.setAttribute('aria-label','展开镜头 '+(index+1));const short=node('span',null,{class:'shot-desk-caption'}),meta=node('span',null,{class:'shot-desk-meta'}),badge=node('span',null,{class:'shot-desk-status'}),plate=node('span','',{'class':'shot-desk-cover'});
+        const mediaRows=shotMediaRows(w.buffer.value,shot,w.projectId);
+        meta.append(badge);if(shot.cues.length)meta.append(node('small','声音 '+shot.cues.length+' 项'));for(const e of draft.entities.filter(e=>shot.entityKeys.includes(e.key)&&e.kind!=='VoiceProfile').slice(0,3))meta.append(node('span',e.name,{class:'production-tag'}));
+        short.append(node('span',shot.description||'待补充画面描述',{class:'production-shot-summary','data-shot-summary':shot.key}),meta);
+        expand.append(node('span',String(index+1).padStart(2,'0'),{class:'production-shot-index'}),plate,short,node('span',w.expanded.has(shot.key)?'⌃':'⌄',{class:'shot-desk-chevron','aria-hidden':'true'}));row.append(check,expand);section.append(row);
+        w.desk.cover(plate,badge,mediaRows,index+1);
+        if(w.expanded.has(shot.key))section.append(shotDetail(w,shot,index,full,mediaRows));
       }body.append(section);
     }
     const original=node('details',null,{class:'production-original',id:'production-original'});original.append(node('summary','剧本原文 · '+source.name),node('pre',excerpt(full,source.start,source.end),{class:'production-source-text'}));body.append(original);
@@ -174,7 +294,13 @@ export function createStudioProduction({client,notify=()=>{},onSaved=()=>{},medi
     const released=w.released.filter(s=>s.sourceKey===w.sourceKey);if(released.length){const box=node('section',null,{class:'production-released'});box.append(node('h2','未分配的原文'));for(const shot of released){const row=node('div',null,{class:'production-released-row'});row.append(node('p',excerpt(full,shot.start,shot.end)),button(w,'恢复为镜头',()=>{edit(w,d=>{const before=d.shots.findIndex(s=>s.sourceKey===shot.sourceKey&&s.start>shot.start);d.shots.splice(before<0?d.shots.length:before,0,copy(shot));});w.released=w.released.filter(s=>s.key!==shot.key);render(w);},{mutate:true}));box.append(row);}body.append(box);}
   }
   async function repairGeneration(w){const current=w.buffer.value;if(w.busy||w.buffer.pending||w.buffer.dirty||!current?.id)throw Error('请先保存当前修改，再重做选中的镜头。');const shots=current.draft.shots.filter(s=>w.selected.has(s.key));if(!shots.length)throw Error('请先选择需要重做的镜头。');const keys=new Set(shots.map(s=>s.sourceKey)),sources=current.draft.sources.filter(s=>keys.has(s.key));await generation.configure(w,{title:current.draft.title,sources,repair:{handoffId:current.id,expectedVersion:current.version,shotKeys:shots.map(s=>s.key)},scopeLabel:`${current.draft.title} · 第 ${current.version} 版 · 只重做 ${shots.length} 个选中镜头`});}
-  function shotDetail(w,shot,index,source){const draft=w.buffer.value.draft,box=node('div',null,{class:'production-shot-detail','data-shot-detail':shot.key}),toolbar=node('div',null,{class:'production-detail-toolbar'});
+  function shotDetail(w,shot,index,source,mediaRows){const draft=w.buffer.value.draft,detail=node('div',null,{class:'production-shot-detail','data-shot-detail':shot.key}),box=node('details',null,{class:'shot-desk-edit'}),toolbar=node('div',null,{class:'production-detail-toolbar'});
+    const intro=node('div',null,{class:'shot-desk-beat'});intro.append(node('p',shot.description||'待补充画面描述'));
+    for(const cue of shot.cues){const label=labels[cue.kind]??'声音',line=cue.text??cue.instruction;if(line)intro.append(node('small',label+' · '+line));}
+    detail.append(intro);if(w.buffer.dirty&&mediaRows.length)detail.append(node('p','下方素材来自已保存的分镜。',{class:'production-help'}));
+    w.desk.detail(detail,mediaRows);prep?.shotPanel(w,shot,detail,()=>{w.tab='entities';render(w);});
+    const open=w.openShotEdits??=new Set();box.open=open.has(shot.key);
+    box.ontoggle=()=>{if(box.isConnected){box.open?open.add(shot.key):open.delete(shot.key);}};box.append(node('summary','编辑这一镜的分镜与声音'));detail.append(box);
     toolbar.append(button(w,'拆成两个镜头',()=>splitDialog(w,shot),{mutate:true,className:'production-split'}),button(w,'上移',()=>moveDialog(w,shot,-1),{mutate:true,className:'production-move-up'}),button(w,'下移',()=>moveDialog(w,shot,1),{mutate:true,className:'production-move-down'}),button(w,'移回原文区',async()=>{if(!await ask(w,'移回原文区','这段原文和镜头编辑会保留，可在下方恢复。保存前需要重新安排这段原文。',{confirm:'移回原文区'}))return;w.released.push(copy(shot));edit(w,d=>d.shots=d.shots.filter(s=>s.key!==shot.key));w.expanded.delete(shot.key);render(w);},{mutate:true,className:'production-release'}));box.append(toolbar);
     const columns=node('div',null,{class:'production-shot-columns'}),visual=node('section',null,{class:'production-visual'}),original=node('section',null,{class:'production-exact-source'});visual.append(node('h3','画面与动作'));
     field(w,visual,'镜头描述',shot.description,value=>{edit(w,d=>shotOf(d,shot.key).description=value);const summary=[...w.root.querySelectorAll('[data-shot-summary]')].find(n=>n.dataset.shotSummary===shot.key);if(summary)summary.textContent=value||'待补充画面描述';},{id:'production-description-'+shot.key,rows:5});
@@ -190,19 +316,19 @@ export function createStudioProduction({client,notify=()=>{},onSaved=()=>{},medi
     }if(!shot.cues.length)sound.append(node('p','这镜还没有声音安排。可以添加音乐、环境声、音效或有原文依据的对白。',{class:'production-help'}));box.append(sound);
     const needs=node('section',null,{class:'production-needs'}),needsHead=node('div',null,{class:'production-section-toolbar'});needsHead.append(node('h3','图片、视频与声音素材'),button(w,'＋ 素材需求',()=>{edit(w,d=>shotOf(d,shot.key).requirements.push({key:uniqueKey(d,'need-'),medium:'image',description:'',cueKey:null}));render(w);},{mutate:true,className:'production-add-need'}));needs.append(needsHead);
     for(const need of shot.requirements){const row=node('div',null,{class:'production-need','data-requirement-key':need.key});field(w,row,'素材类型',need.medium,v=>{edit(w,d=>{const target=shotOf(d,shot.key).requirements.find(r=>r.key===need.key);target.medium=v;target.cueKey=null;});render(w);},{id:'production-medium-'+need.key,options:[['image','图片'],['video','视频'],['audio','声音']]});if(need.medium==='audio'){row.classList.add('production-audio-need');field(w,row,'对应哪项对白或声音',need.cueKey??'',v=>edit(w,d=>shotOf(d,shot.key).requirements.find(r=>r.key===need.key).cueKey=v||null),{id:'production-need-cue-'+need.key,options:[['','请选择本镜头的一项声音'],...shot.cues.map((c,i)=>[c.key,(labels[c.kind]??'声音')+' '+(i+1)+' · '+(c.text??c.instruction??'待补充').slice(0,50)])]});}field(w,row,'需要制作什么',need.description,v=>edit(w,d=>shotOf(d,shot.key).requirements.find(r=>r.key===need.key).description=v),{id:'production-need-'+need.key,rows:2});row.append(button(w,'移除',()=>{edit(w,d=>{const s=shotOf(d,shot.key);s.requirements=s.requirements.filter(r=>r.key!==need.key);});render(w);},{mutate:true}));needs.append(row);}box.append(needs);
-    const existing=draft.adaptations.filter(a=>a.sourceKey===shot.sourceKey&&a.start===shot.start&&a.end===shot.end),adapt=node('section',null,{class:'production-adaptation'});field(w,adapt,'这一镜的改编说明（与原文不同之处及原因）',existing.map(a=>a.reason).join('\n'),value=>edit(w,d=>{d.adaptations=d.adaptations.filter(a=>!(a.sourceKey===shot.sourceKey&&a.start===shot.start&&a.end===shot.end));if(value.trim())d.adaptations.push({sourceKey:shot.sourceKey,start:shot.start,end:shot.end,reason:value.trim()});}),{id:'production-adaptation-'+shot.key,rows:2});box.append(adapt);return box;
+    const existing=draft.adaptations.filter(a=>a.sourceKey===shot.sourceKey&&a.start===shot.start&&a.end===shot.end),adapt=node('section',null,{class:'production-adaptation'});field(w,adapt,'这一镜的改编说明（与原文不同之处及原因）',existing.map(a=>a.reason).join('\n'),value=>edit(w,d=>{d.adaptations=d.adaptations.filter(a=>!(a.sourceKey===shot.sourceKey&&a.start===shot.start&&a.end===shot.end));if(value.trim())d.adaptations.push({sourceKey:shot.sourceKey,start:shot.start,end:shot.end,reason:value.trim()});}),{id:'production-adaptation-'+shot.key,rows:2});box.append(adapt);return detail;
   }
   async function splitDialog(w,shot){const source=w.sources.find(s=>s.key===shot.sourceKey),lines=productionLines(source.text).filter(l=>l.start>shot.start&&l.start<shot.end);if(!lines.length)throw Error('这镜只有一行完整原文，无法按行拆分。');const d=dialog(w,'拆分镜头',{id:'production-split-dialog'});d.body.append(node('p','从所选行开始建立后一镜。准确台词会随原文一起分配。'));const choose=node('select',null,{id:'production-split-at','aria-label':'后一镜从哪一行开始'});for(const line of lines)choose.append(opt(String(line.start),(line.index+1)+' · '+line.text));d.body.append(choose);d.foot.append(button(w,'取消',()=>d.close()),button(w,'确认拆分',async()=>{const next=splitProductionShot(w.buffer.value.draft,shot.key,Number(choose.value),w.sources);setDraft(w,next);await d.close();},{id:'production-split-confirm',primary:true}));}
   async function moveDialog(w,shot,direction){const reason=await ask(w,'调整镜头顺序','调整只在当前场次内进行，原文不会改动。请说明新的叙事顺序。',{confirm:'调整顺序',reason:true});if(reason)setDraft(w,moveProductionShot(w.buffer.value.draft,shot.key,direction,reason));}
   async function rangeDialog(w,shot){const source=w.sources.find(s=>s.key===shot.sourceKey),scene=w.buffer.value.draft.scenes.find(s=>s.key===shot.sceneKey),lines=productionLines(source.text).filter(l=>l.end>scene.start&&l.start<scene.end),d=dialog(w,'调整对应原文',{id:'production-range-dialog',wide:true});d.body.append(node('p','选择本镜对应的连续原文。台词内容不会自动改写；调整后请检查覆盖和声音来源。'));const start=node('select',null,{id:'production-shot-range-start','aria-label':'原文起始行'}),end=node('select',null,{id:'production-shot-range-end','aria-label':'原文结束行'});for(const line of lines){start.append(opt(String(line.start),(line.index+1)+' · '+line.text));end.append(opt(String(line.end),(line.index+1)+' · '+line.text));}if(![...start.options].some(o=>o.value===String(shot.start)))start.append(opt(String(shot.start),'保留当前原文起点'));if(![...end.options].some(o=>o.value===String(shot.end)))end.append(opt(String(shot.end),'保留当前原文终点'));start.value=String(shot.start);end.value=String(shot.end);d.body.append(start,end,node('pre',excerpt(source,scene.start,scene.end),{class:'production-source-text'}));d.foot.append(button(w,'取消',()=>d.close()),button(w,'使用这段原文',async()=>{if(Number(start.value)>=Number(end.value))throw Error('结束位置需要在开始位置之后。');edit(w,data=>{const s=shotOf(data,shot.key);s.start=Number(start.value);s.end=Number(end.value);});await d.close();render(w);},{id:'production-range-confirm',primary:true}));}
-  function renderEntities(w,body){const draft=w.buffer.value.draft;const toolbar=node('div',null,{class:'production-section-toolbar'});toolbar.append(node('h2','人物、地点与声音'),button(w,'＋ 从原文补充身份',()=>entityDialog(w),{id:'production-add-entity',mutate:true}));body.append(toolbar);body.append(node('p','同名人物和地点仍按各自剧本保留。只有明确选择同一已有身份版本，才表示它们是同一个人或地点。',{class:'production-help'}));const grid=node('div',null,{class:'production-entity-grid'});
-    for(const entity of draft.entities.filter(e=>e.sourceKey===w.sourceKey)){const card=node('section',null,{class:'production-entity-card','data-entity-key':entity.key}),heading=node('div',null,{class:'production-entity-heading'});heading.append(node('span',entity.kind==='Character'?'♙':entity.kind==='Location'?'⌂':'♫',{class:'production-entity-icon'}),node('h2',entity.name),node('small',labels[entity.kind]??'身份'));card.append(heading);const change=(key,value)=>edit(w,d=>d.entities.find(e=>e.key===entity.key)[key]=value);
-      field(w,card,'剧本称呼',entity.name,v=>{change('name',v);heading.querySelector('h2').textContent=v;},{id:'production-entity-name-'+entity.key,rows:1});field(w,card,'本稿别名（用顿号分隔）',entity.aliases.join('、'),v=>change('aliases',v.split(/[、,，]/).map(s=>s.trim()).filter(Boolean)),{id:'production-aliases-'+entity.key,rows:1});
+  function renderEntities(w,body){const draft=w.buffer.value.draft;const toolbar=node('div',null,{class:'production-section-toolbar'});toolbar.append(node('h2',prep?'定妆定景':'人物与地点'));if(prep)toolbar.append(button(w,'拍摄清单',()=>prep.openSheet(w,[...w.selected]),{id:'production-prep-sheet'}));toolbar.append(button(w,'＋ 从剧本添加人物或地点',()=>entityDialog(w),{id:'production-add-entity',mutate:true}));body.append(toolbar);if(prep)body.append(node('p','给人物和地点各选一张图，引用它们的镜头会自动沿用。要换造型，可以只改一镜。',{class:'production-help'}));const grid=node('div',null,{class:'production-entity-grid'}),voiceGrid=node('div',null,{class:'production-entity-grid'});
+    for(const entity of draft.entities.filter(e=>e.sourceKey===w.sourceKey).sort((a,b)=>Number(b.kind==='Character')-Number(a.kind==='Character'))){const card=node('section',null,{class:'production-entity-card','data-entity-key':entity.key}),heading=node('div',null,{class:'production-entity-heading'});heading.append(node('span',entity.kind==='Character'?'♙':entity.kind==='Location'?'⌂':'♫',{class:'production-entity-icon'}),node('h2',entity.name),node('small',labels[entity.kind]??'身份'));card.append(heading);if(entity.kind!=='VoiceProfile')prep?.entityCard(w,entity,card);const detail=prep?node('details',null,{class:'visual-prep-identity'}):card;if(prep){detail.append(node('summary',entity.kind==='VoiceProfile'?'编辑声音资料':'编辑剧本称呼与来源'));card.append(detail);}const change=(key,value)=>edit(w,d=>d.entities.find(e=>e.key===entity.key)[key]=value);
+      field(w,detail,'剧本称呼',entity.name,v=>{change('name',v);heading.querySelector('h2').textContent=v;},{id:'production-entity-name-'+entity.key,rows:1});field(w,detail,'本稿别名（用顿号分隔）',entity.aliases.join('、'),v=>change('aliases',v.split(/[、,，]/).map(s=>s.trim()).filter(Boolean)),{id:'production-aliases-'+entity.key,rows:1});
       const parent=draft.entities.find(e=>e.key===entity.parentKey),references=w.catalog.references.filter(r=>r.kind===entity.kind&&(entity.kind!=='VoiceProfile'||r.parentId===(parent?.reference?.objectId??null))),presentations=references.map(productionReferencePresentation),choices=[['','建立独立身份，保留这份剧本的来源'],...presentations.map((r,i)=>[String(i),r.label])],selected=references.findIndex(r=>r.objectId===entity.reference?.objectId&&r.revisionId===entity.reference?.revisionId);
-      const referenceSelect=field(w,card,'关联'+labels[entity.kind]+'资料（准确版本）',selected<0?'':String(selected),value=>{const reference=value===''?null:((r)=>({objectId:r.objectId,revisionId:r.revisionId,contentHash:r.contentHash}))(references[Number(value)]);setDraft(w,mapProductionIdentity(w.buffer.value.draft,entity.key,reference));if(entity.kind==='Character')notify('人物关联已更新，对应声音将按新人物重新建立或选择。');},{id:'production-entity-reference-'+entity.key,options:choices});
-      if(entity.kind==='VoiceProfile')field(w,card,'属于哪位人物',entity.parentKey??'',v=>change('parentKey',v||null),{id:'production-voice-parent-'+entity.key,options:[['','旁白或独立声音'],...draft.entities.filter(e=>e.kind==='Character'&&e.sourceKey===entity.sourceKey).map(e=>[e.key,e.name])]});
-      const referenceView=node('details');referenceView.append(node('summary','查看关联资料'));const referenceText=node('pre',presentations[selected]?.text??'尚未关联已有资料，将独立保存此身份。',{class:'production-source-text'});referenceView.append(referenceText);card.append(node('p','在这里核对剧本中的称呼与别名；已关联资料保留原版本。',{class:'production-help'}),referenceView);referenceSelect.addEventListener('change',()=>referenceText.textContent=referenceSelect.value===''?'尚未关联已有资料，将独立保存此身份。':presentations[Number(referenceSelect.value)].text);const source=w.sources.find(s=>s.key===entity.sourceKey);card.append(node('p','来源 · '+sourceName(w,entity.sourceKey),{class:'production-help'}),node('blockquote',excerpt(source,entity.start,entity.end),{class:'production-entity-source'}));grid.append(card);
-    }if(!grid.children.length)grid.append(node('p','所选剧本没有识别到明确人物或地点。可以从镜头中的原文确认后再补充身份。'));body.append(grid);
+      const referenceSelect=field(w,detail,'关联'+labels[entity.kind]+'资料（准确版本）',selected<0?'':String(selected),value=>{const reference=value===''?null:((r)=>({objectId:r.objectId,revisionId:r.revisionId,contentHash:r.contentHash}))(references[Number(value)]);setDraft(w,mapProductionIdentity(w.buffer.value.draft,entity.key,reference));if(entity.kind==='Character')notify('人物关联已更新，对应声音将按新人物重新建立或选择。');},{id:'production-entity-reference-'+entity.key,options:choices});
+      if(entity.kind==='VoiceProfile')field(w,detail,'属于哪位人物',entity.parentKey??'',v=>change('parentKey',v||null),{id:'production-voice-parent-'+entity.key,options:[['','旁白或独立声音'],...draft.entities.filter(e=>e.kind==='Character'&&e.sourceKey===entity.sourceKey).map(e=>[e.key,e.name])]});
+      const referenceView=node('details');referenceView.append(node('summary','查看关联资料'));const referenceText=node('pre',presentations[selected]?.text??'尚未关联已有资料，将独立保存此身份。',{class:'production-source-text'});referenceView.append(referenceText);detail.append(node('p','在这里核对剧本中的称呼与别名；已关联资料保留原版本。',{class:'production-help'}),referenceView);referenceSelect.addEventListener('change',()=>referenceText.textContent=referenceSelect.value===''?'尚未关联已有资料，将独立保存此身份。':presentations[Number(referenceSelect.value)].text);const source=w.sources.find(s=>s.key===entity.sourceKey);detail.append(node('p','来源 · '+sourceName(w,entity.sourceKey),{class:'production-help'}),node('blockquote',excerpt(source,entity.start,entity.end),{class:'production-entity-source'}));(prep&&entity.kind==='VoiceProfile'?voiceGrid:grid).append(card);
+    }if(!grid.children.length)grid.append(node('p','所选剧本没有识别到明确人物或地点。可以从镜头中的原文确认后再补充身份。'));body.append(grid);if(voiceGrid.children.length){const voices=node('details',null,{class:'visual-prep-voices'});voices.append(node('summary','声音身份 · '+voiceGrid.children.length),voiceGrid);body.append(voices);}
   }
   async function renameDialog(w){const d=dialog(w,'制作方案名称',{id:'production-name-dialog'}),input=node('input',null,{id:'production-name',value:w.buffer.value.draft.title,maxlength:'120','aria-label':'方案名称'});d.body.append(input);d.foot.append(button(w,'取消',()=>d.close()),button(w,'确定',async()=>{if(!input.value.trim())throw Error('请填写方案名称。');edit(w,draft=>draft.title=input.value.trim());await d.close();render(w);},{id:'production-name-confirm',primary:true}));input.select();}
   async function cueSourceDialog(w,shot,cue){const source=w.sources.find(s=>s.key===shot.sourceKey),text=excerpt(source,shot.start,shot.end),d=dialog(w,'选择原文台词',{id:'production-cue-source-dialog',wide:true}),area=node('textarea',null,{id:'production-cue-source-text',rows:'8','aria-label':'选中要使用的准确台词'});area.value=text;area.readOnly=true;d.body.append(node('p','在下方选中实际说出的完整文字。人物名、冒号与表演说明通常不包含在台词中。相同句子按这里的准确位置区分。'),area);d.foot.append(button(w,'取消',()=>d.close()),button(w,'使用选中台词',async()=>{if(area.selectionEnd<=area.selectionStart)throw Error('请先在原文中选中一段台词。');const start=shot.start+codepoints(text.slice(0,area.selectionStart)).length,end=shot.start+codepoints(text.slice(0,area.selectionEnd)).length;edit(w,draft=>{const target=shotOf(draft,shot.key).cues.find(c=>c.key===cue.key);Object.assign(target,{start,end,text:excerpt(source,start,end)});});await d.close();render(w);},{id:'production-cue-source-confirm',primary:true}));}
@@ -244,7 +370,7 @@ export function createStudioProduction({client,notify=()=>{},onSaved=()=>{},medi
   return {async mount(next,root){view=next;const epoch=++mountEpoch,w=workspace(next.position.projectId),routeId=next.position.routeId??undefined;if(current!==w||w.routeId!==routeId)scopeEpoch++;if(w.routeId!==routeId){w.routeId=routeId;w.loaded=false;w.epoch++;w.loading=null;w.sourceEpoch=(w.sourceEpoch??0)+1;for(const d of dialogs)d.dispatchEvent(new Event('cancel',{cancelable:true}));}current=w;w.actions=next.catalog.actions??[];w.episodes=next.catalog.episodes??[];if(!w.root)w.root=node('section',null,{class:'production-workspace',id:'studio-production','aria-label':'镜头与声音制作'});if(root.firstElementChild!==w.root)root.replaceChildren(w.root);if(!w.loaded){render(w);await(w.loading??loadCatalog(w));if(epoch!==mountEpoch)return;}else render(w);await generation.mount(w);if(epoch!==mountEpoch)return;const review=client.get('production-review/'+w.projectId);if(review){try{const outcome=await invoke('reviewOutcome',review);client.put('production-review/'+w.projectId,null);w.pendingReview=null;if(active(w))notify(outcome.applied?'已核对上次审阅，它已记录。':'上次审阅尚未记录，请阅读准确方案后重新确认。');}catch{if(active(w))notify('上次审阅结果尚待核对，请重新读取。',true);}}},
     async openCreationSources({projectId,routeId,planId}){const w=workspace(projectId),opened=scopeEpoch,currentScope=()=>active(w)&&w.routeId===routeId&&scopeEpoch===opened;if(!currentScope())return false;if(w.loading)await w.loading;if(!currentScope())return false;const result=await invoke('readScreenplayOutput',{projectId,...(routeId===undefined?{}:{routeId}),planId});if(!currentScope())return false;const presets=result.outputs.filter(o=>o.status==='available').map(o=>({objectId:o.reference.objectId,revisionId:o.reference.revisionId,planId:result.planId,bindingId:o.taskSelection.bindingId}));if(!presets.length)throw Error('这份创作安排还没有可交接的已选用剧本。');return sourceDialog(w,false,presets);},
     async focusChecks(context){const {projectId,handoffId,version,sourceKey}=context,w=workspace(projectId);try{if(handoffId&&(w.buffer.value?.id!==handoffId||w.buffer.value?.version!==version))await openSaved(w,handoffId,version);if(!w.buffer.matchesSource(context)){notify('原检查使用的方案已被替换或不在本页。原文和本页修改都已保留，请选择要继续检查的方案。',true);return false;}w.tab='checks';if(sourceKey)w.sourceKey=sourceKey;if(active(w))render(w);return true;}catch(e){notify(failText(e),true);return false;}},
-    unmount(){if(current)media?.unmount();generation.unmount();mountEpoch++;scopeEpoch++;current=null;composing=false;for(const d of dialogs){d.dispatchEvent(new Event('cancel',{cancelable:true}));}},
+    unmount(){if(current){current.desk?.close();current.desk=null;media?.unmount();}generation.unmount();mountEpoch++;scopeEpoch++;current=null;composing=false;for(const d of dialogs){d.dispatchEvent(new Event('cancel',{cancelable:true}));}},
     async focusSaved(projectId,handoffId,version,shotIds=[],shotKeys=[]){const w=workspace(projectId);if(handoffId&&(w.buffer.value?.id!==handoffId||w.buffer.value?.version!==version))await openSaved(w,handoffId,version);if(handoffId&&(w.buffer.value?.id!==handoffId||w.buffer.value?.version!==version))return;w.tab='shots';const saved=w.buffer.value,keys=shotKeys.filter(s=>shotIds.includes(s.shotId)).map(s=>s.key),shots=saved?.draft?.shots??[];w.selected=new Set(shots.filter(s=>keys.includes(s.key)).map(s=>s.key));w.expanded=new Set(w.selected);const shot=shots.find(s=>keys.includes(s.key));if(shot)w.sourceKey=shot.sourceKey;if(active(w))render(w);},
     beforeLeave(){media?.beforeLeave();if(composing)throw Error('请先完成正在输入的文字，再切换位置。');},
     get unsettled(){return [...workspaces.values()].some(w=>w.buffer.dirty||w.buffer.pending||w.pendingReview);},

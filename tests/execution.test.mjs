@@ -181,13 +181,13 @@ test('execution populated v8 upgrade and complete v9 restore preserve creator, c
   assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:old}).schemaVersion,8);
   assert.deepEqual(facts(restoreBackup({backup:old,destination:join(s.root,'old-restore')}).projectDirectory),before);
   assert.deepEqual(s.query('agentCandidate',{candidateId:candidate.candidateId}).output.text,'升级前已成立候选');
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version,23);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version,24);
   for(const [table,rows]of Object.entries(before))assert.deepEqual(facts(directory)[table],rows);
   assert.deepEqual(contentBytes(directory),bytes);
   // A fresh run fixture carries all P0/P1 draft/conflict/human/selection facts.
   const fresh=await executionFixture(t),r=fresh.start(),a=fresh.claim(r.workId);fresh.stage(a);
   const source=join(fresh.root,fresh.projectId),expected=facts(source),blobs=contentBytes(source),view=fresh.run(r.runId),backup=join(fresh.root,'v9-backup');
-  assert.equal(createBackup({root:fresh.root,projectId:fresh.projectId,destination:backup}).schemaVersion,23);
+  assert.equal(createBackup({root:fresh.root,projectId:fresh.projectId,destination:backup}).schemaVersion,24);
   const restored=restoreBackup({backup,destination:join(fresh.root,'restored')});
   assert.deepEqual(facts(restored.projectDirectory),expected);assert.deepEqual(contentBytes(restored.projectDirectory),blobs);
   assert.deepEqual(new Core(join(fresh.root,'restored')).query({projectId:fresh.projectId,type:'executionRun',runId:r.runId}),view);
@@ -220,7 +220,7 @@ test('execution disk delay crossing lease expiry rolls back staged facts; explic
   const reconciled=s.call('reconcileExecutionWork',{workId:r.workId});assert.equal(reconciled.status,'interrupted');
   assert.equal(s.run(r.runId).workItems[0].attempts.length,1);assert.equal(s.run(r.runId).workItems[0].attempts[0].artifact,null);
   assert.equal(s.call('reconcileExecutionWork',{workId:r.workId}).status,'interrupted');
-  const backup=join(s.root,'reconciled-backup');assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,23);
+  const backup=join(s.root,'reconciled-backup');assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,24);
 });
 
 test('execution backup rejects unrecorded failed and interrupted transitions',async t=>{
@@ -250,7 +250,7 @@ test('execution scheduler reconciles expired exhausted Attempt before refusing a
   const work=s.run(r.runId).workItems[0];assert.equal(work.status,'interrupted');
   assert.equal(work.attempts.length,1);assert.equal(work.attempts[0].attemptId,a.attemptId);
   assert.equal(facts(join(s.root,s.projectId)).agent_candidates.length,0);
-  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:join(s.root,'exhausted-backup')}).schemaVersion,23);
+  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:join(s.root,'exhausted-backup')}).schemaVersion,24);
 });
 
 test('execution backup rejects false success, wrong provenance and broken event or artifact relationships',async t=>{

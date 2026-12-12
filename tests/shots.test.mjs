@@ -185,7 +185,7 @@ test('P3a migration failure rolls back new DDL and preserves populated v10 facts
     assert.equal(db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name='shot_sources'").get().n,0);
     db.exec('DROP TABLE shot_positions');
     assert.deepEqual(s.query('shots',{episodeId:null}),[]);
-    assert.equal(db.prepare('PRAGMA user_version').get().user_version,23);
+    assert.equal(db.prepare('PRAGMA user_version').get().user_version,24);
   } finally {db.close();}
 });
 

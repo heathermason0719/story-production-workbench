@@ -111,7 +111,7 @@ test('current schema backup preserves organization and human authors but disable
   const c=s.command('createRevision',{objectId:doc.objectId,branchId:s.branch,parentRevisionIds:[],expectedHead:null,content:{schema:'text/v1',text:'人工稿'},inputs:[]});
   const rev=s.core.executeHumanRevision(c,session), before=facts(join(s.root,s.projectId));
   const backup=join(s.root,'v4-backup'),destination=join(s.root,'restored');
-  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,23);
+  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,24);
   const out=restoreBackup({backup,destination}),restored=new Core(destination,{members:s.members,confirm:async(_v,c)=>c});
   assert.deepEqual(facts(out.projectDirectory),before);
   assert.deepEqual(restored.query({projectId:s.projectId,type:'document',objectId:doc.objectId}),doc);

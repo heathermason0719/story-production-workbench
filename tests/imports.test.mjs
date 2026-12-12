@@ -158,7 +158,7 @@ test('dry-run does not migrate v2 storage; command upgrades without rewriting pr
   assert.equal(db.prepare('PRAGMA user_version').get().user_version,2);
   assert.deepEqual(['projects','branches','receipts','events'].map(table=>JSON.stringify(db.prepare(`SELECT * FROM ${table}`).all())),prior);
   commit(s,input,plan);
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version,23);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version,24);
   assert.equal(s.query('objects',{kind:'Episode'}).length,2);
 });
 

@@ -186,12 +186,12 @@ test('candidate populated v7 upgrade and v8 backup restore preserve all old fact
   assert.equal(db.prepare('PRAGMA user_version').get().user_version,7);
   const oldRestore=restoreBackup({backup:old,destination:join(s.root,'v7-restored')});assert.deepEqual(facts(oldRestore.projectDirectory),before);
   const tools=s.core.agentTools(s.binding,()=>s.basis);tools.call({tool:'readContext',arguments:{}});
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version,23);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version,24);
   for(const [table,rows]of Object.entries(before))assert.deepEqual(facts(directory)[table],rows);
   assert.deepEqual(contentBytes(directory),blobs);
   const accepted=tools.call(s.submission()),conflict=tools.call(s.submission('合成恢复冲突'));
   const complete=facts(directory),bytes=contentBytes(directory),backup=join(s.root,'v8-backup');
-  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,23);
+  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,24);
   const restored=restoreBackup({backup,destination:join(s.root,'v8-restored')});
   assert.deepEqual(facts(restored.projectDirectory),complete);assert.deepEqual(contentBytes(restored.projectDirectory),bytes);
   const fresh=new Core(join(s.root,'v8-restored'));

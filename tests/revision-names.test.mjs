@@ -53,7 +53,7 @@ test('named retain persists through reopen, rename and exact backup restore with
   for(const table of Object.keys(before).filter(k=>!['revision_names','receipts','events','sqlite_sequence'].includes(k)))assert.deepEqual(after[table],before[table],table);
   assert.deepEqual(contentBytes(s.directory),bytes);
   const named=(await s.read()).revisions.map(metadata),backup=join(s.root,'named-backup'),destination=join(s.root,'named-restored');
-  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,23);
+  assert.equal(createBackup({root:s.root,projectId:s.projectId,destination:backup}).schemaVersion,24);
   restoreBackup({backup,destination});
   assert.deepEqual(facts(join(destination,s.projectId)),after);
   assert.deepEqual(new Core(destination).query({projectId:s.projectId,type:'workspaceDocument',branchId:s.branch,objectId:s.document.objectId}).revisions.map(metadata),named);
