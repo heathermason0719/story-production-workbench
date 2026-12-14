@@ -454,7 +454,7 @@ export class Core {
       const claimKey=command.type==='claimExecutionWork'?createHmac('sha256',hostSecret).update(command.commandId).digest('hex'):null;
       return this.#execute(structuredClone(command),undefined,undefined,host(leaseKey,{claimKey}));
     },observeMedia:(command,bytes)=>{
-      if(command?.type!=='observeControlledResult'||!Buffer.isBuffer(bytes)||bytes.length>16*1024*1024)fail('INVALID_MEDIA_REQUEST');
+      if(command?.type!=='observeControlledResult'||!Buffer.isBuffer(bytes)||bytes.length>(frozen.responsibility==='video'&&frozen.executor.id==='bailian-wan'&&frozen.executor.version==='2'?64:16)*1024*1024)fail('INVALID_MEDIA_REQUEST');
       return this.#execute(structuredClone(command),undefined,undefined,host(undefined,{mediaBytes:Buffer.from(bytes)}));
     },submit:(command,leaseKey,launch)=>{
       if(command?.type!=='admitControlledSubmission'||typeof launch!=='function')fail('INVALID_CONTROLLED_COMMAND');
@@ -490,7 +490,7 @@ export class Core {
     try{this.#project(db,binding.projectId);const agent={binding,policy},authorization=authorizeAgent(db,agent,'readContext'),checked=authorizePersistentAgent(db,policy,binding,authorization.snapshot,'readContext'),used=db.prepare('SELECT payload FROM agent_candidates WHERE object_id=?').all(binding.documentId).filter(r=>{const p=JSON.parse(r.payload);return p.binding.toolId===binding.toolId&&p.basis.policy?.authorizationId===policy.authorizationId;}).length;return {used,limit:checked.current.rule.maxIterations,remaining:Math.max(0,checked.current.rule.maxIterations-used),writeBlocked:used>=checked.current.rule.maxIterations?'CONTROL_ITERATION_LIMIT':null};}finally{db.close();}
   }
   executeHumanOrganization(command, sessionToken) {
-    if(!plain(command)||!['orderEpisode','organizeDocument','createDocument','createEpisode',...documentTrashCommands].includes(command.type))fail('INVALID_HUMAN_EDIT');
+    if(!plain(command)||!['renameProject','orderEpisode','organizeDocument','createDocument','createEpisode',...documentTrashCommands].includes(command.type))fail('INVALID_HUMAN_EDIT');
     if(typeof sessionToken!=='string'||!/^[a-f0-9]{64}$/.test(sessionToken))fail('INVALID_MEMBER_SESSION');
     return this.#execute(command,sessionToken);
   }
@@ -565,7 +565,7 @@ export class Core {
         // Authenticate even cached human edits. Bind replay to the member, not a
         // renewable credential; never store the session token in an event/receipt.
         const author = sessionToken === undefined ? null : memberAuthor(db,sessionToken);
-        if(author)authorizeMemberAction(db,author.actorId,creationControlIntent?'controlAgent':['orderEpisode','organizeDocument','renameStoryDocument',...documentTrashCommands].includes(type)?'organize':['createDocument','createEpisode','createStoryDocument'].includes(type)?'createWriting':'edit');
+        if(author)authorizeMemberAction(db,author.actorId,creationControlIntent?'controlAgent':['renameProject','orderEpisode','organizeDocument','renameStoryDocument',...documentTrashCommands].includes(type)?'organize':['createDocument','createEpisode','createStoryDocument'].includes(type)?'createWriting':'edit');
         if(type==='recordProductionGeneration'&&author)for(const action of ['createWriting','controlAgent','executeAgent'])authorizeMemberAction(db,author.actorId,action);
         if(generationId!==null){if(!author)fail('TRUSTED_HUMAN_EDIT_REQUIRED');for(const a of productionGenerationAuthority(db,generationId,author.actorId).authorities)authorizeAgent(db,a,'readContext');}
         if (author) fingerprint = hash(canonical({fingerprint,actorId:author.actorId,mode:creationControlIntent?'human-control-intent':'human-edit',...(generationId?{generationId}:{})}));

@@ -1,4 +1,4 @@
-import {fillStudioEditor,saveVersion,forkVersion,openAssistantPanel,closeAssistantPanel} from './ui-actions.mjs';
+import {fillStudioEditor,saveVersion,forkVersion,openAssistantPanel} from './ui-actions.mjs';
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -15,10 +15,18 @@ export async function exerciseRestoredStudio({url,projectId,objectId,branchId,he
     const readDocument=()=>page.evaluate(`(async()=>{const r=await fetch('/api/v1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:'workbench/writing/v1',method:'readDocument',input:{projectId:${JSON.stringify(projectId)},objectId:${JSON.stringify(objectId)}}})}),d=await r.json();if(!d.ok)throw Error(d.error.code);return d.result;})()`);
     assert.equal((await readDocument()).directions.find(d=>d.branchId===branchId).draft.text,draftText);
     const visible=await page.evaluate("document.querySelector('#studio-editor .tiptap')?.textContent??document.querySelector('#studio-editor').value");assert.ok(visible.includes(draftText.trim().split(/\r?\n/)[0].replace(/^#{1,6}\s*/,'')));
-    await page.click('#assistant-mode-discussion');await wait("document.querySelector('#assistant-account').options.length>1");
+    if(await page.evaluate("document.querySelector('#studio-columns').classList.contains('studio-columns-agent-hidden')"))await page.click('#toggle-agent');
+    if(await page.evaluate("!!document.querySelector('#assistant-mode-discussion').getClientRects().length"))await page.click('#assistant-mode-discussion');
+    await wait("document.querySelector('#assistant-account').options.length>1");
     for(const record of threads){
-      await openAssistantPanel(page,'configuration');await select('#assistant-account',record.thread.selection.accountId);await closeAssistantPanel(page,'configuration');
-      await openAssistantPanel(page,'history');await wait('!!document.querySelector('+JSON.stringify('#assistant-thread option[value="'+record.thread.threadId+'"]')+')');await select('#assistant-thread',record.thread.threadId);await closeAssistantPanel(page,'history');
+      await openAssistantPanel(page,'history');
+      // A restored film has no provider configuration. Reading its discussion
+      // must work straight from history without trying to reconnect an account.
+      if(await page.evaluate("!!document.querySelector('#assistant-history-filter')"))await select('#assistant-history-filter',record.thread.selection.accountId);
+      const item='.studio-history-item[data-thread-id="'+record.thread.threadId+'"]';
+      await wait('document.querySelector('+JSON.stringify(item)+')?.getClientRects().length');
+      await page.click(item);
+      await wait("document.querySelector('#assistant-history').hidden&&document.querySelector('#assistant-thread').value==="+JSON.stringify(record.thread.threadId));
       await wait('document.querySelectorAll("#assistant-transcript [data-turn-id]").length==='+record.turns.length);
       // The full stored replies are byte-checked independently by restore.mjs.
       // Markdown closes its final paragraph with a rendered newline.
@@ -27,13 +35,15 @@ export async function exerciseRestoredStudio({url,projectId,objectId,branchId,he
     }
     assert.equal(await page.evaluate("document.querySelector('#assistant-send').disabled"),true);
     writeFileSync(join(screenshots,'restored-discussion.png'),await page.screenshot(),{flag:'wx'});
-    await page.click('#studio-mode-compare');await select('#studio-right-revision',head);await forkVersion(page);
+    if(await page.evaluate("document.querySelector('.studio-editor-more')?.open===false"))await page.click('.studio-editor-more>summary');
+    await page.click('#studio-mode-compare');await wait("document.querySelector('#studio-right-revision')?.getClientRects().length");await select('#studio-right-revision',head);await forkVersion(page);
     await wait('document.querySelector("#studio-direction").value!=='+JSON.stringify(branchId));
     const directionId=await page.evaluate("document.querySelector('#studio-direction').value");
     const typedText='恢复后从准确候选另写。\n'+draftText+'\n这次由成员显式保存并独立审阅。';
     await fillStudioEditor(page,typedText);await saveVersion(page);await wait('!!document.querySelector("#studio-right-revision")?.value && document.querySelector("#studio-right-revision").value!=='+JSON.stringify(head));
     const revisionId=await page.evaluate("document.querySelector('#studio-right-revision').value");assert.notEqual(revisionId,head);const text=(await readDocument()).revisions.find(r=>r.revisionId===revisionId).content.text;assert.ok(text.startsWith('恢复后从准确候选另写。'));assert.ok(text.endsWith('这次由成员显式保存并独立审阅。'));assert.ok(text.includes(draftText.trim().split(/\r?\n/).at(-1)));const semanticLines=value=>value.replace(/\r\n/g,'\n').split('\n').filter(line=>line.trim()).join('\n');assert.equal(semanticLines(text),semanticLines(typedText),'rich editor preserves every nonblank Markdown line in restored human edit');
-    await page.click('#studio-mode-compare');await page.click('#studio-retain-inputs');
+    if(await page.evaluate("document.querySelector('.studio-editor-more')?.open===false"))await page.click('.studio-editor-more>summary');
+    await page.click('#studio-mode-compare');await wait("document.querySelector('#studio-right-revision')?.getClientRects().length");await page.click('#studio-retain-inputs');
     for(const action of ['approveRevision','adoptRevision']){
       await page.click('#studio-'+action);await wait("document.querySelector('#studio-review-dialog')?.open");await page.click('#studio-confirm-review');await wait("!document.querySelector('#studio-review-dialog')?.open && document.querySelector('#studio-approveRevision')?.disabled===false");
     }

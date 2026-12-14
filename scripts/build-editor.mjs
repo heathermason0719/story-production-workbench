@@ -1,7 +1,14 @@
 import {build} from 'esbuild';
 import {readFileSync,writeFileSync,readdirSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
-await build({entryPoints:['web/rich-editor.js'],outfile:'web/editor.bundle.js',bundle:true,format:'esm',platform:'browser',target:['chrome110'],minify:true,legalComments:'external'});
+// The host already serves this local ES module. Build the independent views
+// together without registering a second copy of their exports at runtime.
+await build({
+  entryPoints:['web/studio-views.js'],outfile:'web/editor.bundle.js',bundle:true,
+  format:'esm',platform:'browser',target:['chrome110'],minify:true,legalComments:'external',
+  // Encode Markdown's significant two-space line breaks inside string literals.
+  supported:{'template-literal':false},lineLimit:1024,
+});
 // Retain full notices of packages actually included in the shipped bundle.
 const packages=new Map(),lock=JSON.parse(readFileSync('package-lock.json','utf8'));
 for(const dir of Object.keys(lock.packages).filter(p=>p&&existsSync(join(p,'package.json')))){

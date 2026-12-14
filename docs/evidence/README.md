@@ -2,6 +2,12 @@
 
 E0～E12审计基线为2026-09-22；E13是后续P0a正式实现子集的独立验证。此目录保留可复查的历史观察，核验供体事实时按需读取；新验证应补索引，旧原始结果不改写。目标与当前状态分别见 [PROJECT](../PROJECT.md)、[CURRENT](../CURRENT.md)。从本仓根目录执行下列命令；供体原目录保持只读。不要直接在供体运行服务、安装或测试，启动/读取路径也可能触发迁移。
 
+[分阶段实现与验证范围](implementation-history.md)和[分模块验证手册](validation-reference.md)保留各次交付的原有依据和复现条件。今天先读 [CURRENT](../CURRENT.md)。
+
+## 从定妆照到试映
+
+[镜头制作与播放](shot-takes-browser.mjs)在原工作台用合成作品走个人挑图和整组自动制作。首次连接从空白服务设置开始，使用本机合成账号和插画夹具。调用、授权、恢复与适配器验证见[镜头制作](../../tests/shot-take.test.mjs)和[服务传输](../../tests/shot-providers.test.mjs)。运行方法和目录见[仓库入口](../../AGENTS.md#验证与目录)。
+
 ## 前端指导校准
 
 [2026-11-10 文档校准](u2/frontend-guidance-20261110/README.md)：正常入口规划试读、历史计划与委派保全、保障审查及文档差异检查。只验证指导，不替代真实页面验收；当前状态看 CURRENT。
@@ -734,7 +740,7 @@ python3 -B docs/evidence/verify.py
 
 用户控制台已纠正Workspace ID为`ws-bbvmt4369h4054cj`（cn-beijing），此前`6969398`是API Key记录ID。[纠正后独立验收](p4b03/sealed-history/workspace-correction/results.json.redacted.json)为业务空间纠正时的离线结果：244份源码/合同/测试/脚本绑定，44项本包、156项相关、410项全套与5项smoke全部通过，5项变异检出；混合隔离恢复、原媒体浏览器、[视频探针注入](p4b03/workspace-correction/video-probe-fixture/results.json)和[人声探针注入](p4b03/workspace-correction/speech-probe-fixture/results.json)全部通过，正确空间配置进入作品事实链且无批准/采用。真实调用为0，视频/人声资格、真实兼容性和费用仍pending，Alpha false。
 
-[历史保全](p4b03/workspace-correction/history-preservation.json)逐文件核对167份旧证据全部原字节不变。下述原验收保持历史语义：其错误空间配置不能证明当前真实接口/账户空间正确，也没有真实资格。当前首次调用仅以[纠正摘要](p4b03/README.md#冻结的首次联调摘要)为待授权依据。
+[历史保全](p4b03/workspace-correction/history-preservation.json)逐文件核对167份旧证据全部原字节不变。下述原验收保持历史语义：其错误空间配置不能证明当前真实接口/账户空间正确，也没有真实资格。当时的[首次联调摘要](p4b03/README.md#冻结的首次联调摘要v1历史配置)保留 v1 历史配置，不授予当前调用权限。
 
 [原离线验收](p4b03/sealed-history/acceptance-final/results.json.redacted.json)当时工程PASS/Ready for Real Call，真实视频与真实人声分别pending，实际媒体兼容性和费用未知，Alpha false；244个实现/合同/测试/验收文件在运行期间不变，暂停恢复后的散列复核亦一致。[复核入口与冻结授权摘要](p4b03/README.md)明确北京业务空间、首次模型/两项合成输入/各一次、外发与费用边界。用户指定配置不等于批准调用；常规测试不读取真实Key或启动真实provider。
 

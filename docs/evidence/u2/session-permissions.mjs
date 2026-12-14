@@ -35,8 +35,14 @@ try{
  Date.now=()=>now()+31*60000;stage='past-original-deadline';
  await fillStudioEditor(page,'# 合成文稿\n\n超过原三十分钟后继续编辑并保存。');await page.click('#studio-save-draft');await wait("document.querySelector('#studio-save-state').dataset.state==='saved'");
  await saveVersion(page,'持续会话保存稿');await wait("!!document.querySelector('#studio-retain-version') && !document.querySelector('#studio-retain-version').disabled");
+ if(await page.evaluate("document.querySelector('.studio-editor-more')?.open===false"))await page.click('.studio-editor-more>summary');
  await page.click('#studio-mode-compare');
- for(const action of ['approveRevision','adoptRevision']){await page.click('#studio-'+action);await wait("!!document.querySelector('#studio-review-dialog')?.open");await page.click('#studio-confirm-review');await wait("!document.querySelector('#studio-review-dialog')");}
+ for(const action of ['approveRevision','adoptRevision']){
+  await wait("document.querySelector('#studio-"+action+"')?.getClientRects().length&&!document.querySelector('#studio-"+action+"').disabled");
+  await page.click('#studio-'+action);await wait("!!document.querySelector('#studio-review-dialog')?.open");
+  await page.click('#studio-confirm-review');
+  await wait("!document.querySelector('#studio-review-dialog') && document.querySelector('#studio-approveRevision')?.disabled===false");
+ }
  let doc=await call('readDocument',scope);assert.equal(doc.state.selection,doc.state.head);assert.equal(doc.revisions.find(r=>r.revisionId===doc.state.head).content.text,'# 合成文稿\n\n超过原三十分钟后继续编辑并保存。');
  const originalSelection=doc.state.selection;report.gates.readWriteSaveApproveAdoptAfter31Minutes=true;
  await openAssistantPanel(page,'configuration');

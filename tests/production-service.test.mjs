@@ -22,6 +22,22 @@ function fixture(t,{serial=false,coreProxy}={}){
  const preview=()=>call('previewProduction',{title:'雨夜的约定',sources:documents.map(d=>({objectId:d.documentId,revisionId:d.revision.revisionId}))});
  return {...s,session,entry,app,context,call,documents,preview};
 }
+test('film map reads one entry per cut without opening any screenplay, shot text, plan or asset',async t=>{
+ const reads=[],s=fixture(t,{serial:true,coreProxy:core=>new Proxy(core,{get(target,key){
+  const value=target[key];if(key==='queryForMember')return(q,token)=>{reads.push(q.type);return value.call(target,q,token);};
+  return typeof value==='function'?value.bind(target):value;
+ }})});
+ const p=await s.preview(),{handoffId}=await s.call('saveProduction',{commandId:newId(),draft:p.draft,previewHash:p.previewHash});
+ const {draft}=await s.call('readProduction',{handoffId});
+ draft.title='等雨停';
+ await s.call('reviseProduction',{commandId:newId(),handoffId,draft,expectedVersion:1,reason:'更名'});
+ const before=facts(join(s.root,s.projectId));reads.length=0;
+ const index=await s.call('readProductionState',{summary:true});
+ assert.deepEqual(index,{handoffs:[{id:handoffId,title:'等雨停',version:2,sources:s.documents.map(({documentId,revision,episodeId})=>({documentId,revisionId:revision.revisionId,episodeId}))}]});
+ assert.deepEqual(reads.filter(k=>['avMaterials','revision','workspaceDocument','avPlan','creationPlans'].includes(k)),[]);
+ assert.deepEqual(facts(join(s.root,s.projectId)),before);
+ await assert.rejects(s.call('readProductionState',{summary:'yes'}),/INVALID_COMMAND/);
+});
 test('preview is read-only and save registers original Shot/AV with exact repeated dialogue and independent review',async t=>{
  const s=fixture(t),before=facts(join(s.root,s.projectId)),p=await s.preview();assert.equal(p.inspection.ok,true);assert.deepEqual(facts(join(s.root,s.projectId)),before);
  const commandId=newId(),saved=await s.call('saveProduction',{commandId,previewHash:p.previewHash,draft:p.draft});assert.equal(saved.version,1);
@@ -114,4 +130,34 @@ test('a legitimate AV draft version is frozen as the outside head and remains in
 test('fresh source catalog identifies the actual head without rebinding an existing frozen plan',async t=>{
  const s=fixture(t),preview=await s.preview(),saved=await s.call('saveProduction',{commandId:newId(),previewHash:preview.previewHash,draft:preview.draft}),d=s.documents[0],next=s.revision(d.documentId,d.text+'\n林晚转过身。',[d.revision.revisionId]);
  const catalog=await s.call('readProductionState'),sources=catalog.sources.filter(x=>x.objectId===d.documentId);assert.equal(sources.find(x=>x.currentHead)?.revisionId,next.revisionId);assert.equal(sources.filter(x=>x.currentHead).length,1);assert.equal((await s.call('readProduction',{handoffId:saved.handoffId})).sources[0].revisionId,d.revision.revisionId);
+});
+
+test('manual framing notes survive save, revision, replay and backup without creating an adaptation',async t=>{
+ const s=fixture(t),p=await s.preview(),last=p.draft.shots.at(-1),action=last.description;
+ last.description='固定全景。'+action;
+ assert.equal((await s.call('inspectProduction',{draft:p.draft,previewHash:p.previewHash})).inspection.ok,true);
+ const first={commandId:newId(),previewHash:p.previewHash,draft:p.draft};
+ const saved=await s.call('saveProduction',first);
+ assert.deepEqual(await s.call('saveProduction',first),saved);
+ const read=await s.call('readProduction',saved);
+ assert.equal(read.inspection.ok,true);
+ assert.deepEqual(read.draft.adaptations,[]);
+ read.draft.shots.at(-1).description='特写。'+action;
+ const request={commandId:newId(),handoffId:saved.handoffId,expectedVersion:saved.version,draft:read.draft,reason:'最后一镜换成特写'};
+ const next=await s.call('reviseProduction',request);
+ assert.deepEqual(await s.call('reviseProduction',request),next);
+ const changed=await s.call('readProduction',next);
+ assert.deepEqual(changed.draft.adaptations,[]);
+ assert.equal(changed.draft.shots.at(-1).description,'特写。'+action);
+ const dir=join(s.root,s.projectId),rows=facts(dir),bytes=contentBytes(dir),content=digest=>JSON.parse(Buffer.from(bytes[digest],'base64').toString());
+ validateProductionFacts(rows,s.projectId,content);
+ const record=rows.creation_requests.find(r=>r.id===first.commandId),intent=JSON.parse(record.intent);
+ assert.equal(intent.schema,'production-request/v4');
+ record.intent=canonical({...intent,schema:'production-request/v3'});
+ assert.throws(()=>validateProductionFacts(rows,s.projectId,content),/PRODUCTION_DRAFT_INVALID|INVALID_BACKUP/);
+ const backup=join(s.root,'framing-backup'),destination=join(s.root,'restored');
+ createBackup({root:s.root,projectId:s.projectId,destination:backup});
+ restoreBackup({backup,destination});
+ assert.deepEqual(facts(join(destination,s.projectId)),facts(dir));
+ assert.deepEqual(contentBytes(join(destination,s.projectId)),bytes);
 });

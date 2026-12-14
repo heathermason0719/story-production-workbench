@@ -1,3 +1,4 @@
+import {createWorkPoll,followCreation} from './studio-state.js';
 import {versionName,configurationLabel} from './studio-presentation.js';
 import {uncertain} from './writing-client.js';
 const el=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;for(const [k,v]of Object.entries(attrs))n.setAttribute(k,v);return n;};
@@ -6,6 +7,13 @@ const button=(text,fn,attrs={})=>{const b=el('button',text,{type:'button',class:
 // state. Every explicitly confirmed request keeps its original durable key.
 export function createStoryDraftPanel({root,client,editor,getView,getConfiguration,getMaterials,getInstruction,getThread,notify,onUse,onRead,onCompare}){
  let epoch=0,dialog=null,busy=false,signature='',page=0;
+ let exposed=true,progressing=false,sequence=0;
+ const follow=followCreation();
+ const poll=createWorkPoll({delay:3000,needed:()=>exposed&&progressing&&!!scope(),
+  read:()=>{if(!busy)return refresh();}});
+ function reset(){
+  epoch++;sequence++;page=0;signature='';progressing=false;follow([]);poll.stop();list.replaceChildren();
+ }
  const list=el('section',undefined,{id:'story-draft-timeline','aria-label':'AI 草稿记录'});root.querySelector('#studio-assistant-content').append(list);
  const scope=()=>{const p=getView()?.position;return p?.routeId&&p.objectId?{projectId:p.projectId,routeId:p.routeId,objectId:p.objectId}:null;};
  const pendingKey=p=>'story-draft/'+p.projectId+'/'+p.routeId+'/'+p.objectId;
@@ -40,25 +48,26 @@ export function createStoryDraftPanel({root,client,editor,getView,getConfigurati
      if(intent)client.removeIf(pendingKey(intent.request),intent);released=true;
     }
    }catch{}
-   if(released){dismiss();signature='';try{await refresh();}catch{}throw Object.assign(Error('准确起点已保留，尚未开始生成。请确认账号与模型后，从这份 AI 草稿重新开始。'),{code:error.code,cause:error});}
+   if(released){dismiss();signature='';try{await refresh();}catch{}throw Object.assign(Error('原稿已保留，还没有开始生成。请确认账号和模型，再回到这份 AI 草稿开始写。'),{code:error.code,cause:error});}
    throw error;
   }
  }
  async function refresh(){
-  const p=scope();if(!p){list.replaceChildren();return;}const ticket=epoch;
-  const value=await client.invoke('readStoryDrafts',{...p,offset:page*10,limit:10});if(ticket!==epoch)return;
+  const p=scope();if(!p){list.replaceChildren();return;}const ticket=epoch,request=++sequence;
+  const value=await client.invoke('readStoryDrafts',{...p,offset:page*10,limit:10});if(ticket!==epoch||request!==sequence)return;
+  progressing=follow(value.plans);poll.sync();
   const pending=client.get(pendingKey(p)),manual=client.get('story-preserved/'+p.routeId+'/'+p.objectId),sig=JSON.stringify([value,pending,manual]);if(signature===sig)return;signature=sig;list.replaceChildren();
-  if(manual){const row=el('div',undefined,{class:'studio-preserved-manual'});row.append(el('span','人工修改保留在原写法'),button('查看保留的人工草稿',()=>onRead({...p,directionId:manual.branchId,revisionId:null,manual:true}),{id:'story-view-preserved'}));list.append(row);}
-  if(pending){const card=el('article',undefined,{class:'story-draft-card'});card.append(el('p','上次 AI 草稿请求尚待核对。'),button('核对原请求',()=>act(async()=>{const prepared=await prepareDraft(pending);await start(prepared,{...pending.request,selection:pending.selection},pending);client.removeIf(pendingKey(p),pending);await refresh();}),{id:'story-retry-request'}));list.append(card);}
+  if(manual){const row=el('div',undefined,{class:'studio-preserved-manual'});row.append(el('span','你之前写的内容还在'),button('看我写的草稿',()=>onRead({...p,directionId:manual.branchId,revisionId:null,manual:true}),{id:'story-view-preserved'}));list.append(row);}
+  if(pending){const card=el('article',undefined,{class:'story-draft-card'});card.append(el('p','还没确认上次的 AI 草稿是否开始生成。'),button('核对上次操作',()=>act(async()=>{const prepared=await prepareDraft(pending);await start(prepared,{...pending.request,selection:pending.selection},pending);client.removeIf(pendingKey(p),pending);await refresh();}),{id:'story-retry-request'}));list.append(card);}
   for(const plan of value.plans){
    const target=plan.targets.find(t=>t.output),card=el('article',undefined,{class:'story-draft-card','data-story-plan':plan.planId}),result=plan.result;
    const late=(plan.executions??[]).flatMap(x=>x.run.workItems.flatMap(w=>w.attempts.map(a=>({runId:x.run.runId,attempt:a,delivery:a.runtime?.delivery}))).filter(x=>x.delivery?.late)),stopped=['paused','cancelled','cancel_requested','late'].includes(target?.executionState);
-   card.append(el('p',plan.instruction,{class:'story-user-instruction'}),el('strong',result?versionName(result):target?.executionState==='unknown'?'结果待核对':late.length?'迟到结果已保留':stopped?'本次生成已停止':plan.activations?.length?'正在处理这份 AI 草稿':'AI 草稿已准备'),el('p',late.length?'后续返回单独保留，没有改动人工稿。':target?.executionState==='unknown'?'只核对原请求，不会重新生成。':stopped?'已停止，人工稿和已有结果保留。':plan.activations?.length?(plan.delivery?.reason??'单独生成，保留正在写的人工稿。'):'准确起点已保留，确认后才会开始生成。',{class:'studio-help'}));
-   if(plan.sourceRevisionId)card.append(button('查看实际起点',()=>onRead({...p,revisionId:plan.sourceRevisionId}),{'data-story-origin':plan.planId}));
-   if(result){card.append(button('阅读全文',()=>onRead({...p,revisionId:result.revisionId}),{'data-story-read':plan.planId}),button('与当前稿比较',()=>onCompare({...p,revisionId:result.revisionId}),{'data-story-compare':plan.planId}),button('用这份继续写',()=>onUse({...p,revisionId:result.revisionId}).catch(e=>notify(e.message,true)),{'data-story-use':plan.planId}));}
+   card.append(el('p',plan.instruction,{class:'story-user-instruction'}),el('strong',result?versionName(result):target?.executionState==='unknown'?'结果待核对':late.length?'稍后收到的回复已保留':stopped?'本次生成已停止':plan.activations?.length?'正在处理这份 AI 草稿':'AI 草稿已准备'),el('p',late.length?'回复单独保存，你写的内容没变。':target?.executionState==='unknown'?'只查看上次的结果，不会重新生成。':stopped?'已停止。你的原稿和已生成的内容都还在。':plan.activations?.length?(plan.delivery?.reason??'你可以继续写，助手会另写一稿。'):'原稿已保留，确认后才会开始生成。',{class:'studio-help'}));
+   if(plan.sourceRevisionId)card.append(button('看生成前的原稿',()=>onRead({...p,revisionId:plan.sourceRevisionId}),{'data-story-origin':plan.planId}));
+   if(result){card.append(button('阅读全文',()=>onRead({...p,revisionId:result.revisionId}),{'data-story-read':plan.planId}),button('与当前稿比较',()=>onCompare({...p,revisionId:result.revisionId}),{'data-story-compare':plan.planId}),button('接着改这稿',()=>onUse({...p,revisionId:result.revisionId}).catch(e=>notify(e.message,true)),{'data-story-use':plan.planId}));}
    else if(!plan.activations?.length){if(!pending)card.append(button('确认并开始',()=>openPrepared(plan),{'data-story-start':plan.planId}));}
-   else{card.append(button('核对原结果',()=>act(async()=>{await client.invoke('recoverCreation',{projectId:p.projectId,routeId:p.routeId,planId:plan.planId});signature='';await refresh();}),{'data-story-recover':plan.planId}),button('停止这次生成',()=>act(async()=>{await client.operation('story-stop/'+plan.planId,'takeoverCreation',{projectId:p.projectId,routeId:p.routeId,planId:plan.planId,targetId:target.id,expectedPlanVersion:plan.version,commandId:client.uid(),text:'创作者停止这次独立 AI 草稿；人工稿继续保留。'});signature='';await refresh();}),{'data-story-stop':plan.planId}));}
-   for(const item of late){const details=el('details',undefined,{'data-story-late':item.attempt.attemptId});details.append(el('summary','迟到返回的内容 · 未写入文稿'),el('p','这是原请求的后续返回，尚未成为可编辑稿。人工稿和当前选稿保持原样。'),el('pre',item.delivery.output.text,{class:'studio-preserved-text'}));card.append(details);}
+   else{card.append(button('核对生成结果',()=>act(async()=>{await client.invoke('recoverCreation',{projectId:p.projectId,routeId:p.routeId,planId:plan.planId});signature='';await refresh();}),{'data-story-recover':plan.planId}),button('停止这次生成',()=>act(async()=>{await client.operation('story-stop/'+plan.planId,'takeoverCreation',{projectId:p.projectId,routeId:p.routeId,planId:plan.planId,targetId:target.id,expectedPlanVersion:plan.version,commandId:client.uid(),text:'创作者停止这次独立 AI 草稿；人工稿继续保留。'});signature='';await refresh();}),{'data-story-stop':plan.planId}));}
+   for(const item of late){const details=el('details',undefined,{'data-story-late':item.attempt.attemptId});details.append(el('summary','后来收到的回复 · 未加入文稿'),el('p','这是助手后来发回的内容，只能查看。你写的文字和当前稿都没变。'),el('pre',item.delivery.output.text,{class:'studio-preserved-text'}));card.append(details);}
    for(const u of plan.usage??[])card.append(el('small','本次已用 '+u.used+' / '+u.maxCalls+' 次'));
    list.append(card);
   }
@@ -68,7 +77,7 @@ export function createStoryDraftPanel({root,client,editor,getView,getConfigurati
   dismiss();dialog=el('dialog',undefined,{id:'story-draft-confirm',class:'studio-dialog studio-form-dialog'});const body=el('div',undefined,{class:'studio-dialog-content'});body.append(el('h2',title),el('p','',{role:'status'}));dialog.append(body);document.body.append(dialog);dialog.oncancel=e=>{if(busy)e.preventDefault();else dismiss();};dialog.showModal();return body;
  }
  function openPrepared(plan){
-  const p=scope(),pending=client.get('request/story-start/'+plan.planId),selection=pending?.input.selection??getConfiguration();if(!selection){notify('请先选择账号与模型。');return;}const body=confirmation(pending?'核对这份 AI 草稿的原请求':'开始这份 AI 草稿');body.append(el('p',plan.instruction),el('p',configurationLabel(selection)+' · 最多调用 1 次'),button('取消',dismiss),button(pending?'核对原请求':'确认并开始',()=>act(async()=>{await start(plan,{...p,selection});dismiss();signature='';await refresh();}),{id:'story-draft-start'}));
+  const p=scope(),pending=client.get('request/story-start/'+plan.planId),selection=pending?.input.selection??getConfiguration();if(!selection){notify('请先选择账号与模型。');return;}const body=confirmation(pending?'核对上次生成':'生成 AI 草稿');body.append(el('p',plan.instruction),el('p',configurationLabel(selection)+' · 最多调用 1 次'),button('取消',dismiss),button(pending?'核对上次操作':'确认并开始',()=>act(async()=>{await start(plan,{...p,selection});dismiss();signature='';await refresh();}),{id:'story-draft-start'}));
  }
  function open(kind='document'){
   const p=scope(),v=getView();if(!p){notify('先打开要写的文稿。');return;}
@@ -77,19 +86,20 @@ export function createStoryDraftPanel({root,client,editor,getView,getConfigurati
   const selection=getConfiguration();if(!selection){notify('请先选择账号、模型和思考深度。');return;}
   const sources=[...(editor.current?.inputs??[]),...getMaterials()],materials=[...new Map(sources.filter(m=>(m.documentId??m.objectId)!==p.objectId).map(m=>[m.documentId??m.objectId,{objectId:m.documentId??m.objectId,revisionId:m.revisionId,role:'reference'}])).values()];
   const ticket=epoch,body=confirmation(kind==='selection'?'改写选中的内容':'完成这份文稿'),s=editor.current,unsaved=s?.text!==v.revision?.content.text;
-  body.append(el('p',v.catalog.storyRoute.name+' / '+v.document.document.name),el('p',instruction),el('p',unsaved&&s?.text.trim()?'确认后，先把当前人工修改留为准确起点，再生成独立 AI 草稿。':v.revision?'实际起点：'+versionName(v.revision):'实际起点：空白文稿'),el('p',configurationLabel(selection)+' · 最多调用 1 次'),el('p','生成期间可继续写人工稿；新稿完成后由你选择。'));
+  body.append(el('p',v.catalog.storyRoute.name+' / '+v.document.document.name),el('p',instruction),el('p',unsaved&&s?.text.trim()?'确认后会先把你写的内容留一稿，助手再照着它另写。':v.revision?'根据这稿来写 · '+versionName(v.revision):'从空白文稿开始写'),el('p',configurationLabel(selection)+' · 最多调用 1 次'),el('p','生成时你可以继续写。等助手写完，再决定用哪稿。'));
   if(selected)body.append(el('blockquote',selected.quote,{class:'studio-preserved-text'}));
   body.append(el('p',materials.length?'本次明确参考 '+materials.length+' 份保存稿':'本次未选额外参考。'));
-  for(const m of materials)body.append(button((v.listing.documents.find(d=>d.objectId===m.objectId)?.name??'参考稿')+' · 查看准确版本',()=>onRead({...p,objectId:m.objectId,revisionId:m.revisionId})));
+  for(const m of materials)body.append(button((v.listing.documents.find(d=>d.objectId===m.objectId)?.name??'参考稿')+' · 看这稿',()=>onRead({...p,objectId:m.objectId,revisionId:m.revisionId})));
   const confirm=button('确认生成 AI 草稿',()=>act(async()=>{
    if(ticket!==epoch)return;confirm.disabled=true;
    try{const source=await editor.captureStart();if(ticket!==epoch)return;
     if(selected&&source?.content.text!==selected.text)throw Error('正文已变化，请取消后重新选择要改写的内容。');
     const route=await client.invoke('readStoryRoute',{projectId:p.projectId,routeId:p.routeId}),doc=route.documents.find(d=>d.objectId===p.objectId);
     const request={...p,commandId:client.uid(),expectedDocumentVersion:doc.routeVersion,sourceRevisionId:source?.revisionId??null,instruction,materials,range:selected?{start:selected.start,length:selected.length,quote:selected.quote}:null,...(getThread()?{threadId:getThread()}: {})},pending=client.get(pendingKey(p))??{request,selection};client.put(pendingKey(p),pending);
-    const prepared=await prepareDraft(pending);await start(prepared,{...p,selection:pending.selection},pending);client.removeIf(pendingKey(p),pending);dismiss();signature='';await refresh();notify('AI 草稿已开始，人工稿可以继续编辑。');
+    const prepared=await prepareDraft(pending);await start(prepared,{...p,selection:pending.selection},pending);client.removeIf(pendingKey(p),pending);dismiss();signature='';await refresh();notify('助手开始写了，你可以继续改自己的稿子。');
    }finally{confirm.disabled=false;}
   }),{id:'story-draft-start',class:'btn btn-primary'});body.append(button('取消',dismiss,{id:'story-draft-cancel'}),confirm);
  }
- return {open,refresh,get busy(){return busy;},mount(){epoch++;page=0;signature='';list.replaceChildren();},clear(){epoch++;dismiss();list.replaceChildren();signature='';}};
+ return {open,refresh,get busy(){return busy;},setVisible(shown){exposed=shown;poll.sync();},
+  mount:reset,clear(){reset();dismiss();}};
 }

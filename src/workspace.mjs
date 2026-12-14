@@ -39,6 +39,10 @@ const resources={
   '/studio-editor.js':['../web/studio-editor.js','text/javascript; charset=utf-8'],
   '/studio-creation.js':['../web/studio-creation.js','text/javascript; charset=utf-8'],
   '/studio-trash.js':['../web/studio-trash.js','text/javascript; charset=utf-8'],
+  '/studio-takes.js':['../web/studio-takes.js','text/javascript; charset=utf-8'],
+  '/studio-takes.css':['../web/studio-takes.css','text/css; charset=utf-8'],
+  '/studio-take-results.js':['../web/studio-take-results.js','text/javascript; charset=utf-8'],
+  '/studio-take-form.js':['../web/studio-take-form.js','text/javascript; charset=utf-8'],
   '/studio-visual-prep.js':['../web/studio-visual-prep.js','text/javascript; charset=utf-8'],
   '/studio-production.js':['../web/studio-production.js','text/javascript; charset=utf-8'],
   '/studio-production-generation.js':['../web/studio-production-generation.js','text/javascript; charset=utf-8'],
@@ -86,7 +90,7 @@ for(const file of ['reset.css','layout.css','project-picker.css','workbench.css'
 
 // Operator-launched local member-capability host. No arbitrary command, actor,
 // filesystem, SQL, session-minting or approval-token route is exposed.
-export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reentryLifetimeMs=5*60*1000,provisioning,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,discussionQualification,listenPort=0,notesDirectory=join(root,'.workbench-notes'),notePicker,mediaRuntime,serviceSettings}) {
+export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reentryLifetimeMs=5*60*1000,provisioning,writingRuntime,writingStart,discussionRuntime=writingRuntime,discussionStart,discussionRecover,discussionQualification,listenPort=0,notesDirectory=join(root,'.workbench-notes'),notePicker,mediaRuntime,serviceSettings,mediaLeases}) {
   if(!Number.isSafeInteger(listenPort)||listenPort<0||listenPort>65535)fail('INVALID_WORKSPACE_PORT');
   if(!Number.isSafeInteger(reentryLifetimeMs)||reentryLifetimeMs<1||reentryLifetimeMs>5*60*1000)fail('INVALID_WORKSPACE_POLICY');
   const actorIds=validatePolicy(policy,{provisioningActorId:provisioning?.owner.actorId});policy=structuredClone(policy);
@@ -119,7 +123,7 @@ export async function startWorkspace({root,policy,avRuntime,reuseSources=[],reen
   const writingService=createWritingService({core,runtime:writingRuntime,...(writingStart?{start:writingStart}:{})});
   const discussionService=createDiscussionService({core,runtime:discussionRuntime,...(discussionStart?{start:discussionStart}:{}),...(discussionRecover?{recover:discussionRecover}:{}),...(discussionQualification?{qualification:discussionQualification}:{})});
   const notes=workspaceNotes({core,directory:notesDirectory,...(notePicker?{picker:notePicker}:{})});
-  const mediaService=createMediaService({core,...(mediaRuntime?{runtime:mediaRuntime}:{}),reuseSources});
+  const mediaService=createMediaService({core,mediaLeases,...(mediaRuntime?{runtime:mediaRuntime}:{}),reuseSources});
   const application=createWorkspaceApplication({core,writingService,discussionService,notes,mediaService,serviceSettings,reviewHost:(e,confirm)=>new Core(root,{members:e.members,confirm}),
     ...(provisioning?{provisionProject:(request,actorId)=>{
       const result=provisioning.create(request,actorId),project=provisioning.projects().find(p=>p.projectId===result.projectId);

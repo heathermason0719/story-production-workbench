@@ -75,7 +75,7 @@ test('confirmed review notes stop warning on exit while edits made after confirm
 
 test('task selection never presents a candidate as human approved or formally adopted',()=>{
   const selected={readable:true,review:'pending',adopted:false,taskUsed:true};
-  assert.match(mediaCandidateStatus(selected),/本次选用/);assert.match(mediaCandidateStatus(selected),/未人审/);assert.doesNotMatch(mediaCandidateStatus(selected),/已批准|已正式采用/);
+  assert.match(mediaCandidateStatus(selected),/本次选用/);assert.match(mediaCandidateStatus(selected),/未审阅/);assert.doesNotMatch(mediaCandidateStatus(selected),/已批准|已正式采用/);
   assert.match(mediaCandidateStatus({...selected,review:'approved'}),/已批准/);assert.doesNotMatch(mediaCandidateStatus({...selected,review:'approved'}),/已正式采用/);
   assert.match(mediaCandidateStatus({...selected,adopted:true,review:'rejected'}),/已拒用/);assert.match(mediaCandidateStatus({...selected,adopted:true,review:'rejected'}),/原采用保留/);
 });
@@ -85,4 +85,20 @@ test('unknown media failure hides private provider text and preserves a readable
   assert.doesNotMatch(text,/secret|Users|Bearer|stack|UNEXPECTED_PROVIDER/);assert.match(text,/核对|重试/);
   assert.match(mediaErrorText({code:'CONNECTION_UNCERTAIN'}),/原请求|核对/);
   assert.match(mediaErrorText({code:'MEDIA_SELECTION_PENDING'}),/素材已返回/);assert.match(mediaErrorText({code:'MEDIA_SELECTION_PENDING'}),/不会再次生成/);
+});
+
+test('the first preview follows explicit viewing, then the film, without selecting a candidate on the director’s behalf',async()=>{
+ const {mediaPreview}=await import('../web/studio-media.js');
+ const frame=(id,patch={})=>({objectId:id,revisionId:'v1',readable:true,exactPlan:true,review:'pending',...patch});
+ const pic=frame('a'),use=frame('b',{taskSelection:{uses:[{current:true}]}}),chosen=frame('c',{adopted:true});
+ const ignored=[frame('old',{exactPlan:false}),frame('bad',{review:'rejected'}),frame('missing',{readable:false})];
+ const list=[...ignored,pic,use,chosen],before=structuredClone(list);
+ assert.equal(mediaPreview(list),chosen);
+ assert.equal(mediaPreview(list.slice(0,-1)),use);
+ assert.equal(mediaPreview(list,'a/v1'),pic);
+ assert.equal(mediaPreview(list,'gone/v1',{objectId:'gone',revisionId:'v1'}),null);
+ assert.equal(mediaPreview([pic]),pic);
+ assert.equal(mediaPreview(ignored),null);
+ assert.equal(mediaPreview(ignored,'old/v1'),ignored[0]);
+ assert.deepEqual(list,before);
 });

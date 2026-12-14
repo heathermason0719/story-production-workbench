@@ -152,3 +152,71 @@
 #production-reconcile[hidden],#production-stop[hidden]{display:none!important}
 @container(max-width:550px){.production-workspace .production-shot-expand{gap:7px;min-height:68px}.production-shot-row{padding-inline:8px}.production-shot-index{flex-basis:20px}.shot-desk-meta .production-tag{display:none}.shot-desk-caption .production-shot-summary{font-size:12px}.shot-desk-asset{padding:9px}}
 @container(max-width:390px){.shot-desk-compare:has(audio){grid-template-columns:1fr}.shot-desk-meta{gap:4px}.shot-desk-chevron{display:none}}
+
+/* Single-shot view. The same production workspace can also display the full list. */
+.production-workspace:has(.shot-focus){background:var(--focus-paper)}
+.shot-focus{height:100%;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;color:var(--focus-ink);padding:clamp(16px,3cqw,52px) clamp(20px,5cqw,90px);gap:clamp(18px,3cqw,44px);scrollbar-gutter:stable}
+.shot-focus>*{flex-shrink:0;margin-inline:auto;width:100%;max-width:1400px}
+.shot-focus-top,.shot-focus-line,.shot-focus-nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.shot-focus-name{flex:1 1 140px}
+.shot-focus .shot-focus-name h1{font:600 clamp(22px,2.3cqw,32px)/1.4 var(--film-serif);color:var(--focus-ink)}
+.shot-focus .shot-focus-name p,.shot-focus .shot-focus-status,.shot-focus .shot-focus-origin{font:400 13px/1.5 system-ui;color:var(--focus-muted);overflow-wrap:anywhere}
+.shot-focus .btn{font:500 14px/1.45 system-ui;padding:9px 14px;border:1px solid var(--focus-border);border-radius:8px;min-height:40px;background:var(--film-surface);color:var(--focus-ink)}
+.shot-focus .btn:hover{border-color:var(--focus-line);background:var(--film-side)}
+.shot-focus .btn.btn-primary{background:var(--film-button);color:var(--film-on-button);border-color:transparent}
+.shot-focus .btn.btn-primary:disabled{color:var(--focus-muted);background:var(--film-side);opacity:1}
+.shot-focus .btn#focus-all{margin-right:10px}
+.shot-focus-body{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(18px,4cqw,75px);align-items:start;align-content:center;flex-grow:1}
+.shot-focus-picture,.shot-focus-writing,.shot-focus-audio,.shot-focus-cue{display:grid;align-content:start;gap:16px}
+.shot-focus-stage{position:relative;display:grid;place-items:center;aspect-ratio:1.68;border-radius:12px;background:var(--film-blank-frame);isolation:isolate;overflow:hidden}
+.shot-focus-stage p{color:var(--film-screen-ink);font:500 clamp(18px,2.15cqw,30px)/1.9 var(--film-serif);padding:8%;text-align:center;overflow-wrap:anywhere;white-space:pre-line;max-height:100%;overflow:auto}
+.shot-focus-stage:has(:is(img,video)) p{display:none}
+.shot-focus-art{position:absolute;inset:0;z-index:0;display:grid;align-items:center;justify-items:center;font-size:0;color:transparent;pointer-events:none}
+.shot-focus-art :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--film-screen);pointer-events:auto}
+.shot-focus-badge[data-pick]{position:absolute;top:12px;left:13px;padding:3px 8px;background:#15151fae;color:var(--film-screen-ink);border-radius:6px;font-size:12px}
+.shot-focus-original summary{color:var(--focus-muted);font-size:13px;cursor:pointer}
+.shot-focus-original blockquote{font:500 17px/1.8 var(--film-serif);padding:12px 16px;border-left:2px solid var(--focus-line);margin:15px 0;white-space:pre-wrap}
+.shot-focus-writing{gap:24px}
+.shot-focus-writing .production-field,.shot-focus-writing h2{font:600 18px/1.5 var(--film-serif);color:var(--focus-ink);gap:10px;margin:0}
+.shot-focus-writing .production-field textarea{font:500 18px/1.85 var(--film-serif);color:var(--focus-ink);border:1px solid var(--focus-border);border-radius:10px;padding:15px 18px;background:var(--film-surface);width:100%;resize:vertical;min-height:86px}
+.shot-focus-writing .production-field textarea:focus{outline:1px solid var(--focus-line);outline-offset:-1px;box-shadow:0 0 0 3px color-mix(in srgb,var(--focus-line),transparent 80%)}
+.shot-focus-visual .production-field textarea{min-height:165px}
+.shot-focus-line{justify-content:space-between}
+.shot-focus-cue .production-field,.shot-focus .shot-focus-prompt{font:400 14px/1.6 system-ui;color:var(--focus-muted)}
+.shot-focus .shot-focus-quote{font:500 18px/1.8 var(--film-serif)}
+.shot-focus .shot-focus-audio-art audio{width:100%;max-width:410px;height:38px}
+.shot-focus-writing #focus-detail{justify-self:start;font-size:13px;padding:4px 0;min-height:32px;border:none;color:var(--focus-muted);background:none}
+.shot-focus-writing #focus-detail:hover{color:var(--focus-accent)}
+.shot-focus-nav{flex-wrap:nowrap;border-top:1px solid var(--focus-border);padding:18px 0 0;justify-content:space-between}
+.shot-focus-nav>.btn{flex:none}
+.shot-focus-strip{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:3px}
+.shot-focus .focus-frame{justify-content:flex-start;gap:10px;text-align:left;flex:none;max-width:200px;padding:11px 14px;font-size:13px}
+.shot-focus .focus-frame b{font-weight:500;font-size:12px;color:var(--focus-muted);flex:none}
+.shot-focus .focus-frame span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot-focus .focus-frame[aria-current=true]{background:var(--focus-soft);border-color:var(--focus-line);color:var(--focus-accent)}
+@container (max-width:850px){
+ .shot-focus-body{grid-template-columns:1fr}
+ .shot-focus-stage{aspect-ratio:2.25;max-height:300px}
+ .shot-focus-top{gap:10px}
+ .shot-focus .btn{font-size:13px;padding:8px 10px}
+ .shot-focus-status{order:4}
+ .shot-focus .shot-focus-name p{font-size:12px}
+ .shot-focus-nav{gap:6px}
+ .shot-focus .focus-frame{max-width:175px}
+}
+@container (max-width:530px){
+ .shot-focus{padding:16px;gap:18px}
+ .shot-focus-top{display:grid;grid-template-columns:1fr 1fr}
+ .shot-focus .shot-focus-name{order:-1;grid-column:1/-1;display:flex;flex-direction:row-reverse;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+ .shot-focus .shot-focus-status{grid-column:1/-1;text-align:right;font-size:12px}
+ .shot-focus-body{gap:15px}
+ .shot-focus .shot-focus-stage{aspect-ratio:1.88}
+ .shot-focus-writing .production-field textarea{font-size:16px}
+ .shot-focus .focus-frame{max-width:135px}
+}
+
+.shot-focus .focus-frame{display:flex;align-items:center;overflow:hidden}
+.shot-focus .focus-frame span{min-width:0}
+.shot-focus .shot-focus-revert{padding:4px 0;background:none;border:0;color:var(--focus-muted);font-size:12px;justify-self:start}
+.shot-focus-visual>.production-field+.production-field{margin-top:16px;font:500 15px/1.6 system-ui}
+.shot-focus-visual>.production-field+.production-field textarea{min-height:85px;font-size:16px}

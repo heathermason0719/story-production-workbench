@@ -2,7 +2,7 @@ import { mkdtempSync,writeFileSync,readFileSync,rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fail } from './contracts.mjs';
+import { fail,hash } from './contracts.mjs';
 
 // Trusted host executables, never request/provider supplied. No shell or URL
 // inputs. This first profile deliberately supports a single silent CFR track.
@@ -59,9 +59,26 @@ export function nativeVideoDisplay(bytes,width,height) {
   return {basis:'native-mp4-display/v1',declaredSAR:null,trackWidth:width,trackHeight:height,movieMatrix:'identity',trackMatrix:'identity',sampleEntry:'avc1',pixelAspectAtom:'absent',transformation:'none'};
 }
 
-export function inspectVideo(value,{maxBytes=maxFileBytes}={}) {
+// Keep only decoded facts for unchanged bytes, never the video or its URL.
+// Re-opening a shot, choosing it and playing it can otherwise decode the
+// same full movie many times in a single request. Backup checks bypass this.
+const decodedFacts=new Map();
+export function inspectConfiguredVideo(value,config,{cache=true}={}){
+  const extended=config?.provider==='bailian-wan'&&config.adapterVersion==='2';
+  const adaptive=config?.parameters?.ratio==='adaptive',maxBytes=config?.maxBytes??maxFileBytes;
+  const key=cache?[maxBytes,adaptive,extended,hash(value)].join('/') :null;
+  if(key&&decodedFacts.has(key))return structuredClone(decodedFacts.get(key));
+  const facts=inspectVideo(value,{maxBytes,adaptive,extended});
+  if(key){
+    if(decodedFacts.size>=64)decodedFacts.delete(decodedFacts.keys().next().value);
+    decodedFacts.set(key,structuredClone(facts));
+  }
+  return facts;
+}
+
+export function inspectVideo(value,{maxBytes=maxFileBytes,adaptive=false,extended=false}={}) {
   const bytes=Buffer.from(value);
-  if(!Number.isSafeInteger(maxBytes)||maxBytes<1||maxBytes>maxFileBytes||bytes.length<32||bytes.length>maxBytes)fail('INVALID_VIDEO_BYTES');
+  if(!Number.isSafeInteger(maxBytes)||maxBytes<1||maxBytes>(extended?64*1024*1024:maxFileBytes)||bytes.length<32||bytes.length>maxBytes)fail('INVALID_VIDEO_BYTES');
   container(bytes);
   const directory=mkdtempSync(join(tmpdir(),'workbench-video-'));
   try {
@@ -72,8 +89,8 @@ export function inspectVideo(value,{maxBytes=maxFileBytes}={}) {
     if(probe.streams?.length!==1)fail('UNSUPPORTED_VIDEO_FORMAT');
     const s=probe.streams[0],fps=rate(s.avg_frame_rate),frameCount=Number(s.nb_frames),duration=Number(s.duration);
     if(s.codec_type!=='video'||s.codec_name!=='h264'||s.pix_fmt!=='yuv420p'||s.disposition?.attached_pic||s.side_data_list?.length)fail('UNSUPPORTED_VIDEO_FORMAT');
-    if(!Number.isInteger(s.width)||!Number.isInteger(s.height)||s.width<2||s.height<2||s.width>640||s.height>640||s.width%2||s.height%2)fail('VIDEO_BOUNDS_EXCEEDED');
-    if(!Number.isInteger(fps)||fps<1||fps>30||rate(s.r_frame_rate)!==fps||!Number.isSafeInteger(frameCount)||frameCount<1||frameCount>300||duration<=0||duration>10||Number(s.start_time)!==0||Math.abs(duration-frameCount/fps)>0.001||Math.abs(Number(probe.format?.duration)-duration)>0.001)fail('VIDEO_BOUNDS_EXCEEDED');
+    if(!Number.isInteger(s.width)||!Number.isInteger(s.height)||s.width<2||s.height<2||(extended?(s.width>4096||s.height>4096||s.width*s.height>3072*1080):adaptive?(s.width>1280||s.height>1280||s.width*s.height>1280*640):(s.width>640||s.height>640))||s.width%2||s.height%2)fail('VIDEO_BOUNDS_EXCEEDED');
+    if(!Number.isInteger(fps)||fps<1||fps>30||rate(s.r_frame_rate)!==fps||!Number.isSafeInteger(frameCount)||frameCount<1||frameCount>(extended?900:300)||duration<=0||duration>(extended?30:10)||Number(s.start_time)!==0||Math.abs(duration-frameCount/fps)>0.001||Math.abs(Number(probe.format?.duration)-duration)>0.001)fail('VIDEO_BOUNDS_EXCEEDED');
     if(s.sample_aspect_ratio!=='1:1') {
       if(s.sample_aspect_ratio!==undefined)fail('UNSUPPORTED_VIDEO_FORMAT');
       nativeVideoDisplay(bytes,s.width,s.height);
@@ -82,7 +99,7 @@ export function inspectVideo(value,{maxBytes=maxFileBytes}={}) {
     }
     // Decode every packet/frame, with strict decoder error handling. Hash muxer
     // output is bounded; no giant raw frame buffer is retained by Node.
-    const decoded=tool(videoTools.ffmpeg,['-v','error','-nostdin','-xerror','-err_detect','explode','-threads','1',...inputArgs(file),'-map','0:v:0','-an','-sn','-dn','-fps_mode','passthrough','-pix_fmt','rgb24','-c:v','rawvideo','-threads','1','-f','framehash','-hash','sha256','pipe:1'],{encoding:'utf8'});
+    const decoded=tool(videoTools.ffmpeg,['-v','error','-nostdin','-xerror','-err_detect','explode','-threads','1',...inputArgs(file),'-map','0:v:0','-an','-sn','-dn','-fps_mode','passthrough','-pix_fmt','rgb24','-c:v','rawvideo','-threads','1','-f','framehash','-hash','sha256','pipe:1'],{encoding:'utf8',timeout:extended?90000:15000});
     const frames=decoded.split('\n').filter(line=>line.trim()&&!line.startsWith('#')).map(line=>line.split(',').map(x=>x.trim()));
     const timeBase=decoded.match(/^#tb 0: (\d+)\/(\d+)$/m);
     if(!timeBase||Number(timeBase[1])/Number(timeBase[2])!==1/fps||frames.length!==frameCount||frames.some((f,i)=>f.length!==6||Number(f[0])!==0||Number(f[1])!==i||Number(f[2])!==i||Number(f[3])!==1||Number(f[4])!==s.width*s.height*3||!/^[a-f0-9]{64}$/.test(f[5])))fail('INVALID_VIDEO_BYTES');

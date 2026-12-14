@@ -112,3 +112,21 @@ test('all generation operations use the original versioned studio application tr
   for(const method of ['startProductionGeneration','readProductionGeneration','listProductionGenerations','recoverProductionGeneration','takeoverProductionGeneration','readProductionGenerationConfiguration'])await adapter.action(method,{projectId:'project'});
   assert.equal(sent.length,6);assert.ok(sent.every(x=>x.path==='/api/v1'&&x.body.version==='workbench/writing/v1'&&x.body.input.projectId==='project'));assert.deepEqual(sent.map(x=>x.body.method),['startProductionGeneration','readProductionGeneration','listProductionGenerations','recoverProductionGeneration','takeoverProductionGeneration','readProductionGenerationConfiguration']);
 });
+
+test('generation reads stop on a blocked result and resume only with an active job',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  let reads=0,status='running';
+  const w={projectId:'project'};
+  const manager=createStudioProductionGeneration({
+    client:clientFor(async()=>{reads++;return [{requestId:'one',status,result:null}];}),
+    notify:()=>{},active:()=>true,baseline:()=>({active:true,dirty:true}),onChange:()=>{},onResult:()=>false
+  });
+  const tick=async ms=>{t.mock.timers.tick(ms);await new Promise(resolve=>setImmediate(resolve));};
+  try{
+    await manager.mount(w);assert.equal(reads,1);
+    status='blocked';await tick(1800);assert.equal(reads,2);
+    await tick(30000);assert.equal(reads,2);
+    status='preparing';await manager.mount(w);await tick(1800);assert.equal(reads,4);
+    manager.unmount();await tick(30000);assert.equal(reads,4);
+  }finally{manager.unmount();}
+});

@@ -1,3 +1,4 @@
+import {changedTextRanges} from './studio-presentation.js';
 import {Editor,getSchema} from '@tiptap/core';
 import {DOMSerializer,Slice,Fragment} from '@tiptap/pm/model';
 import MarkdownIt from 'markdown-it';
@@ -19,7 +20,40 @@ export function renderDocument(target,text){
 export function renderComparison(target,text,other){
  renderDocument(target,text);
  const reference=document.createElement('div');renderDocument(reference,other);
- for(const [i,block]of [...target.children].entries())if(block.outerHTML!==reference.children[i]?.outerHTML)block.classList.add('different');
+ // Keep the original rendered markup, including links, nested lists and hard
+ // breaks. Only split the text nodes that carry an actual change.
+ function passage(root){
+  const nodes=[];let text='';
+  function visit(n){
+   if(n.nodeType===3){nodes.push({node:n,at:text.length});text+=n.data;return;}
+   if(n.nodeName==='BR'){text+='\n';return;}
+   for(const child of n.childNodes)visit(child);
+   if(n.parentNode===root||n.nodeName==='LI')text+='\n';
+  }
+  visit(root);return {nodes,text};
+ }
+ const shown=passage(target),prior=passage(reference);
+ if(shown.text===prior.text){
+  for(const [i,block]of [...target.children].entries())if(block.outerHTML!==reference.children[i]?.outerHTML)block.classList.add('different');
+  return;
+ }
+ const ranges=changedTextRanges(shown.text,prior.text);
+ let first=0;
+ for(const {node,at} of shown.nodes){
+  while(first<ranges.length&&ranges[first][1]<=at)first++;
+  const end=at+node.length;
+  if(!ranges[first]||ranges[first][0]>=end)continue;
+  const fragments=document.createDocumentFragment();
+  let cursor=at;
+  for(let i=first;i<ranges.length&&ranges[i][0]<end;i++){
+   const start=Math.max(at,ranges[i][0]),stop=Math.min(end,ranges[i][1]);
+   if(cursor<start)fragments.append(node.data.slice(cursor-at,start-at));
+   fragments.append(element('mark',node.data.slice(start-at,stop-at),{class:'different'}));
+   cursor=stop;
+  }
+  if(cursor<end)fragments.append(node.data.slice(cursor-at));
+  node.replaceWith(fragments);
+ }
 }
 
 export function createRichEditor({element:host,toolbar,text,onChange,onCount,onZoom,fontSize=16,notify,position,onPosition=()=>{},idPrefix='studio',label='文稿正文'}){
@@ -57,5 +91,5 @@ export function createRichEditor({element:host,toolbar,text,onChange,onCount,onZ
  }
  if(position&&Number.isInteger(position.from)&&Number.isInteger(position.to)){const limit=instance.state.doc.content.size;instance.commands.setTextSelection({from:Math.min(limit,Math.max(0,position.from)),to:Math.min(limit,Math.max(0,position.to))});}
  ready=true;refresh(true);
- return {editable:true,focus:()=>instance.commands.focus(null,{scrollIntoView:false}),selectedRange(){return alive&&editable?selectedMarkdownRange(opened,instance.state.doc,instance.state.selection,{composing:instance.view.composing}):null;},get composing(){return instance.view.composing;},setEditable(value){if(editable!==value){editable=value;instance.setEditable(value,false);}format.disabled=!value;for(const {b}of buttons)b.disabled=!value;},destroy(){alive=false;clearTimeout(compositionTimer);instance.destroy();}};
+ return {editable:true,focus:()=>instance.view.focus(),selectedRange(){return alive&&editable?selectedMarkdownRange(opened,instance.state.doc,instance.state.selection,{composing:instance.view.composing}):null;},get composing(){return instance.view.composing;},setEditable(value){if(editable!==value){editable=value;instance.setEditable(value,false);}format.disabled=!value;for(const {b}of buttons)b.disabled=!value;},destroy(){alive=false;clearTimeout(compositionTimer);instance.destroy();}};
 }

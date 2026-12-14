@@ -16,7 +16,7 @@ export const writingCapabilities=Object.freeze({
   [productionPreviewMethod]:'edit+own-completed-generation',
   ...Object.fromEntries(storyMethods.map(m=>[m,m.startsWith('read')||m.startsWith('list')?'read':m==='createStoryDocument'?'createWriting':'edit'])),
   ...Object.fromEntries(serviceSettingsMethods.map(m=>[m,['saveServiceProfile','removeServiceProfile','setServiceDefault','checkServiceConnection'].includes(m)?'local-operator':'read-own-settings'])),
-  ...Object.fromEntries(mediaMethods.map(m=>[m,['startMedia','continueMedia'].includes(m)?'edit+controlAgent+executeAgent':m==='stopMedia'?'edit+controlAgent':m==='reconcileMedia'?'executeAgent':['selectMedia','importMediaFile','reuseMedia'].includes(m)?'edit':'read'])),
+  ...Object.fromEntries(mediaMethods.map(m=>[m,['startMedia','continueMedia','startShotTake','chooseShotFrame','continueShotTake'].includes(m)?'edit+controlAgent+executeAgent':['stopMedia','stopShotTake'].includes(m)?'edit+controlAgent':m==='reconcileMedia'?'executeAgent':['selectMedia','importMediaFile','reuseMedia'].includes(m)?'edit':'read'])),
   ...Object.fromEntries(productionGenerationMethods.map(m=>[m,m==='startProductionGeneration'?'edit+createWriting+controlAgent+executeAgent':m==='takeoverProductionGeneration'?'controlAgent':m==='recoverProductionGeneration'?'original-authority':'read'])),
   ...Object.fromEntries(productionMethods.map(m=>[m,['saveProduction','reviseProduction','cancelProduction'].includes(m)?'edit':'read'])),
   startCreation:'controlAgent+executeAgent',takeoverCreation:'controlAgent',recoverCreation:'executeAgent',readScreenplayOutput:'read',readScreenplaySource:'read',readCreationOperation:'read',listCreationPlans:'read',readCreationPlan:'read',previewCreationSource:'read-selected-source',transferCreationSource:'createWriting+edit',organizeCreation:'createWriting+edit',attachCreationResult:'edit',answerCreationIssue:'edit',
@@ -25,7 +25,7 @@ export const writingCapabilities=Object.freeze({
   saveDraft:'edit',retainVersion:'edit',renameRevision:'edit',saveRevision:'edit',forkFromRevision:'edit',
   orderEpisode:'organize',organizeDocument:'organize',prepareReview:'requested-review-action',
   answerReview:'original-context',reviewOutcome:'read-own-decision',inspectSession:'read',
-  createProject:'local-operator',createDocument:'createWriting',createEpisode:'createWriting',
+  createProject:'local-operator',renameProject:'local-operator+organize',createDocument:'createWriting',createEpisode:'createWriting',
   refreshWritingConfiguration:'controlAgent+executeAgent',readWritingState:'read',readWritingOutcome:'read',readWritingPreparation:'read-own-preparation',prepareWriting:'controlAgent+executeAgent',startWriting:'executeAgent',takeoverWriting:'controlAgent',recoverWriting:'executeAgent',
   readDiscussionState:'read-own-discussion',readDiscussion:'read-own-discussion',refreshDiscussionConfiguration:'controlAgent+executeAgent',prepareDiscussion:'controlAgent+executeAgent',startDiscussion:'controlAgent+executeAgent',recoverDiscussion:'controlAgent+executeAgent',cancelDiscussion:'controlAgent+executeAgent'
 });
@@ -114,6 +114,15 @@ export function createWorkspaceApplication({core,reviewHost,provisionProject,wri
     if(['readOverview','readReading'].includes(method)){
       keys(p,['projectId'],['projectId']);const e=entry(context,p.projectId);
       const result=core.query({...p,type:method==='readOverview'?'workspaceOverview':'workspaceReading',branchId:e.branchId}),trashed=new Set(core.query({...p,type:'documentTrashIds'}));return {...result,documents:result.documents.filter(d=>!trashed.has(d.objectId)),episodes:result.episodes.map(e=>({...e,scriptIds:e.scriptIds.filter(id=>!trashed.has(id))})),...(result.groups?{groups:result.groups.map(g=>({...g,segments:g.segments.filter(s=>!trashed.has(s.document.objectId))}))}:{})};
+    }
+    if(method==='renameProject'){
+      const fields=['projectId','commandId','expectedVersion','name'];
+      keys(p,fields,fields);
+      const e=entry(context,p.projectId);
+      if(!requireContext(context).operator)fail('ACTION_NOT_ALLOWED');
+      allow(e,'organize');
+      const {projectId,commandId,expectedVersion,name}=p;
+      return core.executeHumanOrganization({projectId,commandId,expectedVersion,type:method,payload:{name}},e.session);
     }
     if(['orderEpisode','organizeDocument'].includes(method)){
       const ordering=method==='orderEpisode',fields=['projectId','objectId','commandId','expectedVersion',...(ordering?['position']:['purpose','episodeId'])];

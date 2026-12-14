@@ -240,7 +240,7 @@ test('default legacy discussion replays the original accepted envelope through C
   let starts=0;const service=createDiscussionService({core:f.core,runtime:{mode:'synthetic',resolve:async()=>({mode:'synthetic'})},start:async({turn})=>{starts++;return {completion:Promise.resolve({status:'completed',nativeTurnId:'synthetic-'+turn.turnId,assistantText:'合成旧请求的唯一答复',diagnostic:null})};}});t.after(()=>service.close());
   const original={projectId:f.projectId,objectId,commandId:newId(),threadId:null,expectedLastTurnId:null,selection,instruction:'升级前已经受理但回执丢失',materials:[{documentId:objectId,revisionId:revision.revisionId}]},accepted=await service.invoke('prepareDiscussion',original,entry),s=mountedAssistant(t,{invoke:(method,p)=>/^((read|prepare|start|recover|cancel)Discussion)/.test(method)?service.invoke(method,p,entry):undefined});
   s.client.put('codex-selection',selection);s.client.put('discussion/'+f.projectId+'/'+objectId,{input:original,phase:'prepare'});const base=assistantView(f.projectId,objectId),v={...base,position:{...base.position,directionId:f.branch,routeId:route.routeId},catalog:{...base.catalog,storyRoute:route},document:{...base.document,branch:{branchId:f.branch}},storyLazy:true,creationPlans:[]};
-  await s.assistant.mount(v);assert.equal(s.dom.get('assistant-send').textContent,'核对原请求');await s.dom.get('assistant-send').onclick();await new Promise(resolve=>setImmediate(resolve));
+  await s.assistant.mount(v);assert.equal(s.dom.get('assistant-send').textContent,'核对上次操作');await s.dom.get('assistant-send').onclick();await new Promise(resolve=>setImmediate(resolve));
   assert.deepEqual(s.calls.find(c=>c.method==='prepareDiscussion')?.input,original);assert.equal(starts,1);const read=await service.invoke('readDiscussion',{projectId:f.projectId,objectId,routeId:route.routeId,threadId:accepted.thread.threadId},entry);assert.equal(read.turns.length,1);assert.equal(read.turns[0].snapshot.schema,'discussion-snapshot/v1');assert.equal(read.turns[0].assistantText,'合成旧请求的唯一答复');
   const originalPrepared=s.client.get('discussion-original/'+original.commandId);assert.deepEqual(originalPrepared.input,original);assert.equal(Object.hasOwn(originalPrepared.input,'routeId'),false);
 });
@@ -279,4 +279,45 @@ test('legacy writing accepted before upgrade is reconciled through its real run 
   const request={projectId:f.projectId,objectId,commandId:newId(),expectedHead:revision.revisionId,expectedControlVersion:0,instruction:'升级前明确写作',materials:[{documentId:objectId,revisionId:revision.revisionId,descendants:false}],maxCalls:1,expiresAt:null};await service.invoke('prepareWriting',request,entry);await service.invoke('startWriting',{projectId:f.projectId,objectId,runId:request.commandId},entry);await new Promise(resolve=>setImmediate(resolve));const before=f.query('projectControl'),runs=f.query('executionRuns'),revisions=f.query('revisions',{objectId});
   const s=mountedAssistant(t,{invoke:(method,p)=>/Writing/.test(method)?service.invoke(method,p,entry):undefined}),base=assistantView(f.projectId,objectId),view={...base,position:{...base.position,directionId:f.branch,routeId:route.routeId},catalog:{...base.catalog,storyRoute:route},document:{...base.document,branch:{branchId:f.branch}},storyLazy:true,creationPlans:[]};s.client.put('writing/'+f.projectId+'/'+objectId,request);
   await s.assistant.mount(view);s.dom.get('assistant-legacy-writing').onclick();assert.equal(s.dom.get('assistant-instruction').value,request.instruction);assert.equal(s.dom.get('assistant-materials-toggle').textContent,'资料 1 份');await s.dom.get('assistant-send').onclick();assert.equal(s.client.get('writing/'+f.projectId+'/'+route.routeId+'/'+objectId),null);assert.equal(starts,1);assert.deepEqual(f.query('projectControl'),before);assert.deepEqual(f.query('executionRuns'),runs);assert.deepEqual(f.query('revisions',{objectId}),revisions);assert.equal(s.calls.some(c=>['readWritingState','prepareWriting','startWriting'].includes(c.method)),false);
+});
+
+test('reading past discussions offline needs no model, with one account visible at a time and no configuration change',async t=>{
+  const threads=[{threadId:'board',updatedAt:6,title:'椅子还留着吗？',selection:input.selection},
+    {threadId:'shop',updatedAt:2,title:'招牌的光',selection:{...input.selection,accountId:'alt',accountHash:'other'}}];
+  const {dom,client,assistant,calls}=mountedAssistant(t,{invoke:async(method,p)=>{
+    if(method==='readDiscussionState')return {enabled:false,accounts:[],threads,activeTurnIds:[]};
+    if(method==='readDiscussion')return {thread:threads.find(t=>t.threadId===p.threadId),turns:[]};
+  }});
+  client.put('codex-selection',null);
+  await assistant.mount(routeView());dom.get('assistant-history-toggle').onclick();
+  const shown=()=>dom.get('assistant-history-preview').children.map(n=>n.attributes['data-thread-id']);
+  assert.deepEqual(shown(),['board']);
+  const filter=dom.get('assistant-history-filter');filter.value='alt';filter.onchange();
+  assert.deepEqual(shown(),['shop']);
+  await dom.get('assistant-history-preview').children[0].onclick();
+  assert.equal(dom.get('assistant-thread').value,'shop');assert.equal(dom.get('assistant-history').hidden,true);
+  assert.equal(client.get('codex-selection'),null);assert.equal(dom.get('assistant-send').disabled,true);
+  assert.equal(calls.find(c=>c.method==='readDiscussion').input.threadId,'shop');
+  assert(!calls.some(c=>/^(refresh|prepare|start)/.test(c.method)));
+});
+
+test('assistant follows a visible discussion, suspends when closed and stops once the reply arrives',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  let active=true,readCount=0,offline=false;
+  const {assistant,dom}=mountedAssistant(t,{invoke(method){
+    if(method!=='readDiscussionState')return;
+    readCount++;
+    if(offline)throw Error('offline');
+    return {enabled:true,mode:'synthetic',accounts:[account],threads:[],activeTurnIds:active?['turn']:[]};
+  }});
+  dom.root.getBoundingClientRect=()=>({width:320});
+  const tick=async ms=>{t.mock.timers.tick(ms);await new Promise(resolve=>setImmediate(resolve));};
+  await assistant.mount(assistantView());assert.equal(readCount,1);
+  offline=true;await tick(3000);assert.equal(readCount,2);
+  await tick(3000);assert.equal(readCount,2);
+  offline=false;await tick(3000);assert.equal(readCount,3);
+  assistant.setVisible(false);await tick(60000);assert.equal(readCount,3);
+  assistant.setVisible(true);await tick(0);assert.equal(readCount,4);
+  active=false;await tick(3000);assert.equal(readCount,5);
+  await tick(60000);assert.equal(readCount,5);
 });

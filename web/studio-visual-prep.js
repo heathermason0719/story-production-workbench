@@ -2,7 +2,7 @@ const el=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text!=null
 const btn=(label,action,primary=false)=>{const b=el('button',label,{type:'button',class:'btn btn-sm '+(primary?'btn-primary':'btn-secondary')});b.onclick=action;return b;};
 const label=role=>role==='character'?'定妆照':'场景图';
 const err=e=>({VISUAL_PREP_OUTDATED:'分镜已有新版。请先切回最新方案，旧照片和清单都保留了。',VISUAL_PREP_CHANGED:'有人更新了参考图。重新打开核对后再保存。',VISUAL_PREP_SCOPE:'这张图不属于当前人物、地点或镜头。',ACTION_NOT_ALLOWED:'当前成员只能查看。',INVALID_VISUAL_PREP_IMAGE:'这张图片无法保存，请换一张图片。',INVALID_IMAGE_BYTES:'图片损坏或太大，请换一张。',UNSUPPORTED_IMAGE_FORMAT:'无法读取这种图片，请换一张 PNG、JPG 或 WebP。'}[e.code]??(e.code?'暂时没能完成，请重试。':e.message));
-async function png(file){
+export async function png(file){
  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>24*1024*1024)throw Error('请选择 24 MB 以内的 PNG、JPG 或 WebP。');
  const bitmap=await createImageBitmap(file).catch(()=>{throw Error('打不开这张图片，请换一张。');});
  try{
@@ -139,7 +139,7 @@ export function createVisualPrep({invoke,dialog,notify,canEdit,render,active}){
   d.beforeClose(()=>!pending);
   const toggle=el('select',null,{'aria-label':'查看哪次拍摄清单'});toggle.append(el('option','当前参考图',{value:''}));
   for(const [i,sheet] of state.sheets.entries()) toggle.append(el('option','已存清单 '+(state.sheets.length-i)+' · 分镜第 '+sheet.version+' 版 · '+sheet.shots.length+' 镜',{value:sheet.id}));
-  const current=el('div',null,{class:'visual-prep-sheet-list'});d.body.append(el('p','在这里核对参考图和提示词，不提交生成任务。当前视频服务只收文字，还不能把这些图带进视频生成。',{class:'production-help'}),toggle,current,status);
+  const current=el('div',null,{class:'visual-prep-sheet-list'});d.body.append(el('p','在这里核对照片和镜头说明。保存清单不会发送图片。回到镜头，点「做这一镜」就能带图生成或指定首尾帧。',{class:'production-help'}),toggle,current,status);
   const save=btn('保存这份清单',async()=>{
    if(pending||!shots.length||toggle.value)return;pending=true;save.disabled=true;toggle.disabled=true;status.textContent='正在保存…';
    try{

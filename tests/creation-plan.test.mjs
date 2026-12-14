@@ -25,5 +25,5 @@ test('restoring multiple replacements and populated issue history preserves thei
 });
 
 test('generic creation journal cannot forge new production syntax acceptance records',t=>{
- const s=fixture(t);for(const schema of ['production-request/v3','production-generation/v2'])assert.throws(()=>s.core.executeHumanRevision(s.command('recordCreationRequest',{branchId:s.branch,intent:JSON.stringify({schema})}),s.session),/RESERVED_CREATION_REQUEST_SCHEMA/);
+ const s=fixture(t);for(const schema of ['production-request/v3','production-request/v4','production-generation/v2'])assert.throws(()=>s.core.executeHumanRevision(s.command('recordCreationRequest',{branchId:s.branch,intent:JSON.stringify({schema})}),s.session),/RESERVED_CREATION_REQUEST_SCHEMA/);
 });

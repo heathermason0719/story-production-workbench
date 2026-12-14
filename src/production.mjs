@@ -10,10 +10,14 @@ import {assertDocumentWritable} from './document-trash.mjs';
 // exact source, scene and local-key identities. No second body/version store.
 export const productionCommands=['recordProductionRequest','recordProductionHandoff','recordProductionCancellation','recordProductionGeneration','recordProductionGenerationStop'];
 export const productionQueries=['productionRecords'];
-const requestSchema='production-request/v1',generatedRequestSchema='production-request/v2',currentRequestSchema='production-request/v3',generationSchema='production-generation/v1',currentGenerationSchema='production-generation/v2',generationStopSchema='production-generation-stop/v1',handoffSchema='production-handoff/v1',cancellationSchema='production-cancellation/v1';
-export const isProductionRequestIntent=p=>[requestSchema,generatedRequestSchema,currentRequestSchema].includes(p?.schema);
+const requestSchema='production-request/v1',generatedRequestSchema='production-request/v2',currentRequestSchema='production-request/v3',manualRequestSchema='production-request/v4',generationSchema='production-generation/v1',currentGenerationSchema='production-generation/v2',generationStopSchema='production-generation-stop/v1',handoffSchema='production-handoff/v1',cancellationSchema='production-cancellation/v1';
+export const productionRequestSchemas=Object.freeze([requestSchema,generatedRequestSchema,currentRequestSchema,manualRequestSchema]);
+export const isProductionRequestIntent=p=>productionRequestSchemas.includes(p?.schema);
 // Syntax is frozen by trusted acceptance, never selected by a client payload.
-export const productionValidationOptions=request=>({legacyEpisodeHeadings:request.schema!==currentRequestSchema});
+export const productionValidationOptions=(request={schema:manualRequestSchema})=>({
+ legacyEpisodeHeadings:[requestSchema,generatedRequestSchema].includes(request.schema),
+ allowCameraDirections:request.schema===manualRequestSchema
+});
 export const isProductionGenerationIntent=p=>[generationSchema,currentGenerationSchema].includes(p?.schema);
 export const productionConversionSchema=p=>p.schema===generationSchema?'production-conversion/v1':'production-conversion/v2';
 export const productionGenerationPlanId=id=>creatorCommandId(id,'generation-plan');
@@ -43,7 +47,7 @@ export function validateProductionCommand(c){
  if(Buffer.byteLength(canonical(c.payload))>4*1024*1024)fail('PRODUCTION_REQUEST_TOO_LARGE');return hash(canonical(c));
 }
 export function validateProductionQuery(q){exact(q,['projectId','type','branchId']);id(q.projectId);id(q.branchId);}
-export function queryProduction(db,q){return db.prepare('SELECT r.*, e.sequence FROM creation_requests r JOIN events e ON e.command_id=r.id WHERE r.branch_id=? ORDER BY e.sequence').all(q.branchId).flatMap(r=>{const intent=JSON.parse(r.intent);return [requestSchema,generatedRequestSchema,currentRequestSchema,handoffSchema,cancellationSchema,generationSchema,currentGenerationSchema,generationStopSchema,'production-generation-block/v1'].includes(intent.schema)?[{requestId:r.id,branchId:r.branch_id,actorId:r.actor_id,intent}]:[];});}
+export function queryProduction(db,q){return db.prepare('SELECT r.*, e.sequence FROM creation_requests r JOIN events e ON e.command_id=r.id WHERE r.branch_id=? ORDER BY e.sequence').all(q.branchId).flatMap(r=>{const intent=JSON.parse(r.intent);return [...productionRequestSchemas,handoffSchema,cancellationSchema,generationSchema,currentGenerationSchema,generationStopSchema,'production-generation-block/v1'].includes(intent.schema)?[{requestId:r.id,branchId:r.branch_id,actorId:r.actor_id,intent}]:[];});}
 function records(db,branchId){return queryProduction(db,{branchId});}
 const cancellation=(rows,requestId)=>{const generationId=rows.find(r=>r.requestId===requestId)?.intent.generationId;return rows.find(r=>r.intent.schema===cancellationSchema&&r.intent.requestId===requestId||generationId&&r.intent.schema===generationStopSchema&&r.intent.generationId===generationId);};
 const versions=(rows,handoffId)=>rows.filter(r=>r.intent.schema===handoffSchema&&r.intent.handoffId===handoffId).map(r=>r.intent);
@@ -100,7 +104,7 @@ export function executeProduction(db,c,author){
   const history=versions(all,p.handoffId),previous=history.at(-1);if((previous?.version??0)!==p.expectedVersion)fail('PRODUCTION_VERSION_CONFLICT');
   const outstanding=all.find(r=>isProductionRequestIntent(r.intent)&&r.intent.handoffId===p.handoffId&&!cancellation(all,r.requestId)&&!all.some(x=>x.intent.schema===handoffSchema&&x.intent.requestId===r.requestId));if(outstanding)fail('PRODUCTION_OPERATION_PENDING',{commandId:outstanding.requestId});
   if(productionPreviewHash(c.projectId,p.branchId,p.draft.sources)!==p.previewHash)fail('PRODUCTION_PREVIEW_CHANGED');
-  const generation=p.generationId?all.find(r=>r.requestId===p.generationId&&isProductionGenerationIntent(r.intent)):null,acceptedSchema=generation?.intent.schema===generationSchema?generatedRequestSchema:currentRequestSchema;
+  const generation=p.generationId?all.find(r=>r.requestId===p.generationId&&isProductionGenerationIntent(r.intent)):null,acceptedSchema=!p.generationId?manualRequestSchema:generation?.intent.schema===generationSchema?generatedRequestSchema:currentRequestSchema;
   if(p.generationId){const generated=productionGenerationAuthority(db,p.generationId,author.actorId);if(c.commandId!==productionGenerationSaveId(p.generationId)||canonical(generated.draft)!==canonical(p.draft))fail('PRODUCTION_GENERATION_RESULT_MISMATCH');}
   const sources=sourceTexts(a,p.draft.sources,c.projectId);validateProductionDraft(sources,p.draft,productionValidationOptions({schema:acceptedSchema}));
   if(previous){if(canonical(previous.sources)!==canonical(p.draft.sources))fail('PRODUCTION_SOURCE_CHANGED');}else if(!p.generationId)assertCurrent(db,p.draft.sources);
@@ -121,7 +125,7 @@ export function executeProduction(db,c,author){
  db.prepare('INSERT INTO creation_requests VALUES (?,?,?,?)').run(c.commandId,p.branchId,author.actorId,canonical(m));return {requestId:c.commandId,handoffId:m.handoffId,version:m.version};
 }
 export function validateProductionFacts(rows,projectId,content){
- const requests=(rows.creation_requests??[]).map(r=>({...r,intent:JSON.parse(r.intent)})),typed=requests.filter(r=>[requestSchema,generatedRequestSchema,currentRequestSchema,handoffSchema,cancellationSchema,generationSchema,currentGenerationSchema,generationStopSchema].includes(r.intent.schema)),a={object:x=>rows.objects.find(o=>o.id===x),revision:x=>rows.revisions.find(r=>r.id===x),content,direction:s=>(rows.creative_directions??[]).some(d=>d.branch_id===s.branchId&&d.object_id===s.documentId&&d.source_revision_id===s.revisionId),shot:x=>{const r=rows.shot_sources?.find(s=>s.object_id===x);return r&&JSON.parse(r.payload);},plan:x=>rows.av_documents?.find(p=>p.object_id===x),binding:x=>{const r=rows.creation_plan_bindings?.find(b=>b.id===x);return r&&{bindingId:r.id,...JSON.parse(r.payload)};}};
+ const requests=(rows.creation_requests??[]).map(r=>({...r,intent:JSON.parse(r.intent)})),typed=requests.filter(r=>[...productionRequestSchemas,handoffSchema,cancellationSchema,generationSchema,currentGenerationSchema,generationStopSchema].includes(r.intent.schema)),a={object:x=>rows.objects.find(o=>o.id===x),revision:x=>rows.revisions.find(r=>r.id===x),content,direction:s=>(rows.creative_directions??[]).some(d=>d.branch_id===s.branchId&&d.object_id===s.documentId&&d.source_revision_id===s.revisionId),shot:x=>{const r=rows.shot_sources?.find(s=>s.object_id===x);return r&&JSON.parse(r.payload);},plan:x=>rows.av_documents?.find(p=>p.object_id===x),binding:x=>{const r=rows.creation_plan_bindings?.find(b=>b.id===x);return r&&{bindingId:r.id,...JSON.parse(r.payload)};}};
  const order=id=>rows.events.find(e=>e.command_id===id)?.sequence,earlier=(r,boundary)=>order(r.id)<boundary,stopped=(requestId,boundary=Infinity)=>{const generationId=typed.find(r=>r.id===requestId)?.intent.generationId;return typed.some(r=>earlier(r,boundary)&&(r.intent.schema===cancellationSchema&&r.intent.requestId===requestId||generationId&&r.intent.schema===generationStopSchema&&r.intent.generationId===generationId));};
  const priorVersion=(handoffId,boundary)=>typed.filter(v=>v.intent.schema===handoffSchema&&v.intent.handoffId===handoffId&&earlier(v,boundary)).sort((a,b)=>order(a.id)-order(b.id)).at(-1)?.intent;
  const headBefore=(objectId,branchId,boundary)=>{
@@ -133,7 +137,7 @@ export function validateProductionFacts(rows,projectId,content){
   if(isProductionGenerationIntent(p)){validateGenerationRequest(p,projectId,r.id,true);sourceTexts(a,p.sources,projectId);continue;}
   if(p.schema===generationStopSchema){exact(p,['schema','branchId','generationId','reason']);name(p.reason);const g=typed.find(x=>x.id===p.generationId&&isProductionGenerationIntent(x.intent));if(!g||g.actor_id!==r.actor_id||order(g.id)>=boundary||g.branch_id!==r.branch_id||typed.some(x=>x.intent.schema===handoffSchema&&x.intent.requestId===productionGenerationSaveId(g.id)&&earlier(x,boundary)))bad();continue;}
   if(isProductionRequestIntent(p)){const {schema,capture,...payload}=p;validateProductionCommand({projectId,commandId:r.id,type,expectedVersion:null,payload});sourceTexts(a,p.draft.sources,projectId);if(content)validateProductionDraft(sourceTexts(a,p.draft.sources,projectId),p.draft,productionValidationOptions(p));if(p.previewHash!==productionPreviewHash(projectId,p.branchId,p.draft.sources))bad();const before=priorVersion(p.handoffId,boundary);if((before?.version??0)!==p.expectedVersion)bad();validateCapture(p,before,objectId=>headBefore(objectId,p.branchId,boundary));
-   if(p.schema===generatedRequestSchema&&!p.generationId||p.schema===requestSchema&&p.generationId)bad();
+   if(p.schema===generatedRequestSchema&&!p.generationId||[requestSchema,manualRequestSchema].includes(p.schema)&&p.generationId)bad();
    if(p.generationId){const g=typed.find(x=>x.id===p.generationId&&isProductionGenerationIntent(x.intent));if(!g||g.actor_id!==r.actor_id||order(g.id)>=boundary||typed.some(x=>x.intent.schema===generationStopSchema&&x.intent.generationId===g.id&&earlier(x,boundary)))bad();if((g.intent.schema===generationSchema)!==(p.schema===generatedRequestSchema))bad();validateGenerationOutputFacts(rows,g,projectId,content,p.draft,boundary);}
    const active=typed.some(x=>isProductionRequestIntent(x.intent)&&x.intent.handoffId===p.handoffId&&earlier(x,boundary)&&!stopped(x.id,boundary)&&!typed.some(done=>done.intent.schema===handoffSchema&&done.intent.requestId===x.id&&earlier(done,boundary)));if(active)bad();continue;
   }

@@ -7,6 +7,7 @@ import { privateDirectory,readPrivate,immutableRecord,createProjectProvisioner }
 import { startWorkspace } from './workspace.mjs';
 import { createWritingConfiguration } from './writing-configuration.mjs';
 import { fail } from './contracts.mjs';
+import {shotTakeLeases} from './shot-take-leases.mjs';
 import {createMediaRuntime} from './media-runtime.mjs';
 import {createServiceCredentialStore} from './service-credentials.mjs';
 import {createServiceRegistry} from './service-registry.mjs';
@@ -22,7 +23,7 @@ export async function startWriterHost({directory,writingRuntime,writingStart,dis
   mediaRuntime??=createMediaRuntime({registry,actorId:owner.actorId,allowNetwork:true});
   const serviceSettings=createServiceSettingsApplication({registry,mediaRuntime,checkTransport:serviceCheckTransport});
   const addressFile=join(privateRoot,'address.json'),listenPort=existsSync(addressFile)?readPrivate(addressFile).port:0;
-  const host=await startWorkspace({root,policy:{actorIds:[owner.actorId],projects:provisioning.projects()},provisioning,writingRuntime,writingStart,discussionRuntime,discussionStart,discussionRecover,listenPort,notesDirectory:join(privateRoot,'notes'),notePicker,mediaRuntime,serviceSettings});
+  const host=await startWorkspace({root,policy:{actorIds:[owner.actorId],projects:provisioning.projects()},provisioning,writingRuntime,writingStart,discussionRuntime,discussionStart,discussionRecover,listenPort,notesDirectory:join(privateRoot,'notes'),notePicker,mediaRuntime,serviceSettings,mediaLeases:shotTakeLeases(join(privateRoot,'shot-leases'))});
   if(!listenPort)immutableRecord(privateRoot,'address.json',{port:Number(new URL(host.url).port)});
   const path=join(privateRoot,'control.sock');let closing=false;
   const native=createServer(socket=>{

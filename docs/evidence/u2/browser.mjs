@@ -105,7 +105,7 @@ try{
     const run=query('executionRun',{runId:executors.starts.at(-1).runId}),provenance=run.workItems[0].attempts[0].runtime.delivery.provenance;
     assert.equal(provenance.configuration.accountId,'main');assert.equal(canonical(memberDraft()),canonical(draftBefore));assert.equal(query('branchObject',scope).selection,second);
     if(format==='short'){
-      const count=executors.starts.length;assert.ok((await page.evaluate("document.querySelector('#assistant-pending-note').textContent")).includes('原请求'));
+      const count=executors.starts.length;assert.ok((await page.evaluate("document.querySelector('#assistant-pending-note').textContent")).includes('再点一次只核对进度，不会重复发送'));
       await page.click('#assistant-send');await wait("document.querySelector('#studio-notice').textContent.includes('下一次明确点击')");assert.equal(executors.starts.length,count);
       assert.equal(await page.evaluate("document.querySelector('#assistant-pending-note').textContent"),'');report.gates.lostWritingStartReconcilesAndUnlocksNextExplicitRequest=true;
     }

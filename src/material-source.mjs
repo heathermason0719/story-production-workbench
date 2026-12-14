@@ -23,7 +23,7 @@ export function materialSourcePort(config){
    return {kind,reference,manifest,basis,revisionId:reference.revisionId,sourceId:id,source,sourceTimeBase:kind==='video'?{numerator:1,denominator:manifest.fps}:kind==='audio'?manifest.timeBase:null,sourceLength:kind==='video'?manifest.frameCount:kind==='audio'?manifest.sampleFrames:1};
   },
   bytes(q,material){const value=read(q,material),bytes=Buffer.from(value.base64,'base64');if(canonical(value.manifest)!==canonical(material.manifest))fail('MEDIA_CONTENT_MISMATCH');port.inspect(material,bytes);return value;},
-  inspect(material,bytes){if(hash(bytes)!==material.manifest.contentHash)fail('MEDIA_CONTENT_MISMATCH');const actual=inspect(port.medium(material.basis),bytes);if(Object.entries(actual).some(([k,v])=>canonical(v)!==canonical(material.manifest[k])))fail('MEDIA_CONTENT_MISMATCH');return bytes;},
+  inspect(material,bytes){if(hash(bytes)!==material.manifest.contentHash)fail('MEDIA_CONTENT_MISMATCH');const actual=inspect(port.medium(material.basis),bytes,material);if(Object.entries(actual).some(([k,v])=>canonical(v)!==canonical(material.manifest[k])))fail('MEDIA_CONTENT_MISMATCH');return bytes;},
   read(db,material){const bytesForHash=h=>readBytes(db,h);validateBytes?.(material,bytesForHash);if(material.manifest.packaging?.originalContentHash)bytesForHash(material.manifest.packaging.originalContentHash);return port.inspect(material,bytesForHash(material.manifest.contentHash));}
  };return Object.freeze(port);
 }

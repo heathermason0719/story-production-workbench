@@ -1,3 +1,4 @@
+import {createWorkPoll} from './studio-state.js';
 import {configurationChoice} from './studio-assistant.js';
 import {configurationLabel,accountName,effortName} from './studio-presentation.js';
 
@@ -7,8 +8,8 @@ const terminal=status=>['complete','stopped'].includes(status);
 const requestKey=(projectId,id)=>`production-generation/${projectId}/${id}`;
 const stopKey=(projectId,id)=>`production-generation-stop/${projectId}/${id}`;
 const indexKey=projectId=>'production-generation-pending/'+projectId;
-export const generationStatusText=status=>({preparing:'正在准备准确剧本',needed:'尚未生成，等待继续',ready:'等待轮到这份剧本',running:'正在生成镜头与声音',blocked:'需要处理后才能继续',stopped:'已停止，已有结果保留',complete:'方案已保存，等你审阅',absent:'这次请求尚未开始',unknown:'提交结果待核对',stopping:'停止结果待核对'}[status]??'状态尚未确认，请核对');
-export const generationErrorText=error=>({ACTION_NOT_ALLOWED:'当前成员没有生成或控制任务的权限。',FORBIDDEN:'当前成员不能继续这次生成。',PRODUCTION_VERSION_CONFLICT:'制作方案已有新的保存版本。当前稿与生成结果会保留，请核对后再继续。',CONNECTION_UNCERTAIN:'连接中断，尚不能确认结果。请核对这次请求，避免重复生成。',WRITING_RUNTIME_BUSY:'助手正在处理另一项任务，请稍后核对这次请求。',EXECUTOR_CONFIGURATION_MISMATCH:'当前模型配置与本次冻结配置不同，请恢复原配置后继续。',INVALID_GENERATION_REQUEST:'请核对所选范围、创作要求和调用次数。'}[error?.code]??(!error?.code&&/^[\u3400-\u9fff]/.test(error?.message??'')?error.message:'这次操作还未完成。原请求已保留，请核对状态；工程详情可在日志中查看。'));
+export const generationStatusText=status=>({preparing:'正在准备选好的剧本',needed:'尚未生成，等待继续',ready:'等待轮到这份剧本',running:'正在生成镜头与声音',blocked:'需要处理后才能继续',stopped:'已停止，已有结果保留',complete:'方案已保存，等你审阅',absent:'还没开始生成',unknown:'提交结果待核对',stopping:'停止结果待核对'}[status]??'状态尚未确认，请核对');
+export const generationErrorText=error=>({ACTION_NOT_ALLOWED:'当前成员没有生成或控制任务的权限。',FORBIDDEN:'当前成员不能继续这次生成。',PRODUCTION_VERSION_CONFLICT:'制作方案已有新的保存版本。当前稿与生成结果会保留，请核对后再继续。',CONNECTION_UNCERTAIN:'连接中断，暂时无法确认结果。请先核对进度，避免重复生成。',WRITING_RUNTIME_BUSY:'助手正在处理另一项任务，请稍后查看这次的进度。',EXECUTOR_CONFIGURATION_MISMATCH:'模型设置和开始生成时不同。请恢复当时的设置再继续。',INVALID_GENERATION_REQUEST:'请核对所选范围、创作要求和调用次数。'}[error?.code]??(!error?.code&&/^[\u3400-\u9fff]/.test(error?.message??'')?error.message:'这次操作还没完成，之前的设置已保留。请先核对进度，详情可在日志里查看。'));
 export function generationActionAllowed(actions,action){if(action==='stop')return actions.includes('controlAgent');if(['open','forget','refresh'].includes(action))return true;return ['edit','createWriting','controlAgent','executeAgent'].every(a=>actions.includes(a));}
 export function productionGenerationRows(local,stored){const accepted=new Map(stored.map(row=>[row.requestId,row]));return [...local.filter(row=>!accepted.has(row.requestId)).reverse(),...[...accepted.values()].reverse()];}
 export function orderGenerationCards(list,ordered){for(const [index,card]of ordered.entries())if(list.children[index]!==card)list.insertBefore(card,list.children[index]??null);}
@@ -23,7 +24,7 @@ export function createProductionGenerationRequests(client){
   function prune(projectId,id){if(client.get(requestKey(projectId,id))||client.get(stopKey(projectId,id)))return;const old=client.get(indexKey(projectId));if(Array.isArray(old))client.replaceIf(indexKey(projectId),old,old.filter(x=>x!==id));}
   function clear(projectId,id,key){const old=client.get(key);if(old)client.removeIf(key,old);prune(projectId,id);}
   function observe(projectId,id,result){
-    if(!result||result.requestId!==id||!['preparing','running','blocked','stopped','complete','absent'].includes(result.status))throw Error('返回结果与这次生成不一致，请保留原请求并重新核对。');
+    if(!result||result.requestId!==id||!['preparing','running','blocked','stopped','complete','absent'].includes(result.status))throw Error('收到的结果和这次生成对不上，请再核对一次。');
     last.set(projectId+'/'+id,copy(result));
     if(result.status!=='absent')clear(projectId,id,requestKey(projectId,id));
     else {const key=requestKey(projectId,id),record=client.get(key);if(record)client.replaceIf(key,record,{...record,phase:'absent'});}
@@ -37,7 +38,7 @@ export function createProductionGenerationRequests(client){
   }
   const api={
     start(input){const projectId=input.projectId,id=input.commandId,key=requestKey(projectId,id);return exclusive(key,async()=>{
-      const old=client.get(key);if(old){if(!same(old.input,input))throw Error('这次生成已冻结原设置，请先核对原请求。');return api.read(projectId,id);}
+      const old=client.get(key);if(old){if(!same(old.input,input))throw Error('本次生成沿用开始时的设置。请先核对上次操作。');return api.read(projectId,id);}
       const record={input:copy(input),phase:'sending'};persist(key,record);remember(projectId,id);return send(projectId,id,record);
     });},
     read:async(projectId,id)=>observe(projectId,id,await client.invoke('readProductionGeneration',{projectId,commandId:id})),
@@ -74,18 +75,22 @@ const control=(label,input)=>{const wrap=node('label',label,{class:'production-f
 const readableReason=value=>typeof value==='string'&&/[\u3400-\u9fff]/.test(value)&&!/[a-f0-9]{32}|(?:api[_-]?key|Bearer\s)|\{.*\}/i.test(value)?value:'请核对本次范围、模型或停止原因。详细记录可在工程日志中查看。';
 
 export function createStudioProductionGeneration({client,notify,dialog,button,active,baseline,onResult,onChange,ask}){
-  const requests=createProductionGenerationRequests(client),rows=new Map(),autoOpen=new Map(),observed=new Map(),seen=new Set(),recordDialogs=new Map();let mounted=null,timer=null,epoch=0,reading=null;
+  const requests=createProductionGenerationRequests(client),rows=new Map(),autoOpen=new Map(),observed=new Map(),seen=new Set(),recordDialogs=new Map();let mounted=null,updates=0,epoch=0,reading=null;
   const canGenerate=w=>generationActionAllowed(w.actions,'start');
   const localRows=w=>requests.pending(w.projectId).map(record=>({requestId:record.input.commandId,title:record.input.title,status:record.phase==='absent'?'absent':record.phase==='stopping'?'stopping':'unknown',selection:record.input.selection,maxCalls:record.input.maxCalls,usedCalls:0,sources:record.input.sources??[],instruction:record.input.instruction,result:null}));
   const getRows=w=>productionGenerationRows(localRows(w),rows.get(w.projectId)??[]);
+  const poll=createWorkPoll({delay:1800,
+    needed:()=>!!mounted&&active(mounted)&&getRows(mounted).some(row=>['preparing','running'].includes(row.status)),
+    read:()=>refresh(mounted,{quiet:false})});
   function publish(w){onChange(w);recordDialogs.get(w.projectId)?.update();}
   async function receive(w,row,{started=false,deferPublish=false}={}){
+    if(!deferPublish)updates++;
     const key=w.projectId+'/'+row.requestId,previous=observed.get(key);
     // A delayed start acknowledgement must not replace a later stop or block
     // already read from the authority. A deliberate recovery is observed normally.
     if(started&&previous&&['blocked','stopped','complete'].includes(previous.status)&&['preparing','running'].includes(row.status))row=previous;
     const changed=started||!!previous&&(previous.status!==row.status||row.status==='blocked'&&previous.reason!==row.reason);observed.set(key,copy(row));
-    requests.observe(w.projectId,row.requestId,row);const list=rows.get(w.projectId)??[],index=list.findIndex(x=>x.requestId===row.requestId);if(index<0)list.push(row);else list[index]=row;rows.set(w.projectId,list);if(!deferPublish)publish(w);
+    requests.observe(w.projectId,row.requestId,row);const list=rows.get(w.projectId)??[],index=list.findIndex(x=>x.requestId===row.requestId);if(index<0)list.push(row);else list[index]=row;rows.set(w.projectId,list);if(!deferPublish){publish(w);poll.sync();}
     if(row.status!=='complete'||!row.result){
       if(changed&&active(w)){
         if(row.status==='blocked')notify('分镜生成已暂停。'+(row.reason?readableReason(row.reason):'请处理本次范围或配置中的问题。')+' 已有成果保留，可从「生成记录」核对。',true);
@@ -98,8 +103,21 @@ export function createStudioProductionGeneration({client,notify,dialog,button,ac
     let installed=false;if(start&&generationCanInstall(start,baseline(w)))installed=await onResult(w,row.result,start);if((start||changed)&&active(w))notify(installed?'分镜方案已保存。可以继续修改镜头与声音，再决定是否批准。':'新的分镜方案已保存。当前编辑保留，可从「生成记录」查看。');
   }
   async function refresh(w,{quiet=true}={}){
-    if(reading)return reading;const ticket=epoch;
-    const work=Promise.resolve().then(async()=>{try{const list=await client.invoke('listProductionGenerations',{projectId:w.projectId});if(ticket!==epoch||mounted!==w)return;rows.set(w.projectId,[...list]);for(const row of list){if(ticket!==epoch||mounted!==w)return;await receive(w,row,{deferPublish:true});}publish(w);}catch(error){if(!quiet)throw error;}finally{if(reading===work)reading=null;}});reading=work;return work;
+    if(reading)return reading;
+    const ticket=epoch,version=updates;
+    const valid=()=>ticket===epoch&&mounted===w&&version===updates;
+    const work=Promise.resolve().then(async()=>{
+      try{
+        const list=await client.invoke('listProductionGenerations',{projectId:w.projectId});
+        // A start/stop response arriving during this read is newer than this list.
+        if(!valid())return;
+        rows.set(w.projectId,[...list]);
+        for(const row of list){if(!valid())return;await receive(w,row,{deferPublish:true});}
+        if(valid()){publish(w);poll.sync();}
+      }catch(error){if(!quiet)throw error;}
+      finally{if(reading===work)reading=null;}
+    });
+    reading=work;return work;
   }
   function setFeedback(d,message,error=false){d.feedback.textContent=message;d.feedback.classList.toggle('is-error',error);}
   function makeFeedback(d){d.feedback=node('p','',{class:'production-generation-feedback',role:'status','aria-live':'polite'});d.body.append(d.feedback);}
@@ -115,10 +133,10 @@ export function createStudioProductionGeneration({client,notify,dialog,button,ac
       card.read=act('核对并继续','recover',()=>requests.reconcile(w.projectId,row.requestId));
       card.retry=act('按原设置重试','retry',()=>requests.retryAbsent(w.projectId,row.requestId));
       card.stop=act('停止生成','stop',async()=>{if(!await ask(w,'停止这次分镜生成','停止后不再继续生成或登记新方案，已有结果和原剧本会保留。',{confirm:'确认停止'}))return null;autoOpen.delete(w.projectId+'/'+row.requestId);return requests.stop(w.projectId,row.requestId,'创作者在制作页停止本次智能分镜，保留已有成果。');});
-      card.forget=act('放弃这次未开始请求','forget',()=>requests.forgetAbsent(w.projectId,row.requestId));
+      card.forget=act('取消这次生成','forget',()=>requests.forgetAbsent(w.projectId,row.requestId));
       card.open=button(w,'查看方案',async()=>{if(await onResult(w,card.row.result,null))await d.close();},{className:'production-generation-open'});actions.append(card.open);
-    }card.row=row;card.title.textContent=row.title??'分镜生成';card.status.textContent=generationStatusText(requests.pendingStop(w.projectId,row.requestId)?'stopping':row.status);card.budget.textContent=Number.isSafeInteger(row.maxCalls)?`已用 ${row.usedCalls??0} / 最多 ${row.maxCalls} 次模型调用`:'原请求待核对';card.config.textContent=row.selection?configurationLabel(row.selection):'使用本次请求保存的模型配置';card.reason.textContent=row.reason?readableReason(row.reason):row.status==='complete'?'镜头和声音方案已保存，可修改与独立审阅。':'';card.reason.hidden=!card.reason.textContent;
-    card.scope.textContent=(row.sources??[]).map(s=>s.name??s.documentName??'所选准确剧本').join(' · ');card.targets.replaceChildren(...(row.targets??[]).map(t=>node('li',(t.name??'所选剧本')+' · '+generationStatusText(t.status))));
+    }card.row=row;card.title.textContent=row.title??'分镜生成';card.status.textContent=generationStatusText(requests.pendingStop(w.projectId,row.requestId)?'stopping':row.status);card.budget.textContent=Number.isSafeInteger(row.maxCalls)?`已用 ${row.usedCalls??0} / 最多 ${row.maxCalls} 次模型调用`:'上次操作待核对';card.config.textContent=row.selection?configurationLabel(row.selection):'沿用开始时的模型设置';card.reason.textContent=row.reason?readableReason(row.reason):row.status==='complete'?'镜头和声音方案已保存，可修改与独立审阅。':'';card.reason.hidden=!card.reason.textContent;
+    card.scope.textContent=(row.sources??[]).map(s=>s.name??s.documentName??'选好的剧本').join(' · ');card.targets.replaceChildren(...(row.targets??[]).map(t=>node('li',(t.name??'所选剧本')+' · '+generationStatusText(t.status))));
     const absent=row.status==='absent',done=terminal(row.status);card.read.hidden=absent||done;card.retry.hidden=!absent||!requests.pending(w.projectId).some(p=>p.input.commandId===row.requestId);card.stop.hidden=absent||done;card.forget.hidden=!absent;card.open.hidden=!row.result;for(const b of card.actions.querySelectorAll('button'))b.disabled=d.working||!generationActionAllowed(w.actions,b===card.open?'open':b.dataset.generationAction);
     }for(const [id,card]of cards)if(!data.some(row=>row.requestId===id)){card.box.remove();cards.delete(id);}orderGenerationCards(list,[empty,...data.map(row=>cards.get(row.requestId).box)]);};
     d.onClose(()=>{if(recordDialogs.get(w.projectId)===d)recordDialogs.delete(w.projectId);});recordDialogs.set(w.projectId,d);d.foot.append(button(w,'更新状态',()=>perform(w,d,async()=>{await refresh(w,{quiet:false});return null;}),{id:'production-generation-refresh'}));d.update();refresh(w,{quiet:false}).catch(e=>setFeedback(d,generationErrorText(e),true));return d;
@@ -126,10 +144,10 @@ export function createStudioProductionGeneration({client,notify,dialog,button,ac
   async function configure(w,{title,sources,repair,scopeLabel}){
     if(!active(w))return;if(!canGenerate(w))throw Error('当前成员没有开始分镜生成的权限。');
     const d=dialog(w,repair?'重做选中镜头':'生成分镜方案',{id:'production-generation-config',wide:true});d.element.classList.add('production-generation-dialog');let submitting=false,request=null,accounts=[];
-    const explanation=repair?'只重做这次选中的镜头范围，保留其他镜头和原方案。':'根据所选准确剧本创作镜头、画面与声音需求，完成后自动保存。';d.body.append(node('p',explanation),node('p',scopeLabel??`${sources?.length??0} 份准确剧本 · ${title}`,{class:'production-generation-scope'}));
+    const explanation=repair?'只重做这次选中的镜头范围，保留其他镜头和原方案。':'按选好的剧本安排分镜、画面和声音，完成后自动保存。';d.body.append(node('p',explanation),node('p',scopeLabel??`${sources?.length??0} 份剧本 · ${title}`,{class:'production-generation-scope'}));
     const instruction=node('textarea',null,{id:'production-generation-instruction',rows:'4',maxlength:'4000',placeholder:'例如：悬疑节奏，先给动作细节再揭示人物；保留原台词，声音以雨声和脚步为主。'});d.body.append(control('这次希望如何处理',instruction));
     const grid=node('div',null,{class:'production-generation-configuration'}),account=node('select',null,{id:'production-generation-account','aria-label':'生成账号'}),model=node('select',null,{id:'production-generation-model','aria-label':'生成模型'}),effort=node('select',null,{id:'production-generation-effort','aria-label':'思考深度'});account.append(option('','选择账号'));model.append(option('','选择模型'));effort.append(option('','选择思考深度'));grid.append(control('账号',account),control('模型',model),control('思考深度',effort));d.body.append(grid);
-    const maxCalls=node('input',null,{id:'production-generation-calls',type:'number',min:'1',max:'1000',step:'1',value:String(Math.max(1,repair?.shotKeys?.length??sources?.length??1))});d.body.append(control('本次共享调用上限',maxCalls),node('p','开始后冻结本次范围、模型和总次数。生成与自动保存不会替你批准或正式采用，也不会生成图片、视频或配音文件。',{class:'production-help'}));makeFeedback(d);setFeedback(d,'正在读取可用的模型选项…');
+    const maxCalls=node('input',null,{id:'production-generation-calls',type:'number',min:'1',max:'1000',step:'1',value:String(Math.max(1,repair?.shotKeys?.length??sources?.length??1))});d.body.append(control('本次共享调用上限',maxCalls),node('p','开始后，本次范围、模型和调用上限不能更改。生成与自动保存不会替你批准或正式采用，也不会生成图片、视频或配音文件。',{class:'production-help'}));makeFeedback(d);setFeedback(d,'正在读取可用的模型选项…');
     const selected=()=>configurationChoice(accounts,{...(accounts.find(a=>a.id===account.value)?Object.fromEntries(['id','accountHash','cliVersion','executableHash','codeModeHostHash'].map(k=>[k==='id'?'accountId':k,accounts.find(a=>a.id===account.value)[k]])):{}),model:model.value,reasoningEffort:effort.value});
     function renderEfforts(saved){const m=accounts.find(a=>a.id===account.value)?.models.find(m=>m.model===model.value);effort.replaceChildren(option('','选择思考深度'));for(const e of m?.efforts??[])effort.append(option(e.value,e.label??effortName(e.value)));effort.value=m?.efforts.some(e=>e.value===saved?.reasoningEffort)?saved.reasoningEffort:m?.efforts.length===1?m.efforts[0].value:'';}
     function renderModels(saved){const a=accounts.find(a=>a.id===account.value);model.replaceChildren(option('','选择模型'));for(const m of a?.models??[])model.append(option(m.model,m.label??m.model));model.value=a?.models.some(m=>m.model===saved?.model)?saved.model:'';renderEfforts(saved);}
@@ -144,8 +162,8 @@ export function createStudioProductionGeneration({client,notify,dialog,button,ac
     try{const state=await client.invoke('readProductionGenerationConfiguration',{projectId:w.projectId});if(!d.element.isConnected)return;accounts=state.accounts??[];for(const a of accounts)account.append(option(a.id,accountName({accountId:a.id})+(a.available?'':' · 暂不可用')));const saved=configurationChoice(accounts,client.get('codex-selection'));account.value=saved?.accountId??'';renderModels(saved);retainChoice();start.disabled=!state.enabled||!accounts.some(a=>a.available);if(!state.enabled||!accounts.some(a=>a.available))setFeedback(d,'暂时没有可用的模型配置。请在原助手设置中核对账号后再回来。',true);}catch(error){setFeedback(d,'模型选项尚未读到，请关闭后重试。当前没有开始生成。',true);}
   }
   return {configure,records,canGenerate,rows:getRows,requests,
-    async mount(w){mounted=w;const ticket=++epoch;reading=null;clearInterval(timer);await refresh(w);if(ticket===epoch&&mounted===w)timer=setInterval(()=>{if(active(w))refresh(w);},1800);},
-    unmount(){mounted=null;epoch++;reading=null;clearInterval(timer);timer=null;},
+    async mount(w){poll.stop();mounted=w;epoch++;reading=null;await refresh(w);},
+    unmount(){mounted=null;epoch++;reading=null;poll.stop();},
     cancelAutoOpen(w){for(const key of autoOpen.keys())if(key.startsWith(w.projectId+'/'))autoOpen.delete(key);},
     summary(w){const list=getRows(w),running=list.filter(r=>!terminal(r.status)&&r.status!=='blocked');return running.length?`${running.length} 项生成待完成`:'生成记录';},
   };

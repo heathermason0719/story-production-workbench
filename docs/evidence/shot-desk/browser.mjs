@@ -26,7 +26,9 @@ try {
  assert.equal(await rows.count(),2);
  assert.equal(await page.locator('#production-log').isVisible(),false,'工程日志不应占据制作页首屏');
  await page.waitForFunction(()=>[...document.querySelectorAll('.production-shot-row img')].filter(x=>x.complete&&x.naturalWidth>0).length===2).catch(async e=>{console.error(JSON.stringify({observed:await rows.allTextContents(),errors,remote,saved:s.handoff.shots.map(x=>x.requirements)}));await page.screenshot({path:join(out,'error.png')});throw e;});
- assert.equal(await rows.getByText('有候选',{exact:true}).count(),2);
+ assert.equal(await rows.getByText('备选',{exact:true}).count(),2);
+ assert.equal(await rows.locator('[data-pick="candidate"]').count(),2);
+ assert.equal(await rows.locator('[data-pick="selected"]').count(),0);
  await page.screenshot({path:join(out,'overview.png')});
  const shot=page.locator('[data-shot-key]').first();
  await shot.getByRole('button',{name:'展开镜头 1'}).click();
@@ -41,9 +43,15 @@ try {
  assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);assert.deepEqual(writes,[]);
  await page.screenshot({path:join(out,'desktop.png')});
  await page.setViewportSize({width:390,height:844});
- assert(await page.locator('#studio-production').evaluate(x=>x.scrollWidth<=x.clientWidth+1));
- assert(await detail.evaluate(x=>x.scrollWidth<=x.clientWidth+1));
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
  await page.screenshot({path:join(out,'narrow.png')});
+ const overflow=await page.locator('#studio-production').evaluate(root=>{
+  const edge=root.getBoundingClientRect().right;
+  return [root,...root.querySelectorAll('*')].filter(n=>n===root||n.getBoundingClientRect().right>edge+1)
+   .map(n=>[n.id||n.className,n.clientWidth,n.scrollWidth,Math.round(n.getBoundingClientRect().right)]).slice(0,15);
+ });
+ assert(await page.locator('#studio-production').evaluate(x=>x.scrollWidth<=x.clientWidth+1),JSON.stringify(overflow));
+ assert(await detail.evaluate(x=>x.scrollWidth<=x.clientWidth+1));
  const result={ok:true,shots:2,readableThumbnails:2,inlineAudio:true,inlineCompare:2,externalCalls:0,writes:0,narrow:true};
  writeFileSync(join(out,'result.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
 }finally{await c?.close();await s.close();rmSync(directory,{recursive:true,force:true});}

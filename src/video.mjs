@@ -1,10 +1,11 @@
+import {shotSubmission} from './shot-visual.mjs';
 import {validateMediaInputMode,mediaInputFor,requireMediaInputs,mediaReviewInputStatus} from './media-input.mjs';
 import {materialSourcePort} from './material-source.mjs';
 import { validateGeneratedBinding,receiveGeneratedMedia,validateGeneratedRevision,validateGeneratedReview } from './media-reception.mjs';
 import { inputStatus } from './revisions.mjs';
 import { fail,keys,id,name,newId,canonical,hash } from './contracts.mjs';
 import { readContent,readBytes,writeBytes } from './content-store.mjs';
-import { inspectVideo } from './video-codec.mjs';
+import { inspectConfiguredVideo } from './video-codec.mjs';
 import { queryAV } from './audiovisual.mjs';
 import { wanProvider,validateBailianConfig } from './bailian-contract.mjs';
 
@@ -54,15 +55,34 @@ export function executeVideo(db,c,author,save){
   return {batchId:c.commandId,targets,expectedCalls:targets.length,executionPermission:'none'};
 }
 export function validateVideoBinding(db,b,policy,s){const row=registered(db,b.documentId);if(!row){return;}return validateGeneratedBinding(db,b,policy,s,{row,responsibility:'video',currentInputs});}
-export function videoSubmission(db,b){const r=registered(db,b.documentId);return r?{request:JSON.parse(r.request),requestHash:r.request_hash}:null;}
+export function videoSubmission(db,b){const r=registered(db,b.documentId);return shotSubmission(db,r);}
 function manifestValue(output){let m;try{m=JSON.parse(output.text);}catch{fail('INVALID_MEDIA_MANIFEST');}exact(m,['schema','requestHash','requestId','remoteId','contentHash','mimeType','byteLength','width','height','durationMs','frameCount','fps','streams','provider','model','adapterVersion']);if(m.schema!=='video-result/v1'||m.mimeType!=='video/mp4')fail('INVALID_MEDIA_MANIFEST');id(m.requestId);if(typeof m.remoteId!=='string'||!/^[a-zA-Z0-9._-]{1,160}$/.test(m.remoteId))fail('INVALID_MEDIA_MANIFEST');digest(m.contentHash);digest(m.requestHash);return m;}
-function requested(m,r){const p=r.config.parameters;if(r.config.provider===wanProvider){if(m.width!==m.height||m.width<480||m.fps!==30||m.frameCount!==150||m.durationMs!==5000)fail('MEDIA_CONTENT_MISMATCH');}else if(m.width!==p.width||m.height!==p.height||m.fps!==p.fps||m.frameCount!==p.frameCount)fail('MEDIA_CONTENT_MISMATCH');}
-export function receiveVideo(db,c,host,request){const target=registered(db,request.binding.documentId);if(!target){if(host.mediaBytes!==undefined)fail('MEDIA_TARGET_REQUIRED');return;}return receiveGeneratedMedia(db,c,host,{target,receiptTable:'video_receipts',reconcileCommand:'reconcileVideoSubmission',manifestValue,inspect:(bytes,config)=>inspectVideo(bytes,{maxBytes:config.maxBytes}),validateRequested:requested});}
-export function validateVideoRevision(db,p,actor){const target=registered(db,p.objectId);if(!target){return;}return validateGeneratedRevision(db,p,actor,{target,receiptTable:'video_receipts',toolId:'video-production',manifestValue,inspect:(bytes,config)=>inspectVideo(bytes,{maxBytes:config.maxBytes})});}
-export function validateVideoReview(db,p){if(!registered(db,p.objectId)){return;}return validateGeneratedReview(db,p,{manifestValue,inspect:inspectVideo});}
+function requested(m,{config}){
+  const p=config.parameters;
+  if(config.provider!==wanProvider){
+    if(m.width!==p.width||m.height!==p.height||m.fps!==p.fps||m.frameCount!==p.frameCount)fail('MEDIA_CONTENT_MISMATCH');
+    return;
+  }
+  if(config.adapterVersion==='1'){
+    if((p.ratio==='adaptive'?Math.min(m.width,m.height)<240:m.width!==m.height||m.width<480)||m.fps!==30||m.frameCount!==150||m.durationMs!==5000)fail('MEDIA_CONTENT_MISMATCH');
+    return;
+  }
+  // Encoders round pixel dimensions to block boundaries. Reject a different
+  // canvas, missing seconds or a low-resolution substitute.
+  const edge=parseInt(p.resolution),area=m.width*m.height;
+  if(Math.min(m.width,m.height)<240||area<edge**2*.9||area>edge**2*2.85||
+      ![24,25,30].includes(m.fps)||m.frameCount!==p.duration*m.fps||m.durationMs!==p.duration*1000)fail('MEDIA_CONTENT_MISMATCH');
+  if(p.ratio!=='adaptive'){
+    const [w,h]=p.ratio.split(':').map(Number);
+    if(Math.abs(m.width*h/(m.height*w)-1)>.05)fail('MEDIA_CONTENT_MISMATCH');
+  }
+}
+export function receiveVideo(db,c,host,request){const target=registered(db,request.binding.documentId);if(!target){if(host.mediaBytes!==undefined)fail('MEDIA_TARGET_REQUIRED');return;}return receiveGeneratedMedia(db,c,host,{target,receiptTable:'video_receipts',reconcileCommand:'reconcileVideoSubmission',manifestValue,inspect:(bytes,config)=>inspectConfiguredVideo(bytes,config),validateRequested:requested});}
+export function validateVideoRevision(db,p,actor){const target=registered(db,p.objectId);if(!target){return;}return validateGeneratedRevision(db,p,actor,{target,receiptTable:'video_receipts',toolId:'video-production',manifestValue,inspect:(bytes,config)=>inspectConfiguredVideo(bytes,config)});}
+export function validateVideoReview(db,p){const t=registered(db,p.objectId);if(!t)return;const config=JSON.parse(t.request).config;return validateGeneratedReview(db,p,{manifestValue,inspect:bytes=>inspectConfiguredVideo(bytes,config)});}
 export function queryVideo(db,q){
  if(q.type==='videoBatches'&&q.metadataOnly)return db.prepare('SELECT id FROM video_batches WHERE branch_id=? ORDER BY id').all(q.branchId).map(b=>({batchId:b.id,targets:db.prepare('SELECT object_id,batch_id,initial_revision_id,request FROM video_targets WHERE batch_id=? ORDER BY object_id').all(b.id).map(t=>({objectId:t.object_id,batchId:t.batch_id,initialRevisionId:t.initial_revision_id,request:JSON.parse(t.request),candidates:[]}))}));
-  if(q.type==='videoBytes'){const r=db.prepare('SELECT * FROM video_receipts WHERE attempt_id=?').get(q.attemptId);if(!r)fail('MEDIA_NOT_FOUND');const bytes=readBytes(db,r.content_hash);inspectVideo(bytes);return {manifest:JSON.parse(r.manifest),base64:bytes.toString('base64')};}
+  if(q.type==='videoBytes'){const r=db.prepare('SELECT * FROM video_receipts WHERE attempt_id=?').get(q.attemptId);if(!r)fail('MEDIA_NOT_FOUND');const bytes=readBytes(db,r.content_hash);inspectConfiguredVideo(bytes,JSON.parse(registered(db,r.object_id).request).config);return {manifest:JSON.parse(r.manifest),base64:bytes.toString('base64')};}
   if(q.type==='videoTarget'){
     const t=registered(db,q.objectId);if(!t)fail('MEDIA_NOT_FOUND');const r=JSON.parse(t.request),state=db.prepare('SELECT head,selection,preview,selection_version AS selectionVersion FROM branch_objects WHERE object_id=? AND branch_id=?').get(q.objectId,r.branchId);
     const candidates=db.prepare('SELECT payload FROM agent_candidates WHERE object_id=? ORDER BY id').all(q.objectId).map(c=>JSON.parse(c.payload));
@@ -78,12 +98,12 @@ export function validateVideoFacts(rows,projectId,bytesForHash){
   for(const batch of rows.video_batches??[]){const p=JSON.parse(batch.payload);validateVideoCommand({projectId,commandId:batch.id,type:'createVideoBatch',expectedVersion:null,payload:p});const receipt=JSON.parse(rows.receipts.find(r=>r.command_id===batch.id)?.result??'null');const targets=(rows.video_targets??[]).filter(t=>t.batch_id===batch.id);if(batch.branch_id!==p.branchId||receipt?.batchId!==batch.id||targets.length!==p.requirementIds.length||receipt.targets.length!==targets.length||!rows.events.some(e=>e.type==='createVideoBatch'&&e.command_id===batch.id))bad();for(const t of targets){const r=JSON.parse(t.request),rev=rows.revisions.find(x=>x.id===t.initial_revision_id);if(hash(t.request)!==t.request_hash||r.projectId!==projectId||r.branchId!==p.branchId||r.planId!==p.planId||r.planRevisionId!==p.revisionId||canonical(r.config)!==canonical(p.config)||canonical(r.inputMode??null)!==canonical(p.inputMode??null)||!p.requirementIds.includes(r.requirement.requirementId)||rev?.object_id!==t.object_id||!receipt.targets.some(x=>x.objectId===t.object_id&&x.revisionId===rev.id&&x.requestHash===t.request_hash))bad();if(bytesForHash){if(JSON.parse(bytesForHash(rev.content_hash)).text!==t.request)bad();const plan=rows.revisions.find(x=>x.id===r.planRevisionId&&x.object_id===r.planId);if(!plan)bad();const proposal=JSON.parse(JSON.parse(bytesForHash(plan.content_hash)).text);if(!proposal.requirements.some(x=>canonical(x)===canonical(r.requirement)))bad();const inputs=[{objectId:r.planId,revisionId:r.planRevisionId,role:'video-plan'},...JSON.parse(plan.inputs).map(i=>({objectId:i.objectId,revisionId:i.revisionId,role:'video-source'}))];if(canonical(inputs)!==canonical(r.inputs))bad();}}}
   for(const row of rows.video_receipts??[]){const m=manifestValue({text:row.manifest}),t=rows.video_targets.find(t=>t.object_id===row.object_id),d=rows.execution_dispatches.find(d=>d.attempt_id===row.attempt_id),event=rows.execution_dispatch_events.find(e=>e.command_id===row.command_id&&e.attempt_id===row.attempt_id&&e.kind==='observeControlledResult');if(!t||!d||!event||row.content_hash!==m.contentHash||m.requestId!==row.attempt_id||m.requestHash!==t.request_hash||JSON.parse(d.request).binding.documentId!==t.object_id||JSON.parse(event.payload).observation.output.text!==row.manifest)bad();const config=JSON.parse(t.request).config,observed=JSON.parse(event.payload).observation;
     if(canonical(JSON.parse(d.request).policy.executor)!==canonical({id:config.provider,version:config.adapterVersion,model:config.model})||observed.provenance.executorId!==m.provider||observed.provenance.model!==m.model||observed.provenance.adapterVersion!==m.adapterVersion||observed.provenance.cliVersion!==m.adapterVersion||observed.provenance.sessionId!==m.remoteId)bad();
-    if(m.provider!==config.provider||m.model!==config.model||m.adapterVersion!==config.adapterVersion)bad();requested(m,{config});if(bytesForHash){const bytes=bytesForHash(m.contentHash),actual=inspectVideo(bytes,{maxBytes:config.maxBytes});if(hash(bytes)!==m.contentHash||Object.entries(actual).some(([k,v])=>canonical(m[k])!==canonical(v)))bad();}}
+    if(m.provider!==config.provider||m.model!==config.model||m.adapterVersion!==config.adapterVersion)bad();requested(m,{config});if(bytesForHash){const bytes=bytesForHash(m.contentHash),actual=inspectConfiguredVideo(bytes,config,{cache:false});if(hash(bytes)!==m.contentHash||Object.entries(actual).some(([k,v])=>canonical(m[k])!==canonical(v)))bad();}}
   for(const t of rows.video_targets??[]){if(!rows.objects.some(o=>o.id===t.object_id&&o.kind==='Document'&&o.project_id===projectId))bad();for(const r of rows.revisions.filter(r=>r.object_id===t.object_id&&r.id!==t.initial_revision_id))if(!(rows.agent_candidates??[]).some(c=>c.revision_id===r.id&&c.object_id===t.object_id))bad();}
   for(const t of rows.video_targets??[])for(const c of (rows.agent_candidates??[]).filter(c=>c.object_id===t.object_id)){const m=manifestValue(JSON.parse(c.payload).output);if(!(rows.video_receipts??[]).some(r=>r.object_id===t.object_id&&r.attempt_id===m.requestId&&r.manifest===canonical(m))||!rows.execution_attempts.some(a=>a.id===m.requestId&&a.candidate_id===c.id))bad();}
 }
 
 // This domain owns its registration/receipt interpretation and byte reader.
-export function videoMaterialSource(){return materialSourcePort({taskUse:true,id:'generated-video',source:'generated',schemas:['video-result/v1'],tables:['video_targets','video_receipts'],targets:'video_targets',receipts:'video_receipts',receiptMode:'attempt',medium:'video',list:(q,branchId)=>q('videoBatches',{branchId}).flatMap(b=>b.targets),read:(q,m)=>q('videoBytes',{attemptId:m.manifest.requestId}),inspect:(_kind,bytes)=>inspectVideo(bytes)});}
+export function videoMaterialSource(){return materialSourcePort({taskUse:true,id:'generated-video',source:'generated',schemas:['video-result/v1'],tables:['video_targets','video_receipts'],targets:'video_targets',receipts:'video_receipts',receiptMode:'attempt',medium:'video',list:(q,branchId)=>q('videoBatches',{branchId}).flatMap(b=>b.targets),read:(q,m)=>q('videoBytes',{attemptId:m.manifest.requestId}),inspect:(_kind,bytes,material)=>inspectConfiguredVideo(bytes,material?.basis.config)});}
 
 export function videoProductionPort(){return {id:'video',owns:(db,objectId)=>!!registered(db,objectId),binding:validateVideoBinding,submission:videoSubmission,receive:receiveVideo,revision:validateVideoRevision,review:validateVideoReview,reviewInputs:mediaReviewInputStatus};}

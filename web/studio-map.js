@@ -1,8 +1,8 @@
 import {groupCreationDocuments} from './studio-state.js';
 
 const PAGE_SIZE=30;
-const purposeNames={intent:'创作意图',reference:'文字资料',setting:'人物与设定',outline:'大纲',script:'剧本',unspecified:'文稿'};
-const revisionName=r=>r?.displayName??r?.versionName??(r?.versionNumber?'第 '+r.versionNumber+' 稿':'未命名稿');
+const purposeNames={intent:'故事想法',reference:'参考资料',setting:'人物与设定',outline:'大纲',script:'剧本',unspecified:'文稿'};
+import {versionName as revisionName} from './studio-presentation.js';
 const identity=p=>JSON.stringify([p?.projectId,p?.routeId,p?.objectId,p?.directionId,p?.revisionId]);
 const el=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=text;for(const [key,value]of Object.entries(attrs))if(value!==undefined&&value!==null)n.setAttribute(key,String(value));return n;};
 const option=(value,label)=>el('option',label,{value});
@@ -48,7 +48,7 @@ export function storyDocumentPanel(document={}){
 export function groupStoryDocuments(documents=[],episodes=[],{query='',episodeId='all',processIds=[]}={}){
   const search=String(query).trim().toLocaleLowerCase(),process=new Set(processIds),episodeMap=new Map(episodes.map(e=>[e.objectId,e]));
   const groups=new Map(),all=[...episodes].sort((a,b)=>(a.position??Infinity)-(b.position??Infinity));
-  groups.set('project',{id:'project',name:'公共资料与全片文稿',documents:[]});
+  groups.set('project',{id:'project',name:'全片共用',documents:[]});
   for(const e of all)groups.set(e.objectId,{id:e.objectId,name:e.name,documents:[]});
   const materials=[];
   for(const d of documents){
@@ -85,24 +85,24 @@ export function storyReferenceEdges(documents=[]){
 }
 
 const errors={
-  STORY_ROUTE_CONFLICT:'这条故事刚有新的选稿或版本。请重新读取地图，核对后再确认。',
-  STORY_DOCUMENT_CONFLICT:'这篇文稿的写作位置刚有变化。请重新读取，再选择要继续的稿件。',
-  VERSION_CONFLICT:'名称或文稿位置刚有变化。请重新读取后再改名。',
-  REVISION_NAME_CONFLICT:'版本名称刚被修改。请重新读取后再命名。',
-  STORY_DOCUMENT_NOT_FOUND:'这条故事中暂时没有这篇文稿。可以返回总览查看。',
-  STORY_ROUTE_NOT_FOUND:'这条故事暂时无法读取。请重新读取故事列表。',
-  STORY_DIRECTION_MISMATCH:'这份写法不属于当前故事，请返回历程重新选择。',
-  STORY_DRAFT_NOT_FOUND:'这份写法目前没有可读取的人工草稿，保存版本仍可回看。',
-  DOCUMENT_TRASHED:'这篇文稿已移到项目回收站，准确历史仍可阅读。恢复后才能继续写。',
-  ACTION_NOT_ALLOWED:'当前成员没有修改文稿的权限，仍可回看已保存的稿件。',
-  DRAFT_CONFLICT:'正在写的文字需要先核对另一份修改。关闭地图后可在原编辑器处理。',
-  HEAD_CONFLICT:'正在写的稿件有新版本。关闭地图后核对原编辑器，再继续。',
-  CONNECTION_UNCERTAIN:'连接中断，结果还未确认。再次确认会核对原请求，不会重复操作。',
-  FORBIDDEN:'当前会话不能完成此操作。原稿与浏览位置仍保留。',
-  INVALID_MEMBER_SESSION:'当前会话需要重新进入工作台。原稿与历史仍保留。',
+  STORY_ROUTE_CONFLICT:'这个故事走向刚换过稿。刷新地图后，再看一眼要用哪稿。',
+  STORY_DOCUMENT_CONFLICT:'这篇文稿刚有改动。请刷新地图，再选要接着写的那一稿。',
+  VERSION_CONFLICT:'这份文稿刚有改动。请刷新地图后再改名。',
+  REVISION_NAME_CONFLICT:'这稿刚改过名字。请刷新地图后再改名。',
+  STORY_DOCUMENT_NOT_FOUND:'这个走向里没有这篇文稿。可以到「全部文稿」里找找。',
+  STORY_ROUTE_NOT_FOUND:'暂时打不开这个故事走向，请刷新地图再试。',
+  STORY_DIRECTION_MISMATCH:'这稿属于另一个故事走向。请回到「历史版本」再选。',
+  STORY_DRAFT_NOT_FOUND:'没找到这份草稿，还能在「历史版本」里看以前留下的稿子。',
+  DOCUMENT_TRASHED:'这篇文稿在回收站里。你还可以看旧稿，恢复后才能接着写。',
+  ACTION_NOT_ALLOWED:'你可以看这篇文稿，暂时没有修改权限。',
+  DRAFT_CONFLICT:'有两份不同的修改。请先收起地图，回去看看要保留哪一份。',
+  HEAD_CONFLICT:'有人留下了新稿。请先收起地图，回到正文看看改动。',
+  CONNECTION_UNCERTAIN:'连接断了，暂时不知道是否成功。点「核对上次操作」查看结果，不会重复执行。',
+  FORBIDDEN:'你暂时没有权限这样做。原稿和刚才看到的位置都还在。',
+  INVALID_MEMBER_SESSION:'请重新打开工作台。原稿和历史版本都还在。',
 };
 
-export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},navigate,renderDocument,renderComparison,host=document.body,getDraft=()=>null,onOpen=()=>{},onReference,onReview,onClose=({restoreFocus,opener})=>{if(restoreFocus&&opener?.isConnected)opener.focus({preventScroll:true});}}){
+export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},navigate,renderDocument,renderComparison,host=document.body,getDraft=()=>null,onOpen=()=>{},onResume=()=>{},onReference,onReview,onClose=({restoreFocus,opener})=>{if(restoreFocus&&opener?.isConnected)opener.focus({preventScroll:true});}}){
   let dialog=null,actionDialog=null,body=null,status=null,routeSelect=null,returnFocus=null,epoch=0,busy=false,reading=false,destroyed=false,scrollTimer=null,viewport=null,world=null,worldFrame=null,resizeObserver=null,returnScroll=0;
   let state=null,routes=[],route=null,history=null,reader=null,comparison=null,origin='',trail=[];
   const cache=new Map();
@@ -115,7 +115,7 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
   const doc=(id=state?.objectId)=>routeDoc(id)??view()?.listing.documents?.find(d=>d.objectId===id);
   const documentName=id=>doc(id)?.name??(reader?.objectId===id?reader.documentName:null)??'来源文稿';
   const invoke=(method,input)=>client.invoke(method,{projectId:state.projectId,...input});
-  const message=(error,reading=false)=>errors[error?.code]??(reading?'这次读取没有完成。请确认工作台仍在运行，再重新读取。':'操作暂未完成。原稿与其他写法仍保留，请重试核对结果。');
+  const message=(error,reading=false)=>errors[error?.code]??(reading?'暂时没能打开。请确认工作台还在运行，再试一次。':'暂时没能确认结果。原稿和其他写法都还在，请再核对一次。');
   const btn=(id,label,fn,{primary=false,quiet=false,disabled=false,mutation=false,title}={})=>{
     const b=el('button',label,{id:id?'studio-map-'+id:undefined,type:'button',class:'sm-button'+(primary?' sm-primary':'')+(quiet?' sm-quiet':''),title,'aria-label':['−','＋'].includes(label)?title:undefined});
     b.disabled=disabled||(mutation&&(busy||reading));b._mapDisabled=disabled;if(mutation)b.dataset.mutation='true';b.onclick=fn;return b;
@@ -139,9 +139,10 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
   function setBusy(value){busy=value;dialog?.setAttribute('aria-busy',String(value||reading));mapControls();if(actionDialog)for(const n of actionDialog.querySelectorAll('button,input,select'))n.disabled=value;}
   function closeAction(){if(actionDialog){const previous=actionDialog._returnFocus;actionDialog.close();actionDialog.remove();actionDialog=null;if(previous?.isConnected)previous.focus({preventScroll:true});}}
   function dismiss(){if(!busy)close();}
+  function resumeWriting(){if(!busy){close();onResume();}}
   function close({restoreFocus=true}={}){
     if(!dialog)return;remember();epoch++;clearCanvas();closeAction();dialog.remove();dialog=null;
-    cache.clear();reader=null;comparison=null;history=null;busy=false;reading=false;
+    cache.clear();route=null;routes=[];reader=null;comparison=null;history=null;busy=false;reading=false;
     onClose({restoreFocus,opener:returnFocus});returnFocus=null;
   }
   function openAction(title){
@@ -178,45 +179,45 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
     const focused=dialog.contains(document.activeElement);
     clearCanvas();
     const rail=el('aside',null,{class:'sm-rail'}),brand=el('header',null,{class:'sm-brand'});
-    brand.append(icon('map'),el('h2','故事地图',{id:'studio-map-title',tabindex:'-1'}));
-    const tabs=el('nav',null,{class:'sm-tabs','aria-label':'故事地图视图'});
-    for(const [level,label,glyph] of [['overview','故事稿件','pages'],['history','稿件历程','history']]){
+    brand.append(icon('map'),el('h2','导航地图',{id:'studio-map-title',tabindex:'-1'}));
+    const tabs=el('nav',null,{class:'sm-tabs','aria-label':'文稿和版本'});
+    for(const [level,label,glyph] of [['overview','全部文稿','pages'],['history','历史版本','history']]){
       const b=btn('tab-'+level,label,()=>level==='overview'?browseOverview():showHistory(state.objectId,0,{allRoutes:true,push:true}),{quiet:true,disabled:level==='history'&&!state.objectId});
-      b.prepend(icon(glyph));b.setAttribute('aria-current',state.level===level?'page':'false');tabs.append(b);
+      b.prepend(icon(glyph));b.setAttribute('aria-current',level===(state.level==='overview'?'overview':'history')?'page':'false');tabs.append(b);
     }
     const routesBox=el('div',null,{class:'sm-routes'});
-    const routeField=el('label','故事路线',{class:'sm-route-field',for:'studio-map-route'});
-    routeSelect=el('select',null,{id:'studio-map-route','aria-label':'查看故事路线'});
-    for(const r of routes)routeSelect.append(option(r.routeId,r.name+(r.routeId===activeRoute()?' · 正在写':'')));
+    const routeField=el('label','故事走向',{class:'sm-route-field',for:'studio-map-route'});
+    routeSelect=el('select',null,{id:'studio-map-route','aria-label':'查看其他故事走向'});
+    for(const r of routes)routeSelect.append(option(r.routeId,r.name+(r.routeId===activeRoute()?' · 当前':'')));
     routeSelect.value=state.routeId??'';routeSelect.onchange=()=>browseRoute(routeSelect.value);
-    const fork=btn('new-route','另开一条故事',()=>nameForm('fork'),{quiet:true,disabled:!allowed()||!route,mutation:true});
+    const fork=btn('new-route','试试新走向',()=>nameForm('fork'),{quiet:true,disabled:!allowed()||!route,mutation:true});
     fork.prepend(icon('branch'));
     const manage=el('details',null,{class:'sm-manage'});
-    manage.append(el('summary','整理故事'));
+    manage.append(el('summary','更多'));
     const menu=el('div',null,{class:'sm-menu'});
-    menu.append(btn('rename-route','给故事改名',()=>nameForm('route'),{disabled:!allowed()||!route,mutation:true}),btn('refresh','重新读取',refresh,{quiet:true}));
+    menu.append(btn('rename-route','给这个走向改名',()=>nameForm('route'),{disabled:!allowed()||!route,mutation:true}),btn('refresh','刷新地图',refresh,{quiet:true}));
     manage.append(menu);routesBox.append(routeField,routeSelect,fork,manage);
-    const closeButton=btn('close','返回写作',dismiss,{title:'返回写作（Esc）'});closeButton.prepend(icon('back'));
+    const closeButton=btn('close','收起地图',dismiss,{title:'收起地图（Esc）'});closeButton.prepend(icon('back'));
     rail.append(brand,tabs,routesBox,closeButton);
     body=el('div',null,{id:'studio-map-body',class:'sm-body','data-map-level':state.level});
     status=el('p','',{id:'studio-map-status',class:'sm-status',role:'status','aria-live':'polite'});
     const main=el('div',null,{class:'sm-main'});
     if(trail.length&&['overview','history'].includes(state.level)){
-      const previous=btn('header-back','返回',back,{quiet:true,title:'返回上一个地图视图'});
+      const previous=btn('header-back','返回',back,{quiet:true,title:'返回上一页'});
       previous.prepend(icon('back'));main.append(previous);
     }
     main.append(body,status);dialog.replaceChildren(rail,main);
     if(focused)brand.querySelector('h2').focus({preventScroll:true});
   }
   function loading(text){reading=true;if(!body)renderShell();body.setAttribute('aria-busy','true');mapControls();setStatus(text);}
-  function readError(error,retry,ticket){if(!valid(ticket))return;reading=false;mapControls();dialog?.setAttribute('aria-busy',String(busy));body.setAttribute('aria-busy','false');setStatus(message(error,true),true);const box=el('div',null,{class:'sm-empty'});box.append(el('h3','暂时没有读完'),el('p',message(error,true)),btn('retry','重新读取',retry));body.replaceChildren(box);}
+  function readError(error,retry,ticket){if(!valid(ticket))return;reading=false;mapControls();dialog?.setAttribute('aria-busy',String(busy));body.setAttribute('aria-busy','false');setStatus(message(error,true),true);const box=el('div',null,{class:'sm-empty'});box.append(el('h3','暂时没能打开'),el('p',message(error,true)),btn('retry','刷新地图',retry));body.replaceChildren(box);}
   function finishRender(){reading=false;mapControls();dialog?.setAttribute('aria-busy',String(busy));body?.setAttribute('aria-busy','false');setStatus();if(returnScroll){body.scrollTop=returnScroll;returnScroll=0;}remember();}
   async function loadRoute(routeId,settings){
-    if(!sameProject())return;const ticket=++epoch;loading('正在读取故事稿件…');
+    if(!sameProject())return;const ticket=++epoch;loading('正在找文稿…');
     try{
       const listed=await invoke('listStoryRoutes',{});if(!valid(ticket))return;routes=Array.isArray(listed)?listed:listed.routes??[];
       const chosen=routes.find(r=>r.routeId===routeId)??routes.find(r=>r.routeId===activeRoute())??routes.find(r=>r.isDefault)??routes[0];
-      if(!chosen){route=null;renderShell();body.append(el('div','还没有可查看的故事路线。',{class:'sm-empty'}));finishRender();return;}
+      if(!chosen){route=null;renderShell();body.append(el('div','这部作品还没有文稿。',{class:'sm-empty'}));finishRender();return;}
       const loaded=await invoke('readStoryRoute',{routeId:chosen.routeId});if(!valid(ticket))return;
       route=loaded;state.routeId=chosen.routeId;history=null;reader=null;comparison=null;
       Object.assign(state,settings);
@@ -239,7 +240,7 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
     if(focused&&dialog)routeSelect.focus({preventScroll:true});
   }
   function browseOverview(){
-    if(state.level==='overview'||busy)return;
+    if(!route||state.level==='overview'||busy||reading)return;
     pushLocation();showOverview();
   }
   async function back(){
@@ -255,11 +256,11 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
   function canvasControls(){
     const row=el('div',null,{class:'sm-canvas-tools'}),zoom=el('div',null,{class:'sm-zoom-group'});
     zoom.append(btn('zoom-out','−',()=>zoomBy(-.1),{title:'缩小地图'}),el('output',Math.round(state.canvas[state.level].zoom*100)+'%',{id:'studio-map-zoom','aria-label':'地图缩放'}),btn('zoom-in','＋',()=>zoomBy(.1),{title:'放大地图'}));
-    const locate=btn('locate','定位正在写',locateCurrent,{quiet:true});locate.prepend(icon('locate'));
+    const locate=btn('locate','找到当前稿',locateCurrent,{quiet:true});locate.prepend(icon('locate'));
     row.append(zoom,btn('reset','适合窗口',resetCanvas,{quiet:true}),locate);return row;
   }
   function canvas(width,height){
-    viewport=el('div',null,{id:'studio-map-canvas',class:'sm-canvas',tabindex:'0',role:'region','aria-label':'故事地图画布，可用方向键平移，加减号缩放，Home 重置'});
+    viewport=el('div',null,{id:'studio-map-canvas',class:'sm-canvas',tabindex:'0',role:'region','aria-label':'文稿地图，用方向键移动，加减号缩放，Home 键回到起点'});
     worldFrame=el('div',null,{class:'sm-world-frame'});world=el('div',null,{class:'sm-world'});world.style.width=width+'px';world.style.height=height+'px';worldFrame.append(world);viewport.append(worldFrame);body.append(viewport);
     const saved=state.canvas[state.level];applyZoom(saved.zoom);viewport.scrollLeft=saved.left;viewport.scrollTop=saved.top;
     viewport.addEventListener('scroll',()=>{captureScroll();clearTimeout(scrollTimer);scrollTimer=setTimeout(remember,150);},{passive:true});
@@ -289,7 +290,7 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
   }
   function locateCurrent(){
     if(state.routeId!==activeRoute()){browseRoute(activeRoute());return;}
-    const id=view()?.position.objectId;if(!id)return;
+    const id=routeDoc(view()?.position.objectId)?.objectId??state.objectId;if(!id)return;
     if(state.level==='history'&&state.objectId!==id){showHistory(id,0);return;}
     if(state.level==='overview'&&(state.query||state.episodeId!=='all')){state.query='';state.episodeId='all';showOverview();}
     const nodes=[...dialog.querySelectorAll('[data-map-object]')],target=nodes.find(n=>n.dataset.mapObject===id&&n.dataset.mapCurrent==='true')??nodes.find(n=>n.dataset.mapObject===id);
@@ -317,9 +318,10 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
     const lines=(text??'').trimEnd().split('\n').map(line=>line.trim()).filter(Boolean);
     return (lines.at(-1)??'').slice(-280);
   }
-  function documentCard(d,p,focus=false){
-    const current=d.objectId===view()?.position.objectId&&state.routeId===activeRoute();
-    const card=placeNode(el('article',null,{class:'sm-document-card'+(focus?' sm-focus-card':'')+(current?' sm-current-card':''),'data-map-object':d.objectId,'data-map-current':current}),p);
+  function documentCard(d,box,focus=false){
+    const p=view()?.position;
+    const current=Boolean(allowed()&&d.branchId&&d.objectId===p?.objectId&&state.routeId===activeRoute()&&d.branchId===p.directionId&&getDraft());
+    const card=placeNode(el('article',null,{class:'sm-document-card'+(focus?' sm-focus-card':'')+(current?' sm-current-card':''),'data-map-object':d.objectId,'data-map-current':current}),box);
     const meta=el('div',null,{class:'sm-card-meta'});
     meta.append(icon(current?'edit':'pages'),el('span',current?'正在写':purposeNames[d.purpose]??'文稿'));
     const episode=view()?.listing.episodes?.find(e=>e.objectId===d.episodeId);
@@ -331,17 +333,18 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
     const excerpt=current?draftExcerpt(getDraft()?.text):'';
     if(excerpt)card.append(el('p',excerpt,{class:'sm-draft-excerpt'}));
     if(d.revisionId){
-      const saved=d.revision,name=revisionName(saved),number=saved?.versionNumber;
-      const designation=number?'第 '+number+' 稿':'保存稿';
-      const read=btn(null,name,()=>showReader({kind:'revision',objectId:d.objectId,revisionId:d.revisionId}),{quiet:true,title:'回看'+designation+' · '+name});
+      const saved=d.revision,name=revisionName(saved),number=saved?.nameVersion>0&&saved.versionNumber;
+      const designation=number?'第 '+number+' 稿':'已留稿';
+      const read=btn(null,name,()=>showReader({kind:'revision',objectId:d.objectId,revisionId:d.revisionId}),{quiet:true,title:'回看'+d.name+' · '+name});
       read.classList.add('sm-card-version');
       const version=el('div',null,{class:'sm-version-link'});
       if(number&&name!==designation)version.append(el('small',designation));
       read.setAttribute('aria-label','回看'+d.name+' · '+name);
       version.append(read);card.append(version);
-    }else card.append(el('small',d.hasDraft?'工作草稿':'尚未留稿',{class:'sm-muted'}));
-    if(current)actions.append(btn(null,'接着写',dismiss,{primary:true}));
-    actions.append(btn(null,focus?'这篇稿的历程':'稿件历程',()=>showHistory(d.objectId,0,{allRoutes:false,push:true}),{quiet:true}));
+    }else card.append(el('small',d.hasDraft?'草稿':'还没留过稿',{class:'sm-muted'}));
+    const openDoc=btn(null,current?'接着写':'打开文稿',current?resumeWriting:()=>travel(positionFor(d,{directionId:null})),{primary:focus,quiet:!focus,title:(current?'接着写':'打开')+'「'+d.name+'」'});
+    openDoc.dataset.mapOpenDocument=d.objectId;actions.append(openDoc);
+    actions.append(btn(null,'历史版本',()=>showHistory(d.objectId,0,{allRoutes:false,push:true}),{quiet:true}));
     card.append(actions);return card;
   }
   function drawDocuments(groups,featured){
@@ -365,7 +368,7 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
       if(!rows.length)continue;
       const x=compact?pad+26:incoming?left:coverX+cover+gap;
       const y=compact?bottom+56:64+Math.min(60,(bandHeight-(rows.length*step-16))/2);
-      labels.push({name:incoming?'本稿引用':'引用本稿',x,y:y-29});
+      labels.push({name:incoming?'这篇参考了':'用到这篇的文稿',x,y:y-29});
       rows.forEach((d,i)=>positions.set(d.objectId,{x,y:y+i*step,w:compact?slip-26:slip,h:slipHeight}));
       if(compact)bottom=y+rows.length*step-16;
     }
@@ -374,7 +377,7 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
     for(const g of groups){
       const rest=g.documents.filter(d=>!positions.has(d.objectId));if(!rest.length)continue;
       bottom+=38;
-      labels.push({name:g.id==='project'?'同一故事的其他稿件':g.name,x:pad,y:bottom,shelf:true});
+      labels.push({name:g.id==='project'?'其他文稿':g.name,x:pad,y:bottom,shelf:true});
       bottom+=33;
       rest.forEach((d,i)=>positions.set(d.objectId,{x:pad+(i%columns)*(cell+16),y:bottom+Math.floor(i/columns)*step,w:cell,h:slipHeight}));
       bottom+=Math.ceil(rest.length/columns)*step-16;
@@ -404,32 +407,32 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
   function showOverview(){
     if(!route||!sameProject()||busy)return;captureScroll();epoch++;state.level='overview';reader=null;comparison=null;renderShell();
     const filters=el('div',null,{class:'sm-filters'}),search=el('input',null,{id:'studio-map-search',type:'search',placeholder:'查找文稿或分集…','aria-label':'查找文稿或分集'}),episodes=el('select',null,{id:'studio-map-episode','aria-label':'按分集查看'});search.value=state.query;
-    episodes.append(option('all','全部分集与公共资料'),option('project','只看公共资料与全片'));for(const e of view()?.listing.episodes??[])episodes.append(option(e.objectId,e.name));episodes.value=state.episodeId;
+    episodes.append(option('all','全部分集和共用文稿'),option('project','只看全片共用文稿'));for(const e of view()?.listing.episodes??[])episodes.append(option(e.objectId,e.name));episodes.value=state.episodeId;
     const intro=el('header',null,{class:'sm-map-intro'});
-    intro.append(el('span',state.routeId===activeRoute()?'当前故事':'查看故事',{class:'sm-kicker'}),el('h3',route.name));
+    intro.append(el('span',state.routeId===activeRoute()?'当前走向':'正在浏览',{class:'sm-kicker'}),el('h3',route.name));
     const searchField=el('label',null,{class:'sm-search-field'});searchField.append(icon('search'),search);
     filters.append(intro,searchField);if(view()?.listing.episodes?.length)filters.append(episodes);body.append(filters);
     const canvasArea=el('div',null,{class:'sm-canvas-area'});body.append(canvasArea);
     const paint=()=>{
       captureScroll();clearCanvas();canvasArea.replaceChildren();
       const grouped=groupCreationDocuments(route.documents,view()?.creationPlans??[]),{groups,process}=groupStoryDocuments(route.documents,view()?.listing.episodes??[],{query:state.query,episodeId:state.episodeId,processIds:grouped.process.map(d=>d.objectId)});
-      const shown=groups.flatMap(g=>g.documents),active=state.routeId===activeRoute(),id=active?view()?.position.objectId:state.objectId;
-      const featured=shown.find(d=>d.objectId===id)??shown.find(d=>d.purpose==='script')??shown[0];
+      const shown=groups.flatMap(g=>g.documents);
+      const featured=shown.find(d=>d.objectId===state.objectId)??shown.find(d=>d.purpose==='script')??shown[0];
       const original=body;body=canvasArea;
       if(!featured){
-        body.append(el('div',process.length?'匹配的稿件在下方“创作过程材料”中。':'没有找到匹配的文稿。可以换个名称，或清除筛选。',{class:'sm-empty'}));
+        body.append(el('div',process.length?'找到了，展开下方的「写作资料」就能看到。':'没找到文稿，试试别的名字或分集。',{class:'sm-empty'}));
       }else{
         drawDocuments(groups,featured);
         body.append(canvasControls());
       }
-      if(process.length){const details=el('details',null,{id:'studio-map-process',class:'sm-process'});details.open=state.processOpen;details.ontoggle=()=>{state.processOpen=details.open;remember();};details.append(el('summary','创作过程材料 · '+process.length));const list=el('div',null,{class:'sm-process-grid'});for(const d of process){const row=el('div',null,{class:'sm-process-row'});row.append(el('strong',d.name),btn(null,'查看历程',()=>showHistory(d.objectId,0,{allRoutes:false,push:true}),{quiet:true}));list.append(row);}details.append(list);body.append(details);}
+      if(process.length){const details=el('details',null,{id:'studio-map-process',class:'sm-process'});details.open=state.processOpen;details.ontoggle=()=>{state.processOpen=details.open;remember();};details.append(el('summary','写作资料 · '+process.length));const list=el('div',null,{class:'sm-process-grid'});for(const d of process){const row=el('div',null,{class:'sm-process-row'});row.append(el('strong',d.name),btn(null,'历史版本',()=>showHistory(d.objectId,0,{allRoutes:false,push:true}),{quiet:true}));list.append(row);}details.append(list);body.append(details);}
       body=original;observeCanvas(paint);remember();
     };
     const resetFilter=()=>{if(viewport){viewport.scrollLeft=0;viewport.scrollTop=0;}state.canvas.overview.left=0;state.canvas.overview.top=0;paint();};
     search.oninput=()=>{state.query=search.value;resetFilter();};episodes.onchange=()=>{state.episodeId=episodes.value;resetFilter();};paint();finishRender();
   }
   async function showHistory(objectId,offset=0,{allRoutes=state.allRoutes,push=false}={}){
-    if(!objectId||!sameProject()||busy)return;if(push)pushLocation();captureScroll();state.allRoutes=allRoutes;state.level='history';state.objectId=objectId;state.offset=offset;state.readerRef=null;const ticket=++epoch;renderShell();loading('正在读取稿件历程…');
+    if(!objectId||!sameProject()||busy)return;if(push)pushLocation();captureScroll();state.allRoutes=allRoutes;state.level='history';state.objectId=objectId;state.offset=offset;state.readerRef=null;const ticket=++epoch;renderShell();loading('正在找以前的稿子…');
     try{
       let loaded=await invoke('readStoryHistory',{routeId:state.routeId,objectId,offset,limit:PAGE_SIZE});if(!valid(ticket))return;
       const page=storyHistoryPage(loaded.total,offset);if(page.offset!==offset){loaded=await invoke('readStoryHistory',{routeId:state.routeId,objectId,offset:page.offset,limit:PAGE_SIZE});if(!valid(ticket))return;state.offset=page.offset;}
@@ -441,18 +444,18 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
         history.partialRoutes=others.some(result=>result.status==='rejected');
       }
       reader=null;comparison=null;renderHistory();finishRender();
-      if(loaded.partialRoutes)setStatus('部分路线暂未读到，可以重新读取。',true);
+      if(loaded.partialRoutes)setStatus('有些故事走向还没加载好，可以刷新地图再试。',true);
     }catch(error){readError(error,()=>showHistory(objectId,offset),ticket);}
   }
   function renderHistory(){
     clearCanvas();body.replaceChildren();
     const d=doc(),head=el('header',null,{class:'sm-history-head'}),title=el('div',null,{class:'sm-map-intro'});
-    title.append(el('label','稿件历程',{class:'sm-kicker',for:'studio-map-document'}));
-    const picker=el('select',null,{id:'studio-map-document','aria-label':'查看哪篇文稿的历程',title:'切换文稿'});
+    title.append(el('label','历史版本',{class:'sm-kicker',for:'studio-map-document'}));
+    const picker=el('select',null,{id:'studio-map-document','aria-label':'查看哪篇文稿的历史版本',title:'切换文稿'});
     for(const item of route.documents.filter(item=>!item.trashed))picker.append(option(item.objectId,item.name));
     picker.value=state.objectId;picker.onchange=()=>showHistory(picker.value,0);
     title.append(picker);head.append(title);
-    if(routes.length>1)head.append(btn('history-scope',state.allRoutes?'只看这条故事':'查看所有故事',()=>showHistory(state.objectId,state.offset,{allRoutes:!state.allRoutes}),{quiet:true}));
+    if(routes.length>1)head.append(btn('history-scope',state.allRoutes?'只看这个走向':'看所有走向',()=>showHistory(state.objectId,state.offset,{allRoutes:!state.allRoutes}),{quiet:true}));
     body.append(head);
     const page=storyHistoryPage(history.total,state.offset);
     if(page.previous!==null||page.next!==null){
@@ -476,7 +479,7 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
     });
     const paths=[{name:route.name,head:d?.revisionId,routeId:route.routeId,branchId:d?.branchId},...otherPaths,
       ...directions.filter(direction=>direction.branchId!==d?.branchId).map(direction=>({...direction,head:direction.head??direction.sourceRevisionId})),
-      ...[...new Set(revisions.map(r=>r.branchId))].map(branchId=>({branchId,name:'以前写过的稿件',head:revisions.find(r=>r.branchId===branchId)?.revisionId}))];
+      ...[...new Set(revisions.map(r=>r.branchId))].map(branchId=>({branchId,name:'更早的稿子',head:revisions.find(r=>r.branchId===branchId)?.revisionId}))];
     const positions=new Map(),edges=[],lanes=[],depth=new Map();
     function column(revision){
       if(!depth.has(revision.revisionId))depth.set(revision.revisionId,Math.max(0,...(revision.parentRevisionIds??[]).filter(id=>byId.has(id)).map(id=>column(byId.get(id))+1)));
@@ -532,14 +535,14 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
       Object.assign(lane.style,{left:first.x+'px',top:(endpoint?first.y+first.h/2-16:first.y-33)+'px',maxWidth:first.w+'px'});
       lane.append(path.routeId&&!active?btn(null,path.name,()=>browseRoute(path.routeId),{quiet:true}):el('strong',path.name));world.append(lane);
       if(!draft)continue;
-      const writing=state.routeId===activeRoute()&&state.objectId===view()?.position.objectId&&path.branchId===view()?.position.directionId;
+      const writing=allowed()&&state.routeId===activeRoute()&&state.objectId===view()?.position.objectId&&path.branchId===view()?.position.directionId;
       const card=el('article',null,{class:'sm-draft-card'+(writing?' sm-current-draft':''),'data-map-object':state.objectId,'data-map-direction':path.branchId,'data-map-current':writing});
       placeNode(card,draftPos);
-      const tag=el('div',null,{class:'sm-card-meta'});tag.append(icon('edit'),el('span',writing?'正在写':'工作草稿'));card.append(tag);
+      const tag=el('div',null,{class:'sm-card-meta'});tag.append(icon('edit'),el('span',writing?'正在写':'草稿'));card.append(tag);
       const excerpt=writing?draftExcerpt(getDraft()?.text):'';
       if(excerpt)card.append(el('p',excerpt,{class:'sm-draft-excerpt'}));
       const actions=el('div',null,{class:'sm-card-actions'});card.append(actions);
-      if(writing)actions.append(btn(null,'返回写作',dismiss,{quiet:true}));
+      if(writing)actions.append(btn(null,'接着写',resumeWriting,{quiet:true}));
       else actions.append(btn(null,'查看完整草稿',()=>showReader({kind:'draft',objectId:state.objectId,branchId:path.branchId}),{quiet:true}));
       if(writing&&directions.find(item=>item.branchId===path.branchId)?.hasDraft)actions.append(btn(null,'查看完整草稿',()=>showReader({kind:'draft',objectId:state.objectId,branchId:path.branchId}),{quiet:true}));
       world.append(card);
@@ -548,12 +551,14 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
       const p=positions.get(r.revisionId);if(!p)continue;
       const card=el('article',null,{class:'sm-revision-card'+(selected.has(r.revisionId)?' sm-selected-revision':''),'data-map-revision':r.revisionId,'data-map-object':r.objectId,'data-map-current':r.revisionId===d?.revisionId});
       placeNode(card,p);if(solo)card.classList.add('sm-solo');
-      const detail=[r.versionNumber?'第 '+r.versionNumber+' 稿':'',r.author?.kind==='human'?'':'AI 来稿'].filter(Boolean).join(' · ');
-      card.append(el('small',detail),btn(null,revisionName(r),()=>showReader({kind:'revision',objectId:r.objectId,revisionId:r.revisionId}),{quiet:true}));
+      const name=revisionName(r),ordinal=r.versionNumber?'第 '+r.versionNumber+' 稿':'';
+      const detail=[r.nameVersion>0&&ordinal!==name?ordinal:'',r.nameVersion>0&&r.aiOrdinal?'助手来稿':'',r.revisionId===d?.revisionId?'当前稿':''].filter(Boolean).join(' · ');
+      if(detail)card.append(el('small',detail));
+      card.append(btn(null,name,()=>showReader({kind:'revision',objectId:r.objectId,revisionId:r.revisionId}),{quiet:true}));
       if(r.revisionId===d?.state?.selection)card.append(el('small','正式采用'));
       world.append(card);
     }
-    if(!revisions.length&&!focusedDraft)world.append(el('div','留一稿后，就能在这里查看稿件历程。',{class:'sm-empty'}));
+    if(!revisions.length&&!focusedDraft)world.append(el('div','还没有历史版本。写作时点「留一稿」，就能在这里找到它。',{class:'sm-empty'}));
     if(state.canvas.history.zoom===1&&viewport.clientWidth<width&&!compact)applyZoom(Math.max(.65,viewport.clientWidth/width));
     body.append(canvasControls());observeCanvas(renderHistory);
   }
@@ -567,29 +572,37 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
       }
       const loaded=await invoke('readStoryDocument',{routeId:state.routeId,objectId:ref.objectId,directionId:ref.branchId,revisionId:null}),direction=loaded.directions?.find(d=>d.branchId===ref.branchId),draft=direction?.draft??loaded.draft;
       if(!draft||typeof draft.text!=='string')throw Object.assign(Error('STORY_DRAFT_NOT_FOUND'),{code:'STORY_DRAFT_NOT_FOUND'});
-      return {kind:'draft',objectId:ref.objectId,branchId:ref.branchId,content:{text:draft.text},inputs:draft.inputs??[],baseRevisionId:draft.baseRevisionId??direction?.head??null,displayName:direction?.name??'保留的工作草稿',documentName:loaded.document?.name,draftVersion:draft.version};
+      return {kind:'draft',objectId:ref.objectId,branchId:ref.branchId,content:{text:draft.text},inputs:draft.inputs??[],baseRevisionId:draft.baseRevisionId??direction?.head??null,displayName:direction?.name??'以前的草稿',documentName:loaded.document?.name,draftVersion:draft.version};
     }
     const loaded=await invoke('readStoryRevision',{objectId:ref.objectId,revisionId:ref.revisionId}),r={...(loaded.revision??loaded),kind:'revision'};if(valid(ticket))cache.set(cacheKey,r);return r;
   }
   async function showReader(ref,rememberTrail=true){
-    if(!sameProject())return;if(rememberTrail)pushLocation();captureScroll();state.level='read';state.readerRef={...ref};const ticket=++epoch;renderShell();loading('正在读取准确稿件…');
+    if(!sameProject())return;
+    if(rememberTrail)pushLocation();
+    captureScroll();
+    const selected=routeDoc(ref.objectId);
+    if(selected&&!selected.trashed&&state.objectId!==ref.objectId){
+      state.objectId=ref.objectId;state.offset=0;
+    }
+    state.level='read';state.readerRef={...ref};
+    const ticket=++epoch;renderShell();loading('正在打开这稿…');
     try{const loaded=await fetchRef(ref);if(!valid(ticket))return;reader=loaded;comparison=null;renderReader();finishRender();}
     catch(error){readError(error,()=>showReader(ref,false),ticket);}
   }
-  function referenceLabel(ref){const selected=doc(ref.objectId),name=ref.documentName??ref.name??selected?.name??'来源文稿',r=cache.get(refKey(ref))??ref;return name+' · '+(r.displayName??r.versionName??(r.versionNumber?'第 '+r.versionNumber+' 稿':'当时的准确稿件'));}
+  function referenceLabel(ref){const selected=doc(ref.objectId),name=ref.documentName??ref.name??selected?.name??'来源文稿',r=cache.get(refKey(ref))??ref;return name+' · '+(r.displayName||r.versionName||r.versionNumber?revisionName(r):'当时用的那稿');}
   function referenceSection(value){
-    const section=el('section',null,{class:'sm-reference-section'});section.append(el('h4',value.kind==='draft'?'这份草稿的参考':'这稿当时的参考'));
-    const refs=refsOf(value);if(!refs.length)section.append(el('p','没有记录其他文稿的参考。',{class:'sm-muted'}));
-    for(const ref of refs){const item=el('div',null,{class:'sm-reference-item'}),selected=doc(ref.objectId),different=selected?.revisionId&&selected.revisionId!==ref.revisionId;item.append(btn(null,referenceLabel(ref),()=>showReader({kind:'revision',...exactRef(ref)}),{quiet:true}));if(different)item.append(el('small','历史参考 · 这条故事现在选的是另一稿'));else if(selected?.revisionId===ref.revisionId)item.append(el('small','也是这条故事目前选用的稿'));section.append(item);}return section;
+    const section=el('section',null,{class:'sm-reference-section'});section.append(el('h4','参考资料'));
+    const refs=refsOf(value);if(!refs.length)section.append(el('p','这稿没有引用其他文稿。',{class:'sm-muted'}));
+    for(const ref of refs){const item=el('div',null,{class:'sm-reference-item'}),selected=doc(ref.objectId),different=selected?.revisionId&&selected.revisionId!==ref.revisionId;item.append(btn(null,referenceLabel(ref),()=>showReader({kind:'revision',...exactRef(ref)}),{quiet:true}));if(different)item.append(el('small','写这稿时用的是旧版，现在已换稿'));else if(selected?.revisionId===ref.revisionId)item.append(el('small','现在还在用这稿'));section.append(item);}return section;
   }
   function readerActions(value){
     const row=el('div',null,{class:'sm-reader-actions'}),selected=routeDoc(value.objectId),writable=selected&&!selected.trashed&&allowed();
-    if(value.kind==='draft')row.append(btn('resume-direction','接着这份草稿写',()=>resumeForm(value),{primary:true,disabled:!writable,mutation:true}));
-    else row.append(btn('continue','另写一稿 / 用这份继续写',()=>continueForm(value),{primary:true,disabled:!writable,mutation:true}));
+    if(value.kind==='draft')row.append(btn('resume-direction','接着写草稿',()=>resumeForm(value),{primary:true,disabled:!writable,mutation:true}));
+    else row.append(btn('continue','从这稿另写',()=>continueForm(value),{primary:true,disabled:!writable,mutation:true}));
     row.append(btn('compare','比较两稿',()=>beginCompare(value)));
-    if(value.kind!=='draft'&&onReference)row.append(btn('reference','写作时并排参考',()=>external(onReference,{objectId:value.objectId,revisionId:value.revisionId})));
-        if(value.kind!=='draft'&&onReview&&selected&&!selected.trashed)row.append(btn('review','审阅这份准确稿件',()=>reviewForm(value,selected),{mutation:true,disabled:!canReview()}));
-    if(value.kind!=='draft')row.append(btn('rename-version','改版本名',()=>nameForm('revision',value),{quiet:true,disabled:!allowed(),mutation:true}));return row;
+    if(value.kind!=='draft'&&onReference&&view()?.document)row.append(btn('reference','放在旁边参考',()=>external(onReference,{objectId:value.objectId,revisionId:value.revisionId})));
+    if(value.kind!=='draft'&&onReview&&selected&&!selected.trashed)row.append(btn('review','审阅这稿',()=>reviewForm(value,selected),{mutation:true,disabled:!canReview()}));
+    if(value.kind!=='draft')row.append(btn('rename-version','给这稿改名',()=>nameForm('revision',value),{quiet:true,disabled:!allowed(),mutation:true}));return row;
   }
   function canReview(){
     return view()?.catalog.actions?.some(action=>['approveRevision','adoptRevision'].includes(action));
@@ -598,7 +611,7 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
     const {form,error}=openAction('审阅 · '+revisionName(value));
     const actions=view().catalog.actions;
     const baseline=el('input',null,{id:'studio-map-review-retain',type:'checkbox'});
-    const choice=el('label',null,{class:'sm-check'});choice.append(baseline,el('span','保留这稿当时的参考'));
+    const choice=el('label',null,{class:'sm-check'});choice.append(baseline,el('span','沿用这稿当时的参考资料'));
     form.append(choice);
     const row=el('div',null,{class:'sm-form-actions'});
     for(const [action,label]of [['rejectRevision','暂不使用'],['approveRevision','批准这稿'],['adoptRevision','正式采用']]){
@@ -618,75 +631,88 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
     row.append(btn('review-cancel','取消',closeAction,{quiet:true}));form.append(row,error);
   }
   function renderReader(){
-    body.replaceChildren();body.append(btn('back',trail.at(-1)?.level==='history'?'← 返回稿件历程':'← 返回地图',back,{quiet:true}));const current=doc(reader.objectId)?.revisionId===reader.revisionId&&reader.kind!=='draft',head=heading(revisionName(reader),documentName(reader.objectId)+' · '+(reader.kind==='draft'?'工作草稿，只读回看':'保存版本，只读回看'));head.append(pill(current?'这条故事目前选用':'历史稿件',current));body.append(head,readerActions(reader));
-    const layout=el('div',null,{class:'sm-reader-layout'}),main=el('div'),text=el('article',null,{id:'studio-map-reader',class:'sm-prose markdown-body','data-object-id':reader.objectId,'data-revision-id':reader.revisionId??'','data-direction-id':reader.branchId??''});prose(text,reader.content?.text);main.append(text);const aside=el('aside',null,{class:'sm-reader-aside'});aside.append(referenceSection(reader));
-    const parents=reader.kind==='draft'?[reader.baseRevisionId].filter(Boolean):reader.parentRevisionIds??[];if(parents.length){const source=el('section');source.append(el('h4','从这里写过来'));for(const id of parents){const r=history?.revisions?.find(r=>r.revisionId===id)??cache.get(refKey({objectId:reader.objectId,revisionId:id}));source.append(btn(null,r?revisionName(r):'打开准确前稿',()=>showReader({kind:'revision',objectId:reader.objectId,revisionId:id}),{quiet:true}));}aside.append(source);}
-    layout.append(main,aside);body.append(layout);
+    const previous=({history:'历史版本',read:'刚才那稿',compare:'两稿对比'})[trail.at(-1)?.level]??'全部文稿';
+    const draft=reader.kind==='draft',current=!draft&&Boolean(reader.revisionId)&&routeDoc(reader.objectId)?.revisionId===reader.revisionId;
+    const head=heading(documentName(reader.objectId),(draft?'草稿':revisionName(reader))+' · 只读预览');
+    if(!draft)head.append(pill(current?'当前稿':'历史版本',current));
+    body.replaceChildren(btn('back','← 返回'+previous,back,{quiet:true}),head,readerActions(reader));
+    const layout=el('div',null,{class:'sm-reader-layout'}),main=el('div'),text=el('article',null,{id:'studio-map-reader',class:'sm-prose markdown-body','data-object-id':reader.objectId,'data-revision-id':reader.revisionId??'','data-direction-id':reader.branchId??''});prose(text,reader.content?.text);main.append(text);const aside=el('aside',null,{class:'sm-reader-aside'});if(refsOf(reader).length)aside.append(referenceSection(reader));
+    const parents=reader.kind==='draft'?[reader.baseRevisionId].filter(Boolean):reader.parentRevisionIds??[];if(parents.length){const source=el('section');source.append(el('h4','这稿改自'));for(const id of parents){const r=history?.revisions?.find(r=>r.revisionId===id)??cache.get(refKey({objectId:reader.objectId,revisionId:id}));source.append(btn(null,r?revisionName(r):'查看上一稿',()=>showReader({kind:'revision',objectId:reader.objectId,revisionId:id}),{quiet:true}));}aside.append(source);}
+    layout.append(main);if(aside.children.length)layout.append(aside);body.append(layout);
   }
   async function ensureHistory(objectId,ticket){if(history?.objectId===objectId||history?.revisions?.some(r=>r.objectId===objectId))return;const h=await invoke('readStoryHistory',{routeId:state.routeId,objectId,offset:state.objectId===objectId?state.offset:0,limit:PAGE_SIZE});if(valid(ticket))history={...h,objectId};}
   async function beginCompare(value){
     const ticket=epoch;try{await ensureHistory(value.objectId,ticket);if(!valid(ticket))return;const current={kind:value.kind,objectId:value.objectId,...(value.kind==='draft'?{branchId:value.branchId}:{revisionId:value.revisionId})},other=(history?.revisions??[]).find(r=>r.revisionId!==value.revisionId);
       if(other)return showCompare([{kind:'revision',objectId:value.objectId,revisionId:other.revisionId},current]);
       const draft=(history?.directions??[]).find(d=>d.hasDraft&&d.branchId!==value.branchId);if(draft)return showCompare([{kind:'draft',objectId:value.objectId,branchId:draft.branchId},current]);
-      setStatus('这篇文稿目前只有这一份可读稿件。有另一份保存稿或工作草稿后，就能并排比较。');
+      setStatus('目前只有这一稿。再留一稿或写一份草稿，就能比较了。');
     }catch(error){if(valid(ticket))setStatus(message(error,true),true);}
   }
   function compareChoices(objectId,selected){
     const choices=new Map();for(const r of history?.revisions??[])if(r.objectId===objectId)choices.set(refKey(r),{kind:'revision',objectId,revisionId:r.revisionId,label:revisionName(r)});
-    for(const d of history?.directions??[])if(d.hasDraft)choices.set(refKey({kind:'draft',objectId,branchId:d.branchId}),{kind:'draft',objectId,branchId:d.branchId,label:d.name+' · 工作草稿'});
+    for(const d of history?.directions??[])if(d.hasDraft)choices.set(refKey({kind:'draft',objectId,branchId:d.branchId}),{kind:'draft',objectId,branchId:d.branchId,label:d.name+' · 草稿'});
     for(const [i,r]of state.compareRefs.entries())if(r.objectId===objectId&&!choices.has(refKey(r)))choices.set(refKey(r),{...r,label:revisionName(comparison?.[i]??cache.get(refKey(r)))});
-    if(!choices.has(refKey(selected)))choices.set(refKey(selected),{...selected,label:'选中的准确稿件'});return [...choices.values()];
+    if(!choices.has(refKey(selected)))choices.set(refKey(selected),{...selected,label:'选中的稿子'});return [...choices.values()];
   }
   async function showCompare(refs,rememberTrail=true){
-    if(!sameProject())return;if(rememberTrail)pushLocation();captureScroll();state.level='compare';state.compareRefs=refs.map(r=>({...r}));if(state.objectId!==refs[1].objectId){state.objectId=refs[1].objectId;state.offset=0;}const ticket=++epoch;renderShell();loading('正在读取两份准确稿件…');
+    if(!sameProject())return;if(rememberTrail)pushLocation();captureScroll();state.level='compare';state.compareRefs=refs.map(r=>({...r}));if(state.objectId!==refs[1].objectId){state.objectId=refs[1].objectId;state.offset=0;}const ticket=++epoch;renderShell();loading('正在打开两稿…');
     try{const loaded=await Promise.all(refs.map(fetchRef));if(!valid(ticket))return;comparison=loaded;await ensureHistory(refs[1].objectId,ticket);if(!valid(ticket))return;renderCompare();finishRender();}
     catch(error){readError(error,()=>showCompare(refs,false),ticket);}
   }
   function renderCompare(){
-    body.replaceChildren();body.append(btn('back','← 返回阅读',back,{quiet:true}),heading('看看改了什么','并排比较准确全文；标记不同的文字，保留原稿。'));
-    const page=storyHistoryPage(history?.total??0,history?.offset??state.offset),paging=el('div',null,{class:'sm-pagination'});if(page.previous!==null||page.next!==null){paging.append(el('span',page.total?'可选保存稿 '+page.start+'—'+page.end+' / '+page.total:'可比较保留的工作草稿',{class:'sm-muted'}),btn('compare-page-previous','更新的稿',()=>loadComparePage(page.previous),{disabled:page.previous===null}),btn('compare-page-next','更早的稿',()=>loadComparePage(page.next),{disabled:page.next===null}));body.append(paging);}
+    body.replaceChildren();body.append(btn('back','← 返回正文',back,{quiet:true}),heading('看看改了什么','两稿不同的地方已标出，原文不会改变。'));
+    const page=storyHistoryPage(history?.total??0,history?.offset??state.offset),paging=el('div',null,{class:'sm-pagination'});if(page.previous!==null||page.next!==null){paging.append(el('span',page.total?'可选版本 '+page.start+'—'+page.end+' / '+page.total:'可对照以前的草稿',{class:'sm-muted'}),btn('compare-page-previous','较新的稿子',()=>loadComparePage(page.previous),{disabled:page.previous===null}),btn('compare-page-next','更早的稿子',()=>loadComparePage(page.next),{disabled:page.next===null}));body.append(paging);}
     const grid=el('div',null,{class:'sm-comparison'});
-    comparison.forEach((value,i)=>{const col=el('section',null,{class:'sm-compare-column'}),label=el('label',i?'正在看的这一稿':'拿这稿来对照',{for:'studio-map-compare-'+i}),select=el('select',null,{id:'studio-map-compare-'+i}),choices=compareChoices(value.objectId,state.compareRefs[i]);for(const r of choices)select.append(option(refKey(r),r.label));select.value=refKey(state.compareRefs[i]);select.onchange=()=>{const next=choices.find(r=>refKey(r)===select.value),refs=state.compareRefs.map(r=>({...r}));refs[i]=next.kind==='draft'?{kind:'draft',objectId:next.objectId,branchId:next.branchId}:{kind:'revision',objectId:next.objectId,revisionId:next.revisionId};showCompare(refs,false);};
+    comparison.forEach((value,i)=>{const col=el('section',null,{class:'sm-compare-column'}),label=el('label',i?'正在看的稿子':'对照稿',{for:'studio-map-compare-'+i}),select=el('select',null,{id:'studio-map-compare-'+i}),choices=compareChoices(value.objectId,state.compareRefs[i]);for(const r of choices)select.append(option(refKey(r),r.label));select.value=refKey(state.compareRefs[i]);select.onchange=()=>{const next=choices.find(r=>refKey(r)===select.value),refs=state.compareRefs.map(r=>({...r}));refs[i]=next.kind==='draft'?{kind:'draft',objectId:next.objectId,branchId:next.branchId}:{kind:'revision',objectId:next.objectId,revisionId:next.revisionId};showCompare(refs,false);};
       const text=el('article',null,{id:'studio-map-compare-text-'+i,class:'sm-prose sm-comparison-text markdown-body','data-object-id':value.objectId,'data-revision-id':value.revisionId??''});if(renderComparison)renderComparison(text,value.content?.text??'',comparison[1-i].content?.text??'');else prose(text,value.content?.text);col.append(label,select,text,referenceSection(value));if(i)col.append(readerActions(value));grid.append(col);});body.append(grid);
   }
   async function loadComparePage(offset){
-    if(offset===null||busy||!sameProject())return;const ticket=++epoch;loading('正在读取可比较的版本名称…');
+    if(offset===null||busy||!sameProject())return;const ticket=++epoch;loading('正在找可比较的稿子…');
     try{const loaded=await invoke('readStoryHistory',{routeId:state.routeId,objectId:state.compareRefs[1].objectId,offset,limit:PAGE_SIZE});if(!valid(ticket))return;history=loaded;state.offset=offset;renderCompare();finishRender();}
     catch(error){readError(error,()=>loadComparePage(offset),ticket);}
   }
   function formActions(form,error,label,submit){const actions=el('div',null,{class:'sm-form-actions'}),cancel=btn('action-cancel','取消',closeAction),confirm=btn('action-confirm',label,null,{primary:true});confirm.type='submit';actions.append(cancel,confirm);form.append(error,actions);form.onsubmit=async e=>{e.preventDefault();if(!busy)await submit();};return confirm;}
   function nameForm(kind,value=reader){
-    if(!allowed()||busy||reading||!route)return;const spec={fork:{title:'另开一条故事',label:'新故事的名字',initial:route.name+' · 另一种可能',submit:'创建故事',help:'从当前展示的保存稿开始。原故事的草稿留在原处；新故事可以选择自己的写法。'},route:{title:'给这条故事改名',label:'故事叫什么？',initial:route.name,submit:'保存名字',help:'名称改变，稿件、草稿和各条故事的选择都保留。'},revision:{title:'给这一稿改名',label:'版本名称',initial:revisionName(value),submit:'保存版本名',help:'只修改这份准确稿件的显示名称，正文、历史参考和已有审阅保持。'}}[kind];
+    if(!allowed()||busy||reading||!route)return;
+    const spec={
+      fork:{title:'试试新走向',label:'给新走向起个名字',initial:route.name+' · 另一种可能',submit:'创建新走向',help:'从「'+route.name+'」里选好的各篇文稿开始。还没留稿的修改留在原处，之后两边可以分开写。'},
+      route:{title:'给这个走向改名',label:'故事走向',initial:route.name,submit:'保存',help:'只改名字。文稿、草稿和每篇选用的版本都保留。'},
+      revision:{title:'给这稿改名',label:'稿名',initial:revisionName(value),submit:'保存',help:'只改名字。正文、参考资料和审阅结果都保留。'},
+    }[kind];
     if(!spec)return;
     const method={fork:'forkStoryRoute',route:'renameStoryRoute',revision:'renameRevision'}[kind],base=kind==='fork'?{routeId:state.routeId,expectedVersion:route.version,expectedToken:route.token}:kind==='route'?{routeId:state.routeId,expectedVersion:route.version}:{objectId:value.objectId,revisionId:value.revisionId,expectedNameVersion:value.nameVersion};
     const pending=client.get?.('request/'+operationKey(method,base)),{form,error}=openAction(spec.title),label=el('label',spec.label,{class:'sm-field',for:'studio-map-name'}),input=el('input',null,{id:'studio-map-name',name:'name',required:'',maxlength:'120',autocomplete:'off'});input.value=pending?.input.versionName??pending?.input.name??spec.initial??'';label.append(input);form.append(el('p',spec.help,{class:'sm-muted'}),label);
-    if(pending){input.disabled=true;form.append(el('p','上次操作的结果还待确认；再次保存会先核对同一次请求。',{class:'sm-form-note'}));}
+    if(pending){input.disabled=true;form.append(el('p','暂时没收到上次的结果。先核对，避免重复保存。',{class:'sm-form-note'}));}
     formActions(form,error,pending?'核对上次操作':spec.submit,async()=>{const name=input.value.trim();if(!name||Array.from(name).length>120||/\p{Cc}/u.test(name)){error.textContent='请填写 1 至 120 字的名称。';input.focus();return;}await mutation(method,{...base,[kind==='revision'?'versionName':'name']:name},async(result,frozen)=>{
-        if(kind==='fork'){notify('已创建「'+(result.name??frozen.name)+'」。可从作品菜单的项目文件选择这条故事。');await loadRoute(result.routeId,clean({level:'overview',objectId:state.objectId}));}
+        if(kind==='fork'){notify('已创建「'+(result.name??frozen.name)+'」。要切换到这个走向写作，可在「项目文件」里选择它。');await loadRoute(result.routeId,clean({level:'overview',objectId:state.objectId}));}
         else{if(kind==='revision')cache.delete(refKey(value));notify('名字已保存。');await refresh();}
       },error);});input.focus();input.select();
   }
   function continueForm(value){
-    const d=routeDoc(value.objectId);if(!d||d.trashed||!allowed()||busy||reading)return;const selectedRoute={routeId:state.routeId,name:route.name},base={routeId:state.routeId,objectId:value.objectId,revisionId:value.revisionId,expectedDocumentVersion:d.routeVersion,carryReferences:true},pending=client.get?.('request/'+operationKey('selectStoryRevision',base)),{form,error}=openAction('用这份继续写');
-    form.append(el('p','在「'+selectedRoute.name+'」中，从「'+revisionName(value)+'」另开一份写法。',{class:'sm-form-lead'}),el('p','原来的工作草稿和以前写过的稿件都保留；其他故事路线的选稿保持原样。',{class:'sm-muted'}));
-    const label=el('label',null,{class:'sm-check'}),check=el('input',null,{id:'studio-map-carry-references',type:'checkbox'});check.checked=pending?.input.carryReferences??true;check.disabled=Boolean(pending);label.append(check,el('span','带上旧参考'));form.append(label);
-    form.append(el('p','勾选会沿用这稿当时记录的准确参考。取消后，从这稿继续但不带旧参考，可在写作时重新选择材料。',{class:'sm-muted'}));
-    const refs=refsOf(value),references=el('div',null,{class:'sm-form-references'});references.append(el('h4','这稿当时的准确参考'));if(!refs.length)references.append(el('p','这稿没有记录其他文稿的参考。',{class:'sm-muted'}));
-    for(const ref of refs){const row=el('details',null,{class:'sm-inline-reference'}),summary=el('summary',referenceLabel(ref));row.append(summary);let loaded=false;row.ontoggle=async()=>{if(!row.open||loaded)return;loaded=true;row.querySelector('article')?.remove();const target=actionDialog,ticket=epoch,content=el('article','正在读取准确参考…',{class:'sm-prose'});row.append(content);try{const r=await fetchRef({kind:'revision',...exactRef(ref)});if(target!==actionDialog||!valid(ticket))return;prose(content,r.content?.text);}catch(error){if(target===actionDialog&&valid(ticket)){loaded=false;content.textContent=message(error,true);}}};references.append(row);}form.append(references);
-    formActions(form,error,pending?'核对上次操作':'用这份继续写',()=>mutation('selectStoryRevision',{...base,carryReferences:check.checked},async(result,frozen)=>{
-      notify('已另开写法，原来的草稿和其他故事选稿保留。');await enterSavedDirection(positionFor(d,{routeId:selectedRoute.routeId,directionId:result.branchId,revisionId:frozen.revisionId}));
+    const d=routeDoc(value.objectId);if(!d||d.trashed||!allowed()||busy||reading)return;const selectedRoute={routeId:state.routeId,name:route.name},base={routeId:state.routeId,objectId:value.objectId,revisionId:value.revisionId,expectedDocumentVersion:d.routeVersion,carryReferences:true},pending=client.get?.('request/'+operationKey('selectStoryRevision',base)),{form,error}=openAction('从这稿另写');
+    form.append(el('p','从「'+revisionName(value)+'」另起一稿，接下来在「'+selectedRoute.name+'」里写这一稿。',{class:'sm-form-lead'}),el('p','原稿和草稿都会保留，其他故事走向不受影响。',{class:'sm-muted'}));
+    const label=el('label',null,{class:'sm-check'}),check=el('input',null,{id:'studio-map-carry-references',type:'checkbox'});check.checked=pending?.input.carryReferences??true;check.disabled=Boolean(pending);label.append(check,el('span','沿用当时的参考资料'));
+    const refs=refsOf(value),references=el('div',null,{class:'sm-form-references'});
+    if(refs.length){
+      form.append(label,el('p','即使资料后来有修改，也会沿用当时的版本。取消勾选后，可以在写作时重新选。',{class:'sm-muted'}));
+      references.append(el('h4','这稿用过的参考资料'));
+      form.append(references);
+    }
+    for(const ref of refs){const row=el('details',null,{class:'sm-inline-reference'}),summary=el('summary',referenceLabel(ref));row.append(summary);let loaded=false;row.ontoggle=async()=>{if(!row.open||loaded)return;loaded=true;row.querySelector('article')?.remove();const target=actionDialog,ticket=epoch,content=el('article','正在打开参考资料…',{class:'sm-prose'});row.append(content);try{const r=await fetchRef({kind:'revision',...exactRef(ref)});if(target!==actionDialog||!valid(ticket))return;prose(content,r.content?.text);}catch(error){if(target===actionDialog&&valid(ticket)){loaded=false;content.textContent=message(error,true);}}};references.append(row);}
+    formActions(form,error,pending?'核对上次操作':'开始写',()=>mutation('selectStoryRevision',{...base,carryReferences:check.checked},async(result,frozen)=>{
+      notify('已另起一稿。原稿和草稿都还在。');await enterSavedDirection(positionFor(d,{routeId:selectedRoute.routeId,directionId:result.branchId,revisionId:frozen.revisionId}));
     },error));
   }
   function resumeForm(value){
-    const d=routeDoc(value.objectId);if(!d||d.trashed||!allowed()||busy||reading)return;const {form,error}=openAction('接着这份草稿写');form.append(el('p','继续「'+revisionName(value)+'」。这条故事当前的其他草稿仍会保留在稿件历程里。',{class:'sm-form-lead'}));const preview=el('article',null,{class:'sm-prose sm-form-preview'});prose(preview,value.content?.text);form.append(preview);
-    formActions(form,error,'接着这份草稿写',()=>mutation('resumeStoryDirection',{routeId:state.routeId,objectId:value.objectId,branchId:value.branchId,expectedDocumentVersion:d.routeVersion},async result=>enterSavedDirection(positionFor(d,{directionId:result.branchId,revisionId:null})),error));
+    const d=routeDoc(value.objectId);if(!d||d.trashed||!allowed()||busy||reading)return;const {form,error}=openAction('接着写草稿');form.append(el('p','接着写「'+documentName(value.objectId)+'」的这份草稿？其他草稿仍能在「历史版本」里找到。',{class:'sm-form-lead'}));const preview=el('article',null,{class:'sm-prose sm-form-preview'});prose(preview,value.content?.text);form.append(preview);
+    formActions(form,error,'接着写草稿',()=>mutation('resumeStoryDirection',{routeId:state.routeId,objectId:value.objectId,branchId:value.branchId,expectedDocumentVersion:d.routeVersion},async result=>enterSavedDirection(positionFor(d,{directionId:result.branchId,revisionId:null})),error));
   }
   async function enterSavedDirection(position){
     const target=dialog;let success=false;
     try{success=await navigate(position);}catch{/* The route mutation has already succeeded; do not offer a second write. */}
     if(dialog!==target)return;
     if(success===true){close();return;}
-    await refresh();setStatus('写作位置已保存，编辑器尚未打开。',true);status.append(btn('retry-writing','重试打开写作',()=>travel(position),{quiet:true}));
+    await refresh();setStatus('写作位置已保存，暂时没能打开正文。',true);status.append(btn('retry-writing','打开正文',()=>travel(position),{quiet:true}));
   }
   async function refresh(){
     if(!dialog)return;if(!sameProject()){close();return;}if(busy)return;origin=identity(view()?.position);const saved=clean(persisted());cache.clear();await loadRoute(state.routeId,saved);
@@ -705,5 +731,5 @@ export function createStudioMap({client,getView,notify=()=>{},guard=async()=>{},
     host.append(dialog);onOpen();renderShell();await loadRoute(state.routeId,clean(state));
     if(dialog&&!dialog.contains(document.activeElement))dialog.querySelector('#studio-map-title')?.focus({preventScroll:true});
   }
-  return {open,close,dismiss,refresh,destroy(){close({restoreFocus:false});destroyed=true;},get isOpen(){return Boolean(dialog);}};
+  return {open,close,dismiss,overview:browseOverview,refresh,destroy(){close({restoreFocus:false});destroyed=true;},get isOpen(){return Boolean(dialog);}};
 }

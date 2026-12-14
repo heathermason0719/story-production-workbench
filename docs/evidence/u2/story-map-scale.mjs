@@ -412,7 +412,12 @@ try {
   await pause(150);
 
   async function assertEditor(doc) {
-    assert.equal(await js("new URLSearchParams(location.search).get('revision')"), head(doc));
+    if(baseline)assert.equal(await js("new URLSearchParams(location.search).get('revision')"),head(doc));
+    else{
+      assert.equal(await js("new URLSearchParams(location.search).get('object')"),doc.objectId);
+      assert.equal(await js("new URLSearchParams(location.search).get('revision')"),null,'ordinary editing must follow the current draft');
+      assert.equal(await js("document.querySelector('.studio-version.active')?.dataset.revisionId"),head(doc));
+    }
     const expected = body(doc.index, revisionCount).trimEnd().split('\n\n').map(s => s.replace(/^# /, ''));
     assert.deepEqual(await js(`[...${editor}.querySelectorAll('h1,p')].map(node=>node.textContent)`), expected);
   }
@@ -509,8 +514,56 @@ try {
     function metadataOnly(requests) {
       assert.ok(requests.every(r => !r.payload.bodyMarkers.length), 'map metadata read returned stored story text');
     }
+    stage = 'film menu reads only the current episode script and the story';
+    const entered = await js('performance.now()');
+    const film = await observe('film', () => click('#studio-map-open'),
+      "document.querySelector('.film-home .film-trace p') && document.querySelector('.film-home .film-logline')?.textContent");
+    report.filmOpenMs = await js('performance.now()') - entered;
+    const contents = film.filter(r => r.method==='readStoryDocument');
+    assert.deepEqual(contents.map(r=>r.input.objectId).sort(),[docs[0].objectId,current.objectId].sort());
+    assert.deepEqual(contents.flatMap(r=>r.payload.bodyMarkers).sort(),[marker(0,revisionCount),marker(current.index,revisionCount)].sort());
+    metadataOnly(film.filter(r=>r.method!=='readStoryDocument'));
+    assert.equal(film.filter(r=>r.method==='readProductionState' && r.input.summary===true).length,1);
+    assert(!film.some(r=>r.method==='readStoryHistory'||r.method==='readStoryRevision'));
+    await snap('film');
+    await click('[data-film-tab="script"]');
+    await wait(`${scope('[data-film-manuscript]')}?.dataset.filmManuscript===${JSON.stringify(current.objectId)}`);
+    assert(await js(`${scope('[data-film-manuscript]')}.textContent.includes(${JSON.stringify(marker(current.index,revisionCount))})`));
+    await snap('film-script');
+    stage='look up episode 17 without leaving the current scene in episode 60';
+    assert.equal(await js("document.querySelectorAll('[data-film-browse]').length"),0);
+    assert.equal(await js("document.querySelector('[data-film-directory]')?.textContent"),'分集目录');
+    await click('[data-film-directory]');
+    await wait("document.querySelector('.film-directory[open] input')===document.activeElement");
+    await page.fill('.film-directory input','第17集');
+    const other=docs[82];
+    await wait("document.querySelectorAll('[data-film-browse]').length===5");
+    assert(await js("(()=>{const box=document.querySelector('.film-directory').getBoundingClientRect();return box.top>0 && Math.abs(innerWidth-box.left-box.right)<2 && box.bottom<innerHeight;})()"));
+    await snap('find-episode');
+    const lookup=await observe('episode',()=>click('[data-film-browse="'+other.objectId+'"]'),
+      `${scope('[data-film-manuscript]')}?.dataset.filmManuscript===${JSON.stringify(other.objectId)}`);
+    assert.deepEqual(lookup.map(r=>r.method),['readStoryDocument']);
+    assert.deepEqual(lookup[0].payload.bodyMarkers,[marker(other.index,revisionCount)]);
+    assert.equal(await js("document.querySelector('[data-film-tab=script] small').textContent"),'第17集');
+    stage='navigation follows the episode being viewed without replacing the script being written';
+    const fromPreview=await observe('mapFromPreview',()=>click('#studio-history-open'),
+      `${scope('#studio-map-body')}?.getAttribute('aria-busy')==='false' && ${scope('.sm-focus-card')}?.dataset.mapObject`);
+    assert.deepEqual(fromPreview.map(r=>r.method).sort(),['listStoryRoutes','readStoryRoute']);
+    metadataOnly(fromPreview);
+    assert.equal(await js(`${scope('.sm-focus-card')}.dataset.mapObject`),other.objectId);
+    await snap('map-at-episode-17');
+    await click('#studio-map-close');
+    await wait(`!${scope('#studio-film-map')}.hidden && ${scope('[data-film-manuscript]')}?.dataset.filmManuscript===${JSON.stringify(other.objectId)}`);
+    report.gates.mapFollowsBrowsedEpisodeWithoutSelectingIt=true;
+    await click('[data-film-tab="shots"]');
+    await wait(`${scope('[data-film-arrange]')}?.dataset.filmArrange===${JSON.stringify(other.objectId)}`);
+    await click('#studio-film-back');
+    await wait(`${scope('#studio-film-map')}.hidden && ${editor}===window.scaleEditor`);
+    await assertEditor(current);
+    report.gates.filmReadsOnlyStoryAndCurrentScriptAndRestoresEditor=true;
+    stage = 'archive and route browsing are metadata only';
     const loaded = `${scope('#studio-map-body')}?.getAttribute('aria-busy')==='false' && ${scope('[data-map-object="' + current.objectId + '"]')}`;
-    const open = await observe('open', () => click('#studio-map-open'), loaded);
+    const open = await observe('open', () => click('#studio-history-open'), loaded);
     assert.deepEqual(open.map(r => r.method).sort(), ['listStoryRoutes', 'readStoryRoute']);
     assert.equal(open.find(r => r.method === 'readStoryRoute')?.payload.documents, documentCount);
     metadataOnly(open);

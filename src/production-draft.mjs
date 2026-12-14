@@ -169,6 +169,36 @@ export function buildProductionDraft(sources,{title='制作方案'}={}){
  draft.diagnostics=inspectProductionDraft(sources,draft).issues;return draft;
 }
 
+// A framing instruction only modifies how an intact line is photographed.
+// This never gives the shot an adaptation range (which could suppress other
+// checks such as word-for-word speech, coverage, speaker or source order).
+const framingTerm=/^(?:(?:固定|手持|移动)?(?:大远景|远景|大全景|全景|中全景|中景|中近景|近景|大特写|特写|空镜|长镜头)|固定机位|固定镜头|仰拍|俯拍|平拍|跟拍|俯视|平视|仰视|(?:缓慢|慢慢|快速)?(?:推近|拉远|推进|后拉|摇镜|移镜|跟移|横移|升镜|降镜))$/u;
+function framed(description,action){
+ if(!action)return false;
+ if(action.startsWith('△')&&description.startsWith('△')){
+  action=action.slice(1).trimStart();description=description.slice(1).trimStart();
+ }
+ if(!action||!description.endsWith(action))return false;
+ const lead=description.slice(0,-action.length).trim();
+ if(lead.length>48||!/[。，：、,:.]$/u.test(lead))return false;
+ const terms=lead.slice(0,-1).split(/[。，：、,:.]/u);
+ return terms.length<=4&&terms.every(term=>framingTerm.test(term.trim()));
+}
+function preservesAction(source,shot,lines,options){
+ const raw=slice(source,shot.start,shot.end).trim();
+ if(shot.description===raw)return true;
+ const action=shotDescriptionWithoutSound(source,shot,lines);
+ return shot.description===action||Boolean(options?.allowCameraDirections&&
+   (framed(shot.description,raw)||framed(shot.description,action)));
+}
+export function unchangedShotActions(sources,options){
+ const byKey=new Map(sources.map(s=>[s.key,{source:s,lines:linesOf(s,options)}]));
+ return shot=>{
+  const item=byKey.get(shot.sourceKey);
+  return Boolean(item&&bounded(shot.description)&&exactRange(shot,item.source)&&preservesAction(item.source,shot,item.lines,options));
+ };
+}
+
 /** The inspector derives expected content from sources, never from saved diagnostics. */
 export function inspectProductionDraft(sources,draft,options){
  const issues=sourceProblems(sources),coverage={sources:[],shots:0,cues:0,requirements:0};
@@ -206,7 +236,7 @@ export function inspectProductionDraft(sources,draft,options){
   validShots.push(shot);
   if(!scene||scene.sourceKey!==source.key||!within(shot,scene))add('SHOT_SCENE_MISMATCH','镜头与所属场次的原文范围不一致。',source.key,shot.start,shot.end,{shotKey:shot.key});
   if(!bounded(shot.description))add('SHOT_DESCRIPTION_REQUIRED','请保留镜头的画面与动作描述。',source.key,shot.start,shot.end,{shotKey:shot.key});
-  else if(shot.description!==slice(source,shot.start,shot.end).trim()&&shot.description!==shotDescriptionWithoutSound(source,shot,lineMap.get(source.key))&&!adapted(source.key,shot))add('ADAPTATION_REASON_REQUIRED','画面描述与原文不同，请说明这处改编的理由。',source.key,shot.start,shot.end,{shotKey:shot.key});
+  else if(!preservesAction(source,shot,lineMap.get(source.key),options)&&!adapted(source.key,shot))add('ADAPTATION_REASON_REQUIRED','画面描述与原文不同，请说明这处改编的理由。',source.key,shot.start,shot.end,{shotKey:shot.key});
   if(validateKeys(shot.entityKeys,'镜头'))for(const key of shot.entityKeys){const entity=entityMap.get(key);if(!entity)add('ENTITY_REFERENCE_MISSING','镜头引用的人物或地点尚未登记。',source.key,shot.start,shot.end,{shotKey:shot.key});else {usedEntities.add(key);if(entity.sourceKey!==source.key&&!entity.reference)add('ENTITY_MAPPING_REQUIRED','跨稿使用人物或地点时，请明确对应的已有身份。',source.key,shot.start,shot.end,{shotKey:shot.key});}}
   for(const cue of shot.cues){
    if(!plain(cue)||!identifier(cue.key)||cueKeys.has(cue.key)||!cueKinds.has(cue.kind)||!bounded(cue.instruction)){add('INVALID_CUE','镜头的声音需求不完整或重复。',source.key,shot.start,shot.end,{shotKey:shot.key});continue;}cueKeys.add(cue.key);allCues.push({cue,shot,source});

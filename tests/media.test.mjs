@@ -15,14 +15,21 @@ test('image batch pins adopted requirements; PNG candidates, preview, approval, 
  const s=await mediaFixture(t),id=s.batch.targets[0].objectId;
  assert.deepEqual(s.core.execute(s.batchCommand),s.batch);
  assert.equal(s.query('imageTarget',{objectId:id}).state.selection,null);
- const one=s.prepare(),a=await s.run(one.workId);assert.equal(a.received.status,'succeeded');
+ // Two explicit images: the procedural RGB pattern repeats every 256 seeds,
+ // so two independent random request IDs can legitimately yield identical bytes.
+ const take=seed=>fakeImageProvider(join(s.root,'fake-ledger.sqlite'),{fixtureSeed:seed});
+ const one=s.prepare(),a=await s.run(one.workId,s.policy,take(28));assert.equal(a.received.status,'succeeded');
  const first=s.query('imageTarget',{objectId:id}).candidates[0];assert.equal(first.revisionId,a.received.revisionId);
  const m=JSON.parse(first.output.text),bytes=Buffer.from(s.query('imageBytes',{attemptId:m.requestId}).base64,'base64');assert.equal(hash(bytes),m.contentHash);assert.deepEqual(inspectPNG(bytes),{mimeType:'image/png',width:32,height:32,byteLength:bytes.length});
+ assert.deepEqual(bytes,syntheticPNG(32,32,28));
  assert.equal(s.query('imageTarget',{objectId:id}).state.selection,null);
  s.core.execute(s.command('previewRevision',{branchId:s.branch,objectId:id,revisionId:first.revisionId}));assert.equal(s.query('imageTarget',{objectId:id}).state.selection,null);
  await s.adopt(id,first.revisionId);
- const p=await s.authorize([id]),redo=s.prepare(id,p),b=await s.run(redo.workId,p);assert.equal(b.received.status,'succeeded');
+ const p=await s.authorize([id]),redo=s.prepare(id,p),b=await s.run(redo.workId,p,take(29));assert.equal(b.received.status,'succeeded');
  const view=s.query('imageTarget',{objectId:id});assert.equal(view.candidates.length,2);assert.equal(view.state.selection,first.revisionId);assert.notEqual(view.receipts[0].contentHash,view.receipts[1].contentHash);
+ const redoReceipt=JSON.parse(view.candidates.find(c=>c.revisionId===b.received.revisionId).output.text);
+ assert.notEqual(redoReceipt.requestId,m.requestId);
+ assert.deepEqual(Buffer.from(s.query('imageBytes',{attemptId:redoReceipt.requestId}).base64,'base64'),syntheticPNG(32,32,29));
  assert.equal(s.query('imageTarget',{objectId:s.batch.targets[1].objectId}).candidates.length,0);
  assert.equal(s.adapter.ledger().length,2);assert.ok(s.adapter.ledger().every(x=>x.submissions===1));
  const reopened=new Core(s.root);assert.deepEqual(reopened.query({projectId:s.projectId,type:'imageTarget',objectId:id}),view);

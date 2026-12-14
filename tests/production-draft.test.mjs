@@ -198,3 +198,31 @@ test('a sound-only scene does not borrow a picture from a different scene',()=>{
  assert.deepEqual(d.shots.map(x=>x.description),['△许宁开门。']);
  assert.ok(codes([s],d).includes('SOUND_OCCURRENCE_MISSING'));
 });
+
+test('a camera note can frame an intact action without excusing any changed words, cues or order',()=>{
+ const s=source('第一场 内景·理发店 夜\n△镜子里，空椅子高了一截。🌒\n音效：一声轻响。\n她关了灯。\n小林：别忘了我。');
+ const d=buildProductionDraft([s]),shot=d.shots[0],action=shot.description;
+ const review=()=>inspectProductionDraft([s],d,{allowCameraDirections:true});
+ for(const framing of ['固定全景。','固定机位，特写。','近景：','俯拍，缓慢推近。\n']){
+  shot.description=framing+action;
+  assert.equal(review().ok,true,framing);
+  assert.ok(codes([s],d).includes('ADAPTATION_REASON_REQUIRED'),'historical validation stays strict');
+ }
+ shot.description='△固定全景。'+action.slice(1);
+ assert.equal(review().ok,true);
+ for(const description of ['固定全景。'+action.replace('空椅子','新椅子'),'她离开。'+action,'固定全景。'+action.slice(0,-2),'固定全景。']){
+  shot.description=description;
+  assert.ok(review().issues.some(i=>i.code==='ADAPTATION_REASON_REQUIRED'),description);
+ }
+ shot.description='固定全景。'+action;
+ const last=d.shots.at(-1),cue=last.cues[0];
+ cue.text='改台词';
+ assert.ok(review().issues.some(i=>i.code==='CUE_TEXT_MISMATCH'));
+ last.cues=[];
+ assert.ok(review().issues.some(i=>i.code==='DIALOGUE_OCCURRENCE_MISSING'));
+ shot.cues=[];
+ assert.ok(review().issues.some(i=>i.code==='SOUND_OCCURRENCE_MISSING'));
+ d.shots.reverse();
+ assert.ok(review().issues.some(i=>i.code==='SOURCE_ORDER_CHANGED'));
+ assert.deepEqual(d.adaptations,[]);
+});

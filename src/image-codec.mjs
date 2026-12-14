@@ -10,7 +10,8 @@ export function crc32(bytes) {
 // Deliberately narrow first receiver: non-interlaced, 8-bit RGB/RGBA PNG.
 // Every chunk, compressed stream, scanline and filter is checked; a signature
 // or a vendor MIME declaration alone never constitutes readable media.
-export function inspectPNG(bytes,{maxBytes=16*1024*1024,maxPixels=4096*4096}={}) {
+export function inspectPNG(bytes,options) { return decodePNG(bytes,options).metadata; }
+function decodePNG(bytes,{maxBytes=16*1024*1024,maxPixels=4096*4096}={}) {
   if(!Buffer.isBuffer(bytes)||bytes.length>maxBytes||!bytes.subarray(0,8).equals(signature))fail('INVALID_IMAGE_BYTES');
   let offset=8,header=null,ended=false,dataEnded=false;const parts=[];
   while(offset<bytes.length){
@@ -50,12 +51,27 @@ export function inspectPNG(bytes,{maxBytes=16*1024*1024,maxPixels=4096*4096}={})
       pixels[y*stride+x]=(decoded[y*(stride+1)+1+x]+[0,a,b,Math.floor((a+b)/2),paeth][filter])&255;
     }
   }
-  return {mimeType:'image/png',byteLength:bytes.length,width,height};
+  return {metadata:{mimeType:'image/png',byteLength:bytes.length,width,height},pixels,channels};
 }
-export function syntheticPNG(width=32,height=32,seed=0){
+function rgbPNG(width,height,raw){
   const chunk=(type,body)=>{const b=Buffer.alloc(body.length+12);b.writeUInt32BE(body.length);b.write(type,4);body.copy(b,8);b.writeUInt32BE(crc32(b.subarray(4,-4)),b.length-4);return b;};
   const h=Buffer.alloc(13);h.writeUInt32BE(width);h.writeUInt32BE(height,4);h[8]=8;h[9]=2;
+  return Buffer.concat([signature,chunk('IHDR',h),chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]);
+}
+// Some platforms produce an alpha channel for opaque photos as well. Strip
+// it at the Wan boundary, compositing translucent pixels on white.
+export function opaquePNG(bytes){
+  if(bytes[25]===2)return bytes;
+  const {metadata:{width,height},pixels}=decodePNG(bytes);
+  const raw=Buffer.alloc((width*3+1)*height);
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const i=(y*width+x)*4,alpha=pixels[i+3],dest=(y*(width*3+1))+1+x*3;
+    for(let c=0;c<3;c++)raw[dest+c]=Math.round(pixels[i+c]*alpha/255+255-alpha);
+  }
+  return rgbPNG(width,height,raw);
+}
+export function syntheticPNG(width=32,height=32,seed=0){
   const raw=Buffer.alloc((width*3+1)*height);
   for(let y=0;y<height;y++)for(let x=0;x<width;x++){const i=y*(width*3+1)+1+x*3;raw[i]=(x*7+seed*53)&255;raw[i+1]=(y*9+seed*37)&255;raw[i+2]=(x+y+seed*71)&255;}
-  return Buffer.concat([signature,chunk('IHDR',h),chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]);
+  return rgbPNG(width,height,raw);
 }

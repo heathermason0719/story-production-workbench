@@ -1,14 +1,17 @@
+import {providerImages} from './shot-visual.mjs';
 import { canonical,hash,fail } from './contracts.mjs';
 import { prepareVideoSubmission,videoExecutor } from './video-runner.mjs';
-import { inspectVideo } from './video-codec.mjs';
-import { wanConfig,bailianOrigin,safeIdentity,protocolFacts } from './bailian-contract.mjs';
+import { inspectConfiguredVideo } from './video-codec.mjs';
+import { wanConfig,validateBailianConfig,bailianOrigin,safeIdentity,protocolFacts } from './bailian-contract.mjs';
 import { bailianHTTP } from './bailian-transport.mjs';
 
 const outcome=(status,diagnostic)=>({status,diagnostic,output:null,usage:null});
-export function bailianWanAdapter({workspaceId,getApiKey,allowNetwork=false,transport,timeoutMs=30000,onArtifact=()=>{}}={}){
+export function bailianWanAdapter({workspaceId,config=wanConfig(workspaceId),getApiKey,allowNetwork=false,transport,timeoutMs=30000,onArtifact=()=>{}}={}){
  if(!transport&&!allowNetwork)fail('REAL_BAILIAN_AUTHORIZATION_REQUIRED');
  if(typeof getApiKey!=='function')fail('BAILIAN_CREDENTIAL_HOST_REQUIRED');
- const config=wanConfig(workspaceId),origin=bailianOrigin(config.service),executor=videoExecutor(config),send=transport??bailianHTTP,used=new Set();
+ validateBailianConfig(config,'video');
+ if(config.service.workspaceId!==workspaceId)fail('INVALID_BAILIAN_CONFIG');
+ const origin=bailianOrigin(config.service),executor=videoExecutor(config),send=transport??bailianHTTP,used=new Set();
  const emit=(onEvent,data)=>onEvent({bailian:{path:'wan',...data}});
  const headers=()=>{const key=getApiKey();if(typeof key!=='string'||!key.trim()||/[\r\n]/.test(key))fail('BAILIAN_CREDENTIAL_UNAVAILABLE');return {Authorization:'Bearer '+key,'Content-Type':'application/json'};};
  function facts(r,onEvent,stage){
@@ -18,14 +21,15 @@ export function bailianWanAdapter({workspaceId,getApiKey,allowNetwork=false,tran
  }
  async function json(request,onEvent){const r=await send({...request,maxBytes:65536});emit(onEvent,{stage:'http',httpStatus:r.status});if(r.bytes.length>65536)fail('BAILIAN_RESPONSE_LIMIT');if(r.status!==200){try{facts(JSON.parse(r.bytes.toString('utf8')),onEvent,'http-error');}catch{}return {failure:outcome(r.status>=400&&r.status<500?'failed':'unknown','BAILIAN_HTTP_'+r.status)};}return {data:JSON.parse(r.bytes.toString('utf8'))};}
  function result(submission,remoteId,bytes){
-  const actual=inspectVideo(bytes,{maxBytes:config.maxBytes});
+  const actual=inspectConfiguredVideo(bytes,config);
   const m={schema:'video-result/v1',requestHash:submission.requestHash,requestId:submission.requestId,remoteId,contentHash:hash(bytes),...actual,provider:executor.id,model:executor.model,adapterVersion:executor.version};
-  return {status:'succeeded',output:{schema:'text/v1',text:canonical(m)},bytes,usage:null,provenance:{executorId:executor.id,adapterVersion:'1',cliVersion:'1',model:executor.model,sessionId:remoteId}};
+  return {status:'succeeded',output:{schema:'text/v1',text:canonical(m)},bytes,usage:null,provenance:{executorId:executor.id,adapterVersion:executor.version,cliVersion:executor.version,model:executor.model,sessionId:remoteId}};
  }
  return {capabilities:{submit:true,query:true,cancel:'local-only',idempotency:'no-remote-guarantee',amount:null},
   prepare(input){const submission=prepareVideoSubmission(input,executor);if(canonical(submission.request.config)!==canonical(config))fail('MEDIA_EXECUTOR_MISMATCH');
-   const prompt=submission.request.requirement.description;if(typeof prompt!=='string'||!prompt.trim()||[...prompt].length>20000)fail('BAILIAN_PROMPT_LIMIT');
-   return {submission,body:{model:config.model,input:{prompt},parameters:{...config.parameters}}};
+   const media=providerImages(input,submission,'video');
+   const prompt=submission.request.visual?.prompt??submission.request.requirement.description;if(typeof prompt!=='string'||!prompt.trim()||[...prompt].length>20000)fail('BAILIAN_PROMPT_LIMIT');
+   return {submission,body:{model:config.model,input:{prompt,...(media.length?{media}:{})},parameters:{...config.parameters}}};
   },
   launch({submission,body},{onEvent=()=>{}}={}){
    if(used.has(submission.requestId))fail('BAILIAN_DUPLICATE_SUBMISSION');used.add(submission.requestId);

@@ -1,3 +1,4 @@
+import {shotSubmission} from './shot-visual.mjs';
 import {validateOpenAIImageConfig} from './openai-image-config.mjs';
 import {validateImageProviderConfig,validateImageDimensions} from './image-provider-config.mjs';
 import {validateMediaInputMode,mediaInputFor,requireMediaInputs,mediaReviewInputStatus} from './media-input.mjs';
@@ -53,7 +54,7 @@ export function executeMedia(db,c,author,save){
   return {batchId:c.commandId,targets,expectedCalls:targets.length,executionPermission:'none'};
 }
 export function validateImageBinding(db,b,policy,s){const row=registered(db,b.documentId);if(!row)return;return validateGeneratedBinding(db,b,policy,s,{row,responsibility:'image',currentInputs});}
-export function imageSubmission(db,b){const r=registered(db,b.documentId);return r?{request:JSON.parse(r.request),requestHash:r.request_hash}:null;}
+export function imageSubmission(db,b){const r=registered(db,b.documentId);return shotSubmission(db,r);}
 function manifestValue(output){let m;try{m=JSON.parse(output.text);}catch{fail('INVALID_MEDIA_MANIFEST');}exact(m,['schema','requestHash','requestId','remoteId','contentHash','mimeType','byteLength','width','height','provider','model','adapterVersion']);if(m.schema!=='image-result/v1'||m.mimeType!=='image/png')fail('INVALID_MEDIA_MANIFEST');id(m.requestId);if(typeof m.remoteId!=='string'||!/^[a-zA-Z0-9._-]{1,160}$/.test(m.remoteId))fail('INVALID_MEDIA_MANIFEST');digest(m.contentHash);digest(m.requestHash);return m;}
 export function receiveImage(db,c,host,request){const target=registered(db,request.binding.documentId);if(!target)fail('MEDIA_NOT_FOUND');return receiveGeneratedMedia(db,c,host,{target,receiptTable:'media_receipts',reconcileCommand:'reconcileImageSubmission',manifestValue,inspect:(bytes,config)=>inspectPNG(bytes,{maxBytes:config.maxBytes}),validateRequested:(m,r)=>validateImageDimensions(m,r.config)});}
 export function validateImageRevision(db,p,actor){const target=registered(db,p.objectId);if(!target)return;return validateGeneratedRevision(db,p,actor,{target,receiptTable:'media_receipts',toolId:'image-production',manifestValue,inspect:(bytes,config)=>inspectPNG(bytes,{maxBytes:config.maxBytes})});}

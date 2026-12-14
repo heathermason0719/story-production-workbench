@@ -5,7 +5,7 @@ import { audioPlacement } from './audio-basis.mjs';
 import { finalizeQwenWav } from './qwen-wav.mjs';
 import { safeIdentity } from './bailian-contract.mjs';
 import { bailianHTTP } from './bailian-transport.mjs';
-import { qwenSpeechConfig,validateQwenSpeechConfig,qwenSpeechEndpoint,qwenSpeechBody,qwenAudioDownload } from './qwen-speech-contract.mjs';
+import { validateQwenSpeechText,qwenSpeechConfig,validateQwenSpeechConfig,qwenSpeechEndpoint,qwenSpeechBody,qwenAudioDownload } from './qwen-speech-contract.mjs';
 const outcome=(status,diagnostic)=>({status,diagnostic,output:null,usage:null});
 export function bailianQwenSpeech({workspaceId,config:supplied,getApiKey,allowNetwork=false,transport,timeoutMs=60000,onArtifact=()=>{}}={}){
  if(!transport&&!allowNetwork)fail('REAL_BAILIAN_AUTHORIZATION_REQUIRED');if(typeof getApiKey!=='function')fail('BAILIAN_CREDENTIAL_HOST_REQUIRED');
@@ -13,7 +13,7 @@ export function bailianQwenSpeech({workspaceId,config:supplied,getApiKey,allowNe
  const executor=audioExecutor(config),send=transport??bailianHTTP,used=new Set();
  return {capabilities:{submit:true,query:false,cancel:'local-only',retry:false,amount:null},
   prepare(input){const submission=prepareAudioSubmission(input,executor);if(canonical(submission.request.config)!==canonical(config))fail('MEDIA_EXECUTOR_MISMATCH');const text=submission.request.cue.source.text;
-   if(typeof text!=='string'||!text.trim()||[...text].length>500||/[<>\[\]\\\u0000-\u001f]/u.test(text))fail('BAILIAN_SPEECH_TEXT_LIMIT');return {submission,body:qwenSpeechBody(config,text)};
+   validateQwenSpeechText(text);return {submission,body:qwenSpeechBody(config,text)};
   },
   launch({submission,body},{onEvent=()=>{}}={}){
    if(used.has(submission.requestId))fail('BAILIAN_DUPLICATE_SUBMISSION');used.add(submission.requestId);

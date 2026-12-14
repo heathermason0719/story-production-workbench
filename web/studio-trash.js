@@ -1,6 +1,6 @@
 const el=(tag,text,attrs={})=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;for(const [k,v]of Object.entries(attrs))e.setAttribute(k,v);return e;};
 const button=(id,text,fn)=>{const e=el('button',text,{id,type:'button',class:'btn btn-secondary'});e.onclick=fn;return e;};
-const messages={DOCUMENT_GENERATION_ACTIVE:'这篇稿仍在生成或等待确认返回。请先在助手中接手并核对结果，再移入回收站。',DOCUMENT_GENERATION_PENDING:'这篇稿还有获准继续的写作任务。请先在助手中接手暂停，再移入回收站。',DOCUMENT_TRASH_STATE_CONFLICT:'这篇稿的回收站状态已经变化，请关闭窗口后重新读取。',DOCUMENT_TRASH_CONFLICT:'这篇稿或它的创作安排刚有变化，尚未移动。请关闭此窗口，重新查看后再确认。',DOCUMENT_TRASHED:'这篇稿已在回收站。文字和版本仍保留，可从项目文件旁的回收站恢复。',DOCUMENT_TRASH_BUSY:'这篇稿仍有写作任务进行中或结果待确认。请先在创作助手中接手并核对结果，再移入回收站。',DOCUMENT_TRASH_UNSUPPORTED:'此项属于制作素材，暂不支持从文稿回收站删除。',ACTION_NOT_ALLOWED:'当前成员没有整理文稿的权限。',CONNECTION_UNCERTAIN:'连接中断，操作结果尚未确认。原请求已保留；重新确认会核对同一次操作，不会重复删除。'};
+const messages={DOCUMENT_GENERATION_ACTIVE:'这篇稿仍在生成或等待确认返回。请先在助手中接手并核对结果，再移入回收站。',DOCUMENT_GENERATION_PENDING:'这篇稿还有获准继续的写作任务。请先在助手中接手暂停，再移入回收站。',DOCUMENT_TRASH_STATE_CONFLICT:'这篇稿的回收站状态已经变化，请关闭窗口后重新读取。',DOCUMENT_TRASH_CONFLICT:'这篇稿或它的创作安排刚有变化，尚未移动。请关闭此窗口，重新查看后再确认。',DOCUMENT_TRASHED:'这篇稿已在回收站。文字和版本仍保留，可从项目文件旁的回收站恢复。',DOCUMENT_TRASH_BUSY:'这篇稿仍有写作任务进行中或结果待确认。请先在创作助手中接手并核对结果，再移入回收站。',DOCUMENT_TRASH_UNSUPPORTED:'此项属于制作素材，暂不支持从文稿回收站删除。',ACTION_NOT_ALLOWED:'当前成员没有整理文稿的权限。',CONNECTION_UNCERTAIN:'连接中断，还没确认是否成功。再次确认只会核对上次操作，不会重复删除。'};
 export function createStudioTrash({client,guard,getPosition,onChanged,notify}){
  let active=null,epoch=0,busy=false;
  const report=(error,status,reading=false)=>{const text=(reading&&error.code==='CONNECTION_UNCERTAIN'?'文稿信息没有读取完成，尚未移动或恢复。请确认工作台仍在运行，再重新打开。':messages[error.code])??'操作没有完成。原稿和历史仍保留，请重新读取后再试。';if(status)status.textContent=text;notify(text,true);};
@@ -13,7 +13,7 @@ export function createStudioTrash({client,guard,getPosition,onChanged,notify}){
    const name='document-trash/'+position.projectId+'/'+objectId,pending=client.get('request/'+name);if(pending)restore=pending.method==='restoreDocument';
    const {body,status}=dialog(pending?'核对上次操作':restore?'恢复文稿':'移到回收站'),ticket=epoch,method=restore?'restoreDocument':'trashDocument';
    if(pending)body.append(el('p','上次'+(restore?'恢复':'移入回收站')+'的结果尚待确认。下方按钮只核对同一次操作；确认结果后，再选择下一步。'));
-   body.append(el('p','《'+preview.name+'》'),el('p',restore?'恢复原来的文稿、草稿和版本。不会重新生成，也不会恢复之前的写作授权。':'这会移出整篇文稿，影响所有引用它的故事路线。正文、草稿、版本与准确引用都会保留，可从作品文件的“回收站”恢复，不会永久删除。'));
+   body.append(el('p','《'+preview.name+'》'),el('p',restore?'恢复原来的文稿、草稿和版本。不会重新生成，也不会恢复之前的写作授权。':'会移出整篇文稿，影响所有用到它的故事走向。正文、草稿、历史版本和引用都会保留，可以从「项目文件」的「回收站」恢复。'));
    if(preview.planNames?.length)body.append(el('p','本次创作仍引用这篇稿：'+preview.planNames.join('、')+'。'+(restore?'恢复后可重新安排继续写作。':'移入后，这些安排需要先恢复相关文稿才能继续写作。')));
    body.append(el('p','保留 '+(preview.counts?.revisions??0)+' 个版本、'+(preview.counts?.drafts??0)+' 份草稿。',{class:'studio-help'}));
    const cancel=button('studio-trash-cancel','取消',()=>{if(!busy)close();}),confirm=button('studio-trash-confirm',pending?'核对上次操作':restore?'恢复文稿':'确认移到回收站',async()=>{

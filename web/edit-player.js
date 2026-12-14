@@ -15,6 +15,9 @@ export class EditPlayer {
  }
  async play(){
   if(!this.loaded||this.closed)throw Error('素材尚未就绪');this.stop();this.events=[];await this.context.resume();if(this.context.state!=='running')throw Error('声音设备未开始运行');
+  // A stopped or completed preview still displays its last frame. Clear it
+  // on replay before starting the first shot, including after an early stop.
+  for(const {element} of this.elements)element.hidden=true;
   this.running=true;this.origin=this.context.currentTime+0.08;this.active=null;
   for(const s of this.playback.sounds){const source=this.context.createBufferSource(),gain=this.context.createGain();source.buffer=this.buffers.get(s.cueId);gain.gain.value=s.gain;source.connect(gain);gain.connect(this.analyser);const rate=s.media.manifest.sampleRate,when=this.origin+s.startTick/1000000;
    source.start(when,s.sourceIn/rate,(s.sourceOut-s.sourceIn)/rate);source.onended=()=>{if(this.running)this.events.push({kind:'audio-ended',cueId:s.cueId,tick:Math.round((this.context.currentTime-this.origin)*1000000)});};this.nodes.push(source);this.events.push({kind:'audio-scheduled',cueId:s.cueId,startTick:s.startTick,endTick:s.startTick+s.durationTicks,sourceIn:s.sourceIn,sourceOut:s.sourceOut,sampleRate:rate});
@@ -25,11 +28,19 @@ export class EditPlayer {
   if(!this.running||this.closed)return;const tick=Math.max(0,Math.round((this.context.currentTime-this.origin)*1000000));
   if(tick>=this.playback.durationTicks){this.last={tick:this.playback.durationTicks,ended:true,rms:0};this.stop();this.onState('播放完成');return;}
   const current=this.elements.find(({item})=>tick>=item.startTick&&tick<item.startTick+item.durationTicks);
+  const holding=this.playback.mode==='workprint'&&current?.item.holdTicks>0&&
+    tick>=current.item.startTick+current.item.durationTicks-current.item.holdTicks;
+  if(!current){this.failure(Error('这段画面缺失，请检查剪辑。'));return;}
   if(current!==this.active){if(this.active){this.active.element.hidden=true;this.active.element.pause?.();}this.active=current;const {item,element}=current;element.hidden=false;this.events.push({kind:'shot-start',shotId:item.shotId,plannedTick:item.startTick,actualTick:tick,kindOfClip:item.kind});
-   if(item.kind==='video'){element.currentTime=item.sourceIn/item.media.manifest.fps+Math.max(0,tick-item.startTick)/1000000;element.play().catch(e=>{if(this.running)this.failure(e);});}
+   if(item.kind==='video'&&!holding){element.currentTime=item.sourceIn/item.media.manifest.fps+Math.max(0,tick-item.startTick)/1000000;element.play().catch(e=>{if(this.running)this.failure(e);});}
   }
   const {item,element}=current;let drift=0;
-  if(item.kind==='video'){const wanted=item.sourceIn/item.media.manifest.fps+(tick-item.startTick)/1000000;drift=element.currentTime-wanted;if(element.error){this.failure(Error('视频解码失败'));return;}if(Math.abs(drift)>0.12)element.currentTime=wanted;}
+  if(holding&&item.kind==='video'){
+   if(element.error){this.failure(Error('视频解码失败'));return;}
+   if(!element.paused)element.pause();
+   const finalFrame=(item.sourceOut-1)/item.media.manifest.fps;
+   if(!element.seeking&&Math.abs(element.currentTime-finalFrame)>.5/item.media.manifest.fps)element.currentTime=finalFrame;
+  }else if(item.kind==='video'){const wanted=item.sourceIn/item.media.manifest.fps+(tick-item.startTick)/1000000;drift=element.currentTime-wanted;if(element.error){this.failure(Error('视频解码失败'));return;}if(Math.abs(drift)>0.12)element.currentTime=wanted;}
   this.analyser.getFloatTimeDomainData(this.meter);const rms=Math.sqrt(this.meter.reduce((n,x)=>n+x*x,0)/this.meter.length);
   this.last={tick,shotId:item.shotId,kind:item.kind,videoTime:element.currentTime??null,videoDrift:drift,rms,activeCueIds:this.playback.sounds.filter(s=>tick>=s.startTick&&tick<s.startTick+s.durationTicks).map(s=>s.cueId)};this.onState('连续播放中',this.last);this.frame=requestAnimationFrame(()=>this.update());
  }

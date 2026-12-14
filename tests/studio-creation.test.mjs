@@ -9,30 +9,33 @@ function setup(t){
   append(...c){this.children.push(...c);}prepend(...c){this.children.unshift(...c);}replaceChildren(...c){this.children=c;}
   querySelector(s){return nodes.get(s.slice(1));}showModal(){this.open=true;}close(){this.open=false;}remove(){}scrollIntoView(){}
  }
- const old={document:globalThis.document,setInterval:globalThis.setInterval,clearInterval:globalThis.clearInterval};
- globalThis.document={createElement:tag=>new Element(tag),createTextNode:text=>text,body:new Element('body')};globalThis.setInterval=fn=>{tick=fn;return 1;};globalThis.clearInterval=()=>{};
+ const old={document:globalThis.document,setTimeout:globalThis.setTimeout,clearTimeout:globalThis.clearTimeout};
+ globalThis.document={createElement:tag=>new Element(tag),createTextNode:text=>text,body:new Element('body')};
+ const timer=Symbol('refresh');
+ globalThis.setTimeout=(fn,ms,...args)=>{if(ms!==2000)return old.setTimeout(fn,ms,...args);tick=fn;return timer;};
+ globalThis.clearTimeout=id=>{if(id===timer)tick=null;else old.clearTimeout(id);};
  t.after(()=>Object.assign(globalThis,old));
  const root=new Element('main');for(const id of ['assistant-main-toolbar','studio-assistant-content']){const e=new Element('div');e.setAttribute('id',id);root.append(e);}
  let current={planId:'plan-a',version:1,title:'First shown scope',instruction:'A',generationTargetIds:['1-script'],generationScopeIds:['1-script'],targets:[{id:'1-script',name:'Script',objectId:'script-a',branchId:'main',role:'script',dependsOn:[],needs:[],output:true,currentHead:null}],issues:[]};const calls=[],messages=[],openings=[],saved=new Map();
  const client={get:k=>saved.get(k),put:(k,v)=>saved.set(k,v),uid:()=> 'request-a',invoke:async(method,p)=>{if(method==='listCreationPlans')return [{planId:current.planId,title:current.title}];if(method==='readCreationPlan')return structuredClone(current);throw Error(method);},operation:async(k,method,p)=>{calls.push({method,input:p});return {};}};
  const creation=createStudioCreation({root,client,editor:{flush:async()=>{}},notify:m=>messages.push(m),getConfiguration:()=>({accountId:'main',model:'fixture',reasoningEffort:'medium'}),openResult:async ref=>openings.push(ref)});
  t.after(()=>creation.clear());
- return {creation,nodes,calls,messages,openings,client,setPending:(name,request)=>saved.set('request/'+name,request),tick:()=>tick(),setPlan:p=>{current={...current,...p};},view:{position:{projectId:'project-a',objectId:'basis-a'},catalog:{actions:['read','edit','createWriting','executeAgent','controlAgent']}}};
+ return {creation,nodes,calls,messages,openings,client,setPending:(name,request)=>saved.set('request/'+name,request),scheduled:()=>!!tick,tick:()=>{const due=tick;tick=null;return due();},setPlan:p=>{current={...current,...p};},view:{position:{projectId:'project-a',objectId:'basis-a'},catalog:{actions:['read','edit','createWriting','executeAgent','controlAgent']}}};
 }
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 test('unchanged background creation refresh preserves live buttons and keyboard focus targets',async t=>{
- const s=setup(t);await s.creation.mount(s.view);await s.nodes.get('creation-toggle').onclick();const before=s.nodes.get('creation-run');await s.tick();await settle();assert.equal(s.nodes.get('creation-run'),before);
+ const s=setup(t);s.setPlan({delivery:{phase:'running'}});await s.creation.mount(s.view);await s.nodes.get('creation-toggle').onclick();const before=s.nodes.get('creation-run');await s.tick();await settle();assert.equal(s.nodes.get('creation-run'),before);
 });
 test('an open creation authorization submits the displayed plan version rather than a refreshed scope',async t=>{
- const s=setup(t);await s.creation.mount(s.view);await s.nodes.get('creation-toggle').onclick();await s.nodes.get('creation-run').onclick();assert.equal(s.nodes.get('creation-run-dialog').open,true);s.setPlan({version:2,title:'A different scope'});await s.tick();await settle();await s.nodes.get('creation-run-confirm').onclick();assert.equal(s.calls[0].input.expectedPlanVersion,1);assert.equal(s.calls[0].input.planId,'plan-a');
+ const s=setup(t);s.setPlan({delivery:{phase:'running'}});await s.creation.mount(s.view);await s.nodes.get('creation-toggle').onclick();await s.nodes.get('creation-run').onclick();assert.equal(s.nodes.get('creation-run-dialog').open,true);s.setPlan({version:2,title:'A different scope'});await s.tick();await settle();await s.nodes.get('creation-run-confirm').onclick();assert.equal(s.calls[0].input.expectedPlanVersion,1);assert.equal(s.calls[0].input.planId,'plan-a');
 });
 test('leaving a project makes a previously opened creation authorization inert',async t=>{
  const s=setup(t);await s.creation.mount(s.view);await s.nodes.get('creation-run').onclick();s.creation.clear();await s.nodes.get('creation-run-confirm').onclick();assert.equal(s.calls.length,0);
 });
 
-test('a changed creation refresh cannot replace the pressed target before pointer release and click',async t=>{const s=setup(t);await s.creation.mount(s.view);await s.nodes.get('creation-toggle').onclick();const old=s.nodes.get('creation-run'),panel=s.nodes.get('studio-creation-panel');panel.onpointerdown();s.setPlan({version:2,title:'Updated progress'});await s.tick();await settle();assert.equal(s.nodes.get('creation-run'),old);panel.onpointerup();await new Promise(r=>setTimeout(r,5));assert.notEqual(s.nodes.get('creation-run'),old);});
+test('a changed creation refresh cannot replace the pressed target before pointer release and click',async t=>{const s=setup(t);s.setPlan({delivery:{phase:'running'}});await s.creation.mount(s.view);await s.nodes.get('creation-toggle').onclick();const old=s.nodes.get('creation-run'),panel=s.nodes.get('studio-creation-panel');panel.onpointerdown();s.setPlan({version:2,title:'Updated progress'});await s.tick();await settle();assert.equal(s.nodes.get('creation-run'),old);panel.onpointerup();await new Promise(r=>setTimeout(r,5));assert.notEqual(s.nodes.get('creation-run'),old);});
 
-test('a partial request becomes visible even when the saved plan list has not changed',async t=>{const s=setup(t);await s.creation.mount(s.view);await s.nodes.get('creation-toggle').onclick();assert.equal(s.nodes.has('creation-retry-organizeCreation'),false);s.setPending('creation-organize/project-a',{method:'organizeCreation',input:{projectId:'project-a',commandId:'original-request',title:'Partially created plan'}});await s.tick();await settle();assert.equal(s.nodes.has('creation-retry-organizeCreation'),true);});
+test('a partial request becomes visible even when the saved plan list has not changed',async t=>{const s=setup(t);s.setPlan({delivery:{phase:'running'}});await s.creation.mount(s.view);await s.nodes.get('creation-toggle').onclick();assert.equal(s.nodes.has('creation-retry-organizeCreation'),false);s.setPending('creation-organize/project-a',{method:'organizeCreation',input:{projectId:'project-a',commandId:'original-request',title:'Partially created plan'}});await s.tick();await settle();assert.equal(s.nodes.has('creation-retry-organizeCreation'),true);});
 
 test('the main creation button offers the projected call count when every affected target already has a binding',async t=>{
  const s=setup(t),target=(id,role,dependsOn=[])=>({id,role,objectId:id,branchId:'main',name:id,dependsOn,needs:[],binding:{origin:'automatic'},revision:{versionName:'Existing result'},affected:true,output:role==='script'});
@@ -70,7 +73,7 @@ test('whole-film arrangement labels inputs and reuses the selected outline witho
 });
 
 test('confirmation shows an in-flight state then a persistent readable failure without leaking server codes',async t=>{
- const s=setup(t);let reject;s.client.operation=()=>new Promise((_,r)=>{reject=r;});await s.creation.mount(s.view);await s.nodes.get('creation-run').onclick();const work=s.nodes.get('creation-run-confirm').onclick();await settle();assert.equal(s.nodes.get('creation-run-confirm').disabled,true);assert.match(treeText(s.nodes.get('creation-run-dialog')),/正在提交/);reject(Object.assign(Error('CREATION_BINDING_CONFLICT'),{code:'CREATION_BINDING_CONFLICT'}));await work;assert.equal(s.nodes.get('creation-run-dialog').open,true);assert.equal(s.nodes.get('creation-run-confirm').disabled,false);assert.match(treeText(s.nodes.get('creation-run-dialog')),/已保留/);assert.doesNotMatch(treeText(s.nodes.get('creation-run-dialog')),/CREATION_BINDING_CONFLICT/);await s.nodes.get('creation-run-cancel').onclick();await s.tick();await settle();assert.match(treeText(s.nodes.get('studio-creation-panel')),/已保留/);assert.match(s.client.get('creation-error/request-a'),/已保留/);
+ const s=setup(t);let reject;s.client.operation=()=>new Promise((_,r)=>{reject=r;});await s.creation.mount(s.view);await s.nodes.get('creation-run').onclick();const work=s.nodes.get('creation-run-confirm').onclick();await settle();assert.equal(s.nodes.get('creation-run-confirm').disabled,true);assert.match(treeText(s.nodes.get('creation-run-dialog')),/正在提交/);reject(Object.assign(Error('CREATION_BINDING_CONFLICT'),{code:'CREATION_BINDING_CONFLICT'}));await work;assert.equal(s.nodes.get('creation-run-dialog').open,true);assert.equal(s.nodes.get('creation-run-confirm').disabled,false);assert.match(treeText(s.nodes.get('creation-run-dialog')),/已保留/);assert.doesNotMatch(treeText(s.nodes.get('creation-run-dialog')),/CREATION_BINDING_CONFLICT/);await s.nodes.get('creation-run-cancel').onclick();await s.nodes.get('creation-toggle').onclick();await settle();assert.match(treeText(s.nodes.get('studio-creation-panel')),/已保留/);assert.match(s.client.get('creation-error/request-a'),/已保留/);
 });
 
 test('reading a result during a slow progress refresh waits and opens the exact result instead of swallowing the click',async t=>{
@@ -105,4 +108,17 @@ test('continue after human repair describes only generated successors, keeping t
 
 test('completed creation primary action reads outputs without preparing a new generation',async t=>{
  const s=setup(t);s.setPlan({delivery:{phase:'complete'},targets:[{id:'one',name:'可读成果',objectId:'script-a',branchId:'main',role:'script',output:true,needs:[],binding:{objectId:'script-a',revisionId:'revision-a',branchId:'main',planId:'plan-a'},revision:{content:{text:'正文'}},currentHead:'revision-a'}]});await s.creation.mount(s.view);await s.nodes.get('creation-run').onclick();assert.equal(s.openings.length,1);assert.equal(s.calls.length,0);assert.equal(s.nodes.get('creation-run-dialog'),undefined);
+});
+
+test('an idle plan never polls and a running plan sleeps when collapsed or completed',async t=>{
+ const s=setup(t);
+ await s.creation.mount(s.view);
+ const open=()=>s.nodes.get('creation-toggle').onclick();
+ await open();assert.equal(s.scheduled(),false);
+ await open();s.setPlan({delivery:{phase:'running'}});await open();assert(s.scheduled());
+ s.creation.setVisible(false);assert.equal(s.scheduled(),false);
+ s.creation.setVisible(true);await settle();assert(s.scheduled());
+ await open();assert.equal(s.scheduled(),false);
+ await open();s.setPlan({delivery:{phase:'complete'}});await s.tick();
+ assert.equal(s.scheduled(),false);
 });

@@ -4,6 +4,9 @@ export const qwenSpeechProvider='bailian-qwen-speech',qwenSpeechModel='qwen-audi
 export const qwenSpeechConfig=workspaceId=>({provider:qwenSpeechProvider,adapterVersion:'1',model:qwenSpeechModel,service:bailianService(workspaceId),parameters:{voice:qwenSpeechVoice,rate:1,pitch:1,volume:50,sampleRate:22050,channels:1,outputFormat:'wav'},maxBytes:4*1024*1024,maxDurationMs:30000});
 export function validateQwenSpeechConfig(c){if(canonical(c)!==canonical(qwenSpeechConfig(c?.service?.workspaceId)))fail('INVALID_QWEN_SPEECH_CONFIG');}
 export const qwenSpeechEndpoint=c=>bailianOrigin(c.service)+'/api/v1/services/audio/tts/SpeechSynthesizer';
+export function validateQwenSpeechText(text){
+ if(typeof text!=='string'||!text.trim()||[...text].length>500||/[<>\[\]\\\u0000-\u001f]/u.test(text))fail('BAILIAN_SPEECH_TEXT_LIMIT');
+}
 export const qwenSpeechBody=(c,text)=>({model:c.model,input:{text,voice:c.parameters.voice,format:'wav',sample_rate:22050,rate:1,pitch:1,volume:50}});
 export const qwenSystemVoiceProfile=c=>canonical({schema:'system-voice-profile/v1',provider:qwenSpeechProvider,model:qwenSpeechModel,service:c.service,voice:qwenSpeechVoice,name:'谢舒柔',kind:'provider-system-voice',language:'zh',source:'https://help.aliyun.com/zh/model-studio/qwen-audio-tts-voice-list'});
 // Only the exact Beijing OSS host documented for this HTTP service. The docs

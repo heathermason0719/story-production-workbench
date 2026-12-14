@@ -103,6 +103,34 @@ test('history uses a bounded page, exact reading fetches one body, and remembere
   await s.map.open();assert.equal(s.dom.get('studio-map-reader'),null);assert.equal(s.dom.get('studio-map-tab-overview').attributes['aria-current'],'page');assert.equal(s.positions.length,0);assert.equal(s.events.includes('guard'),false);
 });
 
+test('opening another manuscript from the map goes straight to its current draft without choosing a revision',async t=>{
+  const s=setup(t);await s.map.open();
+  const open=s.dom.buttons().find(b=>b.dataset.mapOpenDocument==='setting');
+  assert.equal(open.textContent,'打开文稿');await open.onclick();
+  assert.deepEqual(s.positions,[{projectId:'project',routeId:'route',episode:'project',objectId:'setting',directionId:null,revisionId:null,panel:'outline'}]);
+  assert.ok(s.events.indexOf('guard')>=0&&s.events.indexOf('guard')<s.events.indexOf('navigate'));
+  assert.deepEqual(s.calls.map(c=>c.method),['listStoryRoutes','readStoryRoute']);
+});
+
+test('an explicit manuscript being previewed takes precedence over the editor behind the map',async t=>{
+  const s=setup(t);await s.map.open({level:'overview',objectId:'setting'});
+  const featured=s.dom.buttons().find(b=>b.dataset.mapOpenDocument==='setting').parent.parent;
+  assert.match(featured.className,/sm-focus-card/);
+  await s.dom.get('studio-map-tab-history').onclick();
+  assert.equal(s.calls.find(c=>c.method==='readStoryHistory').input.objectId,'setting');
+  assert.equal(s.view.position.objectId,'script');assert.equal(s.positions.length,0);
+});
+
+test('history follows the manuscript being read, while browsing never changes the writing target',async t=>{
+  const s=setup(t);await s.map.open();
+  await s.dom.button('人物原始版').onclick();
+  assert.equal(s.dom.get('studio-map-reader').attributes['data-object-id'],'setting');
+  await s.dom.get('studio-map-tab-history').onclick();
+  assert.equal(s.calls.find(c=>c.method==='readStoryHistory').input.objectId,'setting');
+  assert.equal(s.positions.length,0);assert.equal(s.events.includes('guard'),false);
+  assert.equal(s.view.position.objectId,'script');
+});
+
 test('continue is explicit, guarded, and carries only the chosen historical reference setting',async t=>{
   const s=setup(t);await s.map.open({objectId:'script',level:'history'});await s.dom.button('第二稿').onclick();await s.dom.get('studio-map-continue').onclick();
   assert.equal(s.dom.get('studio-map-carry-references').checked,true);assert.equal(s.calls.some(c=>c.method==='selectStoryRevision'),false);
@@ -143,7 +171,7 @@ test('comparison reads only its two selected bodies and keeps the editor target 
 test('comparison can select an older page without eagerly loading the page bodies',async t=>{
   const revisions=Array.from({length:61},(_,i)=>({objectId:'script',revisionId:'r'+(61-i),branchId:'direction',versionNumber:61-i,versionName:'版本 '+(61-i),parentRevisionIds:[],inputs:[],author:{kind:'human'}}));
   const s=setup(t,{invoke:async(method,input,answer)=>{if(method==='readStoryHistory')return {objectId:'script',routeId:'route',revisions:revisions.slice(input.offset,input.offset+input.limit),directions:[],offset:input.offset,total:61};if(method==='readStoryRevision')return {...revisions.find(r=>r.revisionId===input.revisionId),content:{text:'完整正文 '+input.revisionId}};return answer(method,input);}});
-  await s.map.open({objectId:'script',level:'history'});await s.dom.button('版本 61').onclick();await s.dom.get('studio-map-compare').onclick();
+  await s.map.open({objectId:'script',level:'history'});await s.dom.button('第 61 稿').onclick();await s.dom.get('studio-map-compare').onclick();
   assert.deepEqual(s.calls.filter(c=>c.method==='readStoryRevision').map(c=>c.input.revisionId),['r61','r60']);
   await s.dom.get('studio-map-compare-page-next').onclick();assert.deepEqual(s.calls.at(-1).input,{projectId:'project',routeId:'route',objectId:'script',offset:30,limit:30});
   assert.equal(s.calls.filter(c=>c.method==='readStoryRevision').length,2);

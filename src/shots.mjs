@@ -1,3 +1,4 @@
+import {isProductionRequestIntent} from './production.mjs';
 import {creatorCommandId} from './controlled-creator.mjs';
 import { fail, keys, id, name, number, newId, canonical, hash } from './contracts.mjs';
 import { revision } from './revisions.mjs';
@@ -112,7 +113,7 @@ export function executeShot(db,c,author) {
 // their existing current-scope checks.
 function validateProductionShotOrigin(origin,source,episodeId,commandId,request){
   const shot=request?.draft?.shots?.find(s=>s.key===origin.shotKey),scope=request?.draft?.sources?.find(s=>s.key===shot?.sourceKey);
-  if(!['production-request/v1','production-request/v2','production-request/v3'].includes(request?.schema)||!shot||!scope||commandId!==creatorCommandId(origin.requestId,`production:shot:${origin.shotKey}`)||scope.episodeId!==episodeId||['documentId','documentVersion','revisionId','contentHash'].some(k=>scope[k]!==source[k])||shot.start!==source.start||shot.end!==source.end)fail('PRODUCTION_SHOT_ORIGIN_MISMATCH');
+  if(!isProductionRequestIntent(request)||!shot||!scope||commandId!==creatorCommandId(origin.requestId,`production:shot:${origin.shotKey}`)||scope.episodeId!==episodeId||['documentId','documentVersion','revisionId','contentHash'].some(k=>scope[k]!==source[k])||shot.start!==source.start||shot.end!==source.end)fail('PRODUCTION_SHOT_ORIGIN_MISMATCH');
 }
 
 // Historical source scope is frozen at binding time. Later document organization

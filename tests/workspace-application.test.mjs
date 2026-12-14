@@ -68,3 +68,29 @@ for(const transport of ['direct','http']){
     if(s.application)await assert.rejects(()=>s.application.invoke({actorId:s.members[0].actorId},{version:WRITING_API_VERSION,method:'listProjects',input:{}}),/TRUSTED_CONTEXT_REQUIRED/);
   });
 }
+
+test('the local operator with organize may retitle one film without touching text, selection or project identity',async t=>{
+  const s=await fixture(t,'direct'),{application,projectId,scope}=s,member=s.members[0];
+  const original=application.authorizedEntry(s.contexts[0],projectId);
+  const operator=application.createContext({actorId:member.actorId,operator:true,entries:new Map([[projectId,original]])});
+  const edit=input=>application.invoke(operator,{version:WRITING_API_VERSION,method:'renameProject',input});
+  const call=s.calls[0];
+  await call('saveDraft',{...scope,branchId:s.branch,commandId:newId(),expectedDraftVersion:0,baseRevisionId:null,text:'镜子里，空椅子高了一截。'});
+  const before=await call('readDocument',scope),project=(await call('listProjects',{}))[0].project;
+  const input={projectId,commandId:newId(),expectedVersion:project.version,name:'留灯'};
+  await assert.rejects(()=>call('renameProject',input),/ACTION_NOT_ALLOWED/);
+  await assert.rejects(()=>edit({...input,actorId:member.actorId}),/INVALID_COMMAND/);
+  await assert.rejects(()=>edit({...input,projectId:newId()}),/PROJECT_NOT_ALLOWED/);
+  const changed=await edit(input);
+  assert.equal(changed.projectId,projectId);assert.equal(changed.name,'留灯');
+  assert.equal(changed.version,project.version+1);
+  assert.deepEqual(await edit(input),changed);
+  await assert.rejects(()=>edit({...input,name:'另一个名字'}),/IDEMPOTENCY_CONFLICT/);
+  await assert.rejects(()=>edit({...input,commandId:newId(),name:'另一片名'}),/VERSION_CONFLICT/);
+  const after=await call('readDocument',scope);
+  assert.deepEqual({...after,project:before.project},before);
+  assert.deepEqual((await call('listProjects',{}))[0].project,changed);
+  application.updateActions(projectId,member.actorId,['edit']);
+  await assert.rejects(()=>edit(input),/ACTION_NOT_ALLOWED/);
+  await assert.rejects(()=>edit({...input,commandId:newId(),expectedVersion:changed.version,name:'不应改名'}),/ACTION_NOT_ALLOWED/);
+});

@@ -47,7 +47,7 @@ export function validateExecutionCommand(c) {
       failExecutionAttempt:['attemptId','workerId','reason'],appendExecutionEvent:['attemptId','workerId','message']}[c.type];
     exact(p,fs);for(const k of ['runId','workId','attemptId'])if(p[k]!==undefined)id(p[k]);
     if(p.workerId!==undefined)name(p.workerId);
-    if(c.type==='claimExecutionWork')integer(p.leaseMs,50,300000);
+    if(c.type==='claimExecutionWork')integer(p.leaseMs,50,p.workerId==='studio-media'?900000:300000);
     if(c.type==='stageExecutionArtifact')validateAgentCall({tool:'submitCandidate',arguments:{requestId:c.commandId,output:p.output,sources:p.sources}},{allowedTools:['submitCandidate']});
     if(p.reason!==undefined)name(p.reason);if(p.message!==undefined)name(p.message);
   }
@@ -196,6 +196,9 @@ export function executeExecution(db,c,host,auth,dispatch) {
     }
     result=workReceipt(w,a);
   } else if(c.type==='claimExecutionWork') {
+    // Async media can spend several minutes in a supplier queue. Only the
+    // controlled media worker can claim the longer, still immutable lease.
+    if(p.leaseMs>300000&&(!auth.agent?.policy||!['image','video'].includes(run.spec.responsibility)))fail('INVALID_EXECUTION_COMMAND');
     if(['succeeded','conflict'].includes(w.status))fail('EXECUTION_TERMINAL');
     if(w.status==='running') {
       const old=get(db,'execution_attempts',w.active_attempt_id);
